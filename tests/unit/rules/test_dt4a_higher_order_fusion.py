@@ -107,7 +107,6 @@ CONTROLS = [
     ('c1ccc2c(c1)ccc1occc12', 'naphtho[2,1-b]furan'),
     ('c1cc2c(cnc3sccc32)s1', "dithieno[2,3-b:3',2'-d]pyridine"),
     ('C1=Cc2nc3c(cc2=N1)N=CC=3', "dipyrrolo[3,2-b:2',3'-e]pyridine"),
-    ('c1nc2nc3ccsc3cc2o1', 'oxazolo[4,5-b]thieno[2,3-e]pyridine'),
 ]
 
 
@@ -115,6 +114,15 @@ CONTROLS = [
 def test_first_order_fusion_names_are_unchanged(smiles, name):
     d = name_default(smiles)
     assert (d.get("name"), d.get("tier")) == (name, "pin_verified"), d
+
+
+def test_an_unbracketed_oxazole_component_is_no_pin():
+    """The first-order name is unchanged, but its oxazole component lacks the bracketed locants a PIN needs ("the locants
+    are enclosed in square brackets in the completed fusion name", the Blue Book); '[1,3]oxazolo[4,5-b]thieno
+    [2,3-e]pyridine' reads back to this structure (OPSIN). Moved from CONTROLS, where it was asserted pin_verified."""
+    from tests.support.pin_tiers import name_breadth
+    row = name_breadth("c1nc2nc3ccsc3cc2o1")
+    assert row.get("name") == "oxazolo[4,5-b]thieno[2,3-e]pyridine" and row.get("tier") != "pin_verified", row
 
 
 #: boundary rows that stay declined by this builder (the parent name is None): the book prints names for them

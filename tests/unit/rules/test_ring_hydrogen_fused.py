@@ -33,7 +33,6 @@ FUSED = [
     ("O=c1[nH]cnc2sccc12", "thieno[2,3-d]pyrimidin-4(3H)-one"),
     ("O=c1[nH]nc2ccccn12", "[1,2,4]triazolo[4,3-a]pyridin-3(2H)-one"),
     ("C=c1ccc2c(n1)C=CN=2", "5-methylidene-5H-pyrrolo[3,2-b]pyridine"),
-    ("O=c1ccn2ccn3ccoc3c1-2", "10H-oxazolo[3,2-a]pyrrolo[2,1-c]pyrazin-10-one"),
 ]
 
 #: systems without a =X ring atom keep the hydrogen the producers gave them
@@ -56,3 +55,15 @@ def _row(smiles, tier):
 def test_a_fused_parent_with_a_group_cites_its_hydrogen(smiles, name, tier):
     row = _row(smiles, tier)
     assert (row.get("name"), row["tier"]) == (name, "pin_verified"), (row.get("name"), row["tier"])
+
+
+def test_an_unbracketed_oxazole_component_keeps_its_hydrogen_below_the_pin_label():
+    """The hydrogen is cited as before ('10H-...-10-one'), but the oxazole component is written without its bracketed
+    locants: "The Hantzsch-Widman names 1,2-thiazole, 1,2-oxazole, 1,3-thiazole, and 1,3-oxazole, respectively, must be
+    used; the locants are enclosed in square brackets in the completed fusion name" (the Blue Book). The bracketed
+    name '10H-[1,3]oxazolo[3,2-a]pyrrolo[2,1-c]pyrazin-10-one' reads back to this structure (OPSIN), so the shipped name
+    is a correct name below the PIN label (moved from FUSED, where it was asserted pin_verified)."""
+    from orthonym.validation.spelling.checks_fusion_azole_component import fusion_azole_component_check
+    row = _row("O=c1ccn2ccn3ccoc3c1-2", "best-effort")
+    assert row.get("name") == "10H-oxazolo[3,2-a]pyrrolo[2,1-c]pyrazin-10-one" and row["tier"] != "pin_verified", row
+    assert fusion_azole_component_check(None, row["name"]) is not None
