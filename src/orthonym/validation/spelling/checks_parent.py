@@ -331,6 +331,10 @@ _CLASS_SMARTS = [
     (15, 'ketone', '[#6][CX3;!R](=[O,S])[#7;R]'),
     (16, 'alcohol', '[OX2H1][#6;!$(C=[O,S,N])]'),
     (16, 'alcohol', '[SX2H1][#6;!$(C=[O,S,N])]'),
+    # "Heterols" (:27230): an OH on a ring nitrogen or on silicon is a hydroxy compound "named using the suffix
+    # 'ol'" ('piperidin-1-ol (PIN)',:27238; '(methylamino)silanetriol (PIN)',:38186), senior to amines and imines
+    (16, 'alcohol', '[OX2H1][#7;R;+0]'),
+    (16, 'alcohol', '[OX2H1][Si;+0]'),
     (17, 'hydroperoxide', '[OX2H1][OX2]'),
     (18, 'amine', '[NX3;H2,H1,H0;!$(N-[C,S,P]=[O,S,N]);!$(N-[a]);!$(N=*);!$(N#*);!$(N-N);!$(N-O);!$([N+])]([#6])'),
     (18, 'amine', '[NX3;H2;$(N-a)]'),
