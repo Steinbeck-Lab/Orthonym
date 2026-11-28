@@ -47,8 +47,6 @@ NO_FAILURE = [  # (smiles, name): not flagged
     ("CCCOCCOCC(COCCO)OCCOCCO",
      "1-(2-hydroxyethoxy)-2-[2-(2-hydroxyethoxy)ethoxy]-3-(2-propoxyethoxy)propane"),  # star: abstain
     ("C1CCOCCOCCOCCOCC1", "1,4,7,10-tetraoxacyclopentadecane"),            # ring
-    ("[NH3+]CCOCCOCCOCCOCCOC",
-     "2-{2-[2-(2-methoxyethoxy)ethoxy]ethoxy}ethan-1-aminium"),           # charged
     ("COCCOCCOCCOC.O", "2,5,8,11-tetraoxadodecane water"),                  # two fragments
 ]
 BUTOXY_PEG_ACETATE = FAILS[3][0]

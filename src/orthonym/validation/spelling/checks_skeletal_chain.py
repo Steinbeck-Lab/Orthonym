@@ -76,7 +76,8 @@ _MULTIPLIER = (r"(?:di|tri|tetra|penta|hexa|hepta|octa|nona|deca|undeca|dodeca|t
                r"|" + _UNIT_TERM + r"?(?:tria|" + _TEN_TERM + r")conta)?")
 _A_SEGMENT = r"\d+(?:λ\d+)?(?:,\d+(?:λ\d+)?)*-" + _MULTIPLIER + _A_PREFIX + r"-?"
 _HIGH_STEM = (r"(?:" + _UNIT_TERM + r"?" + _TEN_TERM + r"cont|(?:" + _UNIT_TERM
-              + r"|deca|undeca|dodeca|trideca|tetradeca|pentadeca|hexadeca|heptadeca|octadeca|nonadeca|icosa)?hect)")
+              + r"|deca|undeca|dodeca|trideca|tetradeca|pentadeca|hexadeca|heptadeca|octadeca|nonadeca|(?:hen|do)?icosa"
+              + r"|" + _UNIT_TERM + r"?(?:tria|" + _TEN_TERM + r")conta)?hect)")   # 'henpentacontahectane' (151)
 _A_NAME = re.compile(
     r"(?<![A-Za-z])(?:" + _A_SEGMENT + r")+(?:" + STEM_RE + r"|" + _HIGH_STEM + r")"
     r"(?=a?n|a-|a\d|-\d|en|yn|yl|a,)")
@@ -579,3 +580,113 @@ def onium_a_chain_name_check(mol, name) -> Optional[SpellingFailure]:
     return SpellingFailure(
         "P-73.4", "skeletal replacement 'a' name required: the cation has four heteroatoms on a chain with an onium "
                   "centre among them (P-73.4 method (1)), and the name has no 'a' prefix block")
+
+
+# --- an unbranched ether run anywhere in the molecule --------------------------------------------------------------
+
+def _ether_atom(atom) -> bool:
+    """An O or S of an ether: two single bonds to saturated acyclic carbons, neutral, not in a ring."""
+    if atom.GetSymbol() not in ("O", "S") or atom.GetDegree() != 2 or atom.IsInRing() or atom.GetFormalCharge():
+        return False
+    return all(b.GetBondType() == _SINGLE for b in atom.GetBonds()) and all(
+        nb.GetSymbol() == "C" and not nb.IsInRing() and nb.GetFormalCharge() == 0
+        and all(b.GetBondType() == _SINGLE for b in nb.GetBonds()) for nb in atom.GetNeighbors())
+
+
+def _plain_ch2(atom) -> bool:
+    return (atom.GetSymbol() == "C" and atom.GetDegree() == 2 and not atom.IsInRing() and atom.GetFormalCharge() == 0
+            and atom.GetTotalNumHs() == 2 and not atom.GetIsotope())
+
+
+#: an atom of a group cited as a suffix (an acid and its derivatives, an aldehyde or ketone, an OH or SH, an amine, a
+#: nitrile, an imine)
+_SUFFIX_ATOM = Chem.MolFromSmarts(
+    '[$([#6]=[O,S,N]),$([OX2H1]),$([SX2H1]),$([NX3;!$(N-[#6,#16,#15]=[O,S,N]);!$(N-[#7,#8])]),$([#6]#[NX1])]')
+
+
+def _end_counts(mol, carbon, outer_x, suffix_atoms) -> bool:
+    """Whether the ether atom ``outer_x`` at an end of a run counts as a unit of an 'a' chain: not when its carbon
+    ``carbon`` carries groups cited as suffixes on two or more branches besides the run. No unbranched chain through
+    the run can then hold every suffix, the Blue Book), so the parent lies elsewhere, and the run is
+    a substituent whose chain ends at the carbon after ``outer_x``,:23430):
+    '2-{2-[2-(2-methoxyethoxy)ethoxy]ethoxy}propane-1,3-diol' keeps three units."""
+    branches = 0
+    for nb in mol.GetAtomWithIdx(carbon).GetNeighbors():
+        if nb.GetIdx() == outer_x:
+            continue
+        seen, stack = {carbon, nb.GetIdx()}, [nb.GetIdx()]
+        while stack:
+            here = stack.pop()
+            for n2 in mol.GetAtomWithIdx(here).GetNeighbors():
+                if n2.GetIdx() not in seen:
+                    seen.add(n2.GetIdx())
+                    stack.append(n2.GetIdx())
+        if (seen - {carbon}) & suffix_atoms:
+            branches += 1
+    return branches < 2
+
+
+def ether_run_units(mol) -> int:
+    """The largest number of ether O/S units in one run C-X-(CH2)n-X-...-X-C of ``mol``, where every carbon between
+    two ether atoms is a plain CH2 (no branch, no ring, no charge) and the end carbons are saturated and acyclic: a
+    run of this kind is an unbranched chain of heterounits ending in carbon, which an 'a' name expresses wherever it
+    stands in the molecule, the Blue Book; ':23417' "since four heteroatoms are also present in the
+    N-substituent group, it must also be named by skeletal replacement ('a') nomenclature"; ':23401' the alkyl word of
+    an ester)."""
+    ethers = [a.GetIdx() for a in mol.GetAtoms() if _ether_atom(a)]
+    suffix_atoms = {m[0] for m in mol.GetSubstructMatches(_SUFFIX_ATOM)}
+    best = 0
+    seen = set()
+    for start in ethers:
+        if start in seen:
+            continue
+        # walk the run both ways from ``start`` over plain CH2 bridges to the next ether atom
+        run = {start}
+        frontier = [start]
+        while frontier:
+            here = frontier.pop()
+            for nb in mol.GetAtomWithIdx(here).GetNeighbors():
+                prev, bridge = here, nb.GetIdx()
+                path = []
+                while _plain_ch2(mol.GetAtomWithIdx(bridge)):
+                    path.append(bridge)
+                    onward = [n.GetIdx() for n in mol.GetAtomWithIdx(bridge).GetNeighbors() if n.GetIdx() != prev]
+                    prev, bridge = bridge, onward[0]
+                if path and bridge in ethers and bridge not in run:
+                    run.add(bridge)
+                    frontier.append(bridge)
+        seen |= run
+        units = len(run)
+        for x in run:              # the end atoms of the run: an ether atom with a neighbour that is no bridge
+            for nb in mol.GetAtomWithIdx(x).GetNeighbors():
+                if not _plain_ch2(nb) or not any(
+                        y in run and y != x for y in _run_partner(mol, x, nb.GetIdx(), ethers)):
+                    if not _end_counts(mol, nb.GetIdx(), x, suffix_atoms):
+                        units -= 1
+                        break
+        best = max(best, units)
+    return best
+
+
+def _run_partner(mol, x, first, ethers):
+    """The ether atom reached from ``x`` over the plain CH2 bridge that starts at ``first`` (empty when none)."""
+    prev, here = x, first
+    while _plain_ch2(mol.GetAtomWithIdx(here)):
+        onward = [n.GetIdx() for n in mol.GetAtomWithIdx(here).GetNeighbors() if n.GetIdx() != prev]
+        prev, here = here, onward[0]
+    return [here] if here in ethers else []
+
+
+@register(RULE)
+def a_ether_run_name_check(mol, name) -> Optional[SpellingFailure]:
+    """A failure when ``mol`` holds an unbranched run of four or more ether units (``ether_run_units``) and ``name``
+    has no 'a' block."""
+    if not name or mol is None or names_an_a_chain(name):
+        return None
+    if re.search(r"(?<!phos)phane", name) or ether_run_units(mol) < 4:
+        return None
+    if a_chain_applies(mol) or a_substituent_chain_applies(mol):
+        return None                     # read by the whole-chain and hanging-chain checks above
+    return SpellingFailure(
+        RULE, "skeletal replacement 'a' name required: an unbranched chain has four or more ether units between carbon "
+              "ends, and the name has no 'a' prefix block on an acyclic stem")
