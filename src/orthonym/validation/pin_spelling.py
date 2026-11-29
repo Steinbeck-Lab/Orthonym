@@ -107,6 +107,7 @@ BUILTIN_CHECK_MODULES = (
     "orthonym.validation.spelling.checks_fusion_senior_parent",
     "orthonym.validation.spelling.checks_fusion_lowest_letter",
     "orthonym.validation.spelling.checks_methanimine_locant",
+    "orthonym.validation.spelling.checks_ethenyl_locant",
 )
 
 _loaded = False

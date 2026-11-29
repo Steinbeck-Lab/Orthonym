@@ -289,7 +289,7 @@ def _name_aryl_vinyl_substituent(
             double_locs.append(i + 1)
         elif bt == 3.0:
             triple_locs.append(i + 1)
-    stem = _build_alkenyl_name(n, a_locant, double_locs, triple_locs)
+    from .locant_omission import two_carbon_chain_locants_omitted as _omit; stem = _build_alkenyl_name(n, a_locant, double_locs, triple_locs) if n > 2 or not double_locs else ('ethenyl' if _omit(mol, chain) and all(bd.GetBondTypeAsDouble() == 1.0 for bd in mol.GetAtomWithIdx(attach_idx).GetBonds() if bd.GetOtherAtomIdx(attach_idx) not in sub_set) else 'ethen-1-yl')  # noqa: E702,E501 -- a ring on C2 makes the free-valence locant essential: '2-phenylethen-1-yl', the Blue Book; '2-chloroethen-1-yl (preferred prefix)':3003; '[(E)-2-{...}ethen-1-yl]' (PIN):50807); with no isomer every locant goes ('triphenylethenyl',:2953), but a ylidene keeps them ('2-bromoethen-1-ylidene' (PIN):45805)
     if not stem:
         return None
 
@@ -308,8 +308,8 @@ def _name_aryl_vinyl_substituent(
         ring_prefix_groups[rn].append(pos[ci])
 
     # (5) Assemble locant-sorted ring-substituent prefixes + stem.
-    from .composer import _format_prefix_groups
-    prefix = _format_prefix_groups(dict(ring_prefix_groups))
+    from .composer import _format_prefix_groups, alpha_sort_key_rs, format_substituent_prefix
+    prefix = _format_prefix_groups(dict(ring_prefix_groups)) if stem != 'ethenyl' else ''.join(format_substituent_prefix(k, [], len(v)) for k, v in sorted(ring_prefix_groups.items(), key=lambda kv: alpha_sort_key_rs(kv[0])))  # noqa: E501 -- no locant when no isomer exists
     name = f"{prefix}{stem}"
 
     # (6) E/Z descriptor for stereogenic chain double bonds (bond CIP, not atom).

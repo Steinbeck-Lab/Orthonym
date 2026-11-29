@@ -171,7 +171,7 @@ def test_the_nitrogens_of_methanediamine_are_cited_n_and_n_prime():
 
 def test_a_label_on_a_dioxolanyl_prefix_takes_the_slot_before_its_locants():
     _assert_row("COC(=O)C1=CC=C(C=C1)C=C[13CH]2OCCO2",
-                "methyl 4-{2-[(2-13C)-1,3-dioxolan-2-yl]ethenyl}benzoate", tier="pin_verified")
+                "methyl 4-{2-[(2-13C)-1,3-dioxolan-2-yl]ethen-1-yl}benzoate", tier="pin_verified")
 
 
 # --- one nuclide cited with locants beside another cited without (rules/isotope_scopes.py) ---------------

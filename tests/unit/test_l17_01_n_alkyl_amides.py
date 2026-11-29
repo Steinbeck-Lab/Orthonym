@@ -82,7 +82,7 @@ def test_the_controls_keep_their_names(smiles, name, tier):
 _PIN_ROWS = [
     # gold rows W2E-P1AM-17 and W2E-P1FS-17, the Blue Book verbatim)
     ("CN(CC(O)CO)C(=O)CN", "2-amino-N-(2,3-dihydroxypropyl)-N-methylacetamide"),
-    ("O=CN/C=C\\c1ccc(O)cc1", "N-[(Z)-2-(4-hydroxyphenyl)ethenyl]formamide"),
+    ("O=CN/C=C\\c1ccc(O)cc1", "N-[(Z)-2-(4-hydroxyphenyl)ethen-1-yl]formamide"),
     ("O=CNCCCc1ccccc1", "N-(3-phenylpropyl)formamide"),
 ]
 

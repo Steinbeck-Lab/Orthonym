@@ -764,7 +764,7 @@ CI_BENCHMARK = [
     ),
     pytest.param(
         "CN1CCCN=C1/C=C/c1cccs1",
-        _ships("1-methyl-2-[(E)-2-(thiophen-2-yl)ethenyl]-1,4,5,6-tetrahydropyrimidine"),
+        _ships("1-methyl-2-[(E)-2-(thiophen-2-yl)ethen-1-yl]-1,4,5,6-tetrahydropyrimidine"),
         marks=_GATE,
     ),
     (
