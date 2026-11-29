@@ -295,3 +295,25 @@ def assembly_component_enclosure_check(mol, name):
         return SpellingFailure('P-28.2.1', "'bi' before 'cyclo' without parentheses reads as a von "
                                            "Baeyer prefix: ..." + normalise(name)[max(0, m.start() - 8):m.end() + 10])
     return None
+
+
+#: a simple substituent prefix qualified by a locant and joined bare to the next part of the name: 'pyridin-2-ylamino',
+#: 'N-propan-2-ylbenzohydrazide', 'cyclopenta-2,4-dien-1-ylidenemethanone'. Not: an ester or salt word (a space
+#: follows), a composite free valence ('naphthalen-3-yl-1(2H)-ylidene', a locant follows), '-ylium', '-ylene', '-ylidyne'
+#: (nor a radical '-ylo' prefix, '3-(1-yloethyl)cyclopentyl (PIN)',:40833; '-yloxy', '-yloxolane', '-yloxane' are read)
+_BARE_LOCANTED_YL = re.compile(r"\d'*-(?:yl(?!idene|ium|idyne|ene|o(?!x))|ylidene)(?=[a-z]|-[A-Za-z])")
+
+
+@register('P-16.5.1.3')
+def locanted_simple_prefix_enclosure_check(mol, name):
+    """ (the Blue Book): "Parentheses are placed also around prefixes denoting simple substituent groups
+    qualified by locants"; '(pyridin-2-yl)oxy (preferred prefix)' (:27641), '2-[di(butan-2-yl)amino]butan-2-ol (PIN)'
+    (:28170), '(propan-2-yl)cyanamide (PIN)' (:33535). A locanted '-yl' / '-ylidene' prefix joined bare to the next part
+    of the name is no PIN spelling."""
+    if not name or P10.search(name):
+        return None
+    m = _BARE_LOCANTED_YL.search(name)
+    if not m:
+        return None
+    return SpellingFailure('P-16.5.1.3', f"the locanted prefix ending at {name[max(0, m.start() - 12):m.end()]!r} is "
+                                         "not enclosed in parentheses")
