@@ -69,7 +69,7 @@ def _tiered(smiles):
     # senior parent structure has the maximum number of substituents corresponding to the principal
     # characteristic group (suffix)": the ring with two OH is the parent, the ring with one is in the prefix;
     # the double bond has no configuration in the input, so the name cites none
-    ("COc1ccc(C=Cc2cc(O)cc(O)c2)cc1O", "5-[2-(3-hydroxy-4-methoxyphenyl)ethenyl]benzene-1,3-diol"),
+    ("COc1ccc(C=Cc2cc(O)cc(O)c2)cc1O", "5-[2-(3-hydroxy-4-methoxyphenyl)ethen-1-yl]benzene-1,3-diol"),
 ])
 def test_systematic_pin_replaces_the_trivial_name(smiles, pin):
     from tests.support.rt_assert import name_is_rt_exact

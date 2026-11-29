@@ -97,8 +97,8 @@ def test_the_unlabelled_twin_keeps_its_bare_descriptor():
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("[2H]/C(=C(/[2H])\\c1ccccc1)/c1ccc(N)cc1", "4-[(E)-2-phenyl(2H2)ethenyl]aniline"),
-    ("[2H]/C(=C(/[2H])\\c1ccccc1)/c1ccc(N(C)C)cc1", "N,N-dimethyl-4-[(E)-2-phenyl(2H2)ethenyl]aniline"),
+    ("[2H]/C(=C(/[2H])\\c1ccccc1)/c1ccc(N)cc1", "4-[(E)-2-phenyl(2H2)ethen-1-yl]aniline"),
+    ("[2H]/C(=C(/[2H])\\c1ccccc1)/c1ccc(N(C)C)cc1", "N,N-dimethyl-4-[(E)-2-phenyl(2H2)ethen-1-yl]aniline"),
 ])
 def test_a_chain_with_one_double_bond_keeps_its_bare_descriptor_when_labelled(smiles, name):
     # nothing else in an ethenyl chain for a bare '(E)' to be read onto: unchanged

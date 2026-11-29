@@ -64,7 +64,7 @@ CASES = [
     # -- the anion of a diazene
     ("CN=[N-]", "2-methyldiazen-1-ide", "P-72.2.2.1"),
     ("c1ccccc1N=[N-]", "2-phenyldiazen-1-ide", "P-72.2.2.1"),
-    ("C=C(c1ccccc1)NN=[N-]", "2-[(1-phenylethenyl)amino]diazen-1-ide", "P-72.2.2.1"),
+    ("C=C(c1ccccc1)NN=[N-]", "2-[(1-phenylethen-1-yl)amino]diazen-1-ide", "P-72.2.2.1"),
     ("COC1=CC=C(C=C1)NC(=S)C(=C=[N-])C(=O)OC2CCCCC2",
      "2-[(cyclohexyloxy)carbonyl]-2-{[(4-methoxyphenyl)amino](sulfanylidene)methyl}ethen-1-iminide",
      "P-72.2.2.2.3"),

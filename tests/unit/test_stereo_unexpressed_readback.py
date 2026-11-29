@@ -59,9 +59,9 @@ UNSTATED = [
     ("C[N+](C)=C/C=C/C=C/N1CCCC1",
      "1-[5-(dimethylamino)penta-2,4-dien-1-ylidene]pyrrolidin-1-ium"),
     ("CC\\1(C2=CC=CC=C2N(/C1=C/C=[N+]3CCCC3)C)C",
-     "1,3,3-trimethyl-2-[2-(pyrrolidin-1-yl)ethenyl]-3H-indol-1-ium"),
+     "1,3,3-trimethyl-2-[2-(pyrrolidin-1-yl)ethen-1-yl]-3H-indol-1-ium"),
     ("CC\\1(C2=CC=CC=C2N(/C1=C/C=[N+]3CCOCC3)CCOC4=CC=CC=C4)C",
-     "3,3-dimethyl-2-[2-(morpholin-4-yl)ethenyl]-1-(2-phenoxyethyl)-3H-indol-1-ium"),
+     "3,3-dimethyl-2-[2-(morpholin-4-yl)ethen-1-yl]-1-(2-phenoxyethyl)-3H-indol-1-ium"),
     ("CCC(=O)N/C(=[NH+]\\C1=NC(=CC(=N1)C)C)/NC2=CC=C(C=C2)OCC",
      "N-(4,6-dimethylpyrimidin-2-yl)-N'-(4-ethoxyphenyl)-N''-propanoylguanidinium"),
 ]
