@@ -37,3 +37,14 @@ def test_a_bare_locanted_prefix_is_flagged(name):
 ])
 def test_other_names_pass(name):
     assert locanted_simple_prefix_enclosure_check(None, name) is None, name
+
+
+@pytest.mark.parametrize("smiles,name", [
+    ("C=CCN(CC=C)CP", "N-(phosphanylmethyl)-N-(prop-2-en-1-yl)prop-2-en-1-amine"),     # a compound N-prefix enclosed
+    ("CC(C)NCCCOC1=CC=CC=C1", "3-phenoxy-N-(propan-2-yl)propan-1-amine"),
+    ("OC(=O)CNc1nccs1", "[(1,3-thiazol-2-yl)amino]acetic acid"),
+    ("CCC(C)P(=O)([O-])[O-]", "(butan-2-yl)phosphonate"),                                 # the phosphonate stem
+])
+def test_the_producers_enclose_the_prefix(smiles, name):
+    from tests.support.pin_tiers import name_breadth
+    assert name_breadth(smiles)["name"] == name

@@ -11583,7 +11583,8 @@ def _name_n_attached_substituent_fallback(
                     ring_prefix = _get_ring_sub_name(
                         mol, tuple(ring), attachment_point=ring_attach)
                     if ring_prefix:
-                        return f"({ring_prefix}amino)"
+                        # (:7270): a locanted ring prefix is enclosed ('[(1,3-thiazol-2-yl)amino]')
+                        return _assemble_decorated_amino_prefix([(ring_prefix, False)])
         # --- End a phase-01 direct ring identification ---
 
         # Non-phenyl ring: try recursive naming (piperidinyl, cyclohexyl, etc.)

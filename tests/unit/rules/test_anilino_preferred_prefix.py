@@ -520,14 +520,14 @@ class TestFusedRingNAryLSite:
         broader "any ring atom" version refused this case, trading a structurally
         correct name for an abstention."""
         got = self._identify("c1ccc2cc(Nc3ccc4ccccc4n3)ccc2c1")
-        assert got == "naphthalen-2-ylamino", got
+        assert got == "(naphthalen-2-yl)amino", got        # the locanted prefix is enclosed,:7270)
         assert got != "decylamino", (
             "a fused naphthalenyl ring was named by its carbon count"
         )
 
     def test_a_genuine_alkyl_branch_still_resolves(self):
         """The carbon-count fail-closed must not swallow real alkyls."""
-        assert self._identify("CC(C)Nc1ccc2ccccc2n1") == "propan-2-ylamino"
+        assert self._identify("CC(C)Nc1ccc2ccccc2n1") == "(propan-2-yl)amino"
 
 
 class TestSubstituentEnumeratorEnclosureContract:

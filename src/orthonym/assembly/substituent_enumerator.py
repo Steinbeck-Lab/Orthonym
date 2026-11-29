@@ -5976,7 +5976,7 @@ def _name_amino_branch(mol, frag_atoms, attach_idx, parent_atoms):
             # was named (ethylamino)iminoacetic acid -- a different molecule.
             _fv = carbon_free_valence_prefix(mol, visited, branches[0])
             if _fv.prefix is not None:
-                return f"{_fv.prefix}amino"
+                from .naming_utils import enclose_if_compound as _eic; return f"{_eic(_fv.prefix)}amino"  # noqa: E702
             if _fv.must_fail_closed:
                 return None
             # NEVER get_alkyl_name(carbon_count) here. A COUNT named butyl,

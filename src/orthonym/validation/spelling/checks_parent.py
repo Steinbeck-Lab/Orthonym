@@ -575,3 +575,37 @@ def hydrazine_parent_check(mol, name):
                                            "diazene is the parent hydride (N precedes C and O, "
                                            "P-68.3.1.3.2.1)")
     return None
+
+
+#: an imidic acid group cited as a '(1-hydroxy...-ylidene)amino' or '(sulfanyl...ylidene)amino' prefix
+#: the suffixes that rank at or above a carboximidic acid (:18172): carboxylic acids (retained 'acetic', 'formic',
+#: 'oxalic'), their peroxy and chalcogen forms, and the carboximidic acids; sulfonic, sulfonimidic, hydrazonic,
+#: carbamic, carbonimidic and the other acids rank after them
+_CARBOXYLIC_OR_IMIDIC_SUFFIX = re.compile(
+    r"(?:oic|carboxylic|thioic|peroxoic|acetic|formic|oxalic|"
+    r"(?<!sulfon)(?<!sulfin)(?<!selenon)(?<!selenin)(?<!telluron)(?<!tellurin)(?<!phosphon)(?<!phosphin)(?<!carbon)"
+    r"(?<!carbam)imid(?:o[a-z]*)?ic) acid\s*$")
+_IMIDIC_PREFIX = re.compile(r"(?:hydroxy|sulfanyl)[A-Za-z0-9,\-\[\]{}()]*?ylidene[)\]}]?amino")
+
+
+@register('P-41')
+def adduct_imidic_acid_prefix_check(mol, name):
+    """A name, or a part of an adduct name ('A—B (1/1)'), that cites an imidic acid group as a '(1-hydroxy...-
+    ylidene)amino' prefix on a parent whose suffix ranks after a carboximidic acid is no PIN,
+    the Blue Book: 'carboxylic... each followed in turn by the corresponding peroxy, imidic, and hydrazonic
+    acids'). ``principal_class_check`` gives all acids one rank and does not read adduct names."""
+    if not name or P10.search(name):
+        return None
+    if not mol.HasSubstructMatch(_IMIDIC_ACID):
+        return None
+    nitro = {i for m in mol.GetSubstructMatches(_NITRO) for i in (m[0], m[2])}
+    if any(a.GetFormalCharge() and a.GetIdx() not in nitro for a in mol.GetAtoms()):
+        return None                     # an ion is senior to the acids ('[(1-sulfanylethylidene)amino] sulfate')
+    # each part is read on its own: a part that cites the imidic group as a prefix is a PIN only when its suffix is a
+    # carboxylic acid (senior to a carboximidic acid,:18172 'carboxylic... each followed in turn by the corresponding
+    # peroxy, imidic, and hydrazonic acids') or an imidic acid of its own (a second imidic group off its chain)
+    parts = re.sub(r"\s*\(\d+(?:/\d+)+\)$", "", name.strip()).split("\u2014")
+    if not any(_IMIDIC_PREFIX.search(part) and not _CARBOXYLIC_OR_IMIDIC_SUFFIX.search(part) for part in parts):
+        return None
+    return SpellingFailure('P-41', "an imidic acid group of a component is cited as a prefix; it is cited as the "
+                                   "suffix")

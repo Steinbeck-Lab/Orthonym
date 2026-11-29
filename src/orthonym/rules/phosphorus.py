@@ -1504,6 +1504,9 @@ def name_phosphate_ester_anion(mol, phosphorus_idx: int) -> Optional[str]:
             c_tokens.append(tok)
             accounted |= frag
         stem_prefix = _assemble_p_owner_text(c_tokens)
+        if len(c_tokens) == 1:          # as for the acid above: '(naphthalen-2-yl)phosphonate (PIN)' (:44383)
+            from ..assembly.naming_utils import enclose_if_compound
+            stem_prefix = enclose_if_compound(c_tokens[0])
 
     if accounted != set(range(mol.GetNumAtoms())):
         return None

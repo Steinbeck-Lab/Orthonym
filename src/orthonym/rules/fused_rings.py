@@ -3554,8 +3554,8 @@ def _identify_fused_substituent(
                             mol.GetAtomWithIdx(i).IsInRing() for i in alkyl_atoms):
                         return None
                     if alkyl_name:
-                        return {
-                            'name': f'{alkyl_name}amino',
+                        from ..assembly.naming_utils import enclose_if_compound as _eic; return {  # noqa: E702
+                            'name': f'{_eic(alkyl_name)}amino',
                             'type': 'functional',
                             'atoms': [start_idx] + alkyl_atoms
                         }

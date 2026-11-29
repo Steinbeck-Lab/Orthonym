@@ -3409,7 +3409,7 @@ def _wrap_n_substituent(name: str) -> str:
     # square bracket (e.g. an N-[(biphenylyl)methyl] arm) -- a phase (B).
     if any(mark in name for mark in '(['):
         return apply_enclosing_marks(name, -1)
-    return name
+    return name if re.match(r"(?:di|tri|tetra|bis|tris|tetrakis)\(", name) or ((m := re.match(r"(?:di|tri|tetra)(?=[a-z])", name)) and enclose_if_compound(name[m.end():]) == name[m.end():]) else enclose_if_compound(name)  # noqa: E501 -- a multiplied simple prefix ('dimethyl') stays bare;:7270,:7232
 
 
 def _is_fully_enclosed(name: str) -> bool:
