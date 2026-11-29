@@ -404,19 +404,25 @@ PIN_ROWS_J = [
     ("[H]/N=C\\c1ccccc1", "(1Z)-1-phenylmethanimine"),
     ("C(=NC1CCCCC1)c1ccccc1", "N-cyclohexyl-1-phenylmethanimine"),      #:50452
     ("c1ccccc1N=Cc1ccccc1", "N,1-diphenylmethanimine"),                 #:26524
-    ("CN=Cc1ccccc1", "N-methyl(phenyl)methanimine"),                    #:36580,:47666
-    ("CC(C)CN=Cc1ccccc1", "N-(2-methylpropyl)(phenyl)methanimine"),
     ("CC(=NC)c1ccccc1", "N-methyl-1-phenylethan-1-imine"),              # order
     ("CN=CC(C)C", "N,2-dimethylpropan-1-imine"),
     ("N[C@@H](Cl)Br", "(1S)-1-bromo-1-chloromethanamine"),
 ]
 CONTROL_ROWS_J = [("CN(C)CCl", "chloro-N,N-dimethylmethanamine"),     #:36580
-                  ("CN=CCl", "chloro-N-methylmethanimine"),
                   ("O[C@H](Cl)Br", "(R)-bromo(chloro)methanol"),
                   ("CCN=CC", "N-ethylethanimine")]
 NOT_PIN_ROWS_J = [("[H]/N=C/c1ccccc1", "(E)-phenylmethanimine"),
                   ("C(=NC1CCCCC1)c1ccccc1", "phenyl-N-cyclohexylmethanimine"),
-                  ("CN=Cc1ccccc1", "phenyl-N-methylmethanimine")]
+                  ("CN=Cc1ccccc1", "phenyl-N-methylmethanimine"),
+                  # moved from PIN_ROWS_J / CONTROL_ROWS_J (MLI 2026-11-29, changed asserted values): with an N locant
+                  # cited, the carbon prefix takes its locant 1 -- (:2869), no licence applies;
+                  # 'N,1-bis(4-chlorophenyl)methanimine (PIN)' (:26524), '1-methylphosphanimine (PIN)' (:26574),
+                  # '(1E)-1-[...]-N-[...]methanimine (PIN)' (:50452); ':36580' (aci-nitro section) is a book slip. The
+                  # locanted names read back to these structures (OPSIN); a mutation test (label check off) fails these
+                  # rows. 'N-cyclohexyl-1-phenylmethanimine' above already cites the 1.
+                  ("CN=Cc1ccccc1", "N-methyl(phenyl)methanimine"),
+                  ("CC(C)CN=Cc1ccccc1", "N-(2-methylpropyl)(phenyl)methanimine"),
+                  ("CN=CCl", "chloro-N-methylmethanimine")]
 
 
 @pytest.mark.parametrize("smiles,pin", PIN_ROWS_J + CONTROL_ROWS_J)
