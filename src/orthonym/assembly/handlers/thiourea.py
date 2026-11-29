@@ -28,13 +28,15 @@ def _thiourea_principal_rank(features: Any) -> Optional[str]:
     perceived principal group (``urea_is_senior_to``), else None.
 
     Mirrors ``handlers.urea._urea_principal_rank``: thiourea ranks as an
-    amide of carbonic acid (P-41 class 11, P-66.1.6.1.3), junior to urea
-    (=O > =S), acids, esters, acid halides, and 7a amides, and senior to
-    hydrazides, cyclic imides, nitriles, aldehydes, ketones, alcohols,
-    thiols, amines, and imines.
+    amide of carbonic acid (class 11), junior to urea (=O > =S), acids,
+    esters, acid halides, and 7a amides, and senior to hydrazides, cyclic
+    imides, nitriles, aldehydes, ketones, alcohols, thiols, amines, and
+    imines. Anions and cations rank above amides, so a charged species gets
+    None, also while ``route_charged`` names its neutral skeleton.
     """
     from rdkit import Chem
 
+    from ...rules.charged_router import _route_reentry
     from .urea import acyclic_imide_present, urea_is_senior_to
 
     fg = getattr(features, 'functional_groups', None) or {}
@@ -44,6 +46,9 @@ def _thiourea_principal_rank(features: Any) -> Optional[str]:
     if not matches or principal is None or mol is None:
         return None
     if fg.get('urea') or fg.get('nitrooxy') or fg.get('nitrite'):
+        return None
+    if (getattr(_route_reentry, 'depth', 0)
+            or getattr(features, 'species_type', 'neutral') in ('ion', 'zwitterion', 'salt')):
         return None
     if not urea_is_senior_to(principal):
         return None

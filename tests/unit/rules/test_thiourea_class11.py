@@ -1,13 +1,16 @@
 """Thiourea ranks in class 11 (amides of carbonic acid), senior to hydrazides through imines.
 
-IUPAC 2013 P-41 (Table 4.1) places amides at class 11, senior to hydrazides (12),
+The seniority order of classes places amides at class 11, senior to hydrazides (12),
 imides (13), nitriles (14), aldehydes (15), ketones (16), alcohols and thiols (17),
-amines (19), and imines (20). Under P-66.1.6.1.3, thiourea is named as a chalcogen
-analogue of urea with N,N' letter locants.
+amines (19), and imines (20). Thiourea is named as a chalcogen analogue of urea with
+N,N' letter locants.
+
+Anions and cations rank above amides, so a charged species keeps the charged group as
+its principal characteristic group and the thiourea stays a prefix.
 
 Retained aldehyde names (benzaldehyde, acetaldehyde, formaldehyde) are also
-recognized by ``principal_class_check`` under P-41 so senior classes cannot pass
-as prefixes on a retained aldehyde parent.
+recognized by ``principal_class_check`` so senior classes cannot pass as prefixes on
+a retained aldehyde parent.
 """
 import pytest
 from rdkit import Chem
@@ -41,9 +44,15 @@ CONTROL_ROWS = [
     ("NC(=O)CCNC(=S)N", "3-(carbamothioylamino)propanamide"),
 ]
 
+CHARGED_ROWS = [
+    ("NC(=S)NCC[O-].[Na+]", "sodium 2-(carbamothioylamino)ethoxide"),
+    ("NC(=S)NCC[NH3+].[Cl-]", "2-(carbamothioylamino)ethan-1-aminium chloride"),
+    ("NC(=S)NCC[S-].[K+]", "potassium 2-(carbamothioylamino)ethane-1-thiolate"),
+]
+
 
 @pytest.mark.opsin_gate
-@pytest.mark.parametrize("smiles,pin", PIN_ROWS + CONTROL_ROWS)
+@pytest.mark.parametrize("smiles,pin", PIN_ROWS + CONTROL_ROWS + CHARGED_ROWS)
 def test_thiourea_class11_pin(smiles, pin):
     assert_pin_at_both_tiers(smiles, pin)
 
