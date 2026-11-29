@@ -35,3 +35,26 @@ def test_a_hantzsch_widman_diazole_name_is_flagged(smiles, name):
 ])
 def test_other_names_pass(smiles, name):
     assert retained_diazole_check(Chem.MolFromSmiles(smiles), name) is None, name
+
+
+@pytest.mark.parametrize("smiles,name", [
+    ("CCCC[Sn](CCCC)(CCCC)c1cnc(Cl)nc1", "2-chloro-5-(tributylstannyl)-1,3-diazine"),      # pyrimidine
+    ("CCCC[Sn](CCCC)(CCCC)c1nc(Cl)cnc1Cl", "3,5-dichloro-2-(tributylstannyl)-1,4-diazine"), # pyrazine
+    ("CCCC[Ge](CCCC)(CCCC)N1C(=O)CCC1=O", "1-(tributylgermyl)azolidine-2,5-dione"),        # pyrrolidine
+    ("C1CNCCN1", "1,4-diazinane"),                                                          # piperazine
+    ("C1COCCN1", "1,4-oxazinane"),                                                          # morpholine
+    ("C1CCNCC1", "azinane"),                                                                # piperidine
+])
+def test_another_retained_ring_in_hantzsch_widman_form_is_flagged(smiles, name):
+    assert retained_diazole_check(Chem.MolFromSmiles(smiles), name) is not None, name
+
+
+@pytest.mark.parametrize("smiles,name", [
+    ("O=C1NC(=O)CC(=O)N1", "1,3-diazinane-2,4,6-trione"),                                   # no retained name
+    ("C1CCNNC1", "1,2-diazinane"),
+    ("C1COCN1", "1,3-oxazolidine"),
+    ("c1ncncn1", "1,3,5-triazine"),
+    ("C1CNCCO1", "morpholine"),
+])
+def test_retained_and_unretained_names_pass(smiles, name):
+    assert retained_diazole_check(Chem.MolFromSmiles(smiles), name) is None, name
