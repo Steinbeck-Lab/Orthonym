@@ -21,10 +21,21 @@ from .models import P10
 _HW_DIAZOLE = re.compile(r"(?:(?<![a-z\]])(?:\d+[aH]*-)?1,[23]-|\[1,[23]\])diazol(?:e|idin|in|-|yl|ium|ate|id|a)")
 
 
+#: the other retained heteromonocycles of Table 2.2 whose names are PINs, in their Hantzsch-Widman form: pyridazine,
+#: pyrimidine and pyrazine ('1,2-/1,3-/1,4-diazine'), piperazine ('1,4-diazinane'), pyrrolidine ('azolidine'), piperidine
+#: ('azinane'), morpholine and thiomorpholine ('1,4-oxazinane', '1,4-thiazinane'): 'pyrrolidine (PIN)', 'morpholine
+#: (PIN)', 'thiomorpholine (S instead of O) (PIN)', 'piperidine (PIN)' (the Blue Book-8200). '1,2-diazinane' and
+#: '1,3-diazinane' have no retained name and are not read.
+_HW_OTHER = re.compile(r"(?:(?<![a-z\]])(?:\d+[aH]*-)?1,[234]-diazin(?!an)"
+                       r"|(?<![a-z\]])1,4-diazinan"
+                       r"|(?<![a-z\]])1,4-(?:ox|thi|selen|tellur)azinan"
+                       r"|(?<![a-z\]\[,\d])(?<!\d-)az(?:olidin|inan))")
+
+
 @register('P-22.2.1')
 def retained_diazole_check(mol, name):
     """A failure when ``name`` names a pyrazole or imidazole ring by its Hantzsch-Widman name."""
-    if not name or P10.search(name) or not _HW_DIAZOLE.search(name):
+    if not name or P10.search(name) or not (_HW_DIAZOLE.search(name) or _HW_OTHER.search(name)):
         return None
-    return SpellingFailure('P-22.2.1', "the ring has a retained name (pyrazole, imidazole, pyrazolidine, "
-                                       "imidazolidine), which the PIN uses with its indicated hydrogen")
+    return SpellingFailure('P-22.2.1', "the ring has a retained name (pyrazole, imidazole, pyrimidine, pyrazine, "
+                                       "pyrrolidine, piperidine, piperazine, morpholine, ...), which the PIN uses")
