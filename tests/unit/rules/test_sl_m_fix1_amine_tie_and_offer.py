@@ -147,9 +147,23 @@ def test_the_best_effort_tier_ships_a_name_that_breaks_no_spelling_rule(smiles, 
     assert row["spelling_failures"] == []
 
 
-@pytest.mark.parametrize("smiles, rule", OFFERED)
+@pytest.mark.parametrize("smiles, rule", OFFERED[2:])
 def test_the_pin_tier_is_not_touched(smiles, rule):
     assert Orthonym().name_tiered(smiles)["tier"] == "abstain"
+
+
+#: changed asserted values (YBR 2026-11-29): the PIN tier declined these two only because the producer wrote the
+#: N-prefix bare ('N-2-methoxyethyl...'); with the locanted/compound prefix enclosed, the Blue Book;
+#: 'N-(propan-2-yl)acetamide (PIN)',:32784) the chain-parent amine is the PIN longer chain; order). The
+#: names read back to the structures (OPSIN, pin_verified) and pass every spelling check; a mutation test (the
+#: enclosure in naming_utils._wrap_n_substituent reverted) brings back the decline.
+@pytest.mark.parametrize("smiles, pin", [
+    ("COCCNCC=CC1=CC=C(O1)Cl", "3-(5-chlorofuran-2-yl)-N-(2-methoxyethyl)prop-2-en-1-amine"),
+    ("COCCNCC=Cc1ccccc1", "N-(2-methoxyethyl)-3-phenylprop-2-en-1-amine"),
+])
+def test_the_pin_tier_names_the_enclosed_amine(smiles, pin):
+    row = Orthonym().name_tiered(smiles)
+    assert (row["name"], row["tier"]) == (pin, "pin_verified"), row
 
 
 def test_without_a_clean_junior_name_the_row_stays_and_lists_what_it_breaks(monkeypatch):
