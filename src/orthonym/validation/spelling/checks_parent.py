@@ -289,6 +289,9 @@ def n_aryl_parent_check(mol, name):
 _NOT_CARBONIC = '!$(C(=[O,S])(-[#7,#8,#16])-[#7,#8,#16])'
 _CLASS_SMARTS = [
     (6, 'acid', '[CX3](=[O,S])[OX2H1,SX2H1]'),
+    # (:18172) "7a 'Suffix' acids... each followed in turn by the corresponding peroxy, imidic, and
+    # hydrazonic acids": an acyclic C(=N)-OH / -SH is an imidic (hydrazonic) acid ('propanimidic acid (PIN)',:17574)
+    (6, 'acid', '[CX3;!R](=[NX2])[OX2H1,SX2H1,SeX2H1,TeX2H1]'),
     (6, 'acid', '[SX4](=O)(=O)[OX2H1]'),
     (6, 'acid', '[SX3](=O)[OX2H1]'),
     (6, 'acid', '[PX4](=O)([OX2H1])'),
@@ -341,6 +344,7 @@ _CLASS_SMARTS = [
     (19, 'imine', '[CX3;!R]=[NX2;!R][H,#6]'),
 ]
 _CLASS_PAT = [(r, c, Chem.MolFromSmarts(s)) for r, c, s in _CLASS_SMARTS]
+_IMIDIC_ACID = Chem.MolFromSmarts('[CX3;!R](=[NX2])[OX2H1,SX2H1,SeX2H1,TeX2H1]')
 _NITRO = Chem.MolFromSmarts('[N+](=O)[O-]')
 _NAME_CLASS = [
     (re.compile(r"(?:oic|carboxylic|sulfonic|sulfinic|phosphonic|carbothioic|carbodithioic|ic) acid$"), 6, 'acid'),
@@ -374,6 +378,11 @@ def principal_class_check(mol, name):
         return None
     cls = next(((rank, c) for rx, rank, c in _NAME_CLASS if rx.search(n)), None)
     if cls is None:
+        # a name with no suffix the table reads ('...hydrazine', '...benzene') beside an imidic acid group: the acid is
+        # cited as a suffix in a PIN,:18172), so the name is none
+        if mol.HasSubstructMatch(_IMIDIC_ACID):
+            return SpellingFailure('P-41', "name cites no suffix; the structure has an imidic acid group, cited as "
+                                           "the suffix")
         return None
     senior = None
     for rank, c, pat in _CLASS_PAT:
