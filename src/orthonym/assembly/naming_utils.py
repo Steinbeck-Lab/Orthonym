@@ -1892,7 +1892,7 @@ def is_complex_substituent(name: str) -> bool:
     # prefix and takes enclosing marks, the Blue Book):
     # '(phenyldiazenyl)', 'N'-[1-(tert-butyldiazenyl)cyclohexyl]' -- never
     # '1-tert-butyldiazenylcyclohexyl'. The bare 'diazenyl' / 'hydrazinyl' stay simple.
-    if (name_lower.endswith(('yldiazenyl', 'ylhydrazinyl'))
+    if (name_lower.endswith(('yldiazenyl', 'ylhydrazinyl', 'ylethynyl', 'ylethenyl'))   # '(phenylethynyl)' likewise
             and name_lower not in ('diazenyl', 'hydrazinyl')):
         return True
     # Acylamino compound substituents: "ethanoylamino", "propanoylamino" etc.

@@ -118,7 +118,7 @@ BELOW_PIN = [
      "(4R,4aS,6S,7S,7aR,12bS)-N-(prop-2-en-1-yl)-9-(benzyloxy)-3-(cyclopropylmethyl)-4a,7-"
      f"dihydroxy-2,3,4,4a,5,6,7,7a-octahydro-1H-{_P}-6-carboxamide"),
     ("CC(C)NC(=O)C1=C([C@H]2[C@@]34CCN([C@@H]([C@@]3(C1)O)CC5=C4C(=C(C=C5)O)O2)CC6CC6)C#CC7=CC=CC=C7",
-     "(4R,4aS,7aS,12bS)-N-(propan-2-yl)-3-(cyclopropylmethyl)-4a,9-dihydroxy-7-(2-phenylethynyl)-"
+     "(4R,4aS,7aS,12bS)-N-(propan-2-yl)-3-(cyclopropylmethyl)-4a,9-dihydroxy-7-(phenylethynyl)-"
      f"2,3,4,4a,5,7a-hexahydro-1H-{_P}-6-carboxamide"),
     ("COC1=C2C3=C(CC4C56C3(CCN4CC7CC7)C(O2)C(CC5)(C(O6)C(=O)NC8=CC=CC=C8)O)C=C1",
      "N-phenyl-3-(cyclopropylmethyl)-7-hydroxy-9-methoxy-1,2,3,4,5,6,7,7a-octahydro-4a,7-"

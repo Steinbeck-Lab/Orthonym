@@ -49,3 +49,27 @@ def test_the_producer_cites_the_free_valence_locant(smiles, name):
     from orthonym.cli import _tiered_namer
     row = _tiered_namer("pin", "best-effort").name_tiered(smiles)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
+
+
+@pytest.mark.parametrize("name", [
+    "3-(2-phenylethynyl)benzaldehyde",
+    "diethyl [2-(pyridin-3-yl)ethynyl]phosphonate",
+    "(1S,2S,5S,6R)-1-[(R)-oxiranylethynyl]-7-oxabicyclo[4.1.0]hept-3-ene-2,5-diol",   # a descriptor without its locant
+])
+def test_a_locanted_ethynyl_is_flagged(name):
+    """An ethynyl group has no isomer, so it cites no locant: 'chlorodiazenyl (preferred prefix)', 'ethylidenehydrazinyl
+    (preferred prefix) (not 2-ethylidenehydrazin-1-yl)', the Blue Book-2988)."""
+    assert check(None, name) is not None
+
+
+@pytest.mark.parametrize("smiles,name", [
+    ("O=Cc1cccc(C#Cc2ccccc2)c1", "3-(phenylethynyl)benzaldehyde"),
+    ("CCOP(=O)(C#Cc1cccnc1)OCC", "diethyl [(pyridin-3-yl)ethynyl]phosphonate"),
+    ("C[Si](C)(C)C#Cc1ccccc1", "trimethyl(phenylethynyl)silane"),
+    # a compound prefix is enclosed,:7232) also when no locant forces it
+    ("O=Cc1cccc(C#CC2CO2)c1", "3-(oxiranylethynyl)benzaldehyde"),
+])
+def test_the_producer_writes_ethynyl_without_a_locant(smiles, name):
+    from orthonym.cli import _tiered_namer
+    row = _tiered_namer("pin", "best-effort").name_tiered(smiles)
+    assert (row["name"], row["tier"]) == (name, "pin_verified"), row
