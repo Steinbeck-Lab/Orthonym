@@ -105,6 +105,7 @@ BUILTIN_CHECK_MODULES = (
     "orthonym.validation.spelling.checks_retained_diazole",
     "orthonym.validation.spelling.checks_fusion_azole_component",
     "orthonym.validation.spelling.checks_fusion_senior_parent",
+    "orthonym.validation.spelling.checks_fusion_lowest_letter",
 )
 
 _loaded = False
