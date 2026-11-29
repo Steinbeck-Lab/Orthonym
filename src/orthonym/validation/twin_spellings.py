@@ -229,6 +229,30 @@ def _assembly_diyl_enclosed(name: str) -> str:
 _ACID_LOCANT = re.compile(r"(?<=ic) (?:O|S|Se|Te)(?:,(?:O|S|Se|Te))*-acid\b")
 
 
+def _oxamide_n_locants(name: str) -> str:
+    """'N1,N2-bis(cyanomethyl)oxamide (PIN)', the Blue Book; the N1/N2 locants of a diamide,
+     :32774) -> 'N,N'-bis(cyanomethyl)oxamide', the spelling OPSIN 2.9.0 reads (it finds no N2 on oxamide).
+    Only the locants of the part whose parent is 'oxamide', outside every enclosing mark, are rewritten."""
+    parts = name.split("\u2014")
+    for k, part in enumerate(parts):
+        if not re.search(r"(?<!carb)(?<!thio)(?<!seleno)(?<!telluro)oxamide(?:\s+\(\d+(?:/\d+)+\))?$", part):
+            continue
+        out, depth, i = [], 0, 0
+        while i < len(part):
+            ch = part[i]
+            depth += ch in "([{"
+            depth -= ch in ")]}"
+            m = re.match(r"N([12])(?=[,-])", part[i:]) if depth == 0 and (i == 0 or part[i - 1] in ",-") else None
+            if m:
+                out.append("N" if m.group(1) == "1" else "N'")
+                i += 2
+                continue
+            out.append(ch)
+            i += 1
+        parts[k] = "".join(out)
+    return "\u2014".join(parts)
+
+
 def _acid_locant(name: str) -> str:
     return _ACID_LOCANT.sub(" acid", name) if re.search(r"carb(?:am|on)\w*ic (?:O|S|Se|Te)", name) else name
 
@@ -248,6 +272,7 @@ TWIN_RULES: Tuple[Tuple[str, Callable[[str], str]], ...] = (
     ("preselected_cage", preselected_cage_twin),
     ("chalcocarbonic_acid_locant", _acid_locant),
     ("axial_locant", axial_locant_twin),
+    ("oxamide_n_locants", _oxamide_n_locants),
 )
 
 

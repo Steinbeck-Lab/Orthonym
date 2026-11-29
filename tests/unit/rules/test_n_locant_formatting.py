@@ -24,8 +24,9 @@ class TestP1532221Primes:
 
 class TestP1532222SuperscriptArabic:
     def test_n1_n2_dimethylethanediamide(self):
-        # Two characteristic groups -> N + parent-attachment numeral.
-        assert _name("CNC(=O)C(=O)NC") == "N1,N2-dimethylethanediamide"
+        # Two characteristic groups -> N + parent-attachment numeral; the parent is the retained 'oxamide'
+        # ('N1,N2-bis(cyanomethyl)oxamide (PIN)',, the Blue Book), read through its twin
+        assert _name("CNC(=O)C(=O)NC") == "N1,N2-dimethyloxamide"
 
     def test_n1_before_n2(self):
         name = _name("CNC(=O)C(=O)NC")
