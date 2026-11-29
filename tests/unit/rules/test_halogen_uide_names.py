@@ -120,8 +120,8 @@ ONIUM_ROWS = [
     # best-effort kept the name of these and lowered its label (pin_verified at the default tier): the general
     # engine named the cation capped with a stand-in -OH, '(hydroxyethynyl)(phenyl)iodanium', and its
     # string won; the stand-in is no ligand of the cation
-    ("CC1=CC=C(C=C1)C#C[I+]C2=CC=CC=C2", "[2-(4-methylphenyl)ethynyl](phenyl)iodanium"),
-    ("C1=CC=C(C=C1)[I+]C#CC2=CSC=C2", "phenyl[2-(thiophen-3-yl)ethynyl]iodanium"),
+    ("CC1=CC=C(C=C1)C#C[I+]C2=CC=CC=C2", "[(4-methylphenyl)ethynyl](phenyl)iodanium"),
+    ("C1=CC=C(C=C1)[I+]C#CC2=CSC=C2", "phenyl[(thiophen-3-yl)ethynyl]iodanium"),
     ("OCC[I+]C", "(2-hydroxyethyl)(methyl)iodanium"),
     # the ring-substituent chokepoint gives '4-(octyloxy)phenyl' for this ligand (the carbons of the second ring
     # counted as a chain); the five-tier chokepoint gives the right prefix, and best-effort abstained

@@ -224,7 +224,7 @@ M03 = [
     ("C1=CC(=C(C=C1Cl)Cl)CNC(=O)CC#N",
      "2-cyano-N-[(2,4-dichlorophenyl)methyl]acetamide"),
     ("CC(=O)Nc1n[nH]c(-c2ccccc2)c1C#Cc1ccccc1",
-     "N-[5-phenyl-4-(2-phenylethynyl)-1H-pyrazol-3-yl]acetamide"),
+     "N-[5-phenyl-4-(phenylethynyl)-1H-pyrazol-3-yl]acetamide"),
     # (d) (:2891), '2-chloroethen-1-yl (preferred prefix)' (:3003)
     ("O=C(O)/C=C/c1ccc(C(=O)O)o1", "5-[(1E)-2-carboxyethen-1-yl]furan-2-carboxylic acid"),
     # (f) (:3301): the gem-dimethyl carrier counts twice -> {2,2,4,6}; (:7446) the

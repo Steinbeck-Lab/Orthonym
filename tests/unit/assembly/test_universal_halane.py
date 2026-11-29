@@ -272,8 +272,8 @@ def test_rung_is_off_for_a_structure_a_nested_name_derives_from_the_input():
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,name", [
-    ("CC1=CC=C(C=C1)C#C[I+]C2=CC=CC=C2", "[2-(4-methylphenyl)ethynyl](phenyl)iodanium"),
-    ("C1=CC=C(C=C1)[I+]C#CC2=CSC=C2", "phenyl[2-(thiophen-3-yl)ethynyl]iodanium"),
+    ("CC1=CC=C(C=C1)C#C[I+]C2=CC=CC=C2", "[(4-methylphenyl)ethynyl](phenyl)iodanium"),
+    ("C1=CC=C(C=C1)[I+]C#CC2=CSC=C2", "phenyl[(thiophen-3-yl)ethynyl]iodanium"),
 ])
 def test_best_effort_keeps_the_pin_label_of_a_name_the_pin_pass_builds(smiles, name):
     row = name_best_effort(smiles)

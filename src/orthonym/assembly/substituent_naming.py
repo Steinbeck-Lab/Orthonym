@@ -309,7 +309,7 @@ def _name_aryl_vinyl_substituent(
 
     # (5) Assemble locant-sorted ring-substituent prefixes + stem.
     from .composer import _format_prefix_groups, alpha_sort_key_rs, format_substituent_prefix
-    prefix = _format_prefix_groups(dict(ring_prefix_groups)) if stem != 'ethenyl' else ''.join(format_substituent_prefix(k, [], len(v)) for k, v in sorted(ring_prefix_groups.items(), key=lambda kv: alpha_sort_key_rs(kv[0])))  # noqa: E501 -- no locant when no isomer exists
+    prefix = _format_prefix_groups(dict(ring_prefix_groups)) if stem not in ('ethenyl', 'ethynyl') else ''.join(format_substituent_prefix(k, [], len(v)) for k, v in sorted(ring_prefix_groups.items(), key=lambda kv: alpha_sort_key_rs(kv[0])))  # noqa: E501 -- no locant when no isomer exists ('chlorodiazenyl (preferred prefix)',:2953): 'phenylethynyl'
     name = f"{prefix}{stem}"
 
     # (6) E/Z descriptor for stereogenic chain double bonds (bond CIP, not atom).
