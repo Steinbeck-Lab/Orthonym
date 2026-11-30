@@ -399,7 +399,7 @@ def acyl_derivation(mol, carbonyl_c: int, acyl_atoms):
                               or mol.GetAtomWithIdx(a).GetFormalCharge() for a in rest):
         return PrefixDerivation(substituted=True, enclosed=True)
     y = roots[0]
-    if _is_carboxy_group(mol, y, rest):
+    if _is_carboxy_group(mol, y, rest) or (len(rest) == 3 and sum(nb.GetIdx() in rest and nb.GetAtomicNum() == 7 and nb.GetTotalNumHs() == 2 for nb in mol.GetAtomWithIdx(y).GetNeighbors()) == 1):  # noqa: E501 -- H2N-CO-CO- 'oxamoyl (preferred prefix)', bare: '2-oxamoylpyridine-3-carboxylic acid (PIN)' (:32966)
         # (the Blue Book) 'HO-CO-CO- oxalo (preferred prefix)', a
         # retained name,:29910): simple and bare, 'oxalooxy (preferred
         # prefix)' (:30544)
