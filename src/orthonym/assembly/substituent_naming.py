@@ -4415,7 +4415,7 @@ _AMIDO_BY_ACYL_CARBONS = {1: 'formamido', 2: 'acetamido'}
 _ACID_TO_AMIDO_RETAINED = {
     'formic acid': 'formamido',
     'acetic acid': 'acetamido',
-    # benzoic acid resolves via the generic '...oic acid' rule -> benzamido
+    'amino(oxo)acetic acid': 'oxamoylamino',   # H2N-CO-CO-NH-: 'oxamoylamino' (preferred prefix),:33071)
 }
 
 
@@ -4480,7 +4480,7 @@ def acid_name_to_amido_prefix(acid_name: str) -> Optional[str]:
         return None
     name = acid_name.strip()
     low = name.lower()
-    retained = _ACID_TO_AMIDO_RETAINED.get(low)
+    from .locant_omission import _ISOTOPIC_SKELETON_ORIGINAL as _ISO; retained = None if low == 'amino(oxo)acetic acid' and _ISO.get() is not None else _ACID_TO_AMIDO_RETAINED.get(low)  # noqa: E702,E501 -- 'oxamoyl' numbers none of its atoms, so a labelled molecule keeps the located form,:44251)
     if retained:
         return retained
     # Functional-replacement / peroxy acids: the plain amido transform would
@@ -4621,7 +4621,7 @@ def fragment_acid_name_verified(acid_name: str, acid_smiles: str) -> bool:
 _ACID_TO_ACYL_RETAINED = {
     'formic acid': 'formyl',
     'acetic acid': 'acetyl',
-    'benzoic acid': 'benzoyl',
+    'benzoic acid': 'benzoyl', 'amino(oxo)acetic acid': 'oxamoyl',   # 'oxamoyl (preferred prefix)' (:17784)
 }
 
 
@@ -4644,7 +4644,7 @@ def acid_name_to_acyl_prefix(acid_name: str) -> Optional[str]:
         return None
     name = acid_name.strip()
     low = name.lower()
-    retained = _ACID_TO_ACYL_RETAINED.get(low)
+    from .locant_omission import _ISOTOPIC_SKELETON_ORIGINAL as _ISO; retained = None if low == 'amino(oxo)acetic acid' and _ISO.get() is not None else _ACID_TO_ACYL_RETAINED.get(low)  # noqa: E702,E501 -- as acid_name_to_amido_prefix: no 'oxamoyl' in a labelled molecule
     if retained:
         return retained
     if is_chalcogen_o_acid(low):  #: '-thioic O-acid' -> '-thioyl'

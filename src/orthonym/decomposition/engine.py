@@ -940,7 +940,7 @@ def _amide_reference_tokens(name: str = "") -> str:
     the molecule to the decomposition producer. Elsewhere the token stays uncounted: the name of an acylurea
     ('N-carbamoylacetamide') cites the carbonyl of the urea as carbamoyl, a count this check never made."""
     from ..rules.pin_vocabulary import at_pin_tier
-    tokens = "carbohydrazide|hydrazide|hydrazid|amino|amido|amide|acetamid|formamid"
+    tokens = "carbohydrazide|hydrazide|hydrazid|amino|amido|amide|acetamid|formamid|oxamoyl"   # 'oxamoyl' (H2N-CO-CO-,:17784) cites one amide
     if name.rstrip().endswith(("carbamate", "carbamothioate", "carbamodithioate")):
         tokens += "|carbamoyl(?!amino|oxy)"
     return tokens + ("|anilino" if at_pin_tier() else "")
