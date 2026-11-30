@@ -23,7 +23,7 @@ pytestmark = pytest.mark.opsin_gate
                  "2-[(2'-2H)-9,9'-spirobi[fluoren]-4-yl]pyridine",
                  id='spirobi_label_on_the_substituent'),
     pytest.param('[2H]C1=C(C2=C(C(=C1)N(C3=C(C(=C(C(=C3[2H])[2H])C4=C(C(=C(C5=C4OC6=C(C(=C(C(=C56)[2H])[2H])[2H])[2H])[2H])[2H])[2H])[2H])[2H])C7=C(C(=C(C8=C7C9=C(C(=C(C(=C9C8(C([2H])([2H])[2H])C([2H])([2H])[2H])[2H])[2H])[2H])[2H])[2H])[2H])[2H])C1=C(C(=C(C(=C1C21C2=C(C(=C(C(=C2C2=C(C(=C(C(=C12)[2H])[2H])[2H])[2H])[2H])[2H])[2H])[2H])[2H])[2H])[2H])[2H])[2H]',
-                 "4-[4-({9,9-di[(2H3)methyl](2H7)-9H-fluoren-4-yl}{(3',4'-2H2)-9,9'-spirobi[(1,2,5,6,7,8-2H6)fluoren]-4-yl}amino)(2H4)phenyl](2H7)dibenzo[b,d]furan",
+                 "4-[4-({9,9-di[(2H3)methyl](2H7)-9H-fluoren-4-yl}[(3',4'-2H2)-9,9'-spirobi[(1,2,5,6,7,8-2H6)fluoren]-4-yl]amino)(2H4)phenyl](2H7)dibenzo[b,d]furan",
                  id='spirobi_cid_176725668'),
     pytest.param('[2H]c1c([2H])c([2H])c2c(c1[2H])-c1c([2H])c([2H])c([2H])c([2H])c1-c1c([2H])c([2H])c(-c3ccc4c(c3)c3ccccc3n4C)c([2H])c1-c1c([2H])c([2H])c([2H])c([2H])c1-2',
                  '9-methyl-3-[(2H15)pentacyclo[18.4.0.0^2,7.0^8,13.0^14,19]tetracosa-1(24),2,4,6,8,10,12,14,16,18,20,22-dodecaen-4-yl]-9H-carbazole',

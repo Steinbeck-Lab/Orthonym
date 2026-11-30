@@ -53,8 +53,15 @@ def name_tiered_with_offer(namer, smiles: str, run) -> dict:
     earlier naming are cleared first, so what the row is offered never depends on what was named before it. A
     molecule a producer named in a lower class than the PIN tier may gets the PIN tier's row when that is a PIN read
     back directly (``pin_first.pin_tier_checked``)."""
+    from .mark_levels import TIERED_NAMING, renested_row
     from .pin_first import pin_tier_checked
-    return pin_tier_checked(namer, smiles, lambda: _name_tiered_with_offer(namer, smiles, run), lambda row: row)
+    token = TIERED_NAMING.set(True)
+    try:
+        row = pin_tier_checked(namer, smiles, lambda: _name_tiered_with_offer(namer, smiles, run), lambda row: row)
+    finally:
+        TIERED_NAMING.reset(token)
+    # a name below the PIN label in the enclosing marks of their nesting levels (assembly/mark_levels.py)
+    return renested_row(row)
 
 
 def _name_tiered_with_offer(namer, smiles: str, run) -> dict:

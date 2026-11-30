@@ -54,7 +54,7 @@ def test_a_name_without_a_label_has_its_locant_map_as_before():
      # the two centres are in the cyclohexyl prefix, the Blue Book); benzene has none
      "1-ethoxy-4-[(4S,6S)-4-propyl(2,2,4,6-2H4)cyclohexyl]benzene"),
     ("[H][C@@]1(C2=C(C3=CC=CC=C3N2)C4(CC4)CN1C(=O)C)[2H]",
-     "(1'S)-1-(spiro[cyclopropane-1,4'-(1-2H1)tryptoline]-2'-yl)ethan-1-one"),
+     "(1'S)-1-[spiro[cyclopropane-1,4'-(1-2H1)tryptoline]-2'-yl]ethan-1-one"),
 ])
 def test_the_stereo_of_a_labelled_molecule_is_composed_on_its_stereo_free_name(smiles, expected):
     """The input names the stereo-free structure at the best-effort tier, and the composed name reads back to

@@ -353,7 +353,7 @@ def test_decorated_ring_on_a_retained_urea_parent(namer, smiles, expected):
     # STRIPS them (and matches only the unlocanted `(S)`/`(R)`), which is why the
     # `(S)-` spelling never tripped the grammar check and `(1S)-` now does. The
     # name is still emitted per / and round-trips exactly.
-    ("C[C@@H](C1CCCCC1)NC#N", "((1S)-1-cyclohexylethyl)cyanamide"),
+    ("C[C@@H](C1CCCCC1)NC#N", "[(1S)-1-cyclohexylethyl]cyanamide"),
     # A ring bonded DIRECTLY to the cyanamide N: enrichment corrupted both of
     # these into abstentions, so they also pin that the handler skips it.
     # (Both round-trip through OPSIN 2.9.0 to the input constitution.)
