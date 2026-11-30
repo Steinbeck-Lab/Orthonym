@@ -22,7 +22,7 @@ from typing import Dict, List, Optional, Tuple
 
 from rdkit import Chem
 
-from ..assembly.naming_utils import get_alkyl_name
+from ..assembly.naming_utils import get_alkyl_name; from ..assembly.perhalo_acyl import unlocanted_perhalo_prefix as _unlocanted_perhalo_prefix  # noqa: E702,E501
 from ..data.chain_names import get_acid_stem, get_chain_prefix
 from ..data.chain_names import get_alkyl_name as _chain_alkyl_name
 from ..data.locant_text import render_locants
@@ -1763,7 +1763,7 @@ def _build_ester_acid_word(
                 except Exception as exc:
                     logger.debug("Ester acid-side prefix discovery failed: %s", exc)
                     acid_prefix_str = ""
-                if not acid_prefix_str and any(
+                if not (acid_prefix_str := _unlocanted_perhalo_prefix(mol, acid_principal_chain, acid_prefix_str)) and any(  # noqa: E501 -- (:3007): 'methyl heptafluorobutanoate'
                         mol.GetAtomWithIdx(a).GetAtomicNum() > 1 for a in non_chain_atoms):
                     # The acid chain carries heavy-atom branches the prefix pipeline
                     # could not name: the bare chain acid would drop them

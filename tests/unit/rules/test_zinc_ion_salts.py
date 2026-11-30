@@ -303,8 +303,10 @@ def test_the_predicate_excludes_ocene_and_eta_hapto_names():
     ("[c-]1ccccc1.[c-]1ccccc1.[Cu+2]", "copper(II) benzenide", True),     # Group 11
     ("[c-]1ccccc1.[c-]1ccccc1.[c-]1ccccc1.[Sc+3]", "scandium tribenzenide", True),     # Group 3
     ("[c-]1ccccc1.[c-]1ccccc1.[c-]1ccccc1.[La+3]", "lanthanum tribenzenide", True),    # a lanthanide
-    ("[Na+].C[CH2-]", "sodium ethan-1-ide", False),                       # Group 1: its own rule
-    ("[Ca+2].[CH3-].[CH3-]", "calcium bis(methanide)", False),            # Group 2
+    # Groups 1 and 2 too:39735 names them with the transition elements; 'lithium methanide (compositional
+    # name...)':40189); changed asserted value 2026-11-30, was False
+    ("[Na+].C[CH2-]", "sodium ethan-1-ide", True),                        # Group 1
+    ("[Ca+2].[CH3-].[CH3-]", "calcium bis(methanide)", True),             # Group 2
     ("[Sn+2].[CH3-].[CH3-]", "tin dimethanide", False),                   # Group 14:
     ("CC[Zn]CC", "diethylzinc", False),                                   # a metal-carbon bond: the other predicate
     ("[C-]#N.[C-]#N.[Zn+2]", "zinc dicyanide", False),                    # cyanide: the anion of an acid

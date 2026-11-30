@@ -140,7 +140,10 @@ BELOW_PIN = [
 ]
 #: the best-effort label of a row whose name is in citation order (systematic_verified for
 #: the others)
-BEST_EFFORT_TIER = {BELOW_PIN[3][0]: "pin_unverified"}
+# changed asserted value 2026-11-30, was "pin_unverified": the amide component alone is systematic_verified (a
+# spelling failure), and an adduct cites the names of its components, the Blue Book), so the methane
+# adduct takes the same tier (rules/adduct_component_pin.py)
+BEST_EFFORT_TIER = {BELOW_PIN[3][0]: "systematic_verified"}
 #: shipped pin_verified at the base (milestone1500); best-effort names it otherwise
 BASE_ROW = "CC(=O)NC1CC2CCCC(C1)N2C(=O)NC3CCCCC3"
 #: assembled names in citation order keep the PIN label (the second: 'cyclopropyl' before

@@ -10,8 +10,11 @@ from .lexer import UnbalancedMarksError
 from .units import MULT_RE, REPL_ELEMENT, STEM_RE, STEMS, parse_name
 
 #: lexical marks of the classes (carbohydrates, nucleosides, stereoparents, amino acids and
-#: peptides, carotenoids, coordination names): the substitutive checks abstain on them
-P10 = re.compile(r"(pyranos|furanos|osyl|uronic|ose\b|osid|glycer|L-|D-|DL-|\bα-|\bβ-|adenosin|guanosin|uridin|cytidin|"
+#: peptides, carotenoids, coordination names): the substitutive checks abstain on them. 'osyl' (a glycosyl group:
+#: 'glucosyl', 'fucosyl', 'glycosyl') is not read after 'ic'/'oc'/'ac', which are the alkyl groups 'icosyl', 'docosyl',
+#: 'tetracosyl'... (a long alkyl ester is no carbohydrate), nor the oxo groups 'iodosyl', 'chlorosyl', 'fluorosyl',
+#: 'bromosyl', 'nitrosyl'; 'psicosyl' is listed on its own, and 'telluronic' is no uronic acid
+P10 = re.compile(r"(pyranos|furanos|psicos|(?<![ioa]c)(?<!iod)(?<!lor)(?<!uor)(?<!rom)(?<!itr)osyl|(?<!ell)uronic|ose\b|osid|glycer|L-|D-|DL-|\bα-|\bβ-|adenosin|guanosin|uridin|cytidin|"
                  r"thymidin|inosin|cholest|androst|pregn|estr|gonan|morphinan|ergolin|abieta|labda|kaura|"
                  r"carotene|retin|prostan|leukotrien|tocopher|alanyl|glycyl|valyl|leucyl|lysyl|prolyl|seryl|"
                  r"threonyl|tyrosyl|phenylalanyl|tryptophyl|cysteinyl|methionyl|histidyl|arginyl|aspartyl|"
