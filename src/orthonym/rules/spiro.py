@@ -274,9 +274,9 @@ def _branched_spiro_walk(
     adj: Dict[int, List[Tuple[int, int]]],
     spiro_atoms: Set[int],
     start_ring: int,
-    start_neighbor: int,
+    start_neighbor: int, flipped: frozenset = frozenset(),
 ) -> Optional[Tuple[List[str], Dict[int, int]]]:
-    """Perform one branched von-Baeyer spiro walk.
+    """Perform one branched von-Baeyer spiro walk; the rings in ``flipped`` go the other way round.
 
     Starting in ``start_ring`` at the non-spiro neighbour ``start_neighbor`` of
     that ring's single spiro atom, walk the ring tree via a depth-first
@@ -302,8 +302,8 @@ def _branched_spiro_walk(
             tokens.append(f"{seg[0]}^{superscript}")
         seg[0] = 0
 
-    def _ring_cycle_order(ring: List[int], entry: int) -> Optional[List[int]]:
-        """Return the ring atoms as a cyclic order starting at ``entry``."""
+    def _ring_cycle_order(ring: List[int], entry: int, flip: bool = False) -> Optional[List[int]]:
+        """Return the ring atoms as a cyclic order starting at ``entry`` (in the other direction with ``flip``)."""
         ring_set = set(ring)
         adj_map: Dict[int, List[int]] = {a: [] for a in ring}
         for a in ring:
@@ -320,7 +320,7 @@ def _branched_spiro_walk(
             nxts = [x for x in adj_map[cur] if x != prev]
             if not nxts:
                 return None
-            nxt = nxts[0]
+            nxt = nxts[-1] if (flip and prev is None) else nxts[0]
             order.append(nxt)
             prev, cur = cur, nxt
         return order
@@ -338,10 +338,12 @@ def _branched_spiro_walk(
         ring = all_rings[ring_idx]
         if entry_spiro is None:
             order = _ring_cycle_order(ring, start_neighbor)
+            if order is not None and order[1] in spiro_atoms:  # step away from the spiro atom first
+                order = _ring_cycle_order(ring, start_neighbor, True)
             if order is None:
                 return False
         else:
-            full = _ring_cycle_order(ring, entry_spiro)
+            full = _ring_cycle_order(ring, entry_spiro, ring_idx in flipped)
             if full is None:
                 return False
             order = full[1:]  # skip entry_spiro (already numbered)
@@ -383,8 +385,8 @@ def _build_branched_polyspiro(
     set) and (lowest descriptor numbers at first point of
     difference). Fail closed (None) if the topology is not a clean spiro tree
     or the descriptor-atom count does not equal total_atoms - n_spiro."""
-    ri = mol.GetRingInfo()
-    all_rings = [list(r) for r in ri.AtomRings()]
+    from .spiro_walk_flips import descriptor_key, flippable_rings, walk_starts
+    all_rings = [list(r) for r in mol.GetRingInfo().AtomRings()]
     adj = _spiro_ring_adjacency(mol, all_rings, spiro_atoms)
     if adj is None:
         return None
@@ -396,10 +398,7 @@ def _build_branched_polyspiro(
         if sum(1 for r in all_rings if sa in r) != 2:
             return None
 
-    ring_atom_union: Set[int] = set()
-    for r in all_rings:
-        ring_atom_union |= set(r)
-    total_atoms = len(ring_atom_union)
+    total_atoms = len({a for r in all_rings for a in r})
 
     terminal = [i for i, r in enumerate(all_rings)
                 if len(set(r) & spiro_atoms) == 1]
@@ -415,9 +414,9 @@ def _build_branched_polyspiro(
         ring_set = set(ring)
         neighbors = [n.GetIdx() for n in mol.GetAtomWithIdx(sa).GetNeighbors()
                      if n.GetIdx() in ring_set]
-        for start_nbr in neighbors:
+        for start_nbr, flipped in walk_starts(neighbors, flippable_rings(mol, all_rings, spiro_atoms, sr)):
             walked = _branched_spiro_walk(
-                mol, all_rings, adj, spiro_atoms, sr, start_nbr)
+                mol, all_rings, adj, spiro_atoms, sr, start_nbr, flipped)
             if walked is None:
                 continue
             tokens, numbering = walked
@@ -435,12 +434,11 @@ def _build_branched_polyspiro(
 
     if not candidates:
         return None
-    # lowest spiro-atom locant set, then lowest descriptor
-    candidates.sort(key=lambda c: (list(c[0]), c[1], c[2]))
+    # lowest spiro-atom locant set, then lowest descriptor; the ties go to the caller's criteria
+    candidates.sort(key=lambda c: (list(c[0]), c[1], descriptor_key(c[2])))
     _, _, desc_body, numbering = candidates[0]
-    prefix = (_POLYSPIRO_PREFIXES[n_spiro]
-              if n_spiro < len(_POLYSPIRO_PREFIXES) else f'{n_spiro}spiro')
-    return f"{prefix}[{desc_body}]", numbering
+    prefix = (_POLYSPIRO_PREFIXES[n_spiro] if n_spiro < len(_POLYSPIRO_PREFIXES) else f'{n_spiro}spiro')
+    return f"{prefix}[{desc_body}]", numbering, [c[3] for c in candidates if c[:3] == candidates[0][:3]]
 
 
 def _build_ring_chain(
@@ -894,13 +892,11 @@ def _get_polyspiro_numbering(
     # branched polyspiro (>=3 spiro atoms) uses the superscript-revisit
     # walk, whose numbering is defined BY the descriptor citation order. Reuse
     # the same walk here so heteroatom prefixes see a consistent numbering.
-    if len(spiro_atoms) >= 3:
-        built = _build_branched_polyspiro(mol, spiro_atoms)
-        if built is None:
-            return None
-        return built[1]
-
-    ring_chain, spiro_chain = _build_ring_chain(mol, all_rings, spiro_atoms)
+    # (the tied numberings of the walk go to the same lowest-locant selection as a dispiro system: spiro_walk_flips.py)
+    built = _build_branched_polyspiro(mol, spiro_atoms) if len(spiro_atoms) >= 3 else None
+    if len(spiro_atoms) >= 3 and built is None:
+        return None
+    ring_chain, spiro_chain = (all_rings, None) if built else _build_ring_chain(mol, all_rings, spiro_atoms)
     if ring_chain is None:
         return None
 
@@ -911,7 +907,7 @@ def _get_polyspiro_numbering(
     # single-candidate sequential walk only if the candidate enumeration finds
     # nothing (defensive; every dispiro chain _build_ring_chain accepts should
     # enumerate at least the one candidate the old walk produced).
-    candidates = _dispiro_numbering_candidates(mol, ring_chain, spiro_chain)
+    candidates = built[2] if built else _dispiro_numbering_candidates(mol, ring_chain, spiro_chain)
     if not candidates:
         sequence = _build_polyspiro_numbering_sequence(
             mol, ring_chain, spiro_chain)
