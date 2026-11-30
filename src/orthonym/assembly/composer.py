@@ -2309,8 +2309,9 @@ def _name_boronic_acid(features: Any) -> Optional[str]:
     needs_parens = (any(c in r_name for c in '-,')
                     and not italicized_prefix_is_bare(r_name))
 
-    if needs_parens:
-        return f"({r_name})boronic acid"
+    if needs_parens:   # the mark of its nesting level: '[4-(benzylcarbamoyl)phenyl]boronic acid'
+        from .naming_utils import apply_enclosing_marks
+        return f"{apply_enclosing_marks(r_name, -1)}boronic acid"
     return f"{r_name}boronic acid"
 
 
