@@ -148,7 +148,8 @@ class TestCarbonYlidenePrefixes:
 
     def test_boronic_acid_ylidene_is_a_built_prefix(self):
         """``(HO)2B-CH=`` on a ring carbon is a ``methylidene`` carrying the
-        ``dihydroxyboranyl`` group, never a single-valence token.
+        ``borono`` group (the preselected prefix,:37345; it was ``dihydroxyboranyl``,
+        the systematic spelling), never a single-valence token.
 
         This is the witness that used to demonstrate the best-effort None
         abstention (``test_mancude_tier_abstains_with_none``); the tier now
@@ -164,7 +165,7 @@ class TestCarbonYlidenePrefixes:
         frag = {0, 1, 2, 3}
         assert _free_valence_at_attachment(mol, frag, 3) == 2
         assert name_substituent(mol, frag, 3, allow_mancude=True) == \
-            "(dihydroxyboranyl)methylidene"
+            "boronomethylidene"   # OPSIN reads 'boronomethylidenecyclohexane' to the same InChIKey
 
     def test_constructor_is_not_a_yl_producer(self):
         """``_carbon_ylidene_prefix`` owns the MULTI-valent morphology only.

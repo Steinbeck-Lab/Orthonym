@@ -111,6 +111,7 @@ BUILTIN_CHECK_MODULES = (
     "orthonym.validation.spelling.checks_oxamide_parent",
     "orthonym.validation.spelling.checks_perhalo_acyl_locant",
     "orthonym.validation.spelling.checks_perhalo_ring_locant",
+    "orthonym.validation.spelling.checks_borono_principal",
 )
 
 _loaded = False

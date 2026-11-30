@@ -686,6 +686,12 @@ def _composite_fragment_name(
         atoms=frozenset(accounted))
 
 
+def _plain_oh(atom) -> bool:
+    """An -OH oxygen: one H, no charge, no isotope, no unpaired electron."""
+    return (atom.GetSymbol() == "O" and atom.GetTotalNumHs() == 1 and not atom.GetFormalCharge()
+            and not atom.GetIsotope() and not atom.GetNumRadicalElectrons())
+
+
 def _book_hetero_fragment(mol, frag: Set[int], attach_idx: int
                           ) -> Optional[TerminalFragmentName]:
     """A fragment attached through a heteroatom, composed from its parts (roadmap N5c):
@@ -799,6 +805,8 @@ def _book_hetero_fragment(mol, frag: Set[int], attach_idx: int
                 # the Blue Book; '2-(acetyloxy)ethane-1-sulfonic acid (PIN)':31713)
                 from ..assembly.prefix_derivation import built
                 token = built(token, substituted=True, enclosed=True)
+    if sym == "B" and len(parts) == 2 and all(len(c) == 1 and _plain_oh(mol.GetAtomWithIdx(j)) for j, c in parts):
+        token = "borono"   # -B(OH)2: "The name borono... is retained and is the preselected name":36341)
     if not token:
         return None
     from ..assembly.book_prefixes import note_book_form
