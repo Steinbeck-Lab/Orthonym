@@ -25,7 +25,7 @@ from typing import Dict, List, Optional
 from rdkit import Chem
 
 from .acyl_halide_from_acid import acyl_halide_from_acid
-from ..assembly.naming_utils import get_multiplier_prefix
+from ..assembly.naming_utils import get_multiplier_prefix; from ..assembly.perhalo_acyl import unlocanted_perhalo_prefix as _unlocanted_perhalo_prefix  # noqa: E702,E501
 from ..data.chain_names import get_chain_prefix
 from ..data.locant_text import render_locants
 
@@ -686,7 +686,7 @@ def name_acid_halide(features, scope_out: Optional[dict] = None) -> Optional[str
 
     if _chain_sized_from_principal_chain:
         _scope('chain')
-    if sub_prefix:
+    if (sub_prefix := _unlocanted_perhalo_prefix(mol, _sub_chain or (), sub_prefix)):   # (:3007)
         return f"{sub_prefix}{acyl_name} {halide_word}"
     return f"{acyl_name} {halide_word}"
 

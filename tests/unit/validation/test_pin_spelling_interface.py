@@ -147,3 +147,14 @@ def test_the_checks_import_no_naming_code_and_no_opsin(path):
                 # inside the spelling package: its own modules, or..pin_spelling
                 assert node.level == 1 or (node.level == 2 and node.module == "pin_spelling"), \
                     (path.name, node.level, node.module)
+
+
+def test_the_carbohydrate_skip_does_not_read_long_alkyl_groups():
+    """'osyl' marks a glycosyl group ('glucosyl', 'fucosyl', 'glycosyl'), not the alkyl groups 'icosyl', 'docosyl',
+    'tetracosyl' (a long alkyl ester is no carbohydrate; validation/spelling/models.P10)."""
+    from orthonym.validation.spelling.models import P10
+    for word in ("glucosyl", "fucosyl", "glycosyl", "galactosyl", "psicosyl", "beta-D-glucopyranosyl"):
+        assert P10.search(word), word
+    for word in ("icosyl acetate", "eicosyl", "docosyl", "tricosyl", "tetracosyl", "pentacosyl", "hexacosyl", "henicosyl",
+                 "icosyloxy", "docosylidene", "iodosylbenzene", "chlorosyl", "nitrosyl", "methanetelluronic acid"):
+        assert not P10.search(word), word

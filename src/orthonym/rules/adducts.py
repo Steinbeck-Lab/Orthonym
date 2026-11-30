@@ -30,7 +30,7 @@ Such a name is never a PIN (the Blue Book).
 import re
 import contextvars
 import threading
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple; from .adduct_component_pin import note_non_pin_component as _note_non_pin_component  # noqa: E702,E501
 
 from rdkit import Chem
 
@@ -702,7 +702,7 @@ def _name_component_once(frag_smi: str, style: str, *,
     # 1H-indole-3-carboxylate' for tropisetron); OPSIN 2.9.0 reads no r/s, so the
     # salt name built on it could not be read back either, and at the default
     # tier it shipped on the stereo-stripped branch.
-    return _passes_component_gate(frag_smi, name)
+    return _note_non_pin_component(frag_smi, style, _passes_component_gate(frag_smi, name), general_fallback or allow_aromatic_general or general_fallback_unverified)  # noqa: E501 --: a component below the PIN keeps the adduct below it
 
 
 def _passes_component_gate(frag_smi: str, name: str) -> Optional[str]:

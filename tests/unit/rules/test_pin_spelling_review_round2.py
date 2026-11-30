@@ -313,11 +313,17 @@ DELOCALIZED_ROWS = [
 ]
 
 
+#: a salt of a carbanion with a Group 1 or 2 metal is an organometallic compound named by composition, with no PIN
+#:, the Blue Book; 'lithium methanide (compositional name...)':40189); changed asserted value
+#: 2026-11-30, was pin_verified (rules/metal_labels.is_carbanion_salt_of_group_3_12_metal now reads Groups 1-2)
+_NO_PIN = {"sodium (1-2H)cyclopenta-2,4-dien-1-ide"}
+
+
 @pytest.mark.parametrize("smiles,expected", DELOCALIZED_ROWS)
 def test_delocalized_charge_is_one_species(smiles, expected):
     name, tier = _pin_verified_name(smiles)
     assert name == expected, name
-    assert tier == "pin_verified", tier
+    assert tier == ("systematic_verified" if expected in _NO_PIN else "pin_verified"), tier
 
 
 def test_sodium_nitrate_18o_is_named():

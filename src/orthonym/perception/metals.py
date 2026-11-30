@@ -791,8 +791,9 @@ def holds_beta_diketonate_salt_of_group_3_12_metal(mol: "Chem.Mol") -> bool:
 
 
 def holds_carbanion_salt_of_group_3_12_metal(mol: "Chem.Mol") -> bool:
-    """True iff ``mol`` is, structurally, a salt of a carbanion with a Group 3-12 metal cation: it
-    holds a true metal of Groups 3-12, has no bond from a true metal to carbon, and a fragment of
+    """True iff ``mol`` is, structurally, a salt of a carbanion with a metal cation of Groups 1-12 (the name keeps
+    its history): it holds a true metal of Groups 1-12 ('lithium butan-1-ide', 'magnesium benzenide bromide';
+     (:40189) 'lithium methanide (compositional name...)'), has no bond from a true metal to carbon, and a fragment of
     negative net charge holds a carbon atom with formal charge -1 that has no positively charged
     neighbour and is not the carbon of a cyanide anion.
 
@@ -810,8 +811,8 @@ def holds_carbanion_salt_of_group_3_12_metal(mol: "Chem.Mol") -> bool:
     predicate of the namer, which calls this. PURE: no mol mutation."""
     if mol is None:
         return False
-    if not any(a.GetSymbol() in GROUP_3_12_METAL_SYMBOLS for a in mol.GetAtoms()):
-        return False
+    if not any(a.GetSymbol() in GROUP_3_12_METAL_SYMBOLS or a.GetSymbol() in _GROUP_1_2_SYMBOLS for a in mol.GetAtoms()):
+        return False                       # Groups 1 and 2 too: names them with the transition elements
     if has_covalent_metal_carbon_bond(mol):
         return False
     for fragment in Chem.GetMolFrags(mol):
