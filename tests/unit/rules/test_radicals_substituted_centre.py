@@ -313,7 +313,7 @@ def test_the_silyl_radical_of_a_fused_core_is_named_below_the_pin():
     UNVERIFIED: the spelling of the fused prefix and its enclosing marks (the ligand namer's; the book is not
     checked for this core), which is why the label stays below the PIN; the default tier does not name the row."""
     smiles = "[Si](C)(C)c1cc2nc3ccoc3cc2o1"
-    name = "[difuro[3,2-b:2',3'-e]pyridin-2-yl]di(methyl)silyl"
+    name = "(difuro[3,2-b:2',3'-e]pyridin-2-yl)di(methyl)silyl"
     assert name_is_rt_exact(name, smiles), name
     b = name_breadth(smiles)
     assert b.get("name") == name and b.get("tier") != "pin_verified", b

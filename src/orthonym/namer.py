@@ -79,6 +79,7 @@ _name_with_tree_capture: "contextvars.ContextVar[Optional[Dict[str, Any]]]" = (
 
 from .assembly.composer import assemble_name
 from .assembly.spelling_offer import name_tiered_with_offer as _name_tiered_with_offer
+from .assembly.mark_levels import renested_name as _renested_name  # the caller's name, in its marks
 from .assembly.pin_first import note_final_floor_name as _note_final_floor
 from .tiers import is_wider, tier_label_of
 from .assembly.default_tier_offer import confidence_scope, default_tier_engine, default_tier_name_scope, is_offered, list_name_yields
@@ -4174,7 +4175,7 @@ def _input_scope(fn):
         args, kwargs = ((spelled,) + tuple(args[1:]), kwargs) if args else (
             args, {**kwargs, 'smiles': spelled})
         try:
-            return fn(self, *args, **kwargs)
+            return _renested_name(fn(self, *args, **kwargs))
         finally:
             _lone_pair_input_exit(opened)
     return _wrapper
