@@ -1740,6 +1740,9 @@ def _component_adduct_words_and_name(components: List[Tuple[str, int]], frag_mol
         # the neutral atom drawn is cited with its oxidation number zero, as in the adduct body
         name = _zero_metal_drawn_name(ordered, named, frag_mols, mol, style, dict(
             general_fallback=True, allow_aromatic_general=True, general_fallback_unverified=True))
+        if name is None:   # last: a radical component cited last, the only order OPSIN reads
+            from .adduct_radical_last import radical_last_for_refused
+            name = radical_last_for_refused(ordered, named, frag_mols, mol)
         if name is None:
             return None
     from orthonym.metrics.provenance import record_non_pin_label
@@ -1882,6 +1885,9 @@ def _name_adduct_body(mol, canonical_smiles: Optional[str] = None,
                 _name = _assemble_adduct_name(named)
             if _best_effort_request() and (_name is None or not _protons_where_drawn(_name, mol)):
                 _name = _zwitterion_drawn_name(ordered, named, mol, style) or _name   # today's name stays first
+            if _name is None:   # last: a radical component cited last, the only order OPSIN reads
+                from .adduct_radical_last import radical_last_for_refused
+                _name = radical_last_for_refused(ordered, named, frag_mols, mol)
             if _name is None:
                 return None
         _label_mixed_adduct(_name, ordered)
