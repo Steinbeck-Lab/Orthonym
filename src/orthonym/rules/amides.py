@@ -1119,7 +1119,7 @@ def name_chain_diamide(
     stem = _get_chain_prefix(chain_len)
     if not stem:
         return None
-    parent_name = f"{stem}anediamide"
+    from ..validation.twin_spellings import pin_spellings_on; parent_name = "oxamide" if chain_len == 2 and pin_spellings_on() else f"{stem}anediamide"  # noqa: E702,E501 -- 'oxamide (PIN)', substitution on N,:32691), read through its twin; a wider tier spells the form OPSIN reads
 
     c_placed = [(((chain_len + 1 - loc) if reverse else loc), name) for loc, name in c_prefixes]
     if not placed and not c_placed:
@@ -1143,7 +1143,7 @@ def name_chain_diamide(
             display_name = _wrap_n_substituent(name)
         n_locant_str = render_locants(f"N{loc}" for loc in locants)
         if len(locants) == 1:
-            prefix = f"{n_locant_str}-{display_name}"
+            prefix = display_name if parent_name == "oxamide" and len(placed) == 1 else f"{n_locant_str}-{display_name}"  # noqa: E501 -- one group on oxamide: every N-H is equivalent, no locant ('methylurea (PIN)',:2943)
         else:
             from ..assembly.naming_utils import multiplied_component
             prefix = (f"{n_locant_str}-"
