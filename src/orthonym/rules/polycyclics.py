@@ -2345,7 +2345,30 @@ def exocyclic_substituent_name(mol, sub_atoms, attach_idx, ring_atoms) -> Option
         name = name_substituent(mol, sub_atoms, attach_idx, allow_mancude=False)
         if name and not is_refusal_sentinel(name):
             return name
-    return name_substituent_fragment(mol, sub_atoms, attach_idx, ring_atoms)
+    got = name_substituent_fragment(mol, sub_atoms, attach_idx, ring_atoms)
+    if got is None:
+        got = _acyl_prefix_on_ring(mol, sub_atoms, attach_idx, ring_atoms)
+    return got
+
+
+def _acyl_prefix_on_ring(mol, sub_atoms, attach_idx, ring_atoms) -> Optional[str]:
+    """The acyl prefix of a substituent -CO-R on a ring atom, named from its acid, when the fragment namer
+    gives none (on a ring nitrogen it spells no acyl group whose R holds a ring: 'benzoyl',
+    '4-fluorobenzoyl', 'oxolane-2-carbonyl'). CARBONYL GROUPS AS PREFIXES (the Blue Book,:29451):
+    "carbonyl groups in position 1 of a side chain, i.e., -CO-R, are described by the appropriate acyl group
+    name (see for names of acyl groups)"; ``acyl_prefix_from_branch`` names the acid (OPSIN-verified) and
+    converts it ('benzoic acid' -> 'benzoyl'). Returned bare, as the fragment namer returns its names: the
+    prefix assembler adds the enclosing marks, and two identical groups then multiply ('di(furan-2-carbonyl)',
+    the Blue Book)."""
+    atom = mol.GetAtomWithIdx(attach_idx)
+    if atom.GetAtomicNum() != 6 or atom.IsInRing():
+        return None
+    ring = set(ring_atoms)
+    parent = [nb.GetIdx() for nb in atom.GetNeighbors() if nb.GetIdx() in ring]
+    if len(parent) != 1:
+        return None
+    from ..assembly.substituent_naming import acyl_prefix_from_branch
+    return acyl_prefix_from_branch(mol, attach_idx, parent[0], set(sub_atoms)) or None
 
 
 #: the one-atom ylidene substituents on a ring atom and their prefixes. "Ketones" (the Blue Book):
