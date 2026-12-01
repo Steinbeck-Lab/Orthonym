@@ -25,7 +25,7 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
 
 _PIN_CASES = [
     # the principal group (an amide) sits on no ring
-    ("O=CN/C=C\\c1ccc(O)cc1", "N-[(Z)-2-(4-hydroxyphenyl)ethen-1-yl]formamide"),
+    ("O=CN/C=C\\c1ccc(O)cc1", "N-[(1Z)-2-(4-hydroxyphenyl)ethen-1-yl]formamide"),
     # the principal group sits on a ring that is not the cascade's parent
     ("CN1C(=O)[C@@]2(O)NC(=O)[C@]1(C)SS[C@@H]2c1c[nH]c2ccccc12",
      "(1S,4R,5S)-5-hydroxy-4-(1H-indol-3-yl)-1,8-dimethyl-2,3-dithia-6,8-diazabicyclo[3.2.2]nonane-7,9-dione"),

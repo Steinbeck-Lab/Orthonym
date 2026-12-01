@@ -34,7 +34,7 @@ def test_a_preferred_prefix_is_not_flagged(name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("C1=CC=C(C=C1)/C=C/C2=NC3=CC=CC=C3N=C2", "2-[(E)-2-phenylethen-1-yl]quinoxaline"),
+    ("C1=CC=C(C=C1)/C=C/C2=NC3=CC=CC=C3N=C2", "2-[(1E)-2-phenylethen-1-yl]quinoxaline"),
     ("Oc1cccc(C=Cc2ccccc2)c1C=Cc1ccccc1", "2,3-bis(2-phenylethen-1-yl)phenol"),
     ("C=C(c1ccccc1)c1ccncc1", "4-(1-phenylethen-1-yl)pyridine"),
     ("CCOP(=O)(C=Cc1ccc(Cl)cc1)OCC", "diethyl [2-(4-chlorophenyl)ethen-1-yl]phosphonate"),

@@ -17,9 +17,14 @@ of a name, includes a preceding locant, a hyphen is inserted."
   isotopic modification requires a locant to specify its position, then all locants must be specified and
   none are omitted." The lone '(E)' of an aryl-vinyl chain prefix that has another double bond is read by
   OPSIN onto the labelled C1=C2 ('(1,2-2H2)' makes that bond stereogenic) unless it carries its locant:
-  '(5E)'. The decorator names the skeleton as the unmodified name has it and re-runs it with the locant cited
-  only when no descriptor reads back, so a labelled unit elsewhere ('(4-2H)aniline') leaves the prefix as it
-  was ('[(E)-6-phenylhexa-1,5-dien-3-yl]'); a chain with one double bond keeps the bare descriptor.
+  '(5E)'.
+* The unmodified name cites that locant too. (the Blue Book): "Locants corresponding to those
+  needed to describe a double bond are used before the stereodescriptors 'E' and 'Z'"; the book's preferred name
+  '(5Z)-4-[(1E)-prop-1-en-1-yl]hepta-1,5-diene' cites '5Z' though C1=C2 is not stereogenic. So the prefix is
+  '[(5E)-6-phenylhexa-1,5-dien-3-yl]' with or without a label elsewhere ('(4-2H)aniline'). An 'ethen-1-yl' chain
+  cites it too, labelled or not. (the Blue Book): descriptors "are preceded by a numerical or letter
+  locant... when such locants are present"; the book prefers '(1E)-1-[...]methanimine' to the bare form, and
+  writes '(1Z)-1,2-dibromo-1-chloro-2-iodoethene'.
 
 Every expected name is read back by an independent OPSIN call to the input's full InChIKey, isotope
 layer included (``tests.support.rt_assert.name_is_rt_exact``).
@@ -80,28 +85,32 @@ def test_a_lone_stereo_bond_of_a_prefix_cites_its_locant_when_the_name_is_isotop
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("[2H]c1ccc(NC(C=C)C/C=C/c2ccccc2)cc1", "N-[(E)-6-phenylhexa-1,5-dien-3-yl](4-2H)aniline"),
-    ("C=CC(C/C=C/c1ccccc1)Nc1ccc([13CH3])cc1", "4-(13C)methyl-N-[(E)-6-phenylhexa-1,5-dien-3-yl]aniline"),
+    ("[2H]c1ccc(NC(C=C)C/C=C/c2ccccc2)cc1", "N-[(5E)-6-phenylhexa-1,5-dien-3-yl](4-2H)aniline"),
+    ("C=CC(C/C=C/c1ccccc1)Nc1ccc([13CH3])cc1", "4-(13C)methyl-N-[(5E)-6-phenylhexa-1,5-dien-3-yl]aniline"),
 ])
-def test_the_locant_is_cited_only_where_the_bare_descriptor_fails(smiles, name):
-    # the label is on the aniline, the unit of the descriptor holds none: one descriptor per unit)
+def test_a_label_outside_the_prefix_leaves_its_descriptor_locant(smiles, name):
+    # the label is on the aniline, the unit of the descriptor holds none: one descriptor per unit);
+    # the prefix keeps the locant its unmodified name cites
     res = _row(smiles, "best-effort")
     assert res.get("name") == name, res.get("name")
     assert name_is_rt_exact(name, smiles)
 
 
-def test_the_unlabelled_twin_keeps_its_bare_descriptor():
-    # the locant is cited only where the name is isotopic: the twin is unchanged
-    res = _row("C=CC(C/C=C/c1ccccc1)Nc1ccccc1", "best-effort")
-    assert res.get("name") == "N-[(E)-6-phenylhexa-1,5-dien-3-yl]aniline"
+def test_the_unlabelled_twin_cites_the_descriptor_locant():
+    # the double-bond locant of 'hexa-1,5-dien' stands before the descriptor, isotopic or not (the book's
+    # preferred '(5Z)-...hepta-1,5-diene')
+    smiles = "C=CC(C/C=C/c1ccccc1)Nc1ccccc1"
+    res = _row(smiles, "best-effort")
+    assert res.get("name") == "N-[(5E)-6-phenylhexa-1,5-dien-3-yl]aniline"
+    assert name_is_rt_exact(res.get("name"), smiles)
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("[2H]/C(=C(/[2H])\\c1ccccc1)/c1ccc(N)cc1", "4-[(E)-2-phenyl(2H2)ethen-1-yl]aniline"),
-    ("[2H]/C(=C(/[2H])\\c1ccccc1)/c1ccc(N(C)C)cc1", "N,N-dimethyl-4-[(E)-2-phenyl(2H2)ethen-1-yl]aniline"),
+    ("[2H]/C(=C(/[2H])\\c1ccccc1)/c1ccc(N)cc1", "4-[(1E)-2-phenyl(2H2)ethen-1-yl]aniline"),
+    ("[2H]/C(=C(/[2H])\\c1ccccc1)/c1ccc(N(C)C)cc1", "N,N-dimethyl-4-[(1E)-2-phenyl(2H2)ethen-1-yl]aniline"),
 ])
-def test_a_chain_with_one_double_bond_keeps_its_bare_descriptor_when_labelled(smiles, name):
-    # nothing else in an ethenyl chain for a bare '(E)' to be read onto: unchanged
+def test_a_chain_with_one_double_bond_cites_its_descriptor_locant_when_labelled(smiles, name):
+    # the locant of a two-carbon chain is cited as for a longer one (the book's preferred '(1Z)-...ethene')
     res = _row(smiles, "best-effort")
     assert res.get("name") == name, res.get("name")
     assert name_is_rt_exact(name, smiles)

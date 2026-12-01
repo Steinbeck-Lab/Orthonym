@@ -175,9 +175,9 @@ def _name_aryl_vinyl_substituent(
     the acyclic vinyl carbon, not a ring — so this positive namer fills exactly
     that gap. Fail-closed (return None) for: a saturated chain (defer to the
     located/linear namers), a branched chain, a heteroatom in the chain, a ring
-    fused into the chain (attached to >1 chain carbon), or any ring the ring
-    engine cannot name — the caller's Wave2 ring-fragment guard then keeps
-    it honest.
+    fused into the chain (attached to >1 chain carbon), or any ring neither the
+    ring engine nor the strict ring-yl producer can name — the caller's
+    Wave2 ring-fragment guard then keeps it honest.
 
     Returns the raw prefix WITHOUT enclosing marks (the caller's needs_brackets
     adds them); the E/Z descriptor is prepended here (``_add_substituent_stereo``
@@ -297,12 +297,21 @@ def _name_aryl_vinyl_substituent(
     # chain-position locant.
     from collections import defaultdict as _dd
 
+    from ..metrics.provenance import best_effort_ctx
     from ..rules.ring_substituents import name_ring_system_substituent
+    from .strict_ring_prefix import ring_prefix_after_chokepoint
     ring_prefix_groups = _dd(list)
     for ci, seed in ring_seeds:
         ring_atoms = sorted(_ring_system_atoms(mol, seed, chain_atoms))
         rn = name_ring_system_substituent(
             mol, ring_atoms, seed, allow_enumerator_fallback=False)
+        if not rn:
+            # an arm the chokepoint declines ('4-hydroxycyclohexyl', '1,2-dimethyl-1H-indol-3-yl') gets the strict
+            # ring-yl producer, as at the ring-bearing prefix site of the substituent namer (Step 1c)
+            rn = ring_prefix_after_chokepoint(
+                mol, ring_atoms, seed, bool(best_effort_ctx.get()),
+                lambda ring_atoms=ring_atoms, seed=seed: name_ring_system_substituent(
+                    mol, ring_atoms, seed, allow_enumerator_fallback=False, allow_mancude=True))
         if not rn:
             return None
         ring_prefix_groups[rn].append(pos[ci])
@@ -322,14 +331,13 @@ def _name_aryl_vinyl_substituent(
             ez.append((loc, sb['stereo']))
     if ez:
         ez.sort()
-        # (the Blue Book): in an isotopic name the locant of a lone stereodescriptor is
-        # cited where a bare one is read onto another double bond of the chain; the isotopic decorator
-        # re-runs a skeleton under this scope when nothing reads back (``scope_cites_stereo_locants``)
-        from .locant_omission import scope_cites_stereo_locants
-        if len(ez) == 1 and not (scope_cites_stereo_locants() and len(double_locs) > 1):
-            name = f"({ez[0][1]})-{name}"
-        else:
-            name = "(" + ",".join(f"{l}{s}" for l, s in ez) + ")-" + name
+        # Every descriptor carries its locant. (the Blue Book): descriptors "are preceded by a
+        # numerical or letter locant to describe the position of the stereogenic unit when such locants are
+        # present". The preferred names of the book cite '[(1E)-1-chloroprop-1-en-1-yl]' and '[(1E)-prop-1-en-1-yl]',
+        # and on a two-carbon chain '(1Z)-1,2-dibromo-1-chloro-2-iodoethene' and '(1E)-1-[...]methanimine', the
+        # latter beside the bare '(E)-1-[...]' form it does not prefer; two bare 'ethen-1-yl' examples among its
+        # ring-and-chain compounds are outweighed by the rule and these.
+        name = "(" + ",".join(f"{l}{s}" for l, s in ez) + ")-" + name
     return name
 
 
