@@ -44,8 +44,11 @@ def test_names_without_the_defect_pass(name):
     ("OC1CCS(=O)(=O)C1", "1,1-dioxothiolan-3-ol", True),                              # the Blue Book,:33290
     ("CC1C(SCCN1C2CS(=O)(=O)CC2O)C", "4-(2,3-dimethylthiomorpholin-4-yl)-1,1-dioxothiolan-3-ol", True),
     ("OC1CCS(=O)(=O)C1", "3-hydroxy-1λ6-thiolane-1,1-dione", False),                  # the lambda is cited
-    ("O=S1(=O)CCCC1", "thiolane 1,1-dioxide", False),                                 # functional class: gold rows
-    ("O=C1NS(=O)(=O)c2ccccc21", "saccharin", False),                                  # retained name
+    # the functional class name is no PIN ("This method generates preferred IUPAC names rather than those based on
+    # functional class nomenclature", the Blue Book); the gold row asserts '1λ4-thiolan-1-one' since 2026-10-26
+    ("O=S1(=O)CCCC1", "thiolane 1,1-dioxide", True),
+    # 'saccharin' is no name of the book; the engine names it '1H-1λ6,2-benzothiazole-1,1,3(2H)-trione'
+    ("O=C1NS(=O)(=O)c2ccccc21", "saccharin", True),
     ("CCS(=O)(=O)c1ccccc1", "(ethanesulfonyl)benzene", False),                        # not a ring S
     ("O=C1CCS(=O)(=O)C1", "3-oxo-1λ6-thiolane-1,1-dione", False),
 ])
