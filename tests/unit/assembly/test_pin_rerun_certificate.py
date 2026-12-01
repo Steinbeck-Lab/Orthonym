@@ -98,9 +98,11 @@ def test_an_ylidene_prefix_with_its_own_ez_is_never_certified():
 
 def test_a_name_with_an_abstaining_check_is_never_certified():
     """Review fix: a spelling check that abstains decides nothing, so the name keeps pin_unverified (the quinone: the
-    descriptor-locant check abstains on it)."""
-    smiles = "COc1cc(C)c(CC/C(C)=C/CC2=CC(=O)C=CC2=O)c(C)c1C"
-    name = "2-[(2E)-5-(4-methoxy-2,3,6-trimethylphenyl)-3-methylpent-2-en-1-yl]cyclohexa-2,5-diene-1,4-dione"
+    descriptor-locant check abstains on its 'pent-2-en-4-yn-1-yl' unit, a bare-stem unit with two kinds of multiple
+    bond that the reader does not model). The witness used to be the 'pent-2-en-1-yl' quinone, which the reader models
+    now ('test_spelling_bare_stem_alkenyl.py' certifies it)."""
+    smiles = "COc1cc(C)c(C#C/C(C)=C/CC2=CC(=O)C=CC2=O)c(C)c1C"
+    name = "2-[(2E)-5-(4-methoxy-2,3,6-trimethylphenyl)-3-methylpent-2-en-4-yn-1-yl]cyclohexa-2,5-diene-1,4-dione"
     from orthonym.validation.pin_spelling import ABSTAIN, pin_spelling_report
     assert pin_spelling_report(_mol(smiles), name).count(ABSTAIN) > 0
     assert rerun_name_certified(_mol(smiles), name) is False

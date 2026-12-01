@@ -119,6 +119,29 @@ _FUSED_PERMS = {
 }
 
 
+#: the two endings of a one-bond unsaturated substituent chain written on its bare stem: one 'en' or 'yn' and
+#: then the free valence, each with one locant ('prop-2-en-1-yl', 'prop-1-en-2-yl', 'pent-4-yn-1-yl')
+_ONE_BOND_UNSAT = ('en', 'yn')
+
+
+def _bare_stem_alkenyl(p, stem):
+    """True for an enclosed substituent unit on a bare carbon-chain stem of three or more atoms that carries one
+    double or triple bond and one free valence, each locanted ('[(2E)-3-phenylprop-2-en-1-yl]'):, the
+    substituent groups of unsaturated acyclic hydrocarbons, 'but-3-en-2-yl (preferred prefix)' (the Blue Book).
+    The stem has no euphonic 'a' there because the first ending begins with a vowel; a stem that needs it
+    ('hexa-2,4-dien-1-yl') is read through its 'a' tail. A replacement chain ('2-oxa-1-thiaeth-1-en-1-yl') and every
+    other shape keep no model."""
+    n = STEMS.get(stem, 0)
+    if p.repl or n < 3 or len(p.endings) != 2:
+        return False
+    (unsat_locs, unsat, unsat_added), (fv_locs, fv, fv_added) = p.endings
+    if not (unsat in _ONE_BOND_UNSAT and fv == 'yl' and not unsat_added and not fv_added
+            and len(unsat_locs) == 1 and len(fv_locs) == 1):
+        return False
+    bond, free = unsat_locs[0], fv_locs[0]
+    return bond.isdigit() and free.isdigit() and 1 <= int(bond) < n and 1 <= int(free) <= n
+
+
 def ring_or_chain_model(p, is_subst_unit):  # noqa: C901 -- one reading per parent kind
     """(kind, n, perms, feats) of a unit whose parent's numbering symmetries are known from the
     name alone (an unbranched carbon chain, a carbocyclic or retained / Hantzsch-Widman
@@ -156,7 +179,7 @@ def ring_or_chain_model(p, is_subst_unit):  # noqa: C901 -- one reading per pare
             return None
         n, kind = 6, 'ring'
         implied = [1]
-    elif mc and not (is_subst_unit and mc.group(2) in (None, '')):
+    elif mc and not (is_subst_unit and mc.group(2) in (None, '') and not _bare_stem_alkenyl(p, mc.group(1))):
         n = STEMS[mc.group(1)]
         kind = 'chain'
         tail = mc.group(2) or ''

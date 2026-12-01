@@ -8,7 +8,8 @@ cited at the front of the corresponding prefix."
 
 The checks read the name only (the structure is not used); the precision on the Blue Book's own names is
 measured in ``tests_local/unit/validation/test_placement_checks_precision.py`` (7,967 names, 0 hits).
-Changed asserted values: none, the checks are new.
+Changed asserted values: '[(1E,4S)-4-hydroxypent-1-en-1-yl]boronic acid' abstain -> pass, once the reader models a
+one-bond unit on a bare stem ('pent-1-en-1-yl', 5 positions: both locants fit; ABSTAIN on the previous code).
 """
 import pytest
 from rdkit import Chem
@@ -92,7 +93,7 @@ def test_a_locanted_descriptor_at_a_parent_without_positions_is_flagged(name):
 
 
 @pytest.mark.parametrize("name, expected", [
-    ("[(1E,4S)-4-hydroxypent-1-en-1-yl]boronic acid", "abstain"),   # the descriptors are inside the prefix
+    ("[(1E,4S)-4-hydroxypent-1-en-1-yl]boronic acid", "pass"),      # inside the prefix, whose 5 positions it reads
     ("[(1R)-1-phenylethyl](methyl)silane", "pass"),
     ("(R)-methyl(phenyl)phosphane", "pass"),                         # no locant: the descriptor is the parent's
     ("ethylphosphonic acid", "pass"),
