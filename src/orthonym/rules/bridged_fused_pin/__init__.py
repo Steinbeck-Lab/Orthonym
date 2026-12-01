@@ -132,6 +132,57 @@ def _cyclic_in(mol, system: Set[int], match) -> bool:
         mol.GetAtomWithIdx(a).GetAtomicNum() != 7 or a in system for a in atoms)
 
 
+def _carbonyl_carbons(mol, atoms) -> Set[int]:
+    """The carbon atoms of ``atoms`` that carry a double bond to an oxygen atom."""
+    return {a for a in atoms if mol.GetAtomWithIdx(a).GetAtomicNum() == 6 and any(
+        b.GetBondType() == Chem.BondType.DOUBLE and b.GetOtherAtom(mol.GetAtomWithIdx(a)).GetAtomicNum() == 8
+        for b in mol.GetAtomWithIdx(a).GetBonds())}
+
+
+def _hidden_amide_beside_ring_carbonyl(mol, system: Set[int], match) -> bool:
+    """True when the tertiary amide ``match`` is a 'hidden amide' of this ring system whose carbonyl the
+    ring system outranks, so that the ring system is the parent and the N-acyl group an acyl prefix.
+
+     'Hidden' amides (the Blue Book): "An N-acyl group attached to a nitrogen atom of a
+    heterocyclic system is now preferably named as a pseudoketone (see, ".
+    (:29628) "There is no seniority order difference between ketones and pseudoketones. When necessary,
+    the maximum number of carbonyl groups or doubly bonded oxygen atoms, the seniority order between chains
+    and rings, and between rings and ring systems, are considered" ('4-(4-oxocyclohexyl)oxolan-2-one (PIN)').
+     (:24096): at the same number of principal groups "a ring is always selected as the parent
+    hydride" ('3-(2-oxopropyl)piperidin-2-one (PIN)',:29486), and (2) (:29451) names the side-chain
+    carbonyl -CO-R by its acyl group ('1-acetylpyrrolidin-2-one'). So: the N is a ring-system atom, the
+    carbonyl carbon is outside it and bonded to a carbon (not a urea, carbamate or N-formyl group), the ring
+    system carries a carbonyl of its own (otherwise the chain ketone is the PIN, '1-(piperidin-1-yl)ethan-1-one
+    (PIN)'), and the acyl group holds no other carbonyl: a second one there could give the acyl side (its
+    chain or a ring of it) as many carbonyls as the ring system, a ring-versus-ring or count decision this
+    builder does not make (it declines)."""
+    atoms = set(match)
+    acyl = [c for c in _carbonyl_carbons(mol, atoms) if c not in system]
+    if len(acyl) != 1:
+        return False
+    c = acyl[0]
+    n_atoms = [nb.GetIdx() for nb in mol.GetAtomWithIdx(c).GetNeighbors() if nb.GetAtomicNum() == 7]
+    if len(n_atoms) != 1 or n_atoms[0] not in system:
+        return False
+    others = [nb for nb in mol.GetAtomWithIdx(c).GetNeighbors()
+              if nb.GetIdx() != n_atoms[0] and nb.GetAtomicNum() != 8]
+    if len(others) != 1 or others[0].GetAtomicNum() != 6:
+        return False
+    ring_carbonyls = {a for a in system if any(
+        b.GetBondType() == Chem.BondType.DOUBLE and b.GetOtherAtom(mol.GetAtomWithIdx(a)).GetAtomicNum() == 8
+        and b.GetOtherAtomIdx(a) not in system for b in mol.GetAtomWithIdx(a).GetBonds())}
+    if not ring_carbonyls:
+        return False
+    side, stack = set(), [others[0].GetIdx()]
+    while stack:
+        a = stack.pop()
+        if a in side or a == c or a in system:
+            continue
+        side.add(a)
+        stack.extend(nb.GetIdx() for nb in mol.GetAtomWithIdx(a).GetNeighbors())
+    return not _carbonyl_carbons(mol, side)
+
+
 def _pseudoketone_principal(mol, system: Set[int], groups) -> Optional[str]:
     """The principal class when the first-ranked class is a cyclic anhydride, ester or amide of this ring
     system (a pseudoketone): 'ketone' when nothing senior to a ketone is left; the senior group
@@ -146,15 +197,23 @@ def _pseudoketone_principal(mol, system: Set[int], groups) -> Optional[str]:
     nitrile (14) therefore takes the suffix and the ring's lactone is cited as 'oxo'."""
     from ..seniority import SENIORITY_ORDER, get_principal_group
     rest = dict(groups)
+    hidden = False
     for cls in _PSEUDOKETONE_CLASSES:
         for match in rest.pop(cls, None) or ():
-            if not _cyclic_in(mol, system, match):
-                return None
+            if _cyclic_in(mol, system, match):
+                continue
+            if cls == "tertiary_amide" and _hidden_amide_beside_ring_carbonyl(mol, system, match):
+                hidden = True
+                continue
+            return None
+    if hidden and _unranked_groups_outside(mol, groups, system):
+        return None                      # a urea, thiourea, guanidine... outside the ring system: not ranked here
     other, _ = get_principal_group(mol, rest)
     if other is not None and other != "ketone" and (
             other not in SENIORITY_ORDER
             or SENIORITY_ORDER.index(other) < SENIORITY_ORDER.index("ketone")):
-        return other if other in _SUFFIX_KIND else None
+        # a group senior to the ketones takes the suffix: beside a hidden amide that is not decided here
+        return None if hidden else (other if other in _SUFFIX_KIND else None)
     return "ketone"
 
 
