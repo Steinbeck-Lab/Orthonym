@@ -413,8 +413,9 @@ def test_t6_mutation_a_twin_without_the_rerun_leaves_the_best_effort_label_below
 
 
 def test_t6_a_name_with_a_breadth_piece_stays_below_the_pin_at_best_effort():
-    # (PB merge) the sulfinylbenzimidazole used before is named by the strict first run since lane P ('methanesulfinyl',; the dihydropyridazinyl prefix below is still a breadth piece
-    row = _best_effort_row("CN(CCO)C1=CNNC=C1")
+    # (PB merge) the sulfinylbenzimidazole used before is named by the strict first run since lane P ('methanesulfinyl',; the dihydropyridazinyl prefix below is still a breadth piece; (lane rdc) its
+    # aminoethanol is certified now (an 'amino' unit counts as covered), so the witness carries a methylene
+    row = _best_effort_row("CN(CCO)CC1=CNNC=C1")
     assert row["tier"] == "pin_unverified" and not row["is_pin"], row
 
 

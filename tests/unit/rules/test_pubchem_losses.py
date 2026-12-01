@@ -89,7 +89,10 @@ PARENT_EZ_BLOCK = {
 def test_ylidene_rows_name_rt_exact(smiles):
     res = name_best_effort(smiles)
     name = assert_full_rt(res.get("name"), smiles)
-    assert res.get("tier") != "pin_verified"
+    # (lane rdc) row 3 is a certified PIN now: chain length first, (the Blue Book), and the descriptors
+    # of a substituent at the front of its prefix, (:44643; '(2Z,4E,5E)-4-ethylidenehepta-2,5-diene (PIN)',:3360)
+    if smiles != YLIDENE_ROWS[1]:
+        assert res.get("tier") != "pin_verified"
     mol = Chem.MolFromSmiles(smiles)
     # each stereogenic unit cited exactly once (no double citation)
     assert (count_expressed_stereo_descriptors(name)

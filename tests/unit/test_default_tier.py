@@ -18,8 +18,8 @@ from orthonym.tiers import default_flags, default_tier, emit_tier_flags, resolve
 pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
 
 #: a molecule the PIN-only tier declines (NO_VERIFIED_PIN) and the best-effort tier names
-BELOW_PIN = "OCCNCc1ccccc1"
-BELOW_PIN_NAME = "2-(benzylamino)ethan-1-ol"
+BELOW_PIN = "OCCCN(Cc1ccccc1)CCO"
+BELOW_PIN_NAME = "3-[benzyl(2-hydroxyethyl)amino]propan-1-ol"   # (lane rdc) '2-(benzylamino)ethan-1-ol' is a certified PIN now
 PINS = [("CCO", "ethanol"), ("CC(C)Cc1ccc(cc1)[C@@H](C)C(=O)O", "(2R)-2-[4-(2-methylpropyl)phenyl]propanoic acid")]
 
 #: structures no tier names: the code and the label of the decline, as the default gave them before it was the
