@@ -23,7 +23,7 @@ from orthonym import name_compound
 class TestArylVinyl:
     @pytest.mark.parametrize("smiles,expected", [
         # both the strict-PIN bracket form and the emitted paren form OPSIN-RT.
-        ("OC(=O)c1ccc(/C=C/c2ccccc2)cc1", "4-[(E)-2-phenylethen-1-yl]benzoic acid"),
+        ("OC(=O)c1ccc(/C=C/c2ccccc2)cc1", "4-[(1E)-2-phenylethen-1-yl]benzoic acid"),
         ("OC(=O)c1ccc(C=Cc2ccccc2)cc1", "4-(2-phenylethen-1-yl)benzoic acid"),
     ], ids=["E-styryl", "no-stereo"])
     def test_aryl_vinyl(self, smiles, expected):
