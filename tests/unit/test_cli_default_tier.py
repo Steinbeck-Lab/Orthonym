@@ -15,8 +15,8 @@ from orthonym import cli, name_compound
 pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
 
 PIN = "CCO"                                  # the strict tier names it: pin_verified
-BELOW_PIN = "OCCNCc1ccccc1"                  # the strict tier declines it; the best-effort name is pin_unverified
-BELOW_PIN_NAME = "2-(benzylamino)ethan-1-ol"
+BELOW_PIN = "OCCCN(Cc1ccccc1)CCO"                  # the strict tier declines it; the best-effort name is pin_unverified
+BELOW_PIN_NAME = "3-[benzyl(2-hydroxyethyl)amino]propan-1-ol"   # (lane rdc) '2-(benzylamino)ethan-1-ol' is a certified PIN now
 NO_NAME = "O=[Th](=O)=O"                     # no tier names it (UNSUPPORTED_ELEMENT; uranium is named since 2026-10-30)
 NOTE = cli._BELOW_PIN_NOTE
 

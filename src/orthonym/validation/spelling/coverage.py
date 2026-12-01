@@ -6,12 +6,15 @@ unbranched chain, a carbocyclic, retained or Hantzsch-Widman monocycle, naphthal
 of prefixes or its locants. The coverage of a name is the share of its units (a unit is the parent
 structure or a substituent group in its own enclosing marks,, the Blue Book) whose parent
 a reader models. A name whose every unit is decided is *fully covered*; only for such a name is a pass of
-the numbering checks a statement about the name and not about the part of it the checks could read.
+the numbering checks a statement about the name and not about the part of it the checks could read. A one-position
+unit ('amino', 'oxy', 'sulfamoyl' in their preferred spelling, ``_one_atom_unit``) is decided without a model: it has
+nothing to number.
 
 No naming code and no OPSIN: the name is read lexically (``models.read_units``).
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Optional
 
@@ -52,6 +55,9 @@ def name_coverage(name: Optional[str]) -> Optional[NameCoverage]:
         if not p.parent:                # the content of an enclosure with no parent token is text
             continue
         total += 1
+        if _one_atom_unit(p):
+            decided += 1
+            continue
         enclosed = p.unit.encl is not None
         model = _model(p, enclosed)
         if model is None and enclosed:
@@ -68,3 +74,34 @@ def _model(p, enclosed: bool):
         return ring_or_chain_model(p, enclosed)
     except Exception:  # noqa: BLE001 - a reader defect is a unit nobody decides
         return None
+
+
+#: parents of one position with no numbering choice: '(methylamino)', '{[...]methyl}[...]amino', '(hexyloxy)',
+#: '[(5-methyl-1,2-oxazol-3-yl)sulfamoyl]'. Their own prefixes sit on that position, so the numbering checks have
+#: nothing to decide on them; the units inside their prefixes are counted on their own. Such a unit is DECIDED
+#: without a reader model (the one exception to "decided = modelled"), so it is admitted only where its spelling
+#: is the preferred prefix: not an acyl, sulfonyl or phenyl group on 'amino' ('acetamido', 'benzenesulfonamido',
+#: 'anilino' are the preferred prefixes, the Blue Book,:55575), not a methyl, ethyl, propyl, butyl or phenyl
+#: group on 'oxy' (contracted to 'methoxy'... 'phenoxy'; "not tert-butyloxy",:55662; '2-hydroxyethoxy',:29958),
+#: and no locant at all ('dimethylsulfamoyl', not 'N,N-dimethylsulfamoyl',:32982). 'methyl', 'carbonyl', 'silyl',
+#: 'sulfanyl' and 'imino' are not admitted (a ring ylidene on 'methyl', a carbonyl's ester or acyl reading, a silyl
+#: parent hydride are things no check reads).
+_ONE_ATOM_PARENTS = frozenset({"amino", "oxy", "sulfamoyl"})
+_NOT_ON_AMINO = re.compile(r"(?:oyl|carbonyl|acetyl|formyl|sulfonyl|sulfinyl|imidoyl|phenyl|oxo|hydroxy|amino)$")
+_NOT_ON_OXY = re.compile(r"(?:methyl|ethyl|propyl|butyl|phenyl|hydroxy|oxo|amino|oyl|carbonyl)$")
+
+
+def _one_atom_unit(p) -> bool:
+    """True when ``p`` is an enclosed substituent unit whose parent is one of ``_ONE_ATOM_PARENTS`` in its preferred
+    spelling (see above): no hydro prefix, ending or locant, and no prefix the preferred form would contract."""
+    if p.parent not in _ONE_ATOM_PARENTS or p.unit.encl is None:
+        return False
+    if p.hydro or p.ih or p.repl or p.endings or p.parent_locs:
+        return False
+    bad = {"amino": _NOT_ON_AMINO, "oxy": _NOT_ON_OXY}.get(p.parent)
+    for pr in p.prefixes:
+        if pr.locs:
+            return False
+        if bad is not None and bad.search(pr.raw.strip("()[]{}")):
+            return False
+    return True

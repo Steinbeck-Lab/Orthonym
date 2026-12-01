@@ -102,11 +102,13 @@ def test_a_name_only_a_breadth_producer_built_is_declined():
     # tests/integration/test_pb_r_strict_ring_prefix.py) and it is pin_verified; the sulfinyl
     # prefix of this benzimidazole is still a breadth piece
     # (PB merge) the sulfinylbenzimidazole used before is named by the strict first run since lane P ('methanesulfinyl',;
-    # the dihydropyridazinyl prefix of this aminoethanol is still a breadth piece
-    smi = "CN(CCO)C1=CNNC=C1"
+    # (lane rdc) 'CN(CCO)C1=CNNC=C1' left this test: an 'amino' unit counts as covered now and its re-run name
+    # '2-[(1,2-dihydropyridazin-4-yl)(methyl)amino]ethan-1-ol' is certified, a PIN, the Blue Book:
+    # hydro after the free valence for lowest locants); the dihydropyridazinylmethyl prefix below is still a breadth piece
+    smi = "CN(CCO)CC1=CNNC=C1"
     assert_default_tier_declines(smi)
     assert strict_path_row(smi)["tier"] == "pin_unverified"
-    assert_best_effort_gives(smi, "2-[(1,2-dihydropyridazin-4-yl)(methyl)amino]ethan-1-ol")
+    assert_best_effort_gives(smi, "2-{[(1,2-dihydropyridazin-4-yl)methyl](methyl)amino}ethan-1-ol")
 
 
 def test_an_inositol_is_declined_at_the_default_tier_and_ships_at_best_effort():
