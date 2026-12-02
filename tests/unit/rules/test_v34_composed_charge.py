@@ -829,9 +829,9 @@ def test_ws_noabstain_ring_phosphate_bromopurine_nucleotide_full_rt():
     # indicated hydrogen, the hydro prefixes come after (Example 5,
     # '1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl'): '6-oxo-1,6-dihydro-9H-purin-9-yl'. The
     # sugar-phosphate bicycle has no catalogue parent and keeps its von Baeyer name. OPSIN
-    # 2.9.0 reads this name back to the input's full InChIKey.
+    # 2.9.0 reads this name back to the input's full InChIKey. The ring P(V) is cited 3λ5 (the Blue Book).
     assert name == ("(1S,6R,8R,9R)-8-(2-amino-8-bromo-6-oxo-1,6-dihydro-9H-purin-"
-                    "9-yl)-9-hydroxy-3-oxido-3-oxo-2,4,7-trioxa-3-"
+                    "9-yl)-9-hydroxy-3-oxido-3-oxo-2,4,7-trioxa-3λ5-"
                     "phosphabicyclo[4.3.0]nonane")
     assert verified == name  # full-InChIKey CONFIRMED
 

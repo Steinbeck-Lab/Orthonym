@@ -2627,7 +2627,7 @@ def is_substituted_substituent(
         return is_substituted_substituent(work[_stereo_block.end():], mol=mol,
                                           atoms=atoms, attachment=attachment)
 
-    lowered = work.lower()
+    lowered = re.sub(r'λ\d+', '', work.lower())    # a λ marks a locant, not a unit ('2,2-diiodo-2λ5-phospha...')
 
     # GRAPH-PRIMARY. When a caller supplies the fragment, is a
     # question about the skeleton and the graph answers it directly; the name is

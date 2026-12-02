@@ -57,7 +57,7 @@ def test_the_cage_name_without_lambda_is_no_longer_a_pin():
     smiles = "CC12COP(=S)(OC1)OC2"
     assert _tiered_namer("pin", "pin").name_tiered(smiles)["tier"] != "pin_verified"
     row = _tiered_namer("pin", "best-effort").name_tiered(smiles)
-    assert (row["name"], row["tier"]) == ("4-methyl-1-sulfanylidene-2,6,7-trioxa-1-phosphabicyclo[2.2.2]octane",
+    assert (row["name"], row["tier"]) == ("4-methyl-1-sulfanylidene-2,6,7-trioxa-1λ5-phosphabicyclo[2.2.2]octane",
                                           "systematic_verified")
 
 

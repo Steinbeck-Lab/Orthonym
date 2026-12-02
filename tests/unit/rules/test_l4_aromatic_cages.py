@@ -90,7 +90,7 @@ LAMBDA5_SPIRO_NAME = (
     "[1,3,2]dioxaphospholane]")
 LAMBDA6_SPIRO = "C1=CS23(C=N1)(OP(=O)(O2)O3)C(=O)O"
 LAMBDA6_SPIRO_NAME = (
-    "1-carboxy-3-oxo-1λ6-spiro[2,4,5-trioxa-1-thia-3-phosphabicyclo[1.1.1]pentane-1,1'-[1,3]thiazole]")
+    "1-carboxy-3-oxo-1λ6-spiro[2,4,5-trioxa-1-thia-3λ5-phosphabicyclo[1.1.1]pentane-1,1'-[1,3]thiazole]")
 
 #: a fused aromatic macrocycle of 18 rings (above the best-effort ceiling of 15), one biconnected ring system
 BEYOND_RINGS = ("C1=CC=C2C(=C1)C=CC3=C2C=CC4=C5C6=C7C8C9=CC=CC=C9C(C7=NC=C6N1C5=C(C=C34)C2=C3C4C5=CC=CC=C5C(C3="

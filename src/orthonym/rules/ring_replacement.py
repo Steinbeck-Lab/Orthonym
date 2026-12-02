@@ -302,7 +302,7 @@ def _ring_count(mol, ring_atoms: Set[int]) -> int:
     return bonds - len(ring_atoms) + components
 
 
-def vb_lambda_for_atom(mol, atom_idx: int) -> Optional[int]:
+def vb_lambda_for_atom(mol, atom_idx: int, ring_bonds_only: bool = True) -> Optional[int]:
     """λ bonding number (/ placement per-topology
     / / /) for a ring 'a'-prefix atom, or None.
 
@@ -351,7 +351,13 @@ def vb_lambda_for_atom(mol, atom_idx: int) -> Optional[int]:
         return lam
     valences = [v for v in GetPeriodicTable().GetValenceList(atom.GetAtomicNum())
                 if v > 0]
-    degree = atom.GetDegree()
+    # the skeletal degree is the number of skeletal (ring) bonds: an exocyclic substituent or =O/=S is no skeletal bond,
+    # so the ring P of a cage phosphate ester (three ring bonds, valence 5) is cited 1λ5 ('2,6,7-trioxa-1λ5-phospha-
+    # bicyclo[2.2.2]octane'; λ "placed before the appropriate 'a' prefix", the Blue Book); an atom of an
+    # acyclic 'a' chain has no ring bond, so every nonstandard bonding number of it is cited (
+    # the Blue Book). ``ring_bonds_only=False`` keeps the total degree: the bicyclo numbering tie-break reads it,
+    # so this change cites more λ without moving any locant (the order of λ against the suffix is an open ruling).
+    degree = (sum(1 for b in atom.GetBonds() if b.IsInRing()) if ring_bonds_only else atom.GetDegree())
     forced = min((v for v in valences if v >= degree), default=None)
     if forced is not None and lam == forced:
         return None  # connectivity-forced valence; inferred (no spurious λ)
