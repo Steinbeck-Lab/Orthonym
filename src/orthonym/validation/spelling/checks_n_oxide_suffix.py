@@ -11,6 +11,12 @@ as substituent groups by using the prefix 'amino'"; '2-(3-carbamoyl-5-carboxyphe
 
 Read: a single fragment with a ring N+ bonded to an O- and no other charge (a nitro group aside), a name that ends in
 '<locants>-oxide' or 'N-oxide' (or di-/tri-), and a suffix in what comes before it.
+
+The oxidised ring nitrogen is cited by its ring number ('pyridine 1-oxide', '2H-pyrrole 1-oxide'): where the book
+writes the oxide of a ring heteroatom by functional class it cites the ring number ('1,2-thiazinane 1-oxide',
+the Blue Book; '[1-15N]pyrazine 1-oxide', the Blue Book); the italic 'N-oxide' names a chain amine or
+imine nitrogen, which has no number of its own ('N-methylpropan-2-imine N-oxide (PIN)', the Blue Book).
+So '2H-pyrrole N-oxide' names the right structure in another style, and is not the PIN.
 """
 from __future__ import annotations
 
@@ -31,6 +37,11 @@ _SUFFIX_END = re.compile(
     r"amide|carboxamide|sulfonamide|carbonitrile|nitrile|carbaldehyde|[a-z]al|one|thione|ol|thiol|amine|imine|"
     r"carbohydrazide|hydrazide|carboximidamide|amidine|oxime|hydrazone|anhydride|"
     r"carbonyl (?:fluoride|chloride|bromide|iodide))$")
+
+
+_CHAIN_N_OXIDE = Chem.MolFromSmarts('[#7+;!R]-[O-]')
+#: the locants before '-oxide' at the end of a name part ('N-oxide', '1,N-dioxide', "N'-oxide")
+_OXIDE_LOCANTS = re.compile(r"\s+((?:N'*|\d+'*)(?:,(?:N'*|\d+'*))*)-(?:di|tri)?oxide$")
 
 
 def _oxide_component(frag) -> bool:
@@ -64,3 +75,26 @@ def ring_n_oxide_suffix_check(mol, name):
         return None
     return SpellingFailure('P-62.5', "a ring N-oxide is senior to the other classes (zwitterion): the parent of "
                                      "the oxide carries no suffix, other groups are prefixes")
+
+
+def _chain_n_oxide(mol) -> bool:
+    """An N-oxide on a chain nitrogen anywhere in ``mol`` (a nitro group is none): its 'N-oxide' is right, and a name
+    part is not matched to its component here."""
+    nitro = {m[0] for m in mol.GetSubstructMatches(_NITRO)}
+    return any(m[0] not in nitro for m in mol.GetSubstructMatches(_CHAIN_N_OXIDE))
+
+
+@register('P-62.5')
+def ring_n_oxide_takes_its_locant(mol, name):
+    """A failure when every N-oxide of ``mol`` is on a ring nitrogen and ``name`` cites one with the italic 'N'."""
+    if not name or P10.search(name):
+        return None
+    if _chain_n_oxide(mol) or not any(_oxide_component(frag) for frag in Chem.GetMolFrags(mol, asMols=True)):
+        return None
+    parts = re.sub(r"\s*\(\d+(?:/\d+)+\)$", "", name.strip()).split("\u2014")
+    for part in parts:
+        m = _OXIDE_LOCANTS.search(part.strip())
+        if m and any(loc.startswith('N') for loc in m.group(1).split(',')):
+            return SpellingFailure('P-62.5', "the oxide of a ring nitrogen cites the ring number of that nitrogen "
+                                             "('pyridine 1-oxide'), not the italic 'N'")
+    return None
