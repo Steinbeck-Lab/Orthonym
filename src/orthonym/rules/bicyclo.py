@@ -627,7 +627,7 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
 
     _ring_lambda = {}
     for i in hetero:
-        _lam = vb_lambda_for_atom(mol, i)
+        _lam = vb_lambda_for_atom(mol, i, ring_bonds_only=False)     # the numbering as before: an open ruling
         if _lam is not None:
             _ring_lambda[i] = _lam
 

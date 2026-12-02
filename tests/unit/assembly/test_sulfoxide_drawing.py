@@ -21,9 +21,11 @@ def best_effort():
 
 def test_fused_sulfoxide_named_through_its_s_o_drawing(best_effort):
     row = best_effort.name_tiered(_FUSED)
-    # (R) by hand: from O-, the lone pair, C7a and CH2 run clockwise ('@@'); O > C7a > CH2 > lone pair
+    # (R) by hand: from O-, the lone pair, C7a and CH2 run clockwise ('@@'); O > C7a > CH2 > lone pair. The ring S(IV)
+    # is cited 7λ4 (a nonstandard bonding number, the Blue Book; in a von Baeyer name before the 'a' prefix,
+    # the Blue Book)
     assert (row["name"], row["tier"], row["source"]) == (
-        "(7R)-3-amino-5-(methylamino)-7-oxo-7-thia-2,4-diazabicyclo[4.3.0]nona-1(6),2,4-triene",
+        "(7R)-3-amino-5-(methylamino)-7-oxo-7λ4-thia-2,4-diazabicyclo[4.3.0]nona-1(6),2,4-triene",
         "systematic_verified", "sulfoxide_drawing")
 
 
