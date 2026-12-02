@@ -1743,7 +1743,8 @@ def _name_aliphatic_n_oxide(mol, matches) -> Optional[str]:
     """Name aliphatic N-oxide: e.g., 'trimethylamine N-oxide'.
 
     Strategy: remove O- atom, change N from +1 to 0 charge,
-    name the neutral amine, then append ' N-oxide'.
+    name the neutral amine, then append ' N-oxide'. A single RING nitrogen takes its ring number instead
+    ('1-methylpiperidine 1-oxide', n_oxide_locant).
     """
     from rdkit import Chem
     from rdkit.Chem import RWMol
@@ -1778,7 +1779,19 @@ def _name_aliphatic_n_oxide(mol, matches) -> Optional[str]:
 
     if not base_name:
         return None
-
+    if len(matches) == 1 and mol.GetAtomWithIdx(n_idx).IsInRing():
+        # a ring nitrogen takes its ring number ('1-methylpiperidine 1-oxide'), as in the aromatic and imine paths; a
+        # ring N is no amine suffix, so the ring N-oxide spelling checks judge the name instead of the amine label,
+        # where they can read the molecule
+        from ..validation.spelling.checks_n_oxide_suffix import ring_n_oxide_is_read
+        from .n_oxide_locant import n_oxide_count, verified_oxide_locant_name
+        atom_map = []
+        frags = Chem.GetMolFrags(mol, asMols=True, fragsMolAtomMapping=atom_map)
+        frag = next(f for f, idxs in zip(frags, atom_map) if n_idx in idxs)
+        read = ring_n_oxide_is_read(frag) and n_oxide_count(frag) == 1      # one oxide of any kind in the component
+        ring_name = verified_oxide_locant_name(mol, n_idx, base_name) if read else None
+        if ring_name:
+            return ring_name
     from ..rules.amine_oxide_label import record_unless_sole_amine_suffix
     return record_unless_sole_amine_suffix(f"{base_name} N-oxide", modified_mol)
 
