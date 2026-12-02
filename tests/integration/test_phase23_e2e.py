@@ -156,7 +156,7 @@ LACTAM_ROUNDTRIP = [
     ("C1CC(=O)N1", "azetidin-2-one"),
     ("C1CCC(=O)N1", "pyrrolidin-2-one"),
     ("C1CCCC(=O)N1", "piperidin-2-one"),
-    ("C1CCCCC(=O)N1", "azepan-2-one"),  #; PIN per (the Blue Book)
+    ("C1CCCCC(=O)N1", "azepan-2-one"),  # PIN per (the Blue Book)
 ]
 
 # Ring assembly names for OPSIN round-trip

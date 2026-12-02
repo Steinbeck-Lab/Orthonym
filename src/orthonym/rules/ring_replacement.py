@@ -33,7 +33,7 @@ spiro path *invented* a morpheme for it (``polycyclic_bridged``'s
 
 The table is CLOSED, so fail-closed is the only sound design
 -----------------------------------------------------------
-The Blue Book's replacement-prefix set is Table 1.5 ([BBv2:6436-6443])
+The Blue Book's replacement-prefix set is Table 1.5 ((the Blue Book))
 and it is a fixed list, not a generative rule. verbatim: *"Nondetachable
 prefixes, called 'a' prefixes, are used to designate the replacing skeletal atoms
 with their standard bonding number. Those related to these recommendations are
@@ -44,7 +44,7 @@ temporary limitation.
 
 (Earlier revisions of this docstring cited "/ Table 2.8" for the
 replacement set. Table 2.8 is *"Retained names of heterocyclic parent ring
-components"* [BBv2:11511] -- an unrelated table. Corrected against the book.)
+components"* (the Blue Book) -- an unrelated table. Corrected against the book.)
 
 In particular **Zn, Cd and Hg appear in NO replacement table** -- mercury was
 explicitly DELETED by -- and such rings are named by organometallic
@@ -61,17 +61,17 @@ NOT cover the same elements:
 ===============  ===========================================  ========  ==========
 rule             governs                                      elements  citation
 ===============  ===========================================  ========  ==========
-general / chains, "naming and numbering" **25** [BBv2:6446]
-citation order INSIDE a von Baeyer name **22** [BBv2:9765]
-numbering seniority when there is a CHOICE **18** [BBv2:9789]
+general / chains, "naming and numbering" **25** (the Blue Book)
+citation order INSIDE a von Baeyer name **22** (the Blue Book)
+numbering seniority when there is a CHOICE **18** (the Blue Book)
 ===============  ===========================================  ========  ==========
 
 drops ``At````Po`` and ``C``; drops those three **and** the
 four halogens. Emitting a replacement prefix needs BOTH a citation position and a
 numbering rank, so the set this module may spell is the intersection --
-'s 18 elements -- and the ring halogens admitted by
+the rule's 18 elements -- and the ring halogens admitted by
 ``lambda_convention.FUSED_RING_LAMBDA_HALOGENS`` (iodine, since lane L3: its citation
-position is 's, its numbering rank the one of that order, ahead of oxygen -- the order the
+position is the rule's, its numbering rank the one of that order, ahead of oxygen -- the order the
 book itself gives for a numbering choice among heteroatoms with the halogens first
 (the Blue Book: "low locants are assigned in accord with the following decreasing seniority order
 of heteroatoms: F > Cl > Br > I > O > S > ...") and (: "the locant '1' is given to the
@@ -89,15 +89,15 @@ chain namer (``2,5,8-trioxanonane``). Same nomenclature family, different
 parent class and a different numbering source; they share no state. Its own
 element table is deliberately NOT extended alongside this one: whether skeletal
 replacement or the substitutive parent hydride (``alumane`` / ``gallane`` /
-``indigane`` / ``thallane``, Table 2.1 [BBv2:7924-7930]) is the PIN for a
+``indigane`` / ``thallane``, Table 2.1 (the Blue Book)) is the PIN for a
 Group-13 atom embedded in a CHAIN is a selection question this module does
 not answer, and the chain path fails closed until it is answered.
 
 Relationship to ``data/hw_heteroatoms.py``: that is **Table 2.4**
 , the Hantzsch-Widman monocycle context, which spells two of the
-same elements DIFFERENTLY on purpose -- ``aluma`` "(not alumina)" [BBv2:8245] and
+same elements DIFFERENTLY on purpose -- ``aluma`` "(not alumina)" (the Blue Book) and
 ``indiga`` "(not inda)", under a footnote reading "Compare with Table 1.5"
-[BBv2:8250]. A prefix is therefore a function of *(element, nomenclature
+(the Blue Book). A prefix is therefore a function of *(element, nomenclature
 context)*, never of the element alone. Do not unify the two tables.
 """
 from __future__ import annotations
@@ -115,13 +115,13 @@ from ..data.locant_text import render_locants
 # ---------------------------------------------------------------------------
 # Blue Book Table 1.5, COMPLETE -- element -> (prefix, STANDARD bonding number).
 #
-# Transcribed verbatim from [BBv2:6436-6443]. The table is printed as a 5x5 grid
+# Transcribed verbatim from (the Blue Book). The table is printed as a 5x5 grid
 # whose column headers ARE the standard bonding numbers, so each row below carries
 # the number from its own column -- the second value is Blue Book data, never a
 # periodic-table default. 'a' prefixes designate the replacing
 # skeletal atoms "with their standard bonding number", which is what makes an
 # atom whose actual bonding number differs need the lambda convention
-# (e.g. the PIN ``6lambda5-phosphaspiro[4.5]decane`` [BBv2:6452]).
+# (e.g. the PIN ``6lambda5-phosphaspiro[4.5]decane`` (the Blue Book)).
 #
 # This constant is the BOOK'S TABLE, not the set this module may emit -- see
 # ``HETEROATOM_PREFIXES``. It exists so every one of the 25 rows has an explicit,
@@ -144,11 +144,11 @@ TABLE_1_5: Dict[str, Tuple[str, int]] = {
     'In': ('inda', 3), 'Tl': ('thalla', 3),
 }
 
-# [BBv2:9765], verbatim: the replacement prefixes are "cited in the
+# (the Blue Book), verbatim: the replacement prefixes are "cited in the
 # order: F > Cl > Br > I > O > S > Se > Te > N > P > As > Sb > Bi > Si > Ge > Sn >
 # Pb > B > Al > Ga > In > Tl". TWENTY-TWO elements -- At, Po and C have no von
 # Baeyer citation position at all. (Cross-check: Table 2.4, the Hantzsch-Widman
-# table [BBv2:8236-8248], is "in decreasing order of seniority" over the SAME 22
+# table (the Blue Book), is "in decreasing order of seniority" over the SAME 22
 # elements in the SAME sequence, which is why the HW-ordered spiro sites agree
 # with this one for every element either can reach.)
 VB_CITATION_ORDER: Tuple[str, ...] = (
@@ -159,7 +159,7 @@ VB_CITATION_ORDER: Tuple[str, ...] = (
     'B', 'Al', 'Ga', 'In', 'Tl',
 )
 
-# [BBv2:9789], verbatim: "If there is still a choice, low locants are
+# (the Blue Book), verbatim: "If there is still a choice, low locants are
 # assigned in accord with the decreasing seniority order of heteroatoms O > S >
 # Se > Te > N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl."
 # EIGHTEEN elements: the four halogens are absent here even though ranks
@@ -198,11 +198,11 @@ VB_INADMISSIBLE = {element: reason for element, reason in VB_INADMISSIBLE.items(
 # The halogens that are not admitted: ranks them for citation, gives no numbering rank
 # (an admitted halogen takes the rank of the citation order, below), the book prints no ring replacement
 # name with one (its halogen ring examples are Hantzsch-Widman and fusion names: ``1H-1lambda3-iodole``,
-# ``3H-3lambda3,2,4-benziodadioxepine`` (PIN) [BBv2:14557], ``lambda3-iodane`` [BBv2:7968]), and a
+# ``3H-3lambda3,2,4-benziodadioxepine`` (PIN) (the Blue Book)``lambda3-iodane`` (the Blue Book)), and a
 # panel has to show the element's names read back before it is listed.
 
 # The elements this module MAY spell: (citation) INTERSECT
-# (numbering) = 's eighteen. The integer is a relative sort key that
+# (numbering) = the rule's eighteen. The integer is a relative sort key that
 # doubles as both orders (see ``VB_NUMBERING_SENIORITY``); the strings come from
 # ``TABLE_1_5`` so a spelling cannot drift from the book. The O..B rows keep the
 # keys 1..14 they have always had, so extending the table did not renumber -- and
@@ -346,7 +346,7 @@ def vb_lambda_for_atom(mol, atom_idx: int) -> Optional[int]:
         # bonding number is never the standard one and (the Blue Book: "The symbol
         # lambda-n is used to describe heteroatoms having nonstandard bonding numbers ... placed
         # immediately after the locant") has it cited whatever the degree forces: '1lambda3-iodane'
-        #, '1lambda3-iodinane (PIN)', '2lambda3-iodabicyclo[2.2.1]heptane'
+        # '1lambda3-iodinane (PIN)', '2lambda3-iodabicyclo[2.2.1]heptane'
         # read by OPSIN as the name without the symbol, the same structure
         return lam
     valences = [v for v in GetPeriodicTable().GetValenceList(atom.GetAtomicNum())

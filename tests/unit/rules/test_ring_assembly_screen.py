@@ -38,7 +38,7 @@ ROWS = [
     ("C1CCNC(C1)c1ccccn1", True),
     # '2,3-dihydro-1,1'-biphenyl (PIN)', not '(cyclohexa-1,3-dien-1-yl)benzene'
     ("C1(=CC=CCC1)c1ccccc1", True),
-    # a benzene ring and a cyclohexene ring: hydro prefixes ()
+    # a benzene ring and a cyclohexene ring: hydro prefixes
     ("C1=C(CCCC1)c1ccccc1", True),
     # three rings: only the two-ring benzene + cyclohexane assembly is substitutive;
     # '1²,1⁵,2²,2³-tetrahydro-1¹,2¹:2⁴,3¹-terphenyl (PIN)', '...-dodecahydro-1¹,2¹:2⁴,3¹-

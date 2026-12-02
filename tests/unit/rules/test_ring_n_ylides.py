@@ -46,7 +46,7 @@ ROWS = [
     # The two shapes that this builder declined before lane ION2 (a ring with an exocyclic double bond, an azole whose
     # other nitrogen carries a group). method (1), the Blue Book: "all prefix names are formed by adding
     # the suffixes 'yl', 'ylidene', etc. to the cation name", the cation name being the parent hydride and a hydron
-    #, here '3H-pyrrol-1-ium' and '1-methyl-1H-imidazol-3-ium'; the source gives no ring N-imide
+    # here '3H-pyrrol-1-ium' and '1-methyl-1H-imidazol-3-ium'; the source gives no ring N-imide
     # example. Independent check: the fresh OPSIN read below (2.9.0 and the dev pin both read these names) puts the
     # charges on the atoms of the input. Mutation: ``test_the_fused_cation_fallback_is_what_names_them``.
     ("CCCCC=C1C(CCCC)=C(c2ccccc2)[N+]([NH-])=C1c1ccccc1",

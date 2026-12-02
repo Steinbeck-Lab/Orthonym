@@ -1626,7 +1626,7 @@ def _mancude_ring_parent_nh(mol, ring_atoms):
 
 
 # Single-chalcogen pyran family: 2H-/4H-pyran and chalcogen analogues are PINs
-# (BB Table 2.2, lines 2164/8141). These mancude parents do NOT aromatize, so
+# (BB Table 2.2, the Blue Book). These mancude parents do NOT aromatize, so
 # they are built here rather than via _mancude_ring_parent.
 _CHALCOGEN_PYRAN_BASE = {'O': 'pyran', 'S': 'thiopyran',
                          'Se': 'selenopyran', 'Te': 'telluropyran'}
@@ -2119,7 +2119,7 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
     suffix_hetero_name = 'oxo'
     all_carbonyls = set(_ring_carbonyl_carbons(mol, all_ring_atoms))
     if not all_carbonyls:
-        #: heavier-chalcogen ketone analogues (replacement) — thione
+        # heavier-chalcogen ketone analogues (replacement) — thione
         # (=S), then selone (=Se) — are senior to imine and take the -thione /
         # -selone suffix with the SAME added-indicated-H numbering as -one (the
         # engine is suffix-agnostic). Previously these fell through to the
@@ -2338,8 +2338,8 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
         # 'O=c1[nH]c(=Cc2ccccc2)c(=O)[nH]c1=Cc1ccccc1' -- although no ring bond is
         # double in its (only) Kekule structure. Such a ring is saturated: its ring
         # ketone takes the saturated parent, 'piperazine-2,5-dione' as for the
-        # mono-ylidene (':28267 piperidin-2-one (PIN)', ':29325
-        # imidazolidine-2,4-dione (PIN)', ':29344 1,3-diazinane-2,4,6-trione (PIN)
+        # mono-ylidene ('piperidin-2-one (PIN)', '
+        # imidazolidine-2,4-dione (PIN)', '1,3-diazinane-2,4,6-trione (PIN)
         # pyrimidine-2,4,6(1H,3H,5H)-trione'), never a mancude parent with hydro
         # prefixes ('1,3,4,6-tetrahydropyrazine-2,5-dione').
         try:

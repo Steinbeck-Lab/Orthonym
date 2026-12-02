@@ -26,7 +26,7 @@ class TestVonBaeyerE2E:
             f"Expected -ene or norbornene, got: {result}"
 
     def test_cubane_retained_name(self):
-        """Cubane: retained name AND PIN per IUPAC (Blue Book 9881)."""
+        """Cubane: retained name AND PIN per IUPAC (Blue Book)."""
         # Cubane = pentacyclo[4.2.0.0(2,5).0(3,8).0(4,7)]octane, retained name preferred.
         # a phase: the prior SMILES C12C3C4C1C5C3C4C25 was the WRONG (CH)8 cage
         # isomer (InChIKey BOLISNSTKUABPW); the true cubane canonical is below

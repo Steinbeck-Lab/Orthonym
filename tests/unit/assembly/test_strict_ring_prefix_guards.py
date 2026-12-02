@@ -277,7 +277,7 @@ def test_inside_the_rerun_the_breadth_producer_still_runs_when_the_strict_one_de
     ("CC(=O)N1CCCc2ccccc21", 3, "3,4-dihydroquinolin-1(2H)-yl", False),
     ("CC(=O)N1CC2CCCN2CC1", 3, "octahydropyrrolo[1,2-a]pyrazin-2-yl", True),            #
     ("CC(=O)N1CC2CCCN2CC1", 3, "hexahydropyrrolo[1,2-a]pyrazin-2(1H)-yl", False),
-    ("CC(=O)N1Cc2ccccc2C1", 3, "2,3-dihydro-1H-isoindol-2-yl", False),                  #, indicated hydrogen
+    ("CC(=O)N1Cc2ccccc2C1", 3, "2,3-dihydro-1H-isoindol-2-yl", False),                  # indicated hydrogen
     ("CC(=O)N1CCCCC1", 3, "piperidin-1-yl", False),                                      # no hydro prefix
     ("CC(=O)C1CCCc2ccccc21", 3, "1,2,3,4-tetrahydronaphthalen-1-yl", False),             # a carbon
 ])
@@ -287,7 +287,7 @@ def test_n_yl_without_added_hydrogen(smiles, attach, tail, expected):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    #: two pyridines on one amine nitrogen tie on the ring-system score
+    # two pyridines on one amine nitrogen tie on the ring-system score
     ("CN1C(=C(C(=N1)Br)[N+](=O)[O-])N2CCC(CC2)N(C3=CN=C(C=C3)OC(F)F)C4=C(C=CN=C4)OC", True),
     ("CN(c1ccccc1)c1ccccc1", True),
     ("CN(c1ccccc1)C1CCNCC1", False),                                  # benzene against piperidine

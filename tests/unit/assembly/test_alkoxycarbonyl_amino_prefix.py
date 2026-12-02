@@ -274,7 +274,7 @@ class TestWholeName:
         ("C[C@H](NC(=O)OC(C)(C)C)C(=O)O",
          "(2S)-2-[(tert-butoxycarbonyl)amino]propanoic acid"),
         # Cbz-glycine: the compound benzyloxy forces a third mark level, the
-        # shape of 's '{[(cyclohexylmethyl)sulfonyl]amino}acetic
+        # shape of the rule's '{[(cyclohexylmethyl)sulfonyl]amino}acetic
         # acid'.
         ("OC(=O)CNC(=O)OCc1ccccc1",
          "{[(benzyloxy)carbonyl]amino}acetic acid"),

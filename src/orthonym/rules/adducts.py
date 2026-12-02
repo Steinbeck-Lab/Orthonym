@@ -51,7 +51,7 @@ EM_DASH = "—"
 # the fragment's element symbol and mapped to the component's own name. Water
 # is cited last; the hydracids use the binary names the Blue Book's own
 # examples use ("3-[(2S)-1-methylpyrrolidin-2-yl]pyridine—hydrogen
-# chloride (1/1)", the Blue Book line 4677).
+# chloride (1/1)", the Blue Book).
 #
 # The nonmetal hydrides below (methane/hydrogen sulfide/phosphane) are genuine
 # neutral molecular species that occur as adduct partners in the corpus; each
@@ -816,7 +816,7 @@ def _hydrate_word_form(named: List[Tuple[str, int]],
 
     Defined ONLY when every non-water component shares one count p; the
     prefix encodes the reduced water:parent ratio w/p — n/1 -> mono/di/
-    tri/..., 1/2 -> hemi, 3/2 -> sesqui (line 4657; the Blue Book
+    tri/..., 1/2 -> hemi, 3/2 -> sesqui (the Blue Book
     pairs (2/2/3) with 'sesquihydrate'). Anything else returns None and
     the caller emits the always-valid proportion notation instead.
     """

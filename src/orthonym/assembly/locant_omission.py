@@ -460,7 +460,7 @@ def l4_no_isomer_by_relocation(
     ⚠ The four spellings of -- *"As an exception the locant is not omitted
     from propan-2-one, butan-2-one, prop-2-enoic acid and prop-2-ynoic acid although
     unambiguous without a locant"* -- are exceptions to THIS licence (that sentence
-    closes 's block). They are NOT enumerated here, deliberately: the set
+    closes the rule's block). They are NOT enumerated here, deliberately: the set
     is demonstrably OPEN -- ``prop-2-enamide (PIN)``,
     ``...prop-2-enenitrile (PIN)`` and ``prop-2-enoyl (preferred
     prefix)`` are all equally unambiguous without a locant and all
@@ -973,7 +973,7 @@ def _has_letter_locant(locants: Iterable) -> bool:
 # ``has_isotope=False``.
 #
 # So we shipped ``hexamethyl(13C1)benzene`` and ``(2-13C1)cyclohexanol`` against
-#: *"In preferred IUPAC names, locants are omitted if no
+# *"In preferred IUPAC names, locants are omitted if no
 # locants are necessary in unmodified names. However, if isotopic modification requires a
 # locant to specify its position, then all locants must be specified and none are
 # omitted."* -- whose own example prints the elided form as the rejected one:

@@ -36,7 +36,7 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
 # the preferred names (PIN): the amine, the carboxamide and the sulfonamide are the class, the azido group a prefix of
 # the N (amides, amines).
 # UNVERIFIED against the book: it prints no N-azido amine, amide or sulfonamide, so these names rest on the
-# reading of 's general sentence ("all characteristic groups cited as prefixes (see Table 5.1)", azido is in
+# reading of the rule's general sentence ("all characteristic groups cited as prefixes (see Table 5.1)", azido is in
 # Table 5.1) and on the docstring above, which named 'N-azido-N-methylmethanamine' as the PIN before the
 # producer existed. What would make them wrong: a Blue Book ruling that a nitrogen chain is the parent.
 PIN_ROWS = [
@@ -153,7 +153,7 @@ def test_the_zwitterion_name_is_not_offered_for_the_azide_drawing():
 
 
 def test_azidobenzene_and_the_twin_of_an_azide_on_carbon_are_unchanged():
-    """'azidobenzene (PIN)'; an azide on carbon is not an azide on nitrogen."""
+    """ 'azidobenzene (PIN)'; an azide on carbon is not an azide on nitrogen."""
     from orthonym import Orthonym
     jar_or_skip()
     for smiles, name in (("[N-]=[N+]=Nc1ccccc1", "azidobenzene"), ("CC[N-][N+]#N", "azidoethane")):

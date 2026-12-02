@@ -6,7 +6,7 @@ decides the label.
   '... cyclohexyl(oxo)methyl';
 * concatenated '(azetidin-1-yl)carbonyl' is method (2);
 * the amido prefix (method (1)) is the PIN form;
-*,: an 'a' chain the book does not allow.
+* : an 'a' chain the book does not allow.
 """
 import pytest
 from rdkit import Chem

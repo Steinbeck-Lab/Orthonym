@@ -628,7 +628,7 @@ def main(args: List[str] = None) -> int:
         ),
     )
 
-    #: confidence-tiered output surface. Default 'pin' is the
+    # confidence-tiered output surface. Default 'pin' is the
     # existing PIN-or-abstain behavior byte-identically; 'valid' adds
     # RT-verified general-engine names (T3); 'best-effort' additionally
     # ships E1-certified names OPSIN could not verify (T4). No tier ever
@@ -865,7 +865,7 @@ def main(args: List[str] = None) -> int:
             "on_failure": parsed.on_failure,
         }
 
-        #: --engine-only diagnostic branch (before the tier branch: a
+        # --engine-only diagnostic branch (before the tier branch: a
         # pure inspection surface, never a production emit path).
         if getattr(parsed, "engine_only", False):
             return _engine_only(parsed)
@@ -876,7 +876,7 @@ def main(args: List[str] = None) -> int:
         # --emit-tier pin without --provenance stays on the name_compound path below, which is byte-identical
         # to the default of releases up to 1.0.x.
         _emit_tier = getattr(parsed, "emit_tier", "pin")
-        #: --binding-proof also selects this branch, because it is the
+        # --binding-proof also selects this branch, because it is the
         # only single-SMILES surface that constructs the namer directly (the
         # default path goes through name_compound). Without it the flag would
         # parse and then silently do nothing -- the same failure mode the

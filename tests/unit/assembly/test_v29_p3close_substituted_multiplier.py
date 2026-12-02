@@ -20,7 +20,7 @@ in which `G` is a hyphen, `!` a space and `P"16.x`/`PG16.x` a rule number):
 
 *   `**P"16.3** MULTIPLICATIVE!PREFIXES!'DI',!'TRI',!ETC. *vs*.'BIS',!'TRIS',!ETC.`
     (`the Blue Book`) — the chapter that owns this decision.
-*   `### **P"16.3.2** General!methodology.` (`:7031`) clause **(a)**: "*determine
+* `### **P"16.3.2** General!methodology.` clause **(a)**: "*determine
     whether the component to be multiplied is simple or compound.  Simple
     components are unsubstituted parent hydrides, such as naphthalene;
     unsubstituted prefixes, such as ethyl or tert-butyl; functionalized parent
@@ -32,12 +32,12 @@ in which `G` is a hyphen, `!` a space and `P"16.x`/`PG16.x` a rule number):
     would be AMBIGUOUS if multiplied by 'di' — the existing
     `CATENATION_AMBIGUOUS_PREFIXES` leg, which this change preserves untouched.
 *   `P"16.3.4 Parentheses!(round!brackets)!...!are!used!to!enclose!multiplied!
-    components!that!are:` (`:7085`) clause **(a)** "*simple substituent prefixes
+    components!that!are:` clause **(a)** "*simple substituent prefixes
     having locants*" with the verbatim example `di(propanG2Gyl)!(preferred!
-    prefix)` at `:7087` and `tetra(naphthalenG2Gyl)!(preferred!prefix)` at
-    `:7089` — parentheses AND a simple multiplier, together, on a locant-bearing
+    prefix)` at and `tetra(naphthalenG2Gyl)!(preferred!prefix)` at
+    — parentheses AND a simple multiplier, together, on a locant-bearing
     prefix.  Clause (f) adds `di(bicyclo[3.2.1]octanG3Gyl)!(preferred!prefix)`.
-*   `**P"16.3.5**` (`:7104`) clause **(a)**: "*The numerical prefixes 'bis',
+* `**P"16.3.5**` clause **(a)**: "*The numerical prefixes 'bis',
     'tris', 'tetrakis', etc. are used to indicate a multiplicity of: (a) compound
     or complex (i.e. **substituted**) prefixes*" — examples
     `bis(2GchloropropanG2Gyl)`, `bis(dimethylamino)`, `bis(bromomethyl)`, all
@@ -46,14 +46,14 @@ in which `G` is a hyphen, `!` a space and `P"16.x`/`PG16.x` a rule number):
 The decisive matched pair, one molecule apart, both PINs:
 
 * `1,4-di(propan-2-yl)cyclohexane (PIN)` (`the Blue Book`)
-*   `1,4-bis(2-chloropropan-2-yl)benzene (PIN)` (`:25793`)
+* `1,4-bis(2-chloropropan-2-yl)benzene (PIN)`
 
 Same parent, same locants; `di` while the prefix is unsubstituted, `bis` the
 moment it is substituted.  That pair, not the presence of a digit, is the rule.
 
 Two further verbatim PINs pin the Group-14 and negative cases:
-`ethyldi(propanG2Gyl)silane!(PIN)` (`:7294`) and
-`1,3,5-tri(decyl)cyclohexane (PIN) (not 1,3,5-tris(decyl)cyclohexane)` (`:25715`).
+`ethyldi(propanG2Gyl)silane!(PIN)` and
+`1,3,5-tri(decyl)cyclohexane (PIN) (not 1,3,5-tris(decyl)cyclohexane)`.
 """
 
 import pytest
@@ -253,7 +253,7 @@ def test_a_functional_suffix_always_takes_the_basic_multiplier(suffix):
 def test_the_thioic_acid_suffix_exception_takes_bis():
     """is an EXPLICIT exception to.
 
-    BB `:7104`: `bis(thioic acid)` is a "multiple preferred suffix" describing
+    BB: `bis(thioic acid)` is a "multiple preferred suffix" describing
     two -C(O/S)H suffixes, "*whereas dithioic acid describes a -CSSH suffix*",
     and `bis(dithioic acid)` ... "*not didithoic acid*".
     """

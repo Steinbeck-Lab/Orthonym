@@ -251,7 +251,7 @@ def test_alkoxy_prefix_fails_closed_on_a_revoked_contraction(monkeypatch):
 # ==========================================================================
 
 def test_tert_butyl_oxy_prefix_is_the_blue_book_contraction(ungated_namer):
-    """'(CH3)3C-O– *tert*-butoxy (preferred prefix) (no substitution)'.
+    """ '(CH3)3C-O– *tert*-butoxy (preferred prefix) (no substitution)'.
 
     ``_alkoxy_prefix`` used a raw ``"-" in alkyl`` and emitted '(tert-butyl)oxy'.
     The Blue Book rejects both that and 'tert-butyloxy' by name (index,

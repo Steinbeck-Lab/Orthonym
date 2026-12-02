@@ -363,7 +363,7 @@ class TestModuleLoad:
             )
 
     def test_module_load_raises_on_missing_regex(self, monkeypatch):
-        #: / — silent fallback is forbidden; mocking a
+        # / — silent fallback is forbidden; mocking a
         # missing OPSIN regex name in `_REGEX_TOKEN_MAP` MUST cause the
         # loader to raise ImportError, not fall back to a permissive
         # empty dict.

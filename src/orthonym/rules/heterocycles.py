@@ -372,16 +372,16 @@ def orient_heterocycle_with_substituents(
 
     # RISK 2 unification: a partially-saturated mancude heteromonocycle is
     # numbered by ONE authority carrying the ladder (a)-(f) + a canonical
-    # tie-break — heteroatom cascade -> (b) indicated H `:3246` -> (c) suffix
-    # `:3256` -> (e) hydro `:3288` -> (f) detachable prefixes `:3300` -> canon.
-    # (`:3306` first-cited-prefix is NOT encoded in the mancude
+    # tie-break — heteroatom cascade -> (b) indicated H -> (c) suffix
+    # -> (e) hydro -> (f) detachable prefixes -> canon.
+    # (first-cited-prefix is NOT encoded in the mancude
     # authorities below — a KNOWN pre-existing gap; see risk2-numbering-unification.md.
     # The heteroatom cascade further down now carries (g) and (j).)
     # The
     # heteroatom cascade below carried (c)/(f) but NOT the indicated-H (b) or
     # hydro (e) tiers, so it disagreed with the stem builder (which numbers with
     # (b) first) and abstained (`2H-pyran-6-carboxylic acid`, the verbatim
-    # BB row `:3252`). ``_mancude_hydro_numbering`` returns the exact atom->locant
+    # BB row). ``_mancude_hydro_numbering`` returns the exact atom->locant
     # map the stem builder (`_mancude_hydro_name`) uses, or None for any ring that
     # is not one (aromatic / fully saturated / not mancude), leaving the cascade
     # below unchanged for those. It supersedes the cascade for partially-saturated
@@ -1735,7 +1735,7 @@ def _mancude_hydro_select(mol, ring_set: Set[int],
     # own -- (b) indicated hydrogen ahead of
     # (e)(i) hydro prefixes, restated for exactly this
     # combination by.
-    # `:3300` detachable prefixes (all together, lowest locant set),
+    # detachable prefixes (all together, lowest locant set),
     # and an input-order-invariant canonical final tie-break. These sit BELOW
     # hydro (e) in the key, so they never alter the stem string (which depends
     # only on het/ih/hydro locants, equal across any tie) — they only settle
@@ -1807,7 +1807,7 @@ def _mancude_hydro_name(mol, ring_set: Set[int],
     het_pairs = sorted(
         (loc[p], mol.GetAtomWithIdx(ordered[p]).GetSymbol()) for p in het_pos
     )
-    #: a nonstandard bonding number is cited as
+    # a nonstandard bonding number is cited as
     # lambda^n immediately after its locant.  The map is EMPTY for every
     # standard-valence ring, so this is a no-op outside the lambda class.
     lambda_by_locant: Dict[int, int] = {}
@@ -1821,10 +1821,10 @@ def _mancude_hydro_name(mol, ring_set: Set[int],
         return None
     stem = _apply_retained_stem(stem)
 
-    #: in a PIN the locant and the symbol 'H' must be cited.
+    # in a PIN the locant and the symbol 'H' must be cited.
     if ih:
         stem = render_locants(f"{loc[p]}H" for p in sorted(ih, key=lambda q: loc[q])) + '-' + stem
-    #: "the 'hydro' prefixes precede them" -> hydro locants,
+    # "the 'hydro' prefixes precede them" -> hydro locants,
     # then the indicated-hydrogen term, then the stem. A hyphen is needed only
     # when what follows starts with a digit (2,3-dihydrofuran vs
     # 5,6-dihydro-4H-1,3-oxazine).
@@ -2157,8 +2157,8 @@ def _aromatizable_hydro_name(mol, ring_atoms, ring_set, mol_unsat,
     # A position can never be both: an indicated-hydrogen atom holds no double
     # bond in the parent, so it has none to lose.  Every (PIN) example in
     # / keeps the two sets disjoint — 4,5-dihydro-3H-azepine
-    #, 3,4-dihydro-2H-pyrrole, 2,7-dihydro-1H-azepine
-    #, 2,3-dihydro-1H-phosphole.
+    # 3,4-dihydro-2H-pyrrole, 2,7-dihydro-1H-azepine
+    # 2,3-dihydro-1H-phosphole.
     #
     # (The rule this block used to cite, is "Bi- and polycyclic von
     # Baeyer structures with both double and triple bonds" and governs
@@ -2280,7 +2280,7 @@ def name_partially_saturated_monocyclic_heterocycle(
     # a phase (A): scope to the Hantzsch-Widman ring-size range this
     # function's "mancude parent" premise applies to (build_hw_name / the
     # sibling _name_lambda_heteromonocycle both cap at 10 -- the Blue Book
-    # 's HW stems are defined for rings of size 3-10 only).
+    # the rule's HW stems are defined for rings of size 3-10 only).
     # Without this bound, a >10-membered partially-saturated heterocycle
     # (e.g. an unsaturated macrolactone ring) fell through to the mancude
     # "max non-cumulated double bonds + hydro" scheme below and emitted a
@@ -2602,7 +2602,7 @@ def name_heterocycle(mol, ring_atoms, principal_group_atoms=None, substituent_ho
     # Partially-saturated mancude monocyclic heterocycle (e.g. 1,2-dihydro-
     # pyridine): the systematic HW path below drops the hydrogenation and emits
     # the mancude parent ('pyridine'). Detect + name the hydro form first
-    #; fails closed for anything it cannot number correctly.
+    # fails closed for anything it cannot number correctly.
     partial = name_partially_saturated_monocyclic_heterocycle(
         mol, ring_atoms, principal_group_atoms)
     if partial:
@@ -2629,7 +2629,7 @@ def name_heterocycle(mol, ring_atoms, principal_group_atoms=None, substituent_ho
             macro_het, double_locants = heteroatom_locants, None
         # ``bare_ring``: the molecule IS this ring, so no substituent, suffix or
         # unsaturation locant can be cited alongside the heteroatom's -- the only
-        # condition under which 's omission of the sole heteroatom
+        # condition under which the rule's omission of the sole heteroatom
         # locant is provably unambiguous. Anything exocyclic (a ring ketone, an
         # ``-ol``, a substituent) leaves this False and the locant is kept, which
         # is what the gold ``1-selenacyclotridecan-3-one`` requires.
@@ -2657,7 +2657,7 @@ def name_heterocycle(mol, ring_atoms, principal_group_atoms=None, substituent_ho
             # Fully saturated, but RDKit called the ring aromatic -- which it
             # does for the all-heteroatom three-membered rings (``N1NN1`` came
             # back as 'triazirine', the UNSATURATED stem, for triaziridine).
-            #: "Preferred IUPAC names of saturated
+            # "Preferred IUPAC names of saturated
             # heteromonocyclic compounds are either Hantzsch-Widman names
             # described in or retained names described in Table
             # 2.3."  56 such rings in the enumeration, every one of size 3:
@@ -3143,7 +3143,7 @@ def _build_replacement_name(
     # Scoped by measurement, not by reading:
     #   * the Blue Book KEEPS the locant on the unsaturated forms
     #     ``1-oxacycloundeca-2,4,6,8,10-pentaene`` (PIN) and
-    #     ``1-azacyclotetradeca-1,3,5,7,9,11,13-heptaene`` (PIN) [BBv2:8488-8490],
+    # ``1-azacyclotetradeca-1,3,5,7,9,11,13-heptaene`` (PIN) (the Blue Book),
     #     where unsaturation locants are cited -> hence ``_saturated_ring``;
     #   * and the shipped gold target ``1-selenacyclotridecan-3-one``
     #     (W2-RINGKET-SELENA-PROTECT) keeps it too, because a SUFFIX locant is
@@ -3164,14 +3164,14 @@ def _build_replacement_name(
     prefix_parts = []
     for elem in elements_by_priority:
         # Rings of ELEVEN or more members are named by skeletal replacement
-        # ([BBv2:8482]: "For monocyclic rings with eleven and more ring
+        # ((the Blue Book): "For monocyclic rings with eleven and more ring
         # members, skeletal replacement ('a') nomenclature is
         # used"), and we spell them from the Table-1.5 source.
         #
         # NOT ESTABLISHED -- which table governs HERE is genuinely ambiguous in
         # the book, and it matters for exactly two elements:
         # * points at i.e. Table 1.5;
-        # * but [BBv2:8484] says the prefixes come from "(see
+        # * but (the Blue Book) says the prefixes come from "(see
         #     Table 2.4)" -- the Hantzsch-Widman table -- in the same sentence
         #     that quotes Table 2.4's 22-element seniority order. (That
         #     cross-reference may simply be reaching for the ORDER, which
@@ -3201,10 +3201,10 @@ def _build_replacement_name(
             multiplier = multiplying_prefix(count)
             prefix_parts.append(f"{locant_str}-{multiplier}{hw_prefix}")
         elif _omit_sole_heteroatom_locant:
-            # [BBv2:8494]: "When a single heteroatom is present in
+            # (the Blue Book): "When a single heteroatom is present in
             # the ring, it is assigned the locant '1', which is OMITTED in the
             # name" -- the BB's own saturated example is ``thiacyclododecane
-            # (PIN)`` [BBv2:8488], and ``thiacyclododecane`` /
+            # (PIN)`` (the Blue Book), and ``thiacyclododecane`` /
             # ``azacyclotridecane`` are shipped gold targets carrying exactly
             # this citation. This builder emitted the locant for EVERY element;
             # O/S/N/Si never reach it (an earlier producer, which already omits
@@ -4343,7 +4343,7 @@ def _identify_hetero_substituent(mol, sub_atoms, ring_set) -> Optional[str]:
     #
     # ⚠ SENIORITY SCOPE. Hydrazine's senior skeletal element is N (the top
     # of the order N > ... > O > S > ... > C). A ring is the senior parent
-    # over the 2-N chain ONLY when it, too, holds N -- then 's
+    # over the 2-N chain ONLY when it, too, holds N -- then the rule's
     # ring-senior-to-chain tie-break fires (pyridine/pyrimidine/pyrrole/dihydro-
     # imidazole). A ring whose senior element is JUNIOR to N (all-carbon benzene/
     # cyclohexane, or an O/S/Si heterocycle) is junior to the hydrazine chain, so
@@ -4902,7 +4902,7 @@ def name_substituted_heterocycle(
     # locant set to be cited: `1,2-dimethyl-1H-imidazole`.
     #
     # ⚠ This is NOT a name-string repair. `n_groups`/`c_groups` were two name-keyed
-    # dicts split by `is_on_nitrogen`, which is a RING-ATOM test (`:2060`,
+    # dicts split by `is_on_nitrogen`, which is a RING-ATOM test (
     # `ring_atom.GetSymbol() == 'N'`) -- not a locant-KIND test. Each dict took its
     # own `count = len(locants)`, which is the whole defect: `Cn1c(C)nc(C)c1C` gave
     # `1-methyl-2,4,5-trimethyl-...`, i.e. the C-side collapse ALREADY worked and only
@@ -5077,7 +5077,7 @@ def name_substituted_heterocycle(
     # (drop `not suffix_fg` AND relax `_one_substituent_removed`) does move that name,
     # while relaxing `_one_substituent_removed` alone moves nothing -- so these are
     # mutually-covering preconditions in a stack, not dead code, and they state
-    # 's *"then all locants must be cited"* for the halves of the scope this
+    # the rule's *"then all locants must be cited"* for the halves of the scope this
     # branch is not allowed to inspect.
     _l3_omit_prefix_locant = False
     if (not _has_n_substituent and len(c_groups) == 1 and not suffix_fg
@@ -5680,7 +5680,7 @@ def _format_c_substituent(name: str, locants: List[int], count: int,
 
     if _has_stereo_prefix(name):
         # Name has CIP stereo prefix like "(R)-sec-butyl": the descriptor's parentheses count
-        #, so '[(R)-...]', and '{...}' once the name holds a '[...]'
+        # so '[(R)-...]', and '{...}' once the name holds a '[...]'
         display_name = apply_enclosing_marks(name, -1)
     elif not _fully_enclosed(name) and (
             is_complex_substituent(name) or needs_brackets(name)
@@ -5704,7 +5704,7 @@ def _format_c_substituent(name: str, locants: List[int], count: int,
         # produced a double '[[...]]' when name already contained a '['.
         # Fusion/spiro/von-Baeyer brackets (e.g. '[2,3-b]') are excluded
         # from the escalation count by apply_enclosing_marks itself
-        #, so a fusion-descriptor substituent still gets
+        # so a fusion-descriptor substituent still gets
         # plain parentheses.
         from ..assembly.naming_utils import _is_fully_enclosed
         display_name = (name if _is_fully_enclosed(name)

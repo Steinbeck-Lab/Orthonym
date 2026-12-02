@@ -77,7 +77,7 @@ class TestRingAtomFgPrefixes:
         assert ring_atom_fg_prefixes(mol, idx, ring) == []
 
     def test_carboxy_emitted(self):
-        # a phase (): ring-COOH demotion is now reachable
+        # a phase: ring-COOH demotion is now reachable
         # (the S2 parent chokepoint landed), so the primitive emits 'carboxy'
         # for a ring atom bearing an exocyclic free carboxylic-acid carbon.
         mol = Chem.MolFromSmiles("OC(=O)C1CCCCC1C")

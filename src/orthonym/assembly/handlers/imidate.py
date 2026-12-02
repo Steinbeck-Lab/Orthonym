@@ -352,7 +352,7 @@ def _name_chain_with_imidate_suffix(mol: Any, atoms: "tuple[int, ...]",
       formic acid, acetic acid, benzoic acid, and oxalic acid";
       "benzenecarboximidic acid (PIN) benzimidic acid". So
       'benzimidate' is general nomenclature only, like 'acetimidate'.
-    - N-C linear stem -> "{chainprefix}animidate" (SYSTEMATIC PIN; BBv2 L31993:
+    - N-C linear stem -> "{chainprefix}animidate" (SYSTEMATIC PIN; the Blue Book:
       'methyl ethanimidate (PIN) methyl acetimidate' -> acetimidate is general-
       nomenclature only, so 2C uses 'ethanimidate' like every other length)
     - branched stem -> "{locant-substituent-list}{chainprefix}animidate"
@@ -384,7 +384,7 @@ def _name_chain_with_imidate_suffix(mol: Any, atoms: "tuple[int, ...]",
     if chain_len < 1:
         return None
 
-    # Build base stem. W3-P08 (BBv2 L31993): the PIN is the
+    # Build base stem. W3-P08 (the Blue Book): the PIN is the
     # SYSTEMATIC '{chainprefix}animidate' for EVERY chain length. 'acetimidate'
     # (2C) is general-nomenclature only, so 2C -> 'ethanimidate' via the same
     # path as all other lengths (get_chain_prefix(2)='eth').

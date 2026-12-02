@@ -113,7 +113,7 @@ def mixed_noncarbon_anhydride(mol, ester_o: int, e_idx: int, acid_name: str) -> 
     if (not other or not_a_pin or not other.endswith(_ACID) or " " in other[:-len(_ACID)]):
         return None
     from ..assembly.naming_utils import cip_descriptor_rank_key
-    #: "citing in alphabetical order the names of the two acids"; an acid name is a whole name,
+    # "citing in alphabetical order the names of the two acids"; an acid name is a whole name,
     # and "The name of a prefix ... is considered to begin with the first letter of its complete
     # name": the 'di' of 'dimethylphosphinous' is part of the name that is alphabetized ('dimethylphosphinous formic
     # anhydride'), not a multiplier of the order key

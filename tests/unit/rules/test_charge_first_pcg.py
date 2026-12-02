@@ -21,7 +21,7 @@ but in any case MUST stay distinct from the dianion).
 Every assertion docstring cites the verbatim Blue Book P-number.
 
 Blue Book sources (the Blue Book):
-  - / line 35449: ``sulfuric acid`` is a preselected name -> ``sulfate``.
+  - / the Blue Book: ``sulfuric acid`` is a preselected name -> ``sulfate``.
   - line 2076: ``(HO)3PO phosphoric acid (preselected name)`` -> ``phosphate``.
   - inorganic functional parents.
   - / (a phase): charge-first PCG ordering (the PROTECT row).

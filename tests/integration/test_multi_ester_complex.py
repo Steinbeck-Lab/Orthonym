@@ -34,7 +34,7 @@ def _is_valid_name(name):
 
 
 # ============================================================================
-#: 3+ ester bonds produce valid names through quality gate
+# 3+ ester bonds produce valid names through quality gate
 # ============================================================================
 
 class TestDECO09_MultiEsterBonds:
@@ -60,7 +60,7 @@ class TestDECO09_MultiEsterBonds:
 
 
 # ============================================================================
-#: Large molecules (HA > 30) with multiple esters
+# Large molecules (HA > 30) with multiple esters
 # ============================================================================
 
 class TestDECO08_LargeMultiEster:

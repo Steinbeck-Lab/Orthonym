@@ -17,7 +17,7 @@ _UNELIDED = re.compile(r"(?:tetra|penta|hexa|hepta|octa|nona|deca|icosa)(?:ol|ol
 
 @register('P-16.7.1')
 def multiplier_elision_check(mol, name):
-    """'tetrol', 'tetramine', 'tetrone', never 'tetraol', 'tetraamine', 'tetraone'."""
+    """ 'tetrol', 'tetramine', 'tetrone', never 'tetraol', 'tetraamine', 'tetraone'."""
     if _UNELIDED.search(name):
         return SpellingFailure('P-16.7.1', "the terminal 'a' of a multiplying prefix is elided before '-ol', "
                                            "'-amine' and '-one' ('benzenehexol', not 'benzenehexaol')")

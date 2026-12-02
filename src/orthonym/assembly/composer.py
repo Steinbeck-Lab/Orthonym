@@ -964,7 +964,7 @@ def assemble_name(features: Any, style: str = "pin", _composing_ion: bool = Fals
     Returns:
         Complete IUPAC name string
     """
-    push_pool(features)  #: bind a phase controller flag/oracle at pool construction
+    push_pool(features)  # bind a phase controller flag/oracle at pool construction
     try:
         return _assemble_name_impl(features, style, _composing_ion)
     except UnnameableSubstituentError:
@@ -1061,7 +1061,7 @@ def _assemble_name_impl(features: Any, style: str = "pin", _composing_ion: bool 
     # MUST appear next to clear_confidence() to guarantee per-call state
     # isolation between consecutive orthonym.name() calls (T-145.1-02
     # mitigation, verified by tests/integration/test_pool_state_isolation.py).
-    #: bind the a phase controller flag/oracle off `features` at construction (this
+    # bind the a phase controller flag/oracle off `features` at construction (this
     # clear_pool replaces the push_pool() pool from the wrapper, so it owns the active pool).
     clear_pool(features)
 
@@ -1214,7 +1214,7 @@ def _assemble_name_impl(features: Any, style: str = "pin", _composing_ion: bool 
             and features.principal_chain
             and not getattr(features, 'is_cyclic', False)):
         _pg_count = len(features.principal_group_atoms) if features.principal_group_atoms else 1
-        #: also accept a conjoined diamidine (two matches sharing one N) —
+        # also accept a conjoined diamidine (two matches sharing one N) —
         # the shared-N amidine is named as an N-imidoyl substituent on the other.
         if _pg_count == 1 or (
             _pg_count == 2
@@ -2297,7 +2297,7 @@ def _name_boronic_acid(features: Any) -> Optional[str]:
     # Simple names like "methyl", "phenyl" don't need parens
     # Complex names like "4-methylphenyl" do
     #
-    #: the carve-out used to be a hand-written `r_name not in ('tert-butyl',
+    # the carve-out used to be a hand-written `r_name not in ('tert-butyl',
     # 'sec-butyl')` exception list — the only OTHER site in the tree that spelled
     # the rule out itself, and therefore the one guaranteed to drift from the
     # primitive. It was enumerated by NAME, so it silently failed for any other
@@ -2472,7 +2472,7 @@ def _name_carbamate(features: Any) -> Optional[str]:
     # "ENCLOSING MARKS" (the Blue Book),:
     # "Parentheses are used around compound and complex (see
     #) prefixes; ..."
-    #: "A compound substituent group consists of a simple
+    # "A compound substituent group consists of a simple
     #   substituent group (the parent substituent group) to which is attached
     #   one or more simple substituent groups."
     # '2-methoxyethyl' is 'ethyl' bearing 'methoxy' -> compound -> enclosed.
@@ -2896,7 +2896,7 @@ def _try_name_urea(features: Any) -> Optional[str]:
         # by the alphabetically-first substituent set). This ALSO removes the
         # SMILES-atom-order dependence (the SMARTS [N]C(=O)[N] match order was
         # the old, nondeterministic basis) -- a determinism fix as well as a PIN fix.
-        # The alphanumerical key is 's (alpha_sort_key), as in the thiourea and
+        # The alphanumerical key is the rule's (alpha_sort_key), as in the thiourea and
         # guanidine siblings: a raw string sort put '1-[...]propyl' before 'butyl'
         # and 'methyl' before 'tert-butyl'.
         key1 = (-len(n1_subs), sorted(alpha_sort_key_total(s) for s in n1_subs))
@@ -3364,7 +3364,7 @@ def _try_name_guanidine_core(features: Any, matches) -> Optional[str]:
                 tagged_subs.append((label, s))
 
     # Citation order among distinct substituent names is alphanumerical by NAME
-    #, independent of the italic-N locant.
+    # independent of the italic-N locant.
     return _build_n_substituted_name(tagged_subs, "guanidine",
                                      sort_key=alpha_sort_key)
 
@@ -3470,7 +3470,7 @@ def _build_n_substituted_name(
 
     # Build prefix parts, sorted alphabetically by substituent name. Two names that differ only in configuration
     # tie in R is cited before S whatever the locants this site passes (under
-    #, under), and the locants only order what the book leaves. ``alpha_sort_key_with_locants``
+    # under), and the locants only order what the book leaves. ``alpha_sort_key_with_locants``
     # is the one home of that order: N'-[(1R)-..]-N-[(1S)-..]urea, N-[(1R)-..]-N-[(1S)-..].
     from .composition_primitives import prefix_locant_order_key
     from .naming_utils import apply_enclosing_marks, needs_brackets
@@ -3733,7 +3733,7 @@ def _assemble_benzene_name(features: Any, style: str) -> str:
             return None
         return "benzene"
 
-    #: Atom coverage audit for benzene naming path
+    # Atom coverage audit for benzene naming path
     if logger.isEnabledFor(logging.DEBUG):
         total_heavy = features.mol.GetNumHeavyAtoms()
         parent_count = len(ring_atoms) if ring_atoms else 6
@@ -4475,7 +4475,7 @@ def _assemble_complex_ring_name(mol, features):
                 # read as a phantom ethoxy). That is a structurally-WRONG name;
                 # refuse instead (polycomponent fusion is a Phase-G1 build).
                 if not _fused_core_covers_ring_system(mol, atom_to_locant):
-                    #: no smiles arg — Orthonym.name back-fills the input SMILES.
+                    # no smiles arg — Orthonym.name back-fills the input SMILES.
                     from ..errors import unsupported_ring_system
                     raise unsupported_ring_system()
                 return ComplexRingResult(name, ring_atoms, atom_to_locant, subs_included)
@@ -4774,7 +4774,7 @@ def _enrich_complex_ring_with_subs(mol, ring_name, ring_atoms, atom_to_locant):
         # results are equal and the original bare form is kept unchanged; the
         # override fires ONLY when they differ (the systematic mis-name).
         # round-trip is the 0-wrong gate on the assembled name.
-        #: name_substituent now routes a systematic acyloxy through the SAME
+        # name_substituent now routes a systematic acyloxy through the SAME
         # recognizer (substituent_enumerator ~:1108), so prefix_name already IS the
         # bare '<acyl>oxy'. This complex-ring assembler does NOT enclose a compound
         # token in its normal path (line ~4136 places it bare), so the enclosing
@@ -5218,7 +5218,7 @@ def _assemble_complete_bicyclo_name(mol, features):
     # saturated cage; refuse (raise the named limit, caught at Orthonym.name).
     from ..rules.polycyclic import vonbaeyer_cage_has_aromaticity
     if vonbaeyer_cage_has_aromaticity(mol, bicyclo_data.get('ring_atoms', ())):
-        #: no smiles arg — Orthonym.name back-fills the original input SMILES.
+        # no smiles arg — Orthonym.name back-fills the original input SMILES.
         from ..errors import unsupported_ring_system
         raise unsupported_ring_system()
 
@@ -5740,7 +5740,7 @@ def _heteromonocycle_oxo_prefix_ring(features: Any) -> Optional[Set[int]]:
 #: (the Blue Book): the class of a ring carbon's exocyclic =X group,
 #: as the engine's seniority key -- class 16 ketones and pseudoketones with their
 #: chalcogen analogues, in the suffix order C=O > C=S > C=Se > C=Te
-#:; class 20 imines R=NH, R=N-R'.
+#: class 20 imines R=NH, R=N-R'.
 _RING_EQX_CLASS = {8: 'ketone', 16: 'thioketone', 34: 'selenoketone', 52: 'telluroketone',
                    7: 'imine'}
 _KETONIC_SUFFIX_ORDER = ('ketone', 'thioketone', 'selenoketone', 'telluroketone')
@@ -5876,7 +5876,7 @@ def _assemble_heterocycle_name(features: Any, style: str) -> str:
         # substituents (which would concatenate onto a missing parent).
         return None
 
-    #: Atom coverage audit for heterocycle naming path
+    # Atom coverage audit for heterocycle naming path
     if logger.isEnabledFor(logging.DEBUG):
         total_heavy = features.mol.GetNumHeavyAtoms()
         parent_count = len(features.principal_ring) if features.principal_ring else 0
@@ -6563,7 +6563,7 @@ def _assemble_amidine_name(features: Any, style: str):
                     if o_alkyl:
                         amidine_group_atoms.update(o_alkyl)
                 continue
-            #: an imidoyl-carbon N-substituent R-C(=NH)- (named
+            # an imidoyl-carbon N-substituent R-C(=NH)- (named
             # '{stem}animidoyl' by the detector) — its imino =N and alkyl carbons
             # belong to the amidine group, not a dropped chain substituent.
             if sub.GetSymbol() == 'C':
@@ -6884,7 +6884,7 @@ def _amide_with_identical_prefixes_merged(c_items, n_subs, parent_word):
     tokens: List[Tuple[Any, str]] = []
     group_locs: Dict[str, List] = {nm: [] for nm in merged}
     # The second key is the first locant, italic letters before numerals
-    #, for two tokens of one name cited apart.
+    # for two tokens of one name cited apart.
     for rendered, name, locs in items:
         if name in merged and locs:
             group_locs[name].extend(locs)
@@ -7085,7 +7085,7 @@ def _assemble_amide_name(features: Any, style: str) -> str:
         callers fall through), or the truthy stub ``_AMIDE_STUB`` when it cannot name the molecule
         (kept on purpose; the reason is with the constant above).
     """
-    #: reset the transient side-channel BEFORE any early return. Only the
+    # reset the transient side-channel BEFORE any early return. Only the
     # unsaturated-chain branch (below) sets ``features._amide_tree``; the
     # saturated and ring-attached branches return without setting it. name_amide
     # (handlers/amide.py) reads ``getattr(features, "_amide_tree", None)`` and
@@ -7841,7 +7841,7 @@ def _assemble_imine_name(features: Any, style: str) -> Optional[str]:
     if len(n_subs) != 1 or n_subs[0] is None:
         return None  # unnameable N-substituent -> fail closed downstream
 
-    #: enclose a COMPOUND N-substituent before the italic-N
+    # enclose a COMPOUND N-substituent before the italic-N
     # locant, mirroring the amine path; simple names stay bare.
     n_prefix = f"N-{_wrap_n_substituent(enclose_if_compound(n_subs[0]))}"
 
@@ -7983,7 +7983,7 @@ def _assemble_amine_name(features: Any, style: str) -> Optional[str]:
     n_subs = _walk_amine_n_substituents(mol, n_idx, chain_set)
     if not n_subs:
         return None  # No N-substituents found, use general path
-    #: an un-nameable hetero N-substituent returns None (fail closed) --
+    # an un-nameable hetero N-substituent returns None (fail closed) --
     # never build a name that dropped one of its atoms (mirrors the polyamine
     # path's None guard). The general/best-effort path or abstention takes over.
     if any(s is None for s in n_subs):
@@ -8037,7 +8037,7 @@ def _assemble_amine_name(features: Any, style: str) -> Optional[str]:
     # ('anamine') with the prefixes in front of it ('diazenyl-N,N-diethylanamine' for
     # 4-(phenyldiazenyl)-N,N-diethylaniline, whose aromatic ring this assembler gives no
     # parent hydride). Decline; the producers that name the ring own that molecule
-    # ('aniline (PIN)', the Blue Book;, for the
+    # ('aniline (PIN)', the Blue Book; for the
     # organyl diazenyl prefix).
     if not (getattr(parent, 'text', parent) or ''):
         return None
@@ -8214,7 +8214,7 @@ def _polyamine_carbon_locant_of(features, mol, chain_set, chain_n, per_n_subs,
         if sorted(_orig.values()) == sorted(_rev.values()):
             _n_names = {ni: sorted(cnt.elements())
                         for ni, cnt in per_n_subs}
-            #: "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r
+            # "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r
             # ... preferred to E, S, P, and s". When the two numberings give the N-substituents the same
             # locants and the same names (a symmetric chain with an (R)- and an (S)-butan-2-yl on its two
             # nitrogens) the original numbering was kept, that is the order the atoms were written in; the
@@ -8614,7 +8614,7 @@ def _assemble_ring_nitrile_name(features: Any, style: str) -> str:
         if nitrile_atoms:
             exclude_atoms = set(nitrile_atoms)
 
-    #: an AROMATIC benzene principal ring bearing a
+    # an AROMATIC benzene principal ring bearing a
     # (forced) nitrile is a BENZONITRILE, not a saturated cyclohexanecarbonitrile.
     # This path is reached via the polyfunctional forced-nitrile route (e.g. the
     # nitrile_oxide handler re-entry on '4-(methoxycarbonyl)benzonitrile oxide',
@@ -10552,7 +10552,7 @@ def _generate_alkyl_prefixes(features: Any) -> List[NameFragment]:
         substituent_groups[name].append(sub_info.locant)
         substituent_group_atoms[name].update(sub_info.frag_atoms)
 
-    #: Atom coverage audit
+    # Atom coverage audit
     if logger.isEnabledFor(logging.DEBUG):
         total_heavy = features.mol.GetNumHeavyAtoms()
         parent_count = len(features.principal_chain or [])
@@ -10815,7 +10815,7 @@ def _assemble_decorated_amino_prefix(branch_entries, enclose: bool = True,
             return None
         # The multiplier and its marks come from the shared primitive:
         # 'di-tert-butyl' (the Blue Book), 'di(dodecyl)'
-        #, 'bis(chloromethyl)'; a simple
+        # 'bis(chloromethyl)'; a simple
         # branch after the first is enclosed.
         from .naming_utils import multiplied_component
         if compound:
@@ -11571,7 +11571,7 @@ def _name_n_attached_substituent_fallback(
                     and idx not in ring_set_inner
                 )
                 if non_ring_c == 0:
-                    #: the ring's own attach locant is ESSENTIAL
+                    # the ring's own attach locant is ESSENTIAL
                     # (oxan-2-yl != oxan-4-yl), so pass the attachment point.
                     # Omitting it produced '(oxanylamino)' for oxan-4-yl, which
                     # the OPSIN gate rejected -> the molecule abstained.
@@ -11584,7 +11584,7 @@ def _name_n_attached_substituent_fallback(
                     ring_prefix = _get_ring_sub_name(
                         mol, tuple(ring), attachment_point=ring_attach)
                     if ring_prefix:
-                        #: a locanted ring prefix is enclosed ('[(1,3-thiazol-2-yl)amino]')
+                        # a locanted ring prefix is enclosed ('[(1,3-thiazol-2-yl)amino]')
                         return _assemble_decorated_amino_prefix([(ring_prefix, False)])
         # --- End a phase-01 direct ring identification ---
 
@@ -12346,7 +12346,7 @@ def _generate_ring_alkyl_prefixes(features: Any) -> tuple:
 
         substituent_groups[name].append(sub_info.locant)
 
-    #: Atom coverage audit for ring parent naming path
+    # Atom coverage audit for ring parent naming path
     if logger.isEnabledFor(logging.DEBUG):
         total_heavy = features.mol.GetNumHeavyAtoms()
         parent_count = len(oriented_ring)

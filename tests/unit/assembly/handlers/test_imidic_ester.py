@@ -71,7 +71,7 @@ def test_a_ring_stem_without_an_imidic_acid_name_and_a_stereo_organyl_group(smil
 
 
 # The ester of an imidic acid is class 9, senior to the amides, nitriles, aldehydes, ketones and alcohols
-#; a name that cites the group as an imine is not the PIN, and a molecule whose ester
+# a name that cites the group as an imine is not the PIN, and a molecule whose ester
 # this handler does not build (a group on the N of a heteroaromatic stem, a stereo element in the stem) is no
 # longer labelled one.
 @pytest.mark.parametrize("smiles", [

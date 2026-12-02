@@ -137,7 +137,7 @@ def test_the_name_does_not_depend_on_the_atom_order():
 
 # what the change must leave as it was
 def test_one_acyloxy_group_keeps_the_monoester_name():
-    """'tributylstannyl acetate' is the name of one group and keeps the PIN label it had."""
+    """ 'tributylstannyl acetate' is the name of one group and keeps the PIN label it had."""
     row = tier_row("CCCC[Sn](CCCC)(CCCC)OC(C)=O", "best-effort")
     assert row["name"] == "tributylstannyl acetate" and row["is_pin"], row
 

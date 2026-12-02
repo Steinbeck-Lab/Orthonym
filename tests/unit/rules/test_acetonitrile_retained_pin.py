@@ -148,7 +148,7 @@ def test_a_chain_stereo_double_bond_is_never_labelled_pin(default_engine, best_e
 
 GLUCOSIDES = [
     # glycosyloxy prefix; the prefixes are cited in alphanumerical order (
-    #: Greek letters and the stereodescriptor 'D' do not count, so 'glucopyranosyloxy'
+    # Greek letters and the stereodescriptor 'D' do not count, so 'glucopyranosyloxy'
     # precedes 'hydroxyphenyl'), as for the acid analogue
     # '(R)-(β-D-glucopyranosyloxy)(4-hydroxyphenyl)acetic acid'.
     ("N#C[C@H](O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O)c1ccc(O)cc1",

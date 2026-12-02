@@ -132,7 +132,7 @@ def name_amide(
 
     _amide_name = _assemble_amide_name(features, style)
     if not _amide_name:
-        #: matches sibling name_amine pattern. pool.add(None, ...)
+        # matches sibling name_amine pattern. pool.add(None, ...)
         # would violate the `name: str` contract per internal notes and
         # silently produce wrong output (the inline equivalent at
         # composer.py:1334 has implicit truthiness check via the if-block).

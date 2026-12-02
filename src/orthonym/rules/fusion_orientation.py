@@ -40,7 +40,7 @@ Determinism guarantees
 * On a tie over criteria (a)-(d) ALL surviving orientations are returned so the
   numbering cascade (fusion_numbering.py) can discriminate deterministically.
 
-Source: IUPAC 2013 Blue Book (the Blue Book ~line 12079).
+Source: IUPAC 2013 Blue Book (the Blue Book).
 """
 
 from __future__ import annotations

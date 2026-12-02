@@ -35,7 +35,7 @@ def test_suffix_classes_of_the_reader(smiles, name):
     ("1,9(1,3)-dibenzenacyclohexadecaphan-2-ene", "C1=CCCCCCc2cccc(c2)CCCCCCCc2cccc1c2"),                   #
     ("1,7(1,3)-dibenzenacyclotridecaphan-4-en-2-yne", "C1#CC=CCc2cccc(c2)CCCCCCc2cccc1c2"),                 #
     ("1,7(1,3)-dibenzenacyclotridecaphan-2-en-5-yne", "C1=CCC#Cc2cccc(c2)CCCCCCc2cccc1c2"),                 #
-    #: 'dien' and 'diyne' start with a consonant, so 'phane' keeps its 'e'
+    # 'dien' and 'diyne' start with a consonant, so 'phane' keeps its 'e'
     ("1,4(1,4)-dibenzenacycloundecaphane-5,7-dien-9-yne", "c1cc2ccc1C=CC=CC#CCc1ccc(cc1)CC2"),
     ("1,4(1,4)-dibenzenacycloundecaphan-5-en-7,9-diyne", "c1cc2ccc1C=CC#CC#CCc1ccc(cc1)CC2"),
     ("1,4(1,4)-dibenzenacyclononaphane-5,7-diyne", "c1cc2ccc1C#CC#CCc1ccc(cc1)CC2"),
@@ -76,7 +76,7 @@ def test_suffix_groups_that_are_not_built_decline(smiles):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    #: the substituent cited first in the name takes the lowest locants
+    # the substituent cited first in the name takes the lowest locants
     ("CCc1cc2ccc1CCc1ccc(cc1F)CC2", "1^2-ethyl-4^2-fluoro-1,4(1,4)-dibenzenacyclohexaphane"),
     ("CCc1cc2ccc1CCc1ccc(c(F)c1)CC2", "1^2-ethyl-4^3-fluoro-1,4(1,4)-dibenzenacyclohexaphane"),
 ])

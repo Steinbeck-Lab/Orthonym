@@ -3,7 +3,7 @@
 flavone/flavanone/isoflavone are retained GENERAL-nomenclature trivial names, not
 PINs: (the Blue Book) prints '…flavone' in the general column while the PIN
 column is '…-4H-1-benzopyran-4-one' (1-benzopyran is the PIN ring parent per
-L1736; the ketone substitutes the 4H >CH2 per L28410).
+the Blue Book; the ketone substitutes the 4H >CH2 per the Blue Book).
 
 Fix (established chromone/chromanone precedent): removed from
 NATURAL_PRODUCT_DERIVATIVES + added pin:false to iupac_2013_pin_list.json, so the

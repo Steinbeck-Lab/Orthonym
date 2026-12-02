@@ -2,7 +2,7 @@
 
 * (the Blue Book) "in monosubstituted homogeneous chains consisting of
   only two identical atoms"; 'methoxyethane (PIN)'.
-*; 'vinyl (ethenyl)'; 'ethenylbenzene (PIN)';
+* 'vinyl (ethenyl)'; 'ethenylbenzene (PIN)';
   '2-chloroethen-1-yl (preferred prefix)'.
 """
 import pytest

@@ -6,8 +6,8 @@ heterocycle in which the sulfur atoms are designated as lambda4 or lambda6 atoms
 generates preferred IUPAC names rather than those based on functional class nomenclature, in which the class
 name 'oxide' follows the name of the heterocycle". The same suffix names the sultam, the sultone and the sultine:
 "Sultams, sultims, and intramolecular amides of sulfinic acids", '1λ6,2-thiazinane-1,1-dione
-(PIN)' ('method (1) leads to preferred IUPAC names');, '1λ4,2-thiazinan-1-one
-(PIN)' against '1,2-thiazinane 1-oxide';, '3-methyl-1,2λ6-oxathiane-2,2-dione
+(PIN)' ('method (1) leads to preferred IUPAC names'); '1λ4,2-thiazinan-1-one
+(PIN)' against '1,2-thiazinane 1-oxide'; '3-methyl-1,2λ6-oxathiane-2,2-dione
 (PIN)' and '1,2λ4-oxathiolane-2-thione (PIN)'. The parent is the Hantzsch-Widman name of the saturated
 heteromonocycle with the lambda of the chalcogen cited with its locant; 'one', 'dione' and 'thione' stand at that
 locant ('dione' and 'thione' keep the final 'e' of the parent, 'one' elides it).

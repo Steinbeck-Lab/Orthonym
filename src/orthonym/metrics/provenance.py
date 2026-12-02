@@ -182,7 +182,7 @@ _OPSIN = contextvars.ContextVar("orthonym_prov_opsin", default=None)
 # tiers abstain on dropped stereo —).
 _STEREO_UNEXPRESSED = contextvars.ContextVar(
     "orthonym_prov_stereo_unexpressed", default=False)
-#: this emission cites the principal characteristic group as a detachable
+# this emission cites the principal characteristic group as a detachable
 # PREFIX with NO suffix (``…-5-oxo-…-4-oxabicyclo[6.4.0]dodeca-…`` for a ketone).
 #
 # That is ILL-FORMED, not merely non-preferred. `the Blue Book`
@@ -200,7 +200,7 @@ _STEREO_UNEXPRESSED = contextvars.ContextVar(
 # unnoticed is that nothing marked the rows. must be able to ENUMERATE them.
 _SUFFIX_FREE_PREFIX_NAME = contextvars.ContextVar(
     "orthonym_prov_suffix_free_prefix_name", default=False)
-#: top-level general_fallback flag propagated into fragment /
+# top-level general_fallback flag propagated into fragment /
 # component recursion (name_compound inherits it).
 general_fallback_ctx = contextvars.ContextVar(
     "orthonym_general_fallback", default=False)
@@ -211,7 +211,7 @@ general_fallback_ctx = contextvars.ContextVar(
 # ``rules.oxoacid_group_prefix.ps_tier_ctx`` is lowered by such a namer, and the isolated naming
 # sessions of the fragment recursion reset ``general_fallback_ctx``.
 wider_tier_ctx = contextvars.ContextVar("orthonym_wider_tier", default=False)
-#: the BEST-EFFORT discriminator (`general_fallback_unverified`), published
+# the BEST-EFFORT discriminator (`general_fallback_unverified`), published
 # for code that must choose a VOCABULARY by tier but is called from handlers that
 # do not know the tier.
 #
@@ -228,7 +228,7 @@ wider_tier_ctx = contextvars.ContextVar("orthonym_wider_tier", default=False)
 # and break hard bound H3 (PIN default byte-identical) at the tier above PIN.
 best_effort_ctx = contextvars.ContextVar(
     "orthonym_best_effort", default=False)
-#: the ``allow_aromatic_general`` opt-in propagated into fragment /
+# the ``allow_aromatic_general`` opt-in propagated into fragment /
 # component recursion, exactly as ``general_fallback_ctx`` / ``best_effort_ctx``
 # above. ``name_compound`` (the recursive re-entry point, namer.py) builds a FRESH
 # namer, so a top-level ``allow_aromatic_general=True`` was silently lost on
@@ -240,7 +240,7 @@ best_effort_ctx = contextvars.ContextVar(
 # tier the value is False, so PIN/complete output is byte-identical.
 allow_aromatic_general_ctx = contextvars.ContextVar(
     "orthonym_allow_aromatic_general", default=False)
-#: the ``full_coverage`` opt-in (``--emit-tier full-coverage``)
+# the ``full_coverage`` opt-in (``--emit-tier full-coverage``)
 # propagated into fragment / component recursion, exactly as the three
 # contextvars above. This is the SINGLE bit that arms the D2 general
 # coordination-additive namer (donor-set perception + additive renderer),
@@ -437,7 +437,7 @@ def clear_provenance() -> None:
     # -T1c: same reason -- a flag left from the previous molecule would
     # demote this one's tier for a prefix it does not contain.
     _GENERAL_RING_PREFIX.set(False)
-    #: same reason again -- a suffix-free flag left from the previous
+    # same reason again -- a suffix-free flag left from the previous
     # molecule would tag this one's name as ill-formed when it is not.
     _SUFFIX_FREE_PREFIX_NAME.set(False)
     _NON_PIN_FRAGMENTS.set(())

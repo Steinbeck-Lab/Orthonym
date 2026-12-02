@@ -301,7 +301,7 @@ def _ring_acyl_methanone(mol, carbonyl_c: int, ring_n: int, n_side: set, chalcog
     """The pseudoketone of a ring acyl group on a ring nitrogen, '{R}({ring-N-yl})methanone': "'Hidden'
     amides" (the Blue Book) "An N-acyl group attached to a nitrogen atom of a heterocyclic system is now
     preferably named as a pseudoketone ", the methanone carrying both groups as a mononuclear
-    parent ('phenyl(tetrasulfanyl)methanone (PIN)',). Only when the carbonyl carbon's
+    parent ('phenyl(tetrasulfanyl)methanone (PIN)'). Only when the carbonyl carbon's
     other neighbour is a ring atom: a chain acyl keeps its chain ('1-(piperidin-1-yl)ethan-1-one (PIN)'), a
     substituted one too. None otherwise or when a part has no name."""
     from ..assembly.prefix_marks import mononuclear_substituent_block
@@ -608,7 +608,7 @@ def name_acyl_hetero_pseudoketone(mol) -> Optional[str]:
             if len(hub_frag) == 1:
                 hubyl = base
         else:
-            #: the organyl guard is the shared chokepoint, so a hub organyl
+            # the organyl guard is the shared chokepoint, so a hub organyl
             # may now be cyclic, branched, unsaturated or long — and its prefix may
             # carry locants, a retained italicized prefix, or its own marks.  The
             # hub is a MONONUCLEAR skeleton, so composition follows

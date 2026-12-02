@@ -208,7 +208,7 @@ class TestTask93CarbonylStockDecision:
 
 @pytest.mark.unit
 class TestTask94AdditiveSigmaCoordination:
-    """BB verbatim (line 39789 / P6a.pdf):
+    """BB verbatim (the Blue Book / P6a.pdf):
     '[Ti(CH3)Cl3] trichlorido(methanido)titanium trichlorido(methyl)titanium'.
     PIN uses the substitutive ligand name '(methyl)'; ligands cited in
     alphanumerical order ('chlorido' < 'methyl'), then the metal."""

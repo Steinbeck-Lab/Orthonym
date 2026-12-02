@@ -1007,7 +1007,7 @@ def analyze_cage_universal(
 
 
 # =====================================================================
-#: general SPIRO analysis — a sibling to the von-Baeyer
+# general SPIRO analysis — a sibling to the von-Baeyer
 # cage engine above. ``analyze_cage_universal`` deliberately refuses spiro
 # (``<2 bridgeheads`` at); this analyzer names monospiro / linear &
 # branched polyspiro / heterocyclic spiro ring SYSTEMS, returning the SAME

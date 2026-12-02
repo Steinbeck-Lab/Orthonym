@@ -5,7 +5,7 @@ For a mixed-heteroatom von Baeyer skeleton, the numbering selector
 break a heteroatom locant-SET tie ``{2, 6}`` by RDKit atom index -- a SMILES-
 atom-order artifact -- instead of by element seniority. Governing rule:
 
-    [BBv2:9789], verbatim at ``rules/ring_replacement.py:150-152``:
+    (the Blue Book), verbatim at ``rules/ring_replacement.py:150-152``:
     "If there is still a choice, low locants are assigned in accord with the
     decreasing seniority order of heteroatoms
     O > S > Se > Te > N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > ..."

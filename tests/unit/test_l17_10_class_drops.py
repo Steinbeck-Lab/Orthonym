@@ -82,7 +82,7 @@ def test_the_pin_tier_gives_no_name_for_the_amide_with_a_substituted_ring():
     ("CNC(=O)CNCC(=O)NCC", "N-ethyl-2-{[2-(methylamino)-2-oxoethyl]amino}acetamide"),
 ])
 def test_two_amides_with_an_azanediyl_group_are_named_on_the_amide_at_every_tier(smiles, name, tier):
-    """'N-ethyl...' sorts before 'methylamino...', so the name is the PIN; before, the PIN tier gave no name for the
+    """ 'N-ethyl...' sorts before 'methylamino...', so the name is the PIN; before, the PIN tier gave no name for the
     ethyl amide ('2-{[2-(ethylamino)-2-oxoethyl]amino}-1-(methylamino)acetamide' stood in the way of the split)."""
     row = tier_row(smiles, tier)
     assert row["name"] == name, row

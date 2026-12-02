@@ -82,11 +82,11 @@ def ring_dithioperoxol_check(mol, name):
 
 @register("P-16.3.6")
 def multiplied_dithioperoxol_check(mol, name):
-    """'didithioperoxol': a multiplied suffix that begins with 'di' takes 'bis'.
+    """ 'didithioperoxol': a multiplied suffix that begins with 'di' takes 'bis'.
 
     "The prefixes 'bis', 'tris', 'tetrakis', etc. are also used to avoid ambiguity: ... (e) before
     names beginning with a multiplicative prefix 'di'": 'bis(diazonium)', 'bis(disulfanyl) (preselected
-    prefix) (not didisulfanyl)'; the same for the suffixes 'bis(dithioic acid)' ():
+    prefix) (not didisulfanyl)'; the same for the suffixes 'bis(dithioic acid)':
     'ethane-1,2-bis(dithioperoxol)', not '...didithioperoxol'."""
     if _MULTIPLIED_DITHIOPEROXOL.search(name or ""):
         return SpellingFailure("P-16.3.6", "the multiplied suffix 'dithioperoxol' takes 'bis', as 'bis(dithioperoxol)' (P-16.3.6 (e))")

@@ -108,7 +108,7 @@ def test_bare_alkaloid_parent_is_spelled_as_the_parent_table(smiles, name):
 
 @pytest.mark.opsin_gate
 def test_name_exact_hetisan_is_spelled_as_the_parent_table():
-    """'hetisan' is a name-exact list parent: OPSIN reads neither spelling, the
+    """ 'hetisan' is a name-exact list parent: OPSIN reads neither spelling, the
     name is shipped on the exact canonical SMILES. It is no PIN: INTRODUCTION (the Blue Book;
     ) "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter." (lead
     decision 2026-10-17): label systematic_verified, verified 'identity'. The name is unchanged. Since 2026-11-02

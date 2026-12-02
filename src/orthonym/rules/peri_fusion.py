@@ -177,7 +177,7 @@ def _monocycle_components(mol, rings) -> List[_Component]:
             name, benzo = _identify_ring_name(mol, ring_list), False
             orders = _het_tied_ring_orderings(mol, ring_list)
             if not name and orders:
-                #: a heteromonocycle without a retained name is a component by its
+                # a heteromonocycle without a retained name is a component by its
                 # Hantzsch-Widman name ('[1,2]oxathiole')
                 from .heterocycles import build_hw_name
                 het = [(i + 1, mol.GetAtomWithIdx(a).GetSymbol()) for i, a in enumerate(orders[0])
@@ -327,7 +327,7 @@ def peri_fusion_name(mol) -> Optional[str]:
         return None                        # an ester is senior to the ring's own suffix: not this parent
     components = _catalogue_components(mol, rings) + _monocycle_components(mol, rings)
     keys = {id(c): _parent_key(mol, c) for c in components if not c.benzo}
-    #: a benzo name is formed only from an isolated benzo component, so the retained names and
+    # a benzo name is formed only from an isolated benzo component, so the retained names and
     # the monocycles are tried first and the benzo names only when they leave more than two components
     plain = [c for c in components if not c.benzo_name]
     parent = _named_from(mol, plain, rings, keys) or _named_from(mol, components, rings, keys)

@@ -52,7 +52,7 @@ def test_sulfonate_ester_positive_control_unchanged():
 
 # a performance pass review fix: an owner whose ester-oxygen carbon is a carbonyl carbon
 # (an acyl group) is a mixed carboxylic/sulfuric ANHYDRIDE, not a
-# sulfate ester — 's ester owners are alkyl/aryl groups only. The
+# sulfate ester — the rule's ester owners are alkyl/aryl groups only. The
 # SMARTS is intentionally broad enough to still MATCH these (so the class is
 # recognised), but the namer must decline the acyl owner and fall through to
 # abstain rather than emit a non-PIN 'acetyl methyl sulfate'-style name.

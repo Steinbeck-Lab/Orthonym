@@ -631,7 +631,7 @@ _COMPLEX_AMPLIFICANT_PREFIX_RE = re.compile(r"^(?:\[|spiro|(?:bi|tri|tetra)cyclo
 
 
 def _multiplied_amplificant(prefix: str, count: int) -> Optional[str]:
-    """'di'/'tri'/'tetra' before a SIMPLE amplification prefix
+    """ 'di'/'tri'/'tetra' before a SIMPLE amplification prefix
     (-- 'dibenzena', 'tripyridina'); 'bis'/'tris' +
     parenthesization when the prefix begins with a multiplying prefix or
     bracketed locants (-- 'bis(bicyclo[2.2.1]heptana)',
@@ -1247,7 +1247,7 @@ def build_phane_pin(mol: Optional[Chem.Mol]) -> Optional[str]:
     # (the Blue Book): for a PIN, a cyclophane needs "at
     # least one ring or ring system of which must be a mancude system attached
     # to adjacent atoms or chains at NONADJACENT ring positions"
-    #: "Mancude systems attached to adjacent atoms of an
+    # "Mancude systems attached to adjacent atoms of an
     # alicyclic ring are either fused systems or bridged fused systems [...]
     # A cyclophane name is not allowed." Every amplificant here shares one
     # attachment set, so ortho (1,2) attachment on all of them means no

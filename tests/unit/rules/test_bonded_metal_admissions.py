@@ -254,7 +254,7 @@ def test_a_multiplied_simple_ligand_of_a_metal_takes_no_enclosing_marks():
 
 
 def test_one_component_twice_has_no_pin_and_the_pin_tier_declines_it():
-    """'oxozinc oxozinc' (R3, advisor ruling 2026-11-01): the book has no form for one component twice (
+    """ 'oxozinc oxozinc' (R3, advisor ruling 2026-11-01): the book has no form for one component twice (
     uses distinct components with ratios): systematic_verified at best, the PIN tier declines."""
     for smiles in ("O=[Zn].O=[Zn]", "CCO.CCO"):
         row = name_best_effort(smiles)

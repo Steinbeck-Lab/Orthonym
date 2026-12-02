@@ -2358,7 +2358,7 @@ def _check_substituent_prefix_form(
                     if branch_b is not None:
                         return branch_b
             # --- End fix ---
-            #: a sulfoxide/sulfone SUBSTITUENT attaches through
+            # a sulfoxide/sulfone SUBSTITUENT attaches through
             # its SULFUR, so the SMARTS' *other* carbon (R' on the parent side)
             # lives OUTSIDE the fragment. The strict match_set==frag_atoms_set
             # test below would then reject the match and the fragment would fall

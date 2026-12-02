@@ -59,7 +59,7 @@ NEWCOV_CASES = [
     # 2026-09-25 (pre-existing-failures plan, Task 5, R15) change-asserted-value:
     # the monosubstituted rows drop the '1-'. "The locant '1' is omitted:"
     # (the Blue Book) "(c) in monosubstituted homogeneous monocyclic rings"
-    #, e.g. "bromobenzene (PIN)" and "(cyclohexyloxy)benzene (PIN)"
+    # e.g. "bromobenzene (PIN)" and "(cyclohexyloxy)benzene (PIN)"
     #. OPSIN RT exact (test_names_opsin_roundtrip below). The disubstituted
     # row keeps its locants.
     ("FC(F)(F)Oc1ccccc1", "(trifluoromethoxy)benzene"),
@@ -89,7 +89,7 @@ DIRECT_ENGINE_CASES = [
     ("Cc1ccnnc1", "4-methylpyridazine"),
     ("Cc1cnccn1", "2-methylpyrazine"),
     # R15 change-asserted-value: "cyclohexylbenzene (PIN)"
-    #; "cyclohexanone" (suffix case, the Blue Book). The first
+    # "cyclohexanone" (suffix case, the Blue Book). The first
     # row is the engine's own substitutive form; the full namer's PIN for it is
     # the ring assembly '1,1'-bi(cyclohexane)'. OPSIN RT exact.
     ("C1CCCCC1C1CCCCC1", "cyclohexylcyclohexane"),
@@ -106,7 +106,7 @@ ALL_RT_CASES = NEWCOV_CASES + DIRECT_ENGINE_CASES
 FAIL_CLOSED = {
     "charged (pyridin-1-ium)": "C[n+]1ccccc1",
     "fused cage (naphthalene)": "c1ccc2ccccc2c1",
-    #: the "tier-5 ring-on-ring" entry was REMOVED — the ring-assembly
+    # the "tier-5 ring-on-ring" entry was REMOVED — the ring-assembly
     # substituent namer (task #39) now names c1ccc(cc1)C1CCC(CC1)C1CCCCC1 as
     # `([1,1'-bi(cyclohexan)]-4-yl)benzene` (RT-verified, E1-clean), exactly as
     # test_complete_tier_names_spiro_acid was updated when gained spiro
@@ -193,7 +193,7 @@ def test_engine_exact_string_and_e1(smiles, expected):
 
 
 # --------------------------------------------------------------------------
-#: every emitted name OPSIN-parses back to the input structure.
+# every emitted name OPSIN-parses back to the input structure.
 # --------------------------------------------------------------------------
 @pytest.mark.parametrize("smiles,expected", ALL_RT_CASES)
 def test_names_opsin_roundtrip(smiles, expected, opsin_roundtrip):

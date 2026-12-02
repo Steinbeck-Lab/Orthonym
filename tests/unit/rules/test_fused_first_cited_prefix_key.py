@@ -10,7 +10,7 @@ name, so ``tert-butyl`` sorts under ``b`` and ``4-methylphenyl`` under ``m``). T
 disagreed whenever a name began with ``tert-``, ``sec-``, a locant or ``bis``, and a
 tie between two numberings then took the lowest locant for the wrong prefix.
 
-Governing text, the Blue Book, NUMBERING (the criteria list at line 3219):
+Governing text, the Blue Book, NUMBERING (the criteria list at the Blue Book):
 "(g) lowest locants for the substituent cited first as a prefix in the name".
 """
 import pytest

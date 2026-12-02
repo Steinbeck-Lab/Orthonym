@@ -39,7 +39,7 @@ def test_retained_recovered_round_trip():
 
 @pytest.mark.opsin_gate
 def test_bistriflimide_is_no_pin():
-    """'bistriflimide' is not in the recommendations (0 hits in the Blue Book); the systematic name of the anion is
+    """ 'bistriflimide' is not in the recommendations (0 hits in the Blue Book); the systematic name of the anion is
     bis(trifluoromethanesulfonyl)azanide: the name ships, below the PIN."""
     from tests.support.rt_assert import name_best_effort
     for smiles in ("O=S(=O)([N-]S(=O)(=O)C(F)(F)F)C(F)(F)F", "[Li+].O=S(=O)([N-]S(=O)(=O)C(F)(F)F)C(F)(F)F"):

@@ -8,7 +8,7 @@ Authority (opened and read, not relayed):
     characteristic groups lower than 'ketone'**. Chalcone refers only to the
     *trans*- or (*E*)- stereoisomer."
 
-    the Blue Book — ``chalcone (PIN) (2E)-1,3-diphenylprop-2-en-1-one``
+    the Blue Book — ``chalcone (PIN)  (2E)-1,3-diphenylprop-2-en-1-one``
 
 Context that makes this a PIN rather than general nomenclature:
 closes the *general*-nomenclature ketone list (acetone, 1,4-benzoquinone,
@@ -71,7 +71,7 @@ class TestChalconeRetainedKey:
     """The data row itself."""
 
     def test_e_chalcone_is_a_retained_pin(self):
-        """the Blue Book — ``chalcone (PIN) (2E)-1,3-diphenylprop-2-en-1-one``."""
+        """the Blue Book — ``chalcone (PIN)  (2E)-1,3-diphenylprop-2-en-1-one``."""
         assert ALL_RETAINED_NAMES.get(_canon(E_CHALCONE)) == "chalcone"
 
     def test_z_isomer_is_not_keyed(self):
@@ -129,7 +129,7 @@ class TestChalconeEmission:
     def test_bb_counterexample_is_never_the_forbidden_name(self, namer):
         """the Blue Book ``(not 2',4'-dihydroxychalcone-4-carboxamide)``.
 
-        A carboxamide is SENIOR to ketone, so 's "lower than 'ketone'"
+        A carboxamide is SENIOR to ketone, so the rule's "lower than 'ketone'"
         limit forbids the chalcone name here.
         """
         emitted = namer.name(BB_COUNTEREXAMPLE).lower().strip()

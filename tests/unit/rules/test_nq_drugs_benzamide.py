@@ -162,7 +162,7 @@ RING_ASSEMBLY_ROWS = [
     ("OC(=O)c1ccc(Oc2ncccn2)cc1-c1ccccc1", "2-phenyl-4-[(pyrimidin-2-yl)oxy]benzoic acid"),
     ("OC(=O)c1ccc(OC2CCOCC2)cc1-c1ccccc1", "4-[(oxan-4-yl)oxy]-2-phenylbenzoic acid"),
     ("NC(=O)c1ccc(Sc2ccccn2)cc1-c1ccccc1", "2-phenyl-4-[(pyridin-2-yl)sulfanyl]benzamide"),
-    # hydro ring assemblies (): each was pin_verified at every
+    # hydro ring assemblies: each was pin_verified at every
     # public tier while the screen compared rings with their bond orders (review a performance pass); the
     # PINs "2',3',4',5'-tetrahydro-N-(pyridin-2-yl)[1,1'-biphenyl]-4-carboxamide",
     # "4-{[1',2',3',4',5',6'-hexahydro[3,4'-bipyridin]-6-yl]amino}benzoic acid" and its oxy

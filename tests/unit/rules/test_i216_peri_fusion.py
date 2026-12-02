@@ -8,7 +8,7 @@ are cited, but only locants of the nonfused atoms of the attached component are 
 recommended", so `4,8-dioxacyclopenta[def]fluorene` is not the PIN of the issue molecule.
 
 The expected names other than the issue molecule's are printed in the Blue Book: naphtho[2,1,8-def]quinoline and
-quinolizino[4,5,6-bc]quinazoline (), naphtho[2,1,8-mna]acridine,
+quinolizino[4,5,6-bc]quinazoline, naphtho[2,1,8-mna]acridine,
 naphtho[1,8-cd][1,2]oxathiole, indeno[7,1-bc]furan (the fusion parent of a bridged PIN).
 """
 import pytest
@@ -71,7 +71,7 @@ def test_out_of_scope_is_not_named_here(smiles):
 
 
 def test_ene_prefix_replaces_the_final_e():
-    #: "replacing the last letter 'e' by 'o' ... i.e., indeno from indene"
+    # "replacing the last letter 'e' by 'o' ... i.e., indeno from indene"
     assert get_fusion_prefix("indene") == "indeno"
     assert get_fusion_prefix("azulene") == "azuleno"
     assert get_fusion_prefix("naphthalene") == "naphtho"
@@ -105,7 +105,7 @@ def test_ester_outside_the_ring_system_is_not_cited_as_a_prefix():
 
 
 @pytest.mark.parametrize("smiles, expected", [
-    #: acridine (3 rings) is the parent, not quinoline; the naphtho name of the 4-ring
+    # acridine (3 rings) is the parent, not quinoline; the naphtho name of the 4-ring
     # generate-and-test producer is valid but not the PIN, so the PIN path offers 'benzo[c]acridine'
     ("c1ccc2c(c1)ccc1cc3ccccc3nc12", "benzo[c]acridine"),
     ("c1ccc2c(c1)ccc1nc3ccccc3cc12", "benzo[a]acridine"),

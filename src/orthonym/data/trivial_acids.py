@@ -88,7 +88,7 @@ CHAIN_TO_ACYLATE = {
 # oxamic acid (PIN). The list is closed, so this is the whole table, keyed by
 # the RDKit canonical SMILES of the UNSUBSTITUTED acid. An ester is a
 # functionalization: its anion word comes from this PIN ('ethyl acetate (PIN)'
-#; 'methylene acetate formate (PIN)'), never from the systematic
+# 'methylene acetate formate (PIN)'), never from the systematic
 # 'ethanoic'/'methanoic' stem a composer builds for the bare acid.
 RETAINED_PIN_CARBOXYLIC_ACIDS = {
     "O=CO": "formic acid",

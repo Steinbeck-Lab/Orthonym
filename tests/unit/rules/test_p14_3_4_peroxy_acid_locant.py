@@ -179,7 +179,7 @@ class TestKnownAdjacentDefects:
     # The N-substituted ring amide: formerly a strict xfail ('4-methyl-N-methyl
     # cyclohexanecarboxamide', the ring locant missing and the N- and ring methyl cited
     # apart); fixed by the integration round's suffix-first numbering and grouping of
-    # identical prefixes (the Blue Book;; ':32879
+    # identical prefixes (the Blue Book;; '
     # N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)').
     def test_n_substituted_ring_amide(self, namer):
         assert namer.name("CNC(=O)C1CCC(C)CC1") == \

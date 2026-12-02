@@ -333,7 +333,7 @@ def _parent_for_key(key: str, tables_only: bool = False) -> Optional[Tuple[str, 
     if not candidates and tables_only:
         return None
     if not candidates:
-        #: no retained or Blue Book name -- a two-component carbocyclic
+        # no retained or Blue Book name -- a two-component carbocyclic
         # fusion name (``fusion_names``), numbered by OPSIN's reading of it
         from . import fusion_names
         from .fusion_names import opsin_structure, two_component_name

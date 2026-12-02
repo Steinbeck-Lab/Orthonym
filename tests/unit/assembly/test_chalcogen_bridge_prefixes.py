@@ -330,7 +330,7 @@ def _identical_units_across_the_bridge(smiles) -> bool:
 
 
 def test_disulfanediyl_is_never_emitted_for_a_monovalent_branch():
-    """'disulfanediyl' is method (3): the MULTIPLICATIVE divalent bridge
+    """ 'disulfanediyl' is method (3): the MULTIPLICATIVE divalent bridge
     -SS-. It is not a monovalent substituent prefix, so no branch disulfide may
     cite it. Verified across the whole family rather than on one molecule.
 

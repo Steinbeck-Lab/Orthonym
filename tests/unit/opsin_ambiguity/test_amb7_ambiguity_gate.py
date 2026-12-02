@@ -289,7 +289,7 @@ def test_the_pseudoester_of_a_peroxy_chain_is_licensed(smiles, name):
 @pytest.mark.parametrize("name,smiles", [
     # (the Blue Book): the diacyl analogue is spelled with the locant in front
     ("[1-(acetylperoxy)sulfanyl]ethan-1-one", "CC(=O)OOSC(C)=O"),
-    #: a chalcogen chain that does not start with a peroxy group, example
+    # a chalcogen chain that does not start with a peroxy group, example
     # '1-{[(methylsulfanyl)oxy]selanyl}propan-1-one (PIN)'
     ("{1-[(methylsulfanyl)oxy]selanyl}propan-1-one", "CCC(=O)[Se]OSC"),
     # the name of the class, for another structure of the class

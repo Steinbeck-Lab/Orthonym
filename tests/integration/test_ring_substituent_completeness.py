@@ -14,7 +14,7 @@ from orthonym import name_compound
 
 
 # ---------------------------------------------------------------------------
-#: Mixed alkyl + halogen substituents on cycloalkanes
+# Mixed alkyl + halogen substituents on cycloalkanes
 # Previously: prefixes merged (e.g., "chloromethylcyclohexane" instead of
 # separate "chloro" and "methyl" prefixes)
 # ---------------------------------------------------------------------------
@@ -68,7 +68,7 @@ class TestCycloalkaneHalogenSubstituents:
 
 
 # ---------------------------------------------------------------------------
-#: Halogen substituents on bicyclic systems
+# Halogen substituents on bicyclic systems
 # Previously: non-carbon substituents silently dropped from bicyclic names
 # ---------------------------------------------------------------------------
 
@@ -113,7 +113,7 @@ class TestBicyclicNonCarbonSubstituents:
 
 
 # ---------------------------------------------------------------------------
-#: Hydroxy/amino substituents on bicyclic systems
+# Hydroxy/amino substituents on bicyclic systems
 # Previously: zero-carbon substituents dropped from bicyclic naming path
 # ---------------------------------------------------------------------------
 

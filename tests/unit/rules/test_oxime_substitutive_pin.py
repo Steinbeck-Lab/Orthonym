@@ -2,8 +2,8 @@
 
 'Oximes' (the Blue Book): "In these recommendations preferred IUPAC names for oximes are
 generated substitutively as N-hydroxy derivatives of imines rather than by functional class nomenclature as
-in previous recommendations" (':38468 N-hydroxypentan-2-imine (PIN)', ':38472 N2,N3-dihydroxybutane-2,3-diimine
-(PIN)', ':47668 (2E,3Z)-N2,N3-dihydroxypentane-2,3-diimine (PIN)'). The builder used to leave an oxime with a
+in previous recommendations" ('N-hydroxypentan-2-imine (PIN)', 'N2,N3-dihydroxybutane-2,3-diimine
+(PIN)', '(2E,3Z)-N2,N3-dihydroxypentane-2,3-diimine (PIN)'). The builder used to leave an oxime with a
 configured C=N, a stereocentre or a second oxime group to the functional class name, which is not the PIN
 (``test_oxime_pin_label``).
 

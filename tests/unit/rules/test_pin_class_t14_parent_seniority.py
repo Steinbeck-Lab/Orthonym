@@ -119,7 +119,7 @@ RING_ROWS = [
     ("C(=C1CCCCC1)C1CCCCC1", "(cyclohexylidenemethyl)cyclohexane"),
     ("C(=C1CCCCC1)C1CCC(C)CC1", "1-(cyclohexylidenemethyl)-4-methylcyclohexane"),
     ("CC1CCC(=CC2CCCCC2)CC1", "1-(cyclohexylmethylidene)-4-methylcyclohexane"),
-    #: the parent ring that gives the lower locant set; {1,3} before {1,4}
+    # the parent ring that gives the lower locant set; {1,3} before {1,4}
     ("CC1CCC(CC1)=CC1CCCC(C)C1", "1-methyl-3-[(4-methylcyclohexylidene)methyl]cyclohexane"),
     ("CC1CCCC(C1)=CC1CCC(C)CC1", "1-methyl-3-[(4-methylcyclohexyl)methylidene]cyclohexane"),
     # is applied first: three substituents against two
@@ -129,7 +129,7 @@ RING_ROWS = [
     # the sides differ and the locants tie: the letters of the two whole names decide
     ("CC1CCC(CC1)=CC1CCC(CC)CC1", "1-[(4-ethylcyclohexyl)methylidene]-4-methylcyclohexane"),
     ("CC1CCC(CC1)=CC1CCC(OC)CC1", "1-[(4-methoxycyclohexyl)methylidene]-4-methylcyclohexane"),
-    #: the prefix sets are 2,3 and 2,3 and the locants in the order of citation, 2,3 and 3,2, decide
+    # the prefix sets are 2,3 and 2,3 and the locants in the order of citation, 2,3 and 3,2, decide
     ("C1(=CC2C(C)C(O)CCC2)C(O)CCCC(C)1", "2-[(3-hydroxy-2-methylcyclohexyl)methylidene]-3-methylcyclohexan-1-ol"),
     # compares the locants of the PREFIXES: a ring that carries the principal group is numbered suffix
     # first, so the prefix sets are 2,4 and 2,6, not the free 1,2,4 and 1,2,3 of the groups with
@@ -139,7 +139,7 @@ RING_ROWS = [
      "4-[(2-carboxy-3-methylcyclohexyl)methylidene]-2-methylcyclohexane-1-carboxylic acid"),
     ("NC1C(C)CC(=CC2C(N)C(C)CCC2)CC1", "4-[(2-amino-3-methylcyclohexyl)methylidene]-2-methylcyclohexan-1-amine"),
     ("C1(=CC2C(O)C(C)CCC2)C(O)CC(C)CC1", "2-[(2-hydroxy-3-methylcyclohexyl)methylidene]-5-methylcyclohexan-1-ol"),
-    #: the ring with more principal groups, or the only one, is the parent before
+    # the ring with more principal groups, or the only one, is the parent before
     ("OC1CCC(CC1)=CC1CCC(O)C(O)C1", "4-[(4-hydroxycyclohexylidene)methyl]cyclohexane-1,2-diol"),
     ("OC1CCC(CC1)=CC1CCC(C)CC1", "4-[(4-methylcyclohexyl)methylidene]cyclohexan-1-ol"),
     ("OC1CCC(CC1)=CC1CCC(C)(C)CC1", "4-[(4,4-dimethylcyclohexyl)methylidene]cyclohexan-1-ol"),
@@ -209,7 +209,7 @@ HETERO_ROWS = [
     ("C[Si](C)(C)c1ccc(OC)cc1", "(4-methoxyphenyl)tri(methyl)silane"),
     ("CC[Si](CC)(CC)c1ccsc1", "triethyl(thiophen-3-yl)silane"),
     ("Pc1ccc([AsH2])cc1", "(4-arsanylphenyl)phosphane"),
-    #: the organyl of a selenide / telluride link is '(R)selanyl' / '(R)tellanyl'
+    # the organyl of a selenide / telluride link is '(R)selanyl' / '(R)tellanyl'
     ("C[Si](C)(C)CC[Se]C", "trimethyl[2-(methylselanyl)ethyl]silane"),
     ("C[Si](C)(C)CC[Te]C", "trimethyl[2-(methyltellanyl)ethyl]silane"),
     ("C[Si](C)(C)CCSC", "trimethyl[2-(methylsulfanyl)ethyl]silane"),
@@ -232,12 +232,12 @@ HETERO_NOT_PIN_ROWS = [
     ("C[Si](C)(C)c1ccc(cc1)B1OC(C)(C)C(C)(C)O1",
      "4,4,5,5-tetramethyl-2-[4-(trimethylsilyl)phenyl]-1,3,2-dioxaborolane"),
     ("C[Si](C)(C)c1ccc(cc1)B1OCCCO1", "2-[4-(trimethylsilyl)phenyl]-1,3,2-dioxaborinane"),
-    #: four or more heterounits in an unbranched chain with a carbon -> the 'a' name is the PIN
+    # four or more heterounits in an unbranched chain with a carbon -> the 'a' name is the PIN
     ("COCCOCC[SiH2]CSC", "[2-(2-methoxyethoxy)ethyl][(methylsulfanyl)methyl]silane"),
     # 'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)'; the
     # shared multiplier gives 'di' for a hydro-prefixed prefix, so the PIN tier declines.
     ("C[Ge](C)(C1=CCCS1)C1=CCCS1", "di(4,5-dihydrothiophen-2-yl)di(methyl)germane"),
-    #: Si is senior to Se and Te, so the silane is the parent, not the ethane
+    # Si is senior to Se and Te, so the silane is the parent, not the ethane
     ("C[Si](C)(C)CC[Se]C", "1-(methylselanyl)-2-(trimethylsilyl)ethane"),
     ("C[Si](C)(C)CC[Te]C", "1-(methyltellanyl)-2-(trimethylsilyl)ethane"),
 ]
@@ -323,7 +323,7 @@ def test_boron_parent_not_pin(smiles, non_pin):
 
 
 def test_two_boron_hubs_the_engine_does_not_multiply_are_below_the_pin():
-    """'1,8-bis(dimethylboranyl)naphthalene' is correct; its PIN is named on borane, which the
+    """ '1,8-bis(dimethylboranyl)naphthalene' is correct; its PIN is named on borane, which the
     multiplicative namer does not build here, so the carbon-parent name is labelled below the PIN."""
     default = name_default("CB(C)c1cccc2cccc(B(C)C)c12")
     assert default.get("tier") != "pin_verified" and not default.get("is_pin"), default
@@ -485,7 +485,7 @@ def test_senior_hub_parent_expected_class():
 
 
 def test_carbon_attached_silyl_chain_prefix():
-    """'2-silylethyl', not the capped fragment's 'ethylsilyl'."""
+    """ '2-silylethyl', not the capped fragment's 'ethylsilyl'."""
     from rdkit import Chem
 
     from orthonym.assembly.substituent_naming import name_substituent_fragment

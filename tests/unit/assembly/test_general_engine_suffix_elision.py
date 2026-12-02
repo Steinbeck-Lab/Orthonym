@@ -45,7 +45,7 @@ def test_the_general_engine_spells_the_elided_suffix(smiles, ending):
     # the nitrogen side of C=N-OCH3 under a senior suffix is one enclosed
     # '(methoxyimino)' prefix (the Blue Book, "The prefix 'imino' for =NH is
     # used in presence of characteristic groups having seniority over imines";
-    #; 'methyl [(methylimino)silyl]acetate (PIN)'). So the shipped row comes
+    # 'methyl [(methylimino)silyl]acetate (PIN)'). So the shipped row comes
     # from the PIN path and no longer from the engine, and the engine is asked directly to
     # keep its own suffix helpers under test.
     mol = Chem.MolFromSmiles(smiles)

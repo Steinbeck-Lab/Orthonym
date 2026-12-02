@@ -203,7 +203,7 @@ def _descriptor(km, rings, base: fc.Component, parts: Sequence[fc.Component]):
             if members[0][1] is None:
                 pieces.append(f"{mult}{pf}[{','.join(m[0] for m in members)}]")
             else:
-                #: "the locants of the second component are primed ..., the third
+                # "the locants of the second component are primed ..., the third
                 # double primed, and so on": member i takes i primes
                 sets = [f"{lc[0] + chr(39) * i},{lc[1] + chr(39) * i}-{letter}"
                         for i, (letter, lc) in enumerate(members)]

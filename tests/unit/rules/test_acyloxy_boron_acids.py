@@ -18,7 +18,7 @@ pytestmark = pytest.mark.opsin_gate
     ("CC(=O)OB(O)OC(=O)CC", "(acetyloxy)(propanoyloxy)borinic acid"),
     ("O=C(OB(O)O)c1ccc(O)cc1", "[(4-hydroxybenzoyl)oxy]boronic acid"),
     ("CC(=O)OB(OC(C)=O)OC(C)=O", "acetic boric trianhydride"),          #
-    ("CC(=O)OB(C)C", "acetic dimethylborinic anhydride"),               #, the monobasic acid, unchanged
+    ("CC(=O)OB(C)C", "acetic dimethylborinic anhydride"),               # the monobasic acid, unchanged
 ])
 def test_pin(smiles, expected):
     row = tier_row(smiles, "pin")

@@ -54,7 +54,7 @@ def test_prefixes_after_front_stereo():
     # which cites 'methyl' twice. (the Blue Book) "Multiplicative prefixes ... are the
     # principal method for describing a multiplicity of identical features of a structure in chemical
     # names", the italic N first, the group in the alphabetical place of its members
-    #: 'N,3,3-trimethyl' follows '2-{...hydroxy...}'; the book's own 'N,N,2-trimethyl-
+    # 'N,3,3-trimethyl' follows '2-{...hydroxy...}'; the book's own 'N,N,2-trimethyl-
     # 3-{...}propanamide (PIN)' cites N and numeral locants in one group. Machine-confirmed:
     # OPSIN reads the new name back to the full InChIKey (tests/unit/rules/test_sl_g1_identical_prefix_
     # names.py), and the old one is rejected by the spelling check. The front block is still

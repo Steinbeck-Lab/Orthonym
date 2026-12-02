@@ -380,7 +380,7 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
     dbl = _ring_double_bond_atoms(mol, ring_set)
     if dbl is None:
         return None
-    #: after the mancude double bonds are placed, a ring atom of
+    # after the mancude double bonds are placed, a ring atom of
     # bonding number three or more joined to its ring neighbours by single bonds only is
     # an indicated-hydrogen position; in a partly hydrogenated ring the further such atoms
     # take hydro prefixes. A saturated ring has its own Hantzsch-Widman

@@ -97,7 +97,7 @@ _NAME_CONTROLS = {
     # 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value:
     # nesting (the Blue Book) counts the stereo and compound-locant
     # parentheses and ignores the von Baeyer brackets
-    #, so the substituent is one level deep and takes '['
+    # so the substituent is one level deep and takes '['
     # -- not the old '({...})', '(' around a '{' that nothing inside called for.
     # OPSIN RT exact.
     # 2026-09-26 (wp7) change-asserted-value: (the Blue Book) the

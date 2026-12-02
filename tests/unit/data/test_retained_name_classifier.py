@@ -370,7 +370,7 @@ class TestHCGateSafetyA1:
     # 1,1'-biphenyl) and is now correctly denied. Replaced with 'naphthalene', a true
     # retained PIN that must stay non-denied + emittable.
     #
-    #: 'camphor' is NO LONGER genuine either, and is removed here for the
+    # 'camphor' is NO LONGER genuine either, and is removed here for the
     # same reason biphenyl was. It is a KETONE, and the retained-ketone rule is a
     # closed list that excludes it, so this is a POSITIVE exclusion, not an absence
     # argument. "Retained names" (heading the Blue Book):

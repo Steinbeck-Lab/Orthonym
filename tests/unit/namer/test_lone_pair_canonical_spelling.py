@@ -230,7 +230,7 @@ def test_a_string_the_engine_already_labels_as_written_is_kept(smiles):
 @pytest.mark.parametrize("smiles,name", [
     # '[(propan-2-yl)oxy]' for '(1-methylethoxy)': "Retained names", '(CH3)2CH-O- isopropoxy
     # 1-methylethoxy (propan-2-yl)oxy (preferred prefix)'. 'phenyl' precedes 'propan-2-yl' in the order
-    #, but OPSIN's SMILES of that spelling puts a ring-closure digit on the P, which RDKit reads the other way
+    # but OPSIN's SMILES of that spelling puts a ring-closure digit on the P, which RDKit reads the other way
     # (``universal_substituent._prefix_order_fallback``): the name that reads back cites the P-substituent first. It is
     # a valid name, not the PIN; the mechanical '2-methyl-1-oxapropan-1-yl' it replaces is the worse spelling.
     # change-asserted-value: the quote; the read-back below; HEAD spells '1-methylethoxy'.

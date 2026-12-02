@@ -42,7 +42,7 @@ KNOWN_NONE_PREFIX_FGS = frozenset({
     'imidic_acid',       # demoted case fails closed
     # W3-P02: hydrazonic acid has no SINGLE static prefix — when
     # demoted at a chain end it splits into 'hydroxy' + 'hydrazinylidene'
-    #, emitted by name_polyfunctional's chain-end block.
+    # emitted by name_polyfunctional's chain-end block.
     'hydrazonic_acid',
     # W3-P02: hydroximic acid — suffix is the N-hydroxy imidic acid
     # (dedicated handler, no static suffix); demoted it splits into 'hydroxy' +

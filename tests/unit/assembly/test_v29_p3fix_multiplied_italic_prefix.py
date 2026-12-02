@@ -5,7 +5,7 @@ Blue Book, making this open research. **V6 is REFUTED, and it is a grep artefact
 the Blue Book text marks italics with asterisks, so the form is stored as
 `di-*tert*-butyl`. `grep -c 'di-\\*tert\\*-butyl' the Blue Book` = **6**,
 three of them `(PIN)`. A plain `grep di-tert-butyl` returns 0 and means nothing.
-(Chapter 's body is separately OCR-mangled -- hyphens as `G`, spaces as `!`,
+(Chapter the rule's body is separately OCR-mangled -- hyphens as `G`, spaces as `!`,
 rule numbers as `P"16.x` -- which is why the governing rule also looked absent.)
 
 So the Blue Book settles all three candidate spellings outright:

@@ -201,7 +201,7 @@ def test_a_phosphorus_substituent_of_a_carbon_chain_is_not_read_off_a_name_on_a_
     assert fragment_parent_to_prefix(Chem.MolFromSmiles("NCCP(C)C"), [3, 4, 5], 3, "dimethylphosphane", 2) == "dimethylphosphanyl"
 
 
-# --- the esters of carbamothioic and carbamodithioic acid () ------------------------
+# --- the esters of carbamothioic and carbamodithioic acid ------------------------
 _CARBAMOTHIOATES = [
     # "Esters of carbonic acid, cyanic acid, and polycarbonic acids modified by functional replacement":
     # "Names of acids modified by functional replacement are used to generate preferred IUPAC names of corresponding esters"

@@ -216,7 +216,7 @@ POLYCYCLIC_VB_FIXES = [
     pytest.param(
         "O=C1c2c(O)cc(O)cc2O[C@@H](c2ccc(O)c(O)c2)"
         "[C@@H]1O[C@@H]1OC[C@@H](O)[C@H](O)[C@H]1O",
-        #, as above
+        # as above
         "2,3-dihydro-4H-1-benzopyran-4-one",
         id="xylopyranoside-trihydroxychromanone",
     ),

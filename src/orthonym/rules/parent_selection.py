@@ -61,7 +61,7 @@ SKELETAL_SUFFIX_PGS = {
     "imine",
     # (the Blue Book), Table 6.1: '-SO-thioperoxol' (-S-OH), '-OS-thioperoxol'
     # (-O-SH) and 'dithioperoxol' (-S-SH) are 'peroxol' (-OOH) modified by functional replacement
-    #: the suffix is the chalcogen group, bonded straight to the skeletal atom, with no
+    # the suffix is the chalcogen group, bonded straight to the skeletal atom, with no
     # exocyclic-carbon form. Their SMARTS lead with that carbon, so no PG_ATTACHMENT_INDICES entry is due.
     # Left out, the CH2 between a ring and the group was no host of the suffix, the ring was the parent and
     # the CH2 was dropped ('cyclopropane-1-SO-thioperoxol' for C1CC1CSO).
@@ -307,7 +307,7 @@ def is_principal_group_on_ring(
         if not pg_atoms:
             continue
 
-        #: per-FG attachment indices instead of literal pg_atoms[0].
+        # per-FG attachment indices instead of literal pg_atoms[0].
         # For most FGs returns [pg_atoms[0]]; for ``disulfide`` returns
         # the two S atoms so a ring-bound S-S is correctly recognised as
         # "on ring" via the heteroatoms, not a flanking carbon.
@@ -421,7 +421,7 @@ def is_principal_group_on_chain(
         if not pg_atoms:
             continue
 
-        #: per-FG attachment indices (see _pg_attachment_atoms docstring).
+        # per-FG attachment indices (see _pg_attachment_atoms docstring).
         for attachment_atom in _pg_attachment_atoms(principal_group, pg_atoms):
             # Check if attachment atom is in the chain
             if attachment_atom in chain_set:
@@ -552,7 +552,7 @@ def _compare_pg_locants(
     for pg_atoms in principal_group_atoms:
         if not pg_atoms:
             continue
-        #: per-FG attachment indices, then min over attachments.
+        # per-FG attachment indices, then min over attachments.
         attachments = _pg_attachment_atoms(principal_group, pg_atoms)
         loc = _instance_locant(attachments, chain_pos, chain_set)
         if loc is not None:
@@ -996,7 +996,7 @@ def _select_best_ring_system(
             for pg_atoms in principal_group_atoms:
                 if not pg_atoms:
                     continue
-                #: weight per FG instance is the MAX over its
+                # weight per FG instance is the MAX over its
                 # attachment atoms (direct=2, adjacent=1, neither=0).
                 instance_weight = 0
                 for attachment in _pg_attachment_atoms(

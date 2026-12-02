@@ -231,7 +231,7 @@ class TestDemotedTrivialsAreDenied:
             "glycerol", "allyl alcohol", "chloroform", "phosgene",
             "catechol", "nicotinic acid", "dihydroxalate",
             "dihydrotartrate", "glyoxal",
-            "picric acid",  #: PIN is 2,4,6-trinitrophenol
+            "picric acid",  # PIN is 2,4,6-trinitrophenol
         }
         present = {v for v in ALL_RETAINED_NAMES.values()
                    if v.lower() in demoted}

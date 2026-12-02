@@ -72,7 +72,7 @@ def test_alpha_key_keeps_a_stem_initial_numeral(name, expected):
 
 
 def test_octyl_precedes_pentan_2_yl():
-    """'o' before 'p'. These are not identical Roman letters, so the
+    """ 'o' before 'p'. These are not identical Roman letters, so the
     locant tie-break never applies."""
     assert sorted(['pentan-2-yl', 'octyl'], key=prefix_citation_sort_key) == \
         ['octyl', 'pentan-2-yl']

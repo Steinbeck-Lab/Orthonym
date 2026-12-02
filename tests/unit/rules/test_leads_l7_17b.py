@@ -3,7 +3,7 @@
 (heading 'NAMES', the Blue Book),: the nuclide symbols,
 "preceded by any necessary locant(s)", are inserted before the part of the compound that is
 isotopically substituted; for a multiplied substituent that is the substituent word, inside
-the multiplier's marks: '1,2-di[(13C)methyl]benzene (PIN)' ().
+the multiplier's marks: '1,2-di[(13C)methyl]benzene (PIN)'.
 : 'cyclohexane-1,1-di[(14C)carboxylic acid] (PIN)'. The descriptor is that of
 ONE unit: a hexadecanoyl has one C-1, so two [1-14C]hexadecanoyl groups are
 'bis[(1-14C)hexadecanoyloxy]', not the sum over both ('(1,1-14C2)hexadecanoyloxy').

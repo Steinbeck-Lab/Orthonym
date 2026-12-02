@@ -144,14 +144,14 @@ class TestFlavonoidNaming:
         assert not _has_vb_notation(name)
 
     def test_chromanone(self):
-        #: PIN is 2,3-dihydro-4H-1-benzopyran-4-one (cyclic-oxo engine;
+        # PIN is 2,3-dihydro-4H-1-benzopyran-4-one (cyclic-oxo engine;
         # the 4-one substitutes the 4H >CH2). 'chromanone' is non-PIN.
         name = name_compound("O=C1CCOc2ccccc21")
         assert name == "2,3-dihydro-4H-1-benzopyran-4-one", f"Got {name}"
         assert not _has_vb_notation(name)
 
     def test_chromone(self):
-        #: PIN is 4H-1-benzopyran-4-one (1-benzopyran is the PIN ring parent
+        # PIN is 4H-1-benzopyran-4-one (1-benzopyran is the PIN ring parent
         # per ketone = substitution of the 4H >CH2).
         name = name_compound("O=c1ccoc2ccccc12")
         assert name == "4H-1-benzopyran-4-one", f"Got {name}"

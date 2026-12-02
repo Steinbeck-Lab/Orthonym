@@ -102,7 +102,7 @@ def test_no_regression_bare_and_saturated_rings(smi, expected):
 # ---- a review BLOCKER 1/2: decorated symmetric rings need + canon tiers ----
 # When (het, indicated-H, suffix, hydro) TIE (a symmetric ring bearing a plain
 # substituent), the unified numbering must still minimise the substituent locant
-# (`:3300`) and break the residual automorphism by an input-invariant
+# and break the residual automorphism by an input-invariant
 # canonical rank. Without those tiers the map fell to ring-atom iteration order:
 # `5-methyl-1,4-dihydropyridine` (non-PIN) and a representation-dependent name.
 

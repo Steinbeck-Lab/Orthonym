@@ -195,7 +195,7 @@ class TestFlavonoidEntries:
         assert NATURAL_PRODUCT_DERIVATIVES.get(can) is None
 
     def test_chromanone(self):
-        #: chromanone de-headlined (removed from NATURAL_PRODUCT_DERIVATIVES)
+        # chromanone de-headlined (removed from NATURAL_PRODUCT_DERIVATIVES)
         # so the cyclic-oxo engine emits the PIN 2,3-dihydro-4H-1-benzopyran-4-one.
         can = _canonical('O=C1CCOc2ccccc21')
         assert NATURAL_PRODUCT_DERIVATIVES.get(can) is None
@@ -203,7 +203,7 @@ class TestFlavonoidEntries:
         assert name_compound('O=C1CCOc2ccccc21') == '2,3-dihydro-4H-1-benzopyran-4-one'
 
     def test_chromone(self):
-        #: chromone de-headlined (removed from NATURAL_PRODUCT_DERIVATIVES)
+        # chromone de-headlined (removed from NATURAL_PRODUCT_DERIVATIVES)
         # so the cyclic-oxo engine emits the PIN 4H-1-benzopyran-4-one (/).
         can = _canonical('O=c1ccoc2ccccc12')
         assert NATURAL_PRODUCT_DERIVATIVES.get(can) is None

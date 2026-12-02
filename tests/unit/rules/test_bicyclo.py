@@ -431,7 +431,7 @@ class TestRetainedNames:
 
     @pytest.mark.unit
     def test_bornane_e2e_naming(self):
-        """'bornane' is a parent, no PIN (INTRODUCTION, the Blue Book; the table at sets
+        """ 'bornane' is a parent, no PIN (INTRODUCTION, the Blue Book; the table at sets
         'bornane' beside 'bicyclo[2.2.1]heptane (PIN)'); NPL 2026-11-01: the systematic name comes first."""
         from orthonym import name_compound
         name = name_compound("CC12CCC(CC1)C2(C)C")
@@ -439,7 +439,7 @@ class TestRetainedNames:
 
     @pytest.mark.unit
     def test_pinane_e2e_naming(self):
-        """'pinane' is a parent, no PIN (INTRODUCTION, the Blue Book); NPL 2026-11-01: the
+        """ 'pinane' is a parent, no PIN (INTRODUCTION, the Blue Book); NPL 2026-11-01: the
         systematic name comes first."""
         from orthonym import name_compound
         name = name_compound("CC1CCC2CC1C2(C)C")
@@ -639,8 +639,8 @@ class TestBicycloDiketoneSuffix:
         # OPSIN-round-trips to the input.
         name = name_compound("O=C1CC2CCC1C(=O)C2")
         assert name == "bicyclo[2.2.2]octane-2,6-dione"
-        assert "dione" in name           #: both carbonyls multiplied
-        assert "octane-" in name         #: parent 'e' kept before 'dione'
+        assert "dione" in name           # both carbonyls multiplied
+        assert "octane-" in name         # parent 'e' kept before 'dione'
 
     def test_bicyclo_monoketone_elides_e(self):
         # A single ring ketone elides the 'e' before the vowel-initial '-one'.

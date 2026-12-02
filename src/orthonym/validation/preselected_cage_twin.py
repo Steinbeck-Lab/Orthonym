@@ -3,7 +3,7 @@
 (the Blue Book) gives the preselected name of a von Baeyer or spiro system of one
 noncarbon element as the descriptor, the multiplied hydride name: 'bicyclo[4.2.1]nonasilane (preselected
 name)', and "alternative names for use in general nomenclature are formed by skeletal replacement ('a')
-nomenclature": 'nonasilabicyclo[4.2.1]nonane' (, example). OPSIN has no grammar
+nomenclature": 'nonasilabicyclo[4.2.1]nonane' (example). OPSIN has no grammar
 for the first, and reads the second to the same structure (no locants are needed: "it is not
 necessary to give the location of the heteroatoms because all positions are modified by the same
 heteroatom"). The rewrite is of the text of the name alone, as the other twins are; the producer

@@ -151,7 +151,7 @@ class TestBlueBookNumericalTerms:
         (1003, "trikiliane"), (1120, "icosahectakiliane"),
     ])
     def test_alkane_is_the_term_with_its_final_a_elided(self, n, expected):
-        #: numerical term + 'ane', terminal 'a' of the term elided.
+        # numerical term + 'ane', terminal 'a' of the term elided.
         assert get_chain_name(n) == expected
 
     def test_no_linking_letter_anywhere(self):

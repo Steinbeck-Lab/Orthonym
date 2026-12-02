@@ -50,7 +50,7 @@ class TestCorrectedAnionMapEntries:
         assert apply_ion_suffix_to_name("acetamide", -1) == ""
 
     def test_carboxamide_no_longer_maps_to_carboxamidate(self):
-        """'Suffixes such as ... carboxamidide are not
+        """ 'Suffixes such as ... carboxamidide are not
         recommended' — the carboxamide->carboxamidate entry was removed."""
         assert "carboxamide" not in _ANION_SUFFIX_MAP
         assert apply_ion_suffix_to_name("cyclohexanecarboxamide", -1) == ""
@@ -89,7 +89,7 @@ class TestCorrectedCationMapEntries:
 
 class TestAddedAnionMapEntries:
     def test_ous_acid_to_ite(self):
-        """"the 'ic acid' or 'ous acid' ending ... by 'ate' or
+        """ "the 'ic acid' or 'ous acid' ending ... by 'ate' or
         'ite', respectively" — the -ous-acid anion takes -ite."""
         assert _ANION_SUFFIX_MAP.get("ous acid") == "ite"
 
@@ -123,7 +123,7 @@ class TestAddedCationMapEntries:
 
 class TestClassKeyedCarbenium:
     def test_methane_to_methylium(self):
-        """'replacing the ane ending ... by the suffix ylium'.
+        """ 'replacing the ane ending ... by the suffix ylium'.
         CH3+ -> methylium (PIN). "carbenium" is NOT a substitutive PIN."""
         assert apply_ion_suffix_to_name("methane", 1, cation_class="ylium") == "methylium"
 
@@ -143,12 +143,12 @@ class TestClassKeyedCarbenium:
 
 class TestClassKeyedAcylium:
     def test_butanoic_acid_to_butanoylium(self):
-        """'replacing the oic acid ... ending by the suffix oylium'.
+        """ 'replacing the oic acid ... ending by the suffix oylium'.
         Operates on the ACID name (internal notes)."""
         assert apply_ion_suffix_to_name("butanoic acid", 1, cation_class="acylium") == "butanoylium"
 
     def test_cyclohexanecarboxylic_acid_to_cyclohexanecarbonylium(self):
-        """'the carboxylic acid ending by carbonylium'.
+        """ 'the carboxylic acid ending by carbonylium'.
         cyclohexanecarboxylic acid -> cyclohexanecarbonylium (verbatim example)."""
         assert apply_ion_suffix_to_name(
             "cyclohexanecarboxylic acid", 1, cation_class="acylium"
@@ -157,7 +157,7 @@ class TestClassKeyedAcylium:
 
 class TestClassKeyedDiazonium:
     def test_benzene_to_benzenediazonium(self):
-        """'using the suffix diazonium' — append to the hydride name
+        """ 'using the suffix diazonium' — append to the hydride name
         (no elision; consonant-initial). benzene -> benzenediazonium."""
         assert apply_ion_suffix_to_name("benzene", 1, cation_class="diazonium") == "benzenediazonium"
 

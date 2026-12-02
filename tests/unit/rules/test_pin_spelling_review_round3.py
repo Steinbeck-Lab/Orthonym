@@ -301,7 +301,7 @@ def test_fluorenamine_n_prefixes_in_one_series():
     smiles = ("[2H]C1=C(C(=C(C(=C1[2H])[2H])C2(C3=C(C=C(C=C3)N(C4=CC=CC=C4)"
               "C5=CC=CC6=CC=CC=C65)C7=CC=CC=C72)C8=CC9=C(C=C8)SC1=CC=CC=C19)[2H])[2H]")
     name, tier = _named(smiles)
-    # the labelled phenyl is cited before the unlabelled one ()
+    # the labelled phenyl is cited before the unlabelled one
     assert name == ("9-(dibenzo[b,d]thiophen-2-yl)-N-(naphthalen-1-yl)-"
                     "9-(2H5)phenyl-N-phenyl-9H-fluoren-3-amine"), name
     # PB lane R: the fused ring-yl prefixes (dibenzo[b,d]thiophen-2-yl, naphthalen-1-yl) are built by
@@ -421,7 +421,7 @@ def test_rescue_memo_hit_keeps_the_producer_label():
 
 @pytest.mark.parametrize("smiles,expected", [
     # the descriptor in front of the D/L affix: 'L-(4-13C,35S)methionine'
-    #, which OPSIN 2.9.0 does not read
+    # which OPSIN 2.9.0 does not read
     # '(3-13C)L-alanine' now takes the systematic PIN '(2S)-2-amino(3-13C)propanoic acid' (2021 correction)
     ("[14CH2]([14C@H]([14C](=O)O)N)S", "(14C3)D-cysteine"),
 ])

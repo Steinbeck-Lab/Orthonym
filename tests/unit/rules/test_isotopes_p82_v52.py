@@ -224,7 +224,7 @@ def test_p82_6_3_2_ring_carbon_parent(smiles, expected):
 #   * CC[18OH]: the 18O on the oxygen of the ``-ol`` suffix needs no locant, so
 # (the Blue Book) keeps the locant-free ``ethanol`` spelling
 #     and the nuclide goes before the suffix: 'ethan(2H)ol (PIN) (as in ethanol)'
-#, '1-(aminomethyl)cyclopentan-1-(18O)ol (PIN)' -> gold
+# '1-(aminomethyl)cyclopentan-1-(18O)ol (PIN)' -> gold
 #     W2F-P5-P4 ``ethan(18O)ol``. (A carbon label still needs its locant:
 # ``(2-13C)ethan-1-ol [not (2-13C)ethanol]``,.)
 #   * C[13CH2][15NH2] / [13CH3]C[15NH2]: 5ed0197a9's ``-amine`` suffix-adjacent
@@ -747,7 +747,7 @@ def test_p82_6_4_diol_no_leak(smiles, expected):
 # "The senior ring, ring system, or principal chain that has one or
 # more isotopically modified atoms [criterion (k) in ]"
 # (the Blue Book); decisive sentence
-#: "The senior parent structure contains the greater number of
+# "The senior parent structure contains the greater number of
 # isotopically modified atoms or groups."
 #
 # Isobutyraldehyde with one CD3 methyl is a SYMMETRIC-branch tie: the two methyls

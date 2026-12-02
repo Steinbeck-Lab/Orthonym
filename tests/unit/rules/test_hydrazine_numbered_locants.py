@@ -51,7 +51,7 @@ def test_a_triazane_is_not_a_hydrazinecarbonyl():
     "C1[C@@H]2C[C@@H]([C@H]1C[C@@H]2C(=O)NN)C(=O)NN",
 ])
 def test_a_hydrazide_cited_only_as_a_prefix_is_not_the_pin(smiles):
-    """'-CO-NHNH2 carbohydrazide (preferred suffix)' (the Blue Book): a parent hydride that cites the principal
+    """ '-CO-NHNH2 carbohydrazide (preferred suffix)' (the Blue Book): a parent hydride that cites the principal
     group as 'hydrazinecarbonyl' and has no suffix is not the PIN (``pin_vocabulary._SUFFIX_GROUP_PREFIX``). The
     old '(aminocarbamoyl)' spelling was caught by 'carbamoyl'; the book spelling must be caught too."""
     assert Orthonym().name_tiered(smiles)["tier"] != "pin_verified"

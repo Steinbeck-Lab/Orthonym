@@ -119,7 +119,7 @@ class TestST1FlatDegradationRescue:
         assert ok, why
 
     def test_endoperoxide_substituent_stereo_ships_flat_not_abstain(self):
-        #: pseudoasym stereo in a ring substituent on a chain parent. The best-effort
+        # pseudoasym stereo in a ring substituent on a chain parent. The best-effort
         # tier needs the full InChIKey (guide/checking.md, "The three checks" 3), so it no
         # longer ships the stereo-omitted flat constitution; it ships the name with the
         # two bridgeheads cited 'cis' (the Blue Book, general

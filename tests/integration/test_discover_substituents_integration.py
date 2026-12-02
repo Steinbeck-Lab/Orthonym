@@ -223,7 +223,7 @@ AB_CANARY_COMPOUNDS = [
     # Aldehyde
     ("CCCCC=O", "pentanal"),
     # Ring compound - benzene derivative
-    ("Cc1ccc(O)cc1C", "3,4-dimethylphenol"),  #: phenol suffix routing
+    ("Cc1ccc(O)cc1C", "3,4-dimethylphenol"),  # phenol suffix routing
     ("COc1ccc(OC)c(OC)c1", "1,2,4-trimethoxybenzene"),
     # Heterocycle
     # (the Blue Book, "lowest locants for the substituent cited

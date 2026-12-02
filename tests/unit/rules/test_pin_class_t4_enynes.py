@@ -69,7 +69,7 @@ PIN_ROWS = [
 # Members of the class beyond the Blue Book rows, built by the same rules (each expected
 # name is read back by OPSIN to the input's full InChIKey inside the helper).
 CLASS_ROWS = [
-    ("C1CCCCCCCCCCCCCCCCCC#C1", "cycloicosyne"),                    #, 'when alone'
+    ("C1CCCCCCCCCCCCCCCCCC#C1", "cycloicosyne"),                    # 'when alone'
     ("C1CCCC#CCC1", "cyclooctyne"),
     ("CC1CCCCC#C1", "3-methylcyclohept-1-yne"),                     # cf. '3-bromocyclohex-1-ene (PIN)'
     ("OC1CCCCCC#C1", "cyclooct-2-yn-1-ol"),                         # before (e)

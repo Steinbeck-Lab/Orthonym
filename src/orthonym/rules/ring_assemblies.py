@@ -316,7 +316,7 @@ def _multiplied_assembly(connection_str: str, multiplier: str, component: str,
         # corresponding to the repeating unit": no parentheses, because 'ter' + 'cyclo' is
         # no von Baeyer prefix (keeps them for 'bi' + 'cyclo' = 'bicyclo'):
         # '1,1':2',1''-tercyclopropane', '[1,1':4',1''-tercyclohexane]-1',2-diene'
-        #, '[1,1':4',1''-terbicyclo[2.2.2]octane]-2,2',2''-triene'.
+        # '[1,1':4',1''-terbicyclo[2.2.2]octane]-2,2',2''-triene'.
         component = component[1:-1]
     text = f"{connection_str}-{_cite_after_multiplier(multiplier, component)}"
     if count >= 3 and "'" in connection_str:
@@ -1497,7 +1497,7 @@ def _hydro_pair(mol, ring_systems):
     if _system_signature(mol, systems[0]) == _system_signature(mol, systems[1]):
         return None  # identical rings: ``detect_ring_assembly`` names them
     if _benzene_cyclohexane_pair(mol, systems, (0, 1)):
-        return None  #: the one two-ring assembly that is named substitutively
+        return None  # the one two-ring assembly that is named substitutively
     nitro = {i for match in mol.GetSubstructMatches(_HYDRO_NITRO) for i in match}
     for atom in mol.GetAtoms():
         if ((atom.GetFormalCharge() and atom.GetIdx() not in nitro) or atom.GetIsotope()
@@ -3561,7 +3561,7 @@ def name_ring_assembly(
     # carry -- "4'-chloro-1,1'-biphenyl" instead of the PIN
     # "4-chloro-1,1'-biphenyl"). Mirrors the analogous heteroatom
     # combined-locant-set tiebreak in ``_name_replacement_ring_assembly``
-    #, generalised from heteroatoms to substituents. Relabeling
+    # generalised from heteroatoms to substituents. Relabeling
     # here -- BEFORE the connection string and substituent locants are built
     # below -- keeps every downstream consumer (the connection-locant loop,
     # the single-kind-suffix branch, the mixed prefix+suffix builder, and the
@@ -3727,7 +3727,7 @@ def name_ring_assembly(
         # carries its own heteroatom-locant set ('4H-1,4-oxazine', a skeletal-'a' or
         # Hantzsch-Widman name) is no exception: its indicated hydrogen is cited per ring
         # at the front, and the stem follows the multiplier after a hyphen (
-        #; '2,2'-bi-3,1,5-benzoxadiarsepine (PIN)') -- '4H,4'H-2,2'-bi-1,4-
+        # '2,2'-bi-3,1,5-benzoxadiarsepine (PIN)') -- '4H,4'H-2,2'-bi-1,4-
         # oxazine', '4,4'-bi-1,4-oxaphosphinine' (the junction P holds no hydrogen). The
         # per-ring branch below builds both. Only a component whose per-ring locants are
         # not known (fused, or not numbered) keeps its own descriptor inside parentheses:
@@ -4358,7 +4358,7 @@ def _heteromonocycle_prefix_locants(
         mancude = False
     ih_atoms = _ring_indicated_h_atoms(mol, ring, include_substituted=True) if mancude else []
 
-    #: "The locant '1' is given to a heteroatom that occurs first in the
+    # "The locant '1' is given to a heteroatom that occurs first in the
     # seniority sequence ... The numbering is then chosen to give lowest locants to heteroatoms
     # considered as a set": every numbering starts at a heteroatom of the most senior element
     priority = {i: get_heteroatom_priority(mol.GetAtomWithIdx(i).GetSymbol()) for i in hetero}

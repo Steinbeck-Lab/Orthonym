@@ -66,7 +66,7 @@ class TestP6461ThioneKetoneParent:
 
     def test_di_imidazol_1_yl_methanethione(self):
         # (the Blue Book) 'di(1H-imidazol-1-yl)methanethione (PIN)';
-        #: the thione bridge is the parent. Built by
+        # the thione bridge is the parent. Built by
         # rules/multiplicative.py:_bridge_ketone_parent_name (PIN class program,
         # Task 10).
         smi = "S=C(n1ccnc1)n1ccnc1"

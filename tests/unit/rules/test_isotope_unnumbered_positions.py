@@ -177,7 +177,7 @@ def test_a_label_on_a_dioxolanyl_prefix_takes_the_slot_before_its_locants():
 # --- one nuclide cited with locants beside another cited without (rules/isotope_scopes.py) ---------------
 
 def test_two_nuclides_of_one_slot_one_with_locants_and_one_without():
-    """'(2-13C,15N)acetamido': the one nitrogen of the unit needs no locant (the Blue Book:
+    """ '(2-13C,15N)acetamido': the one nitrogen of the unit needs no locant (the Blue Book:
     "Locants are omitted when there is only one atom of a given element"), the carbon does."""
     smiles = "CN(C)CC1CCCN1[13CH2]C(=O)[15NH][13CH2][13CH2][13C](=O)[15NH][13CH2][13CH2][13C](=O)O"
     original = Chem.MolFromSmiles(smiles)

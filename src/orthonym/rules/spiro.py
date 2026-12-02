@@ -820,7 +820,7 @@ def _dispiro_numbering_candidates(
     iteration order (rather than enumerating them) made the heteroatom locant
     depend on the input SMILES atom order -- a determinism-gate violation,
     even though every resulting name still round-trips to the same molecule.
-    This enumerates every combination so the caller can apply 's
+    This enumerates every combination so the caller can apply the rule's
     "low locants to heteroatoms" rule DETERMINISTICALLY (mirrors
     ``get_spiro_numbering``, the monospiro sibling, which resolves the same
     two kinds of freedom the same way)."""
@@ -1173,7 +1173,7 @@ def get_spiro_numbering(
         # containing atoms with nonstandard bonding numbers'): "Heteroatoms having
         # nonstandard bonding numbers receive lowest locants in accordance with the
         # numbering of the corresponding spiro ring system", and
-        #: "If there is a choice, lower locants are assigned to
+        # "If there is a choice, lower locants are assigned to
         # heteroatoms with the higher bonding number" -- '2λ6,4λ4-dithiaspiro[5.5]
         # undecane (PIN)'. Part of the parent hydride numbering, so it
         # follows the heteroatom tiers, as does for von Baeyer rings
@@ -1202,7 +1202,7 @@ def get_spiro_numbering(
         )
         # (3c) (the Blue Book) "(f) detachable alphabetized prefixes,
         # all considered together in a series of increasing numerical order"
-        #, after the suffixes and the 'ene'/'yne' endings. ``prefix_ring_atoms``
+        # after the suffixes and the 'ene'/'yne' endings. ``prefix_ring_atoms``
         # lists each prefix-bearing ring atom once per prefix (empty when the
         # caller has none, so the ordering is unchanged there).
         prefix_locs = sorted(mapping[a] for a in prefix_list if a in mapping)
@@ -2068,12 +2068,12 @@ def _name_fused_component(
         # atom_mapping_in_frag : Dict[int, int|str] — locants for each frag atom.
         # CP2b: carry a letter-suffixed fusion locant ('9a'/'4a') back as a
         # STRING (not coerced to base int), exactly as the systematic branch does
-        # post-`:1704`, so a SUBSTITUENT on a ring-fusion atom is cited with its
+        # post-, so a SUBSTITUENT on a ring-fusion atom is cited with its
         # real letter locant ('9a-methyl…') instead of the wrong peripheral
         # integer ('9-methyl…', a different constitution OPSIN rejects). The
         # spiro DESCRIPTOR locant stays an integer peripheral position: a spiro
         # junction that can only be numbered as a fusion atom is VOIDed
-        # (fail-closed) by name_mixed_spiro_fused's guard (`:2268`) — OPSIN
+        # (fail-closed) by name_mixed_spiro_fused's guard — OPSIN
         # rejects a lettered locant in the spiro slot. (The old int() coercion
         # here silently mis-lettered fusion-atom decorations; the spirobi hydro
         # path takes uncoerced locants from `_component_raw_catalog_locants`
@@ -2903,7 +2903,7 @@ def name_mixed_spiro_fused(
     fused_rings, side_rings = classification
 
     if len(side_rings) != 1:
-        return None  #: multi-side-ring mixed (rare)
+        return None  # multi-side-ring mixed (rare)
 
     # Step 2: name the fused component
     fused_named = _name_fused_component(
@@ -4865,7 +4865,7 @@ def _name_spirobi_core(mol):
     # skeleton (bond orders, aromaticity and hydrogen ignored): the two halves of
     # '2,4'-spirobi[[1]benzopyran] (PIN)' carry their double bonds in
     # different places. A different skeleton is a DIFFERENT-component spiro
-    #, not spirobi -- decline here.
+    # not spirobi -- decline here.
     ext_a = _extract_subfragment(mol, atoms_a)
     ext_b = _extract_subfragment(mol, atoms_b)
     if ext_a is None or ext_b is None:
@@ -5930,7 +5930,7 @@ def _name_vonbaeyer_spiro_component(
             spiro_loc = (a2l.get(spiro_frag, 10 ** 6)
                          if spiro_frag is not None else 0)
             het = sorted(a2l[i] for i in hetero_frag if i in a2l)
-            # [BBv2:9789]: on a heteroatom locant-SET tie the SENIOR
+            # (the Blue Book): on a heteroatom locant-SET tie the SENIOR
             # element (O > S > Se > Te > N > P > ...) takes the LOWER locant.
             # Heteroatom locants ORDERED by decreasing element seniority (rank
             # ascending) -> compared as an ordered tuple, never via
@@ -6659,7 +6659,7 @@ def _name_spiro_vonbaeyer_core(mol):
         else Chem.MolToSmiles(ext_a[0]) == Chem.MolToSmiles(ext_b[0]))
     if identical:
         # spirobi multiplicative form for two identical components.
-        #: "the lower number at the spiro atom is unprimed".
+        # "the lower number at the spiro atom is unprimed".
         # With equal spiro locants,: "low locants are given to
         # the spiro atom, then to the heteroatoms", and:
         # "low locants are assigned, in order, to spiro junction(s), heteroatoms

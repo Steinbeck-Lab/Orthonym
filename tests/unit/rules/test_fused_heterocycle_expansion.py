@@ -186,7 +186,7 @@ class TestSpecificNewEntries:
         smi = Chem.CanonSmiles("c1ccc2c(c1)Oc1ccccc1S2")
         assert smi in FUSED_HETEROCYCLE_DATA
         data = FUSED_HETEROCYCLE_DATA[smi]
-        #: PIN keeps the terminal 'e' (the Blue Book
+        # PIN keeps the terminal 'e' (the Blue Book
         # "X = S phenoxathiine (PIN)").
         assert data["name"] == "phenoxathiine"
 

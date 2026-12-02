@@ -34,7 +34,7 @@ RETAINED_NAMES = {
     "Cc1cccc(C)c1": "1,3-xylene",
     "Cc1ccc(C)cc1": "1,4-xylene",
     "c1ccc2ccccc2c1": "naphthalene",
-    # a phase: pentalene (PIN per Blue Book line 11459; bicyclo[3.3.0] fully
+    # a phase: pentalene (PIN per Blue Book; bicyclo[3.3.0] fully
     # mancude non-benzenoid). HEAD dropped one ring -> 'cyclopenta-1,3-diene'
     # (-suppressed to 'unknown'); the retained name keeps both rings.
     # OPSIN-RT verified ('pentalene' -> same molecule).
@@ -85,7 +85,7 @@ RETAINED_NAMES = {
 
     # === KETONES ===
     # NOTE: acetone removed -- IUPAC 2013 PIN is "propan-2-one"
-    #: `chalcone` is the ONE retained ketone name that is a PIN.
+    # `chalcone` is the ONE retained ketone name that is a PIN.
     # (the Blue Book), under `### Retained names`:
     #   "The name 'chalcone' is the only retained name as a preferred IUPAC name
     #   and is limited to ring substitution only by characteristic groups lower
@@ -174,8 +174,8 @@ RETAINED_NAMES = {
     # assembled as the malformed `1-methyls-triazole`. The PIN is the HW name
     # plus its indicated hydrogen: (`the Blue Book`) "in a
     # preferred IUPAC name a locant and the symbol 'H' must be cited", over the
-    # HW name the Blue Book's own glossary spells out at `:1832`
-    # ("for example 1,2,4-triazole and 1,2-oxazole"); `:42460` prints the parent
+    # HW name the Blue Book's own glossary spells out at
+    # ("for example 1,2,4-triazole and 1,2-oxazole"); prints the parent
     # inside a PIN verbatim -- `N,1,4-triphenyl-1H-1,2,4-triazol-4-ium-3-aminide
     # (PIN)`. Hand-curated wins the merge, so this row is what ships.
     "c1nc[nH]n1": "1H-1,2,4-triazole",
@@ -679,7 +679,7 @@ RETAINED_NAMES = {
     # round-trip metric -- OPSIN resolves a bare `isoleucine` to the L-form, so they
     # fail RT too -- but they are BLUE-BOOK-CORRECT. "The
     # stereodescriptors 'D' and 'L'" (the Blue Book) spells configuration with
-    # the prefix: ":54324  L-isoleucine (symbols 'Ile', 'I') (2S,3S)-2-amino-3-
+    # the prefix: "L-isoleucine (symbols 'Ile', 'I') (2S,3S)-2-amino-3-
     # methylpentanoic acid", and the amino-acid table at lists bare
     # `alanine` against a structure drawn WITHOUT stereochemistry
     # ("CH3-CH(NH2)-COOH"). Deleting them would buy 2 round-trip points by emitting
@@ -738,7 +738,7 @@ RETAINED_NAMES = {
     "c1ccc(-c2ccccc2)cc1": "biphenyl",  # general nomenclature
     "C#C": "acetylene",  # PIN for unsubstituted ethyne
     "COc1ccccc1": "anisole",  # PIN
-    #: "caprolactam" WITHDRAWN from the PIN path (demoted to
+    # "caprolactam" WITHDRAWN from the PIN path (demoted to
     # GENERAL_RETAINED_NAMES by the pin:false row in iupac_2013_pin_list.json).
     # The PIN is `azepan-2-one` -- (the Blue Book) "Cyclic anhydrides, esters
     # and amides are named as pseudoketones; the resulting names are preferred
@@ -766,7 +766,7 @@ RETAINED_NAMES = {
     "Nc1nc2c(ncn2[C@H]2C[C@H](O)[C@@H](CO)O2)c(=O)[nH]1": "2'-deoxyguanosine",
     "Nc1ccn([C@H]2C[C@H](O)[C@@H](CO)O2)c(=O)n1": "2'-deoxycytidine",
     "O=c1ccn([C@H]2C[C@H](O)[C@@H](CO)O2)c(=O)[nH]1": "2'-deoxyuridine",
-    #: nucleotide retained names re-admitted on the hand-curated
+    # nucleotide retained names re-admitted on the hand-curated
     # side (the adenylic JSON deny entries carry hc_override). These are
     # correct-but-NON-PIN names (the PIN is the full systematic
     # adenosine/inosine 5'-(dihydrogen phosphate)); re-admitting them stops the

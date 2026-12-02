@@ -21,7 +21,7 @@ grants the licence exercised here --
      indicated."
 
 Verbatim ``(PIN)`` witnesses: ``benzenehexol (PIN) (not
-benzenehexaol)``; the free-valence analogue ``benzenehexayl``. The three
+benzenehexaol)``; the free-valence analogue  ``benzenehexayl``. The three
 prefix targets (``hexamethyl-`` / ``hexafluoro-`` / ``hexachlorobenzene``) are
 **DERIVED** from, not verbatim rows -- derivation F7.
 

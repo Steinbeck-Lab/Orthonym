@@ -241,7 +241,7 @@ ROUNDTRIP_VERIFIED = [
     # "3,3′-dimethyl[1,1′-biphenyl]-4,4′-diamine (PIN)"; suffix locants {1,3} first, then methyl 4
     # ((f)). OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
     ("Cc1ccc(N)cc1N", "4-methylbenzene-1,3-diamine"),
-    ("OCc1ccc(O)cc1", "4-(hydroxymethyl)phenol"),  #: phenol suffix routing
+    ("OCc1ccc(O)cc1", "4-(hydroxymethyl)phenol"),  # phenol suffix routing
     # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE row 98) change-asserted-value:
     # both amino N are the principal group (benzene-1,4-diamine parent), and
     # differentiates the N atoms of a diamine by superscript parent
@@ -724,7 +724,7 @@ PHASE24_PARSE_FIXES = [
     # A1: hydroxymethyl on polysubstituted benzene gets parentheses
     (
         "OCc1ccc(O)cc1",
-        "4-(hydroxymethyl)phenol",  #: phenol suffix routing
+        "4-(hydroxymethyl)phenol",  # phenol suffix routing
         "bracket-hydroxymethyl-benzene",
     ),
     # A3: chain-as-parent on indole (a phase Plan 02 Task 03)
@@ -770,7 +770,7 @@ PHASE24_PARSE_FIXES = [
     # a phase: benzene universal fallback now names the COC(=S)NC- chain substituent
     (
         "COC(=S)NCc1ccc(OC2OC(C)C(O)C(O)C2O)cc1",
-        "(rhamnopyranosyloxy)-4-(1-methoxy-1-(methylamino)methyl)phenol",  #: phenol suffix routing
+        "(rhamnopyranosyloxy)-4-(1-methoxy-1-(methylamino)methyl)phenol",  # phenol suffix routing
         "oxy-glycoside-benzene",
     ),
     # B6: Fused ring system -> xanthone (correctly identified after a phase xanthone entry)
@@ -788,7 +788,7 @@ PHASE24_PARSE_FIXES = [
     # B7: Dimethyl benzene with glycoside -> (oxan-2-yl)oxy (was hexosyloxy)
     (
         "Cc1c(O)cc2c(c1C)C(=O)O[C@@H]([C@@]1([C@@H]3CC=C4CCC[C@H](C)[C@@]4(C)C3)CO1)O2",
-        "2,3-dimethylphenol",  #: phenol suffix routing (was hydroxydimethylbenzene)
+        "2,3-dimethylphenol",  # phenol suffix routing (was hydroxydimethylbenzene)
         "oxy-dimethyl-benzene-oxanyloxy",
     ),
 ]
@@ -860,7 +860,7 @@ PHASE24_PARSE_FIXES_ROUNDTRIP = [
     # RT1: (hydroxymethyl) with parentheses parses in OPSIN
     (
         "OCc1ccc(O)cc1",
-        "4-(hydroxymethyl)phenol",  #: phenol suffix routing
+        "4-(hydroxymethyl)phenol",  # phenol suffix routing
         "rt-hydroxymethyl-brackets",
     ),
     # RT2: phenoxy parses in OPSIN (was bare "oxy" - OPSIN failed)

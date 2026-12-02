@@ -467,7 +467,7 @@ def format_stereodescriptor_string(
 # a phase: Handler-level stereo injection (/ predicate-first wiring)
 # ---------------------------------------------------------------------------
 
-#: detection regex set REUSED VERBATIM from namer.py:62-75. DO NOT BROADEN.
+# detection regex set REUSED VERBATIM from namer.py:62-75. DO NOT BROADEN.
 # Pattern A — prefix form (already-stereoed name; matched against name start)
 _STEREO_PREFIX_RE = re.compile(
     # a phase / Pitfall 8: accept composite locants like '7a', '3a'
@@ -1005,7 +1005,7 @@ def inject_stereo_from_locant_map(
         return _inject_parent_block_beside_prefix_blocks(
             name, mol, atom_to_locant)
 
-    #: hard precondition — no atom-index fallback.
+    # hard precondition — no atom-index fallback.
     # fix (a phase-02, 2026-05-03): also reject all-zero / non-positive
     # locant maps. A locant of 0 or negative is IUPAC-malformed (locants are
     # 1-indexed); accepting it would emit '(0R)-name' or '(-1R)-name' garbage.
@@ -1019,7 +1019,7 @@ def inject_stereo_from_locant_map(
         )
         return name
 
-    #: include_near_parent_ez defaults to True for compliance
+    # include_near_parent_ez defaults to True for compliance
     # (top-level only; is_top_level_naming guard at the call site enforces
     # this). fix (a phase-02, 2026-05-03): cycloalkane / cycloalkene
     # caller passes include_near_parent_ez=_ring_is_whole_molecule so chain-

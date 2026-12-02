@@ -34,7 +34,7 @@ ROWS = [
     # the hydrazinyl unit cites its locants (the Blue Book; '3-[2-(hydrazinecarbonyl)hydrazin-1-yl]
     # propanoic acid', is the book's second spelling of this group, the PIN prefix is
     # 'hydrazinecarbohydrazido'): a non-PIN name; H2N-NH-CO- is 'hydrazinecarbonyl (preferred prefix)' (
-    #; was '(aminocarbamoyl)', before that '(hydrazinecarboxamidoamino)')
+    # was '(aminocarbamoyl)', before that '(hydrazinecarboxamidoamino)')
     ("NNC(=O)NNCC(=O)O", "[2-(hydrazinecarbonyl)hydrazin-1-yl]acetic acid"),
     # the H2N-NH- end is 'hydrazinyl' (Hydrazine and derivatives, the Blue Book 'H2N-NH–
     # hydrazinyl (preselected prefix)'; was '(aminoamino)'); the -NH-N= unit keeps its amino spelling (non-PIN)

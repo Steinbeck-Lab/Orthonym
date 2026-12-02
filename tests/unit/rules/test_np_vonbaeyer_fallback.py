@@ -120,7 +120,7 @@ def test_best_effort_emits_a_round_tripping_systematic_name(retained):
 # 2026-09-30: the list names OPSIN cannot read are emitted at the wider tiers again
 # (verified 'identity', the exact structure match); their label is now systematic_verified,
 # not pin_verified (lead decision 2026-10-17, delegated by the user to the Blue Book):
-# INTRODUCTION, ":50943" "Preferred IUPAC names (PINs) are not identified for
+# INTRODUCTION, "Preferred IUPAC names (PINs) are not identified for
 # the compounds in this Chapter." Read-back of the
 # structure: OPSIN reads '(1R,7S)-1,7-dimethyl-4-(propan-2-yl)cyclodecane' (the
 # systematic name without the pseudoasymmetric descriptor) to the input's

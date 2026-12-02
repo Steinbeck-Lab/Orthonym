@@ -34,7 +34,7 @@ def test_per_deuterated_glycine_systematic_parent():
     assert opsin_roundtrip_check(PER_D_GLYCINE, name)["passed"], name
     # a performance pass: every hydrogen is labelled, so the compound is "completely
     # isotopically substituted" and cites no locant (the Blue Book
-    #, heading 'Omission of locants'; '(2H6)benzene (PIN)'
+    # heading 'Omission of locants'; '(2H6)benzene (PIN)'
     #). No labelled position has to be identified, so the
     # systematic-parent switch does not apply and the retained PIN
     # parent stays.

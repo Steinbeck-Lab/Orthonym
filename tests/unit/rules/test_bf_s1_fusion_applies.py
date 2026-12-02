@@ -52,7 +52,7 @@ def test_fused_and_bridged_fused_systems_still_apply(smiles):
     # the same rule where the label reads a shipped name's von Baeyer descriptor
     ("tricyclo[4.4.0.0^2,7]decane", False),
     ("2-[6-methyl-8-methylidenetricyclo[4.4.0.0^2,7]decan-3-yl]propan-2-ol", False),
-    #: "The superscript locants for the secondary bridges must be as
+    # "The superscript locants for the secondary bridges must be as
     # low as possible"; tricyclo[4.4.0.0^5,10] is the same skeleton as [4.4.0.0^2,7], so a
     # name that cites 5,10 is not in its PIN form (the engine cites it for three of the
     # four dev rows; they stay below the PIN label)

@@ -57,7 +57,7 @@ def _is_ring_ester(features: Any) -> bool:
     exocyclic = detect_exocyclic_esters(mol)
     if not exocyclic:
         return False
-    #: shared memoization with partial_sat / polycyclic predicates.
+    # shared memoization with partial_sat / polycyclic predicates.
     if cached_is_complex_ring_system(features):
         return False
     return True
@@ -97,7 +97,7 @@ def _functional_class_name(features: Any) -> Optional[str]:
         principal group"* — impossible: `_is_ring_ester` requires
         ``principal_group == 'ester'``, and every group that outranks an ester
         in the seniority order would have been chosen as the PG instead.
-        (This is exactly the case in 's example
+        (This is exactly the case in the rule's example
         ``CH3-CO-O-C6H4-COOH`` -> `4-(acetyloxy)benzoic acid` (PIN): there the
         carboxylic acid is senior, so the PG is not the ester and this handler
         does not fire.)
@@ -185,7 +185,7 @@ def name_ring_ester(
             # The assembler below cites EVERY principal ester as an acyloxy prefix of the ring, which no PIN does:
             # "All preferred IUPAC names for esters are named by functional class
             # nomenclature", the other ester groups being the prefixes of the alcoholic component (
-            #: '2-[2-(acetyloxy)ethyl]phenyl acetate (PIN)'). The PIN tier does not take its name, so it
+            # '2-[2-(acetyloxy)ethyl]phenyl acetate (PIN)'). The PIN tier does not take its name, so it
             # leaves the molecule to the producers that name one ester by its class (the split of the decomposition
             # engine); a wider tier keeps the name as its fallback and asks the PIN tier first.
             if _names_principal_esters_by_prefixes_only_at_the_pin_tier(features.mol):

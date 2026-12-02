@@ -39,7 +39,7 @@ def test_tier5d_n_substituted_het_carboxamides(smiles, expected):
         # primary amides and the benzene N-substituted path must not move
         ("NC(=O)c1ccco1", "furan-2-carboxamide"),
         ("CN(C)C(=O)c1ccccc1", "N,N-dimethylbenzamide"),
-        #: was "nicotinamide". This is NOT an absence argument -- both
+        # was "nicotinamide". This is NOT an absence argument -- both
         # Blue Book occurrences of the trivial name are NEGATIVE:
         # "2-chloropyridine-3-carboxamide (PIN) (not 2-chloronicotinamide)"
         # "pyridine-4-carbothioamide (PIN) (not thioisonicotinamide)"

@@ -78,7 +78,7 @@ class TestTerminalEIsRetainedBeforeAConsonantSuffix:
 
     @pytest.mark.unit
     def test_saturated_before_dione_tests_the_complete_suffix(self):
-        """The ':25013' clause: the bare suffix is 'one' (a vowel) but the
+        """The clause: the bare suffix is 'one' (a vowel) but the
         COMPLETE suffix is 'dione' (a consonant), so the 'e' is retained."""
         assert _build(5, suffix="one", locants=[2, 4]) == "pentane-2,4-dione"
 

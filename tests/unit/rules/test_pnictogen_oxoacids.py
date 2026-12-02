@@ -355,7 +355,7 @@ def test_heteroatom_organyl_defers_to_the_generic_path_on_every_element(
         parent-hydride-stem shape that these three names use.
       * the Blue Book (verbatim): ``[2-(methoxysulfonyl)phenyl]phosphonic acid (PIN)
         (an acid is senior to an ester)`` -- a HETEROATOM-bearing organyl cited
-        as an enclosed prefix on a phosphonic acid, with 's seniority
+        as an enclosed prefix on a phosphonic acid, with the rule's seniority
         reasoning spelled out. So ``(2-hydroxyethyl)phosphonic acid`` is the PIN.
       * the Blue Book also gives ``(HO)2P(O)-CH2-COOH -> phosphonoacetic acid (PIN)``
         and the Blue Book ``(4-arsonobutyl)phosphonic acid (PIN) (a phosphorus acid is

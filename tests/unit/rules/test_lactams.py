@@ -147,11 +147,11 @@ class TestLactamNaming:
 
         CORRECTED 2026-08-02 (Task W). This asserted `N-methylazetidin-2-one`.
         A lactam's PIN is a heterocyclic pseudoketone --
-        (`the Blue Book`), decisive last sentence at `:33229` "Method (1)
+        (`the Blue Book`), decisive last sentence at "Method (1)
         generates preferred IUPAC names." -- so the ring nitrogen is numbered and
-        its substituent cites that numeral. "'Hidden' amides" (`:33125`)
+        its substituent cites that numeral. "'Hidden' amides"
         demotes the italic-N reading of a heterocyclic ring nitrogen to "general
-        nomenclature" only; `:33847` prints
+        nomenclature" only; prints
         `1-bromopyrrolidine-2,5-dione (PIN) (not N-bromosuccinimide)`.
         """
         mol = Chem.MolFromSmiles("CN1CCC1=O")

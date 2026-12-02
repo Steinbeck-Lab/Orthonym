@@ -23,7 +23,7 @@ from typing import List, Tuple
 from rdkit import Chem
 
 # Empirically pinned sign convention (this session): OPSIN parity +1 → β, −1 → α.
-#: emit the Blue-Book GREEK symbols (the Blue Book), not the
+# emit the Blue-Book GREEK symbols (the Blue Book), not the
 # ASCII words — routed through the shared source of truth (RT-identical in OPSIN).
 from .greek_stereo_descriptors import ALPHA, BETA
 

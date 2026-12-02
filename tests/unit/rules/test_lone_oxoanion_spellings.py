@@ -6,7 +6,7 @@ perchlorate, bromate or periodate with neutral parts had no name. "Anionic cente
 groups" (the Blue Book) names an anionic centre on a group "on the basis of the corresponding anionic parent hydrides";
 these are oxoacid anions, which that rule leaves to the acid endings, so the spellings are valid names and no PIN
 (``rules.hetero_group_anions.one_centre_chalcogenides``). A carbon-free P/S oxoacid group is cited by its retained prefix:
-'sulfino', "Retained traditional prefixes" (the Blue Book, ":17971 sulfino (preselected prefix)").
+'sulfino', "Retained traditional prefixes" (the Blue Book, "sulfino (preselected prefix)").
 """
 import pytest
 from rdkit import Chem

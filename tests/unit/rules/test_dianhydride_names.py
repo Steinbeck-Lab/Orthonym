@@ -71,7 +71,7 @@ FURTHER_PINS = [
     # the acid word states its own descriptors; the composer adds no front block of the whole name
     ("N[C@@H](CCC(=O)OC=O)C(=O)OC=O", "diformic (2S)-2-aminopentanedioic dianhydride"),
     ("C[C@@H](C(=O)OC(=O)CCCCC(=O)OC(=O)[C@H](C)N)N", "bis[(2S)-2-aminopropanoic] hexanedioic dianhydride"),
-    #: only five retained acid names are PINs, 'suberic' and 'sebacic' (the retained-name
+    # only five retained acid names are PINs, 'suberic' and 'sebacic' (the retained-name
     # table) are not: the acid is octanedioic acid
     ("CC(C)CC(=O)OC(=O)CCCCCCC(=O)OC(=O)CC(C)C", "bis(3-methylbutanoic) octanedioic dianhydride"),
     ("CC(=O)OC(=O)CCCCCCCCC(=O)OC(=O)C", "diacetic decanedioic dianhydride"),
@@ -236,7 +236,7 @@ def test_a_multiplied_acid_is_never_cited_with_di_before_a_locant(smiles, wrong)
 
 @pytest.mark.parametrize("smiles,name", NO_PIN_POLYANHYDRIDE)
 def test_method_two_of_p65762_is_no_pin(smiles, name):
-    """'Method (1) generates preferred IUPAC names'; the 'trianhydride' name of method (2) is a
+    """ 'Method (1) generates preferred IUPAC names'; the 'trianhydride' name of method (2) is a
     correct name that is not the PIN, so the default tier gives the method (1) dianhydride
     (``rules/polyanhydride_method_one.py``) and the best-effort tier gives a name that reads back."""
     row = default_tier_row(smiles)

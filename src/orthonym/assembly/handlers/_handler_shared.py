@@ -260,7 +260,7 @@ def _generate_chain_parent(features: Any) -> "NameFragment":
                 for _sym, locs in _het_positions.items()
             }
         # Citation: seniority order O > S > Se > Te > N > P > Si > B
-        #, each term with its locants and multiplier.
+        # each term with its locants and multiplier.
         _SENIORITY = ['O', 'S', 'Se', 'Te', 'N', 'P', 'Si', 'B']
         _MULT = multiplier_table(8, one='')
         _terms = []
@@ -1507,7 +1507,7 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
         if handled_ring_fg_atoms:
             matches = [m for m in matches if not any(a in handled_ring_fg_atoms for a in m)]
 
-        #: an FG whose atoms are ENTIRELY within a RING substituent is already
+        # an FG whose atoms are ENTIRELY within a RING substituent is already
         # cited by that substituent's own compound name (name_substituent emits e.g.
         # '4-carbamoylphenyl' / '4-acetylphenyl' — its decorations included,
         # regardless of ring size), so it must NOT also leak as a stray parent-level
@@ -1710,7 +1710,7 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
                 from ..naming_utils import multiplied_component as _mc
                 prefix_text = _mc(count, _raw_prefix, prefix_text)
 
-            #: defer the locant-1 omission decision to the post-loop block,
+            # defer the locant-1 omission decision to the post-loop block,
             # which knows the molecule-wide substituent count.
             # M3 Task 1 (task-W2 extension): carry the atoms this FG prefix
             # accounts for -- the union of its own (already-filtered) `matches`,
@@ -1998,7 +1998,7 @@ def _l3_prefix_locant_omitted(features: Any, fragments: List["NameFragment"]) ->
     makes `HOOC-CH2-CH2-COOH` `butanedioic acid` rather than `butane-1,4-dioic acid`.
     It says nothing about substituent locants. Conflating the two would emit
     `chloropropanediamide` for the class of `2-methylpropanediamide (PIN)` (the Blue Book),
-    which sits in 's OWN example block WITH its locant. The two rows only
+    which sits in the rule's OWN example block WITH its locant. The two rows only
     look contradictory until the split is applied: L1 takes the suffix locants off
     both, and L3 then decides the substituent locant separately -- omitting it on the
     di-ACID (propanedioic acid's sole substitutable position is C2, the two acid O-H
@@ -2089,7 +2089,7 @@ def _l3_prefix_locant_omitted(features: Any, fragments: List["NameFragment"]) ->
         # ⚠ ALSO MUTATION-SURVIVING AND DELIBERATELY KEPT. Unreachable today for the
         # same reason: the orbit test is restrictive enough that no parent compound
         # whose suffix still cites a locant also has just one kind of substitutable
-        # hydrogen. It is the direct statement of 's *"then all locants must be
+        # hydrogen. It is the direct statement of the rule's *"then all locants must be
         # cited"* for the suffix half of the scope, and it is what would stop the
         # licence the moment L1 stopped withdrawing the terminal locants.
         return False                        # suffix locant still cited in the scope
@@ -2630,7 +2630,7 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
         return False
     # ⚠ AND the third scoping fact: this licence empties a scope completely,
     # so it may only fire when the scope's boundary IS the molecule being named. See
-    # :func:`_naming_call_produces_a_name_component` -- without it, the Blue Book's own
+    # func:`_naming_call_produces_a_name_component` -- without it, the Blue Book's own
     # explicit negative lost its locants.
     if _naming_call_produces_a_name_component() or n_italic_locant_cited(features, fragments):
         return False   # an italic N locant in the scope is essential: keeps every locant
@@ -2669,7 +2669,7 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
             return False
     if suffixes and list(suffixes[0].locants or []):
         # ★ LOAD-BEARING, and it is a rule not a convenience: the cited suffix locant
-        # IS essential, so 's *"then all locants must be cited"* restores the
+        # IS essential, so the rule's *"then all locants must be cited"* restores the
         # prefix locants. This is the only thing that keeps
         # ``1,1,2,2,3,3,3-heptafluoropropan-1-ol`` (whose propane skeleton IS
         # completely and uniformly fluorinated -- 7 of 7 -- yet whose ``-1-ol``
@@ -2807,7 +2807,7 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
     # automorphism of the count profile, in which case the licence's answer is
     # unchanged. Purpose (b) is covered for the same reason: an uncounted decoration
     # makes the cited count strictly less than the H count. Kept because it is the
-    # clause that makes 's "the map must be structural" explicit, and because
+    # clause that makes the rule's "the map must be structural" explicit, and because
     # the redundancy is a property of TODAY's marshalling (all-carbon, one prefix kind
     # per position), not of the rule. Same reasoning already recorded for the
     # over-determined clauses of ``_l3_prefix_locant_omitted`` above.
@@ -3183,7 +3183,7 @@ def _assemble_fragments(
     # refinement (enclose the simple stem while excluding the multiplier from the
     # marks) is explicitly deferred; the PROTECT gold row `C(Br)(Cl)(Cl)F` ->
     # `bromodichlorofluoromethane` enforces this branch.
-    #: this used to be a SECOND inline copy of the rule (and so a second copy
+    # this used to be a SECOND inline copy of the rule (and so a second copy
     # of the compound-hyphen test), differing from composition_primitives.
     # apply_mononuclear_enclosing only in two comment words. Both were live —
     # this legacy assembler and the lifted serializer — so the

@@ -152,7 +152,7 @@ def test_label_on_one_of_two_hydroxy_groups_reads_without_the_twin_below_the_pin
 
 
 def test_label_on_the_hydroxyl_hydrogen_keeps_the_locant_free_skeleton():
-    #: "locants are omitted if no locants are necessary in unmodified names"; a twin
+    # "locants are omitted if no locants are necessary in unmodified names"; a twin
     # alone would ship 'ethan-1-(2H)ol', which cites a locant the unlabelled name 'ethanol' omits
     for smiles, name in (("[2H]OCC", "ethan(2H)ol"), ("CCO[2H]", "ethan(2H)ol"), ("[2H]OC", "methan(2H)ol"),
                          ("CO[2H]", "methan(2H)ol"), ("[2H]SCC", "ethane(2H)thiol"),
@@ -184,7 +184,7 @@ LOCANTED_ROWS = [
     # parent are cited too: Omission of locants (see also), "if
     # isotopic modification requires a locant to specify its position, then all locants must be specified and
     # none are omitted"; printed '(2-13C)ethan-1-ol (PIN)' and '(2-13C)ethan-1-ol [not (2-13C)ethanol]'
-    #, where the descriptor withdraws the omission of the locant of 'ethanol'. The retained 'acetic
+    # where the descriptor withdraws the omission of the locant of 'ethanol'. The retained 'acetic
     # acid' keeps its word and shows the locants of its substituents (omits them otherwise)
     ("OC(=O)C([2H])(Cl)Cl", "2,2-dichloro(2-2H)acetic acid"),
     ("[2H]CC(F)(F)F", "1,1,1-trifluoro(2-2H1)ethane"),         # the printed control

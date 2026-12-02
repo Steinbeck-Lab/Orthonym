@@ -43,7 +43,7 @@ class TestRingKetoneSuffixLocant:
         ("NC1CCCCC1", "cyclohexanamine"),
         # ★ THE BOUNDARY, and why the rows above are not a blanket strip: add ANY
         # second substituent and the ring is no longer monosubstituted, so
-        # 's deny-default restores every locant. These two must NOT change.
+        # the rule's deny-default restores every locant. These two must NOT change.
         ("OC1CCC(N)CC1", "4-aminocyclohexan-1-ol"),
         ("O=C1CCC(C)CC1", "4-methylcyclohexan-1-one"),
     ])
@@ -64,7 +64,7 @@ class TestSingleHeteroatomDirectionNonDefect:
         # the amino-C is ADJACENT to the ring N, so 7- is the correct PIN
         # (the '3-amino' expectation belonged to a different structure)
         ("O=C1C[Se]CCCCCCCCCC1", "1-selenacyclotridecan-3-one"),
-        #: was "caprolactam" -- a non-PIN trivial name (0 the Blue Book
+        # was "caprolactam" -- a non-PIN trivial name (0 the Blue Book
         # hits) now withdrawn from the PIN path. (the Blue Book) makes cyclic
         # amides pseudoketones and its own example prints `azepan-2-one (PIN)`
         # (the Blue Book). Note the two rows above already assert `...azepan-2-one` as

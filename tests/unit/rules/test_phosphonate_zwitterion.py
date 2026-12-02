@@ -1,7 +1,7 @@
 """A phosphonic monoester zwitterion: R-P(=O)(O-)-O-R' with a quaternary ammonium group in R'.
 
-The anion of the monoester is the ester name without 'hydrogen' ('ethyl methylphosphonate', the Blue Book:
-35922), the cation a prefix inside the ester group, as for the phosphoric diester twins
+The anion of the monoester is the ester name without 'hydrogen' ('ethyl methylphosphonate', the
+Blue Book), the cation a prefix inside the ester group, as for the phosphoric diester twins
 ('methyl 2-(trimethylazaniumyl)ethyl phosphate'); the PIN tier writes the ammonium prefix as the book's '-aminiumyl'
 .
 """

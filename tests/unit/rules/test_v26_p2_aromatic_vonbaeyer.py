@@ -55,14 +55,14 @@ AROMATIC_FUSED_CASES = [
      "benzo[8]annulene"),
     # v52 a phase Task 3 (SP2): was asserted as '...-1(13),2,5,7,9,11-hexaene'.
     # Both numberings are legal tricyclo[7.4.0.0^3,7] hydrocarbon numberings
-    # (either fusion carbon may be locant 1; both tie on 's
+    # (either fusion carbon may be locant 1; both tie on the rule's
     # secondary-bridge-locant tiers AND on the number of compound locants,
-    # 1 each). (the Blue Book) criterion (2) [:16657] then
+    # 1 each). (the Blue Book) criterion (2) then
     # decides: "when comparing double bond locants that also include
     # compound locants, any number in parentheses is ignored" -- the CITED
     # locant set '1,2,4,7,9,11' is lower than '1,2,5,7,9,11' (same rule,
     # applied the same way as the hexadeca-triene worked example at
-    #: "the set of locants '1,11,13' ... is lower than
+    # "the set of locants '1,11,13' ... is lower than
     # '4,5,7'"). Both strings round-trip via OPSIN 2.9.0 to the identical
     # InChIKey (an InChIKey) as the input -- this is a pure
     # locant-choice correction, not a wrong-molecule fix. The old expectation
@@ -87,7 +87,7 @@ AROMATIC_FUSED_CASES = [
     # BENZO7_FUSION_CASES (their fusion names are the PINs).
     # change-asserted-value, was 'bicyclo[7.4.0]trideca-1(13),2,4,6,9,11-hexaene' (VB_SPELLINGS below):
     # as above (6 + 9 members), and the book prints the parent: "The δ-convention"
-    #, '8δ2-benzo[9]annulene (PIN)'; the full namer names the cage so too (FUSION_NAMED_CAGES); OPSIN 2.9.0 round trip exact.
+    # '8δ2-benzo[9]annulene (PIN)'; the full namer names the cage so too (FUSION_NAMED_CAGES); OPSIN 2.9.0 round trip exact.
     ("C1=CC=CC=Cc2ccccc2C1",            # benzocyclononene
      "5H-benzo[9]annulene"),
 ]
@@ -113,7 +113,7 @@ VB_SPELLINGS = {
 # ring-size cap of the fused builder is lifted: "Prefixes for attached components"
 # (the Blue Book) "There is no upper ring-size limit to this criterion"
 # "Monocyclic hydrocarbons (annulenes)" the [n]annulene parent, 'benzo[8]annulene (PIN)'
-#; "Mancude systems attached to adjacent atoms of an alicyclic large
+# "Mancude systems attached to adjacent atoms of an alicyclic large
 # ring ... Fusion names ... are preferred IUPAC names". Was: pin abstains, complete 'bicyclo[...]'
 # polyene. Both names read back to the full InChIKey (test_fusion_named_cages_round_trip).
 FUSION_NAMED_CAGES = {
@@ -209,7 +209,7 @@ FAIL_CLOSED_ENGINE = {
     # both are RETAINED fused-ring hydrocarbon parent components --
     # Table 2.7 "Retained names for hydrocarbon parent ring components", with
     # "coronene (PIN)" at the Blue Book and both listed at
-    # (":14776") -- so the retained fusion name IS the PIN and a von-Baeyer
+    # -- so the retained fusion name IS the PIN and a von-Baeyer
     # polyene construction can never be preferred for them.
     # CORRECTION: the note above said the operative cause was the
     # structural floor. For coronene that was true but it was a BUG -- the old
@@ -385,7 +385,7 @@ def test_engine_flag_off_inert(smiles, _expected):
 
 
 # --------------------------------------------------------------------------
-#: every emitted von-Baeyer polyene OPSIN-parses back to the input.
+# every emitted von-Baeyer polyene OPSIN-parses back to the input.
 # --------------------------------------------------------------------------
 @pytest.mark.parametrize("smiles,expected", _RT_CASES)
 def test_names_opsin_roundtrip(smiles, expected, opsin_roundtrip):

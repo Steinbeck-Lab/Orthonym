@@ -126,7 +126,7 @@ _SUFFIX_PRIORITY = [
     'carbothialdehyde',
     'carboselenaldehyde',
     'carbotelluraldehyde',
-    'ol',  #: hydroxyl as suffix when principal group on benzene
+    'ol',  # hydroxyl as suffix when principal group on benzene
     # Phase C tranche C: thiol is rank 94 in SENIORITY_ORDER, between the alcohols
     # (88/89) and phenol (91) above it and the amines (102+) below. the Blue Book
     # `benzenethiol (PIN) (not thiophenol)`. Placed here, NOT appended at the end --
@@ -189,7 +189,7 @@ _SUFFIX_TO_PREFIX = {
     'carbohydrazonamide': 'carbamohydrazonoyl',  # Wave2
     'carbonitrile': 'cyano',
     'carbaldehyde': 'formyl',
-    'ol': 'hydroxy',  #: when OH is not principal, use prefix form
+    'ol': 'hydroxy',  # when OH is not principal, use prefix form
     'amine': 'amino',  # C4: demoted amine -> 'amino' prefix when a senior group wins
 }
 
@@ -1589,7 +1589,7 @@ def _identify_substituent(mol, start_idx: int, ring_atoms: Set[int], principal_g
         # benzene whose PRINCIPAL group is a senior ACID demotes to the
         # alkoxycarbonyl prefix (methoxycarbonyl / ethoxycarbonyl /
         # phenoxycarbonyl). Acids are class 7 in the seniority order
-        #, esters class 9, so a free acid always owns the
+        # esters class 9, so a free acid always owns the
         # suffix word ("an acid is senior to an ester"). The
         # aliphatic-ring collector already does this
         # (rules/ring_substituents.py:3726); the benzene collector had NO
@@ -1733,7 +1733,7 @@ def _ring_bears_acid_suffix(
     Narrower than ``_ring_bears_senior_suffix`` on purpose: that helper gates
     the KETONE-acyl demotion and fires on ANY suffix (amide / nitrile /
     aldehyde included), which is correct because a ketone is junior to all of
-    them. An ESTER, by contrast, is class 9 in 's order and is
+    them. An ESTER, by contrast, is class 9 in the rule's order and is
     SENIOR to amides (11), nitriles (12) and aldehydes (13) — it only demotes
     to a prefix when a class-7 ACID owns the parent word ("an acid is
     senior to an ester"). So the ester-demotion gate must see an acid
@@ -4452,7 +4452,7 @@ def _assemble_benzene_with_suffix(
                 from .amidine_stereo import amidine_prefix_descriptor
                 if n_prefix:
                     prefix_form = f"{amidine_prefix_descriptor(mol)}{n_prefix}{prefix_form}"
-        #: a demoted N-substituted sulfonamide or carboxamide is the
+        # a demoted N-substituted sulfonamide or carboxamide is the
         # '{N-substituents}sulfamoyl' / '...carbamoyl' prefix (N-substituents without the italic N: the Blue Book
         # 'dimethylsulfamoyl', '[methyl(phenyl)carbamoyl]'); the bare word would DROP them. One group only (the
         # map keeps the N-substituents of one group per suffix); the caller re-anchors the whole name.
@@ -4466,7 +4466,7 @@ def _assemble_benzene_with_suffix(
     if not retained:
         return systematic_group_name(remaining_prefix_groups, chosen_locants[0], chosen_suffix)
 
-    #: Handle hydroxyl suffix -- phenol retained name for benzene
+    # Handle hydroxyl suffix -- phenol retained name for benzene
     if chosen_suffix == 'ol':
         ol_locants = chosen_locants
         if len(ol_locants) == 1:
@@ -5629,7 +5629,7 @@ def _build_prefix_string_with_locants(
     # Names that tie in (they differ only in configuration) are cited R before S whatever the locants
     # they are attached at:, alpha_sort_key_rs.
     for name in sorted(prefix_groups.keys(), key=alpha_sort_key_rs):
-        #: the whole locant set of the group is cited, in order.
+        # the whole locant set of the group is cited, in order.
         # A MERGED group may hold italic ('N') and numeric locants together, and
         # sorted(['N', 4]) raises TypeError -- locant_sort_key puts the italic
         # letters first, matching `N,N,N,1-tetramethyl...`.

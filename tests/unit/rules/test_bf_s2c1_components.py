@@ -102,7 +102,7 @@ def test_benzofuran_and_benzothiophene_take_the_retained_contraction(name, prefi
 
 
 def test_hantzsch_widman_numbering_gives_one_to_the_senior_heteroatom():
-    #: '1,3,2-dioxaborole' (O1, B2, O3), '1,3,4-oxadiazole' (O1, N3, N4)
+    # '1,3,2-dioxaborole' (O1, B2, O3), '1,3,4-oxadiazole' (O1, N3, N4)
     for smiles, het in (("O1BOC=C1", {"O": [1, 3], "B": [2]}), ("O1C=NN=C1", {"O": [1], "N": [3, 4]})):
         km = _key(smiles)
         ring = fc.ortho_rings(km)[0]

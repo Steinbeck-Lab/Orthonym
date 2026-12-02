@@ -42,7 +42,7 @@ def test_the_vocabulary_of_non_pin_forms_does_not_read_a_skeleton_word(line, nam
 
 
 @pytest.mark.parametrize("name", [
-    "bicyclo[4.4.0]decane",                                  #: decahydronaphthalene is the PIN
+    "bicyclo[4.4.0]decane",                                  # decahydronaphthalene is the PIN
     "bicyclo[4.4.0]decylphosphane",                          # 'phosphane' is no phane
     "bicyclo[4.4.0]decylphane",                              # no node count in front of 'phane'
 ])

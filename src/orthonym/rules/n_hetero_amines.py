@@ -16,7 +16,7 @@ chalcogen analogues of alkoxy.
 
 "AZIDES": "Compounds containing a -N3 (-N=N+=N-) group attached to a parent hydride,
 are named using substitutive nomenclature and the prefix 'azido'." ASSUMED for the nitrogen of an
-amine: the book prints no N-azido amine; 's general sentence (Table 5.1 lists 'azido')
+amine: the book prints no N-azido amine; the rule's general sentence (Table 5.1 lists 'azido')
 gives the reading, and the amine (class 19) is senior to every class a nitrogen chain could name
 (class 21 "Nitrogen compounds: heterocycles, polyazanes, hydrazines ..."), so
 'N-azido-N-methylmethanamine' is the name that reading gives.

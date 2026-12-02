@@ -43,7 +43,7 @@ PROBES = _FIXTURE["probes"]
 CONTRACT_PROBES = [p for p in PROBES if p.get("role") == "contract"]
 CONTRACT_IDS = [p["handler_id"] for p in CONTRACT_PROBES]
 
-#: probes whose handler emits a genuine STRUCTURED tree (recoverable
+# probes whose handler emits a genuine STRUCTURED tree (recoverable
 # parent/suffix/prefix parts, not a flat fragment_legacy carrier). These get an
 # additional non-vacuous assertion: the public name_with_tree result must NOT be
 # the coarse_fallback node, i.e. the boundary in namer.py must NOT have
@@ -77,7 +77,7 @@ def _namer_for(probe, namer):
     return _STYLE_NAMERS[style]
 
 
-#: the coarse/structured classifier now lives once in
+# the coarse/structured classifier now lives once in
 # orthonym.assembly.name_tree.is_coarse_node (the provenance-based
 # parent_stem == fragment_legacy form), shared with
 # scripts/measure_coarse_fallback_bucket.py so the contract test and the public
@@ -168,7 +168,7 @@ def test_capture_slot_written_for_all_reachable(namer):
         assert result.name, f"{probe['handler_id']}: empty name for {probe['smiles']!r}"
         fired = [k for k, v in get_inner_dispatch_stats().items() if v]
         if probe["handler_id"] == "ion_path":
-            #: Plan-04 now populates the ion pre-pool-bypass path (Pitfall 4
+            # Plan-04 now populates the ion pre-pool-bypass path (Pitfall 4
             # Path D, composer.py:782-799). The probe ``CC(=O)[O-]`` -> ``acetate``
             # must surface a populated ``coarse_fallback`` node (was tree=None
             # pre-Plan-04). Replaces the prior tautological ``tree is None or tree

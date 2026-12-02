@@ -88,7 +88,7 @@ def test_a_bridge_atom_descriptor_of_an_ethanoanthracene_sits_on_its_p25_4_4_loc
     "O=C(O)[C@@H]1C[C@H]2c3ccccc3[C@@H]1c1ccccc12",
 ])
 def test_descriptors_decided_by_sequence_rules_4_and_5_are_declined(smiles):
-    #: the two benzo ligands of C9/C10 have one constitution, so
+    # the two benzo ligands of C9/C10 have one constitution, so
     # only Sequence Rules 4/5 rank them; OPSIN 2.9.0 cannot place such a descriptor
     # ("Could not find atom that ... 9R appeared to be referring to"). Such a name is
     # declined, never shipped as pin_unverified at the default tier.
@@ -136,7 +136,7 @@ def test_a_tie_between_different_bridges_declines(monkeypatch):
 
 
 def test_a_general_bridge_prefix_is_recorded_as_not_a_pin():
-    #: a wider tier spells 'epithio', recorded as a part that is never a
+    # a wider tier spells 'epithio', recorded as a part that is never a
     # PIN, so name_tiered labels any name carrying it below pin_verified; the default tier spells
     # the preselected 'sulfano' and records nothing
     from orthonym.metrics import provenance as pv
@@ -153,7 +153,7 @@ def test_a_general_bridge_prefix_is_recorded_as_not_a_pin():
 
 
 def test_the_prefix_speller_puts_a_letter_locant_after_its_number():
-    #: "4a ... placed immediately after the corresponding numeric locant";
+    # "4a ... placed immediately after the corresponding numeric locant";
     # polycyclics._partial_sat_substituent_prefix sorted every int before every letter locant
     from orthonym.rules.polycyclics import _partial_sat_substituent_prefix
     mol = Chem.MolFromSmiles("CC1CCC(C)C1")

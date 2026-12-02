@@ -155,7 +155,7 @@ def test_an_organotin_uide_carries_the_label_its_silicon_sibling_does():
 
 
 def test_a_multiplied_substituted_uide_anion_takes_bis():
-    """'dimethylsilanuide' would read as the anion with two methyl groups; (the Blue Book) asks for
+    """ 'dimethylsilanuide' would read as the anion with two methyl groups; (the Blue Book) asks for
     'bis'. The salt of a silicon -uide anion carries the label its siblings carry ('methylsilanuide (PIN)')."""
     row = Orthonym().name_tiered("[Ca+2].C[SiH4-].C[SiH4-]")
     assert (row["name"], row["tier"]) == ("calcium bis(methylsilanuide)", "pin_verified")

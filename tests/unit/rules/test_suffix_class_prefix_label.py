@@ -21,7 +21,7 @@ pytestmark = pytest.mark.unit
     # an acyl on a ring N is a pseudoketone ("'Hidden' amides"), senior to the alcohol: the PIN is
     # '1-[2-(hydroxymethyl)piperidin-1-yl]ethan-1-one' (this row was listed as passing, read as an amide, before)
     ("OCC1CCCCN1C(C)=O", "1-acetyl-2-(hydroxymethyl)piperidine"),
-    # a ring C=O/C=S on a ring heteroatom is a pseudoketone or heterone, class 16 ()
+    # a ring C=O/C=S on a ring heteroatom is a pseudoketone or heterone, class 16
     ("S=C1NCc2ccccc2O1", "2-sulfanylidene-3,4-dihydro-2H-1,3-benzoxazine"),
     ("O=C1NCCC12CC1CCC2CC1", "2'-oxospiro[bicyclo[2.2.2]octane-2,3'-pyrrolidine]"),
     ("S=C1[Se]c2ccccc2[Se]1", "2-sulfanylidene-2H-1,3-benzodiselenole"),

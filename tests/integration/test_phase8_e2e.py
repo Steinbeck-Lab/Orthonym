@@ -337,7 +337,7 @@ class TestRetainedNameExpansion:
         result = name_molecule(smiles)
         # 'allyl' is general nomenclature only (the Blue Book); the
         # suffix takes the lowest locant before the 'ene' ending (
-        #, (e)(i)).
+        # (e)(i)).
         assert result == "prop-2-en-1-ol"
 
 

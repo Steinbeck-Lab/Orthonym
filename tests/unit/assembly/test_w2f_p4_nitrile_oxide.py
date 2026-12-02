@@ -58,7 +58,7 @@ class TestNitrileOxide:
         assert orthonym.name_compound("c1ccc2cc(C#[N+][O-])ccc2c1", style="pin") == "naphthalene-2-carbonitrile oxide"
 
     def test_ester_names_correctly(self):
-        #: the Blue Book verbatim PIN. The senior nitrile oxide demotes
+        # the Blue Book verbatim PIN. The senior nitrile oxide demotes
         # the ester to the '(methoxycarbonyl)' prefix (enclosed);
         # the aromatic benzene ring is named as a benzonitrile, not cyclohexane.
         mol = Chem.MolFromSmiles("COC(=O)C1=CC=C(C#[N+][O-])C=C1")

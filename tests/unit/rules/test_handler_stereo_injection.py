@@ -826,7 +826,7 @@ class TestComplexRingTierAWiring:
     def test_complex_ring_uses_per_molecule_include_near_parent_ez(self):
         with open(self._TIER_A) as f:
             src = f.read()
-        #: the new wiring must call _ring_is_whole_molecule_for_complex
+        # the new wiring must call _ring_is_whole_molecule_for_complex
         # to compute include_near_parent_ez per-molecule for the complex_ring
         # branch (benzene/heterocycle keep include_near_parent_ez=True).
         assert "_ring_is_whole_molecule_for_complex(" in src, (

@@ -55,7 +55,7 @@ def test_three_rings_the_two_ring_component_with_the_larger_ring_is_the_parent(s
 
 
 def test_the_letter_is_as_early_as_possible():
-    #: a seven-membered ring on naphthalene side 1,2 is 'a' (angular), on
+    # a seven-membered ring on naphthalene side 1,2 is 'a' (angular), on
     # side 2,3 'b' (linear); side 3,4 would be 'c', the same side read from the other end
     assert fusion_names.two_component_name(_skeleton("C1CCC2CCC3CCCCC3C2CC1")) == "cyclohepta[a]naphthalene"
     assert fusion_names.two_component_name(_skeleton("C1CCC2CC3CCCCC3CC2CC1")) == "cyclohepta[b]naphthalene"

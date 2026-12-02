@@ -84,7 +84,7 @@ PIN_ROWS = [
     ("OC(=O)C(CO)Cc1ccc(Cl)cc1", "2-[(4-chlorophenyl)methyl]-3-hydroxypropanoic acid"),
     # the -O- connective: (2,3) against (3,2)
     ("N#CC(CO)COc1ccccn1", "2-(hydroxymethyl)-3-[(pyridin-2-yl)oxy]propanenitrile"),
-    # equal counts and locants in citation order (2,3) both ways;, 'benzyl'
+    # equal counts and locants in citation order (2,3) both ways; 'benzyl'
     # before 'chloromethyl'
     ("OC(=O)C(CCl)Cc1ccccc1", "2-benzyl-3-chloropropanoic acid"),
     # the same with a principal ketone: its '=O' is the suffix, not an 'oxo' prefix of the
@@ -131,7 +131,7 @@ SENIOR_CHAIN_ROWS = P4523_ROWS + P4521_ROWS
 @pytest.mark.parametrize("smiles,built,pin", SENIOR_CHAIN_ROWS)
 def test_the_senior_chain_is_built_and_certified(tier, smiles, built, pin):
     # (the Blue Book) 'the maximum number of substituents cited as prefixes',
-    #: the PIN is built on the chain with the ring prefixes counted, and
+    # the PIN is built on the chain with the ring prefixes counted, and
     # read back (``test_the_pin_by_p45_2_reads_back``); it was the name below the PIN, labelled
     # systematic_verified, before the selector counted ring prefixes
     row = _tier_row(tier, smiles)

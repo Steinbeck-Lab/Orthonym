@@ -230,7 +230,7 @@ _ACID_LOCANT = re.compile(r"(?<=ic) (?:O|S|Se|Te)(?:,(?:O|S|Se|Te))*-acid\b")
 
 
 def _oxamide_n_locants(name: str) -> str:
-    """'N1,N2-bis(cyanomethyl)oxamide (PIN)' (the Blue Book; the N1/N2 locants of a diamide,
+    """ 'N1,N2-bis(cyanomethyl)oxamide (PIN)' (the Blue Book; the N1/N2 locants of a diamide,
     ) -> 'N,N'-bis(cyanomethyl)oxamide', the spelling OPSIN 2.9.0 reads (it finds no N2 on oxamide).
     Only the locants of the part whose parent is 'oxamide', outside every enclosing mark, are rewritten."""
     parts = name.split("\u2014")

@@ -61,7 +61,7 @@ PIN_ROWS = [
     ("O=C[C@@H](O)CO", "(2S)-2,3-dihydroxypropanal"),
     ("O=CC(O)CO", "2,3-dihydroxypropanal"),
     ("[2H]C(=O)C(O)CO", "2,3-dihydroxy(1-2H)propanal"),          # not '(1-2H)glyceraldehyde'
-    #, the PIN of
+    # the PIN of
     ("C=C(CC(C)C)C(=C)CC1CCCCC1", "(5-methyl-2,3-dimethylidenehexyl)cyclohexane"),
     ("C=C(CC)CC1CCCCC1", "(2-methylidenebutyl)cyclohexane"),
     ("C=C(CC(C)C)C(C)C1CCCCC1", "(5-methyl-3-methylidenehexan-2-yl)cyclohexane"),   # method (2): 'propan-2-yl'
@@ -101,7 +101,7 @@ PIN_ROWS = [
     ("C1=Cc2ccccc2OC1.c1cc[nH]c1", "1H-pyrrole—2H-1-benzopyran (1/1)"),
     ("c1ccccc1.c1ccncc1", "pyridine—benzene (1/1)"),
     ("c1cc[nH]c1.c1ccoc1", "1H-pyrrole—furan (1/1)"),
-    ("CCO.c1ccncc1", "ethanol—pyridine (1/1)"),                           #, the book's own
+    ("CCO.c1ccncc1", "ethanol—pyridine (1/1)"),                           # the book's own
     ("c1ccc2c(c1)Cc1ccccc1-2.Cc1cccc2ccccc12", "9H-fluorene—1-methylnaphthalene (1/1)"),   #
     #
     ("c1cc2oc3ccoc3c2o1", "furo[3,2-b:4,5-b']difuran"),

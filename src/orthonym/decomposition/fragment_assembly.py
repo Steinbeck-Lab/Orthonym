@@ -140,7 +140,7 @@ _TRIVIAL_ACID_TO_ACYL = {
 # them ('carbamyl', 'sulfamyl', 'butanimidyl'). Blue Book 2013:
 # prefix list, "H2N-CO- carbamoyl (preferred prefix)"
 # (the Blue Book); "H2N-C(=NH)- carbamimidoyl (preferred prefix)"
-#; "H2N-CO-CO- oxamoyl (preferred prefix)";
+# "H2N-CO-CO- oxamoyl (preferred prefix)";
 # "sulfamoyl (preselected prefix)";
 # "butanimidoyl (PIN)".
 # Shared by rules.lipids._acid_to_acyl and rules.radicals._acyl_from_acid_name.
@@ -1265,7 +1265,7 @@ def _assemble_amide(fragment_names: Dict[str, str], style: str,
     # 'N-({(2S)-2-[...]butanedioyl})(2S)-2-aminopropanoic acid' (TRIAGE row 17,
     # CHEBI:139249); 'butanediamide' makes the free acid an amide. The same guard
     # as the ester assembler's: the free acid is the senior class (
-    #, class 7 acids above amides), so neither amide form is the name.
+    # class 7 acids above amides), so neither amide form is the name.
     if _is_poly_acid_name(acid_name) or second_amide_on_acid_ring((fragment_smiles or {}).get("acid")):
         return None
 
@@ -1435,7 +1435,7 @@ def _aglycone_to_substituent(
     glycoside form it must be cited as a preceding monovalent substituent word
     (``methyl``, ``ethyl``, ``2-aminoethyl``, ``phenyl``).
 
-    Structural seniority guard (): if the aglycone bears a
+    Structural seniority guard: if the aglycone bears a
     characteristic group *senior to hydroxy* (ketone, aldehyde, acid, ...), the
     functional-class glycoside form is NOT used -- the ``-ose`` ending is
     retained and the aglycone is cited as an O-substituent instead. We detect
@@ -1564,7 +1564,7 @@ def _aglycone_structural_substituent(aglycone_smiles: Optional[str]) -> Optional
     first, so the von-Baeyer / ring numbering the chokepoint assigns is independent of
     the incoming atom order (that numbering is otherwise order-dependent).
 
-    Structural seniority guard (): a group senior to hydroxy keeps
+    Structural seniority guard: a group senior to hydroxy keeps
     the substitutive form -> return None. Fail closed (None) on a multi-hydroxy,
     purely acyclic, or unnameable aglycone -- the caller then keeps its legacy path.
     """

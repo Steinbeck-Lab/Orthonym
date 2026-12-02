@@ -28,12 +28,12 @@ def test_a_bare_locanted_prefix_is_flagged(name):
     "[(1,3-thiazol-2-yl)amino]acetic acid",
     "N'-(propan-2-yl)benzohydrazide",
     "(cyclopenta-2,4-dien-1-ylidene)methanone",
-    "propan-2-yl thiocyanate",                           #, an ester word
-    "naphthalen-3-yl-1(2H)-ylidene",                     #, a composite free valence
+    "propan-2-yl thiocyanate",                           # an ester word
+    "naphthalen-3-yl-1(2H)-ylidene",                     # a composite free valence
     "1-methylpyridin-1-ium",
     "cyclohexylamino",                                   # no locant
     "2-[di(butan-2-yl)amino]butan-2-ol",                 #
-    "3-(1-yloethyl)cyclopentyl",                         #, a radical '-ylo' prefix
+    "3-(1-yloethyl)cyclopentyl",                         # a radical '-ylo' prefix
 ])
 def test_other_names_pass(name):
     assert locanted_simple_prefix_enclosure_check(None, name) is None, name

@@ -12,7 +12,7 @@ The Blue Book's own PINs must not be flagged (the whole book is read in ``tests_
 
 A polyol of more than one parent is a multiplicative organyl group when the carbons that carry the ester oxygens are one
 symmetry class of it, or when its arms are identical and so are the anions (the central group may carry substituent groups
-of its own) (): '1,2-phenylenedi(propan-3,1-yl)
+of its own): '1,2-phenylenedi(propan-3,1-yl)
 diacetate [PIN; see and ]', '2-[3-(formyloxy)propyl]cyclohexane-1,1-diyldi(propane-3,1-diyl)
 diacetate (PIN)'. With unequal arms the polyester is named by substitutive nomenclature,:
 '2-{2-[(acetyloxy)methyl]phenyl}ethyl acetate (PIN)'. A ring system of several rings is one parent

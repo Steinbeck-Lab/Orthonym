@@ -20,8 +20,8 @@ Every witness is named in six SMILES spellings (the input plus five RDKit random
 spellings with the same canonical SMILES); each must give the one expected name. Every
 expected name was checked by an independent OPSIN 2.9.0 full-InChIKey round trip
 (``java -jar ... -r -osmi`` outside the engine). The last three are Blue Book (PIN)
-rows: ':3507' 1-(butan-2-yl)-3-tert-butylbenzene, ':3465' 4-butyl-4-tert-butyl-
-cyclohexan-1-ol, ':3461' 5-(butan-2-yl)-5-butylhentriacontane.
+rows: 1-(butan-2-yl)-3-tert-butylbenzene, 4-butyl-4-tert-butyl-
+cyclohexan-1-ol, 5-(butan-2-yl)-5-butylhentriacontane.
 """
 import pytest
 
@@ -50,7 +50,7 @@ pytestmark = pytest.mark.unit
     # an italic prefix inside a compound prefix is not a letter (
     # '2-(tert-butylimino)-3-methyl-3-(nitrooxy)butanoic acid (PIN)')
     ("[(tert-butoxycarbonyl)amino]", "3,3-dimethyl"),
-    # an italic locant letter is not a letter (':3442' "unless used as locants")
+    # an italic locant letter is not a letter ("unless used as locants")
     ("6,14-dihydroxy", "18-[(1H-indol-3-yl)methyl]"),
     # italic letters decide only a Roman-letter tie, absence first
     ("butyl", "tert-butyl"),
@@ -66,7 +66,7 @@ def test_letters_decide_first(first, second):
 
 def test_key_text_is_unchanged():
     """The key's TEXT (what callers and tests inspect) is the same as before; only its
-    order is 's."""
+    order is the rule's."""
     assert alpha_sort_key("dimethyl") == "methyl"
     assert alpha_sort_key("tert-butyl") == "butyl"
     assert alpha_sort_key("pentan-2-yl") == "pentan-2-yl"

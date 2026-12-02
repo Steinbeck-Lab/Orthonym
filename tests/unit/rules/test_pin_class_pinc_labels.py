@@ -19,7 +19,7 @@ controls of the same class that stay PINs.
   longer one is the parent, '1-[(acetylsulfanyl)peroxy]propan-1-one (PIN)'.
 * Halides and pseudohalides of noncarbon oxoacids:, '(CH3)2N-P(O)(NCO)Cl N,N-dimethylphosphor
   amidisocyanatidic chloride (PIN)'; an organoantimony acid halide keeps the functional class PIN
-  ('diphenylstibinous isocyanate (PIN)',) over the lone example (user
+  ('diphenylstibinous isocyanate (PIN)') over the lone example (user
   decision 2026-11-01);
   'diphenylstibinous isocyanate (PIN)'.
 * Arsinate and stibinate esters: and its examples are those of the phosphates, phosphonates and
@@ -71,7 +71,7 @@ ADDED_HYDROGEN_PINS = [
 
 CONTROL_ROWS = [
     ("CN1CCCc2ccccc21", "1-methyl-1,2,3,4-tetrahydroquinoline"),            # the nitrogen is a prefix site: no added hydrogen
-    ("NC1CCCc2ccccc21", "1,2,3,4-tetrahydronaphthalen-1-amine"),            #, a carbon site
+    ("NC1CCCc2ccccc21", "1,2,3,4-tetrahydronaphthalen-1-amine"),            # a carbon site
     ("O=C(/C=C/c1ccccc1)c1ccccc1", "chalcone"),                              #
     ("O=C(/C=C\\c1ccccc1)c1ccccc1", "(2Z)-1,3-diphenylprop-2-en-1-one"),     # chalcone is the (E) isomer only
     ("COc1cccc(/C=C/C(=O)c2ccc(O)c(OC)c2O)c1", "2',4'-dihydroxy-3,3'-dimethoxychalcone"),   # (PIN)

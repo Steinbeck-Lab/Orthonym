@@ -76,7 +76,7 @@ PYRIDINIUM_NT = "O=C(O)c1ccc[n+]([C@@H]2O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]2O)c1"
 # the Blue Book) AND its own '[(phosphonooxy)methyl]', so it is enclosed
 # in braces by the order "{[({[( )]})]}" (), as in
 # '10-{[(3S)-1-phosphabicyclo[2.2.2]octan-3-yl]methyl}-10H-phenoxazine (PIN)'
-#; the old '[' put a bracket directly around a bracket. OPSIN RT exact.
+# the old '[' put a bracket directly around a bracket. OPSIN RT exact.
 PYRIDINIUM_NT_NAME = (
     "3-carboxy-1-{(2R,3R,4S,5R)-3,4-dihydroxy-5-[(phosphonooxy)methyl]"
     "oxolan-2-yl}pyridin-1-ium"

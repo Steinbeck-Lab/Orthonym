@@ -44,7 +44,7 @@ def _name_reads_back(mol, name: str) -> bool:
 
 
 def imidate_anion_name(mol, sites, neutral_smi: str, style: str) -> str:
-    """'-imidate' of the anion of an acyclic imidic acid ``R-C(=NR')-O(-)`` (on), or ''.
+    """ '-imidate' of the anion of an acyclic imidic acid ``R-C(=NR')-O(-)`` (on), or ''.
 
     The neutral form is named with the imidic acid forced as the principal group (a senior neutral group of the
     molecule is a prefix: the anion is the parent, class 4), and the name must end in 'imidic acid'."""

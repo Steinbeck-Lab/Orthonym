@@ -1290,7 +1290,7 @@ def name_branched_oligosaccharide(mol) -> Optional[str]:
         # Scope (.3): exactly ONE direct substituent on the capped
         # root ring -- any deeper branching in that substituent's OWN subtree
         # is handled generically by _render's existing recursion. A root that
-        # itself carries >1 direct O-substituent ('s multi-O-
+        # itself carries >1 direct O-substituent (the rule's multi-O-
         # substituted glycoside form) is a distinct, unverified shape; decline
         # (fail-closed) rather than guess at its citation order.
         kids = children.get(parent_ui, [])

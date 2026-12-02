@@ -23,7 +23,7 @@ from orthonym.namer import name_compound
 HETEROCYCLE_ACCURACY_CASES = [
     ("Nc1ncnc2[nH]cnc12", "9H-purin-6-amine"),
     ("O=c1[nH]cnc2[nH]cnc12", "1,9-dihydro-6H-purin-6-one"),
-    #: uracil is NOT a BB retained name (0 grep hits) -> the PIN is the
+    # uracil is NOT a BB retained name (0 grep hits) -> the PIN is the
     # systematic pyrimidinedione; the retained 'uracil' is served only via --trivial.
     ("O=c1cc[nH]c(=O)[nH]1", "pyrimidine-2,4(1H,3H)-dione"),
 

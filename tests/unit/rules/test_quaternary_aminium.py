@@ -16,9 +16,9 @@ SEPARATE path that.1 must not touch). The phosphatidylcholine
 Every assertion docstring cites the verbatim Blue Book P-number.
 
 Blue Book sources (the Blue Book):
-  - line 41354: ``(CH3)4N+ -> N,N,N-trimethylmethanaminium (PIN)``;
+  - the Blue Book: ``(CH3)4N+ -> N,N,N-trimethylmethanaminium (PIN)``;
     ``tetramethylammonium``/``tetramethylazanium`` are explicitly non-PIN.
-  - (lines 41429-41438), method (1) + Table 7.4: add ``ium`` to the
+  - (the Blue Book), method (1) + Table 7.4: add ``ium`` to the
     amine suffix; the three other substituents are N-locant prefixes.
   - substituent (e.g. 2-hydroxy) locant numbering.
   - zwitterion azaniumyl prefix (the PROTECT path).

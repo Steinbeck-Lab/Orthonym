@@ -9,7 +9,7 @@ preferred prefix.
 "Retained names" (the Blue Book): "The prefix name 'anilino' is retained as
 the preferred prefix for C6H5-NH– with full substitution allowed. The name 'phenylamino' may be
 used in general nomenclature." Its examples '4-chloroanilino (preferred prefix)
-(4-chlorophenyl)amino'., the nitrogen substituted as well: ':26308'
+(4-chlorophenyl)amino'., the nitrogen substituted as well:
 '3-(N-methylanilino)phenol (PIN)' against '3-[methyl(phenyl)amino]phenol'.
 """
 from __future__ import annotations

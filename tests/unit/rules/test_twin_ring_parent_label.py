@@ -1,5 +1,5 @@
 """Of two identical benzene rings, the parent has more prefixes, then the lower locant set (the Blue Book,
-'1-methyl-4-(phenoxymethyl)benzene (PIN) [not [(4-methylphenyl)methoxy]benzene]',). A name on the
+'1-methyl-4-(phenoxymethyl)benzene (PIN) [not [(4-methylphenyl)methoxy]benzene]'). A name on the
 other ring is correct but no PIN (validation/spelling/checks_twin_ring_parent.py).
 """
 import pytest

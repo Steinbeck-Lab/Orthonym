@@ -105,7 +105,7 @@ def test_a_carbamate_ester_is_the_parent_and_the_ring_one_is_its_prefix_at_best_
     # the general engine's '4-({3-(azetidine-1-carbonyl)-2-[(methoxycarbonyl)amino]phenyl}methyl)-1-oxo-1,2-
     # dihydrophthalazine' (systematic_verified), the carbamate cited as the prefix '(methoxycarbonyl)amino'. "SENIORITY
     # ORDER FOR CLASSES", Table 4.1 (the Blue Book): "9 Esters (functional class names are given to noncyclic esters; ...)"
-    #, above "11 Amides" and "16 Ketones (of the type -C-CO-C-), pseudoketones ..."; the carbamate is
+    # above "11 Amides" and "16 Ketones (of the type -C-CO-C-), pseudoketones ..."; the carbamate is
     # an ester of carbamic acid ('2-hydroxypropyl (2-aminoethyl)carbamate (PIN)'), so it is the
     # parent and both the hidden amide ('azetidine-1-carbonyl') and the ring ketone are cited as prefixes of the aryl group.
     # The ring ketone is no suffix of the name (the ester is the parent), so the ring is cited as the substituent group

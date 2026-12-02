@@ -14,8 +14,8 @@ pass ``-r`` (proven strictly additive: 66 gains / 0 changes / 0 regressions over
 Every assertion docstring cites the verbatim Blue Book P-number.
 
 Blue Book sources (the Blue Book):
-  - Table 3.4 (line 17597): loss of H. -> suffix ``-yl``.
-  - line 17608 (``ethan-2-id-1-yl``): the radical centre carries a locant.
+  - Table 3.4 (the Blue Book): loss of H. -> suffix ``-yl``.
+  - the Blue Book (``ethan-2-id-1-yl``): the radical centre carries a locant.
   - / radicals from parent hydrides; lowest locant for the
     radical centre.
 

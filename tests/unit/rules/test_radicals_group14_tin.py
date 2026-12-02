@@ -13,7 +13,7 @@ parent hydride of an element of Group 14, ... is named by replacing the 'ane' en
 systematic name of the parent hydride by the suffix '-ylidene' or '-diyl'. The suffix
 '-ylidyne' or '-triyl' is used to name radicals formally derived by the removal of three
 hydrogen atoms from a mononuclear parent hydride of an element of Group 14"; examples
-':40484' 'silylidene (preselected name)', ':40490' 'benzylsilylidene (PIN)'.
+'silylidene (preselected name)', 'benzylsilylidene (PIN)'.
 'Monovalent radicals',: the same replacement by 'yl' for one
 hydrogen atom. The lambda form is general nomenclature only: 'The λ-convention'
 : "This method is only for general nomenclature"; 'dichloromethylidene (PIN)'

@@ -1036,7 +1036,7 @@ def name_salt(mol, style: str = 'pin', *,
 
         word = get_cation_word(frag_mol)
         if word:
-            #: variable-valence metal cations carry the Stock oxidation state
+            # variable-valence metal cations carry the Stock oxidation state
             # (gold(I) chloride); fixed-valence metals (Na/K/Ca/...) do not.
             cation_names.append(_with_stock_if_variable_valence(frag_mol, word))
         elif smiles in INORGANIC_CATIONS:

@@ -333,8 +333,8 @@ AMIDO_PHANE_SMILES = ("CCOC(=O)C1=C(SC=C1C2=CC=CC=C2)NC(=O)[C@H](C3=CC=CC=C3)"
 @pytest.mark.opsin_gate
 def test_amido_prefix_of_a_substituted_acetic_acid_is_the_acetamido_name(monkeypatch):
     """The acid producer used to spell this substituted acetic acid '...-2-phenyl
-    ethanoic acid' (the general-nomenclature alternative, the Blue Book:
-    29725), so the name carried '...ethanamido'. The acid now takes the retained parent
+    ethanoic acid' (the general-nomenclature alternative, the
+    Blue Book), so the name carried '...ethanamido'. The acid now takes the retained parent
     with its alpha descriptor cited bare (TRIAGE j12 findings 2/4/7), and the amido
     prefix is built on the retained 'acetamide', which keeps its locants (
     ; "Locants are required ... for example acetamide"). The

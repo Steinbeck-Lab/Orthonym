@@ -90,7 +90,7 @@ def test_the_legacy_function_returns_the_builder_name(monkeypatch):
     try_skeletal_replacement_name(_mol("C1COCCOCCOCCOCCO1"))
 
 
-#: rows that decide one numbering criterion each ((c), (e), (f), (g),)
+#: rows that decide one numbering criterion each ((c), (e), (f), (g))
 NUMBERING = [
     # heteroatom sets tie ({2,4,6,8}); O is cited first, so O takes the lower locants {2,6}, not {4,8}
     ("COCSCOCSC", "2,6-dioxa-4,8-dithianonane"),

@@ -168,7 +168,7 @@ BOOK_BENZO_NAMES = [
 
 @pytest.mark.parametrize("smiles,name", BOOK_BENZO_NAMES)
 def test_the_book_benzo_names_are_rebuilt_by_the_rules(smiles, name):
-    #: heteroatom locants always cited, the 'o' of 'benzo' elided before
+    # heteroatom locants always cited, the 'o' of 'benzo' elided before
     # a vowel, the heterocyclic ring numbered first from an atom next to a fusion atom
     assert hetero_fusion.rule_name(_skeleton(smiles)) == name
 
@@ -237,7 +237,7 @@ def test_skeletons_with_a_one_component_name_get_no_fusion_name(smiles, name):
     assert hetero_fusion.hetero_component_name(key) is None, name
 
 
-#:, Note, Table 2.8 (chromene)
+#: Note, Table 2.8 (chromene)
 #: (locants cited; isobenzofuran, benzo[c]furan), (
 #: quino/isoquino general only): spellings the book prints beside the PINs, never produced
 _ALWAYS_BAD = ("isoxazol", "isothiazol", "isoselenazol", "isotellurazol", "benzis", "benz[",
@@ -288,7 +288,7 @@ def test_no_produced_name_has_a_non_pin_spelling():
     ("c1ccc2cscc2c1", "2-benzothiophene"),            # prints benzo[c]thiophene too
     ("c1ccc2c(c1)cno2", "1,2-benzoxazole"),           # not 1,2-benzisoxazole
     ("c1ccc2[nH]cnc2c1", "1,3-benzimidazole"),        # not benzimidazole
-    ("c1ccc2[nH]nnc2c1", "1,2,3-benzotriazole"),      #, no book row
+    ("c1ccc2[nH]nnc2c1", "1,2,3-benzotriazole"),      # no book row
     ("c1cnc2c(c1)ocn2", "[1,3]oxazolo[4,5-b]pyridine"),   # not oxazolo[4,5-b]pyridine
     ("c1cnc2c(c1)nco2", "[1,3]oxazolo[5,4-b]pyridine"),
     ("c1cn2ccsc2n1", "imidazo[2,1-b][1,3]thiazole"),      # not imidazo[2,1-b]thiazole

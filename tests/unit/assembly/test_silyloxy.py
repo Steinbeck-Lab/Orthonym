@@ -27,7 +27,7 @@ def _oxy_frag(smi):
     # (the Blue Book): the second cited group is enclosed, its multiplier outside the marks
     # ('tert-butyldi(methyl)(oxiranylmethoxy)silane (PIN)'); a compound group takes its own marks.
     # ASSUMED-book-inconsistency (coordinator ruling 2026-10-24): '(tert-butylperoxy)dimethylsilyl propanoate (PIN)'
-    #, 'aminodichlorosilyl (preselected prefix)' and the alternative 'acetyldimethylsilyl'
+    # 'aminodichlorosilyl (preselected prefix)' and the alternative 'acetyldimethylsilyl'
     # cite a multiplied later group of a silyl bare; the rule text is followed.
     ("CO[Si](C)(C)C(C)(C)C", "[tert-butyldi(methyl)silyl]oxy"),
 ])

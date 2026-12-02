@@ -83,11 +83,11 @@ class ClassFirstRouter:
     STAT_KEYS: tuple = tuple(c.value for c in StoutClass)
 
     def __init__(self, *, _audit_log: Optional[bool] = None) -> None:
-        #: env-var-gated audit log (default-OFF per byte-identical-stdout)
+        # env-var-gated audit log (default-OFF per byte-identical-stdout)
         if _audit_log is None:
             _audit_log = os.environ.get(ORTHONYM_DISPATCH_AUDIT_ENV_VAR) == "1"
         self._audit_log: bool = _audit_log
-        #: per-instance counter (no module-global state per)
+        # per-instance counter (no module-global state per)
         self._dispatch_stats: Counter = Counter()
 
     # -----------------------------------------------------------------------
@@ -118,7 +118,7 @@ class ClassFirstRouter:
                 GENERAL ``lambda *_: True`` always matches as the catch-all).
                 Defensive raise per honest-fail-on-data.
         """
-        #: explicit sort makes priority-ordering invariant (defense
+        # explicit sort makes priority-ordering invariant (defense
         # against ordering drift).
         for entry in sorted(DISPATCH_TABLE.values(), key=lambda e: e.priority):
             # Predicate evaluation; signature is

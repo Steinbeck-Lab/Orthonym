@@ -38,8 +38,8 @@ ROWS = [
 #: one indicated hydrogen: unchanged
 UNCHANGED = [
     ("C1=CCC=CO1", "4H-pyran"),
-    ("c1ccc2c(c1)Oc1ccccc1S2", "phenoxathiine"),                 #, no hydrogen
-    ("C1=CC2=CC=C[As]2C=C1", "arsindolizine"),                   #, none needed
+    ("c1ccc2c(c1)Oc1ccccc1S2", "phenoxathiine"),                 # no hydrogen
+    ("C1=CC2=CC=C[As]2C=C1", "arsindolizine"),                   # none needed
 ]
 
 

@@ -64,7 +64,7 @@ DERIVED = [
     # the prefix cited first in alphanumerical order ('bromo') takes the lower locant
     ("1^4-bromo-3^4-chloro-1^1,2^1:2^4,3^1-terphenyl", "Clc1ccc(cc1)-c1ccc(cc1)-c1ccc(Br)cc1"),
     ("1^4-nitro-1^1,2^1:2^4,3^1-terphenyl", "O=[N+]([O-])c1ccc(cc1)-c1ccc(cc1)-c1ccccc1"),
-    #: 'butoxy (preferred prefix)'
+    # 'butoxy (preferred prefix)'
     ("1^4-butoxy-1^1,2^1:2^4,3^1-terphenyl", "CCCCOc1ccc(cc1)-c1ccc(cc1)-c1ccccc1"),
     # seniority: the acid is the suffix, the alcohol its prefix 'hydroxy'
     ("3^4-hydroxy[1^1,2^1:2^4,3^1-terphenyl]-1^4-carboxylic acid", "OC(=O)c1ccc(cc1)-c1ccc(cc1)-c1ccc(O)cc1"),
@@ -81,7 +81,7 @@ DERIVED = [
 @needs_composite_opsin
 @pytest.mark.parametrize("line,name,smiles", BOOK_PINS, ids=[r[0] for r in BOOK_PINS])
 def test_the_book_pins_are_given_as_pins(line, name, smiles):
-    #: composite locants are the preferred numbering, so the name carries no label
+    # composite locants are the preferred numbering, so the name carries no label
     row = default_tier_row(smiles)
     assert row["name"] == name and row["tier"] == "pin_verified" and row["spelling_failures"] == [], row
     assert name_best_effort(smiles)["name"] == name
@@ -98,7 +98,7 @@ def test_the_names_derived_by_the_same_rules(name, smiles):
 
 @needs_composite_opsin
 def test_the_composite_order_is_not_the_primed_order(monkeypatch):
-    #, under '### Numbering of phane parent hydrides': "The seniority of a composite
+    # under '### Numbering of phane parent hydrides': "The seniority of a composite
     # locant is determined first on the basis of its primary locants ... and, if these locants are identical, on the basis
     # of the complete composite locant itself": 1^4 is lower than 2^2. The primed locants compare by number first (2' is
     # lower than 4), so the two numberings of this molecule are chosen the other way round:
@@ -130,7 +130,7 @@ def test_the_name_does_not_depend_on_the_order_of_the_atoms(smiles):
     "c1cc[nH]c1-c1ccc[nH]1",                               # indicated hydrogen: not built, keeps its name
     "C[C@H]1C[C@@H]1C1CC1C1CC1",                           # stereo: the descriptors are not placed here
     "OCc1ccc(cc1)-c1ccc(cc1)-c1ccccc1",                    # a group outside the plain kinds
-    "CCCCCCOc1ccc(cc1)-c1ccc(cc1)-c1ccccc1",               #: hexyloxy has no retained name
+    "CCCCCCOc1ccc(cc1)-c1ccc(cc1)-c1ccccc1",               # hexyloxy has no retained name
     "c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)-c1ccccc1",   # seven rings:
 ])
 def test_a_molecule_outside_the_scope_is_declined(smiles):
@@ -197,7 +197,7 @@ RELEASE_NAMES = [
 
 @pytest.mark.parametrize("smiles,primed", RELEASE_NAMES, ids=[r[1] for r in RELEASE_NAMES])
 def test_with_opsin_2_9_0_the_primed_names_stay_below_the_pin(monkeypatch, smiles, primed):
-    #: the primed locants of earlier recommendations "may be used in general nomenclature"; OPSIN 2.9.0
+    # the primed locants of earlier recommendations "may be used in general nomenclature"; OPSIN 2.9.0
     # reads no composite locants, so nothing is offered and every name, tier and label is what it was
     release_capabilities(monkeypatch)
     assert not caps.composite_assembly_enabled()

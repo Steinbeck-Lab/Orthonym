@@ -106,7 +106,7 @@ class TestGroup14SubstituentNamer:
         # (the Blue Book): the second group is enclosed, the multiplier outside the marks
         # ('hydroxytri(methyl)silane'; 'chlorodi(methyl)borane (PIN)').
         # ASSUMED-book-inconsistency (coordinator ruling 2026-10-24): 'aminodichlorosilyl (preselected prefix)'
-        #, '(tert-butylperoxy)dimethylsilyl propanoate (PIN)' and the alternative
+        # '(tert-butylperoxy)dimethylsilyl propanoate (PIN)' and the alternative
         # 'acetyldimethylsilyl' cite a multiplied later group of a silyl bare; the rule text is followed.
         ("C[Si](C)(C)O", "Si", "hydroxydi(methyl)silyl"),
         ("C[GeH3]", "Ge", "germyl"),

@@ -44,9 +44,9 @@ DERIVED = [
      "(1^7S)-1^5,1^6,1^7,1^8-tetrahydro-2,4,6-trioxa-1(2)-naphthalena-3,5(1,4),7(1)-tribenzenaheptaphan-1^7-ol"),
     ("O(c1ccc2OCOc2c1)" + TERMINAL_RINGS,
      "1^2H-2,4,6-trioxa-1(5)-[1,3]benzodioxola-3,5(1,4),7(1)-tribenzenaheptaphane"),
-    #: 9H-fluorene is a mancude ring system, so the macrocycle is a cyclophane
+    # 9H-fluorene is a mancude ring system, so the macrocycle is a cyclophane
     ("C1CCCCCCCCCc2ccc3c(c2)Cc2cc1ccc2-3", "1^9H-1(2,7)-fluorenacycloundecaphane"),
-    #: the amplificant is numbered by the rules of its parent name first, so the indicated hydrogen
+    # the amplificant is numbered by the rules of its parent name first, so the indicated hydrogen
     # takes locant 1 (1-methyl-1H-pyrazole) and the attachment locants are 5 and 4, not 3 and 4 of 2H
     ("c1ccc(Oc2ccc(Oc3cnn(C)c3Oc3ccccc3)cc2)cc1",
      "3^1-methyl-3^1H-2,4,6-trioxa-3(5,4)-pyrazola-1,7(1),5(1,4)-tribenzenaheptaphane"),
@@ -78,7 +78,7 @@ def test_derived_hydro_names(smiles, name):
 
 
 def test_the_hydro_prefixes_and_the_ene_are_compared_by_their_primary_locants_first():
-    #: the numbering with the 'ene' at 2 and hydro prefixes 1^1,1^4,1^5,1^6, not the one with 1^1,1^2,1^3,1^4 and the
+    # the numbering with the 'ene' at 2 and hydro prefixes 1^1,1^4,1^5,1^6, not the one with 1^1,1^2,1^3,1^4 and the
     # 'ene' at 11, whose superscripts are lower
     assert _name(PYRIDINE_ROW) == PYRIDINE_NAME
 
@@ -159,7 +159,7 @@ def test_the_names_with_hydro_and_indicated_hydrogen_are_the_default_tier_names(
 
 
 def test_the_indicated_hydrogen_is_numbered_before_the_attachment_locants():
-    #: "Numbering of an amplificant is determined primarily by the numbering rules that apply to the
+    # "Numbering of an amplificant is determined primarily by the numbering rules that apply to the
     # parent name"; gives the indicated hydrogen the lowest locants. 2H-pyran, not 6H-pyran, although
     # the numbering of 6H has the lower attachment locant (2) for an attachment at the carbon next to the oxygen
     from orthonym.rules.phane_pin.amplificants import indicated_numberings
@@ -177,7 +177,7 @@ def test_a_ring_without_indicated_hydrogen_keeps_every_numbering():
 
 
 def test_a_ring_double_bond_of_a_hydro_amplificant_in_a_large_cyclophane_needs_a_descriptor():
-    #: "When more than seven nodes are present, all descriptors must be cited"; the example cites
+    # "When more than seven nodes are present, all descriptors must be cited"; the example cites
     # '1^2Z' and gives the name without it as the other form. Twelve nodes here, one non-aromatic ring double bond
     from orthonym.validation.spelling.checks_phane import cyclophane_descriptor_check
     from orthonym.validation.spelling.cyclophane import large_cyclophane_ring_double_bonds
@@ -190,8 +190,8 @@ def test_a_ring_double_bond_of_a_hydro_amplificant_in_a_large_cyclophane_needs_a
 
 
 @pytest.mark.parametrize("smiles", [
-    substituted("indicated_hydrogen")[0][2],      #, 4H-pyran, six nodes: up to seven nodes no descriptor is necessary
-    substituted("hydro")[0][2],                   #, a linear phane: no larger ring
+    substituted("indicated_hydrogen")[0][2],      # 4H-pyran, six nodes: up to seven nodes no descriptor is necessary
+    substituted("hydro")[0][2],                   # a linear phane: no larger ring
     "C1/C=C/c2cccc(c2)CCCc2cccc(c2)C1",           # nine nodes, benzene rings: the Kekule bonds of a mancude ring are cited by no name
 ], ids=["six_nodes", "linear", "mancude"])
 def test_no_descriptor_is_needed_for_the_other_structures(smiles):

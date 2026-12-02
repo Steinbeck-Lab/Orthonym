@@ -10,7 +10,7 @@ So `1-oxamethyl` denotes `-OH`. Emitting it for `=O` loses the double bond *and*
 carbon, turning a ketone into an alcohol.
 
 `rules/terminal_fragment.py` names every branch by recursing `_terminal_fragment_name`
-(`:381`), so a lone `=O` came back as a one-atom oxa-replacement chain. Measured, the
+, so a lone `=O` came back as a one-atom oxa-replacement chain. Measured, the
 construction is wrong wherever it appears and right nowhere:
 
     -CH2C(=O)CH2CH3  -> 2-(1-oxamethyl)butyl              WRONG
@@ -25,7 +25,7 @@ could easily perturb the backbone decomposition that produces them.
 
 The vocabulary is reused, not re-tabled: `substituent_enumerator._descriptive_fallback`
 already maps a single heteroatom to its standard prefix and already distinguishes `oxo`
-from `hydroxy` by hydrogen count (`:2101`, `'hydroxy' if total_hs >= 1 else 'oxo'`), which
+from `hydroxy` by hydrogen count (`'hydroxy' if total_hs >= 1 else 'oxo'`), which
 is exactly the discrimination needed here. Same shape as the `carboxy` fix in,
 which reused `ring_assemblies._is_carboxyl_substituent`.
 """

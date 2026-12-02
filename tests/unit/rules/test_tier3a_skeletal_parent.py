@@ -236,7 +236,7 @@ class TestConstitutionConservation:
         # Compound (hetero-bearing) ring branches now named exactly via the
         # recursive fragment namer instead of being dropped.
         # Wave2 T5a: the multiplicative alcohol-arm PIN now claims this row
-        #; the substitutive form remains the conservation
+        # the substitutive form remains the conservation
         # fallback when the multiplicative path declines.
         ("OCc1cc(CO)cc(CO)c1", "(benzene-1,3,5-triyl)trimethanol"),
         # ⚠ PRE-EXISTING DEFECT, marked so rather than silently red. We emit

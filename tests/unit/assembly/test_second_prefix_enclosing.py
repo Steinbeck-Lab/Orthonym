@@ -87,7 +87,7 @@ def test_the_substituent_of_an_omuralide_type_ring_cites_the_second_prefix_in_pa
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    #: methanone, methanol: the second prefix is enclosed, the first with its
+    # methanone, methanol: the second prefix is enclosed, the first with its
     # locant stays as it is
     ("O=C(c1ccccc1)c1ccc(Cl)cc1", "(4-chlorophenyl)(phenyl)methanone"),
     ("OC(c1ccccc1)c1ccc(Cl)cc1", "(4-chlorophenyl)(phenyl)methanol"),

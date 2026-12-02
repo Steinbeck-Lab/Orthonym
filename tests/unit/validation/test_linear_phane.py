@@ -195,7 +195,7 @@ def test_the_phane_must_carry_the_principal_characteristic_group():
     assert (v.principal_class, v.expressed, v.occurrences, v.as_prefix) == ("acid", 1, 1, False)
     # a CH2-COOH arm: the acid's own parent (acetic acid) carries it, the phane cannot; the
     # chain stays whole in acetic acid's substituent, which the PIN may cite as a linear phane
-    # prefix (): the verdict stands as a prefix (fail closed, ruling on F2)
+    # prefix: the verdict stands as a prefix (fail closed, ruling on F2)
     v = _verdict("OC(=O)Cc1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1")
     assert (v.ring_systems, v.nodes, v.principal_class, v.expressed, v.as_prefix) == \
         (4, 7, "acid", 0, True)
@@ -283,7 +283,7 @@ def test_a_winning_parent_holds_the_nitrogen_of_the_amine_it_cites():
 def test_a_carbonyl_with_two_heteroatom_neighbours_is_no_pseudoketone():
     # a urea with an acyclic nitrogen is "an amide of carbonic acid" (
     # Table 4.1 class 11): 'piperidine-1-carboxamide (PIN)', not a pseudoketone
-    # (: no acyclic N on the carbonyl of a pseudoketone;, an
+    # (: no acyclic N on the carbonyl of a pseudoketone; an
     # acyl group on a ring N). Its C=O is a chain node here, so the phane cites no amide.
     spellings = ("O=C(Nc1ccc(Oc2ccc(Oc3ccccc3)cc2)cc1)N1CCC(c2ccccc2)CC1",
                  "c1ccc(C2CCN(C(=O)Nc3ccc(Oc4ccc(Oc5ccccc5)cc4)cc3)CC2)cc1")
@@ -299,7 +299,7 @@ def test_a_carbonyl_with_two_heteroatom_neighbours_is_no_pseudoketone():
 
 def test_a_carbonyl_between_two_ring_nitrogens_is_a_pseudoketone():
     # no acyclic nitrogen is left for an amide: pseudoketones have a carbonyl
-    # joined to two heteroatoms none of which is an acyclic N;
+    # joined to two heteroatoms none of which is an acyclic N
     # hidden amides; 'di(1H-imidazol-1-yl)methanethione (PIN)'. The C=O is a
     # skeletal '-one' of the phane, as of the methanone parent: a tie, the phane
     spellings = ("O=C(N1CCC(c2ccc(Oc3ccccc3)cc2)CC1)N1CCC(c2ccccc2)CC1",
@@ -400,7 +400,7 @@ def test_a_pendant_thione_or_selone_is_a_ketone_its_own_chain_cites(group):
     # using the following suffixes" (Table 4.1 class 16); the carbon is no skeletal atom of the
     # phane, so the ethanone, ethanethione or ethaneselone parent cites it, as
     # for the C=O (decision 1, R3.2); the chain stays whole in that parent's substituent, a
-    # linear phane prefix of the PIN (): a prefix verdict (ruling on F2)
+    # linear phane prefix of the PIN: a prefix verdict (ruling on F2)
     v = _verdict(ON_A_CHAIN_RING.format(group))
     assert (v.principal_class, v.expressed, v.occurrences, v.as_prefix) == ("ketone", 0, 1, True)
 

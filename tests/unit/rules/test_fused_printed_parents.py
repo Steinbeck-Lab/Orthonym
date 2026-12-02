@@ -59,7 +59,7 @@ def test_the_fragment_cites_its_prefix_on_the_numbering_of_the_printed_parent():
 
 
 def test_a_ring_ketone_of_the_printed_parent_takes_the_suffix_and_the_indicated_hydrogen():
-    #: a ketone of a mancude parent with indicated hydrogen is named by direct substitution of
+    # a ketone of a mancude parent with indicated hydrogen is named by direct substitution of
     # its >CH2: '2H-1,3-benzodioxol-2-one'
     mol = Chem.MolFromSmiles("O=C1Oc2ccccc2O1")
     ring = {a.GetIdx() for a in mol.GetAtoms() if a.IsInRing()}

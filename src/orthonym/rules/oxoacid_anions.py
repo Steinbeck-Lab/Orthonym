@@ -69,7 +69,7 @@ def _acid_names():
 
 
 def _anion_word(acid: str) -> Optional[str]:
-    """'arsorous acid' -> 'arsorite', 'diphosphonic acid' -> 'diphosphonate'; the stems 'sulfur' and
+    """ 'arsorous acid' -> 'arsorite', 'diphosphonic acid' -> 'diphosphonate'; the stems 'sulfur' and
     'phosphor' shorten to 'sulf' and 'phosph' ('sulfuric acid' -> 'sulfate', 'phosphorous acid' -> 'phosphite',
     'diphosphoric acid' -> 'diphosphate')."""
     stem = acid[:-len(" acid")]

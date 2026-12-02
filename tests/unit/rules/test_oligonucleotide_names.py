@@ -42,7 +42,7 @@ _NAMED = [
     (oligo([("d", "T"), ("d", "T")]), "thymidylyl-(3'→5')-thymidine"),         # thymidine states the 2'-deoxy itself
     (oligo([("r", "A")] * 3), "adenylyl-(3'→5')-adenylyl-(3'→5')-adenosine"),
     (oligo([("r", "C"), ("r", "G")]), "cytidylyl-(3'→5')-guanosine"),
-    #: inosinylyl is the exception; xanthylyl follows xanthylic acid
+    # inosinylyl is the exception; xanthylyl follows xanthylic acid
     (oligo([("r", "I"), ("r", "X")]), "inosinylyl-(3'→5')-xanthosine"),
     (oligo([("r", "X"), ("r", "I"), ("d", "T")]), "xanthylyl-(3'→5')-inosinylyl-(3'→5')-thymidine"),
     (oligo([("d", "I"), ("d", "I")]), "2'-deoxyinosinylyl-(3'→5')-2'-deoxyinosine"),

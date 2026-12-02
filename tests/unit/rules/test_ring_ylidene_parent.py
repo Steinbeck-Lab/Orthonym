@@ -38,7 +38,7 @@ pytestmark = pytest.mark.opsin_gate
 
 # Ring B (single-bonded to the carrier) is senior to ring A (double-bonded): B is the parent.
 SENIOR_SINGLE_BONDED_RING = [
-    #: benzene > cyclohexane (multiple bonds)
+    # benzene > cyclohexane (multiple bonds)
     ("C(=C1CCCCC1)c1ccccc1", "(cyclohexylidenemethyl)benzene"),
     ("C(=C1CCCC1)c1ccccc1", "(cyclopentylidenemethyl)benzene"),
     ("C(=C1CC1)c1ccccc1", "(cyclopropylidenemethyl)benzene"),

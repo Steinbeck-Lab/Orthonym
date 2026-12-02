@@ -51,7 +51,7 @@ RECLAIM_CASES = [
      # was '...triphenylboranuide'. change-asserted-value: primary source the Blue Book ("The
      # second and further substituents are each enclosed with parentheses even for simple substituents ... the
      # multiplicative prefixes are not included in the parentheses"), 'tert-butyldi(methyl)phosphane (PIN)'
-     #, 'ethyldi(methyl)phosphane (PIN)'; independent check: the test reads the name back with
+     # 'ethyldi(methyl)phosphane (PIN)'; independent check: the test reads the name back with
      # OPSIN (below), which the cited rule does not affect; mutation: HEAD spells 'triphenyl', so the new
      # value fails at HEAD.
      # was '(1Z,3Z,6Z)-(cycloocta-...)...boranuide': the parent boranuide has no locant 1, 3 or 6, so the front

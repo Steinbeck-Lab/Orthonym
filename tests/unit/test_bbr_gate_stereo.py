@@ -3,7 +3,7 @@
 internal notes ///. The OPSIN-parse validity gate currently
 suppresses IUPAC-correct stereo names that OPSIN's generation-side grammar
 cannot parse — a correctness inversion (audit Dim-08 §C). The verbatim Blue Book
-PIN ``(1s,4s)-cyclohexane-1,4-diol`` (lines 48111-48113) is produced correctly by
+PIN ``(1s,4s)-cyclohexane-1,4-diol`` (the Blue Book) is produced correctly by
 the formatter but the gate turns it into ``unknown`` (GATE_SUPPRESSED).
 
 This RED tripwire is the executable form of the gold row. It is
@@ -75,7 +75,7 @@ def gate_enabled_real_policy(monkeypatch):
 
 @pytest.mark.unit
 def test_cyclohexanediol_not_gate_suppressed(gate_enabled_real_policy):
-    #: the raw name is already correct; with the gate ENABLED and OPSIN
+    # the raw name is already correct; with the gate ENABLED and OPSIN
     # rejecting the stereo block but PARSING the stereo-stripped form, Plan 04's
     # where-it-fails logic ships the full name. FIXED — permanent green tripwire.
     # The gate's output is the strict path's name; with switched off by this

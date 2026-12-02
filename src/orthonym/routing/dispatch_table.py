@@ -24,18 +24,18 @@ Architecture (158-internal notes):
   module-import time.
 
 Anti-pattern hygiene (internal notes-CFR.md AP-block):
--: silent fallthrough -> GENERAL @ priority 99999 with ``lambda *_: True``.
--: invent-as-you-go entries -> the audit is the locked spec; every entry
+- silent fallthrough -> GENERAL @ priority 99999 with ``lambda *_: True``.
+- invent-as-you-go entries -> the audit is the locked spec; every entry
   here traces 1:1 to a row.
--: predicate body > 3 lines -> all bodies stay 1-3 lines.
--: handler logic in shim -> all handler shims are 1-line wrappers (the
+- predicate body > 3 lines -> all bodies stay 1-3 lines.
+- handler logic in shim -> all handler shims are 1-line wrappers (the
   ANION_SMALL / POLY_ANION / MULTI_COMPONENT_NEUTRAL shims preserve the
   byte-identical neutralize-recurse + try/except logic verbatim per the audit + RESEARCH § "Code Examples").
--: predicate side effects -> ``side_effect_inventory`` MUST be ``()``
+- predicate side effects -> ``side_effect_inventory`` MUST be ``()``
   for every entry (hard invariant).
--: padding with inner ``_classify`` classes -> Path-(b) reconciliation
+- padding with inner ``_classify`` classes -> Path-(b) reconciliation
   per RESEARCH; inner classes are a phase / territory.
--: predicate that mutates ``mol`` / ``MolecularFeatures`` / global state
+- predicate that mutates ``mol`` / ``MolecularFeatures`` / global state
   -> the integrity test ``test_side_effect_inventory_is_empty`` (Plan-03)
   parametrizes over ``list(StoutClass)`` and asserts ``()`` for every entry.
 
@@ -183,7 +183,7 @@ class ClassDispatchEntry:
     """
 
     class_id: StoutClass
-    priority: int                                                  #: spaced in 100s for insertability
+    priority: int                                                  # spaced in 100s for insertability
     tier: int                                                      # 1 = pre-perception (mol-only); 2 = post-perception
     predicate: Callable[..., bool]
     handler: Callable[..., Optional[str]]                          # may return None to signal cascade-continuation
@@ -1763,7 +1763,7 @@ def _handle_peptide(mol, smiles, canonical_smiles, features=None, *,
 
     Chapter identifies NO preferred IUPAC names (the Blue Book:
     "Preferred IUPAC names (PINs) for the natural products in Chapter are
-    not identified"), and 's exhaustive PIN functional-parent lists exclude
+    not identified"), and the rule's exhaustive PIN functional-parent lists exclude
     every amino acid -- so the retained acyl-prefix peptide name (glycylglycine)
     and retained amino-acid parents are NON-PIN. PREFER the general substitutive
     amido PIN by re-naming with the PEPTIDE class excluded (which routes the
@@ -2858,7 +2858,7 @@ _register_dispatch(
 # --- W3-P14: PNICTOGEN_CARBOXYLIC_ACID at priority 47.65 (after ---
 # HOMONUCLEAR_PNICTOGEN_CHAIN@47.6, before FREE_HOMONUCLEAR_G14_HYDRIDE@47.7).
 # An added-carbon -carboxylic acid on a Group-15 P/As/Sb parent hydride
-#: H2P-COOH -> phosphanecarboxylic acid. Runs AHEAD of the generic
+# H2P-COOH -> phosphanecarboxylic acid. Runs AHEAD of the generic
 # acid namer (GENERAL), which otherwise picks the carboxyl C as parent and
 # emits the non-PIN '1-phosphanylmethanoic acid'. Graph classifier, fail-closed
 # (a P=O phosphonic/phosphinic acid keeps its retained acid); cascade-continuation

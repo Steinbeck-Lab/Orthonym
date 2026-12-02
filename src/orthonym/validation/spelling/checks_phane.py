@@ -25,7 +25,7 @@ for cyclic phane systems are not fulfilled, names of fused ring systems, bridged
 von Baeyer systems are preferred IUPAC names": when the conditions are met, a fused, bridged fused, von Baeyer
 or spiro name is not the PIN. The structure test is :mod:`.cyclophane`; it judges only where the book prints a
 phane PIN, and abstains elsewhere. The same holds where a parent hydride with a senior atom ("The senior parent
-structure, whether cyclic or acyclic, has the senior atom ...",) outranks the
+structure, whether cyclic or acyclic, has the senior atom ...") outranks the
 phane: ``trimethyl[...heptaphan-7^4-yl]silane (PIN) (Si is senior to O)``. The third check
 withdraws the label from a cyclophane name of more than seven nodes that cites no descriptor of an amplificant ring double
 bond, as the book's PIN does. No naming code, no OPSIN.
@@ -56,7 +56,7 @@ def linear_phane_pin_check(mol: Chem.Mol, name: str) -> Optional[SpellingFailure
     if verdict is None:
         return None
     if verdict.criterion == "P-51.3.1":
-        #: two identical parents hold every principal group, so the PIN is the multiplicative name with
+        # two identical parents hold every principal group, so the PIN is the multiplicative name with
         # the phane as its central group ('3,3'-[...phane-1^4,7^4-diyl]dipropanoic acid'); a name that cites the phane in a
         # prefix, or a substitutive name, is not the PIN
         if _PHANE_DIYL.search(name):

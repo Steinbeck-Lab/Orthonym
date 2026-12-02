@@ -71,7 +71,7 @@ class TestBackstopLogOnly:
         assert result == name
 
     def test_chain_without_map_log_only(self):
-        #: backstop stays detect-only where NO proven map exists.
+        # backstop stays detect-only where NO proven map exists.
         mol = _mol_with_cip("CC[C@H](C)O")
         result = _final_stereo_check(mol, "butan-2-ol", handler="chain",
                                      atom_to_locant=None)

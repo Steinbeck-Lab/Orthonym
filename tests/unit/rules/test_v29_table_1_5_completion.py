@@ -11,20 +11,20 @@ The trap this suite locks: THREE orders, THREE different element sets
 =============  ============================================  ========  ==========
 rule           governs                                       elements  citation
 =============  ============================================  ========  ==========
-general / chains, "naming and numbering" **25** [BBv2:6446]
-citation order INSIDE a von Baeyer name **22** [BBv2:9765]
-numbering seniority when there IS a choice **18** [BBv2:9789]
+general / chains, "naming and numbering" **25** (the Blue Book)
+citation order INSIDE a von Baeyer name **22** (the Blue Book)
+numbering seniority when there IS a choice **18** (the Blue Book)
 =============  ============================================  ========  ==========
 
 Emitting a replacement prefix needs BOTH a citation position and a numbering rank,
-so the emittable set is the intersection: 's eighteen. Reading a
+so the emittable set is the intersection: the rule's eighteen. Reading a
 position for an element never ranks would be inventing a rule,
 which is why ``At``/``Po``/``C`` fail closed despite having Table 1.5 morphemes.
 
 What actually changed, and what it deliberately did not
 ----------------------------------------------------------
 * **+4 emittable**: Al ``alumina``, Ga ``galla``, In ``inda``, Tl ``thalla`` --
-  the four elements [BBv2:8218] ADDED in the same sentence that deleted
+  the four elements (the Blue Book) ADDED in the same sentence that deleted
   mercury. Both and rank all four, and their standard bonding
   number is 3, the same as boron's, which already worked. No lambda is involved.
 * **7 refused, with a reason each**: At/Po/C (ranked by neither von Baeyer rule)
@@ -42,12 +42,12 @@ What actually changed, and what it deliberately did not
 * **Zn/Cd/Hg unchanged**: in NO replacement table, so still off Table 1.5 itself.
 * **The Table 1.5 / Table 2.4 divergence is now LIVE**, not latent: both tables
   carry Al and In, and they disagree on purpose (``aluma`` "(not alumina)"
-  [BBv2:8245], ``indiga`` "(not inda)", footnote "Compare with Table 1.5"
-  [BBv2:8250]). A prefix is a function of *(element, nomenclature context)*.
+  (the Blue Book)``indiga`` "(not inda)", footnote "Compare with Table 1.5"
+  (the Blue Book)). A prefix is a function of *(element, nomenclature context)*.
 * The ACYCLIC chain table (``rules/skeletal_replacement.REPLACEMENT_TERMS``) was
   deliberately NOT extended: whether replacement or the substitutive parent
   hydride (``alumane``/``gallane``/``indigane``/``thallane``, Table 2.1
-  [BBv2:7924-7930]) is the PIN for a Group-13 atom in a CHAIN is a
+  (the Blue Book)) is the PIN for a Group-13 atom in a CHAIN is a
   selection question did not answer, so that path still fails closed.
 """
 from __future__ import annotations
@@ -68,8 +68,8 @@ from orthonym.rules.ring_replacement import (
 
 # ---------------------------------------------------------------------------
 # Independently transcribed expectations. These are NOT imported from the code
-# under test: they are re-read from [BBv2:6436-6443] (the 5x5 grid, whose column
-# headers are the standard bonding numbers), [BBv2:9765] and [BBv2:9789]. A test
+# under test: they are re-read from (the Blue Book) (the 5x5 grid, whose column
+# headers are the standard bonding numbers), (the Blue Book) and (the Blue Book). A test
 # that reads its expectation from the implementation cannot catch a wrong row.
 # ---------------------------------------------------------------------------
 BB_TABLE_1_5 = {
@@ -85,12 +85,12 @@ BB_TABLE_1_5 = {
     'Po': ('polona', 2), 'At': ('astata', 1),
 }
 
-# [BBv2:9765] verbatim.
+# (the Blue Book) verbatim.
 BB_P_23_3_1 = (
     'F', 'Cl', 'Br', 'I', 'O', 'S', 'Se', 'Te', 'N', 'P', 'As', 'Sb', 'Bi',
     'Si', 'Ge', 'Sn', 'Pb', 'B', 'Al', 'Ga', 'In', 'Tl',
 )
-# [BBv2:9789] verbatim.
+# (the Blue Book) verbatim.
 BB_P_23_3_2_2 = (
     'O', 'S', 'Se', 'Te', 'N', 'P', 'As', 'Sb', 'Bi',
     'Si', 'Ge', 'Sn', 'Pb', 'B', 'Al', 'Ga', 'In', 'Tl',
@@ -137,7 +137,7 @@ def test_table_1_5_has_all_twenty_five_rows():
 @pytest.mark.unit
 @pytest.mark.parametrize('symbol', sorted(BB_TABLE_1_5))
 def test_table_1_5_row_matches_the_book(symbol):
-    """Prefix AND standard bonding number, per row, against [BBv2:6436-6443]."""
+    """Prefix AND standard bonding number, per row, against (the Blue Book)."""
     assert TABLE_1_5[symbol] == BB_TABLE_1_5[symbol]
 
 
@@ -258,7 +258,7 @@ def test_inadmissible_rows_are_not_emittable(symbol):
 
 @pytest.mark.unit
 def test_carba_is_ruled_out_by_the_book_not_just_by_the_orders():
-    """[BBv2:7915]: "The name 'carbane' ... is not recommended.\"
+    """(the Blue Book): "The name 'carbane' ... is not recommended.\"
 
     Recorded separately because ``C`` is the one inadmissible row with a SECOND,
     independent Blue Book reason -- so a future session that finds a carbon
@@ -306,7 +306,7 @@ def test_elements_in_no_replacement_table_are_not_even_in_table_1_5(symbol):
 # ---------------------------------------------------------------------------
 @pytest.mark.unit
 def test_hw_table_covers_exactly_the_p_23_3_1_element_set():
-    """Table 2.4's 22 rows are the same 22 elements ranks [BBv2:8236].
+    """Table 2.4's 22 rows are the same 22 elements ranks (the Blue Book).
 
     A cross-check on both transcriptions at once: two independently printed Blue
     Book tables agreeing element-for-element is strong evidence neither was
@@ -321,7 +321,7 @@ def test_hw_table_covers_exactly_the_p_23_3_1_element_set():
     ('In', 'indiga', 'inda'),
 ])
 def test_the_two_tables_diverge_where_the_book_says_they_do(symbol, hw, table_1_5):
-    """[BBv2:8245] prints ``aluma`` with an explicit "(not alumina)".
+    """(the Blue Book) prints ``aluma`` with an explicit "(not alumina)".
 
     This is the test that must NOT be "cleaned up" by pointing one table at the
     other. The prefix is keyed on (element, context).
@@ -547,7 +547,7 @@ def test_added_elements_name_end_to_end(smiles, expected, namer):
 ])
 def test_sole_heteroatom_locant_is_omitted_in_a_saturated_macrocycle(
         element, expected):
-    """[BBv2:8494]: the sole heteroatom's '1' is OMITTED.
+    """(the Blue Book): the sole heteroatom's '1' is OMITTED.
 
     Asserted on the ring>10 builder directly, because the defect this locks was
     invisible end to end: ``_build_replacement_name`` emitted ``1-<prefix>`` for
@@ -599,7 +599,7 @@ def test_unsaturated_macrocycle_keeps_the_sole_heteroatom_locant():
     """The omission is scoped to the SATURATED case, per the book's own PINs.
 
     ``1-oxacycloundeca-2,4,6,8,10-pentaene`` (PIN) and
-    ``1-azacyclotetradeca-1,3,5,7,9,11,13-heptaene`` (PIN) [BBv2:8488-8490] both
+    ``1-azacyclotetradeca-1,3,5,7,9,11,13-heptaene`` (PIN) (the Blue Book) both
     RETAIN the '1'. A broader fix that dropped it there would contradict them.
     """
     from orthonym.rules.heterocycles import _build_replacement_name

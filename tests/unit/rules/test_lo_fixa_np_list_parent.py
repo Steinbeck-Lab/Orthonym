@@ -21,7 +21,7 @@ not the PIN in ``default_tier_non_pin_rows.json``):
 
 * '2H-1-benzopyran-3(4H)-one' (and its 6-bromo derivative): 'Added indicated hydrogen',
   sentence "This method is preferred over the use of nondetachable hydro prefixes for
-  preferred IUPAC names.";, "the use of nondetachable hydro prefixes is not used in
+  preferred IUPAC names."; "the use of nondetachable hydro prefixes is not used in
   preferred IUPAC names", example '1,4-dihydronaphthalen-1-one / naphthalen-1(4H)-one (PIN)'. The
   indicated hydrogen cannot sit on the ketone atom (3H-1-benzopyran is not a permissible mancude structure,
   checked below without any code of the engine; the book's wording), so ->

@@ -160,7 +160,7 @@ _RT_NAMES = {name: smi for smi, name, _ in ACCEPT_CASES}
 # for the fully unsaturated compounds; they are the preferred IUPAC names. Preferred
 # IUPAC names for the partially saturated and fully saturated compounds are formed by using
 # 'hydro' prefixes." (the Blue Book), and "Polycyclic mancude compounds"
-#: "Total hydrogenation is indicated by the appropriate multiplicative prefixes
+# "Total hydrogenation is indicated by the appropriate multiplicative prefixes
 # indicating the total number of hydrogen atoms attached, but locants are omitted",
 # on the retained quinolizine (Table 2.8 (15); "the PIN is 4H-quinolizine"). The
 # builder's name for the saturated parent is verified (OPSIN reads it back to C1CCN2CCCCC2C1)
@@ -377,7 +377,7 @@ def test_preference_fails_closed_when_jar_absent(monkeypatch):
                      allow_aromatic_general=True,
                      general_fallback_unverified=True)
     got = comp._try_general_engine_recovery(canon)
-    #: jar absent -> the P6 retained-preference swap is skipped (it needs the
+    # jar absent -> the P6 retained-preference swap is skipped (it needs the
     # oracle), so the fabricated preference never overrides the engine's own
     # candidate, which is now the retained ``expected`` name.
     assert got == expected, (
@@ -464,7 +464,7 @@ def test_control_cases_unchanged_under_pin_and_complete(smiles, expected,
 
 
 # --------------------------------------------------------------------------
-#: the names P6 prefers round-trip to the input structure.
+# the names P6 prefers round-trip to the input structure.
 # --------------------------------------------------------------------------
 @pytest.mark.parametrize("smiles,name", sorted(
     ((smi, name) for smi, name, _ in ACCEPT_CASES)))

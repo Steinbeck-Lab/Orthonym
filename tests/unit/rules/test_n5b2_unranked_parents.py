@@ -84,7 +84,7 @@ def test_the_guanidine_beside_a_senior_group_is_cited_as_carbamimidoylamino():
     non-PIN fragment, so the default tier declined). A substituted amino group is spelled by the
     enumerator's namer now (``polycyclics.exocyclic_substituent_name``):
     (the Blue Book) "In the presence of a characteristic group having seniority over guanidine (see
-    item 11 in), the following prefixes are used", ':34268 carbamimidoylamino (preferred prefix)'."""
+    item 11 in), the following prefixes are used", 'carbamimidoylamino (preferred prefix)'."""
     smiles = "OC(=O)c1ccc2c(c1)CCC2NC(N)=N"
     got = build_fused(Chem.MolFromSmiles(smiles))
     name = "1-(carbamimidoylamino)-2,3-dihydro-1H-indene-5-carboxylic acid"

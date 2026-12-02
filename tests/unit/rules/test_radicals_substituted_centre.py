@@ -109,7 +109,7 @@ def test_a_ligand_that_states_a_descriptor_is_named_but_not_labelled_a_pin(smile
 
 @pytest.mark.opsin_gate
 def test_the_trisilanyl_pin_is_kept():
-    """'trisilan-2-yl (preselected prefix)': the mononuclear construction would say 'disilylsilyl'.
+    """ 'trisilan-2-yl (preselected prefix)': the mononuclear construction would say 'disilylsilyl'.
     Changed asserted label (2026-11-02, user decision "decide what the Blue Book says"; was pin_verified): a
     carbon-free name is a preselected name, no PIN (``pin_tiers.CARBON_FREE_RULE``)."""
     assert_preselected_at_both_tiers("[SiH3][SiH]([SiH3])", "trisilan-2-yl")

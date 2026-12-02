@@ -4,7 +4,7 @@ Citation of locants (the Blue Book): "In preferred IUPAC names, if any locants a
 essential for defining the structure of the parent structure or of a unit of structure as defined
 by its appropriate enclosing marks, then all locants must be cited for the parent structure or
 that structural unit." A cationic or anionic suffix is cited at the position of its charge
-(); the licences that leave the locant
+; the licences that leave the locant
 out are and the specific methods of.
 """
 from rdkit import Chem

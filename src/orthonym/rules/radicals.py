@@ -490,7 +490,7 @@ def _radical_name_round_trips(mol, name: str) -> bool:
     """``-r`` (allowRadicals) OPSIN round-trip check for a radical-name
     CANDIDATE against ``mol``'s own structure. Two uses in this module: (a)
     belt-and-suspenders over the shape guards above (never trust a retained or
-    contracted candidate on shape alone); (b) the tie-break between 's
+    contracted candidate on shape alone); (b) the tie-break between the rule's
     two composition methods in ``_compose_oxyl_name`` below.
 
     True only when OPSIN parses the name to the input's full InChIKey AND to the
@@ -789,8 +789,8 @@ def _is_acyl_atom(mol, idx: int, exclude: int = -1) -> bool:
 
 def _name_acyl_radical_from_acid(mol, idx: int) -> str:
     """ "Acyl radicals": named from the acid (hexanoyl, benzoyl,
-    dimethylphosphinoyl, ethanethioyl, butanimidoyl -- the Blue Book-
-    40612). A monovalent radical on an atom with a double bond to a chalcogen or
+    dimethylphosphinoyl, ethanethioyl, butanimidoyl -- the
+    Blue Book). A monovalent radical on an atom with a double bond to a chalcogen or
     N; the name is kept only if it passes the strict radical round trip."""
     atom = mol.GetAtomWithIdx(idx)
     if atom.GetNumRadicalElectrons() != 1 or atom.GetFormalCharge() or not _is_acyl_atom(mol, idx):
@@ -988,7 +988,7 @@ def _name_ring_carbene(mol, idx: int) -> str:
 # Contracted preferred prefixes that are NOT '<parent hydride>yl'.
 # "the preferred IUPAC name for a radical may not be the same as the preferred
 # prefix" (the Blue Book) -- e.g. (CH3)3C. is '2-methylpropan-2-yl (PIN)'
-#, not 'tert-butyl'. A radical whose placeholder prefix ends in one of
+# not 'tert-butyl'. A radical whose placeholder prefix ends in one of
 # these is left to the other producers; the phenyl/benzyl choice is open
 # question Q1 of the radical brief.
 _CONTRACTED_PREFIX_ENDINGS = (
@@ -1428,8 +1428,8 @@ def radical_ion_is_empty_orbital_cation(atom) -> bool:
 
 
 def _name_mononuclear_radical_ion(mol) -> str:
-    """ "Radical ions derived from parent hydrides" (the Blue Book-
-    43422): the ionic parent hydride's name + 'yl'/'ylidene', "with elision of
+    """ "Radical ions derived from parent hydrides" (the
+    Blue Book): the ionic parent hydride's name + 'yl'/'ylidene', "with elision of
     the final letter 'e'", substituents as prefixes: trimethylboranuidyl (PIN,
     ), (methoxycarbonyl)methanidylidene (PIN), methyliumyl (PIN,
     ), propyloxidaniumyl (PIN), acetylazanidyl (PIN).

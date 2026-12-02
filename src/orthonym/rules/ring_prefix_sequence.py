@@ -33,7 +33,7 @@ def ring_prefix_sequence(mol, groups: Dict[str, List[int]], atom_prefixes: Dict[
     def _is_complex_prefix(nm: str) -> bool:
         # simple v1-table prefixes are bare lowercase words; a branched/stereo
         # substituent name carries a locant, hyphen, or enclosing mark.
-        #: a COMPOUND substituent prefix (formed by
+        # a COMPOUND substituent prefix (formed by
         # substitution, e.g. the alkoxycarbonyl family methoxycarbonyl/
         # ethoxycarbonyl/phenoxycarbonyl) is enclosed even though it is a bare
         # lowercase word -> '2-(methoxycarbonyl)cyclohexyl', not '2-methoxy...'.

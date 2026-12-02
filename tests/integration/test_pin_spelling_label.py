@@ -192,7 +192,7 @@ def test_a_name_of_the_exact_match_list_is_not_read():
 
 @pytest.mark.usefixtures("np_producer_only")
 def test_a_name_of_the_exact_match_list_is_not_read_on_a_route_outside_p10(monkeypatch):
-    """'hopane' reaches the label site through the NATURAL_PRODUCT route, so the class
+    """ 'hopane' reaches the label site through the NATURAL_PRODUCT route, so the class
     skip alone keeps its label; with that skip turned off, the list-name clause must still keep
     the checks from reading a name of the exact-match list."""
     from orthonym.validation.spelling import route_scope

@@ -388,7 +388,7 @@ def _ring_kernel_ok(mol, ring: FrozenSet[int], fused: bool = False) -> bool:
         het = [a for a in atoms if a.GetAtomicNum() != 6]
         if any(a.GetTotalNumHs() for a in het):
             # the azole of one NH ('1H-pyrazole', '1H-imidazole', '1H-pyrrole'): its name states the indicated hydrogen
-            #, which the central group of a polyester's alcoholic component numbers (``fused``)
+            # which the central group of a polyester's alcoholic component numbers (``fused``)
             return (fused and n == 5 and len(het) <= 2
                     and all(a.GetAtomicNum() == 7 for a in het)
                     and sum(1 for a in het if a.GetTotalNumHs()) == 1)
@@ -1365,7 +1365,7 @@ def _chain_name(mol, comp: _Comp, fv: Dict[int, int], toward_parent: Optional[Se
             return _join_prefix_to_name(pre, word), False
         return word, False
     if any(o != 1.0 for o in orders):
-        # two double bonds outward: 'ethane-1,2-diylidene' (':5275' ethane-1,2-diylidenebis(azanylylideneoxy)); any mix of
+        # two double bonds outward: 'ethane-1,2-diylidene' (ethane-1,2-diylidenebis(azanylylideneoxy)); any mix of
         # a single and a double bond is 'ethan-1-yl-2-ylidene', which is not written here
         if comp.kind != "chain" or entries or list(orders) != [2.0, 2.0]:
             return None

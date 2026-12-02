@@ -18,7 +18,7 @@ from orthonym.rules.natural_products import (
 
 
 # ---------------------------------------------------------------------------
-#: prefix_parts pattern tests for _assemble_np_name
+# prefix_parts pattern tests for _assemble_np_name
 # ---------------------------------------------------------------------------
 
 class TestAssembleNpNamePrefixParts:
@@ -112,7 +112,7 @@ class TestAssembleNpNamePrefixParts:
 
 
 # ---------------------------------------------------------------------------
-#: Mixed ester format tests for _assemble_np_ester_name
+# Mixed ester format tests for _assemble_np_ester_name
 # ---------------------------------------------------------------------------
 
 class TestAssembleNpEsterName:

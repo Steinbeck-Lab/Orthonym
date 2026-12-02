@@ -20,7 +20,7 @@ pytestmark = pytest.mark.opsin_gate
     ("CC(C)(C)[Si](C)(C)OCc1ccccc1", "(benzyloxy)(tert-butyl)di(methyl)silane"),
     ("CCO[Si](C)(C)C", "ethoxytri(methyl)silane"),
     ("CCCCCO[Si](C)(C)C", "trimethyl(pentyloxy)silane"),          # was '(pentoxy)'
-    #: '2-methylpropoxy' is alphabetized at 'm', after 'methyl'
+    # '2-methylpropoxy' is alphabetized at 'm', after 'methyl'
     ("CC(C)CO[Si](C)(C)C", "trimethyl(2-methylpropoxy)silane"),
 ])
 def test_alkoxy_ligand_prefix_forms(smiles, pin):

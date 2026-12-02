@@ -269,7 +269,7 @@ class TestTerminalFGTypes:
             # PIN class program Task 12 (the Blue Book): the
             # S/Se/Te analogues of the imidic and hydrazonic acids, whose acid
             # carbon is likewise chain-terminal ('propanimidothioic acid (PIN)',
-            #; 'butanehydrazonoselenoic acid (PIN)').
+            # 'butanehydrazonoselenoic acid (PIN)').
             "imidothioic_acid", "imidoselenoic_acid", "imidotelluroic_acid",
             "hydrazonothioic_acid", "hydrazonoselenoic_acid",
             "hydrazonotelluroic_acid",
@@ -295,7 +295,7 @@ class TestTerminalFGTypes:
 # End-to-end: mononuclear (single-carbon 'methane') parent locant omission in
 # the polyfunctional path. / on a one-carbon parent
 # every position is trivially locant '1', so BOTH prefix and suffix locants are
-# omitted.  BB verbatim: 'chloromethanol' (Cl-CH2-OH, line 5110) — a methane
+# omitted. BB verbatim: 'chloromethanol' (Cl-CH2-OH, the Blue Book) — a methane
 # parent with a chloro prefix AND an -ol suffix, neither carrying a '1'.
 # ============================================================================
 

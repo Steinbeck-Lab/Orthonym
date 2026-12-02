@@ -417,7 +417,7 @@ NOT_PIN_ROWS_J = [("[H]/N=C/c1ccccc1", "(E)-phenylmethanimine"),
                   # moved from PIN_ROWS_J / CONTROL_ROWS_J (MLI 2026-11-29, changed asserted values): with an N locant
                   # cited, the carbon prefix takes its locant 1 --, no licence applies;
                   # 'N,1-bis(4-chlorophenyl)methanimine (PIN)', '1-methylphosphanimine (PIN)',
-                  # '(1E)-1-[...]-N-[...]methanimine (PIN)'; ':36580' (aci-nitro section) is a book slip. The
+                  # '(1E)-1-[...]-N-[...]methanimine (PIN)'; (aci-nitro section) is a book slip. The
                   # locanted names read back to these structures (OPSIN); a mutation test (label check off) fails these
                   # rows. 'N-cyclohexyl-1-phenylmethanimine' above already cites the 1.
                   ("CN=Cc1ccccc1", "N-methyl(phenyl)methanimine"),

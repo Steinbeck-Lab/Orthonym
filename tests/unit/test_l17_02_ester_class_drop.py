@@ -23,8 +23,8 @@ Fix round of the review of that change:
   SMILES are on it again; the wrong 'prop-2-enoic acid' name of an acid fragment came of ``polyfunctional_parts``
   keeping the ring's tertiary alcohol as a chain group ('3-hydroxyprop-2-enoic acid');
 * (I3) the probe rejects a name only when OPSIN was asked and does not read it as the molecule;
-* (I4) 'ethyl (2,3-dihydroxypropyl) butanedioate' is the PIN of an ester of one polyacid (the Blue Book:
-  31769), not the glyceride word '2,3-dihydroxypropyl 4-ethoxy-4-oxobutanoate' of the lipid assembler.
+* (I4) 'ethyl (2,3-dihydroxypropyl) butanedioate' is the PIN of an ester of one polyacid (the
+  Blue Book), not the glyceride word '2,3-dihydroxypropyl 4-ethoxy-4-oxobutanoate' of the lipid assembler.
 """
 import pytest
 from rdkit import Chem

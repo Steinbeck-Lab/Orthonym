@@ -22,7 +22,7 @@ Acyl groups built (central atom X, ligands L):
     P(=O)(L)(L')    L(L')phosphoryl          P(=S)(L)(L')    L(L')phosphorothioyl
 
 The nitrogen of a sulfamoyl group carries its substituents "in the normal way" (
-the Blue Book;, for carbamoyl): carbon groups,
+the Blue Book; for carbamoyl): carbon groups,
 a hydroxy or alkoxy group ('methoxy(methyl)sulfamoyl') or one ylidene group
 ('[(dimethylamino)methylidene]sulfamoyl'). A nitrogen that carries a second nitrogen is the
 hydrazide group, 'hydrazinesulfonyl' and 'hydrazinesulfinyl', with the

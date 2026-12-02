@@ -175,7 +175,7 @@ class TestPoolStateIsolationUnderRecursion:
         # 4-(3-methylhexyl)cyclohexanecarboxylate" did not parse and named a
         # 3-methylhexyl. The biphenylyl ester group is the ring assembly:
         # (the Blue Book), '(4'-cyano[1,1'-biphenyl]-4-yl)oxy ... (PIN)'
-        #; the phenyl-on-phenyl '4-[4-(2,5-dimethylheptyl)phenyl]phenyl'
+        # the phenyl-on-phenyl '4-[4-(2,5-dimethylheptyl)phenyl]phenyl'
         # shipped at pin_verified until the decorated biphenylyl producer (TRIAGE
         # g5 C14). OPSIN 2.9.0 full-InChIKey EXACT.
         expected = (

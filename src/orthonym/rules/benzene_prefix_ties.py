@@ -98,7 +98,7 @@ def _prefixes_by_citation(by_name: Dict[str, List[int]]) -> Tuple[Tuple[int, ...
     first: Dict[str, str] = {}
 
     # Ordered by the SHARED total order, not by the raw ``alpha_sort_key``
-    # string. 's preamble makes this a two-stage comparison --
+    # string. the rule's preamble makes this a two-stage comparison --
     # "Nonitalic Roman letters are considered first ... When all the Roman
     # letters are identical, the set of locants ... are compared" -- and a single
     # key string conflates the stages, because it still carries digits and,

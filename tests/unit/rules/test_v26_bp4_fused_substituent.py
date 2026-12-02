@@ -13,7 +13,7 @@ unnameable.
 Blue Book grounding (the Blue Book):
 - /(b): ring numbering fixed by heteroatoms (set, then element
   order O > S > Se > Te > N ...); substituents are NOT in that list.
-- / line 25503: when a choice remains, low locants to detachable
+- / the Blue Book: when a choice remains, low locants to detachable
   prefixes, then alphanumerical — the symmetric-parent tie-break.
 
 These assert the NAME contract directly (via ``_try_algorithmic_fusion_name``)

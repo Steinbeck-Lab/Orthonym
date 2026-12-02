@@ -518,7 +518,7 @@ class TestNoRegressionExistingNP:
             "2,3-dihydro-4H-1-benzopyran-4-one"
 
     def test_chromone(self):
-        #: chromone de-headlined to the PIN (1-benzopyran is the PIN ring
+        # chromone de-headlined to the PIN (1-benzopyran is the PIN ring
         # parent per ketone = substitution of the 4H >CH2).
         assert name_compound("O=c1ccoc2ccccc12") == "4H-1-benzopyran-4-one"
 

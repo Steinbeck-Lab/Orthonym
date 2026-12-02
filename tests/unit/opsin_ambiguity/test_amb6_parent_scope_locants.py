@@ -266,7 +266,7 @@ def test_pseudoester_of_a_peroxy_chain_is_named_as_the_book_prints_it(smiles, ex
 ])
 def test_pseudoketone_with_the_book_names(smiles, expected):
     # (the Blue Book): '1-[(acetylperoxy)sulfanyl]ethan-1-one (PIN)';
-    #: '1-{[(methylsulfanyl)oxy]selanyl}propan-1-one (PIN)';
+    # '1-{[(methylsulfanyl)oxy]selanyl}propan-1-one (PIN)';
     # '1-(methoxydisulfanyl)ethan-1-one (PIN)'. Each cites the locant in front
     # of the marks of its prefix, and OPSIN reads each once.
     row = name_row(smiles, tier="pin")

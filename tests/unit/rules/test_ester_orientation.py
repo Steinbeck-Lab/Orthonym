@@ -9,7 +9,7 @@ from rdkit import Chem
 
 
 # ============================================================================
-#: Both-ends-on-chain guard returns None
+# Both-ends-on-chain guard returns None
 # ============================================================================
 
 @pytest.mark.unit

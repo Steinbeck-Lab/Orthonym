@@ -25,7 +25,7 @@ Ground truth is the Blue Book itself, cited by the Blue Book line.
 The structures were obtained by parsing each cited Blue Book name to a structure
 (name -> structure is a settled direction, and no claim of PIN *preference* is
 made from it); each one is independently re-checked here against the descriptor's
-own arithmetic -- ":9651": total ring atoms == sum of the bracket
+own arithmetic --: total ring atoms == sum of the bracket
 numbers + 2 -- and against its ring-count prefix, so a mis-parse cannot pass.
 """
 import pytest
@@ -105,8 +105,8 @@ def test_symmetrized_count_really_overcounts_the_canonical_cages():
     """Not hypothetical: the two most-cited von Baeyer PINs in the book are
     over-counted, which is what made the ring cap refuse legal cages."""
     for smiles, bb_count, symm_count in (
-            ("C1C2CC3CC1CC(C2)C3", 3, 4),        # adamantane, ":9840"
-            ("C1C2C3C4C1C1C4C3C21", 5, 6),       # cubane, ":9889"
+            ("C1C2CC3CC1CC(C2)C3", 3, 4),        # adamantane
+            ("C1C2C3C4C1C1C4C3C21", 5, 6),       # cubane
     ):
         mol, cage = _cage_of(smiles)
         assert von_baeyer_ring_count(mol, cage) == bb_count

@@ -334,7 +334,7 @@ def test_skeletal_branch_accepts_a_RING_aminide_declines_an_EXOCYCLIC_one():
 
 
 # --------------------------------------------------------------------------
-# 's locant sentence, and the numbering it depends on
+# the rule's locant sentence, and the numbering it depends on
 # --------------------------------------------------------------------------
 
 def _legal_von_baeyer_numberings(smiles):

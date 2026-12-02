@@ -236,9 +236,9 @@ class TestNewEntries:
         # Verify via get_retained_name function
         # D-FOLLOWON item 2: 'isophthalic acid' (O=C(O)c1cccc(C(=O)O)c1) de-headlined
         # (pin:false) — PIN is the systematic ring di-acid benzene-1,3-dicarboxylic acid
-        #, so get_retained_name -> None (stays in the RAW retained_names alias;
+        # so get_retained_name -> None (stays in the RAW retained_names alias;
         # see test_new_entry_exists line 149). Parallel to coumarin/putrescine below.
-        #: 'coumarin' (O=c1ccc2ccccc2o1) de-headlined (pin:false) — PIN is
+        # 'coumarin' (O=c1ccc2ccccc2o1) de-headlined (pin:false) — PIN is
         # 2H-1-benzopyran-2-one, so get_retained_name -> None (stays in the
         # RAW retained_names alias; see test_new_entry_exists). Parallel to putrescine.
         # F-T9/DD6: 'putrescine' (NCCCCN) is general-only — denied from the

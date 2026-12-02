@@ -117,7 +117,7 @@ def test_atom_drop_witness_abstains_jar_absent(monkeypatch, smiles):
 # (the Blue Book): 'methyl hydrogen sulfate (PIN)'
 # *-OS(=O)(=O)O + COOH "Substituent groups derived from chalcogen
 # acids",: '3-(sulfooxy)propanoic acid (PIN)'
-#; the acid is senior to the sulfate ester, so 'sulfooxy'
+# the acid is senior to the sulfate ester, so 'sulfooxy'
 # is the prefix; acetic acid keeps its retained PIN (
 # "Retained names as preferred IUPAC names") with the
 # single alpha locant omitted (: 'difluoroacetic

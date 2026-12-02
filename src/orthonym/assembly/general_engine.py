@@ -401,7 +401,7 @@ def _charge_suffix_text(mol, atom_to_locant, parent_only: bool = False,
     cations = list(sites.get('cations') or [])
     parent_atoms = set(atom_to_locant)
     if parent_only:
-        #: judge single-vs-both sign over ONLY the charges on THIS parent;
+        # judge single-vs-both sign over ONLY the charges on THIS parent;
         # off-parent charges of the other sign are expressed elsewhere by the
         # coverage-floor (a terminal charged leaf / another spine level).
         anions = [s for s in anions if s['atom_idx'] in parent_atoms]
@@ -763,7 +763,7 @@ def _zwitterion_suffix_plan(mol, atom_to_locant, allow_fg_anion: bool = True):
         anion_locant = atom_to_locant[neighbour.GetIdx()]
         held.add(anion_idx)
 
-    #: cationic suffix first, then the anionic suffix.
+    # cationic suffix first, then the anionic suffix.
     text = '-%s-%s-%s-%s' % (cation_locant, cation_base,
                             anion_locant, anion_base)
     return frozenset(held), text
@@ -1002,7 +1002,7 @@ def _partition(mol, features, chain, allow_mancude: bool = False,
             if not on_chain:
                 return _refuse("PG instance not on parent chain")
             if suffix_core in _INLINE_SUFFIX_CORES:
-                #: an inline suffix CONVERTS a parent atom,
+                # an inline suffix CONVERTS a parent atom,
                 # so its locant is that atom's -- never a flanking atom of the
                 # SMARTS match, and never an attachment atom standing in for a
                 # characteristic carbon that is off the chain.
@@ -1077,7 +1077,7 @@ def _alpha_key(prefix: str) -> str:
         strip_italicized_structural_prefix,
     )
     remainder, _ = strip_italicized_structural_prefix(prefix)
-    #: strip the non-alphabetising noise (Greek α/β/ξ stereodescriptors,
+    # strip the non-alphabetising noise (Greek α/β/ξ stereodescriptors,
     # D/L configuration, isotopes, CIP) via the SHARED primitive before reducing to
     # letters — the old bare ``[^a-z]`` reduction kept the D-config ('D'->'d') and
     # left Greek out, so a sugar prefix sorted by 'd...' (β-D-) vs 'betad...' (ASCII):
@@ -1131,7 +1131,7 @@ def _is_complex_prefix(name: str) -> bool:
     # choices consistent (per the milestone's "one predicate, not four" rule).
     if needs_brackets(name):
         return True
-    #: the regex catches locant/hyphen/bracket composites but MISSES
+    # the regex catches locant/hyphen/bracket composites but MISSES
     # the "internal multiplying prefix" its own comment claims (a substituted
     # substituent whose locants are omitted leaves no marks) -- so a compound
     # substituent like 'pentafluoroethoxy'/'trifluoromethyl'/'dimethylamino'/
@@ -1337,7 +1337,7 @@ def _assemble(mol, features, chain, part,
                        if n.GetIdx() in frag]
         if not attach_nbrs:
             return _refuse("substituent without chain attachment")
-        #: complete-tier cage substituent recursion (see name_general_ring).
+        # complete-tier cage substituent recursion (see name_general_ring).
         prefix = name_substituent(mol, frag, attach_nbrs[0],
                                   allow_mancude=allow_mancude)
         if is_refusal_sentinel(prefix):
@@ -1407,14 +1407,14 @@ def _assemble(mol, features, chain, part,
         name, parent_token = retained
         bindings = [b for b in bindings if b.role != 'suffix']
         parent_atoms += tuple(sorted(part['suffix_atoms']))
-    #: charge suffix on a chain skeletal atom (fail closed otherwise).
+    # charge suffix on a chain skeletal atom (fail closed otherwise).
     tail = _charge_tail(name, mol, {a: atom_to_locant[a] for a in chain}, frag_bindings,
                         bool(part['suffix_core']), allow_charged, 'chain', omit_locant=omit_2c)
     if tail is None:
         return None
     name = tail[0]
     bindings.extend(tail[1])
-    #: parent-scope stereo from structure (substituent-internal
+    # parent-scope stereo from structure (substituent-internal
     # stereo is already handled inside name_substituent's stereo route).
     # ST.1: RT-gated at top level (see _apply_parent_stereo).
     _stereo_locants = {a: atom_to_locant[a] for a in chain}
@@ -1427,7 +1427,7 @@ def _assemble(mol, features, chain, part,
 # Ring suffix forms (get_suffix(pg, is_ring=True) values) -- all carry locants
 # on a ring parent; 'appended' matches _build_parent_with_unsaturation types.
 #
-#: widened for the high-enrichment linker/suffix groups that previously
+# widened for the high-enrichment linker/suffix groups that previously
 # forced the ring engine to abstain. All are gated on the engine tier
 # (allow_aromatic_general) via name_general_ring/_monocycle, so the PIN default
 # is byte-identical; each emission is -verified downstream.
@@ -1441,7 +1441,7 @@ _RING_SUFFIX_STYLES = {
     'carboxylic acid': 'appended', 'carbaldehyde': 'appended',
     'carbonitrile': 'appended', 'carboxamide': 'appended',
     'sulfonamide': 'appended', 'carboximidamide': 'appended',
-    #: ester ring PIN is the functional-class TWO-WORD
+    # ester ring PIN is the functional-class TWO-WORD
     # `<R-yl> <ring>carboxylate`. The parent block is built with the 'appended'
     # carboxylate suffix on the acid core; the alcoholic `R-yl ` word is
     # prepended by name_general_ring (see _extract_ring_ester). Only the clean
@@ -1796,7 +1796,7 @@ def _emit_ring_from_analysis(
     cage_set = set(cage.cage_atoms)
     atom_to_locant = dict(cage.atom_to_locant)
 
-    #: PIN-quality fusion upgrade over the VB polyene for a BARE
+    # PIN-quality fusion upgrade over the VB polyene for a BARE
     # mancude FUSED parent (no suffix, no substituents). Fail-closed to the VB
     # polyene: name_fusion_parent only returns a fusion word that is a vetted
     # catalog exact-match (Java-free) or AFFIRMATIVE-RT-verified (rejects the
@@ -1809,7 +1809,7 @@ def _emit_ring_from_analysis(
         from ..rules.ring_replacement import vb_lambda_for_atom
         from ..rules.stereochemistry import general_engine_stereo_complete
         from .general_fusion import name_fusion_parent
-        #: the bare fusion word (catalog match) carries NO lambda descriptor,
+        # the bare fusion word (catalog match) carries NO lambda descriptor,
         # so it CANNOT express a non-standard-valence ring atom -- e.g. the λ4
         # sulfur of c1ccc2c(c1)O[SH2]O2, for which the catalog returns
         # '[1,3,2]benzodioxathiole' (the DIVALENT-S ring = a different molecule,
@@ -1842,10 +1842,10 @@ def _emit_ring_from_analysis(
     suffix_core = None
     suffix_atoms: set = set()
     pg_locants: List[int] = []
-    ester_r_word = None          #: alcoholic `R-yl ` word (functional class)
-    ester_r_frag: set = set()    #: R-alkyl atoms held out of discovery
-    n_sub_atoms: set = set()     #: amide/sulfonamide N-substituent atoms
-    n_sub_entries: List = []     #: (alpha_key, 'N-…' token)
+    ester_r_word = None          # alcoholic `R-yl ` word (functional class)
+    ester_r_frag: set = set()    # R-alkyl atoms held out of discovery
+    n_sub_atoms: set = set()     # amide/sulfonamide N-substituent atoms
+    n_sub_entries: List = []     # (alpha_key, 'N-…' token)
     n_sub_bindings: List[TokenBinding] = []
     if pg:
         suffix_core = get_suffix(pg, is_ring=True)
@@ -1860,7 +1860,7 @@ def _emit_ring_from_analysis(
         if suffix_core not in _RING_SUFFIX_STYLES:
             return _refuse(f"unsupported ring suffix for pg={pg!r}")
         if suffix_core == 'carboxylate':
-            #: ring ester -> functional-class two-word.
+            # ring ester -> functional-class two-word.
             # The acid core (C=O, ester O) becomes the appended 'carboxylate'
             # suffix on the ring; the alcoholic R is prepended as a word.
             er = _extract_ring_ester(
@@ -1916,7 +1916,7 @@ def _emit_ring_from_analysis(
         if pg and not pg_locants:
             return _refuse("no principal group instance attached to cage")
 
-        #: N-substituents on a ring carboxamide / sulfonamide. Held out
+        # N-substituents on a ring carboxamide / sulfonamide. Held out
         # of both the appended-suffix atoms and the ring-substituent set, cited
         # with the italic N-locant. Fail closed if any is unnameable (never drop
         # an N-substituent -> that would ship a different constitution).
@@ -1987,7 +1987,7 @@ def _emit_ring_from_analysis(
                        if n.GetIdx() in frag]
         if not attach_nbrs:
             return _refuse("substituent without cage attachment")
-        #: under the complete/best-effort tier (allow_aromatic_general),
+        # under the complete/best-effort tier (allow_aromatic_general),
         # a multi-ring cage substituent is named via the universal von-Baeyer
         # engine (parent<->substituent symmetry). PIN default (flag off) is
         # byte-identical — name_substituent's allow_mancude defaults False.
@@ -2055,7 +2055,7 @@ def _emit_ring_from_analysis(
     # routed through the RT-gated reanchor at TOP LEVEL so an OPSIN-unverifiable
     # layer degrades to the flat constitution instead of forcing an abstain.
     #
-    #: the functional-class ester two-word PIN prepends the
+    # the functional-class ester two-word PIN prepends the
     # alcoholic component as a separate word -> `ethyl <ring>carboxylate`. The
     # stereodescriptor belongs on the ACID ring component (`ethyl (1R)-...
     # carboxylate`), so for the ester form inject it directly on the ring word
@@ -2750,7 +2750,7 @@ def name_general_monocycle(
             return _refuse(
                 "substituent attaches to parent ring at >1 point "
                 "(spiro/fused/bridge)")
-        #: complete-tier cage substituent recursion (see name_general_ring).
+        # complete-tier cage substituent recursion (see name_general_ring).
         prefix = name_substituent(mol, frag, attach_nbrs[0],
                                   allow_mancude=allow_aromatic_general)
         if is_refusal_sentinel(prefix):
@@ -2761,7 +2761,7 @@ def name_general_monocycle(
 
     # (the Blue Book): "The locant '1' is omitted: ...
     # (c) in monosubstituted homogeneous monocyclic rings" -- 'bromobenzene (PIN)'
-    #, '[(1R)-1-chloropropyl]benzene (PIN)'. Decided by the shared
+    # '[(1R)-1-chloropropyl]benzene (PIN)'. Decided by the shared
     # licence checker over the PARENT HYDRIDE (ring + unsaturation,
     # substituents stripped), exactly as the composer does (composer.py -06):
     # one prefix instance, no suffix, no charge, an all-carbon ring whose every
@@ -2849,7 +2849,7 @@ def name_general_monocycle(
         return _refuse("ionic centres not expressible as a monocycle-parent "
                        "suffix")
 
-    #: parent-scope stereo from structure (ring locants).
+    # parent-scope stereo from structure (ring locants).
     name = _stereo_prefix(mol, atom_to_locant) + name
 
     # E1 parent binding: a stem guaranteed to survive suffix elision.
@@ -3181,7 +3181,7 @@ def _name_terminal_ring_parent(
     #   ``C1CC[Al]CC1`` the ring aluminium has two bonds against a default
     #   valence of three, so ``GetNumRadicalElectrons()`` is 1. That is not a
     #   radical, it is exactly the case the lambda convention exists to express
-    #, and ``build_replacement_prefix`` already emits it --
+    # and ``build_replacement_prefix`` already emits it --
     #   ``1lambda2-aluminacyclohexane``, which round-trips through OPSIN to the
     #   input. A radical on a skeletal CARBON is a genuine radical and belongs to
     # radical nomenclature, which this tier does not build, so it refuses.
@@ -3476,7 +3476,7 @@ def _name_general_dispatch(
         allow_charged=allow_charged)
     if cage_result is not None:
         return cage_result
-    #: spiro producer sibling — the cage engine refuses spiro, so this
+    # spiro producer sibling — the cage engine refuses spiro, so this
     # runs before the lone-monocycle fallback. Inert unless the senior ring
     # system is an analyzable spiro (else fail-closed None -> monocycle path).
     spiro_result = name_general_spiro(
@@ -3489,7 +3489,7 @@ def _name_general_dispatch(
         allow_charged=allow_charged)
     if mono_result is not None:
         return mono_result
-    #: LAST resort, and the two must stay last -- see the docstrings on
+    # LAST resort, and the two must stay last -- see the docstrings on
     # _name_terminal_ring_parent / _name_terminal_ring_assembly. Both are inert
     # under the PIN default (allow_aromatic_general False) -> byte-identical.
     #

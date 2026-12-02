@@ -84,7 +84,7 @@ RETAINED_ANIONS = {
     # charged-species fix, 169.6 caveats (a phase): retained charged-species names recovered
     # from the 169.6 route_charged regression (neutralize-first produced OPSIN-
     # unparseable forms -> suppressed). All RT-verified; sanctioned by /.
-    # HOO-: BB (line 41031) "The retained names hydroxide, for HO-,
+    # HOO-: BB (the Blue Book) "The retained names hydroxide, for HO-,
     # and hydroperoxide, for HOO-, are preselected names but cannot be substituted."
     # So the bare dioxidane anion is the preselected name 'hydroperoxide' (the
     # systematic 'dioxidanide' is the alternative). HEAD dropped the charge to the
@@ -379,7 +379,7 @@ INORGANIC_ANIONS = {
     # Complex fluoride anions — the dominant onium-salt counter-ions. Named by
     # "ANIONS FORMED BY ADDITION OF HYDRIDE IONS" (the Blue Book)
     # method (1), the 'uide' suffix: "Method (1) leads to preferred IUPAC names."
-    #; '(CH3)4B- tetramethylboranuide (PIN)', 'F6I- hexafluoro-
+    # '(CH3)4B- tetramethylboranuide (PIN)', 'F6I- hexafluoro-
     # λ5-iodanuide (preselected name)'. The additive words
     # 'tetrafluoroborate'/'hexafluorophosphate' (general nomenclature) pre-empted
     # the emitter at pin_verified (TRIAGE g7 C13). OPSIN 2.9.0 full-key
@@ -510,12 +510,12 @@ def get_anion_name(smiles: str, pin: bool = False) -> Optional[str]:
     return None
 
 
-#: the alkyl/dialkyl/trialkyl(/tetraalkyl)-ammonium
+# the alkyl/dialkyl/trialkyl(/tetraalkyl)-ammonium
 # retained names are GENERAL nomenclature only, NOT preferred IUPAC names -- the
 # PIN is the substitutive aminium (methylammonium -> methanaminium; dimethyl-
 # ammonium -> N-methylmethanaminium; tetramethylammonium -> N,N,N-trimethyl-
-# methanaminium). BB: line 26672 'methanaminium chloride (PIN)' over 'methyl-
-# azanium'; line 41354 '(CH3)4N+ ... N,N,N-trimethylmethanaminium (PIN)' over
+# methanaminium). BB: the Blue Book 'methanaminium chloride (PIN)' over 'methyl-
+# azanium'; the Blue Book '(CH3)4N+ ... N,N,N-trimethylmethanaminium (PIN)' over
 # 'tetramethylammonium'. On the PIN path these keys are denied so the systematic
 # route_charged aminium name wins; they remain available for general/common style.
 # NH4+ is NOT in this deny list because it is a DIFFERENT mechanism: its PIN is the

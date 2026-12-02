@@ -65,7 +65,7 @@ PIN_ROWS_MORE = [
     ("CC(C)(C)CC(C)C", "2,2,4-trimethylpentane"),
     # the other chain of a pair of the book, an alcohol
     ("OCC(CCBr)CCCl", "2-(2-bromoethyl)-4-chlorobutan-1-ol"),
-    #, and the book's own pair of the first example
+    # and the book's own pair of the first example
     ("CCC(C)Cc1ccc(NCCC(C)C)cc1", "4-(2-methylbutyl)-N-(3-methylbutyl)aniline"),
     ("CCCC(C)c1ccc(C(CC)CC)cc1", "1-(pentan-2-yl)-4-(pentan-3-yl)benzene"),
     ("CCCC(C)(C)C1(C(C)(CC)CC)CCCC1", "1-(2-methylpentan-2-yl)-1-(3-methylpentan-3-yl)cyclopentane"),

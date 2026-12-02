@@ -58,7 +58,7 @@ def test_locants_follow_p25_3_3_1_1():
 
 
 def test_thioxanthene_keeps_its_traditional_numbering():
-    #: "xanthene and its chalcogen analogues ... traditional numberings
+    # "xanthene and its chalcogen analogues ... traditional numberings
     # are retained" (S is 10, CH2 is 9)
     mol, fp = _parent("c1ccc2c(c1)Cc1ccccc1S2")
     sulfur = next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "S")
@@ -88,7 +88,7 @@ def test_parents_the_tables_cannot_certify_get_the_producers_name(smiles, name):
 
 
 def test_benzo_names_need_heteroatom_locants():
-    #: "for preferred IUPAC names locants must be cited"
+    # "for preferred IUPAC names locants must be cited"
     assert is_pin_parent_name("1,3-benzoxazole") and is_pin_parent_name("3-benzoxepine")
     assert not is_pin_parent_name("benzoxazole") and not is_pin_parent_name("1,2-benzisoxazole")
     assert "naphthacene" not in PIN_PARENT_NAMES and "tetracene" in PIN_PARENT_NAMES

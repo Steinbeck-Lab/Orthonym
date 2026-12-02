@@ -565,7 +565,7 @@ def name_formazan(mol) -> Optional[str]:
         #
         # `formazan` is a retained PIN "fully substitutable by suffixes and
         # prefixes" (`the Blue Book`), and `## Derivatives
-        # of formazan` (`:38930`) gives `1,3-diphenylformazan (PIN)`, so the
+        # of formazan` gives `1,3-diphenylformazan (PIN)`, so the
         # locant+multiplier+marks block is an ordinary substituent prefix block
         # and belongs to the canonical builder rather than to a local copy.
         # `format_substituent_prefix` is documented as THE one correct

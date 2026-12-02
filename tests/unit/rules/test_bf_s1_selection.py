@@ -11,7 +11,7 @@ def _splits(smiles):
 
 
 @pytest.mark.parametrize("smiles,parent,n_bridges,bridge_sizes", [
-    ("C1=CC23C=CC=CC2(C=C1)CC3", "naphthalene", 1, [2]),          #, bridge on the 4a-8a bond
+    ("C1=CC23C=CC=CC2(C=C1)CC3", "naphthalene", 1, [2]),          # bridge on the 4a-8a bond
     ("C1=CC23CCC2(C=C1)c1ccc3o1", "naphthalene", 2, [1, 2]),      #
     ("c1ccc2c(c1)C1CCC2C2CCCCC12", "anthracene", 1, [2]),         #
     ("CC1(C)C2=CC=CC(C)(C)C23C=CC1C3", "naphthalene", 1, [1]),
@@ -58,7 +58,7 @@ def test_no_bridged_naphthalene_or_anthracene(smiles):
 
 
 def test_fused_rings_rejects_a_bond_in_three_rings():
-    #: the ethano ring across the 4a-8a bond is a bridge, so the
+    # the ethano ring across the 4a-8a bond is a bridge, so the
     # whole ring system is not a fused ring system.
     mol = Chem.MolFromSmiles("C1=CC23C=CC=CC2(C=C1)CC3")
     assert fused_rings(mol, ring_system(mol)) is None

@@ -2,7 +2,7 @@
 
 "Retained names as preferred IUPAC names" (the Blue Book): "Only the following five
 carboxylic acids retained names and are also preferred IUPAC names. All can be functionalized, but only
-acetic acid, benzoic acid, and oxamic acid can be substituted"; its row ':29725' reads 'CH3-COOH acetic
+acetic acid, benzoic acid, and oxamic acid can be substituted"; its row reads 'CH3-COOH acetic
 acid (PIN) ethanoic acid'. 'CH3-CN acetonitrile (PIN) ethanenitrile', "with
 unlimited substitution"; 'acetamide (PIN)'; acetaldehyde
 "with substitution allowed". A substituted two-carbon acid, nitrile or aldehyde has ONE substitutable

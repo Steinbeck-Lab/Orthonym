@@ -164,7 +164,7 @@ AROMATIC_REFERENCES: Dict[str, Dict[str, Any]] = {
         'description': 'dibenzo[b,e]pyrazine',
     },
 
-    #: Xanthene (9H-xanthene, dibenzo[b,e]pyran)
+    # Xanthene (9H-xanthene, dibenzo[b,e]pyran)
     'xanthene': {
         'smiles': 'c1ccc2c(c1)oc1ccccc1c2',
         'ring_atoms': 13,

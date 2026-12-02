@@ -30,7 +30,7 @@ choices the Blue Book's own construction rules leave unresolved (which
 physical terminal ring is numbered first when the two tie in size; the
 traversal direction within each terminal ring; which middle-ring arc goes
 first when the two tie in length) -- and ``_get_polyspiro_numbering`` picks
-among them DETERMINISTICALLY via 's lowest-heteroatom-locant rule
+among them DETERMINISTICALLY via the rule's lowest-heteroatom-locant rule
 (then lowest free-valence locant for a substituent, then a
 canonical-rank tiebreak), mirroring ``get_spiro_numbering``'s monospiro
 sibling. Both witnesses now emit the single lowest-locant PIN

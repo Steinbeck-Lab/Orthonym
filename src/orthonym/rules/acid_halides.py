@@ -226,7 +226,7 @@ def _name_carbamoyl_acyl(mol, match, class_word) -> Optional[str]:
 # H2N-CO-X, X a halogen: the amide of a carbonic acid. (the Blue Book:
 # 32699) "Substitution of the aldehydic hydrogen is subject to limitations (see
 #)" -- 'Cl-CO-NH2 carbonochloridic amide (PIN) (not 1-chloroformamide)'
-#; lists -F, -Cl, -Br and -I, whose names
+# lists -F, -Cl, -Br and -I, whose names
 # "are derived from carbonic acid by functional replacement nomenclature".
 # User ruling D1 (2026-10-02): the printed PIN is followed, against the 'carbamoyl'
 # acyl halides of. The pseudohalides keep their printed PINs
@@ -636,7 +636,7 @@ def name_acid_halide(features, scope_out: Optional[dict] = None) -> Optional[str
 
     # Single acid halide: build acyl name.
     #
-    #: `_build_acyl_name`'s `unsaturation` parameter (and the
+    # `_build_acyl_name`'s `unsaturation` parameter (and the
     # `get_enoate_name` grammar behind it) existed but had NO caller, so every
     # acyl chain was spelled saturated and the C=C was SILENTLY DROPPED --
     # `C[C@@H]1C[C@H]1/C=C/C(Cl)=O` was named `3-[...]propanoyl chloride`, which
@@ -666,7 +666,7 @@ def name_acid_halide(features, scope_out: Optional[dict] = None) -> Optional[str
     # only handled halogen substituents.
     #
     # -3: substituent LOCANTS must number from the carbonyl carbon = 1
-    #, i.e. over the ACYL chain, not over ``features.principal_chain``.
+    # i.e. over the ACYL chain, not over ``features.principal_chain``.
     # For a PSEUDOhalide (cyanide/azide/isocyanate) the pseudo-group contributes
     # its own carbon, which sits at the FRONT of principal_chain
     # (``[nitrile-C, carbonyl-C, ...]`` for ClCCC(=O)C#N), so numbering over

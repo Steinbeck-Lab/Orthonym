@@ -82,7 +82,7 @@ class TestAmidineAsPrefix:
         # the suffix of a radical (Table 7.2), so 'ethaniminyl' is not it
         ("CC=Nc1ccc(C(=O)O)cc1", "4-(ethylideneamino)benzoic acid"),
         # guanidine must NOT be captured (aryl guanidino demoted to the PIN
-        # prefix carbamimidoylamino per / BBv2 L1700; Wave-3 heal)
+        # prefix carbamimidoylamino per / the Blue Book; Wave-3 heal)
         ("N=C(N)Nc1ccc(C(=O)O)cc1", "4-(carbamimidoylamino)benzoic acid"),
     ])
     def test_amidine_prefix_controls(self, smiles, expected):

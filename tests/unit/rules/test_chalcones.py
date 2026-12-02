@@ -53,7 +53,7 @@ def test_the_substituted_chalcone_is_named_on_the_retained_parent(smiles, expect
 
 
 def test_the_bare_chalcone_is_still_the_retained_tables():
-    """'chalcone (PIN)': the producer leaves it to the table."""
+    """ 'chalcone (PIN)': the producer leaves it to the table."""
     assert name_substituted_chalcone(Chem.MolFromSmiles("O=C(/C=C/c1ccccc1)c1ccccc1")) is None
     assert Orthonym().name_tiered("O=C(/C=C/c1ccccc1)c1ccccc1")["producer"] == "outer:retained_name"
 

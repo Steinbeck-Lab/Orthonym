@@ -20,7 +20,7 @@ enclosing marks, substituent numbering, NOT duplicated at the front) and
 `(5Z)-4-[(1E)-prop-1-en-1-yl]hepta-1,5-diene` (parent block in the PARENT's numbering,
 substituent block in the substituent's — two independent scopes).
 
-Read with "Citation of locants"** (`:2869`), whose own worked example makes the
+Read with "Citation of locants"**, whose own worked example makes the
 scoping explicit: "locants are not used for the structural units defined by the parentheses
 even though locants are used for these substituents of the parent structure ethanone."
 
@@ -323,11 +323,11 @@ def test_counterexample_block_cites_a_locant_the_parent_actually_has(namer, smil
 
 
 def _ce1_features(principal_chain):
-    """'s real molecule and the real maps the trace recorded at `composer.py:5564`.
+    """ 's real molecule and the real maps the trace recorded at `composer.py:5564`.
 
     A stub rather than `compute_features`, deliberately: `principal_chain` and
-    `oriented_ring` are populated LATER in `namer.py` during parent selection (`:4684`,
-    `:4732`), so `compute_features` alone leaves them empty and a test built on it would
+    `oriented_ring` are populated LATER in `namer.py` during parent selection (
+    ), so `compute_features` alone leaves them empty and a test built on it would
     assert nothing about the branch under test.
     """
     from types import SimpleNamespace

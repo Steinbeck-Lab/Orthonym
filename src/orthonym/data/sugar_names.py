@@ -1069,12 +1069,12 @@ def glycosyl_substituent_prefix(mol, frag_atoms, attach_idx) -> Optional[str]:
     Deliberately fails closed (returns ``None``, so the cascade falls through)
     for every shape whose PIN morphology is a *different* construction:
 
-    * a **substituted** glycosyl -- 's third example
+    * a **substituted** glycosyl -- the rule's third example
       spells it ``5-{[4,6-dideoxy-4-(dimethylamino)-α-D-glucopyranosyl]oxy}``,
       i.e. the decorated glycosyl goes inside its own enclosing marks before
       'oxy'. ``sugar_to_glycosyloxy_prefix`` cannot build that, so a base name
       carrying any locant or decoration is refused rather than mis-spelled.
-    * a **uronic** glycosyl -- 's second example cites
+    * a **uronic** glycosyl -- the rule's second example cites
       it as ``β-D-glucopyranosyluronic acid``, not as a '...osyloxy' token.
       The naive contraction 'glucuronopyranosyloxy' is a fabricated morpheme
       (measured: OPSIN cannot parse it), so it is refused here.
@@ -1627,7 +1627,7 @@ def recognize_sugar_skeleton(
 # base ("glucuronopyranose").  This is an EXPLICIT map, NEVER inline string
 # substitution (str.replace / re.sub) on a derived base name.  An out-of-map
 # skeleton has no verified uronic name -> the URONIC branch FAILS CLOSED.
-#: completed to all 8 aldohexose uronic acids. Every
+# completed to all 8 aldohexose uronic acids. Every
 # free-acid name is OPSIN-round-trip verified; the idealize->recover chain was
 # confirmed to recover the correct clean parent hexose for each (the fingerprint
 # index carries all 8 D/L hexopyranoses since), so the two maps are the
@@ -2686,7 +2686,7 @@ def name_free_sugar(mol, canonical_smiles: str) -> Optional[str]:
     sugar_info = lookup_sugar(canonical_smiles)
     if sugar_info is not None:
         anomer, config, base_name = sugar_info
-        #: a cataloged uronic base emits the OPSIN-parseable free-acid form.
+        # a cataloged uronic base emits the OPSIN-parseable free-acid form.
         if "urono" in base_name:
             return uronic_free_acid_name(anomer, config, base_name)
         # F-CATALOG-JOIN (a phase): a prefix-bearing catalog base needs the

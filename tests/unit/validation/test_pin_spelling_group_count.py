@@ -71,7 +71,7 @@ def test_a_parent_that_carries_the_most_groups_passes(smiles, name):
 
 
 def test_a_name_of_another_class_than_the_senior_one_is_left_to_the_class_checks():
-    # the alcohol is the senior class: the name that cites the amine is 's to fail, not this check's
+    # the alcohol is the senior class: the name that cites the amine is the rule's to fail, not this check's
     assert "P-44.1.1" not in _rules("NCCNc1ccccc1CO", "2-{[(2-aminoethyl)amino]}benzyl alcohol")
 
 

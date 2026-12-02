@@ -175,7 +175,7 @@ class TestNamingNegatives:
 
 
 # ---------------------------------------------------------------------------
-#: Higher multiplier tests (quinque through deci)
+# Higher multiplier tests (quinque through deci)
 # ---------------------------------------------------------------------------
 
 class TestHigherMultipliers:
@@ -272,7 +272,7 @@ class TestHigherMultipliers:
         assert 13 not in ASSEMBLY_MULTIPLIERS
 
 # ---------------------------------------------------------------------------
-#: Fused ring assembly unit tests
+# Fused ring assembly unit tests
 # ---------------------------------------------------------------------------
 
 class TestFusedRingAssemblyUnits:

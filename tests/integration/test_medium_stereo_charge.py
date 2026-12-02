@@ -258,7 +258,7 @@ NEWLY_RT_P66 = [
         # L4 (TRIAGE DK-ACIDPFX): C-21 is a carboxylic acid carbon. The acid is the senior class
         # ("Seniority order for classes", the Blue Book) so it owns the suffix, and
         # the ester becomes the prefix '(acetyloxy)': "Esters cited as prefixes"
-        #, '2-(acetyloxy)-5-butoxy-2-methyl-5-oxopentanoic acid (PIN)'; the
+        # '2-(acetyloxy)-5-butoxy-2-methyl-5-oxopentanoic acid (PIN)'; the
         # steroid terminal acid is '-21-oic acid',. 'cholesta' keeps the
         # euphonic 'a' before the multiplied 'dien'. The old text wrote the
         # acid as '21-hydroxy...21-oxo' with a functional-class ester word. OPSIN 2.9.0

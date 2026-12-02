@@ -225,7 +225,7 @@ def name_peptide(mol) -> Optional[str]:
         # rejects for a DIFFERENT reason than Lever A covers -- most often a
         # C-terminal PRIMARY AMIDE (no free -COOH anywhere in the molecule,
         # so `_is_valid_peptide`'s COOH check fails and Lever A's own COOH
-        # requirement, `:871`, also fails). Self-contained (re-walks the
+        # requirement, also fails). Self-contained (re-walks the
         # chain itself via `_extract_residues`), so safe to try here too.
         result = _rt_verified(mol, _try_capped_termini(mol))
         if result is not None:
@@ -645,7 +645,7 @@ def _identify_residues(
         # STEREO HONESTY ("The stereodescriptors 'D' and 'L'",
         # the Blue Book, + "Indication of configuration in
         # peptides"): a bare retained residue name asserts a SPECIFIC
-        # configuration -- 's own text: "A residue of unknown
+        # configuration -- the rule's own text: "A residue of unknown
         # configuration is indicated by the prefix xi (Greek letter xi)".
         # Orthonym does not emit xi-prefixed names, so a residue whose
         # alpha-carbon configuration the INPUT does not define must not be
@@ -691,7 +691,7 @@ def _alpha_stereo_undefined(mol: Chem.Mol, aa_name: str) -> bool:
     Root cause this guards: ``_get_stereo_prefix`` looks up ``_CIPCode`` and
     falls back to ``""`` whenever it is absent, whether that is because the
     residue is TRULY achiral (glycine) or because a genuine stereocentre's
-    configuration was simply never specified. 's L-omission display
+    configuration was simply never specified. the rule's L-omission display
     rule then makes that "" indistinguishable from a defined-and-omitted L --
     so a flat, stereo-free input silently acquired an implied L it does not
     define. This check runs BEFORE that omission logic and answers only the
@@ -1191,7 +1191,7 @@ def _try_gamma_donor_link(mol, carbonyl_c: int, amide_n: int) -> Optional[str]:
         return None  # only Glu (gamma) / Asp (beta) have a 2nd carboxyl
 
     # Glu/Asp are not in the cysteine-family CIP-inversion set, so the raw
-    # CIP letter is simply what 's L/D mapping already computed.
+    # CIP letter is simply what the rule's L/D mapping already computed.
     cip_letter = {"L-": "S", "D-": "R", "": None}.get(donor_stereo)
     stereo_prefix = f"({n}{cip_letter})-" if cip_letter else ""
 

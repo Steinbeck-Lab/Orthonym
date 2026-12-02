@@ -198,7 +198,7 @@ def test_the_engine_ships_no_bridged_fused_name_for_a_non_aromatic_mancude_cyclo
 
 @pytest.mark.parametrize("smiles,earlier_name", INDICATED_HYDROGEN_UNIT)
 def test_a_mancude_ring_with_an_indicated_hydrogen_is_a_phane_unit_too(smiles, earlier_name):
-    #: a mancude ring may have "positions where no multiple bond is
+    # a mancude ring may have "positions where no multiple bond is
     # attached"; the bridge carbon atoms carry a ring double bond and lie in a ring whose only
     # atom without one is that indicated hydrogen, and the chain lies in no mancude ring
     mol = Chem.MolFromSmiles(smiles)

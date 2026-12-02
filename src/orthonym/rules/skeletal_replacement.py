@@ -322,7 +322,7 @@ def _terminal_suffix_groups(mol: Chem.Mol):
     """``(groups, atoms, suffix atoms, class words)`` of the chain-terminal ends that are the suffix of
     the heterochain, or None when they are not a shape built here.
 
-    The carboxylic acid ends (``_detect_terminal_acid_groups``;, "Suffixes, endings,
+    The carboxylic acid ends (``_detect_terminal_acid_groups``; "Suffixes, endings,
     and prefixes are added in accordance with this fixed numbering") or, with the same integration, the
     acyl halide / pseudohalide ends of the acid (the Blue Book):
     the acyl carbon ends the chain and the atoms of the group are suffix atoms ('3,6,9,12-tetraoxa-
@@ -1635,7 +1635,7 @@ def _build_replacement_name(
         # Systematic names (the Blue Book) "No locants are necessary to denote the positions of the
         # carboxylic acid groups in a hydrocarbon chain; locants are used when hydrocarbon chains are modified by
         # skeletal replacement, as shown in " ('3,6,10,13-tetrathiapentadecane-1,15-dioic acid (PIN)',
-        #; '3,6,9,12-tetraoxatetradecane-1,14-dioic acid [PIN') / "3,6,9,12-tetraoxapentadecan-15-oic
+        # '3,6,9,12-tetraoxatetradecane-1,14-dioic acid [PIN') / "3,6,9,12-tetraoxapentadecan-15-oic
         # acid" (— the heteroatoms own the low locants).
         # an 'ene' ending of the chain stands before the suffix: 'hexadec-1-en-16-oic acid', '...dec-2-ene-1,10-dioic
         # acid' (the final 'e' of 'ene' is elided before a vowel only)
@@ -1884,7 +1884,7 @@ def _try_cyclic_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
     elide_single = total_hetero == 1 and all_single
 
     # "Homogeneous heteromonocyclic parent hydrides" via
-    #: "All locants are omitted in compounds ... in which
+    # "All locants are omitted in compounds ... in which
     # all substitutable positions are completely substituted or modified ...
     # in the same way." When EVERY ring skeletal atom is the SAME single
     # replacement element (a homogeneous ring, not merely one heteroatom) and

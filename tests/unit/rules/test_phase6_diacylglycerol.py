@@ -102,7 +102,7 @@ def test_1_3_diacylglycerol_different_acyls_names_by_senior_ester():
     an acyloxy prefix; the free -OH is a hydroxy prefix. This exercises the
     TERMINAL-attachment (k=1, plain 'propyl', no 'an-k-yl' locant) branch of
     the new numbering, complementing the witness's non-terminal (k=2,
-    'propan-2-yl') branch -- 's own worked example
+    'propan-2-yl') branch -- the rule's own worked example
     ('2-(acetyloxy)ethyl methyl butanedioate (PIN)') is exactly this shape."""
     smi = "CC(=O)OCC(O)COC(=O)CCCCC"
     name = _dt_name(smi)
@@ -112,7 +112,7 @@ def test_1_3_diacylglycerol_different_acyls_names_by_senior_ester():
 
 def test_1_3_diacylglycerol_identical_acyls_stays_multiplicative_diyl_form():
     """Regression lock, NOT a target of this fix: two IDENTICAL acyl groups
-    (hexanoate + hexanoate) + a free -OH is 's own symmetric
+    (hexanoate + hexanoate) + a free -OH is the rule's own symmetric
     multiplicative form ('di<acid>oate' on a decorated diyl group), produced
     by the pre-existing `rules.lipids.name_lipid` path -- it never reaches
     `name_polyfunctional_diester_free_hydroxy` at all (that function

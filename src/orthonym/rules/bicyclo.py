@@ -586,7 +586,7 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
                 sub_bearing.add(i)
                 break
 
-    # [BBv2:9789], verbatim at ring_replacement.py:150-152: "If there
+    # (the Blue Book), verbatim at ring_replacement.py:150-152: "If there
     # is still a choice, low locants are assigned in accord with the decreasing
     # seniority order of heteroatoms O > S > Se > Te > N > P > ... > B ...". This
     # element-seniority sub-tiebreak sits BETWEEN the heteroatom locant-SET tier
@@ -652,12 +652,12 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
         return (het, suf, ene, dbl, sub)
 
     def _n_compound_dbl(a2l):
-        # [BBv2:16635] / [:16689]: a double bond
+        # (the Blue Book) / a double bond
         # needs a COMPOUND locant when its endpoints' locants do not differ
         # by exactly one ("the higher locant is cited in parentheses").
         # Minimizing this COUNT is a numbering criterion in its own right --
         # distinct from `ene`/`dbl` above, which compare the locant SET with
-        # any parenthetical partner ignored ([:16657]).
+        # any parenthetical partner ignored.
         return sum(
             1 for a, b in ring_double_bonds
             if a in a2l and b in a2l and abs(a2l[a] - a2l[b]) != 1
@@ -696,7 +696,7 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
         if c != 0:
             return c
         if not has_triple:
-            # [:16635]: minimum number of compound double-bond
+            # minimum number of compound double-bond
             # locants -- criterion (1), ABOVE the ene/dbl locant-SET tiers
             # (which implement criterion (2)).
             cx, cy = _n_compound_dbl(x), _n_compound_dbl(y)
@@ -717,7 +717,7 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
                 if c != 0:
                     return c
         if has_triple:
-            # [:16689]: compound locants kept to a minimum --
+            # compound locants kept to a minimum --
             # criterion (3), BELOW the multi-bond-set (1) and double-bond-set
             # (2) tiers just compared.
             cx, cy = _n_compound_dbl(x), _n_compound_dbl(y)

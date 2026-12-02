@@ -70,8 +70,8 @@ def test_the_books_other_names_of_a_cyclophane_fail(smiles, name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("C1CCCCCc2ccccc2CCCCC1", "5,6,7,8,9,10,11,12,13,14,15,16-dodecahydrobenzo[14]annulene"),     #, a fusion PIN
-    ("C1CC2CCCC(C1)CCC1CCCC(C1)CC2", "tricyclo[9.3.1.1^4,8]hexadecane"),                          #, a von Baeyer PIN
+    ("C1CCCCCc2ccccc2CCCCC1", "5,6,7,8,9,10,11,12,13,14,15,16-dodecahydrobenzo[14]annulene"),     # a fusion PIN
+    ("C1CC2CCCC(C1)CCC1CCCC(C1)CC2", "tricyclo[9.3.1.1^4,8]hexadecane"),                          # a von Baeyer PIN
     ("c1ccc(-c2ccccc2)cc1", "1,1'-biphenyl"),
 ])
 def test_names_of_structures_whose_pin_is_no_phane_pass(smiles, name):

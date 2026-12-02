@@ -83,7 +83,7 @@ PIN_EMIT_CASES = [
     # multiplying prefixes 'di', 'tri', etc. to denote the multiplicity of identical
     # cationic centers", '1,4-dioxane-1,4-diium (PIN)',
     # '1-methylpyridin-1-ium (PIN)'; the parent is 'pyrazine (PIN)'
-    #, not the Hantzsch-Widman '1,4-diazine'. The terminal 'e' of
+    # not the Hantzsch-Widman '1,4-diazine'. The terminal 'e' of
     # the parent stays before 'di'. The engine-direct table
     # below keeps the general engine's own '1,4-diazine' spelling.
     ("C[n+]1cc[n+](C)cc1", "1,4-dimethylpyrazine-1,4-diium"),
@@ -372,7 +372,7 @@ def test_complete_names_rt_exact(smiles, production_gate):
 
 
 # --------------------------------------------------------------------------
-#: every name complete emits round-trips to the input structure.
+# every name complete emits round-trips to the input structure.
 # --------------------------------------------------------------------------
 @pytest.mark.parametrize("smiles,name", sorted(_RT_NAMES.items()))
 def test_emitted_names_roundtrip(smiles, name, opsin_roundtrip):

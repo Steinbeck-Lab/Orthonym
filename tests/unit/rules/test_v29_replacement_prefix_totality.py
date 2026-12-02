@@ -40,8 +40,8 @@ The two tables are deliberately DIFFERENT -- do not unify them
   Aluminium is ``alumina``; indium is ``inda``.
 * **Table 2.4** (22 elements) governs Hantzsch-Widman monocycles
   (3-10 members) ONLY. Aluminium is ``aluma``; indium is ``indiga``.
-  [BBv2:8245] prints ``aluminium | 3 | aluma`` with the parenthetical
-  ``(not alumina)``, and [BBv2:8250] footnote 1 says "Compare with Table 1.5".
+  (the Blue Book) prints ``aluminium | 3 | aluma`` with the parenthetical
+  ``(not alumina)``, and (the Blue Book) footnote 1 says "Compare with Table 1.5".
 
 So the prefix is a function of *(element, nomenclature context)*, never of the
 element alone. A prefix source is therefore correct only relative to its
@@ -54,7 +54,7 @@ table really does answer ``aluma``/``indiga`` where the Table-1.5 source answers
 
 Mercury is not merely absent, it is DELETED
 -------------------------------------------
-[BBv2:8218] "The elements aluminium, gallium, indium, and thallium
+(the Blue Book) "The elements aluminium, gallium, indium, and thallium
 are now included in the recommended Hantzsch-Widman system and mercury has been
 deleted." Zn/Cd/Hg appear in NEITHER Table 1.5 nor Table 2.4 (only in the
 Appendix 1 *seniority* list), so ``mercura`` must not be offered by a
@@ -251,7 +251,7 @@ def test_root_fabricator_fails_closed_for_everything_off_table(symbol):
 def test_root_fabricator_spells_the_group_13_rows_t2b_added(symbol, expected):
     """The four Table 1.5 rows made emittable, in their TABLE 1.5 spelling.
 
-    [BBv2:8218] added Al/Ga/In/Tl to Hantzsch-Widman in the same
+    (the Blue Book) added Al/Ga/In/Tl to Hantzsch-Widman in the same
     sentence that deleted mercury, and /both rank all four, so
     they have a citation position AND a numbering rank -- unlike the halogens.
     ``alumina``/``inda`` here and NOT ``aluma``/``indiga``: this accessor serves
@@ -428,7 +428,7 @@ def test_spiro_vonbaeyer_a_prefix_fails_closed_off_table():
 # 5. Hantzsch-Widman: mercury is DELETED (Table 2.4 context).
 # ---------------------------------------------------------------------------
 def test_hw_does_not_offer_mercura():
-    """"mercury has been deleted" [BBv2:8218].
+    """ "mercury has been deleted" (the Blue Book).
 
     Hg is in neither Table 1.5 nor Table 2.4. Organomercury routes via
     whose own ``METALLACYCLE_A_PREFIX`` still carries ``mercura`` -- that path is

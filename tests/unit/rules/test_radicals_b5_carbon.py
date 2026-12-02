@@ -18,7 +18,7 @@ ROWS = [
     ("[c]1cccc2ccccc12", "naphthalen-1-yl"),          # was 'naphthyl'
     ("[CH]1C=CC=C1", "cyclopenta-2,4-dien-1-yl"),     # (PIN) (guard)
     ("C1=CC[CH]C=C1", "cyclohexa-2,4-dien-1-yl"),
-    ("C[CH]C(=O)O", "1-carboxyethyl"),                #: groups as prefixes
+    ("C[CH]C(=O)O", "1-carboxyethyl"),                # groups as prefixes
     ("[CH2]CO", "2-hydroxyethyl"),
     ("[c]1ccncc1", "pyridin-4-yl"),
     ("C[CH]c1ccccc1", "1-phenylethyl"),

@@ -282,7 +282,7 @@ def test_bare_ion_names_unchanged_at_best_effort(smiles, expected):
 # (the Blue Book) "Cations containing an -N2+ group attached to
 # a parent hydride are ... named ... by using the suffix 'diazonium'": 'methanediazonium
 # (PIN)', '2,4-dioxopentane-3-diazonium (PIN)'. A cation outranks every neutral class
-#, so the parent's own groups are prefixes and the chain is numbered
+# so the parent's own groups are prefixes and the chain is numbered
 # from the suffix. Appending 'diazonium' to the neutral parent's name built
 # 'pentane-2,4-dionediazonium' (refused) and 'propanediazonium' (locant dropped).
 

@@ -171,7 +171,7 @@ STEREO_AND_ISOTOPE = [
     ("Cl/C=C/N", "(1E)-2-chloroethen-1-amine"),
     ("O=S(=O)(O)/C=C/c1ccccc1", "(1E)-2-phenylethene-1-sulfonic acid"),
     ("O/C=C/O", "(1E)-ethene-1,2-diol"),
-    #: a locant forced by the isotopic label restores every locant
+    # a locant forced by the isotopic label restores every locant
     ("[13CH2]=CO", "(2-13C)ethen-1-ol"),
     ("C=C[15NH2]", "(15N)ethenamine"),
 ]
@@ -375,7 +375,7 @@ def test_the_licence_ignores_stereo_and_fragments_outside_its_unit_of_structure(
 
 
 def test_a_replacement_chain_is_not_a_dinuclear_carbon_chain():
-    """'2-oxaeth-1-en-1-yl' is skeletal replacement, whose own rules apply; the
+    """ '2-oxaeth-1-en-1-yl' is skeletal replacement, whose own rules apply; the
     shared primitive never claims it, so the locant stays and the 'a' chain keeps its spelling."""
     from orthonym.assembly.universal_substituent import _dinuclear_carbon_parent
     assert _dinuclear_carbon_parent(2, {"double_bonds": [1], "triple_bonds": []}) == "ethene"

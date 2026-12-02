@@ -9,11 +9,11 @@ Root cause: `needs_stereo_injection`'s descriptor vocabulary is `{R,S,r,s,E,Z}`
 inside parentheses, plus `alpha|beta-D/L-` (the ANOMERIC sugar form only) and a
 bare `D-`/`L-` token.  The Blue Book's PIN descriptor vocabulary is wider —
 `## Stereodescriptors used in the nomenclature of natural
-products` (`the Blue Book`), items at `:44628-44632`, additionally
+products` (`the Blue Book`), items at, additionally
 legitimises italic cyclitol/carbohydrate prefixes and, item (iii), "*the
 stereodescriptors 'alpha', 'beta' ... to describe the absolute configuration of
 alkaloids, terpenes and terpenoids, steroids*".  On top of that,
-`### ` (`:51047`) makes a stereoparent's own name carry its
+`### ` makes a stereoparent's own name carry its
 skeleton's configuration.
 
 So four channels express configuration invisibly to the counter, and the
@@ -98,7 +98,7 @@ def test_steroid_alpha_beta_names_already_carry_descriptors(name):
 
 @pytest.mark.parametrize("name", INOSITOLS)
 def test_inositol_prefix_is_the_descriptor(name):
-    """"Names denoted by the prefixes are preferred"."""
+    """ "Names denoted by the prefixes are preferred"."""
     assert _stereo_is_implied_by_name(name) is True
 
 
@@ -110,7 +110,7 @@ def test_retained_nucleoside_stereo_is_implied(name):
 
 @pytest.mark.parametrize("name", STEREOPARENTS)
 def test_stereoparent_name_carries_its_configuration(name):
-    """"...usually implies the absolute configuration of all
+    """ "...usually implies the absolute configuration of all
     chirality centers ... without further specification"."""
     assert _stereo_is_implied_by_name(name) is True
 
@@ -214,7 +214,7 @@ KEPT_VISIBLE = [
     "xylitol",
     # `## The stereodescriptors 'D' and 'L'` requires the
     # alpha-carbon configuration to be designated on a free amino acid, and the
-    # neuraminic acids are not peptides, so 's omission licence
+    # neuraminic acids are not peptides, so the rule's omission licence
     # does not reach them.
     "N-acetylneuraminic acid",
     "N-glycolylneuraminic acid",

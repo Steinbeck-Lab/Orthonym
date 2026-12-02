@@ -16,7 +16,7 @@ from orthonym import name_compound
 
 
 # ---------------------------------------------------------------------------
-#: No double N-N- prefix patterns
+# No double N-N- prefix patterns
 # ---------------------------------------------------------------------------
 
 class TestDoubleNPrefixEliminated:
@@ -63,7 +63,7 @@ class TestDoubleNPrefixEliminated:
 
 
 # ---------------------------------------------------------------------------
-#: No amino/hydroxy duplication
+# No amino/hydroxy duplication
 # ---------------------------------------------------------------------------
 
 class TestHydroxyDuplicationEliminated:
@@ -112,7 +112,7 @@ class TestHydroxyDuplicationEliminated:
 
 
 # ---------------------------------------------------------------------------
-#: HW elision and garbled suffix patterns
+# HW elision and garbled suffix patterns
 # ---------------------------------------------------------------------------
 
 class TestHWElisionAndSuffixes:

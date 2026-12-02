@@ -15,7 +15,7 @@ cation"). In short, the Blue Book does not decide it:
   nitrogen", Table 7.4: imine -> iminium) and ``## CHOICE OF A PARENT STRUCTURE``,
   criterion (d) ("giving priority to the corresponding suffixes (see Table 4.4) and by using the general
   seniority order of classes and parent structures ") name the iminium;
-*, the cationic centres of the parent, is a tie (1 and 1), (b) and (c) are ties; (d) reads two
+* the cationic centres of the parent, is a tie (1 and 1), (b) and (c) are ties; (d) reads two
   ways (imines are class 20 and N-heterocycles class 21 in Table 4.1, and, but amines are class 19,
   , and rank 51 against 52 for the imines in Table 4.4), and none of its examples (
   ) sets a skeletal 'ium' against a cationic suffix; the book's one case of resonance forms of an N-C-N cation

@@ -179,7 +179,7 @@ class TestAlphaSortChainStemGuard:
         # multiplies it with `bis(...)`, and this engine emits exactly that --
         # `get_multiplier_prefix(2, 'octadecanamido')` is 'bis'. The string
         # `dioctadecanamido` is therefore never produced; when it IS handed to
-        # the key, 's complete-name rule applies and it keys at 'd'.
+        # the key, the rule's complete-name rule applies and it keys at 'd'.
         ("dioctadecanamido", "dioctadecanamido"),
     ])
     def test_sort_key(self, name, key):

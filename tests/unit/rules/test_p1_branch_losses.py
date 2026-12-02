@@ -190,7 +190,7 @@ PROMOTION_HELPER_ROWS = [
     # same name. The acyl groups on the amino nitrogens of the chain keep the general '1-oxoalkyl' spelling, a different
     # route: an acyl on a nitrogen is named inside the amino prefix (``substituent_naming._located_fg_hetero_root`` ->
     # ``composer._assemble_decorated_amino_prefix``), and ``acyl_prefix.acyl_prefix_text`` returns None for a carbonyl
-    # carbon bound to a nitrogen outside the group by design (LO4a: amido or acylamino is 's choice). The
+    # carbon bound to a nitrogen outside the group by design (LO4a: amido or acylamino is the rule's choice). The
     # new value is read back whole by OPSIN 2.9.0 (assert_full_rt below, a java run outside the engine).
     ("CCCC[C@@H](C)C[C@@H](C)C(=O)N(C)[C@@H](CC(C)C)C(=O)N[C@H](C(=O)N(C)[C@H]"
      "(C(=O)N1C[C@@H](O)C[C@H]1C(=O)O)C(C)C)[C@@H](C)OC(C)=O",
@@ -261,7 +261,7 @@ def test_nested_frame_keeps_the_stand_in_without_a_clean_run(monkeypatch):
 # L2): 'methylidene' (the Blue Book) and 'methoxy'; was
 # '...-8-[(1R,3S)-1,3-dimethylhexan-1-yl]-12-(methan-1-ylidene)-5-(1-methylethan-1-yl)-9-(1-oxaethan-1-yl)-...'.
 # PREC2: a free valence inside the longest chain takes a locant of it, (the Blue Book;
-#, 'propan-2-yl (preferred prefix) 1-methylethyl'): '(4-methylheptan-2-yl)' (7 carbons, the longest chain
+# 'propan-2-yl (preferred prefix) 1-methylethyl'): '(4-methylheptan-2-yl)' (7 carbons, the longest chain
 # through the free valence) for '(1,3-dimethylhexyl)', '(propan-2-yl)' for '(1-methylethyl)', and the prefixes in
 # the order that follows ('methoxy', '(4-methylheptan-2-yl)', 'methylidene', 'oxo', '(propan-2-yl)').
 # change-asserted-value: the quote; the read-back of the name below (``assert_full_rt``); HEAD has the old name.

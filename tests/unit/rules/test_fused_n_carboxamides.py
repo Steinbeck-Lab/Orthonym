@@ -81,7 +81,7 @@ def test_both_carboxamides_are_the_suffix(smiles, name):
     ("trifluoroacetic acid\u20146-(methylcarbamoyl)naphthalene-2-carboxamide (1/1)", True),   # each word on its own
     ("4'-carbamoyl[1,1'-biphenyl]-4-carboxamide", True),
     ("4-(methylcarbamoyl)benzamide", True),
-    #: superscript N locants for diamides, 'N1-methylbutanediamide (PIN)'
+    # superscript N locants for diamides, 'N1-methylbutanediamide (PIN)'
     ("N-methylpyridine-2,4-dicarboxamide", True),
     ("N,N-dimethylbutanediamide", True),
     ("N1-methylbutanediamide", False),

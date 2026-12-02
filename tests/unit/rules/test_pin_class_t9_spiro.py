@@ -196,7 +196,7 @@ DECLINED_ROWS = [
 
 # Build E: every ketone of the spiro parent is a suffix.
 DIONE_ROWS = [
-    ("O=C1CCCC2(CCCC2=O)C1", "spiro[4.5]decane-1,7-dione"),  #, was 1-oxospiro[4.5]decan-7-one
+    ("O=C1CCCC2(CCCC2=O)C1", "spiro[4.5]decane-1,7-dione"),  # was 1-oxospiro[4.5]decan-7-one
 ]
 
 DIONE_CLASS_ROWS = [
@@ -322,7 +322,7 @@ def test_superscripted_descriptor_bracket_is_not_a_nesting_mark(prefix):
 # Batch 2 fix a performance pass (F-06): the spliced two-component form built on the von Baeyer floor or the
 # per-ring-system path ('allow_vonbaeyer_component' / 'restrict_atoms') is labelled below the PIN
 # when a component keeps its own indicated hydrogen or hydro prefixes inside the brackets
-# (), as on the default-argument path.
+# as on the default-argument path.
 def _mixed_spiro_name_and_records(smiles, **kwargs):
     from rdkit import Chem
 

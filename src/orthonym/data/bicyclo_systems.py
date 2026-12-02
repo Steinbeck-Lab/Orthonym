@@ -81,7 +81,7 @@ BICYCLO_RETAINED_NAMES: Dict[str, str] = {
     "C1C2CC3CC1CC(C2)C3": "adamantane",
 
     # === Cubane: pentacyclo[4.2.0.0(2,5).0(3,8).0(4,7)]octane; retained name AND PIN
-    # per IUPAC / Blue Book line 9881 ("adamantane and cubane ... as
+    # per IUPAC / Blue Book ("adamantane and cubane ... as
     # preferred IUPAC names"). a phase: rekeyed from the stale C12C3C4C1C1C3C2C41
     # (InChIKey BOLISNSTKUABPW -- a DIFFERENT (CH)8 cage isomer, NOT cubane) to the true
     # cubane canonical SMILES (InChIKey TXWRERCHRDBNLG, what OPSIN emits for both "cubane"

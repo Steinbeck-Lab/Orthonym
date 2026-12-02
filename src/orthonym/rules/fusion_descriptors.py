@@ -1154,7 +1154,7 @@ def _cooptimal_parent_orderings(
 
     Unlike the child (whose remaining tie-break is "lowest fusion-bond
     locants", safely proxied by sorted shared-atom position), the parent's
-    remaining tie-break is 's "letter as early in the alphabet as
+    remaining tie-break is the rule's "letter as early in the alphabet as
     possible" (the Blue Book). Sorted shared-atom position is NOT a
     safe proxy for lowest LETTER: get_fusion_edge gives the wraparound bond
     (positions 1,n) the HIGHEST edge index even though its sorted position

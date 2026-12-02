@@ -129,7 +129,7 @@ def ring_parent_choice(self, features):
                     principal_group=features.principal_group,
                     principal_group_atoms=features.principal_group_atoms,
                     ring_info=_ring_info,
-                    #: 0 for every normal call (byte-identical);
+                    # 0 for every normal call (byte-identical);
                     # >0 only on a best-effort offer-retry inner instance.
                     _offer_rank=self._forced_parent_rank,
                 )
@@ -146,7 +146,7 @@ def ring_parent_choice(self, features):
             features.parent_selection_result = selection  # a phase (V18 Appendix A.5)
             features.principal_group_atoms = reanchor_bridging_amine(
                 features.mol, features.principal_group, features.principal_group_atoms, selection.parent_atoms)
-            #: publish the top-level pool size so the offer-retry
+            # publish the top-level pool size so the offer-retry
             # can bound its loop at the real pool length. Guarded to the true
             # top-level molecule (visited set empty) so a substituent's own
             # parent selection never clobbers it.
@@ -213,7 +213,7 @@ def cyclic_ring(self, features):
         # cyclic traversal order needed by orientation functions.
         # Complex multi-ring (fused/bridged) systems are handled
         # by _classify_complex_ring() in the composer.
-        #: reuse the one authoritative computation (see top of block)
+        # reuse the one authoritative computation (see top of block)
         senior_ring_and_type(self, features, _principal_ring_system, atom_rings)
 
         # Check if this is a benzene ring
@@ -332,7 +332,7 @@ def ring_systems_and_pah(self, features):
                 if _n_other > _n_pah:
                     pah_name = None
                 _pah_more = _n_pah > _n_other
-            #: reuse the one authoritative computation; on a tie with groups, compares only the
+            # reuse the one authoritative computation; on a tie with groups, compares only the
             # ring systems that hold the most (a tertiary amine N on fluorene and on two phenyls: not carbazole)
             _senior = _principal_ring_system
             if pah_name and not _pah_more and features.principal_group_atoms and _n_pah:

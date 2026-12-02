@@ -5,7 +5,7 @@ conversion of a methylene, >CH2, group into a >C=O group, the suffix 'one' with 
 locants can be added to the name of parent hydrides having such groups." A carbon of a
 saturated bridge (methano, ethano) is such a >CH2 group, so no added hydrogen is needed
 ('1,2,3,4-tetrahydro-1,4-methanonaphthalen-9-one'). A ketone at a ring position of the
-fused parent needs indicated or added hydrogen (): slice S3,
+fused parent needs indicated or added hydrogen: slice S3,
 ``test_bf_s3_ring_ketones.py``, where the four rows this file declined before S3 are named.
 Every expected name was read back by OPSIN 2.9.0 to the input's full InChIKey (S1.8b, S3)."""
 import pytest

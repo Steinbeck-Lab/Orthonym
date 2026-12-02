@@ -164,7 +164,7 @@ CLASS_ROWS = [
     ("S=C(n1ccnc1C)n1ccnc1C", "bis(2-methyl-1H-imidazol-1-yl)methanethione"),
     ("S=C(n1cncn1)n1cncn1", "bis(1H-1,2,4-triazol-1-yl)methanethione"),
     ("O=C(c1ccc(O)cc1)c1ccc(O)cc1", "bis(4-hydroxyphenyl)methanone"),
-    # a saturated ring nitrogen ()
+    # a saturated ring nitrogen
     ("O=C(N1CCCC1)N1CCCC1", "di(pyrrolidin-1-yl)methanone"),
     ("S=C(N1CCCCC1)N1CCCCC1", "di(piperidin-1-yl)methanethione"),
     ("O=C(N1CCCCC1)N1CCCCC1", "di(piperidin-1-yl)methanone"),

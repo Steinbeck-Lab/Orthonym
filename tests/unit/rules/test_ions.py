@@ -646,7 +646,7 @@ class TestSUB01ChargeAwareNaming:
 
     def test_formylbenzenesulfonate_parent_and_suffix(self):
         name = name_compound("O=Cc1ccc(S(=O)(=O)[O-])cc1")
-        #: assert correct parent + -sulfonate; the missing 4- locant is a
+        # assert correct parent + -sulfonate; the missing 4- locant is a
         # SEPARATE pre-existing ring-substituent-locant defect, out of scope.
         assert "sulfonate" in name and "heptanolate" not in name
 

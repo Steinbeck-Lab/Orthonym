@@ -358,7 +358,7 @@ class TestOtherCitedLocantsRestoreEverything:
         anyway.
 
         ``propan-1-ol``'s ``1`` is essential (it distinguishes propan-2-ol), so
-        's *"then all locants must be cited"* restores the prefix locants.
+        the rule's *"then all locants must be cited"* restores the prefix locants.
         """
         assert namer.name("FC(F)(F)C(F)(F)C(F)(F)O") == \
             "1,1,2,2,3,3,3-heptafluoropropan-1-ol"

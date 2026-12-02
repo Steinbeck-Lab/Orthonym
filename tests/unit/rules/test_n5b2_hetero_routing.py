@@ -109,8 +109,8 @@ def test_a_retained_non_pin_name_still_comes_first(smiles, retained):
 # PIN and the builder names the molecule, the builder's name is offered and ships.
 # (the Blue Book): "Retained fusion names are used for the fully unsaturated compounds (see
 #); they are the preferred IUPAC names. Preferred IUPAC names for the partially saturated
-# and fully saturated compounds are formed by using 'hydro' prefixes.";,
-#: "Total hydrogenation is indicated by the appropriate multiplicative prefixes ... but
+# and fully saturated compounds are formed by using 'hydro' prefixes.";
+# "Total hydrogenation is indicated by the appropriate multiplicative prefixes ... but
 # locants are omitted"; 'quinolizidine' / 'pyrrolizidine' have no hit in the book. The
 # indicated-hydrogen spelling of a ketone on the saturated ring follows
 # 'tetrahydro-4H-pyran-4-one (PIN)'. OPSIN 2.9.0 reads both names back to the input.

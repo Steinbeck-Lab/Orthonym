@@ -414,7 +414,7 @@ def test_ws_stereo_branch_buried_stereocentre_still_omits_not_wrong():
     # with the free valence terminates a chain and always has the locant '1', which is
     # omitted from the name"), '1-methylpropyl', not '1-methylpropan-1-yl'. Roadmap
     # N5e: a carbonyl group in position 1 of a side chain takes its acyl group name
-    #, 'acetyl' ('acetyl (preferred prefix) ethanoyl
+    # 'acetyl' ('acetyl (preferred prefix) ethanoyl
     # 1-oxoethyl'), not '1-oxoethyl'.
     name, verified = _floor_name_and_verify(smi)
     # PREC2: '[(2S)-butan-2-yl]' for '[(1S)-1-methylpropyl]': (the Blue Book), the free valence of a

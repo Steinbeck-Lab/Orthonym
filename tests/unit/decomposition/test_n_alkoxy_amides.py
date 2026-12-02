@@ -124,7 +124,7 @@ def test_n_methoxy_n_phenyl_amide_assembly():
 
 @pytest.mark.parametrize("amine,expected", [
     # a compound N-substituent is enclosed (the Blue Book, "Parentheses are used
-    # around compound ... prefixes";, "Brackets enclose substituent prefixes in
+    # around compound ... prefixes"; "Brackets enclose substituent prefixes in
     # which parentheses have already been used"), a simple one is cited bare
     ("O-benzylhydroxylamine", "N-(benzyloxy)methanesulfonamide"),
     ("O-pentylhydroxylamine", "N-(pentyloxy)methanesulfonamide"),

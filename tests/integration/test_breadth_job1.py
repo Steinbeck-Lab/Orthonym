@@ -84,7 +84,7 @@ RERUN_BUILT = frozenset({
     # '2-[(4-methoxy-3,5-dimethylpyridin-2-yl)methanesulfinyl]-1H-1,3-benzimidazol-6-ol' left this list: a CH2
     # between a ring and the sulfur of a sulfinyl group is the parent of that group, not the ring's methyl
     # (rules.parent_selection.single_carbon_hosts_suffix), so the strict first run spells the
-    # prefix 'methanesulfinyl' (the Blue Book; ':28150 2-(methanesulfonyl)ethan-1-ol
+    # prefix 'methanesulfinyl' (the Blue Book; '2-(methanesulfonyl)ethan-1-ol
     # (PIN)') and it is pin_verified.
     "Cc1nnc(C(C)C)n1C1CC2CCC(C1)N2CC[C@H](NC(=O)C1CCC(F)(F)CC1)c1ccc(O)cc1",
     # (L4, 2026-10-09) '(1R)-2-(cyclopropylamino)-2-oxo-1-phenylethyl 2-cyclopropylquinoline-
@@ -225,15 +225,15 @@ M03 = [
      "2-cyano-N-[(2,4-dichlorophenyl)methyl]acetamide"),
     ("CC(=O)Nc1n[nH]c(-c2ccccc2)c1C#Cc1ccccc1",
      "N-[5-phenyl-4-(phenylethynyl)-1H-pyrazol-3-yl]acetamide"),
-    #, '2-chloroethen-1-yl (preferred prefix)'
+    # '2-chloroethen-1-yl (preferred prefix)'
     ("O=C(O)/C=C/c1ccc(C(=O)O)o1", "5-[(1E)-2-carboxyethen-1-yl]furan-2-carboxylic acid"),
-    #: the gem-dimethyl carrier counts twice -> {2,2,4,6}; the
+    # the gem-dimethyl carrier counts twice -> {2,2,4,6}; the
     # marks of the group that holds a '[...]' are braces, the parentheses of the descriptor being
     # the first level
     ("C=C1C[C@@H](O)CC(C)(C)[C@@H]1/C=C/C1=CC(=O)OC1",
      "4-{(1E)-2-[(1S,4S)-4-hydroxy-2,2-dimethyl-6-methylidenecyclohexyl]ethen-1-yl}"
      "furan-2(5H)-one"),
-    #: 'ene' before the prefixes
+    # 'ene' before the prefixes
     ("CC1=CCC(CC1)C(=C)CCO", "3-(4-methylcyclohex-3-en-1-yl)but-3-en-1-ol"),
     # before (c): the indicated hydrogen first
     ("Oc1ccc2nc[nH]c2c1", "1H-1,3-benzimidazol-6-ol"),
@@ -241,7 +241,7 @@ M03 = [
     ("Clc1ccc2nc[nH]c2c1", "6-chloro-1H-1,3-benzimidazole"),
     ("COc1c(C)cnc(CS(=O)c2nc3ccc(O)cc3[nH]2)c1C",
      "2-[(4-methoxy-3,5-dimethylpyridin-2-yl)methanesulfinyl]-1H-1,3-benzimidazol-6-ol"),
-    #: a hyphen separates a locant from a word
+    # a hyphen separates a locant from a word
     ("COc1ccc(C2=C(Cc3ccc4c(c3)CC(O)C(C)(C)O4)[C@H](OC)OC2=O)cc1",
      "(5R)-4-[(3-hydroxy-2,2-dimethyl-3,4-dihydro-2H-1-benzopyran-6-yl)methyl]-5-methoxy-"
      "3-(4-methoxyphenyl)furan-2(5H)-one"),
@@ -387,7 +387,7 @@ def test_the_guarded_multiplicative_is_now_the_pin():
 
 def test_the_guarded_amide_is_now_the_pin():
     # the N- and C-methyl are one multiplied prefix and the suffix keeps its locant
-    # (the Blue Book;; ':32879
+    # (the Blue Book;; '
     # N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)'); the strict path's first run
     # builds it, so no re-run is involved
     smi = "CNC(=O)C1CCC(C)CC1"

@@ -38,7 +38,7 @@ def test_pin(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles", [
-    #: a configuration at the sulfinic sulfur stands in front of its acid word, which this namer does
+    # a configuration at the sulfinic sulfur stands in front of its acid word, which this namer does
     # not write: no PIN rather than '(R)-acetic methanesulfinic anhydride'
     "C[S@](=O)OC(C)=O",
     "C[S@](=O)OC(=O)c1ccccc1",

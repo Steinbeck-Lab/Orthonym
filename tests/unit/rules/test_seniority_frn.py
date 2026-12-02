@@ -61,7 +61,7 @@ class TestFRNSuffixForms:
         """AUDIT LOCK: PIN is -selenal short form (parallel to -thial).
 
         C- (V-2): the added-carbon form is 'carboselenaldehyde' (Blue Book
-        Table 28, BB ~line 18827; parallel to the 'carbothialdehyde' above) — the
+        Table 28, the Blue Book; parallel to the 'carbothialdehyde' above) — the
         prior 'carboselenoaldehyde' (extra 'o') was a data typo mirroring the
         acid/amide infix form. Assertion updated to the corrected value.
         """

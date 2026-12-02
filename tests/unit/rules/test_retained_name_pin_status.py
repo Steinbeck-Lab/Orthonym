@@ -227,7 +227,7 @@ class TestUnchangedControls:
         ("Nc1cccc2ccccc12", "naphthalen-1-amine"),   # the amine promotion still works
         ("OC(=O)c1cccc2ccccc12", "naphthalene-1-carboxylic acid"),
         ("Cc1cccc2ccccc12", "1-methylnaphthalene"),
-        # 's other list-mates and near neighbours: all already correct,
+        # the rule's other list-mates and near neighbours: all already correct,
         # which is what sized this cluster at exactly three stale rows
         ("C1CCc2ccccc2O1", "3,4-dihydro-2H-1-benzopyran"),
         ("C1CCc2ccccc2N1", "1,2,3,4-tetrahydroquinoline"),

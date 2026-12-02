@@ -4,7 +4,7 @@ The structure test behind the cyclic phane check and the cyclic phane producers.
 engine naming code and no OPSIN, so that a check built on it is independent of the names it
 reads. Rules (the Blue Book, each line read with ``sed -n``):
 
-* "Preferred IUPAC names in phane nomenclature";, item (1)
+* "Preferred IUPAC names in phane nomenclature"; item (1)
   : "cyclophanes are cyclic phane structures containing one or more rings or ring
   systems, at least one ring or ring system of which must be a mancude system attached to
   adjacent atoms or chains at nonadjacent ring positions".

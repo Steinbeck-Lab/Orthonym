@@ -368,7 +368,7 @@ def test_other_metals_are_not_moved():            # reads the baseline fixture (
     with open(declared, newline="") as f:
         declared_keys = {(r["smiles"], r["tier_req"]) for r in csv.DictReader(f, delimiter="\t")}
     # The salts of an acid, an alcohol or a thiol take the element name of the cation and the multiplied anion, with no
-    # oxidation number: Salts (the Blue Book), 'germanium tetraacetate (PIN)';,
+    # oxidation number: Salts (the Blue Book), 'germanium tetraacetate (PIN)';
     # '(C6H5-O-)4 Pb4+ lead tetraphenoxide (PIN)'. The rows below are respelled so, with the label they had
     # (``declared_respellings_pinc.tsv``): the rule is the book's, not a change of the metals the table admits.
     with open(baseline_path("zinc").parent / "declared_respellings_pinc.tsv", newline="") as f:

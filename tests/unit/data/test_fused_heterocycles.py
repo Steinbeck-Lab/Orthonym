@@ -689,7 +689,7 @@ class TestChromeneVariants:
         mol = Chem.MolFromSmiles('O=c1ccc2ccccc2o1')
         canonical = Chem.MolToSmiles(mol)
         assert canonical in FUSED_HETEROCYCLE_DATA, f"Coumarin ({canonical}) not in data"
-        #: de-headlined to the PIN (1-benzopyran is the PIN ring parent)
+        # de-headlined to the PIN (1-benzopyran is the PIN ring parent)
         assert FUSED_HETEROCYCLE_DATA[canonical]['name'] == '2H-1-benzopyran-2-one'
 
     @pytest.mark.unit

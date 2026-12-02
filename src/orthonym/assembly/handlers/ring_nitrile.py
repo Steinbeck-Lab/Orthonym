@@ -59,7 +59,7 @@ def name_ring_nitrile(
 
     _rn_name = _assemble_ring_nitrile_name(features, style)
     if not _rn_name:
-        #: matches sibling ring_ester handler pattern. pool.add(None, ...)
+        # matches sibling ring_ester handler pattern. pool.add(None, ...)
         # would violate the `name: str` contract per internal notes;
         # _inject_stereo_if_missing at the next step would then receive
         # None or a wrong handler's name from pool.best().

@@ -11,7 +11,7 @@ General rules), so none of these is a book name. The book names each one by a
 substituent prefix:
 
 * ``=N-OH``, ``=N-OR``, ``=N-R``  'hydroxyimino', '(methoxyimino)', '(methylimino)'
-  (oximes: ':38485' "4-[(ethoxyimino)methyl]benzene-1-sulfonic acid
+  (oximes: "4-[(ethoxyimino)methyl]benzene-1-sulfonic acid
   (PIN)", "3-(hydroxyimino)butanal (PIN)"``imino`` is "used only to designate
   =NH as a substituent", Changes from the 1979 edition 7(b), so a substituted
   imine nitrogen is cited as the prefix of its substituent plus 'imino');
@@ -27,7 +27,7 @@ substituent prefix:
   prefix)', "Substituent groups derived from the hydrazides of nitric acid and
   nitrous acid"), and the locants are left out only where no isomer can be generated
   (: 'ethylidenehydrazinyl (preferred prefix) (not 2-ethylidenehydrazin-1-yl)',
-  ;, a unit in which every position holds the same substituent);
+  ; a unit in which every position holds the same substituent);
 * ``-OO-R``  '(R)peroxy' and ``-OOH`` 'hydroperoxy': "The prefix 'peroxy', not 'dioxy',
   is retained for the group -OO-" and "The prefix 'hydroperoxy' is formed by
   concatenation to describe the group -OOH as a substituent" (Hydroperoxides,
@@ -156,7 +156,7 @@ def _hydrazide_acyl(mol, part: GroupPart) -> bool:
     the carbonyl is a hetero atom other than an amino nitrogen: '3-(hydrazinecarbohydrazido)
     propanoic acid (PIN)', 'diazenecarbohydrazido (preferred prefix)', an
     ester oxygen, '4-{[(hydrazinecarbonyl)oxy]formohydrazido}butanoic acid (PIN)' (
-    's analogy for the alkoxycarbonyl group, ASSUMED). The acylhydrazinyl form is valid,
+    the rule's analogy for the alkoxycarbonyl group, ASSUMED). The acylhydrazinyl form is valid,
     never the PIN. The one acyl group whose hydrazinyl form is the PIN is carbamoyl, an amino
     nitrogen with no N-N or N=N bond on the carbonyl: 'semicarbazido ... 2-carbamoylhydrazin-1-yl
     (preferred prefix)' ("Semicarbazides"; '3-(2-carbamoylhydrazin-1-yl)
@@ -359,7 +359,7 @@ def compose_group(shape: GroupShape, names: Sequence[str]) -> Optional[str]:
     if shape.kind == "hydrazinyl":
         token = _hydrazinyl(shape, names)
         if token and shape.acylhydrazide:
-            #: the hydrazido prefix is the PIN form of R-CO-NH-NH-, this
+            # the hydrazido prefix is the PIN form of R-CO-NH-NH-, this
             # acylhydrazinyl one is the book's second, non-preferred method
             from ..metrics.provenance import record_non_pin_fragment
             record_non_pin_fragment(token)

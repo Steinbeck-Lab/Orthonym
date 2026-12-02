@@ -124,7 +124,7 @@ class TestOPNeighborNaming:
         name = name_compound("c1ccc(OP(=O)(O)O)cc1")
         # 'Esters of mononuclear noncarbon oxoacids' ('methyl dihydrogen
         # phosphate (PIN)'): esters are named by functional class nomenclature
-        #, not as 'phosphonooxy...benzene'.
+        # not as 'phosphonooxy...benzene'.
         assert name == "phenyl dihydrogen phosphate", (
             f"Expected 'phenyl dihydrogen phosphate', got: {name}"
         )

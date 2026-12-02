@@ -284,11 +284,11 @@ def name_added_carbon_parent(features: Any, style: str = "pin") -> Optional[str]
                 return None
             named_subs.append((chain_atom, sub_name))
 
-    # NUMBERING (L3219): lowest locants to (c) the added-carbon (suffix)
+    # NUMBERING (the Blue Book): lowest locants to (c) the added-carbon (suffix)
     # attachments, then (f) all substituents as a set, then (g) the substituent cited
     # FIRST in alphanumerical order (BB: "1-methyl-4-nitronaphthalene, not
     # 4-methyl-1-nitro..."). Without (g) the PIN depended on SMILES atom order.
-    # (Not -- that section is von Baeyer parent hydrides, L16619.)
+    # (Not -- that section is von Baeyer parent hydrides, the Blue Book.)
     pos = {atom_idx: i for i, atom_idx in enumerate(chain)}
 
     def loc(atom_idx: int, reverse: bool) -> int:

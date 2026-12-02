@@ -50,7 +50,7 @@ def test_needs_enclosing_multiplier_startswith_endswith_branches(name, expected)
     ("D-gluconate", 2, "bis(D-gluconate)"),        # composite -> bis, wrapped
     ("2-hydroxypropanoate", 2, "bis(2-hydroxypropanoate)"),
     # nesting (the Blue Book); stereodescriptor parentheses count
-    #, so the multiplied ion takes brackets
+    # so the multiplied ion takes brackets
     ("(2R)-2-hydroxybutanedioate", 3, "tris[(2R)-2-hydroxybutanedioate]"),
     ("2-[4-(2-methylpropyl)phenyl]propanoate", 2,
      "bis{2-[4-(2-methylpropyl)phenyl]propanoate}"),

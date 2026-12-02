@@ -1253,7 +1253,7 @@ def name_anion(mol, style: str = 'pin', _depth: int = 0, retained_only: bool = F
     # the CHARGED mol (conjugate_controller.PHOSPHATE_WORD keyed on the
     # PROTONATED oxygen count, which is 0 here -> 'phosphate', no
     # hydrogen/dihydrogen token) and internally RT-gates its own result
-    #, so wiring it in here needs no additional verification -- it is
+    # so wiring it in here needs no additional verification -- it is
     # the same producer the single-anion branch already trusts, reached one
     # branch later. '' (no NP scaffold / no conjugate / NP path declined) ->
     # fall through unchanged.
@@ -1402,7 +1402,7 @@ def name_cation(mol, style: str = 'pin', _depth: int = 0, retained_only: bool = 
     canonical = Chem.MolToSmiles(mol, canonical=True)
 
     # Check retained names first (unless systematic requested).
-    #: on the PIN path skip the general-only alkylammonium retained
+    # on the PIN path skip the general-only alkylammonium retained
     # names so the systematic aminium PIN (methanaminium, ...) from route_charged
     # wins; they stay available for general/common style. 'ammonium' (NH4+) is a
     # genuine retained PIN and is not in PIN_NONPREFERRED_CATIONS.
@@ -2098,7 +2098,7 @@ def _apply_ion_suffix_to_name_form(name: str, total_charge: int,
 # back ([CH2]); for a monovalent radical it gains 1 H, divalent 2, trivalent 3;
 # for a cation it has 1 H too few, so the parent gains... no: a -ium centre is
 # protonated, so the parent loses 1 H. (the Blue Book Table 3.4,
-# lines 17580-17608.)
+# the Blue Book.)
 _CUMULATIVE_SUFFIX_H_DELTA = {
     'ide': +1,        # anion gained an electron pair losing H+; parent re-adds 1 H
     'yl': +1,         # / Table 3.4: monovalent radical; parent re-adds 1 H
@@ -2179,7 +2179,7 @@ def emit_parent_hydride_cumulative_suffix(mol, center_idx: int, suffix: str,
     over the re-found chain, competing with unsaturation and substituents per
     / (``orient_chain`` criterion (a), principal_group_atoms =
     {center_idx}). This is a NEW numbering call ("locants identify
-    positions of the negative charges", the Blue Book lines 40876-40902), NOT a
+    positions of the negative charges", the Blue Book), NOT a
     reused -ol / FG anchor and NOT a hand-rolled carbon-counting scan.
 
     Returns '' on any failure (caller falls through to legacy).
@@ -2374,7 +2374,7 @@ def emit_parent_hydride_cumulative_suffix(mol, center_idx: int, suffix: str,
     elif dinuclear_chain and not prefix_parts:
         # (the Blue Book): the lone centre of a two-carbon chain takes no
         # locant either -- 'ethenide', 'ethenylidene (PIN)' -- while a
-        # substituent makes it essential, '2-bromoethen-1-ylidene' ().
+        # substituent makes it essential, '2-bromoethen-1-ylidene'.
         core = f"{stem}{unsat_endings}{suffix}"
     elif unsat_endings:
         # 'but-3-en' already carries its own trailing locant on the unsaturation;
@@ -4349,7 +4349,7 @@ def _emit_ring_cumulative_suffix(mol, center_idx: int, suffix: str,
             if re.match(r'^\d+[Hh]-', stem):
                 return ''
             return f"{_join_prefix_stem(sub_prefix, _elide_terminal_e(stem))}-{center_locant}-{suffix}"
-        # RC-C (): when the deprotonated/charged centre IS the
+        # RC-C: when the deprotonated/charged centre IS the
         # ring's indicated-hydrogen atom (the indicated-H locant equals the centre
         # locant), that intrinsic 'nH-' is CONSUMED by the -ide/-ium and must not be
         # cited: the neutral parent '1H-pyrrole' -> the anion 'pyrrol-1-ide', NOT
@@ -5164,7 +5164,7 @@ def _name_oxoacid_anion(mol, style: str) -> str:
             unit = _ionize_acid_name(multiplied.group('unit'), total_charge=-1,
                                      allowed_suffixes=_OXOACID_NEUTRAL_SUFFIXES)
             return f"{multiplied.group('head')}({unit})" if unit else ''
-        #: restrict the suffix match to genuine oxoacid suffixes — this
+        # restrict the suffix match to genuine oxoacid suffixes — this
         # path only ever sees a re-entered S/P oxoacid parent, so the bare
         # "ol"/"amine"/"thiol" entries must not be eligible to mis-fire.
         return _ionize_acid_name(neutral_name, total_charge=-1,
@@ -5833,7 +5833,7 @@ def _name_carboxylate_systematic(mol, anion_site: Dict) -> str:
                 mol, carboxyl_carbon, aromatic_name)
             if arom:
                 return arom
-            #: the aromatic handler FAILED CLOSED on a complex ring substituent
+            # the aromatic handler FAILED CLOSED on a complex ring substituent
             # (ether/ester/hetero-alkyl it would otherwise drop). Fall through to the
             # substituent-complete neutralize->name->-oate path below rather than
             # returning its empty decline.
@@ -7056,8 +7056,8 @@ def emit_uronium(mol, sites) -> str:
 def name_quaternary_aminium(mol, cation_site: Dict) -> str:
     """Systematic ``-aminium`` PIN for a STANDALONE quaternary ammonium cation.
 
-    a phase.1 (method (1) + Table 7.4; the Blue Book:41354,
-    41429-41438): a quaternary N (formal charge +1, 0 H, degree >= 4) is named by
+    a phase.1 (method (1) + Table 7.4; the
+    Blue Book): a quaternary N (formal charge +1, 0 H, degree >= 4) is named by
     treating the SENIOR carbon chain through N as the amine parent (``-amine``
     suffix), the other three N-branches as ``N,N,N-``/``N,N-``/``N-`` substituent
     prefixes, then appending ``-ium`` (``methanamine`` -> ``methanaminium``):
@@ -7168,7 +7168,7 @@ def name_quaternary_aminium(mol, cation_site: Dict) -> str:
         features.functional_groups.pop('ammonium', None)
         namer._classify(features)
 
-        #: the amine is the principal characteristic group, so
+        # the amine is the principal characteristic group, so
         # the N-attached carbon must be position 1 of the parent chain (lowest
         # locant to the PG). find_principal_chain can orient a symmetric-length
         # parent from the WRONG end when equal-length N-branches compete — e.g.

@@ -52,7 +52,7 @@ _TIER_CONTRACT = {
     # glycoluril (rows 34, 36): an ortho-fused bicycle of two 5-rings, so its PIN
     # is a hydro-fusion name (the Blue Book, "Fusion
     # nomenclature gives preferred IUPAC names only to compounds having at least
-    # two rings of at least five or more members";, 'hydro'
+    # two rings of at least five or more members"; 'hydro'
     # prefixes), an imidazo[4,5-d]imidazole-2,5-dione the PIN tier cannot build.
     # Best-effort: 'cis-3,7-dioxo-2,4,6,8-tetraazabicyclo[3.3.0]octane'.
     "O=C1N[C@H]2NC(=O)N[C@H]2N1":
@@ -75,7 +75,7 @@ _TIER_CONTRACT = {
     # which silently dropped the 2-(2-hydroxypropan-2-yl)-5-methyloxolan-5-yl side
     # chain (the Blue Book: every substituent is cited as a prefix
     # or suffix). The NP producer now declines; no NP-parent name is a PIN (
-    #, "Preferred IUPAC names (PINs) are not identified for the compounds
+    # "Preferred IUPAC names (PINs) are not identified for the compounds
     # in this Chapter"), and the PIN tier has no other producer, so it fails
     # closed (it already did in production). Best-effort, RT-exact:
     # '(2S,5S)-2-(2-hydroxypropan-2-yl)-5-methyl-5-{(1R,2R,7R,10R,11R,14S,15R)-
@@ -90,7 +90,7 @@ _TIER_CONTRACT = {
 # ships 'germacrane', a gold-validated np_stereoparent name (gold row
 # P14C-, "(c)"; the Blue Book lists it), by design although
 # OPSIN cannot parse it (the np_stereoparent carve-out of the validity gate).
-# Applying 's "PINs are not identified" to the class would cost
+# Applying the rule's "PINs are not identified" to the class would cost
 # up to 53 gold passes, so the PIN tier keeps it and these OPSIN-format checks of
 # the PIN name are strict xfails. The best-effort tier gives the verified
 # systematic name instead (TestStereoFormatGermacrane below).

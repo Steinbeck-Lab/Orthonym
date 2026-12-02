@@ -443,8 +443,8 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 5, 1: 6, 2: 7, 3: '7a', 4: '3a', 5: 4, 6: 3, 7: 2, 8: 1},
         'systematic': '2,3-dihydro-1-benzofuran',
     },
-    # 2H-chromene -> PIN 2H-1-benzopyran (line 1736; line 24647 '2H-1-benzopyran (PIN)';
-    # line 19453 '2H-1-benzopyran (PIN)  2H-chromene'). Same ring system => iupac_locants unchanged.
+    # 2H-chromene -> PIN 2H-1-benzopyran (the Blue Book '2H-1-benzopyran (PIN)';
+    # the Blue Book '2H-1-benzopyran (PIN) 2H-chromene'). Same ring system => iupac_locants unchanged.
     'C1=Cc2ccccc2OC1': {
         'name': '2H-1-benzopyran',
         'tautomer_locant': 2,
@@ -738,8 +738,8 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 10,
         'iupac_locants': {0: 6, 1: 7, 2: 8, 3: '8a', 4: '4a', 5: 5, 6: 4, 7: 3, 8: 2, 9: 1},
     },
-    # isothiochromane -> PIN 3,4-dihydro-1H-2-benzothiopyran (BB Table 3.1, line 17018;
-    # retained name isothiochromane is NOT a PIN, line 16509 / line 24256)
+    # isothiochromane -> PIN 3,4-dihydro-1H-2-benzothiopyran (BB Table 3.1, the Blue Book;
+    # retained name isothiochromane is NOT a PIN, the Blue Book)
     'c1ccc2c(c1)CCSC2': {
         'name': '3,4-dihydro-1H-2-benzothiopyran',
         'tautomer_locant': None,
@@ -747,7 +747,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 10,
         'iupac_locants': {0: 6, 1: 7, 2: 8, 3: '8a', 4: '4a', 5: 5, 6: 4, 7: 3, 8: 2, 9: 1},
     },
-    # isoselenochromane -> PIN 3,4-dihydro-1H-2-benzoselenopyran (BB Table 3.1, line 17020)
+    # isoselenochromane -> PIN 3,4-dihydro-1H-2-benzoselenopyran (BB Table 3.1, the Blue Book)
     'c1ccc2c(c1)CC[Se]C2': {
         'name': '3,4-dihydro-1H-2-benzoselenopyran',
         'tautomer_locant': None,
@@ -755,7 +755,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 10,
         'iupac_locants': {0: 6, 1: 7, 2: 8, 3: '8a', 4: '4a', 5: 5, 6: 4, 7: 3, 8: 2, 9: 1},
     },
-    # isotellurochromane -> PIN 3,4-dihydro-1H-2-benzotelluropyran (BB Table 3.1, line 17022)
+    # isotellurochromane -> PIN 3,4-dihydro-1H-2-benzotelluropyran (BB Table 3.1, the Blue Book)
     'c1ccc2c(c1)CC[Te]C2': {
         'name': '3,4-dihydro-1H-2-benzotelluropyran',
         'tautomer_locant': None,
@@ -1057,7 +1057,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         # PIN requires the fusion-locant descriptor [b,d]; bare
         # 'dibenzofuran' is general/retained-style. dibenzofuran is NOT in
         # Table 2.8 retained heterocycles, so PIN style needs the descriptor.
-        # BB verbatim: 'dibenzo[b,d]furan-1-yl (PIN)' (line 7475, 'not
+        # BB verbatim: 'dibenzo[b,d]furan-1-yl (PIN)' (the Blue Book, 'not
         # ...dibenzofuran'). The fixed skeleton always fuses on sides b (2,3)
         # and d (4,5), so [b,d] is a constant of this entry.
         'name': 'dibenzo[b,d]furan',
@@ -1068,7 +1068,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     },
     # dibenzo[b,d]thiophene  (same skeleton, S substitutes for O at idx 6 -> identical grid)
     # PIN needs the [b,d] descriptor; not in Table 2.8. BB verbatim
-    # 'dibenzo[b,d]thiophene] (PIN)' (line 11250).
+    # 'dibenzo[b,d]thiophene] (PIN)' (the Blue Book).
     'c1ccc2c(c1)sc1ccccc12': {
         'name': 'dibenzo[b,d]thiophene',
         'tautomer_locant': None,
@@ -1166,7 +1166,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'ring_system': 'tricyclic',
         'parent_atoms': 15,
         # the ring chalcogen is position 10, flanked by C4a and C10a (
-        #, traditional xanthene numbering); it was labelled '10a' and its
+        # traditional xanthene numbering); it was labelled '10a' and its
         # fusion neighbour '4b'
         'iupac_locants': {0: '=O', 1: 9, 2: '9a', 3: 1, 4: 2, 5: 3, 6: 4, 7: '4a', 8: 10, 9: '10a', 10: 5, 11: 6, 12: 7, 13: 8, 14: '8a'},
         'is_retained_name': True,
@@ -1178,7 +1178,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'ring_system': 'tricyclic',
         'parent_atoms': 15,
         # the ring chalcogen is position 10, flanked by C4a and C10a (
-        #, traditional xanthene numbering); it was labelled '10a' and its
+        # traditional xanthene numbering); it was labelled '10a' and its
         # fusion neighbour '4b'
         'iupac_locants': {0: '=O', 1: 9, 2: '9a', 3: 1, 4: 2, 5: 3, 6: 4, 7: '4a', 8: 10, 9: '10a', 10: 5, 11: 6, 12: 7, 13: 8, 14: '8a'},
         'is_retained_name': True,
@@ -1209,7 +1209,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 2, 1: 3, 2: 4, 3: '4a', 4: '9a', 5: 1, 6: 9, 7: '8a', 8: 8, 9: 7, 10: 6, 11: 5, 12: '10a', 13: 10},
     },
     # 2-benzofuran (PIN; isobenzofuran/benzo[c]furan are non-PIN synonyms —
-    # Blue Book line 11829: "2-benzofuran (PIN) isobenzofuran benzo[c]furan";
+    # Blue Book the Blue Book: "2-benzofuran (PIN) isobenzofuran benzo[c]furan";
     # cf. its dione = phthalic anhydride = 2-benzofuran-1,3-dione, the Blue Book)
     'c1ccc2cocc2c1': {
         'name': '2-benzofuran',
@@ -1981,8 +1981,8 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 10,
         'iupac_locants': {0: 6, 1: 7, 2: 8, 3: '8a', 4: '4a', 5: 5, 6: 4, 7: 3, 8: 2, 9: 1},
     },
-    # selenochromane -> PIN 3,4-dihydro-2H-1-benzoselenopyran (BB Table 3.1, line 17008;
-    # retained name selenochromane is NOT a PIN, line 16509 / line 24256)
+    # selenochromane -> PIN 3,4-dihydro-2H-1-benzoselenopyran (BB Table 3.1, the Blue Book;
+    # retained name selenochromane is NOT a PIN, the Blue Book)
     'c1ccc2c(c1)CCC[Se]2': {
         'name': '3,4-dihydro-2H-1-benzoselenopyran',
         'tautomer_locant': None,
@@ -1990,8 +1990,8 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 10,
         'iupac_locants': {0: 6, 1: 7, 2: 8, 3: '8a', 4: '4a', 5: 5, 6: 4, 7: 3, 8: 2, 9: 1},
     },
-    # tellurochromane -> PIN 3,4-dihydro-2H-1-benzotelluropyran (BB Table 3.1, line 17010;
-    # retained name tellurochromane is NOT a PIN, line 16509 / line 24256)
+    # tellurochromane -> PIN 3,4-dihydro-2H-1-benzotelluropyran (BB Table 3.1, the Blue Book;
+    # retained name tellurochromane is NOT a PIN, the Blue Book)
     'c1ccc2c(c1)CCC[Te]2': {
         'name': '3,4-dihydro-2H-1-benzotelluropyran',
         'tautomer_locant': None,
@@ -2650,7 +2650,7 @@ def _match_adds_no_ring_bond(mol, atom_mapping, key) -> bool:
     return have == want
 
 
-#: elements that can carry an indicated hydrogen (a mancude saturated
+# elements that can carry an indicated hydrogen (a mancude saturated
 # position). Mirrors ``rules.ring_assemblies._INDICATED_H_ATOM_ELEMENTS`` (kept
 # local to avoid a data->rules import): B, C, N, Si, P, Ge, As, Sn, Sb, Bi. The
 # divalent chalcogens O/S/Se are deliberately EXCLUDED — a ring O/S/Se is always
@@ -3107,7 +3107,7 @@ def _select_lowest_locant_match(mol, matches, iupac_locants):
     is immaterial and byte-identical.
     """
     matches = [list(m) for m in matches]
-    if not matches:                       #: self-defensive (callers guard too)
+    if not matches:                       # self-defensive (callers guard too)
         return []
     if len(matches) <= 1:
         return matches[0]

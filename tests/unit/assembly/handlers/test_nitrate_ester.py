@@ -59,7 +59,7 @@ def test_nitrite_esters_unchanged(smiles, expected):
 # Outside the producer: a senior class names the parent and keeps the prefix
 # ('3-(nitrooxy)propanoic acid', 'ethyl 3-(nitrooxy)propanoate'), and a polyol
 # ester, whose PIN names the alcohol component by a multivalent group
-#, keeps its best-effort name.
+# keeps its best-effort name.
 SENIOR_PARENT = {
     "acid": ("OC(=O)CCO[N+](=O)[O-]", "3-(nitrooxy)propanoic acid"),
     "ester": ("CCOC(=O)CCO[N+](=O)[O-]", "ethyl 3-(nitrooxy)propanoate"),

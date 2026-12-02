@@ -63,8 +63,8 @@ def _ring_system(mol, idx: int) -> Set[int]:
 
 
 def _ring_component(mol, ring_atom: int) -> tuple:
-    """``(0, score of the ring system, -substituents)``: a ring ranks before every chain (the Blue Book:
-    19336: "Within the same class, a ring or ring system has seniority over a chain"); two rings by the engine's reading of
+    """``(0, score of the ring system, -substituents)``: a ring ranks before every chain (the
+    Blue Book: "Within the same class, a ring or ring system has seniority over a chain"); two rings by the engine's reading of
     "SENIORITY ORDER ONLY FOR RINGS AND RING SYSTEMS", to (g) (: a heterocycle, a
     nitrogen atom, the senior heteroatom, the greater number of rings, of skeletal atoms, of heteroatoms, of the senior
     heteroatoms), then the kinds of ring system of and the criteria of that decide between rings

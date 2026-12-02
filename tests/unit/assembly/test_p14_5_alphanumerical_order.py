@@ -25,7 +25,7 @@ one of them landing alone made a name WORSE -- the reason this shipped as a unit
    `[1-chloroethyl]phenoxy`; `[` is ASCII 91, below every lowercase letter, so it was
    cited ahead of `chloroethyl` and -- through -- took locant 1.
 
-4. **Letters and locants were compared as one string.** 's preamble
+4. **Letters and locants were compared as one string.** the rule's preamble
    compares "*Nonitalic Roman letters ... first*" and only "*When all the Roman letters
    are identical*" the locants. A single key string conflates the stages, so a leading
    digit decided comparisons that letters should have.

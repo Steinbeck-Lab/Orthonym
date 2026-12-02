@@ -1,5 +1,5 @@
 """identical-Roman-letter prefixes cited lowest-locant-first
-(Wave-2 P0c Task 7). BB the Blue Book + worked example line 3531.
+(Wave-2 P0c Task 7). BB the Blue Book + worked example the Blue Book.
 """
 from orthonym.assembly.naming_utils import prefix_citation_sort_key
 

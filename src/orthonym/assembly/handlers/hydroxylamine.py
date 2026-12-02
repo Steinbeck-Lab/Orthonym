@@ -275,7 +275,7 @@ def _format_locant_block(names: List[str], locant: str) -> List[Tuple[str, str]]
 # "tert-butyloxy: see tert-butoxy*"), and certainly not the over-enclosed
 # '(tert-butyl)oxy' this module used to emit.
 #
-# Every key is matched EXACTLY and every value is 's "no substitution" /
+# Every key is matched EXACTLY and every value is the rule's "no substitution" /
 # fully-substitutable form as cited, so a substituted R (which arrives spelled with
 # locants, e.g. '2-methylpropan-2-yl') can never reach a contraction it is not
 # entitled to.

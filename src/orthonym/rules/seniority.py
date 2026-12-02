@@ -363,7 +363,7 @@ SENIORITY_ORDER = [
     "tertiary_alcohol",
     "phenol",
     "enol",
-    "alcohol",         #: generic catch-all, same seniority tier as other alcohols
+    "alcohol",         # generic catch-all, same seniority tier as other alcohols
     # Class 17 "Hydroxy compounds and chalcogen analogues" (alcohols/phenols/thiol/
     # selenol/tellurol) — all senior to class 18 hydroperoxide. name-hygiene fix/DEF- (169.7):
     # hydroperoxide MOVED below the chalcogen-ols (was incorrectly above thiol with a
@@ -739,7 +739,7 @@ SUFFIX_FORMS = {
     # a phase Tier FRN-C: chalcogen-aldehyde/ketone SUFFIX_FORMS per AUDIT-FRN LOCK
     # PIN short form -selenal / -tellural (parallel to -thial per)
     # C- (V-2): the added-carbon ("carbo*") forms are carboselenaldehyde /
-    # carbotelluraldehyde (Blue Book Table 28, BB ~line 18827/18829) — NOT the
+    # carbotelluraldehyde (Blue Book Table 28, the Blue Book) — NOT the
     # "carboseleno-/carbotelluro-aldehyde" (extra 'o') typo, which mirrored the
     # acid/amide infix form by mistake. cf. the correct "carbothialdehyde" above.
     "selenoaldehyde": ("selenal", "carboselenaldehyde"),
@@ -752,7 +752,7 @@ SUFFIX_FORMS = {
     "tertiary_alcohol": ("ol", "ol"),
     "phenol": ("ol", "ol"),
     "enol": ("ol", "ol"),
-    "alcohol": ("ol", "ol"),  #: generic catch-all suffix form
+    "alcohol": ("ol", "ol"),  # generic catch-all suffix form
     "thiol": ("thiol", "thiol"),
     "selenol": ("selenol", "selenol"),
     "tellurol": ("tellurol", "tellurol"),  # functional-group perception fix (169.7): Te -ol analogue
@@ -914,7 +914,7 @@ PREFIX_FORMS = {
     "tertiary_alcohol": "hydroxy",
     "phenol": "hydroxy",
     "enol": "hydroxy",
-    "alcohol": "hydroxy",  #: generic catch-all prefix form
+    "alcohol": "hydroxy",  # generic catch-all prefix form
     "thiol": "sulfanyl",
     "selenol": "selanyl",
     "tellurol": "tellanyl",   # functional-group perception fix (169.7): Te analogue of sulfanyl/selanyl
@@ -955,8 +955,8 @@ PREFIX_FORMS = {
     # Wave2 T2b: terminal N-heteroatom preselected prefixes. BB verbatim:
     # 'aminooxy (preselected prefix) (note that there is no elision of the
     # final letter o of amino)' + '2-(aminooxy)ethan-1-amine (PIN)'
-    #; 'diazenyl (preselected prefix; see)'
-    #; '-NH-Cl chloroamino (preselected prefix)'.
+    # 'diazenyl (preselected prefix; see)'
+    # '-NH-Cl chloroamino (preselected prefix)'.
     "aminooxy": "aminooxy",
     # W3-P11: -O-NO2 preselected prefix 'nitrooxy' (BB verbatim);
     # compound '(nitrooxy)' takes enclosing marks (see needs_brackets).
@@ -1109,7 +1109,7 @@ PREFIX_FORMS = {
     "tertiary_phosphine": None,
     "secondary_phosphine": None,
     "primary_phosphine": None,
-    #: New FG prefix forms
+    # New FG prefix forms
     "hydroxamic_acid": "hydroxycarbamoyl",  # method (2), the Blue Book (not "N-hydroxyamido")
     "cyanate": "cyanato",                 # IUPAC
     "thiocyanate": "thiocyanato",         # IUPAC
@@ -1236,8 +1236,8 @@ def _promoted_oxoacid_ester(mol, functional_groups, head_name, head_matches=()):
 
     Decided in the final round of lane/l17: a PARTIAL ester ('dihydrogen phosphate', 'hydrogen sulfate') is an ESTER of
     class 9 ranked by its acid, not an acid of class 7 above the carbamate and the carboxylic esters (the reading that the
-    free hydrogen is a free acid group). "When anions are different, two methods are used" (the Blue Book:
-    31831): "The seniority order of anions is corresponding to that of acids (see seniority order of acids in)", the
+    free hydrogen is a free acid group). "When anions are different, two methods are used" (the
+    Blue Book): "The seniority order of anions is corresponding to that of acids (see seniority order of acids in)", the
     anion of a partial ester ('hydrogen sulfate') being one of the anions; "Esters of mononuclear noncarbon
     oxoacids": "Partial acid esters of polybasic acids are named by citing alkyl groups ... followed by the word
     'hydrogen'", an ester name; and the Blue Book's own phosphatidylethanolamine, a partial phosphate

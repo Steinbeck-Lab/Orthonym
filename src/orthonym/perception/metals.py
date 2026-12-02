@@ -699,7 +699,7 @@ def compute_hapticity(mol: "Chem.Mol", metal_atom_idx: int,
 
 # W8-P9 Task 9.2: the TRUE-METAL subset of METAL_ELEMENT_SYMBOLS used by
 # has_covalent_metal_carbon_bond — Groups 1, 2, and 3-12 (+ lanthanides/
-# actinides), per BB 's own three-way split: "(1) elements of Groups 1
+# actinides), per BB the rule's own three-way split: "(1) elements of Groups 1
 # and 2; (2) elements of Groups 3-12 (the transition metals); (3) elements
 # of Groups 13-16". Deliberately EXCLUDES the Group 13-16 metalloids (B, Al,
 # Ga, In, Tl, Si, Ge, Sn, Pb, As, Sb, Bi, Te, Po): those ALWAYS have a

@@ -307,7 +307,7 @@ _C1_ACID_C_SUBSTITUTED = {
 # --- W3-P05: carbonic-acid pseudohalides ---
 # Carbonic acid (HO-CO-OH) with one -OH replaced by a pseudohalide (cyanido,
 # azido) -> the retained ``carbono{pseudohalide}idic acid`` PIN (
-#, cyanido infix; the Blue Book 'NC-CO-OH carbonocyanidic acid (PIN)'; the Blue Book
+# cyanido infix; the Blue Book 'NC-CO-OH carbonocyanidic acid (PIN)'; the Blue Book
 # carbonazidic acid). As with the halides, FORBIDS the
 # substituted-formic-acid name ('1-cyanomethanoic acid'). Exact full-molecule
 # canonical-SMILES keys => zero false positives: cyanoacetic acid (N#CCC(=O)O)
@@ -491,7 +491,7 @@ def _amido_n_prefix(mol, n_idx: int, p_idx: int) -> Optional[str]:
     _MULT = multiplier_table(3, one="")
     counts = Counter(sub_names)
     segs = []
-    #: the guard above is the shared chokepoint, so a prefix here may carry
+    # the guard above is the shared chokepoint, so a prefix here may carry
     # a locant or a retained italicized prefix. The italic-N locant is joined by a
     # hyphen, so an unmarked locanted prefix would read as two locant sets --
     # enclosing marks come from the shared primitive:
@@ -921,7 +921,7 @@ def name_p_oxoacid_halide_amide(mol) -> Optional[str]:
         # parent hydride is a preselected name is named SUBSTITUTIVELY, not by the
         # functional class 'amide' (H2B-NH2 -> boranamine, *not* borinic amide).
         # Phosphane/arsane/stibane (PH3/AsH3/SbH3) are preselected parent hydrides
-        #, so the bare trivalent -ous hydride amide H2E-NH2 / HE(NH2)2
+        # so the bare trivalent -ous hydride amide H2E-NH2 / HE(NH2)2
         # (oxo == 0 AND no organyl) is the substitutive amine phosphanamine /
         # arsanamine / stibanamine (amine is expressed as suffix), NOT
         # 'phosphinous amide'.  The functional-class -ous amide stays the PIN only
@@ -1979,7 +1979,7 @@ def _labelled_if_undesignated(name, acid_cs, terminals, order):
 #     the numerical prefix 'di'", with N1/N3 and numerical locants: 'dicarbonic
 #     diamide (PIN)', 'N1-(propan-2-yl)dicarbonic diamide (PIN)', 'N1-methyl-2-thio-
 # tricarbonic diamide (PIN)', and the condensed ureas of
-#, 'N1-methyl-2-imidodicarbonic diamide (PIN)'.
+# 'N1-methyl-2-imidodicarbonic diamide (PIN)'.
 # Each recogniser accounts for every heavy atom and fails closed (None) otherwise.
 
 _CYANIC_EXCLUDED_CLASS = {"cyanide"}          # N#C-C#N is 'oxalonitrile' (retained)
