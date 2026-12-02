@@ -29,6 +29,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from ..assembly.acyl_prefix import demoted_n_carbamoyl
 from ..data.locant_text import render_locants
 from .azole_numbering import indicated_locants, numbering_starts, pyrrole_type_atoms
+from .lambda_table_ring import lambda_on_table_name
 from .pyrrole_type import is_pyrrole_type
 from .ring_numbering_ties import ring_numbering_tie_key as _ring_tie_key
 
@@ -2548,7 +2549,8 @@ def _name_lambda_heteromonocycle(mol, oriented, heteroatom_locants, info) -> Opt
     return ih_prefix + _apply_retained_stem(hw)
 
 
-def name_heterocycle(mol, ring_atoms, principal_group_atoms=None, substituent_holds_h=False) -> Optional[str]:
+def name_heterocycle(mol, ring_atoms, principal_group_atoms=None, substituent_holds_h=False,
+                     cite_lambda_on_table=False) -> Optional[str]:
     """
     Generate IUPAC name for a heterocyclic ring.
 
@@ -2577,13 +2579,12 @@ def name_heterocycle(mol, ring_atoms, principal_group_atoms=None, substituent_ho
         >>> name_heterocycle(mol2, ring2)
         'oxirane'
     """
-    # Get ring canonical SMILES for retained name lookup
     ring_smiles = get_ring_canonical_smiles(mol, ring_atoms)
 
-    # Check retained names FIRST
+    # Check retained names FIRST (cited with a lambda on request: rules/lambda_table_ring.py)
     retained = get_retained_name(ring_smiles)
     if retained:
-        return retained
+        return (cite_lambda_on_table and lambda_on_table_name(mol, ring_atoms, retained)) or retained
 
     #: lambda-convention heteromonocycle. Must run BEFORE the
     # partial-saturation and plain-HW paths so a hypervalent ring never
@@ -2611,7 +2612,6 @@ def name_heterocycle(mol, ring_atoms, principal_group_atoms=None, substituent_ho
     info = classify_heterocycle(mol, ring_atoms)
     oriented, _ = orient_heterocycle(mol, ring_atoms)
 
-    # Get heteroatom locants from oriented ring
     heteroatom_locants = get_heteroatom_locants(oriented, mol)
 
     ring_size = info['ring_size']

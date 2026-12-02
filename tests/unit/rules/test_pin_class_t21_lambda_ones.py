@@ -74,8 +74,16 @@ DECLINED_ROWS = [
 # A group of the class of the ketone beside the heterone, or a senior one, or an acyl on the ring nitrogen (a ketone of
 # the PIN): the heterone is not the suffix, and no PIN is built for the ring here.
 NOT_TAKEN_ROWS = [
-    "OC(=O)C1CCS(=O)(=O)C1",
     "O=S1(=O)CCCN1C(=O)C",
+]
+
+# A senior class takes the suffix and the ring heterone is cited as 'oxo' on the lambda parent: the substituted
+# heterocycle path names it since its table ring takes the lambda (rules/lambda_table_ring.lambda_on_table_name;
+# the Blue Book; the heterone under a senior class is the prefix 'oxo', the Blue Book, as on the lambda atoms
+# of '3,5,7-trioxo-2,4,6,8-tetraoxa-3λ4,5λ4,7λ4-trithiadecan-10-oic acid (PIN)', the Blue Book). Before, the lambda-less
+# '1,1-dioxothiolane-3-carboxylic acid' was declined.
+SENIOR_CLASS_ROWS = [
+    ("OC(=O)C1CCS(=O)(=O)C1", "1,1-dioxo-1λ6-thiolane-3-carboxylic acid"),
 ]
 
 
@@ -100,6 +108,11 @@ def test_the_functional_class_name_is_declined_at_the_pin_tier(smiles):
 @pytest.mark.parametrize("smiles", NOT_TAKEN_ROWS)
 def test_a_senior_or_ketone_group_leaves_the_ring_to_the_other_producers(smiles):
     assert_declined_at_default(smiles)
+
+
+@pytest.mark.parametrize("smiles,pin", SENIOR_CLASS_ROWS)
+def test_a_senior_class_cites_the_heterone_as_oxo_on_the_lambda_parent(smiles, pin):
+    assert_pin_at_both_tiers(smiles, pin)
 
 
 # The amine of a ring heterone is cited as the prefix 'amino' of the heterone, the Blue Book: the ketone class
