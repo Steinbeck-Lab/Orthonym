@@ -1,8 +1,8 @@
-"""/2 neutral nitrile-chalcogenide functional-class suffix handler (W2F p4).
+"""neutral nitrile-chalcogenide functional-class suffix handler (W2F p4).
 
 A neutral nitrile oxide ``R-C#[N+]-[O-]`` is named by functional-class method (1)
 of — the separate word ``oxide`` appended to the nitrile name
-(``benzonitrile oxide`` the Blue Book, ``acetonitrile oxide`` the Blue Book, ``formonitrile
+(``benzonitrile oxide`` the Blue Book``acetonitrile oxide`` the Blue Book, ``formonitrile
 oxide`` the Blue Book), which IS the preferred IUPAC name. Nitrile oxides are "classed
 with zwitterions in the order of compound classes", so they are senior
 to acids/esters — a co-present ester/acid demotes to a prefix.
@@ -17,7 +17,7 @@ salt/anion uses the ``(oxo-λ5-azanylidyne)methyl`` PREFIX path
 (``benzene.py::_nitrile_oxide_prefix``, gated on ``GetFormalCharge < 0``) — the two
 never double-fire.
 
-Mechanism (research ``ring-suffix-trio`` §: strip the ``[O-]`` +
+Mechanism (research ``ring-suffix-trio`` §): strip the ``[O-]`` +
 neutralise the N -> plain nitrile SMILES; re-name it with the nitrile forced as the
 principal group (the ``charged_router._reenter_forced`` pattern); append
 ``" oxide"``. Fail closed (return None) when the nitrile parent cannot be named as a
@@ -26,12 +26,12 @@ when the nitrile-bearing ring is AROMATIC but got mis-named as a saturated
 carbocycle. The BB ester PIN ``4-(methoxycarbonyl)benzonitrile oxide`` stays a
 buildable follow-on: it needs the aromatic-benzene forced-nitrile fix in
 ``_assemble_ring_nitrile_name`` AND enclosing marks for the ``(methoxycarbonyl)``
-compound prefix, a general substituent-rendering feature).
+compound prefix (a general substituent-rendering feature).
 
 Registered in inner_dispatch at priority 975 (specialty-intercept tier, before the
 acid/ester handlers so the senior nitrile oxide wins) — predicate-pure +
 direct-return + ``pool.add`` + ``_inject_stereo_if_missing`` (side_effect
-inventory ).
+inventory ()).
 """
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ from ..name_tree import NameTreeNode, NamingResult
 # zwitterion matches.
 _NITRILE_CHALCOGENIDE_SMARTS = Chem.MolFromSmarts('[C;+0]#[N+]-[O,S,Se,Te;-]')
 
-# Chalcogen atomic number -> the functional-class word /.
+# Chalcogen atomic number -> the functional-class word (/).
 _CHALCOGEN_WORD = {8: "oxide", 16: "sulfide", 34: "selenide", 52: "telluride"}
 
 
@@ -85,7 +85,7 @@ def _is_nitrile_oxide(features: Any) -> bool:
 def name_nitrile_oxide(
     features: Any, mol: Any = None, style: str = "pin",
 ) -> Optional[NamingResult]:
-    """Emit ``<nitrile-name> oxide`` method (1)) for a neutral nitrile
+    """Emit ``<nitrile-name> oxide`` (method (1)) for a neutral nitrile
     oxide. Returns None (defer/fail closed) when the nitrile parent cannot be
     faithfully named."""
     from ..candidate_pool import get_current_pool

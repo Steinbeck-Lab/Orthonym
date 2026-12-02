@@ -2,7 +2,7 @@
 
 Names ANY bridged/fused polycyclic cage — including AROMATIC cages — by
 kekulizing a canonical copy and expressing every former-aromatic bond as an
-explicit ene locant unsaturation). The emitted ``...-polyene`` cage
+explicit ene locant (unsaturation). The emitted ``...-polyene`` cage
 re-parses (OPSIN) to a kekule structure whose canonicalization re-aromatizes
 to the SAME molecule, so structural fidelity is preserved; this is the
 universal ring fallback for the opt-in general engine ONLY. The default
@@ -35,7 +35,7 @@ class _Malformed(Exception):
     locant to itself). Raised inside the reconstructor, never propagated."""
 
 #: Implementation ceilings on the cage this module will analyse. The Blue Book
-#: sets NO upper size limit on von Baeyer nomenclature is construction
+#: sets NO upper size limit on von Baeyer nomenclature (is construction
 #: rules only), so both numbers are ours, not nomenclature's. They guard only
 #: this module -- the default PIN path (``polycyclic.name_polycyclic_complete``)
 #: caps nothing above ``ring_count < 2``.
@@ -74,12 +74,12 @@ MAX_CAGE_RINGS = 8
 #: the best-effort tier under six values of the ring ceiling, every name read back
 #: by an independent OPSIN call (full standard InChIKey):
 #:
-#: ring ceiling 11 15 20 30 40 100
-#: named 0 87 86 86 86 86
-#: read back - 87 86 86 86 86 (no name was wrong)
-#: median s 10.2 16.7 17.8 17.8 17.8 17.7
-#: p95 s 25.0 29.5 31.4 30.8 32.8 32.3
-#: TIMEOUT@120 0 2 2 2 2 2
+#:     ring ceiling   11     15     20     30     40     100
+#:     named           0     87     86     86     86     86
+#:     read back       -     87     86     86     86     86   (no name was wrong)
+#:     median s     10.2   16.7   17.8   17.8   17.8   17.7
+#:     p95 s        25.0   29.5   31.4   30.8   32.8   32.3
+#:     TIMEOUT@120     0      2      2      2      2      2
 #:
 #: Every whole ring system that names has at most 15 rings (12: 33 rows, 13: 50,
 #: 14: 2, 15: 1); the one other name is a spiro union of two polycyclic parts that
@@ -244,10 +244,10 @@ def cage_caps() -> Tuple[int, int]:
 
 def is_biconnected_ring_system(mol, atoms) -> bool:
     """True iff ``atoms`` is ONE ring system with no free spiro union: connected
-    through ring bonds, and no atom whose removal splits it: a spiro atom is
+    through ring bonds, and no atom whose removal splits it (a spiro atom is
     "a single atom common to both rings", so it is such a cut atom). A set of several
     ring systems, or a spiro union of polycyclic parts, is not a von Baeyer system
-     names the latter from its parts)."""
+    (names the latter from its parts)."""
     atoms = set(atoms)
     if not atoms:
         return False
@@ -291,7 +291,7 @@ def is_biconnected_ring_system(mol, atoms) -> bool:
 
 def within_ring_ceiling(mol, atoms, n_rings: int, ceiling: int) -> bool:
     """True iff a ring-atom set of ``n_rings`` rings is analysed under ``ceiling``
-    (``cage_caps[1]``). Up to ``BEST_EFFORT_MAX_UNION_RINGS`` (and at the PIN
+    (``cage_caps()[1]``). Up to ``BEST_EFFORT_MAX_UNION_RINGS`` (and at the PIN
     tier, whose ceiling is below it) the count alone decides; above it only one
     biconnected ring system is analysed (see the a performance pass note at
     ``BEST_EFFORT_MAX_CAGE_RINGS``)."""
@@ -349,7 +349,7 @@ class RingAnalysis:
 
     descriptor: str                 # e.g. "bicyclo[2.2.1]" / "spiro[4.5]"
     total_atoms: int
-    hetero_prefix: str              # "" | "7-oxa" | "2,5-diaza"...
+    hetero_prefix: str              # "" | "7-oxa" | "2,5-diaza" ...
     unsaturation: dict              # {'double_bonds': [...], 'triple_bonds': [...]}
     cage_atoms: Tuple[int, ...]     # ORIGINAL (input-mol) indices
     atom_to_locant: Dict[int, int]  # ORIGINAL idx -> ring locant
@@ -364,8 +364,8 @@ class RingAnalysis:
     # token over-claim the heteroatoms it does not spell. MUST come from the
     # same builder that spelled ``hetero_prefix`` (never a second, differently
     # -spelling one) so the decomposition agrees with the string by
-    # construction. Defaults to  so a hand-built or foreign-shaped analysis
-    # stays valid;  means "not reported" and consumers must fall back to
+    # construction. Defaults to () so a hand-built or foreign-shaped analysis
+    # stays valid; () means "not reported" and consumers must fall back to
     # whole-parent attribution, NOT assume the ring is all-carbon.
     hetero_per_atom: Tuple[Tuple[int, str], ...] = ()
 
@@ -378,7 +378,7 @@ class UniversalCage(RingAnalysis):
     """
 
 
-#: ``bicyclo[`` / ``tricyclo[`` /... head, capturing the bracket body.
+#: ``bicyclo[`` / ``tricyclo[`` / ... head, capturing the bracket body.
 _VB_HEAD_RE = re.compile(r'^[a-z]+cyclo\[(.+)\]$')
 #: one secondary-bridge term: ``2^3,7`` (PIN typography) or ``2(3,7)`` (the
 #: older parenthesis form ``_build_descriptor`` also emits; OPSIN parses both).
@@ -432,18 +432,18 @@ def reconstruct_von_baeyer_skeleton(descriptor: str, secondary_order=None):
     The numbering is not a convention of ours; it is read straight off the Blue
     Book, which is what makes this a proof rather than a heuristic:
 
-    * ** "Numbering bicyclic alicyclic hydrocarbons"**
-      (``the Blue Book Blue Book``): *"The bicyclic ring system is numbered
+    * "Numbering bicyclic alicyclic hydrocarbons"**
+      (the Blue Book): *"The bicyclic ring system is numbered
       starting with one of the bridgeheads and proceeding first along the longer
       segment of the main ring to the second bridgehead, then back to the first
       bridgehead along the unnumbered segment of the main ring. Numbering is
       completed by numbering the main bridge beginning with the atom next to the
       first bridgehead."*
-    * ** "Numbering the secondary bridge"** (``:9623``): *"After the
+    * "Numbering the secondary bridge"**: *"After the
       main ring and main bridge have been numbered, the independent secondary
       bridge is numbered continuing from the higher numbered bridgehead of the
       main ring."*
-    * ** "Numbering of secondary bridges"** (``:9711``): *"the
+    * "Numbering of secondary bridges"**: *"the
       numbering continues from the highest number of the main ring and main
       bridge. Each secondary bridge is numbered in turn starting with the
       independent secondary bridge linked to the highest numbered bridgehead
@@ -454,7 +454,7 @@ def reconstruct_von_baeyer_skeleton(descriptor: str, secondary_order=None):
 
     ``secondary_order`` overrides the order in which the secondary bridges
     consume locants. fixes that order by descending attachment
-    bridgehead, but leaves ties to; the caller uses this to try the
+    bridgehead, but leaves ties to the caller uses this to try the
     remaining orderings rather than false-reject a cage whose only deviation is
     a tie-break, which is a *preference* question and not a legality one.
     """
@@ -464,7 +464,7 @@ def reconstruct_von_baeyer_skeleton(descriptor: str, secondary_order=None):
     (a, b, c), secondary = parsed
     if a < 0 or b < 0 or c < 0:
         return None
-    #: the bicyclic numbers are cited in descending order, and the
+    # the bicyclic numbers are cited in descending order, and the
     # numbering rule above ("first along the LONGER segment") depends on it.
     if a < b or b < c:
         return None
@@ -552,7 +552,7 @@ def audit_von_baeyer_descriptor(
 
     * **False rejections.** ``BridgeInfo.atoms`` for a secondary bridge is stored
       in the opposite order to the bond path (numbering runs from the *higher*
-      numbered bridgehead,, so the walk crossed a non-bonded pair and
+      numbered bridgehead), so the walk crossed a non-bonded pair and
       the audit refused **556/8,201** enumerated and **14/1,623** corpus cages
       whose emitted name was perfectly correct.
     * **False acceptances.** The bridge list can agree with itself while the
@@ -562,7 +562,7 @@ def audit_von_baeyer_descriptor(
     Set-equality against the string catches both, and is what the name is
     actually judged on. It is deliberately independent of OPSIN: both downstream
     gates (the validity gate and) are documented FAIL-OPEN when Java is
-    unavailable (``namer.py:588``, ``:608``), and with them off **30** enumerated
+    unavailable (``namer.py:588``), and with them off **30** enumerated
     cages ship a descriptor whose brackets account for fewer atoms than its own
     stem counts (e.g. ``tetracyclo[5.1.1.2^3,6]dodecane`` -- 11 bracketed atoms,
     ``dodecane`` = 12). This floor refuses those without asking Java.
@@ -577,12 +577,12 @@ def audit_von_baeyer_descriptor(
     total, asserted = rebuilt
     if total != len(cage):
         return False
-    #, under "DEFINITIONS AND TERMINOLOGY"
-    # (``the Blue Book Blue Book``): *"A 'polycyclic system' contains a
+    # under "DEFINITIONS AND TERMINOLOGY"
+    # (the Blue Book): *"A 'polycyclic system' contains a
     # number of rings equal to the minimum number of scissions required to
     # convert the system into an acyclic skeleton. The number of rings is
     # indicated by the nondetachable prefix 'bicyclo' (not dicyclo), 'tricyclo',
-    # 'tetracyclo', etc."* The word is part of the name, so a descriptor whose
+    # 'tetracyclo', etc."*  The word is part of the name, so a descriptor whose
     # brackets are right but whose ring-count word is wrong still denotes the
     # wrong system -- ``tetracyclo[3.3.1.1^3,7]`` for adamantane passed every
     # other clause of this audit.
@@ -626,7 +626,7 @@ def _stereo_aware_match(mol, canon):
 
     A match that ignores stereo may map the two symmetric halves of a molecule the wrong way round:
     the E double bond of ``mol`` onto the Z bond of ``canon``, so that a stereodescriptor is cited at
-    the locant of the other half (``(3E,7Z)`` for ``(3Z,7E)``, by the SMILES spelling, (j)
+    the locant of the other half (``(3E,7Z)`` for ``(3Z,7E)``, by the SMILES spelling
     wants the Z at the lower locant). With ``useChirality`` the mapping keeps stereo; when no such
     match exists the plain one stands, as before.
     """
@@ -671,7 +671,7 @@ def _canonical_copy_and_match(mol):
     """``(canon, match, mol_for_match)``: the canonical re-parse of ``mol``, the atom mapping onto it
     and the molecule the match was made against, or ``None``.
 
-    Moved unchanged out of:func:`analyze_cage_universal`, which may not grow.
+    Moved unchanged out of :func:`analyze_cage_universal`, which may not grow.
     """
     # The self-consistency check below round-trips `mol` through a canonical
     # SMILES and re-parses it, purely to obtain a canonical atom-order
@@ -706,12 +706,12 @@ def _canonical_copy_and_match(mol):
             # A prior ``Chem.Kekulize(..., clearAromaticFlags=True)`` demotes
             # a bracket-explicit H -- e.g. the pyrrole-type ``[nH]`` in an
             # indole/purine/imidazole-fused system -- from EXPLICIT to
-            # IMPLICIT bookkeeping (``GetTotalNumHs`` stays correct
-            # throughout, but ``GetNumExplicitHs`` drops to 0).
+            # IMPLICIT bookkeeping (``GetTotalNumHs()`` stays correct
+            # throughout, but ``GetNumExplicitHs()`` drops to 0).
             # ``SetAromaticity`` above restores the aromatic FLAG but not
             # that explicit-H bookkeeping, and ``MolToSmiles`` decides
             # whether to write ``[nH]`` vs. bare ``n`` from the
-            # explicit/no-implicit state, not from ``GetTotalNumHs`` alone
+            # explicit/no-implicit state, not from ``GetTotalNumHs()`` alone
             # -- so the canonical SMILES below would silently lose the ring
             # N-H, and re-parsing it would then fail to kekulize entirely
             # (measured on plain pyrrole and on this task's protonated-
@@ -747,7 +747,7 @@ def _graph_match(mol, canon):
     """The atom mapping of ``mol`` onto ``canon`` that holds for the graph and for the element, charge,
     isotope, radical electrons and hydrogen count of every atom and for the chirality of every
     stereocentre, and ignores the bond orders and the aromatic flags, which are the part of the two
-    perceptions that differ; ```` when none exists. Only the atom order of ``canon`` is used from it
+    perceptions that differ; ``()`` when none exists. Only the atom order of ``canon`` is used from it
     (its own Kekule structure is the one analysed).
 
     A molecule with defined stereo is matched with its chirality or not at all (the match that ignores
@@ -820,7 +820,7 @@ def analyze_cage_universal(
     : when ``allow_mancude`` is True the aromatic/mancude-cage refusal
     below is LIFTED -- the cage is kekulized (already done above) and every
     former-aromatic bond is emitted as an explicit von-Baeyer polyene ene
-    locant unsaturation). When False (the default / PIN path) the
+    locant (unsaturation). When False (the default / PIN path) the
     refusal fires exactly as before, so that path is byte-identical.
 
     ``substituent_atoms`` (default None, original-mol atom indices) is the atom set of the group
@@ -889,7 +889,7 @@ def analyze_cage_universal(
     if len(analyzer._find_all_bridgeheads(kek, cage_canon)) < 2:
         return None  # spiro / degenerate: out of G2 scope
     # Map the spiro-junction atom into the canonical index space the analyzer
-    # works in low-locant preference); None -> spiro-blind, byte-
+    # works in (low-locant preference); None -> spiro-blind, byte-
     # identical to every whole-molecule caller.
     spiro_canon = (
         orig_to_canon.get(spiro_atom) if spiro_atom is not None else None
@@ -972,7 +972,7 @@ def analyze_cage_universal(
     # (general_engine.name_general_ring, suffix_core=='one') still fires.
     # NOABSTAIN: read aromaticity off `mol_for_match` (the re-aromatized
     # copy above), never the original `mol` -- an already-Kekulized caller's
-    # `mol` has every `GetIsAromatic` flag cleared, which used to make this
+    # `mol` has every `GetIsAromatic()` flag cleared, which used to make this
     # ALWAYS read False (never mancude) regardless of true aromaticity. That
     # was latent/inert only because the match check above voided the whole
     # call first for every genuinely aromatic cage; now that the match is
@@ -1009,7 +1009,7 @@ def analyze_cage_universal(
 # =====================================================================
 #: general SPIRO analysis — a sibling to the von-Baeyer
 # cage engine above. ``analyze_cage_universal`` deliberately refuses spiro
-# (``<2 bridgeheads`` at:156); this analyzer names monospiro / linear &
+# (``<2 bridgeheads`` at); this analyzer names monospiro / linear &
 # branched polyspiro / heterocyclic spiro ring SYSTEMS, returning the SAME
 # dataclass shape (``SpiroSystem`` mirrors ``UniversalCage``) so the general
 # engine's suffix+substituent+stereo emission tail consumes it unchanged.
@@ -1038,9 +1038,9 @@ def audit_spiro_descriptor(
 
     Mirrors ``audit_von_baeyer_descriptor``'s set-equality contract, adapted to
     spiro topology. Fail-closed (``False``) on any of:
-      (bijection) numbering is not a 1-1 map of the cage atoms onto {1..N}
+      (bijection)  numbering is not a 1-1 map of the cage atoms onto {1..N}
                    (rejects a numbering that maps two atoms to the same locant);
-      (coverage) the SSSR rings contained in the cage do not union to exactly
+      (coverage)   the SSSR rings contained in the cage do not union to exactly
                    the cage atom set (a ring atom silently dropped);
       (pure-spiro) two cage rings share >1 atom (fused/bridged mis-routed here),
                    a shared atom is not a declared spiro atom, a spiro atom is
@@ -1174,8 +1174,8 @@ def analyze_spiro_universal(
 
     ``cage_atoms`` selects the spiro ring system inside ``mol`` (defaults to all
     ring atoms). ``free_valence_atoms`` (original indices) biases the monospiro
-    numbering to give the free valence the lowest locant, substituent
-    use). ``prefix_atoms`` (original indices, one per prefix) adds (f) and then (g)
+    numbering to give the free valence the lowest locant (substituent
+    use). ``prefix_atoms`` (original indices, one per prefix) adds and then (g)
     to the numbering, (g) asked of ``mol``, the molecule that carries the prefixes.
     ``allow_mancude`` lifts the aromatic-spiro refusal, emitting the
     kekulized ene-locant form; when False an aromatic spiro fails closed
@@ -1247,8 +1247,8 @@ def analyze_spiro_universal(
         # one entry per prefix (original indices), mapped onto the cage submol
         prefix_sub = [mol_to_sub[a] for a in prefix_atoms if a in mol_to_sub]
 
-    # (f), then (g) "lowest locants for the substituent cited first as a prefix in the name"
-    # (the Blue Book,:3307): the prefixes are those of ``mol``, so a tie the earlier tiers
+    # then (g) "lowest locants for the substituent cited first as a prefix in the name"
+    # (the Blue Book): the prefixes are those of ``mol``, so a tie the earlier tiers
     # leave goes to (g) of the whole molecule (``spiro._select_spiro_numbering``)
     whole = (mol, sub_to_mol) if prefix_sub else None
     if len(spiro_sub) == 1:
@@ -1257,7 +1257,7 @@ def analyze_spiro_universal(
             sub, center, suffix_ring_atoms=fv_sub, prefix_ring_atoms=prefix_sub,
             whole_molecule=whole)
     else:
-        # the polyspiro key does not rank ring multiple bonds (e)), so the prefix tiers
+        # the polyspiro key does not rank ring multiple bonds, so the prefix tiers
         # follow it for a saturated cage only, where no earlier tier is left unranked
         saturated = all(b.GetBondType() == Chem.BondType.SINGLE for b in sub.GetBonds())
         numbering = _get_polyspiro_numbering(

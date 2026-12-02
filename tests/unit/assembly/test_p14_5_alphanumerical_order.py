@@ -1,32 +1,32 @@
-""" alphanumerical order: what may enter the primary key, and what decides ties.
+"""alphanumerical order: what may enter the primary key, and what decides ties.
 
 Four defects, one interlocking fix. Each was independently masking the next, so any
 one of them landing alone made a name WORSE -- the reason this shipped as a unit.
 
 1. **Stereochemical / isotopic / Greek descriptors were in the primary key.**
-   `### **** ALPHANUMERICAL ORDER` closes its preamble (``the Blue Book``):
+   `### ALPHANUMERICAL ORDER` closes its preamble (the Blue Book):
 
        In these subsections the principles of alphanumerical order do not include
        Greek letters (except in conjunctive names) or isotopic or stereochemical
        descriptors.
 
-   and ``:44601`` from the other side -- capitalized CIP descriptors "are written in
+   and from the other side -- capitalized CIP descriptors "are written in
    italics to indicate that they are not involved in the primary stage of
    alphanumerical order". So `[(E)-2-phenylethenyl]` alphabetizes at `p`, not `e`.
 
-2. **Nothing implemented the tie that removing them creates.** ``****`` clause
-   (j) (``:3346``) assigns the lower locant to *Z*, *R*, *M*, *r* over *E*, *S*, *P*,
-   *s*, over the non-CIP *cis*/*trans*; ``****`` (``:22606``) is the
-   citation-order half. ``:22589`` gives the tier order outright: "*since the
+2. **Nothing implemented the tie that removing them creates.** ```` clause
+   (j) assigns the lower locant to *Z*, *R*, *M*, *r* over *E*, *S*, *P*,
+   *s*, over the non-CIP *cis*/*trans*```` is the
+   citation-order half. gives the tier order outright: "*since the
    alphabetic characters and locants (ignoring the configuration symbols) are
    identical the configurational symbols are compared and 'R' precedes 'S'*".
 
 3. **Enclosing marks leaked into the key.** `4-[(1R)-1-chloroethyl]phenoxy` keyed as
    `[1-chloroethyl]phenoxy`; `[` is ASCII 91, below every lowercase letter, so it was
-   cited ahead of `chloroethyl` and -- through (g) -- took locant 1.
+   cited ahead of `chloroethyl` and -- through -- took locant 1.
 
-4. **Letters and locants were compared as one string.** 's preamble (``:3442``)
-   compares "*Nonitalic Roman letters... first*" and only "*When all the Roman letters
+4. **Letters and locants were compared as one string.** 's preamble
+   compares "*Nonitalic Roman letters ... first*" and only "*When all the Roman letters
    are identical*" the locants. A single key string conflates the stages, so a leading
    digit decided comparisons that letters should have.
 
@@ -46,7 +46,7 @@ from orthonym.assembly.naming_utils import (
 
 
 class TestPrimaryKeyExcludesDescriptors:
-    """:3446 -- the descriptor is not part of the primary key."""
+    """-- the descriptor is not part of the primary key."""
 
     @pytest.mark.parametrize("raw,expected", [
         # only the DESCRIPTOR goes here; the locant is stripped later, by
@@ -54,7 +54,7 @@ class TestPrimaryKeyExcludesDescriptors:
         ("(E)-3-phenylprop-2-en-1-yl", "3-phenylprop-2-en-1-yl"),
         ("(1E,3E,5E)-hepta-1,3,5-trien-1-yl", "hepta-1,3,5-trien-1-yl"),
         ("β-D-glucopyranosyloxy", "glucopyranosyloxy"),   # Greek + configurational
-        ("[4-2H]benzoyl", "benzoyl"),                        # isotopic,:7104
+        ("[4-2H]benzoyl", "benzoyl"),                        # isotopic
         ("rel-(1R,2S)-2-chlorocyclohexyl", "2-chlorocyclohexyl"),
         ("trans-4-methylcyclohexyl", "4-methylcyclohexyl"),
     ])
@@ -96,7 +96,7 @@ class TestEnclosingMarksAreNotAlphanumerical:
 
 
 class TestCipTieBreak:
-    """(j):3346 /:22606."""
+    """/."""
 
     @pytest.mark.parametrize("raw,rank", [
         ("(1R)-1-chloroethyl", (0,)),
@@ -113,14 +113,14 @@ class TestCipTieBreak:
         assert cip_descriptor_rank_key(raw) == rank
 
     def test_r_precedes_s(self):
-        """``:22609`` `1-[(1R)-1-bromoethyl]-1-[(1S)-1-bromoethyl]cyclopentane (PIN)`
+        """:22609 `1-[(1R)-1-bromoethyl]-1-[(1S)-1-bromoethyl]cyclopentane (PIN)`
         [not the reverse; 'R' precedes 'S']."""
         assert sorted(["(1S)-1-bromoethyl", "(1R)-1-bromoethyl"],
                       key=prefix_citation_sort_key) == \
             ["(1R)-1-bromoethyl", "(1S)-1-bromoethyl"]
 
     def test_z_precedes_e_which_a_string_sort_gets_backwards(self):
-        """``:45363``: "'Z' is senior to 'E', **irrespective of the alphabetical
+        """:45363: "'Z' is senior to 'E', **irrespective of the alphabetical
         order**". This is the case that forces an explicit rank table -- three of
         the four CIP pairs happen to be alphabetical and this one is not."""
         pair = ["(2E)-pent-2-en-1-yl", "(2Z)-pent-2-en-1-yl"]
@@ -147,7 +147,7 @@ class TestP1451VersusP1452:
         ("trioxo", "oxo"),
         ("dihydroxy", "hydroxy"),
         ("tetrachloro", "chloro"),
-        # -- internal to ONE compound substituent, counts.:3477's
+        # -- internal to ONE compound substituent, counts. 's
         # `7-(1,2-difluorobutyl)-5-ethyltridecane (PIN)` alphabetizes at 'd'.
         ("(R)-4,5-dihydroxypentyl", "dihydroxypentyl"),
         ("(2E,6E)-3,7,11-trimethyldodeca-2,6,10-trien-1-yl",
@@ -167,7 +167,7 @@ class TestGoldRowsEndToEnd:
     """The two curated rows that a partial fix regressed to 1649/1651."""
 
     def test_w2f_p8_01_diaryl_ether_r_before_s(self):
-        """``:22597`` prints this row's own class --
+        """:22597 prints this row's own class --
         `4-{3,4-bis[(1R)-1-chloroethyl]phenoxy}-1,2-bis[(1S)-1-chloroethyl]benzene
         (PIN)`, "'R' precedes 'S'"."""
         assert name_compound("C[C@H](Cl)c1ccc(Oc2ccc(cc2)[C@@H](C)Cl)cc1") == \

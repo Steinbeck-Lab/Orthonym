@@ -11,7 +11,7 @@ acyl chain (``L-…yl-`` / ``D-…yl-``), is treated as "stereo-already-present"
 NOT double-encode the conformant amino-acid / peptide subsystem.
 
 These tests are written BEFORE Pattern D lands (Task 2) — they are RED on
-HEAD until the predicate extension ships, then GREEN. Per the fix-methodology
+HEAD until the predicate extension ships, then GREEN.  Per the fix-methodology
 mandate the suppression is at the predicate source, never a postprocessor.
 
 The two configurational tests assert Pattern D does NOT over-suppress:

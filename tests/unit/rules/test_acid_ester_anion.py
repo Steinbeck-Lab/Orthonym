@@ -149,7 +149,7 @@ def test_integration_failclosed_never_wrong_organic(namer):
 @pytest.mark.opsin_gate
 def test_integration_failclosed_never_wrong_inorganic(namer):
     # diphosphate (multi-centre), carbon-free: never a wrong molecule. Since the oxoacid-anion producer (2026-11-19)
-    # the engine builds 'hydrogen diphosphate', read back to the full key), which the best-effort tier
+    # the engine builds 'hydrogen diphosphate' (read back to the full key), which the best-effort tier
     # ships; the default tier declines it as every name it built that is no verified PIN (NO_VERIFIED_PIN: the text
     # 'unknown organic compound', namer._default_tier_declined_row, the rule the metal-ion and ammonium-chloride rows
     # of tests/unit/rules/test_metal_atoms.py pin too). Before, nothing was built and the honesty floor's

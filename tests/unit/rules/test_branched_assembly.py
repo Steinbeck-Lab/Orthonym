@@ -1,13 +1,13 @@
-""": a branched ring assembly of identical benzene rings is named by substituting into its longest unbranched
+"""a branched ring assembly of identical benzene rings is named by substituting into its longest unbranched
 assembly (``rules.branched_assembly``).
 
-``## **** BRANCHED RING ASSEMBLIES OF IDENTICAL CYCLIC SYSTEMS`` (the Blue Book): "Preferred IUPAC names are
+``## BRANCHED RING ASSEMBLIES OF IDENTICAL CYCLIC SYSTEMS`` (the Blue Book): "Preferred IUPAC names are
 formed by substituting into the longest unbranched assembly. The names of substituent groups are formed in accord with the
 methods described in. If necessary, the criteria for selecting the principal chain are applied, namely, the
 longest chain, the maximum number of substituents, the lowest locants for substituents considered together, then
-alphanumerical order." The examples (:15721-:15731) print the primed names of general nomenclature next to the PINs, whose
+alphanumerical order." The examples print the primed names of general nomenclature next to the PINs, whose
 composite locants ('2^5-phenyl-1^1,2^1:2^3,3^1-terphenyl') OPSIN 2.9.0 does not read and this producer does not write
-(``****``,:15651: "serially primed locants... may be used in general nomenclature"). Every name is read back by
+(````,: "serially primed locants ... may be used in general nomenclature"). Every name is read back by
 OPSIN 2.9.0 to the full InChIKey of the input before it ships.
 """
 import random
@@ -25,13 +25,13 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
 
 # (SMILES, name): the general names of the examples of
 BOOK_EXAMPLES = [
-    #:15721 '5'-phenyl-1,1':3',1''-terphenyl' (PIN '2^5-phenyl-1^1,2^1:2^3,3^1-terphenyl')
+    # '5'-phenyl-1,1':3',1''-terphenyl' (PIN '2^5-phenyl-1^1,2^1:2^3,3^1-terphenyl')
     ("c1ccc(cc1)-c1cc(cc(c1)-c1ccccc1)-c1ccccc1", "5'-phenyl-1,1':3',1''-terphenyl"),
-    #:15725 '5''-([1,1'-biphenyl]-3-yl)-1,1':3',1'':3'',1''':3''',1''''-quinquephenyl'
+    # '5''-([1,1'-biphenyl]-3-yl)-1,1':3',1'':3'',1''':3''',1''''-quinquephenyl'
     # (PIN '3^5-([1,1'-biphenyl]-3-yl)-1^1,2^1:2^3,3^1:3^3,4^1:4^3,5^1-quinquephenyl')
     ("C1(=CC(=CC=C1)C=1C=C(C=C(C1)C=1C=C(C=CC1)C1=CC=CC=C1)C1=CC(=CC=C1)C1=CC=CC=C1)C1=CC=CC=C1",
      "5''-([1,1'-biphenyl]-3-yl)-1,1':3',1'':3'',1''':3''',1''''-quinquephenyl"),
-    #:15729 '3',4',5',6'-tetraphenyl-1,1':2',1''-terphenyl' (not 2',3',5',6'-...-1,1':4',1''-terphenyl nor
+    # '3',4',5',6'-tetraphenyl-1,1':2',1''-terphenyl' (not 2',3',5',6'-...-1,1':4',1''-terphenyl nor
     # 2',4',5',6'-...-1,1':3',1''-terphenyl: "the locant set 1,1':2',1'' is lower than either 1,1':4',1'' or 1,1':3',1''")
     ("c1ccc(cc1)-c1c(-c2ccccc2)c(-c2ccccc2)c(-c2ccccc2)c(-c2ccccc2)c1-c1ccccc1",
      "3',4',5',6'-tetraphenyl-1,1':2',1''-terphenyl"),
@@ -57,7 +57,7 @@ def _tiered(smiles):
 
 
 def _star(levels):
-    """SMILES of a tree of benzene rings: a ring with six children, each with five,... (``levels`` generations)."""
+    """SMILES of a tree of benzene rings: a ring with six children, each with five, ... (``levels`` generations)."""
     mol = Chem.RWMol()
 
     def ring():
@@ -93,7 +93,7 @@ def test_the_general_names_of_the_examples_of_p28_6(smiles, name):
 
 @pytest.mark.parametrize("smiles,name", [*BOOK_EXAMPLES, (DENDRIMER, DENDRIMER_NAME)])
 def test_the_name_does_not_depend_on_how_the_structure_is_written(smiles, name):
-    """Ring order, atom order and the Kekule form of the input change nothing, determinism)."""
+    """Ring order, atom order and the Kekule form of the input change nothing (determinism)."""
     mol = Chem.MolFromSmiles(smiles)
     spellings = set(Chem.MolToRandomSmilesVect(mol, 6, randomSeed=7))
     assert len(spellings) > 1
@@ -102,7 +102,7 @@ def test_the_name_does_not_depend_on_how_the_structure_is_written(smiles, name):
 
 def test_a_dendrimer_is_named_with_its_longest_chain_and_an_assembly_as_substituent():
     """Ten rings: the longest path of the tree has five (leaf, branch ring, core, branch ring, leaf); the third arm is the
-    substituent '[1,1':3',1''-terphenyl]-5'-yl': the free valence of the middle ring at 5', lower than any
+    substituent '[1,1':3',1''-terphenyl]-5'-yl' (the free valence of the middle ring at 5', lower than any
     locant the walk from one of its junctions alone would give it)."""
     row = _tiered(DENDRIMER)
     assert (row["name"], row["producer"], row["opsin"]) == (DENDRIMER_NAME, "inner:ring_assembly", "verified")
@@ -156,7 +156,7 @@ def test_an_unbranched_assembly_with_substituents_on_a_middle_ring_is_numbered_b
     smiles = "Fc1c(Cl)cc(-c2ccc(-c3ccccc3)cc2)cc1-c1ccccc1"
     name = name_compound(smiles)
     # (the Blue Book): where OPSIN reads composite locants the PIN has them (junction set
-    # 1^1,2^1:2^3,3^1:3^4,4^1 before the substituents,:16109), else the primed name of general nomenclature
+    # 1^1,2^1:2^3,3^1:3^4,4^1 before the substituents), else the primed name of general nomenclature
     assert name == composite_or_primed("5'-chloro-6'-fluoro-1,1':3',1'':4'',1'''-quaterphenyl",
                                        "2^5-chloro-2^6-fluoro-1^1,2^1:2^3,3^1:3^4,4^1-quaterphenyl")
     assert _read_back_key(name) == Chem.MolToInchiKey(Chem.MolFromSmiles(smiles))
@@ -166,7 +166,7 @@ def test_an_unbranched_assembly_that_is_named_today_keeps_its_name():
     """``detect_assembly_or_branched`` returns the result of ``detect_ring_assembly`` unchanged when its name is built
     and read back."""
     assert name_compound("Cc1ccc(cc1)-c1ccc(cc1)-c1ccc(C)cc1") == composite_or_primed(
-        "4,4''-dimethyl-1,1':4',1''-terphenyl", "1^4,3^4-dimethyl-1^1,2^1:2^4,3^1-terphenyl")   #,:24078
+        "4,4''-dimethyl-1,1':4',1''-terphenyl", "1^4,3^4-dimethyl-1^1,2^1:2^4,3^1-terphenyl")   #
     assert name_compound("Cc1ccc(cc1)-c1ccccc1") == "4-methyl-1,1'-biphenyl"
 
 
@@ -175,7 +175,7 @@ def test_an_unbranched_assembly_that_is_named_today_keeps_its_name():
     ("c1ccc(cc1)-c1ccc(cc1)-c1ccccc1", {7: "2'", 8: "2'"}),         # para: the junctions tie, the lower locant is kept
 ])
 def test_the_free_valence_of_a_middle_ring_is_numbered_from_the_junctions(smiles, locants):
-    """ (the Blue Book): "Low locants are assigned to ring junctions, then to free valences"."""
+    """(the Blue Book): "Low locants are assigned to ring junctions, then to free valences"."""
     from orthonym.rules import ring_assemblies
     mol = Chem.MolFromSmiles(smiles)
     info = ring_assemblies.detect_ring_assembly(mol, get_ring_systems(mol))

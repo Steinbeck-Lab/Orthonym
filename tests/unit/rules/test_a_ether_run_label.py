@@ -2,7 +2,7 @@
 it stands: as the parent, a substituent or the alkyl word of an ester ("must be used to generate preferred IUPAC names
 for acyclic structures when four or more heterounits are present in a unbranched chain", the Blue Book; "since
 four heteroatoms are also present in the N-substituent group, it must also be named by skeletal replacement ('a')
-nomenclature",:23417; '3,6,9,12-tetraoxatetradecanedioic acid (PIN)'). A name without an 'a' block is no PIN
+nomenclature"; '3,6,9,12-tetraoxatetradecanedioic acid (PIN)'). A name without an 'a' block is no PIN
 (validation/spelling/checks_skeletal_chain.py).
 """
 import pytest
@@ -21,7 +21,7 @@ pytestmark = pytest.mark.unit
     ("CCC1(COCCOCCOCCOCC=C)COC1", "3-ethyl-3-{[2-(2-{2-[(prop-2-en-1-yl)oxy]ethoxy}ethoxy)ethoxy]methyl}oxetane"),
     # moved from test_skeletal_chain_spelling.py::test_no_failure, where the whole-chain reading skips a charge: the
     # 'a' name '2,5,8,11,14-pentaoxahexadecan-16-aminium' reads back to this cation (OPSIN), and an onium 'a' name is a
-    # PIN in the book ('4-ethoxy-N,N,N-trimethyl-3,5,8-trioxa-4-phosphadecan-10-aminium (PIN)',:23379)
+    # PIN in the book ('4-ethoxy-N,N,N-trimethyl-3,5,8-trioxa-4-phosphadecan-10-aminium (PIN)')
     ("[NH3+]CCOCCOCCOCCOCCOC", "2-{2-[2-(2-methoxyethoxy)ethoxy]ethoxy}ethan-1-aminium"),
     ("OCC(CO)OCCOCCOCCOCCOC", "2-(2-{2-[2-(2-methoxyethoxy)ethoxy]ethoxy}ethoxy)propane-1,3-diol"),   # 4 units remain
     ("CSCCSCCSCCSCC[NH3+]", "2-({2-[(2-{[2-(methylsulfanyl)ethyl]sulfanyl}ethyl)sulfanyl]ethyl}sulfanyl)ethan-1-aminium"),   # thioethers

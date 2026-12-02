@@ -48,7 +48,7 @@ def test_hetero_spiro_priority_order_in_existing_helper():
     from orthonym.rules.spiro import _build_hetero_prefix
 
     # 3-oxa / 9-thia on a spiro[5.5]undecane: O must be cited BEFORE S even
-    # though this places them on ascending locants anyway...
+    # though this places them on ascending locants anyway ...
     mol = Chem.MolFromSmiles("C1CC2(CCO1)CCSCC2")
     assert mol is not None
     ring = {a.GetIdx() for a in mol.GetAtoms() if a.IsInRing()}
@@ -62,7 +62,7 @@ def test_hetero_spiro_priority_order_in_existing_helper():
         f"O must be cited before S (P-25.2 seniority): {prefix!r}"
     )
 
-    #... and the seniority order must NOT be an artefact of locant order: here
+    # ... and the seniority order must NOT be an artefact of locant order: here
     # the senior O carries the HIGHER locant, so a locant-sorted implementation
     # would cite thia first.
     mol2 = Chem.MolFromSmiles("C1CC2(CCS1)CCOCC2")

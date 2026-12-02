@@ -5,13 +5,13 @@ Implements IUPAC 2013 replacement nomenclature where heteroatoms
 embedded in a carbon chain backbone are named using replacement terms
 (oxa, aza, thia, etc.) rather than substitutive prefixes (methoxy, amino, etc.).
 
-Examples: the 'a' name is the PIN only with >= 4 heterounits):
-    COCCOCCOCCOC -> 2,5,8,11-tetraoxadodecane (4 O; BB:27762)
+Examples (the 'a' name is the PIN only with >= 4 heterounits):
+    COCCOCCOCCOC -> 2,5,8,11-tetraoxadodecane (4 O; the Blue Book)
     OCCOCCOCCOCCOCC -> 3,6,9,12-tetraoxatetradecan-1-ol (4 O + -ol suffix)
-    COCCOCCOC -> None (3 O: the substitutive PIN is
-                        1-methoxy-2-(2-methoxyethoxy)ethane, BB:27756)
-    OCCOCCOCC -> None (2 O: 2-(2-ethoxyethoxy)ethan-1-ol)
-    CCNCCC -> None (amine gate; substitutive N-ethylpropan-1-amine)
+    COCCOCCOC -> None  (3 O: the substitutive PIN is
+                        1-methoxy-2-(2-methoxyethoxy)ethane, the Blue Book)
+    OCCOCCOCC -> None  (2 O: 2-(2-ethoxyethoxy)ethan-1-ol)
+    CCNCCC  -> None    (amine gate; substitutive N-ethylpropan-1-amine)
 
 Scope: Chain-only (acyclic). Rings <= 10 atoms are handled by
 Hantzsch-Widman naming in the heterocycles module.
@@ -31,14 +31,14 @@ from ..assembly.naming_utils import (
 )
 from ..data.chain_names import get_chain_prefix, multiplying_prefix
 
-# a phase : shared / λ-convention. A non-standard-valence
+# a phase: shared / λ-convention. A non-standard-valence
 # embedded chain heteroatom cites its bonding number after the locant
 # (``...lambda<n>...``); standard valences emit the bare locant (byte-identical).
 from .lambda_convention import format_lambda_token, nonstandard_bonding_number
 from ..data.locant_text import render_locants
 
 # ============================================================================
-# Replacement term table (IUPAC, Table 2.3)
+# Replacement term table (IUPAC Table 2.3)
 # ============================================================================
 
 REPLACEMENT_TERMS: Dict[str, str] = {
@@ -58,7 +58,7 @@ REPLACEMENT_TERMS: Dict[str, str] = {
     'B': 'bora',
 }
 
-#: replacement ('a') prefixes are cited in the name in the element
+# replacement ('a') prefixes are cited in the name in the element
 # seniority order of / Table 2.4 — NOT in ascending-locant order.
 # BB verbatim: "3-phospha-2,5,7-trisilaoctane" (phospha cited first although
 # sila holds the lower locant 2); "8-thia-2,4,6-trisiladecane".
@@ -67,7 +67,7 @@ _A_CITATION_ORDER = ['F', 'Cl', 'Br', 'I', 'O', 'S', 'Se', 'Te', 'N', 'P',
                      'Al', 'Ga', 'In', 'Tl']
 _A_CITATION_INDEX = {el: i for i, el in enumerate(_A_CITATION_ORDER)}
 
-# /: a heterochain may be TERMINATED by C or one of
+# / a heterochain may be TERMINATED by C or one of
 # P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga, In, Tl (BB example:
 # 2-oxa-4-thia-1,5-disilapentane). Al/Ga/In/Tl carry no entry in
 # REPLACEMENT_TERMS, so they fail closed at the terminator check.
@@ -80,7 +80,7 @@ _ALLOWED_HETERO_TERMINATORS = {'P', 'As', 'Sb', 'Bi',
 # -SiH2-O-SiH2-, disiloxane-1,3-diyl; -SOS-, dithioxanediyl (not -OSiH2O- nor
 # -OSO- that correspond to three consecutive units 'oxysilanediyloxy' and
 # 'oxysulfanediyloxy', respectively)." A same-element pair (-OO-, -SS-, -NN-,
-# -SiSi-,...) is one unit; the two named triads are one unit each.
+# -SiSi-, ...) is one unit; the two named triads are one unit each.
 _NAMED_HETEROUNIT_TRIADS = {('Si', 'O', 'Si'), ('S', 'O', 'S')}
 
 
@@ -92,17 +92,17 @@ def _heterounits_in_run(run: List[str]) -> Optional[int]:
     if len(run) == 2:
         # -XX- has a name of its own (disulfanediyl, dioxidanediyl, diazanediyl,
         # disilanediyl); two different atoms are two units (2-oxa-4-thia-1,5-
-        # disilapentane (PIN),:23436: Si-O is silyl + oxy).
+        # disilapentane (PIN),: Si-O is silyl + oxy).
         return 1 if run[0] == run[1] else 2
     if len(run) == 3:
         if tuple(run) in _NAMED_HETEROUNIT_TRIADS:
             return 1
         if len(set(run)) == 1:
             # "trisulfane, HS-S-SH, is a parent hydride and is not allowed to be
-            # a heterounit" (:23385): no 'a' name for this chain.
+            # a heterounit": no 'a' name for this chain.
             return None
         if run[0] == run[2]:
-            return 3  # -OSiH2O-, -OSO-: "three consecutive units" (:23350)
+            return 3  # -OSiH2O-, -OSO-: "three consecutive units"
     return None
 
 
@@ -139,9 +139,9 @@ def _general_tier_active() -> bool:
 def _qualifies_for_pin_skeletal_replacement(
     backbone: List[int], mol,
 ) -> Tuple[bool, str]:
-    """: is the skeletal replacement ('a') name the PIN of this chain?
+    """is the skeletal replacement ('a') name the PIN of this chain?
 
-    Blue Book 2013, ``## **** Skeletal replacement ('a') nomenclature
+    Blue Book 2013, ``## Skeletal replacement ('a') nomenclature
     in acyclic chains``, (the Blue Book): "Skeletal
     replacement ('a') nomenclature rather than substitutive or multiplicative
     names must be used to generate preferred IUPAC names for acyclic
@@ -149,13 +149,13 @@ def _qualifies_for_pin_skeletal_replacement(
     containing at least one carbon atom and when none of the heteroatoms
     constitute all or part of the principal characteristic group of the
     compound." The Blue Book's own boundary rows: "(1) 1-methoxy-2-(2-
-    methoxyethoxy)ethane (PIN)" for three ether O (:27756) against "(4)
-    2,5,8,11-tetraoxadodecane (PIN)" for four (:27762); "13-amino-N-(2-{[2-
+    methoxyethoxy)ethane (PIN)" for three ether O against "(4)
+    2,5,8,11-tetraoxadodecane (PIN)" for four; "13-amino-N-(2-{[2-
     ({2-[(2-aminoethyl)amino]ethyl}amino)ethyl]amino}ethyl)-2,5,8,11-
-    tetraazatridecanamide (PIN... since only three heteroatoms are present in
-    the N-substituent group, it must be named substitutively)" (:23419-23423); "[not
-    3,4-dioxa-1,2,6,7-tetrasilaheptane; four hetero units are required...]"
-    (:6365). Below four heterounits the substitutive namers give the PIN.
+    tetraazatridecanamide (PIN ... since only three heteroatoms are present in
+    the N-substituent group, it must be named substitutively)"; "[not
+    3,4-dioxa-1,2,6,7-tetrasilaheptane; four hetero units are required ...]"
+    . Below four heterounits the substitutive namers give the PIN.
 
     (The labels this function used to return -- '>=3-mixed-kind',
     'single-hetero-long-chain', 'two-hetero-substitutive-equivalent' -- had no
@@ -179,7 +179,7 @@ def _qualifies_for_pin_skeletal_replacement(
     return (False, "fewer-than-4-heterounits")
 
 
-# IUPAC: Order of citation for replacement terms
+# IUPAC Order of citation for replacement terms
 # When different heteroatom groups have the same lowest locant,
 # alphabetical order of the replacement term breaks the tie.
 # The seniority order from the IUPAC table (high to low):
@@ -203,7 +203,7 @@ _PRIORITY_FG_SMARTS = [
     '[NX2]=[CX2]=[SX1]',  # Isothiocyanate (N=C=S)
 ]
 
-#: trivalent N bonded only to carbons → substitutive naming preferred
+# trivalent N bonded only to carbons → substitutive naming preferred
 # over skeletal ("aza") replacement for ACYCLIC carbon-chain amines.
 # Applied only in the acyclic path (Gate 2c); cyclic large-ring aza-replacement
 # is governed by and must not be blocked here.
@@ -220,16 +220,16 @@ for sma in _PRIORITY_FG_SMARTS:
         _PRIORITY_FG_PATTERNS.append(pat)
 
 
-#: carboxylic-acid suffix integration on a fixed-numbered heterochain
+# carboxylic-acid suffix integration on a fixed-numbered heterochain
 # (3,6,9,12-tetraoxatetradecanedioic acid; 3,6,9,12-tetraoxapentadecan-15-oic
 # acid, — the acid carbon takes locant 15 because the heteroatoms own
-# the numbering,.
+# the numbering).
 _ACID_PATTERN = Chem.MolFromSmarts('[CX3](=[OX1])[OX2H1]')
 
 
 # The atoms that, bonded to the carbon of -CO-OH / -CO-X, make it a carbonic acid derivative (an ester,
 # a carbamic acid or a thiocarbonic acid), not the end of a heterochain: the group is named from carbonic acid
-#. A chain carbon bonded to Si, Ge, B, P... is the end of an 'a' chain, the Blue Book;
+#. A chain carbon bonded to Si, Ge, B, P ... is the end of an 'a' chain (the Blue Book;
 # '2,5,8,11-tetraoxa-14-silapentadecan-15-oic acid').
 _CARBONIC_NEIGHBOURS = frozenset({'O', 'N', 'S', 'Se', 'Te'})
 
@@ -237,7 +237,7 @@ _CARBONIC_NEIGHBOURS = frozenset({'O', 'N', 'S', 'Se', 'Te'})
 def _detect_terminal_acid_groups(mol: Chem.Mol) -> Optional[List[Dict]]:
     """Detect -C(=O)OH groups eligible for suffix integration.
 
-    Returns ```` when the molecule carries no carboxyl at all (classic path),
+    Returns ``[]`` when the molecule carries no carboxyl at all (classic path),
     a list of ``{'c', 'oxo', 'oh'}`` dicts for 1-2 clean chain-terminal acid
     carbons, or ``None`` when a carboxyl exists but is not of that clean shape
     (geminal diacid carbon, formic-type, charged, >2 acids) — the caller fails
@@ -273,18 +273,18 @@ def _detect_terminal_acid_groups(mol: Chem.Mol) -> Optional[List[Dict]]:
 
 def _detect_terminal_acyl_halide_groups(mol: Chem.Mol) -> Optional[List[Dict]]:
     """Detect acyl halide / acyl pseudohalide groups eligible for the same suffix
-    integration as the carboxylic acid,.
+    integration as the carboxylic acid.
 
-     "Acyl halides from suffix acids" (the Blue Book): the name of the
+    "Acyl halides from suffix acids" (the Blue Book): the name of the
     acyl group "followed by the name(s) of the specific class(es) as a separate
     word(s), in alphabetical order, each preceded by a multiplicative prefix, as
-    needed"; (:31460) says the same for the pseudohalides. The acyl group
-    of the heterochain is the acid's ending turned into '-oyl' / '-dioyl',
-    :23352: "Suffixes, endings, and prefixes are added in accordance with this fixed
+    needed"; says the same for the pseudohalides. The acyl group
+    of the heterochain is the acid's ending turned into '-oyl' / '-dioyl' (
+    : "Suffixes, endings, and prefixes are added in accordance with this fixed
     numbering").
 
     The groups are read from perception's own acyl matches (the tuple is the acyl
-    carbon, its =O, then the atoms of the halide or pseudohalide). Returns ````
+    carbon, its =O, then the atoms of the halide or pseudohalide). Returns ``[]``
     when the molecule has none, a list of ``{'c', 'rest', 'word'}`` for 1-2 clean
     chain-terminal groups (``rest`` = every atom of the group but the acyl carbon),
     or ``None`` when one exists in a shape this builder does not name: a carbon with
@@ -322,13 +322,13 @@ def _terminal_suffix_groups(mol: Chem.Mol):
     """``(groups, atoms, suffix atoms, class words)`` of the chain-terminal ends that are the suffix of
     the heterochain, or None when they are not a shape built here.
 
-    The carboxylic acid ends (``_detect_terminal_acid_groups``;,:23352, "Suffixes, endings,
+    The carboxylic acid ends (``_detect_terminal_acid_groups``;, "Suffixes, endings,
     and prefixes are added in accordance with this fixed numbering") or, with the same integration, the
-    acyl halide / pseudohalide ends of the acid, the Blue Book):
+    acyl halide / pseudohalide ends of the acid (the Blue Book):
     the acyl carbon ends the chain and the atoms of the group are suffix atoms ('3,6,9,12-tetraoxa-
     tetradecanedioyl dichloride'; ``class_words`` are the class words of the groups, empty for an acid).
-    No ends gives ``(, set, set, )``. A chain with an acid and an acyl halide has the acid as
-    its principal group, Table 4.1,:18158, class 7 over class 10) and is not built here."""
+    No ends gives ``([], set(), set(), [])``. A chain with an acid and an acyl halide has the acid as
+    its principal group (Table 4.1, class 7 over class 10) and is not built here."""
     acid_groups = _detect_terminal_acid_groups(mol)
     acyl_groups = _detect_terminal_acyl_halide_groups(mol)
     if acid_groups is None or acyl_groups is None or (acyl_groups and acid_groups):
@@ -346,7 +346,7 @@ def _terminal_suffix_groups(mol: Chem.Mol):
 
 
 def _strict_heterounit_chain_ok(mol: Chem.Mol, backbone: List[int]) -> bool:
-    """ strict qualification for the NEW classes (suffix-bearing,
+    """strict qualification for the NEW classes (suffix-bearing,
     heteroatom-terminated, or substituted heterochains): the replacement name
     is the PIN only when FOUR OR MORE heterounits sit in the unbranched chain
     together with at least one carbon.
@@ -390,7 +390,7 @@ def _collect_simple_alkyl_substituents(
     each one, or return None (fail-closed) on anything but a simple unbranched
     saturated all-carbon alkyl bonded to exactly one backbone atom.
 
-    : substituent locants follow the FIXED heterochain numbering
+    substituent locants follow the FIXED heterochain numbering
     (5,5-dimethyl-2,5λ4,8,11-tetrathiadodecane). Returns a list of
     ``(backbone_atom_idx, prefix_name)`` — locants are assigned by the caller
     after orientation.
@@ -459,7 +459,7 @@ def _collect_simple_alkyl_substituents(
 
 def _format_substituent_prefix(placed: List[Tuple[int, str]]) -> str:
     """``[(5, 'methyl'), (5, 'methyl')]`` -> ``'5,5-dimethyl'``; distinct
-    prefixes are alphabetised (multiplying prefixes ignored,."""
+    prefixes are alphabetised (multiplying prefixes ignored)."""
     by_name: Dict[str, List[int]] = defaultdict(list)
     for loc, name in placed:
         by_name[name].append(loc)
@@ -482,7 +482,7 @@ def _large_ring_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
     if acyl is not None:
         return acyl
     # ----------------------------------------------------------------
-    # Gate 1: Rings gate (IUPAC /
+    # Gate 1: Rings gate (IUPAC /)
     # Chain replacement requires no rings, EXCEPT for large heterocyclic
     # rings (>= 7 members with heteroatoms) where skeletal replacement
     # naming may be simpler than substitutive naming.
@@ -508,12 +508,12 @@ def _large_ring_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
     # ('a') nomenclature" opens by fixing this boundary, and it is RING
     # SIZE ALONE -- saturation plays no part:
     #
-    # "Mancude and saturated heteromonocyclic compounds with up to and
-    # including ten ring members are named by the extended
-    # Hantzsch-Widman system (see. For monocyclic rings with
-    # eleven and more ring members, skeletal replacement ('a')
-    # nomenclature (see is used for the fully saturated or
-    # fully unsaturated compounds ([n]annulenes)."
+    #   "Mancude and saturated heteromonocyclic compounds with up to and
+    #    including ten ring members are named by the extended
+    # Hantzsch-Widman system. For monocyclic rings with
+    #    eleven and more ring members, skeletal replacement ('a')
+    # nomenclature is used for the fully saturated or
+    #    fully unsaturated compounds ([n]annulenes)."
     #
     # Confirmed independently by ("...for heteromonocyclic
     # compounds having more than ten ring atoms") and by
@@ -524,54 +524,54 @@ def _large_ring_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
     # the HW namer, which owns both the mancude parent (1H-azepine,
     # azocine, 2H-oxocine) and the partially saturated forms, expressed as
     # hydro prefixes on that parent per (2,3-dihydro-1H-azepine,
-    # 4,5,6,7-tetrahydro-1,4-thiazepine). Only rings of ELEVEN or more
+    # 4,5,6,7-tetrahydro-1,4-thiazepine).  Only rings of ELEVEN or more
     # fall through to cyclic replacement.
     #
     # This test used to also require every ring bond to be single, which
     # let unsaturated 7- and 8-membered rings reach replacement naming and
     # emit non-PIN forms such as "1-azacyclohepta-2,4,6-triene" for
-    # 1H-azepine. Unsaturated 9- and 10-rings escaped only by accident,
+    # 1H-azepine.  Unsaturated 9- and 10-rings escaped only by accident,
     # via the separate has_aromatic gate in _try_cyclic_replacement_name.
     #
     # Redirecting the 7-10 rings here left a residue of producer-level
     # abstentions. puts lambda rings on the Hantzsch-Widman side
-    # of this same boundary ("1H-1<lambda>4-thiepine (PIN)" at:9496,
+    # of this same boundary ("1H-1<lambda>4-thiepine (PIN)" at,
     # against the 14-membered "1-oxa-4<lambda>4-thiacyclotetradecane (PIN)"
-    # at:9486, which is replacement), so the replacement names those rings
+    # at, which is replacement), so the replacement names those rings
     # used to get were not PINs and withdrawing them was right.
     #
     # ⚠ The figures once recorded here -- "82 abstain, split into two
     # unbuilt gaps of 78 + 4" -- were WRONG, and wrong in a way worth
-    # keeping visible. They came from an enumeration of 1,274 bare
+    # keeping visible.  They came from an enumeration of 1,274 bare
     # heteromonocycles; the real enumeration is 27,687 (sizes 3-14 x
     # N/O/S/O+N/S+N/N+N at EVERY heteroatom position x EVERY independent
-    # edge set of the ring), a ~22x superset. Measured against that:
+    # edge set of the ring), a ~22x superset.  Measured against that:
     #
-    # * the residue was 707 abstentions, not 82, and it spanned sizes
-    # 3-10 (2/4/13/24/53/96/185/330) -- so it was never a boundary
-    # effect at all. This edit only made sizes 7-10 VISIBLE; sizes 3-6
-    # were abstaining before it and were untouched by it;
-    # * there was no "4-row second gap". Those 9-membered 2-N rings were
-    # never producer abstentions -- they EMITTED a malformed name that
-    # only the OPSIN validity gate suppressed downstream. Counting a
-    # gate-suppressed emission as a producer abstention merged a
-    # coverage gap with a correctness bug. Fixed separately in
-    # _aromatizable_hydro_name.
+    #   * the residue was 707 abstentions, not 82, and it spanned sizes
+    #     3-10 (2/4/13/24/53/96/185/330) -- so it was never a boundary
+    #     effect at all.  This edit only made sizes 7-10 VISIBLE; sizes 3-6
+    #     were abstaining before it and were untouched by it;
+    #   * there was no "4-row second gap".  Those 9-membered 2-N rings were
+    #     never producer abstentions -- they EMITTED a malformed name that
+    #     only the OPSIN validity gate suppressed downstream.  Counting a
+    #     gate-suppressed emission as a producer abstention merged a
+    #     coverage gap with a correctness bug.  Fixed separately in
+    #     _aromatizable_hydro_name.
     #
     # All 707 are now named: the mancude lambda parents whose indicated
-    # hydrogen sits on a CARBON (3H-1<lambda>4-thiophene (PIN),:9171) and
+    # hydrogen sits on a CARBON (3H-1<lambda>4-thiophene (PIN)) and
     # the genuine hydro forms (3,4,5,6-tetrahydro-1<lambda>4,2-thiazin-1-ol
-    # (PIN),:33292). See _name_lambda_heteromonocycle.
+    # (PIN)). See _name_lambda_heteromonocycle.
     #
     # Real-corpus impact of the redirect itself was measured as zero at the
     # time (0 router diffs over pubchem_2000 + chebi_5000) -- inherited,
     # not re-run here.
-    # A Hantzsch-Widman parent takes no 'yne' ending,
+    # A Hantzsch-Widman parent takes no 'yne' ending (
     # the Blue Book "[except for parents with Hantzsch-Widman names]"),
     # so a ring of ten or fewer atoms with a ring triple bond is named by
     # replacement whatever its size: '1,2,5,6-tetrasilacyclooct-3-en-7-yne
-    # (PIN)' and '1,2,5,6-tetrasilacycloocta-3,7-diyne (PIN)',
-    #:21091).
+    # (PIN)' and '1,2,5,6-tetrasilacycloocta-3,7-diyne (PIN)' (
+    #).
     if len(ring_info.AtomRings()) == 1:
         if (len(ring_info.AtomRings()[0]) <= 10
                 and not _ring_triple_bonds(mol, ring_info.AtomRings()[0])):
@@ -588,7 +588,7 @@ def _large_ring_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
 def _hetero_terminal_mode(
     mol: Chem.Mol, backbone: List[int], suffix_mode: bool,
 ) -> Optional[bool]:
-    """Gate 3b / terminator rule): the chain must be
+    """Gate 3b (/ terminator rule): the chain must be
     terminated by C or by P/As/Sb/Bi/Si/Ge/Sn/Pb/B (BB verbatim example:
     2-oxa-4-thia-1,5-disilapentane). An allowed heteroatom terminator is
     admitted ONLY into the strict >=4-heterounit class validated below —
@@ -614,7 +614,7 @@ def _hetero_terminal_mode(
             return None
         if suffix_mode:
             return None
-        # λ-bearing terminal parents territory) are not built here.
+        # λ-bearing terminal parents (territory) are not built here.
         if nonstandard_bonding_number(mol, backbone[end_pos]) is not None:
             return None
         hetero_terminal_mode = True
@@ -641,12 +641,12 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
     if mol is None:
         return None
 
-    # Gate 1: rings gate (IUPAC /, see _large_ring_replacement_name.
+    # Gate 1: rings gate (IUPAC /), see _large_ring_replacement_name.
     ring_info = mol.GetRingInfo()
     if ring_info.NumRings() > 0:
         return _large_ring_replacement_name(mol, ring_info)
 
-    #: the 'a' PIN of a chain without a principal group, see skeletal_chain.
+    # the 'a' PIN of a chain without a principal group, see skeletal_chain.
     from .skeletal_chain import name_a_chain
     a_name = name_a_chain(mol)
     if a_name is not None:
@@ -655,7 +655,7 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
     # ----------------------------------------------------------------
     # acid-suffix integration: a clean chain-terminal -C(=O)OH
     # (1 or 2 of them) is expressed as the -oic/-dioic acid suffix on the
-    # fixed-numbered heterochain instead of tripping Gate 2.  = no acid
+    # fixed-numbered heterochain instead of tripping Gate 2. [] = no acid
     # (classic path, byte-identical); None = malformed acid (fail closed,
     # exactly what Gate 2 did for every acid before this branch existed).
     # ----------------------------------------------------------------
@@ -696,8 +696,8 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
             and mol.HasSubstructMatch(_ACYCLIC_AMINE_PATTERN)):
         return None
 
-    # Gate 2c-bis (W3-P15,: an N,O-disubstituted hydroxylamine
-    # (R-NH-O-R') is an O-substituted AMINE; the BB note  EXPLICITLY
+    # Gate 2c-bis (W3-P15): an N,O-disubstituted hydroxylamine
+    # (R-NH-O-R') is an O-substituted AMINE; the BB note EXPLICITLY
     # forbids skeletal ('a') replacement for it (an 'a' chain cannot terminate
     # on oxygen and the amine characteristic group would be lost). Decline so the
     # substitutive amine namer (handlers.hydroxylamine._name_no_disub_hydroxylamine)
@@ -709,7 +709,7 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
     # ----------------------------------------------------------------
     # Gate 2b (functional-group perception fix/, a phase): no prefix-only characteristic-group
     # atoms. Azide / diazo / nitroso / nitrite / nitro / N-oxide heteroatoms are
-    # characteristic groups / /, NOT chain skeletal atoms —
+    # characteristic groups (/ /), NOT chain skeletal atoms —
     # skeletal replacement must not walk them into an aza/oxa chain (e.g.
     # CN=[N+]=[N-] -> wrong '2,3-diazabutane'; should be 'azidomethane' via the
     # substitutive azido prefix). This is the STRUCTURAL gate (internal notes):
@@ -752,7 +752,7 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
     # The terminal O-H is NOT a chain atom -- it's a functional suffix.
     # The chain consists only of C and embedded heteroatoms.
     # OCCOCCOCC backbone: O-C-C-O-C-C-O-C-C -> strip terminal O
-    # -> chain = C-C-O-C-C-O-C-C (8 atoms = octane)
+    #   -> chain = C-C-O-C-C-O-C-C (8 atoms = octane)
     # ----------------------------------------------------------------
     if has_terminal_oh:
         oh_idx = terminal_oh_info['oh_idx']
@@ -776,7 +776,7 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
         if len(suffix_groups) == 2 and ends != acid_carbons:
             return None
 
-    # Gate 3b / terminator rule), see _hetero_terminal_mode.
+    # Gate 3b (/ terminator rule), see _hetero_terminal_mode.
     hetero_terminal_mode = _hetero_terminal_mode(
         mol, backbone, suffix_mode=acid_mode or has_terminal_oh)
     if hetero_terminal_mode is None:
@@ -785,7 +785,7 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
     # ----------------------------------------------------------------
     # Gate 4: atom coverage. Every heavy atom must be a backbone atom, a
     # suffix oxygen (-ol / -oic acid), or part of a SIMPLE unbranched alkyl
-    # substituent named as a prefix on the fixed numbering:
+    # substituent named as a prefix on the fixed numbering (
     # 5,5-dimethyl-2,5λ4,8,11-tetrathiadodecane). Anything else fails closed.
     # ----------------------------------------------------------------
     backbone_set = set(backbone)
@@ -820,14 +820,14 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
     # PIN only with FOUR OR MORE heterounits in the unbranched chain, at least
     # one chain carbon, and no heteroatom in the principal characteristic
     # group; below that the substitutive namers own the PIN ('1-methoxy-2-(2-
-    # methoxyethoxy)ethane (PIN)',:27756; '1,2-dimethoxyethane (PIN)',:27754).
+    # methoxyethoxy)ethane (PIN)'; '1,2-dimethoxyethane (PIN)').
     # This one gate replaces the former R4 (1-2 ether O) and DD5 (2 mixed
     # chalcogens) carve-outs, which were narrower cases of the same rule.
-    # * special modes (acid suffix, heteroatom-terminated, alkyl-substituted):
-    # the conservative _strict_heterounit_chain_ok (same-element pairs fail
-    # closed there);
-    # * the classic path (-ol suffix or none): _qualifies_for_pin_skeletal_
-    # replacement, which counts heterounits as:23350 defines them.
+    #   * special modes (acid suffix, heteroatom-terminated, alkyl-substituted):
+    #     the conservative _strict_heterounit_chain_ok (same-element pairs fail
+    #     closed there);
+    #   * the classic path (-ol suffix or none): _qualifies_for_pin_skeletal_
+    # replacement, which counts heterounits as defines them.
     # ----------------------------------------------------------------
     _special_mode = acid_mode or hetero_terminal_mode or substituted_mode
     if _special_mode and not _strict_heterounit_chain_ok(mol, backbone):
@@ -839,7 +839,7 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
             # General-tier fallback, never the PIN: a chain whose heteroatom has a
             # non-standard bonding number ('9λ2-stannaheptadecane' for
             # CCCCCCCC[Sn]CCCCCCCC) has a substitutive PIN on a lambda parent
-            # hydride ("SnH2 λ2-stannane (preselected name, see ",
+            # hydride ("SnH2 λ2-stannane (preselected name, see)",
             # the Blue Book: 'dioctyl-λ2-stannane'), which this engine does
             # not build (it refuses the tin compound). So on the general tiers
             # only, the RT-exact 'a' name is kept and marked general
@@ -854,10 +854,10 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
             record_general_ring_prefix()
 
     # ----------------------------------------------------------------
-    # Number the chain from the heteroatoms, "Skeletal replacement
+    # Number the chain from the heteroatoms ("Skeletal replacement
     # ('a') nomenclature generates new acyclic parent hydrides whose numbering
     # is fixed"): lowest locants to the heteroatoms first, the -ol / -oic acid
-    # suffix decides only a heteroatom tie (a) before (c)).
+    # suffix decides only a heteroatom tie (before (c)).
     # ----------------------------------------------------------------
     suffix_carbons = (
         {terminal_oh_info['carbon_idx']} if has_terminal_oh
@@ -869,12 +869,12 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
     )
 
     # ----------------------------------------------------------------
-    #: double/triple bonds get locants per the FIXED heterochain
+    # double/triple bonds get locants per the FIXED heterochain
     # numbering (2,4,6,8-tetrasiladec-9-ene). The scan fails closed on any
     # multiple bond that is not a clean C=C / C#C between consecutive backbone
     # atoms — WITHOUT it the builder emitted the SATURATED stem for an
     # unsaturated chain (structure loss, caught only by the downstream RT
-    # gate). Suffix + ene integration interplay) is not built
+    # gate). Suffix + ene integration (interplay) is not built
     # yet — fail closed rather than guess the composite numbering.
     # ----------------------------------------------------------------
     unsat = _backbone_unsaturation(mol, backbone, ignore_atoms=acid_oxygens)
@@ -909,7 +909,7 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
     # ----------------------------------------------------------------
     # Determine the suffix: terminal -ol, or the acid forms on
     # the fixed heterochain numbering (the acid carbon can hold the HIGH
-    # locant — 3,6,9,12-tetraoxapentadecan-15-oic acid,.
+    # locant — 3,6,9,12-tetraoxapentadecan-15-oic acid).
     # ----------------------------------------------------------------
     suffix = None
     pos_by_idx = {idx: i for i, idx in enumerate(backbone)}
@@ -925,7 +925,7 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
 
     # ----------------------------------------------------------------
     # Build the replacement name (+ substituent prefixes on the fixed
-    # numbering,
+    # numbering)
     # ----------------------------------------------------------------
     name = _build_replacement_name(
         len(backbone), heteroatom_positions, suffix=suffix,
@@ -941,7 +941,7 @@ def try_skeletal_replacement_name(mol: Chem.Mol) -> Optional[str]:
 
 # (the Blue Book): "the senior pseudohalide group is chosen in accordance with the decreasing
 # order of seniority: N3 > CN > NC > NCO > NCS > NCSe > NCTe". The paragraph gives no order of citation for
-# the class words of one name; the halides are cited "in alphabetical order",:31414).
+# the class words of one name; the halides are cited "in alphabetical order".
 _PSEUDOHALIDE_SENIORITY = ('azide', 'cyanide', 'isocyanide', 'isocyanate', 'isothiocyanate',
                            'isoselenocyanate', 'isotellurocyanate')
 
@@ -949,9 +949,9 @@ _PSEUDOHALIDE_SENIORITY = ('azide', 'cyanide', 'isocyanide', 'isocyanate', 'isot
 def _acyl_class_words(words: List[str]) -> str:
     """The class word(s) of the acyl halide / pseudohalide groups of one name:
     'chloride', 'dichloride', 'bromide chloride' -- in alphabetical order, each
-    preceded by a multiplicative prefix as needed, the Blue Book;
-    'butanedioyl bromide chloride (PIN)':31454, 'butanedioyl isocyanide
-    isothiocyanate (PIN)':31470). '' for no group.
+    preceded by a multiplicative prefix as needed (the Blue Book;
+    'butanedioyl bromide chloride (PIN)', 'butanedioyl isocyanide
+    isothiocyanate (PIN)'). '' for no group.
 
     Two pseudohalide words whose alphabetical order is not the order of seniority ('isocyanate'
     and 'isocyanide', 'isothiocyanate' and 'isoselenocyanate') have no printed order: the name is
@@ -1012,8 +1012,8 @@ def _detect_terminal_oh(mol: Chem.Mol) -> Optional[Dict]:
 
 # a phase.A: terminal -amine / -thiol support DEFERRED to.
 # internal notes-A.md corpus tally:
-# acyclic-terminal-amine candidates: 275 mined, 2 eligible (no priority FG)
-# acyclic-terminal-thiol candidates: 25 mined, 0 eligible (no priority FG)
+#   acyclic-terminal-amine candidates: 275 mined, 2 eligible (no priority FG)
+#   acyclic-terminal-thiol candidates: 25 mined, 0 eligible (no priority FG)
 # Threshold per internal notes is 5 corpus compounds per FG; both below
 # threshold => follow-ups -D05-amine / -D05-thiol.
 # Effective true-positive count is 0 cpd benefit because the 2 amine
@@ -1069,7 +1069,7 @@ def _has_terminal_functional_group(
     return False
 
 
-# DD2 Fix A.1 (Phase D, /: chalcogens whose mutual single bond is a
+# DD2 Fix A.1 (Phase D, /): chalcogens whose mutual single bond is a
 # peroxide / disulfide / thioperoxol linkage (-O-O-, -S-S-, -Se-Se-, -Te-Te-, and the
 # mixed -S-O- / -O-S- of the thioperoxol family). The set is the veto candidate list
 # for _find_replacement_chain, which since fix a performance pass vetoes only the MIXED
@@ -1083,7 +1083,7 @@ _CHALCOGEN_ATOMIC_NUMS = frozenset({8, 16, 34, 52})  # O, S, Se, Te
 def _dichalcogen_bond_set(mol: Chem.Mol) -> set:
     """Return the set of {a, b} index frozensets for every divalent
     chalcogen-chalcogen single bond in *mol* (peroxide / disulfide / thioperoxol
-    linkages, /.
+    linkages, /).
 
     A bond qualifies when BOTH endpoints are divalent chalcogens (O/S/Se/Te,
     no double/triple/aromatic bond, neutral, the ``-X-`` ether-oxidation state)
@@ -1141,10 +1141,10 @@ def _skeletal_atoms_all_expressible(mol: Chem.Mol, atoms: List[int]) -> bool:
     ``chain_length``/``ring_size`` keep counting it, so the parent stem renames it
     as a CARBON. That is a wrong structure, not a coverage gap:
 
-        ``CC[Tl]CCSCC`` -> ``3-thiaoctane`` (C6STl named as C7S)
-        ``CCS[Zn]SCC`` -> ``3,5-dithiaheptane``
-        ``C1CCOCCOCC[Tl]CCOCC1`` -> ``1,4,10-trioxacyclopentadecane``
-        ``CC[Tl]CC[Tl]CCSCC`` -> ``3-thiaundecane`` (TWO atoms absorbed)
+        ``CC[Tl]CCSCC``            -> ``3-thiaoctane``   (C6STl named as C7S)
+        ``CCS[Zn]SCC``             -> ``3,5-dithiaheptane``
+        ``C1CCOCCOCC[Tl]CCOCC1``   -> ``1,4,10-trioxacyclopentadecane``
+        ``CC[Tl]CC[Tl]CCSCC``      -> ``3-thiaundecane``  (TWO atoms absorbed)
 
     ``_find_replacement_chain`` builds its adjacency over every heavy atom with no
     element filter, so the off-table atom enters the backbone freely, and the
@@ -1177,9 +1177,9 @@ def _cyclic_skeleton_spellable(mol: Chem.Mol, ring_atoms: List[int]) -> bool:
 
     ``_try_cyclic_replacement_name`` writes each ring atom as its 'a' prefix (or
     as a carbon of the cycloalkane stem), a heteroatom with a nonstandard bonding
-    number with its λ symbol, '1-oxa-4λ4-thiacyclotetradecane (PIN)',
+    number with its λ symbol ('1-oxa-4λ4-thiacyclotetradecane (PIN)',
     the Blue Book), and each ring bond as single, double ('ene') or triple
-    ('yne',:16489). A radical or a carbon whose bonding number is not 4
+    ('yne'). A radical or a carbon whose bonding number is not 4
     has no form, so such a ring declines here; so does a ring whose 'ene'/'yne'
     endings have no settled spelling (``multiple_bond_endings_spellable``). A
     CHARGED ring atom is not checked: the ring-ion emitters pass the ion itself and
@@ -1226,19 +1226,19 @@ def _find_replacement_chain(
     if num_atoms - len(exclude_atoms) < 3:
         return None
 
-    # DD2 Fix A.1, narrowed to the MIXED thioperoxide bond (-O-S-, -S-Se-,...).
+    # DD2 Fix A.1, narrowed to the MIXED thioperoxide bond (-O-S-, -S-Se-, ...).
     # A SAME-element pair (-OO-, -SS-, -SeSe-, -TeTe-) is walked:
     # (the Blue Book, '## Skeletal replacement ('a') nomenclature
     # in acyclic chains') names it ONE heterounit -- "A heterounit is a set of
     # heteroatoms having a name of its own such as, -SS-, disulfanediyl" -- and
-    # method (4) (:27861,:27866) builds the 'a' PIN straight across it:
-    # "(4) 2,4,5,8,11-pentathiadodecane (PIN)" (:27894), "(3) 2,4,5,8-tetrathia-
-    # 11-selenadodecane (PIN)" (:27927). The heterounit count then decides:
+    # method (4) builds the 'a' PIN straight across it:
+    # "(4) 2,4,5,8,11-pentathiadodecane (PIN)", "(3) 2,4,5,8-tetrathia-
+    # 11-selenadodecane (PIN)". The heterounit count then decides:
     # below four the classic path declines and the substitutive (R)disulfanyl /
-    # (R)peroxy name is the PIN, "(1) (methyldisulfanyl)methane (PIN)" (:27874).
+    # (R)peroxy name is the PIN, "(1) (methyldisulfanyl)methane (PIN)".
     # A terminal -OOH / -SSH still ends the chain on a chalcogen and fails the
     # terminator gate (Gate 3b), so 'butane-1-peroxol' keeps its suffix path.
-    # The mixed pair stays unwalked (unchanged): (:27900) gives no 'a'
+    # The mixed pair stays unwalked (unchanged): gives no 'a'
     # example across an -O-S- bond to fix its heterounit count, so fail closed.
     _veto_bonds = {
         b for b in _dichalcogen_bond_set(mol)
@@ -1372,13 +1372,13 @@ def _backbone_unsaturation(
     """Return ``(ene_locants, yne_locants)`` for the backbone's multiple bonds
     under the given orientation, or ``None`` (fail-closed).
 
-    : double/triple bonds take locants from the FIXED heterochain
+    double/triple bonds take locants from the FIXED heterochain
     numbering. Fail-closed conditions (any -> None, never a lossy name):
       * an aromatic/exotic bond order anywhere in the molecule;
       * a multiple bond not between two CONSECUTIVE backbone atoms;
       * a multiple bond involving a heteroatom (C=N / S=O etc. are
         characteristic groups or λ-territory, not chain ene/yne).
-    A fully saturated chain returns ``(, )`` — byte-identical downstream.
+    A fully saturated chain returns ``([], [])`` — byte-identical downstream.
     """
     pos = {idx: i for i, idx in enumerate(backbone)}
     ene: List[int] = []
@@ -1409,9 +1409,9 @@ def _backbone_unsaturation(
 def _lambda_orientation_key(
     chain: List[int], mol: Chem.Mol,
 ) -> List[Tuple[int, int]]:
-    """P-21.2.4.1/2 orientation key: sorted ``(locant, -bonding_number)`` for
+    """orientation key: sorted ``(locant, -bonding_number)`` for
     every nonstandard-valence backbone atom. Lexicographic minimum implements
-    both tiers — lowest locants to the λ set, and (P-21.2.4.2) the HIGHER
+    both tiers — lowest locants to the λ set, and the HIGHER
     bonding number at the lower locant on a positional tie (λ6 before λ4)."""
     key: List[Tuple[int, int]] = []
     for i, idx in enumerate(chain):
@@ -1464,8 +1464,8 @@ def _orient_for_lowest_locants(
         return reverse
     if decision == 0:
         # Heteroatom tie — apply the fixed-numbering tie-break cascade:
-        # λ /2) -> suffix -> ene/yne
-        # / -> substituent prefixes (f)).
+        # λ -> suffix -> ene/yne
+        # (/) -> substituent prefixes.
         fwd_lam = _lambda_orientation_key(forward, mol)
         rev_lam = _lambda_orientation_key(reverse, mol)
         if fwd_lam != rev_lam:
@@ -1520,7 +1520,7 @@ def _get_heteroatom_pairs(
     pairs: List[Tuple[int, str]] = []
     for i, atom_idx in enumerate(backbone):
         # Terminal positions are included: a whitelisted heteroatom terminator
-        # (Gate 3b, carries its own 'a' prefix and must steer the
+        # (Gate 3b) carries its own 'a' prefix and must steer the
         # numbering ("2-oxa-4-thia-1,5-disilapentane"). No classic-path chain
         # reaches numbering with a heteroatom terminal (Gates 3/3b refuse).
         atom = mol.GetAtomWithIdx(atom_idx)
@@ -1559,7 +1559,7 @@ def _build_replacement_name(
 ) -> str:
     """Build the skeletal replacement name from chain length and heteroatom info.
 
-    Follows IUPAC: replacement terms are cited in ascending
+    Follows IUPAC replacement terms are cited in ascending
     locant order. When different elements share the same lowest locant
     (rare), alphabetical order of the replacement term breaks the tie.
 
@@ -1569,7 +1569,7 @@ def _build_replacement_name(
         suffix: Optional (suffix_name, locant) tuple for terminal FG,
                 e.g., ('ol', 1) for terminal alcohol.
         lambda_by_locant: Optional {locant: bonding_number} for embedded
-                heteroatoms whose valence is non-standard /.
+                heteroatoms whose valence is non-standard (/).
                 The λ is cited after the locant (``2lambda4-thia...``); absent /
                 standard locants emit the bare number (byte-identical default).
         suffix_locants: Optional locants of the suffix groups, with ``suffix``
@@ -1594,8 +1594,8 @@ def _build_replacement_name(
     for symbol in element_groups:
         element_groups[symbol].sort()
 
-    # /: cite the 'a' prefixes in the ELEMENT SENIORITY
-    # order of (O > S > Se > Te > N > P >... > Si >...), NOT by
+    # / cite the 'a' prefixes in the ELEMENT SENIORITY
+    # order of (O > S > Se > Te > N > P > ... > Si > ...), NOT by
     # ascending locant. BB verbatim: "3-phospha-2,5,7-trisilaoctane" (phospha
     # cited first although sila holds locant 2); "8-thia-2,4,6-trisiladecane".
     sorted_groups = sorted(
@@ -1612,7 +1612,7 @@ def _build_replacement_name(
         )
         count = len(locants)
 
-        # /: every count has a spelled word, past 20 as well.
+        # / every count has a spelled word, past 20 as well.
         multiplier = '' if count == 1 else multiplying_prefix(count)
 
         parts.append(f'{locant_str}-{multiplier}{term}')
@@ -1635,10 +1635,10 @@ def _build_replacement_name(
         # Systematic names (the Blue Book) "No locants are necessary to denote the positions of the
         # carboxylic acid groups in a hydrocarbon chain; locants are used when hydrocarbon chains are modified by
         # skeletal replacement, as shown in " ('3,6,10,13-tetrathiapentadecane-1,15-dioic acid (PIN)',
-        #:29874; '3,6,9,12-tetraoxatetradecane-1,14-dioic acid [PIN',:23212) / "3,6,9,12-tetraoxapentadecan-15-oic
-        # acid" — the heteroatoms own the low locants).
+        #; '3,6,9,12-tetraoxatetradecane-1,14-dioic acid [PIN') / "3,6,9,12-tetraoxapentadecan-15-oic
+        # acid" (— the heteroatoms own the low locants).
         # an 'ene' ending of the chain stands before the suffix: 'hexadec-1-en-16-oic acid', '...dec-2-ene-1,10-dioic
-        # acid' (the final 'e' of 'ene' is elided before a vowel only,
+        # acid' (the final 'e' of 'ene' is elided before a vowel only)
         if ene_locants and not yne_locants:
             multiplier = multiplying_prefix(len(ene_locants)) if len(ene_locants) > 1 else ''
             unsat = f"{chain_prefix}{'a' if multiplier else ''}-{render_locants(ene_locants)}-{multiplier}en"
@@ -1653,7 +1653,7 @@ def _build_replacement_name(
         if suffix_name == 'oic acid':
             return (f'{replacement_prefix}{chain_prefix}an'
                     f'-{suffix_locant}-oic acid')
-        # / (the Blue Book,:31460): the acyl group of
+        # / (the Blue Book): the acyl group of
         # the acid followed by the class word(s) of the acyl halide / pseudohalide.
         if suffix_name == 'dioyl':
             return f'{replacement_prefix}{chain_prefix}ane-{render_locants(suffix_locant)}-dioyl {acyl_class}'
@@ -1671,7 +1671,7 @@ def _build_replacement_name(
         return f'{replacement_prefix}{stem}-{suffix_locant}-{suffix_name}'
 
     # ene/yne endings on the fixed heterochain numbering:
-    # 2,4,6,8-tetrasiladec-9-ene /...deca-2,4-diene /...dec-1-en-9-yne.
+    # 2,4,6,8-tetrasiladec-9-ene / ...deca-2,4-diene / ...dec-1-en-9-yne.
     # Standard elision: the multiplied form keeps the connecting 'a'
     # (octa-2,6-diene); 'ene' drops its final 'e' before '-N-yne'.
     if ene_locants or yne_locants:
@@ -1701,7 +1701,7 @@ def _build_replacement_name(
 def _try_cyclic_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
     """Try cyclic skeletal replacement naming for large heterocyclic rings.
 
-    Per IUPAC, large heterocyclic rings (>= 7 members) can use
+    Per IUPAC large heterocyclic rings (>= 7 members) can use
     replacement nomenclature (oxa-/aza-/thia- prefixes on cycloalkane parent).
     Example: 1,4-dioxacyclononane for a 9-membered ring with 2 oxygens.
 
@@ -1773,7 +1773,7 @@ def _try_cyclic_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
     # Try all rotations and both directions; pick the one giving the
     # lowest heteroatom locant set at first point of difference.
     # For unsaturated rings, double bond locants serve as tiebreaker
-    # after heteroatom locants (per IUPAC.
+    # after heteroatom locants (per IUPAC).
     best_key = None
     best_positions = None
     best_ordered = None
@@ -1795,7 +1795,7 @@ def _try_cyclic_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
                     positions.append((i + 1, symbol))
 
             hetero_locant_set = sorted(pos[0] for pos in positions)
-            # with /: when there is a choice, low
+            # with / when there is a choice, low
             # locants go to the λ heteroatoms, the higher bonding number first.
             lambda_key = _lambda_orientation_key(ordered, mol)
 
@@ -1815,8 +1815,8 @@ def _try_cyclic_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
             # (section "Heteromonocyclic hydrides named by
             # skeletal replacement ('a') nomenclature", subsection
             # "Numbering"): "the locant '1' is given to the heteroatom first
-            # cited in the order of seniority... The direction of numbering is
-            # then chosen to give lower locants to the heteroatoms as a set...
+            # cited in the order of seniority ... The direction of numbering is
+            # then chosen to give lower locants to the heteroatoms as a set ...
             # and then, if necessary, according to the order of seniority."
             # So locant '1' to the MOST-SENIOR heteroatom present is the PRIMARY
             # criterion (senior to low-locants-as-a-set). This is the RING rule;
@@ -1837,9 +1837,9 @@ def _try_cyclic_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
             # seniority of the 'a' prefixes; then (4) low locants to the
             # unsaturated sites ("Low locants are assigned first to the
             # heteroatoms and then to unsaturated sites"): first to the double
-            # and triple bonds as a set, then to the double bonds,
-            # the Blue Book;:16558, '1,11-disilacycloicosa-
-            # 5,7-dien-3-yne (PIN)':16570, "not 1,11-disilacycloicosa-4,6-dien-
+            # and triple bonds as a set, then to the double bonds (
+            # the Blue Book; '1,11-disilacycloicosa-
+            # 5,7-dien-3-yne (PIN)', "not 1,11-disilacycloicosa-4,6-dien-
             # 8-yne; the locant set '3,5,7' is lower than '4,6,8'").
             comparison_key = (
                 senior_first_locant, hetero_locant_set, seniority_key,
@@ -1865,8 +1865,8 @@ def _try_cyclic_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
     for symbol in element_groups:
         element_groups[symbol].sort()
 
-    # /: cite the 'a' prefixes in the ELEMENT SENIORITY
-    # order of (O > S > Se > Te > N > P >... > Si >...), NOT by
+    # / cite the 'a' prefixes in the ELEMENT SENIORITY
+    # order of (O > S > Se > Te > N > P > ... > Si > ...), NOT by
     # ascending locant. BB verbatim: "3-phospha-2,5,7-trisilaoctane" (phospha
     # cited first although sila holds locant 2); "8-thia-2,4,6-trisiladecane".
     sorted_groups = sorted(
@@ -1875,7 +1875,7 @@ def _try_cyclic_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
     )
 
     total_hetero = sum(len(locs) for _, locs in sorted_groups)
-    #: a single ring heteroatom is assigned locant '1', which is
+    # a single ring heteroatom is assigned locant '1', which is
     # OMITTED from the name (unless an indicated-hydrogen locant is present).
     # The omission applies ONLY to the SATURATED ring (all_single): when the
     # ring carries unsaturation (ene/yne locants are cited), the heteroatom
@@ -1883,21 +1883,21 @@ def _try_cyclic_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
     # (1-azacyclopentadeca-2,4,6,8,10,12,14-heptaene, NOT azacyclopentadeca-...).
     elide_single = total_hetero == 1 and all_single
 
-    # "Homogeneous heteromonocyclic parent hydrides" (:8848) via
-    # (:3007): "All locants are omitted in compounds... in which
-    # all substitutable positions are completely substituted or modified...
+    # "Homogeneous heteromonocyclic parent hydrides" via
+    #: "All locants are omitted in compounds ... in which
+    # all substitutable positions are completely substituted or modified ...
     # in the same way." When EVERY ring skeletal atom is the SAME single
     # replacement element (a homogeneous ring, not merely one heteroatom) and
     # the ring is fully saturated (no unsaturation locant to anchor), the
     # whole locant set is omitted: "dodecasilacyclododecane (preselected
-    # name)" (:8882), no locants at all despite 12 silicon atoms. A mixed
+    # name)", no locants at all despite 12 silicon atoms. A mixed
     # ring (more than one element present) is NOT "the same way" and keeps
     # full locants -- confirmed on the O+Si mixed-ring a trace positive.
     omit_all_locants = (
         all_single and len(sorted_groups) == 1 and total_hetero == ring_size
     )
     # The λ symbol "is cited immediately after the locant denoting the heteroatom"
-    #, the Blue Book), so a ring with a λ heteroatom cites its
+    # (the Blue Book), so a ring with a λ heteroatom cites its
     # heteroatom locants ('1λ3-iodinane (PIN)').
     lambda_by_locant = {
         i + 1: lam for i, idx in enumerate(best_ordered)
@@ -1933,7 +1933,7 @@ def _try_cyclic_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
     # (the Blue Book) "Cyclic cumulenes are composed entirely of
     # atoms, identical or different, linked by double bonds": when every ring bond is
     # double the ene locants say nothing and are omitted, the heteroatom
-    # locants stay -- '1λ4,2λ4-dithiacycloundecaundecaene (PIN)' (:16596).
+    # locants stay -- '1λ4,2λ4-dithiacycloundecaundecaene (PIN)'.
     if len(db_locants) == ring_size and ring_size in SIMPLE_MULTIPLIERS:
         return (f'{replacement_prefix}cyclo{chain_prefix}a'
                 f'{SIMPLE_MULTIPLIERS[ring_size]}ene')
@@ -1974,16 +1974,16 @@ def _build_unsaturated_cyclic_name(
     """Build cyclic replacement name with unsaturation endings.
 
     The 'a' prefixes go in front of the name of the unsaturated cycloalkane
-    , the Blue Book), whose 'ene'/'yne' endings are spelled by the
+    (the Blue Book), whose 'ene'/'yne' endings are spelled by the
     shared hydrocarbon primitive ``_build_hydrocarbon_name``: the linking 'a'
-    before a multiplied first ending,:16497; 'cyclohepta-2,4-diene'),
-    'ene' before 'yne' with its 'e' elided (a),:7595). The heteroatom
+    before a multiplied first ending ('cyclohepta-2,4-diene'),
+    'ene' before 'yne' with its 'e' elided. The heteroatom
     fixes the numbering, so every locant is cited ('1-oxacyclododec-2-ene',
-    '1,11-disilacycloicosa-5,7-dien-3-yne (PIN)',:16570).
+    '1,11-disilacycloicosa-5,7-dien-3-yne (PIN)').
 
     Args:
         replacement_prefix: Heteroatom prefix (e.g., '1-oxa').
-        chain_prefix: Ring size prefix from get_chain_prefix (e.g., 'hept').
+        chain_prefix: Ring size prefix from get_chain_prefix() (e.g., 'hept').
         double_bond_locants: Sorted list of 1-based locant positions for
             double bonds.
         triple_bond_locants: Sorted list of 1-based locant positions for

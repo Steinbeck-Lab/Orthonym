@@ -3,9 +3,9 @@
 The benzene substituent collector (``rules.benzene._identify_substituent``) handed a fragment of more than ten atoms
 to the substituent namer only for a ring-nitrogen '-yl' group or an 'a' chain, so an unsaturated or substituted chain
 of eleven or more atoms ('undec-10-en-1-yl', '7-hydroxydodecyl') had no prefix and the PIN tier declined the molecule.
-A ring is the parent and every chain on it a substituent, (1) (the Blue Book) "Within the same class,
-a ring or ring system has seniority over a chain", and (:25691) "Names of cyclic hydrocarbons substituted by
-chains are formed by substituting chains, saturated or unsaturated, into rings... This rule must be strictly applied
+A ring is the parent and every chain on it a substituent, (the Blue Book) "Within the same class,
+a ring or ring system has seniority over a chain", and "Names of cyclic hydrocarbons substituted by
+chains are formed by substituting chains, saturated or unsaturated, into rings ... This rule must be strictly applied
 in the context of preferred IUPAC names". ``rules.ring_nitrogen_yl.large_substituent_in_scope`` now admits a group
 without a ring atom.
 """

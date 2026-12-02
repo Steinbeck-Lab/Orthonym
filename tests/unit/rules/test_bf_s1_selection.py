@@ -1,4 +1,4 @@
-""" / selection of the fused ring system that is bridged."""
+"""/ selection of the fused ring system that is bridged."""
 import pytest
 from rdkit import Chem
 
@@ -11,9 +11,9 @@ def _splits(smiles):
 
 
 @pytest.mark.parametrize("smiles,parent,n_bridges,bridge_sizes", [
-    ("C1=CC23C=CC=CC2(C=C1)CC3", "naphthalene", 1, [2]),          #:14249, bridge on the 4a-8a bond
-    ("C1=CC23CCC2(C=C1)c1ccc3o1", "naphthalene", 2, [1, 2]),      #:14587
-    ("c1ccc2c(c1)C1CCC2C2CCCCC12", "anthracene", 1, [2]),         #:19964
+    ("C1=CC23C=CC=CC2(C=C1)CC3", "naphthalene", 1, [2]),          #, bridge on the 4a-8a bond
+    ("C1=CC23CCC2(C=C1)c1ccc3o1", "naphthalene", 2, [1, 2]),      #
+    ("c1ccc2c(c1)C1CCC2C2CCCCC12", "anthracene", 1, [2]),         #
     ("CC1(C)C2=CC=CC(C)(C)C23C=CC1C3", "naphthalene", 1, [1]),
     ("C[C@@]12CCC[C@@]3(C)[C@@H](C1)[C@@](O)(CO)CC[C@@]23C", "naphthalene", 1, [1]),
 ])
@@ -27,13 +27,13 @@ def test_the_bridged_parent_is_found(smiles, parent, n_bridges, bridge_sizes):
 
 def test_ethano_and_etheno_readings_are_both_offered_for_criterion_j():
     # 1,4-dihydro-1,4-ethanonaphthalene: excising -CH2-CH2- or -CH=CH- both leave a
-    # naphthalene; (j) (:14395) is applied by build on n_double.
+    # naphthalene; () is applied by build() on n_double.
     _, splits = _splits("C1=CC2CCC1c1ccccc12")
     assert sorted(s.n_double for s in splits) == [3, 4]   # benzo 3 (+ C2=C3)
 
 
 def test_a_metheno_reading_loses_to_the_divalent_methano_bridge():
-    # 1,3-methanonaphthalene (:19863): the C2 ring atom read as a bridge would be
+    # 1,3-methanonaphthalene: the C2 ring atom read as a bridge would be
     # attached by a double bond (a polyvalent 'metheno'-type bridge); (e) prefers the
     # divalent -CH2- bridge.
     mol, splits = _splits("c1ccc2c3cc(cc2c1)C3")
@@ -43,14 +43,14 @@ def test_a_metheno_reading_loses_to_the_divalent_methano_bridge():
 
 
 @pytest.mark.parametrize("smiles", [
-    "C1Cc2cccc3cccc1c23",            # acenaphthene: the whole system is fused:14241)
+    "C1Cc2cccc3cccc1c23",            # acenaphthene: the whole system is fused
     "C1c2cc3ccccc3cc21",             # 1H-cyclopropa[b]naphthalene: fused, not bridged
     "c1ccc2ccccc2c1",                # naphthalene
     "C1CC2CCC1C2",                   # norbornane: no fused parent
     "C1C2CC3CC1CC(C2)C3",            # adamantane
     "C1CC2CC1C2c1ccccc1",            # a phenyl substituent is another ring system
     "C1C2CCC1C1CC21",                # tricyclo[3.2.1.0^2,4]octane: no naphthalene skeleton
-    "C1c2ccccc21",                   #:23718 bicyclo[4.1.0]hepta-1,3,5-triene (PIN): two rings
+    "C1c2ccccc21",                   # bicyclo[4.1.0]hepta-1,3,5-triene (PIN): two rings
 ])
 def test_no_bridged_naphthalene_or_anthracene(smiles):
     _, splits = _splits(smiles)
@@ -58,7 +58,7 @@ def test_no_bridged_naphthalene_or_anthracene(smiles):
 
 
 def test_fused_rings_rejects_a_bond_in_three_rings():
-    # (d) (:14030): the ethano ring across the 4a-8a bond is a bridge, so the
+    #: the ethano ring across the 4a-8a bond is a bridge, so the
     # whole ring system is not a fused ring system.
     mol = Chem.MolFromSmiles("C1=CC23C=CC=CC2(C=C1)CC3")
     assert fused_rings(mol, ring_system(mol)) is None

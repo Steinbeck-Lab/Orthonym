@@ -1,8 +1,8 @@
 """A pseudohalide beside a halide on an -ic acid is cited as an infix; the halide keeps the class name.
 
 IUPAC 2013 (the Blue Book), "names are formed on the basis of the senior class":
-'(CH3)2N-P(O)(NCO)Cl N,N-dimethylphosphoramidisocyanatidic chloride (PIN)' (:35727). An -ous acid keeps the class
-names, 'diphenylstibinous isocyanate (PIN)' (:35714).
+'(CH3)2N-P(O)(NCO)Cl N,N-dimethylphosphoramidisocyanatidic chloride (PIN)'. An -ous acid keeps the class
+names, 'diphenylstibinous isocyanate (PIN)'.
 """
 
 import pytest

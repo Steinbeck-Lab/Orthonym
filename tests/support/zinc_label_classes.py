@@ -41,7 +41,7 @@ UNPLACED = "UNPLACED"
 
 _ACID_ANION = [Chem.MolFromSmarts(p) for p in (
     "[O-]-[#6]=[O,S]", "[S-]-[#6]=[O,S]",                 # carboxylate, dithiocarboxylate, thiocarboxylate
-    "[O-]-[S,P,N,B,Cl,Br,I,Se,As]~[O,S,N]",               # sulfonate, sulfate, phosphate, nitrate, borate...
+    "[O-]-[S,P,N,B,Cl,Br,I,Se,As]~[O,S,N]",               # sulfonate, sulfate, phosphate, nitrate, borate ...
     "[O-]-[#6](-[O-])=O",                                  # carbonate
 )]
 _CARBANION = Chem.MolFromSmarts("[#6;-1;!$([#6]#[#7])]")

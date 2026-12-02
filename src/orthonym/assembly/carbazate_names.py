@@ -1,8 +1,8 @@
 """The ester of hydrazinecarboxylic acid, R-O-C(=O)-NH-NH2 (lane/l17 item 3 fix round).
 
- (the Blue Book, its Note and its example:30682): the replacement of the hydrogen of formic acid by -NH-NH2
+(the Blue Book, its Note and its example): the replacement of the hydrogen of formic acid by -NH-NH2
 gives 'hydrazinecarboxylic acid (PIN)' (not carbazic acid), a carboxylic acid on the parent hydride hydrazine.
- (:31663): "All preferred IUPAC names for esters are named by functional class nomenclature", so the ester of it
+: "All preferred IUPAC names for esters are named by functional class nomenclature", so the ester of it
 is 'R hydrazinecarboxylate', with no locant for the one hydrazine position the acid group can take. The carbamic-acid builder
 of ``composer._name_carbamate`` would spell the unit 'R aminocarbamate' (its N-substituent is an amino group), a name of the
 wrong class, so the carbazate is built here and the builder is not asked for it.
@@ -70,16 +70,16 @@ def _plain_nitrogen(atom) -> bool:
             and not atom.GetNumRadicalElectrons() and not atom.IsInRing())
 
 
-#: a free acid group (class 7, senior to the class-9 ester,:18165): an OH or O- on an atom bearing =O/=S
+#: a free acid group (class 7, senior to the class-9 ester): an OH or O- on an atom bearing =O/=S
 _FREE_ACID = Chem.MolFromSmarts("[$(*=[O,S])][OX2H1,OX1-]")
 
 
 def _hydrazine_unit_ok(mol, n1: int, n2: int, c_idx: int) -> bool:
     """The hydrazine of a hydrazinecarboxylate: each nitrogen bound by single bonds to carbon (or hydrogen) only, apart
     from the N-N bond and the carbonyl. An N=O ('nitrous amide', the Blue Book), an N=N or a third nitrogen (a
-    triazane is the longer parent, 'tetraazane-1-carboxylic acid (PIN)',:24910) is no unit of this name. The second
+    triazane is the longer parent, 'tetraazane-1-carboxylic acid (PIN)') is no unit of this name. The second
     nitrogen may carry a C=N double bond (a hydrazone), cited as a ylidene prefix as on the carboxamide of the same acid,
-    '2-(propan-2-ylidene)hydrazine-1-carboxamide (PIN)' (:5096)."""
+    '2-(propan-2-ylidene)hydrazine-1-carboxamide (PIN)'."""
     for idx, other in ((n1, n2), (n2, n1)):
         for b in mol.GetAtomWithIdx(idx).GetBonds():
             nb = b.GetOtherAtom(mol.GetAtomWithIdx(idx))
@@ -98,8 +98,8 @@ def substituted_hydrazinecarboxylate_name(mol, n_idx: int, c_idx: int) -> Option
 
     The hydrazine nitrogens are numbered from the carbonyl (1, then 2) and the substituents cited with those locants, as
     the book's carboxamides of the same acid: '2-(propan-2-ylidene)hydrazine-1-carboxamide (PIN)' (the Blue Book),
-    'N,1-dimethylhydrazine-1-carboxamide (PIN)' (:38637); the substituents are named and ordered by the helpers of
-    ``rules.inorganic_acids.name_hydrazinecarboxamide``,."""
+    'N,1-dimethylhydrazine-1-carboxamide (PIN)'; the substituents are named and ordered by the helpers of
+    ``rules.inorganic_acids.name_hydrazinecarboxamide``."""
     n1 = mol.GetAtomWithIdx(n_idx)
     if not _plain_nitrogen(n1):
         return None

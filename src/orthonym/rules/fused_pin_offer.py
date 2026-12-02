@@ -5,16 +5,16 @@ to be the PIN and the bridged fused PIN builder names the same molecule better.
 fusion descriptors from the two components of the system and, for a skeleton that has a
 retained name, spells the descriptor instead: 'benzo[d]pyrimidine' for quinazoline,
 'pyrazino[2,3-d]pyrimidine' for pteridine, '4H-cyclohexa[b]pyran' for 4H-1-benzopyran.
- "Retained names for heterocycles (also called trivial names) with the maximum
+"Retained names for heterocycles (also called trivial names) with the maximum
 number of noncumulative double bonds (called mancude ring systems) used for parent
 components and as attached components are given in Table 2.8" (the Blue Book), and
-Table 2.8 gives '(9) quinazoline (PIN)' (:11553). The namer records such a spelling as a
+Table 2.8 gives '(9) quinazoline (PIN)'. The namer records such a spelling as a
 non-PIN fragment (``fused_rings._record_non_pin_spelling``), as it does a hydro name that
 puts a ketone on a saturated position of a hydro core without the added hydrogen
-,:24766;,:24689), so the name it ships is labelled below the PIN and the default tier
+(), so the name it ships is labelled below the PIN and the default tier
 declines the molecule. The builder (``bridged_fused_pin.build_fused``) names the same
 molecules from the PIN parents ('1,4-dihydroquinazolin-2-amine', SUBSTITUENT GROUPS
-MODIFIED BY THE PREFIXES 'HYDRO' OR 'DEHYDRO',:16870) but is only tried when the older
+MODIFIED BY THE PREFIXES 'HYDRO' OR 'DEHYDRO') but is only tried when the older
 namer declines (``bridged_fused.name_fused_carbocycle_pin``), so for these molecules it
 never ran.
 

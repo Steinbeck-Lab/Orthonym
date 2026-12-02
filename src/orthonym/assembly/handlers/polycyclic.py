@@ -1,8 +1,8 @@
 """a phase polycyclic handler — direct-return shim (LIFT body alongside).
 
 Verbatim move of composer.py:1100-1114 dispatch logic. Wraps the inline
-``_assemble_polycyclic_name(features, style)`` call + ``pool.add`` +
-``pool.best.name`` return.
+``_assemble_polycyclic_name(features, style)`` call + ``pool.add()`` +
+``pool.best().name`` return.
 
 Per internal notes incremental migration: the underlying
 ``_assemble_polycyclic_name`` body STAYS in composer.py during Plan-02 and
@@ -57,7 +57,7 @@ def _is_polycyclic(features: Any) -> bool:
     mol = getattr(features, 'mol', None)
     if mol is None:
         return False
-    # A mancude ring system with a retained PAH name, 'pleiadene (PIN)':11360) is named on that parent even
+    # A mancude ring system with a retained PAH name ('pleiadene (PIN)') is named on that parent even
     # when RDKit leaves a seven-membered ring of it non-aromatic and the system therefore counts as complex: the complex
     # path refuses such a cage (a von Baeyer name would saturate it).
     if _mancude_ring_system(mol):
@@ -117,7 +117,7 @@ def name_polycyclic(
             "polycyclic", _ha, (polycyclic_name or "")[:60],
         )
 
-    # composer.py:1114 inline: return pool.best.name (NO _inject_stereo wrap)
+    # composer.py:1114 inline: return pool.best().name (NO _inject_stereo wrap)
     _nm = pool_polycyclic_candidate(features, style)
     return NamingResult(
         name=_nm,

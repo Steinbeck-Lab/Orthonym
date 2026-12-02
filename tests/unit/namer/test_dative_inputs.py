@@ -176,7 +176,7 @@ def test_the_name_of_a_dative_drawing_is_the_name_of_its_ionic_drawing():
 def test_a_dative_only_drawing_takes_its_label_from_the_split_not_from_m1(dative, ionic, expected):
     """The split of a drawing with dative bonds only has no Zn-X single bond, so M1 (DISCONNECT)
     finds nothing to break and sets nothing; the label is the split's own. The ionic twin of the
-    acetate keeps pin_verified at the default tier (a salt of an acid,, so the decline of
+    acetate keeps pin_verified at the default tier (a salt of an acid), so the decline of
     the dative drawing comes from the record, not from the name."""
     assert metal_offer.metal_disconnected_spelling_and_order(
         metal_offer.metal_dative_split_spelling_and_order(dative)[0]) is None

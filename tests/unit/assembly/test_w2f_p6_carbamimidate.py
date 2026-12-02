@@ -1,4 +1,4 @@
-""" - N/N'-substituted carbamimidate citation (W2F p6 Task 5).
+"""- N/N'-substituted carbamimidate citation (W2F p6 Task 5).
 
 BB (the Blue Book): 'ethyl N'-methyl-N,N-diphenyl-
 carbamimidate (PIN)'. N = amino (sp3) N; N' = imino (=N-) N; citation order
@@ -44,7 +44,7 @@ class TestCarbamimidateNSub:
         # phosphono N-substituent the first version of this test used: -P(=O)(OH)2
         # is now spelled 'phosphono' (see test_phosphono_n_prime_is_nameable), so
         # the unnameable fixtures are a boron acid group (the code comment's own
-        # 'boronic acidyl' case) and a mercury chloride (an organometallic,,
+        # 'boronic acidyl' case) and a mercury chloride (an organometallic,
         # outside the nomenclature this engine covers).
         for smi in ("CCOC(=NB(O)O)N", "CCOC(=N[Hg]Cl)N"):
             mol = Chem.MolFromSmiles(smi)
@@ -53,7 +53,7 @@ class TestCarbamimidateNSub:
 
     def test_phosphono_n_prime_is_nameable(self):
         # The former fail-closed fixture: -P(=O)(OH)2 on the imino N is now named with the
-        # preselected prefix 'phosphono' "Retained names for substituent
+        # preselected prefix 'phosphono' ("Retained names for substituent
         # groups derived from mononuclear noncarbon oxoacids", the Blue Book
         # '-P(O)(OH)2 | phosphono (preselected prefix)'). OPSIN 2.9.0 parses the name to
         # the input's full InChIKey (an InChIKey).

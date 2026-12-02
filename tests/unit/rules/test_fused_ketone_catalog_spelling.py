@@ -1,7 +1,7 @@
 """The fused-core catalog spells acridone, xanthone and thioxanthone systematically, also with substituents.
 
- (the Blue Book-28334) lists the retained ketone names, and acridone, xanthone and thioxanthone are not
-among them rejects the like-built 'quinolone' and 'isoquinolone'), so the PIN is the ketone of the ring
+(the Blue Book) lists the retained ketone names, and acridone, xanthone and thioxanthone are not
+among them (rejects the like-built 'quinolone' and 'isoquinolone'), so the PIN is the ketone of the ring
 parent: 'acridin-9(10H)-one', '9H-xanthen-9-one', '9H-thioxanthen-9-one'. The substituted names come from
 the fused-core match (rules.fused_rings.name_fused_heterocycle), which used to splice the trivial word.
 """
@@ -18,7 +18,7 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
      "2-[(2-oxo-2H-1-benzopyran-3-yl)methyl]acridin-9(10H)-one", "pin_verified"),
     ("O=C1Oc2ccccc2C=C1Cc1ccc2oc3ccccc3c(=O)c2c1",
      "2-[(2-oxo-2H-1-benzopyran-3-yl)methyl]-9H-xanthen-9-one", "pin_verified"),
-    # the coumarin is senior here (c), O before S,:19414): below the PIN
+    # the coumarin is senior here (O before S): below the PIN
     ("O=C1Oc2ccccc2C=C1Cc1ccc2sc3ccccc3c(=O)c2c1",
      "2-[(2-oxo-2H-1-benzopyran-3-yl)methyl]-9H-thioxanthen-9-one", "systematic_verified"),
 ])
@@ -29,8 +29,8 @@ def test_fused_ketone_core_systematic_spelling(smiles, name, tier):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # (g) (the Blue Book): with one locant set, the prefix cited first takes the lower locant;
-    # (:3477) alphabetizes the complete prefix name ('oxobutyl' after 'ethyl' and 'methyl')
+    # (the Blue Book): with one locant set, the prefix cited first takes the lower locant
+    # alphabetizes the complete prefix name ('oxobutyl' after 'ethyl' and 'methyl')
     ("CCc1cccc2oc3cccc(CCC(C)=O)c3c(=O)c12", "1-ethyl-8-(3-oxobutyl)-9H-xanthen-9-one"),
     ("Cc1cccc2oc3cccc(CCC(C)=O)c3c(=O)c12", "1-methyl-8-(3-oxobutyl)-9H-xanthen-9-one"),
     ("CCc1cccc2[nH]c3cccc(CCC(C)=O)c3c(=O)c12", "1-ethyl-8-(3-oxobutyl)acridin-9(10H)-one"),

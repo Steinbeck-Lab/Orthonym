@@ -1,13 +1,13 @@
 """The organometallic route (ORGANOMETALLIC@50) leaves a chain that has an 'a' PIN to the skeletal route.
 
-``## **** Skeletal replacement ('a') nomenclature in acyclic chains`` (the Blue Book):
+``## Skeletal replacement ('a') nomenclature in acyclic chains`` (the Blue Book):
 an unbranched chain of four or more heterounits, none of them part of the principal characteristic group, has an
-'a' PIN. ``## ****`` (:39737) names organometallic parent hydrides substitutively, and the 'a' rule overrides
+'a' PIN. ``## `` names organometallic parent hydrides substitutively, and the 'a' rule overrides
 that substitutive name once the chain has four or more heterounits: the silicon is one of the heterounits.
 
 Before the decline the hub silicon was claimed by ORGANOMETALLIC@50 before SKELETAL_REPLACEMENT and the 'a'
-name was never built, so the row had no name from ``Orthonym``, whose class default is the PIN-only tier (the
-substitutive silane is refused by the spelling check of; the default tier of ``name_compound`` ships it,
+name was never built, so the row had no name from ``Orthonym()``, whose class default is the PIN-only tier (the
+substitutive silane is refused by the spelling check of the default tier of ``name_compound`` ships it,
 labelled ``systematic_verified``). A molecule with three heterounits at most has no 'a' name, and the route keeps it.
 """
 

@@ -2,9 +2,9 @@
 
 '2-chloro-N1,N4-dimethylbutanediamide', 'N1,N4,2-trimethylbutanediamide': ``amides.name_chain_diamide`` names the
 N-substituents of a saturated chain diamide; a group on a chain carbon was left to the general path, which declines
-the combination. (the Blue Book): the N-substituents are cited with N-locants; (:2877): the
-terminal locants of a diamide are not cited ('2-methylpropanediamide (PIN)',:2887);: identical prefixes are
-one multiplied prefix with all their locants, the N-locants first ('N,2-dimethylpropanamide',:21624).
+the combination. (the Blue Book): the N-substituents are cited with N-locants;: the
+terminal locants of a diamide are not cited ('2-methylpropanediamide (PIN)'); identical prefixes are
+one multiplied prefix with all their locants, the N-locants first ('N,2-dimethylpropanamide').
 """
 from typing import List, Optional, Tuple
 
@@ -13,7 +13,7 @@ from rdkit import Chem
 
 def chain_carbon_prefixes(mol: Chem.Mol, chain, covered: set, atom_to_locant: dict, *,
                           cite_stereo: bool = False) -> Optional[List[Tuple[int, str]]]:
-    """``[(chain locant, prefix name),...]`` for every branch on a chain carbon outside ``covered``, or None when a
+    """``[(chain locant, prefix name), ...]`` for every branch on a chain carbon outside ``covered``, or None when a
     branch has no name (or is bonded by more than a single bond). A structure with a stereo layer is left to the
     general path unless the caller cites the descriptors of the chain itself (``cite_stereo``:
     ``amides.name_chain_diamide`` when the amide nitrogens are substituted, a class the general path does not

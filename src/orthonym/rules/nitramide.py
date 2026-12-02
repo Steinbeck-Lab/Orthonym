@@ -1,37 +1,37 @@
 """Amides of the mononuclear nitrogen and halogen oxoacids: nitramides, nitrous amides and the
-amides of the halogen acids,,.
+amides of the halogen acids.
 
 BLUE BOOK AUTHORITY
 -------------------
- "SENIORITY ORDER FOR CLASSES" (the Blue Book) ranks the amides (class 11) above the
+"SENIORITY ORDER FOR CLASSES" (the Blue Book) ranks the amides (class 11) above the
 amines (class 19), so a nitrogen that carries a nitro, nitroso or halogen group is the nitrogen of
 an amide of the acid that group belongs to, and its substituents are cited as prefixes.
 
- "N-SUBSTITUTION OF AMINES AND IMINES BY HETEROATOMS" (:26588-:26610): "This is a change. In
-accordance with the seniority of classes (see, compounds such as R-NH-Cl, R-NH-NO, and
-R-NH-NO2 are now named as derivatives of amides (see." Its examples (PIN):
-'ethylhypochlorous amide' (:26604), 'methylnitrous amide' (:26606), 'methyl(nitro)nitramide'
-(:26608), 'methylbromous amide' (:26610).
+"N-SUBSTITUTION OF AMINES AND IMINES BY HETEROATOMS": "This is a change. In
+accordance with the seniority of classes, compounds such as R-NH-Cl, R-NH-NO, and
+R-NH-NO2 are now named as derivatives of amides." Its examples (PIN):
+'ethylhypochlorous amide', 'methylnitrous amide', 'methyl(nitro)nitramide'
+, 'methylbromous amide'.
 
- "Amides and hydrazides of nitric and nitrous acids" (:35866): "Preferred IUPAC names
+"Amides and hydrazides of nitric and nitrous acids": "Preferred IUPAC names
 for amides and hydrazides of nitric and nitrous acids are now systematically based on nitric or
 nitrous amide and hydrazide, in accordance with the seniority order of classes rather than as
-nitro and nitroso amines" -- 'dipropylnitrous amide', 'butyl(ethyl)nitrous amide' (:35882,
-:35884), '(chloromethyl)(methyl)nitramide' (:35886).
+nitro and nitroso amines" -- 'dipropylnitrous amide', 'butyl(ethyl)nitrous amide' (
+), '(chloromethyl)(methyl)nitramide'.
 
- "Amides of halogen acids" (:39700): "The seniority order of classes is applied to
-give preferred IUPAC names for amides of halogen acids." -- 'methylbromic amide' (:39704),
-'ethylhypochlorous amide' (:39706); (:25880) 'methylhypochlorous amide'.
+"Amides of halogen acids": "The seniority order of classes is applied to
+give preferred IUPAC names for amides of halogen acids." -- 'methylbromic amide',
+'ethylhypochlorous amide'; 'methylhypochlorous amide'.
 
 The acids are those of "CLASS 7e. OTHER MONOBASIC 'OXO' ACIDS USED AS FUNCTIONAL PARENTS"
-(:18453): nitric, nitrous, perfluoric... hypofluorous, perchloric... hypochlorous, perbromic...
-hypobromous, periodic... hypoiodous. Their seniority is "(a) the central atom first in the list
+: nitric, nitrous, perfluoric ... hypofluorous, perchloric ... hypochlorous, perbromic ...
+hypobromous, periodic ... hypoiodous. Their seniority is "(a) the central atom first in the list
 N > F > Cl > Br > I; (b) highest oxidation number for the central atom", which chooses the parent
 when the nitrogen carries two such groups ('methyl(nitro)nitramide': one nitro group is the
 amide, the other a prefix).
 
 The amide nitrogen is the ONLY substitutable position of the amide, so its prefixes are cited
-without the locant N in the (:7272) form of a mononuclear parent:
+without the locant N in the form of a mononuclear parent:
 'methyl(nitro)nitramide', 'butyl(ethyl)nitrous amide', 'methylbromic amide'.
 
 SCOPE (fails closed on everything else, never a per-molecule case)
@@ -41,14 +41,14 @@ SCOPE (fails closed on everything else, never a per-molecule case)
    (so that every atom is accounted for). A nitrogen in a ring is a heterocycle N-substituted by
    the group ('1-chloropiperidine'), which the book's cyclic-amide rule (class 11, "cyclic amides
    are named as heterocycles") leaves to the ring names.
-2. **Nothing in the molecule senior to this amide**:18162: the ions, classes 4-6, the acids,
+2. **Nothing in the molecule senior to this amide** (the ions, classes 4-6, the acids,
    anhydrides, esters, acid halides and the amides of the senior acids, classes 7 to 11 -- a carboxylic or sulfonic
    amide, a urea, carbamate, amidine, hydroxamic acid). The check fails closed: the molecule is named here only
    when every group in it is on the explicit JUNIOR list (``_JUNIOR_GROUPS``: hydrazides, nitriles, aldehydes,
-   ketones, hydroxy compounds, amines, ethers, sulfides, the prefix-only groups...), the structure has no
+   ketones, hydroxy compounds, amines, ethers, sulfides, the prefix-only groups ...), the structure has no
    charge but the nitro and azido groups of a carbon, and no carbonyl carbon with a heteroatom neighbour but the
    hydrazide's. Where it fails, that group is the principal one and the groups of this module are N-prefixes of
-   its name ('N-methyl-N-nitrosourea (PIN)',:25965): ``rules/n_hetero_amines.py``. The nitramide is held
+   its name ('N-methyl-N-nitrosourea (PIN)'): ``rules/n_hetero_amines.py``. The nitramide is held
    to the same check: 'acetylnitramide' and '(carboxymethyl)nitramide' are not names of the amide of nitric acid
    when the acetamide or the acid is the class.
 3. **``N,N'-dinitromethanediamine``**: exactly two nitro-bearing amide nitrogens, each with NO
@@ -56,8 +56,8 @@ SCOPE (fails closed on everything else, never a per-molecule case)
    witness); a numeric-locant diamine would need superscripted ``N^1``/``N^3`` locants.
 
 Plain ``nitramide`` (H2N-NO2) stays with the retained-name table; the other bare amides
-('nitrous amide', 'hypochlorous amide'...) are named here, "Amides and hydrazides"
-(:35760): "Amides and hydrazides are named by functional class nomenclature by replacing the term
+('nitrous amide', 'hypochlorous amide' ...) are named here, "Amides and hydrazides"
+: "Amides and hydrazides are named by functional class nomenclature by replacing the term
 'acid' in the name of the corresponding acid by 'amide'".
 """
 from __future__ import annotations
@@ -69,7 +69,7 @@ from rdkit import Chem
 
 _NITRO_SMARTS = Chem.MolFromSmarts('[NX3+](=O)[O-]')
 
-# (:18453) acids and Table 5.1 (:24980) prefixes of the halogen groups, by the central
+# acids and Table 5.1 prefixes of the halogen groups, by the central
 # atom (atomic number) and the number of oxygen atoms on it (0, 1, 2, 3).
 _HALOGEN_ACIDS = {
     9: ('hypofluorous', 'fluorous', 'fluoric', 'perfluoric'),
@@ -83,7 +83,7 @@ _HALOGEN_PREFIXES = {
     35: ('bromo', 'bromosyl', 'bromyl', 'perbromyl'),
     53: ('iodo', 'iodosyl', 'iodyl', 'periodyl'),
 }
-# (a): "the central atom first in the list N > F > Cl > Br > I".
+# "the central atom first in the list N > F > Cl > Br > I".
 _ELEMENT_RANK = {7: 0, 9: 1, 17: 2, 35: 3, 53: 4}
 
 
@@ -96,20 +96,20 @@ class _AcidGroup:
     n_oxygen: int
 
     def parent_word(self) -> str:
-        """The class name of the amide of this group's acid,,."""
+        """The class name of the amide of this group's acid."""
         if self.element == 7:
             return 'nitramide' if self.n_oxygen == 2 else 'nitrous amide'
         return f'{_HALOGEN_ACIDS[self.element][self.n_oxygen]} amide'
 
     def prefix_name(self) -> str:
         """The prefix of the group (Table 5.1): nitro, nitroso, chloro, chlorosyl, chloryl,
-        perchloryl..."""
+        perchloryl ..."""
         if self.element == 7:
             return 'nitro' if self.n_oxygen == 2 else 'nitroso'
         return _HALOGEN_PREFIXES[self.element][self.n_oxygen]
 
     def seniority_key(self):
-        """: the central atom N > F > Cl > Br > I, then the highest oxidation number."""
+        """the central atom N > F > Cl > Br > I, then the highest oxidation number."""
         return (_ELEMENT_RANK[self.element], -self.n_oxygen)
 
 
@@ -209,13 +209,13 @@ def _amide_unit(mol):
     return found
 
 
-# The groups of the classes JUNIOR to the amides of the class 7e acids, Table 4.1, the Blue Book-:18197
-# and the prefix-only groups of Table 5.1,:24980): hydrazides (class 12), nitriles (14), aldehydes (15), ketones
+# The groups of the classes JUNIOR to the amides of the class 7e acids (Table 4.1, the Blue Book
+# and the prefix-only groups of Table 5.1): hydrazides (class 12), nitriles (14), aldehydes (15), ketones
 # (16), hydroxy compounds (17), hydroperoxides (18), amines (19), imines (20), the groups of the senior atom
 # (21 and below: hydrazines, hydroxylamines, ethers, sulfides, sulfoxides, sulfones, peroxides), and the groups
 # cited only as prefixes (halogens, nitro, nitroso, azido, diazo, azo). Every other perceived group is, or may be,
 # senior (an acid, ester, acid halide or amide of the classes 7 to 11, an ion, urea, carbamate, amidine,
-# hydroxamic acid...): the check fails closed.
+# hydroxamic acid ...): the check fails closed.
 _JUNIOR_GROUPS = frozenset({
     'hydrazide', 'thiohydrazide', 'sulfonohydrazide',
     'nitrile', 'isocyanide',
@@ -245,7 +245,7 @@ def _bonds_to(atom, kinds):
 
 
 def _carbon_is_junior(atom) -> bool:
-    """A carbon that is no carbonyl, imidoyl or thiocarbonyl of an acid, ester, amide, amidine, urea...: with a
+    """A carbon that is no carbonyl, imidoyl or thiocarbonyl of an acid, ester, amide, amidine, urea ...: with a
     double or triple bond to a heteroatom (ketone, aldehyde, imine, nitrile) its other neighbours are carbon, or
     -- the hydrazide, class 12 -- one nitrogen that has a nitrogen neighbour of its own."""
     multi = [b for b in _bonds_to(atom, (Chem.BondType.DOUBLE, Chem.BondType.TRIPLE))
@@ -269,7 +269,7 @@ def _carbon_is_junior(atom) -> bool:
 
 
 def _sulfur_is_junior(atom) -> bool:
-    """Thioether, thiol, disulfide, sulfoxide, sulfone, or a ring sulfur: never a sulfonic, sulfinic... acid
+    """Thioether, thiol, disulfide, sulfoxide, sulfone, or a ring sulfur: never a sulfonic, sulfinic ... acid
     group, which has a heteroatom besides the oxygens on the sulfur."""
     if atom.GetFormalCharge():
         return False
@@ -287,7 +287,7 @@ def _sulfur_is_junior(atom) -> bool:
 
 def _oxygen_is_junior(atom) -> bool:
     """Hydroxy, ether, peroxide, carbonyl or sulfinyl/sulfonyl oxygen, a nitro or nitroso oxygen; never an
-    ester oxygen of a nitric, nitrous, sulfuric... acid (a neighbour N with a double bond to oxygen, a
+    ester oxygen of a nitric, nitrous, sulfuric ... acid (a neighbour N with a double bond to oxygen, a
     sulfur, a halogen) nor the oxygen of a carbonyl that the carbon check refuses."""
     if atom.GetIsAromatic():
         return True
@@ -317,7 +317,7 @@ def _nitrogen_is_junior(atom) -> bool:
 
 
 def _heavier_element_is_junior(atom) -> bool:
-    """A phosphane, silane, borane or selenide classes 22, 26, 30, 37): neutral, single bonds,
+    """A phosphane, silane, borane or selenide (classes 22, 26, 30, 37): neutral, single bonds,
     only carbon as neighbours (a selenide has two, a selenol is not taken: the substituent namer has no name for
     its group). A phosphorus, silicon, boron or selenium atom with an oxygen, nitrogen or halogen neighbour or a
     double bond is a group of an acid, an ester or an amide of that element: refused."""
@@ -332,7 +332,7 @@ def _atoms_are_junior(mol, atoms) -> bool:
     """True when every atom of ``atoms`` belongs to a group of a class junior to the amides of the class 7e acids:
     only carbon, nitrogen, oxygen, sulfur and the halogens; no charge but the nitro and azido groups of a carbon;
     no carbonyl or imidoyl carbon with a heteroatom neighbour (acid, ester, amide, amidine, urea, carbamate,
-    hydroxamic acid: the hydrazide is the one exception); no sulfonic, sulfinic... group; no ester of an
+    hydroxamic acid: the hydrazide is the one exception); no sulfonic, sulfinic ... group; no ester of an
     oxoacid; no halogen on a heteroatom."""
     charged_ok = set()
     for patt in (_C_NITRO, _C_AZIDO):
@@ -383,7 +383,7 @@ def _name_oxoacid_amide(mol, amide_n: int, groups: List[_AcidGroup], roots: List
     from .sulfonamides import _branch_atoms
 
     # One group, or two on a nitrogen that has a carbon substituent: the more senior acid is the amide
-    # and the other group its prefix, as in the book's 'methyl(nitro)nitramide' (:26608).
+    # and the other group its prefix, as in the book's 'methyl(nitro)nitramide'.
     if len(groups) > 2 or (len(groups) == 2 and not roots):
         return None
     if len(roots) + len(groups) > 3:
@@ -402,8 +402,8 @@ def _name_oxoacid_amide(mol, amide_n: int, groups: List[_AcidGroup], roots: List
     if len(covered) != mol.GetNumAtoms():
         return None
 
-    #: the amide of a class 7e acid is the class only where nothing in the molecule is senior to it
-    # (an acid, ester, acid halide, an amide of a carboxylic or sulfonic acid, a cation or anion...);
+    # the amide of a class 7e acid is the class only where nothing in the molecule is senior to it
+    # (an acid, ester, acid halide, an amide of a carboxylic or sulfonic acid, a cation or anion ...);
     # that group is the principal one then, and the groups of this module are prefixes of its name.
     if not _branches_are_junior(mol, branches):
         return None
@@ -431,7 +431,7 @@ def _name_oxoacid_amide(mol, amide_n: int, groups: List[_AcidGroup], roots: List
     # name, where 'N' locants ARE needed). The prefixes are cited without the 'N-' locant, in
     # alphanumerical order, enclosed per the mononuclear single-attachment rule
     # (the Blue Book): the first cited substituent is bare (unless compound/complex,
-    #, the second and further are each parenthesised even when simple ->
+    #), the second and further are each parenthesised even when simple ->
     # 'methyl(nitro)nitramide'. Multiplied identical simple substituents keep the multiplier
     # outside the marks.
     from ..assembly.prefix_marks import mononuclear_substituent_block

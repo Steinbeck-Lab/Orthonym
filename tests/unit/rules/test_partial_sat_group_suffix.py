@@ -1,7 +1,7 @@
 """More ring suffixes on a partly saturated fused carbocycle: '5,6,7,8-tetrahydronaphthalene-2-carbonitrile'.
 
- (the Blue Book): a functional suffix represents "the principal characteristic group";
-(:34720) '-carbonitrile' for a nitrile on a ring; (:24890) the suffix takes the lowest locants before the
+(the Blue Book): a functional suffix represents "the principal characteristic group"
+'-carbonitrile' for a nitrile on a ring; the suffix takes the lowest locants before the
 hydro prefixes. The partly saturated path spelled only acid, alcohol, hydroperoxide and amine suffixes
 (rules.partial_sat_group_suffix).
 """

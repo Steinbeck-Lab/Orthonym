@@ -29,7 +29,7 @@ def ring_prefix_in_pin_order(mol, frag_atoms_set, attach_idx, *, allow_mancude, 
 
 def host_cited_ylidene_bonds(mol, pos, frag_set):
     """The double bonds from the fragment numbered by ``pos`` to an acyclic parent atom outside ``frag_set`` (a ring
-    '-ylidene' group on a chain): the host cites them, (1) method (a) (the Blue Book), the PIN
+    '-ylidene' group on a chain): the host cites them, method (a) (the Blue Book), the PIN
     method, at the front of the name with the parent locant. Empty without ``frag_set``."""
     if frag_set is None:
         return ()

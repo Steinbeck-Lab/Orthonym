@@ -1,10 +1,10 @@
 """Leads L2 (E), item N8a (name part): a heteromonocycle that carries a free valence and a substituent
 ring is numbered ONCE.
 
-``### **** NUMBERING`` (the Blue Book): the lowest locants go to the heteroatoms, then to
-indicated hydrogen, then to "(c) principal characteristic groups and free valences (suffixes)" (:3256),
+``### NUMBERING`` (the Blue Book): the lowest locants go to the heteroatoms, then to
+indicated hydrogen, then to "(c) principal characteristic groups and free valences (suffixes)",
 then to "(f) detachable alphabetized prefixes, all considered together in a series of increasing
-numerical order" (:3301). In the compound substituent prefix of a heteromonocycle the free valence is
+numerical order". In the compound substituent prefix of a heteromonocycle the free valence is
 the suffix: so the piperazine that holds the chain on one nitrogen and a phenyl on the other is
 '4-phenylpiperazin-1-yl', never '1-phenylpiperazin-4-yl' (nitrogen 1 and 4 are the same numbering in
 both directions, the free valence takes the 1).
@@ -63,7 +63,7 @@ def _locants(mapped_smiles):
     ("[c:1]1[n]c[c:2]cc1", (2, 5)),
     # a free valence beside the nitrogen outranks a substituent beside it on the far side
     ("[c:1]1[n]cc[c:2]c1", (2, 4)),
-    # locant 1 goes to the most senior heteroatom,:8284): 1,3,4-oxadiazole is O1, N3, N4,
+    # locant 1 goes to the most senior heteroatom: 1,3,4-oxadiazole is O1, N3, N4,
     # never numbered from a nitrogen even though that would give the set {1,2,4}
     ("o1[c:1]nn[c:2]1", (2, 5)),
     ("o1[c:2]nn[c:1]1", (2, 5)),

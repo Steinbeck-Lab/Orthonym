@@ -4,7 +4,7 @@ The public functions (``name_compound``, ``name_with_tree``, ``classify_limit`` 
 the ``Orthonym`` methods ``name``, ``name_tiered``, ``name_with_tree``,
 ``name_with_confidence``) take a SMILES string or an RDKit ``Chem.Mol``. A string is
 named as it always was. A Mol is named through RDKit's SMILES of it: each public
-call turns a Mol into that SMILES with:func:`smiles_for` and names the string, so
+call turns a Mol into that SMILES with :func:`smiles_for` and names the string, so
 a Mol gets exactly the result its SMILES gets.
 
 :func:`smiles_for` writes the SMILES, ``Chem.MolToSmiles`` of a copy of the Mol
@@ -37,7 +37,7 @@ A Mol with an AND or OR stereo group (racemic, or one enantiomer of unknown conf
 through a CXSMILES string: the proven SMILES of the Mol without its groups, and the enhanced-stereo
 extension written for those atoms in the order of that SMILES ('CC[C@H](C)O |&1:2|'), checked by
 reading it back (:func:`_with_stereo_groups`). The naming of such a string states the group ('rac-',
-'rel-',, so the Mol is not named as one enantiomer.
+'rel-'), so the Mol is not named as one enantiomer.
 
 A Mol with stereo this check cannot compare is declined before the SMILES is
 written: an atropisomer tag (a SMILES holds no axis configuration) or a ``CHI_OTHER``
@@ -116,7 +116,7 @@ def canonical_spelling(smiles: Optional[str]) -> Optional[tuple]:
     already is that SMILES is returned unchanged (no proof is needed to leave it as it
     is, and every corpus row of the evaluation splits is one).
 
-    The string drawn is the Mol RDKit reads from it, and the proof of:func:`smiles_for`
+    The string drawn is the Mol RDKit reads from it, and the proof of :func:`smiles_for`
     holds for that Mol (the same InChI, the same atoms, bonds and stereo atom for atom,
     the same configuration at every lone-pair centre), and the canonical SMILES reads
     back as itself with as many atoms as the Mol has. ``order[k]`` is the atom of
@@ -176,7 +176,7 @@ _GROUP_MARK = {Chem.StereoGroupType.STEREO_AND: "&", Chem.StereoGroupType.STEREO
 
 
 def _with_stereo_groups(given: Chem.Mol) -> str:
-    """The CXSMILES:func:`smiles_for` names for ``given``, a Mol with an AND or OR stereo group: the
+    """The CXSMILES :func:`smiles_for` names for ``given``, a Mol with an AND or OR stereo group: the
     proven SMILES of ``given`` without its stereo groups and the extension of those groups, the atoms
     numbered by their place in that SMILES. RDKit's canonical CXSMILES is not used: its canonical order
     takes the groups into account and can differ from the order the proof matched. The string is read
@@ -524,7 +524,7 @@ def _tags_legacy_perception_drops(sanitized: Chem.Mol) -> set:
 
 
 #: The most atom matchings tried in a symmetric molecule (see
-#::func:`_same_stereo_some_matching`).
+#: :func:`_same_stereo_some_matching`).
 _MAX_MATCHINGS = 10000
 
 

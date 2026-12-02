@@ -1,12 +1,12 @@
 """Slice S3 (Task S3.5): a monovalent suffix or a free valence on an atom with no hydrogen in
 the mancude bridged parent (a bridgehead, a fusion atom).
 
- (the Blue Book): 'added indicated hydrogen' is cited "in the absence of, or
-lack of, sufficient hydrogen atoms"; (:24719) '1,3,4,5-tetrahydronaphthalene-
-4a(2H)-carboxylic acid (PIN)'; (:17340) '1,3,4,5-tetrahydronaphthalen-4a(2H)-yl
-(preferred prefix)';:7467 '1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one'. Indicated hydrogen
-that can hold the group does so:24768; '1,4-dihydro-3aH-indene-3a-carboxylic
-acid (PIN)':24778). A group on a =CH- atom needs nothing ('1H-phenalen-4-ol (PIN)':3250,
+(the Blue Book): 'added indicated hydrogen' is cited "in the absence of, or
+lack of, sufficient hydrogen atoms"; '1,3,4,5-tetrahydronaphthalene-
+4a(2H)-carboxylic acid (PIN)'; '1,3,4,5-tetrahydronaphthalen-4a(2H)-yl
+(preferred prefix)'; '1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one'. Indicated hydrogen
+that can hold the group does so ('1,4-dihydro-3aH-indene-3a-carboxylic
+acid (PIN)'). A group on a =CH- atom needs nothing ('1H-phenalen-4-ol (PIN)',
 ``test_bf_s3_protected.py``). Every name was read back by OPSIN 2.9.0 to the input's full
 InChIKey (S3 planning notes, ledger)."""
 import pytest

@@ -3,8 +3,8 @@
 BB (the Blue Book): the nuclide symbol(s) in parentheses,
 preceded by any necessary locants, are inserted before the isotopically
 substituted part; a preceding locant takes a hyphen after the parenthesis;
-polysubstitution count is a right subscript. /.4.2/.4.3
-(the Blue Book-22232): lowest locants to modified positions, then to
+polysubstitution count is a right subscript.
+(the Blue Book): lowest locants to modified positions, then to
 higher atomic number, then to higher mass number.
 """
 import pytest
@@ -75,7 +75,7 @@ class TestNuclideSymbol:
 
 
 class TestFormatIsotopeDescriptor:
-    """ (the Blue Book-43720): the count subscript is shown "when
+    """(the Blue Book): the count subscript is shown "when
     polysubstitution at a single position is possible". Groups carry an optional
     5th field ``max_at_pos`` (the polysubstitution quantity); the subscript is
     emitted iff ``count > 1`` OR ``max_at_pos > 1``. A missing 5th field (legacy
@@ -84,7 +84,7 @@ class TestFormatIsotopeDescriptor:
     """
 
     def test_trideuterio_with_locant(self):
-        # (2,2,2-2H3) three 2H at locant 2 -> single grouped token, count 3
+        # (2,2,2-2H3)  three 2H at locant 2 -> single grouped token, count 3
         # BB (the Blue Book): (2,2,2-2H3)ethan-1-ol. count > 1 -> shown.
         groups = [(2, 2, "H", 3, 3)]
         assert format_isotope_descriptor(groups) == "(2,2,2-2H3)"
@@ -126,7 +126,7 @@ class TestFormatIsotopeDescriptor:
             == "(2-14C1)"
 
     def test_two_nuclides_same_place_alphabetical_then_mass(self):
-        #: cited alphabetically by element, then by mass number.
+        # cited alphabetically by element, then by mass number.
         # elements alphabetical C < H, so 13C first. 13C drops (carbon position);
         # the D at max_at_pos 1 also drops -> (1-13C,1-2H).
         groups = [(1, 2, "H", 1, 1), (1, 13, "C", 1, 1)]
@@ -142,7 +142,7 @@ class TestFormatIsotopeDescriptor:
 
 
 class TestDecorateEndToEnd:
-    """Full name_compound path through the isotope decorator +.
+    """Full name_compound path through the isotope decorator (+).
 
     Every expected_pin below was OPSIN round-trip verified against its SMILES
     on 2026-07-09 (see plan header table).
@@ -177,7 +177,7 @@ class TestDecorateEndToEnd:
         # Was the exotic example of a label with no OPSIN-expressible locus. Lane LONE (2026-11-01) names the bare
         # atom as the radical of its parent hydride with the nuclide in front: (the Blue Book)
         # "named by adding the suffix 'yl' to the name of the parent hydride, eliding the final letter 'e'", and
-        # (:43718) the nuclide symbol "enclosed in parentheses... before the part of the compound that is
+        # the nuclide symbol "enclosed in parentheses ... before the part of the compound that is
         # isotopically substituted". The name ships only when it reads back to the labelled atom.
         out = decorate_isotopic_name("[36Cl]", "systematic", n)
         assert out == "(36Cl)chloranyl"
@@ -208,7 +208,7 @@ class TestNuclideTieBreaks:
 
 
 class TestDeMultiplicationP4542:
-    """ / — one labeled copy among identical substituent prefixes.
+    """/ — one labeled copy among identical substituent prefixes.
 
     Target OPSIN-verified in internal notes §Item-2 §A/§D.
     """
@@ -230,7 +230,7 @@ class TestDeMultiplicationP4542:
     @pytest.mark.parametrize("smiles,expected", [
         # PROTECT: existing shipped isotope golds unaffected by the de-mult branch
         # (skeletons carry no LEADING locanted simple multiplier -> branch inert).
-        # Heavy-atom labels omit the count subscript (FIX-A,; count>1
+        # Heavy-atom labels omit the count subscript (FIX-A); count>1
         # deuterio groups keep it.
         ("[14CH3]CO",               "(2-14C)ethan-1-ol"),
         ("[13CH3]CO",               "(2-13C)ethan-1-ol"),
@@ -241,8 +241,8 @@ class TestDeMultiplicationP4542:
         # A locant-free O nuclide on the ``-ol`` suffix goes immediately before the
         # suffix, and the unlabelled name's locant-free spelling stays when the label
         # needs no locant: (the Blue Book) 'ethan(2H)ol (PIN) (as in
-        # ethanol)' (:44184); (:43718) '1-(aminomethyl)cyclopentan-1-(18O)ol
-        # (PIN)' (:43744). Gold W2F-P5-P4 follows. OPSIN 2.9.0 reads it back to CC[18OH].
+        # ethanol)'; '1-(aminomethyl)cyclopentan-1-(18O)ol
+        # (PIN)'. Gold W2F-P5-P4 follows. OPSIN 2.9.0 reads it back to CC[18OH].
         ("CC[18OH]",                "ethan(18O)ol"),           # gold W2F-P5-P4
     ])
     def test_existing_isotope_placements_unaffected(self, smiles, expected):
@@ -273,7 +273,7 @@ class TestDeMultScopeGuards:
         assert self._call("ethan-1-ol", [((13, "C"), 1)]) is None
 
     def test_repeated_locants_gem_copies_fail_closed(self):
-        # 1,1,2-...: a locant-keyed copy map cannot tell the two locant-1 copies
+        # 1,1,2-... : a locant-keyed copy map cannot tell the two locant-1 copies
         # apart -> fail closed (never a mis-labeled candidate).
         assert self._call("1,1,2-trimethylbenzene", [((13, "C"), 1)]) is None
 
@@ -312,7 +312,7 @@ class TestRefuseOnUndecoratablePolicy:
 
 
 class TestFixACountSubscriptOmission:
-    """FIX-A, the Blue Book-43720): the count subscript is shown "when
+    """FIX-A (the Blue Book): the count subscript is shown "when
     polysubstitution at a single position is possible". A heavy-atom label is a
     single skeleton position (one atom of that element), and a D on a
     single-hydrogen carrier has one occupiable H, so both OMIT the subscript; a D
@@ -362,7 +362,7 @@ class TestFixACountSubscriptOmission:
         assert got == "1,1,1-trifluoro(2-2H1)ethane", f"got {got!r}"
 
     def test_fixb_amide_nitrogen_letter_locant(self):
-        # FIX-B, the Blue Book): a D on the amide nitrogen takes the letter
+        # FIX-B (the Blue Book): a D on the amide nitrogen takes the letter
         # locant N, which no integer locant can express -- (N-2H1)acetamide. The
         # amide N bears 2 H, so the count subscript is KEPT. The skeleton
         # names via the retained 'acetamide' stem. Row 82.2.5 (was ABSTAIN).
@@ -372,7 +372,7 @@ class TestFixACountSubscriptOmission:
         assert n.name_tiered("[2H]NC(C)=O").get("name") == "(N-2H1)acetamide"
 
     @pytest.mark.parametrize("smiles,expected", [
-        # FIX-D, BB:~43855): a centre that is chiral ONLY because a nuclide
+        # FIX-D (BB:~43855): a centre that is chiral ONLY because a nuclide
         # breaks a local symmetry. The stripped skeleton is achiral, so the
         # stereodescriptor is cited first, ahead of the isotope descriptor. Every
         # candidate is FULL-InChIKey (stereo + isotope) round-trip gated.
@@ -431,7 +431,7 @@ class TestFixACountSubscriptOmission:
         # forced (2H1) form rather than abstaining -- right molecule, non-preferred
         # spelling, never silence. The NH2 group (count 2) keeps its (2H2) subscript;
         # the alpha CH2 keeps BOTH subscript and locants -> (2,2-2H2), restored by
-        # a phase Task 2: C2 is a distinguishable position of the
+        # a phase Task 2 (C2 is a distinguishable position of the
         # ethanoic-acid parent, exactly like (2,2,2-2H3)ethan-1-ol). Both the
         # locanted and omitted spellings round-trip to the same molecule (verified).
         #
@@ -443,20 +443,20 @@ class TestFixACountSubscriptOmission:
         # BB-conformant spelling.
         #
         # a performance pass: every hydrogen of per-D glycine is labelled, so the compound is
-        # "completely isotopically substituted" and cites no locant,
-        # (the Blue Book, heading ' Omission of locants'; '(2H6)
-        # benzene (PIN)':44200): '(2H5)glycine'. No position has to be identified,
-        # so the switch to a systematic parent (:44251) does not apply.
+        # "completely isotopically substituted" and cites no locant
+        # (the Blue Book, heading 'Omission of locants'; '(2H6)
+        # benzene (PIN)'): '(2H5)glycine'. No position has to be identified,
+        # so the switch to a systematic parent does not apply.
         # The multi-position fallback is exercised by the glycine with one amino
-        # hydrogen left; its forced '(2H1)' is below the PIN,:43720).
+        # hydrogen left; its forced '(2H1)' is below the PIN.
         from orthonym.namer import Orthonym
         n = Orthonym(style="pin", general_fallback=True,
                       general_fallback_unverified=True, allow_aromatic_general=True)
         got = n.name_tiered("[2H]OC(=O)C([2H])([2H])N([2H])[2H]").get("name")
         assert got == "(2H5)glycine", f"got {got!r}"
-        # E-AA (2026-10-31): the unlabelled structure is named 'aminoacetic acid' now, the Blue Book;
-        # Table 10.4:54202), so the acid deuterium takes the O locant of '(O-2H)acetic acid (PIN)',:43806)
-        # and the amino deuterium keeps its count, "even in case of monosubstitution" (:43720).
+        # E-AA (2026-10-31): the unlabelled structure is named 'aminoacetic acid' now (the Blue Book;
+        # Table 10.4), so the acid deuterium takes the O locant of '(O-2H)acetic acid (PIN)'
+        # and the amino deuterium keeps its count, "even in case of monosubstitution".
         res = n.name_tiered("[2H]OC(=O)C([2H])([2H])N[2H]")
         assert res.get("name") == "2-(2H1)amino(O,2,2-2H3)acetic acid", res
         from tests.support.rt_assert import name_is_rt_exact
@@ -464,11 +464,11 @@ class TestFixACountSubscriptOmission:
 
 
 class TestIsotopeDescriptorPlacementAndNestedBracket:
-    """ + the Blue Book ((2R)-1-(131I)iodo-3-iodopropan-2-ol): a LOCANTED
+    """+ the Blue Book ((2R)-1-(131I)iodo-3-iodopropan-2-ol): a LOCANTED
     isotope descriptor is inserted directly before the affix it modifies
     (locant -> descriptor -> affix), NOT detached at the front of the name; and
-     (the Blue Book): a substituent that received an inner isotope
-    descriptor steps its enclosing marks up ->.
+    (the Blue Book): a substituent that received an inner isotope
+    descriptor steps its enclosing marks up ()->[].
 
     Multi-position witnesses (the Blue Book) and (the Blue Book) exercise
     both fixes at once: the parent 81Br gets `5-(81Br)bromo` (placement) and the
@@ -497,10 +497,10 @@ class TestIsotopeDescriptorPlacementAndNestedBracket:
 
 
 class TestUniformMultiplierBracketStepUp:
-    """ + (the Blue Book; example:7492) -- a UNIFORM multiplied
+    """+ (the Blue Book; example) -- a UNIFORM multiplied
     substituent, every copy carrying the IDENTICAL nuclide descriptor, keeps the
-    multiplier and steps the enclosing marks up ->:
-        1,2-di[(13C)methyl]benzene (PIN,
+    multiplier and steps the enclosing marks up ()->[]:
+        1,2-di[(13C)methyl]benzene (PIN)
 
     NOT the whole-molecule combined descriptor 1,2-di(1,1-13C2)methylbenzene the
     single-descriptor enumeration used to build. _decorate_demultiplied declines
@@ -568,7 +568,7 @@ class TestUniformMultiplierBracketStepUp:
         # Invariant 9: the demux path (no isotope) and a single (13C)methyl prefix
         # (count 1) are untouched by the new branch.
         from orthonym.namer import name_compound
-        # (o-xylene is the retained PIN,, the Blue Book; change-asserted-value as in test_benzene.py)
+        # (o-xylene is the retained PIN, the Blue Book; change-asserted-value as in test_benzene.py)
         assert name_compound("Cc1ccccc1C", style="pin") == "1,2-xylene"
         assert name_compound("Cc1cccnc1[13CH3]", style="pin") == \
             "2-(13C)methyl-3-methylpyridine"

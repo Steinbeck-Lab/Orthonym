@@ -21,7 +21,7 @@ from rdkit import Chem
 from .molcache import atoms_of, bonds_of  # audit 2026-09-03 (S2): per-call atom/bond tuples
 from .molcache import inchikey_of
 
-# IUPAC: prefix-only groups with internal formal charges.
+# IUPAC prefix-only groups with internal formal charges.
 # These are bonding features, NOT ionic charges.
 _INTERNAL_CHARGE_SMARTS = [
     Chem.MolFromSmarts('[NX3+](=O)[O-]'),       # nitro
@@ -35,13 +35,13 @@ _INTERNAL_CHARGE_SMARTS = [
 _INTERNAL_CHARGE_SMARTS = [p for p in _INTERNAL_CHARGE_SMARTS if p is not None]
 
 
-# O, S, Se, Te. This is not a hand-picked element list: it is the Blue Book's
+# O, S, Se, Te.  This is not a hand-picked element list: it is the Blue Book's
 # OWN enumeration of the class in "Phosphine oxides and chalcogen
 # analogues" (":43041") -- "Chalcogen analogues are phosphine sulfides,
 # phosphine selenides, and phosphine telluride (where O is replaced by S, Se,
 # and Te, respectively)" -- and in (":43008") "chalcogen analogues
 # are amine sulfides, imine selenides, etc. (where O is replaced by S, Se, or
-# Te)". The ANION element is what the Blue Book uses to draw the boundary; see
+# Te)".  The ANION element is what the Blue Book uses to draw the boundary; see
 # _semipolar_chalcogenide_atoms.
 _CHALCOGEN_ATOMIC_NUMS = frozenset({8, 16, 34, 52})
 
@@ -55,64 +55,64 @@ _BOND_ORDER_UP = {
 def _semipolar_chalcogenide_atoms(mol) -> Set[int]:
     """Atoms of a semipolar (dative) ``X(+)-A(-)`` chalcogenide pair.
 
-    ** "DIPOLAR COMPOUNDS"** (heading, ``the Blue Book``): *"Dipolar
+    "DIPOLAR COMPOUNDS"** (heading, the Blue Book): *"Dipolar
     compounds are electrically neutral molecules carrying a negative and a
     positive charge in at least one of their major canonical resonance
-    structures.... 1,2-Dipolar compounds have the opposite charges on adjacent
+    structures. ... 1,2-Dipolar compounds have the opposite charges on adjacent
     atoms."*
 
-    ** "'Ylides'"** (heading, ``:42509``) explains why the SMARTS list
+    "'Ylides'"** (heading) explains why the SMARTS list
     above was ever sufficient, and why it stopped being so -- the decisive
     clause is the last one: *"If 'X' is a saturated atom of an element from the
     second row of the periodic system, the 'ylide' is commonly represented by a
     charge-separated form; if 'X' is a third, fourth, etc. row element uncharged
-    canonical forms are usually shown, RmX=YRn."* A second-row cation (N) has
+    canonical forms are usually shown, RmX=YRn."*  A second-row cation (N) has
     no uncharged depiction, so nitro / N-oxide / azide / diazo are ALWAYS drawn
-    charge-separated and each earned an explicit SMARTS. A third/fourth-row
+    charge-separated and each earned an explicit SMARTS.  A third/fourth-row
     cation (P, S, As, Se, Sb, Te, I...) is *usually* drawn uncharged -- which is
     why no SMARTS was ever written for it -- but nothing prevents an input from
     being drawn charge-separated, and when it is, the pair used to read as a
     genuine ionic centre.
 
-    **** (heading ``:43041``) settles what the pair means: *"Phosphine
-    oxides have the generic formula R3P+ -O- <-> R3P=O."* The Blue Book's own
+    (heading) settles what the pair means: *"Phosphine
+    oxides have the generic formula R3P+ -O- <-> R3P=O."*  The Blue Book's own
     double-headed arrow says the two depictions are one compound, and *"Method
     (3) leads to preferred IUPAC names"* makes the NEUTRAL name (a
-    ``l5``-phosphanone) the PIN. Likewise **** (``:43015``): *"Method
-    (2) leads to preferred IUPAC names when one amine oxide is present....
+    ``l5``-phosphanone) the PIN. Likewise: *"Method
+    (2) leads to preferred IUPAC names when one amine oxide is present. ...
     Hence, zwitterionic compounds are never PINs"*.
 
     THE BOUNDARY -- the Blue Book draws it by the ANION, and the other side of
     it must keep its charges VISIBLE:
 
-    * anion on CARBON is an ylide. **** ``:42513``: *"Method (1) is
+    * anion on CARBON is an ylide. *"Method (1) is
       applicable to all 'ylides' and leads to preferred IUPAC names"*, method
-      (1) being *"as zwitterionic compounds"*. So an ylide's PIN IS the
+      (1) being *"as zwitterionic compounds"*.  So an ylide's PIN IS the
       zwitterion name -- masking it would emit a valid but non-preferred
-      ``l5`` name. (Measured: ``C[P+](C)(C)[CH2-]`` already emits the correct
+      ``l5`` name.  (Measured: ``C[P+](C)(C)[CH2-]`` already emits the correct
       ``(trimethylphosphaniumyl)methanide``.)
     * anion on NITROGEN under a nitrogen cation is an amine imide.
-      **** (heading ``:43022``): *"Method (1) leads to preferred IUPAC
+      (heading): *"Method (1) leads to preferred IUPAC
       names"*, method (1) being *"as a zwitterion based on hydrazine"*.
       (Measured: already emits ``1,2,2,2-tetramethylhydrazin-2-ium-1-ide``.)
     * anion on a CHALCOGEN is the oxide / chalcogenide class -- neutral PIN, so
-      the charges are internal. That is this function.
+      the charges are internal.  That is this function.
 
     Two guards keep it from swallowing a genuine oxoanion, and neither is a
     count standing in for a structure proof:
 
-    1. **Local charge balance.** The cation's positive charge must be exactly
+    1. **Local charge balance.**  The cation's positive charge must be exactly
        cancelled by the terminal chalcogenide anions bonded to it, per 's
-       "electrically neutral" above. ``[O-][I+]([O-])(O)(O)(O)O`` puts two
+       "electrically neutral" above.  ``[O-][I+]([O-])(O)(O)(O)O`` puts two
        ``O-`` on a ``+1`` iodine and ``[O-][Cl+3]([O-])([O-])[O-]`` four on a
        ``+3`` chlorine; both are genuine anions and both are refused here.
-    2. **The uncharged form must denote the SAME SPECIES.** The pair is
+    2. **The uncharged form must denote the SAME SPECIES.**  The pair is
        rewritten as the multiple bond of the uncharged depiction and the result
-       must both sanitise and carry the same standard InChIKey. This is what
+       must both sanitise and carry the same standard InChIKey.  This is what
        replaces the cation element list a local workaround used to carry: an
        element list cannot tell a semipolar oxide from an oxoanion, whereas this
        proof is exactly the claim being relied on -- that naming the neutral
-       form names the input molecule. ``CC1CO[PH+](C1)[O-]`` and
+       form names the input molecule.  ``CC1CO[PH+](C1)[O-]`` and
        ``CC1CP(OC1)=O`` share ``an InChIKey``, which is why
        ``4-methyl-2-oxo-1,2-oxaphospholane`` is the correct name for it.
 
@@ -136,7 +136,7 @@ def _semipolar_chalcogenide_atoms(mol) -> Set[int]:
     if not by_cation:
         return set()
 
-    # Guard 1: local charge balance "electrically neutral").
+    # Guard 1: local charge balance ("electrically neutral").
     balanced = {
         idx: pairs
         for idx, pairs in by_cation.items()
@@ -214,7 +214,7 @@ def _get_internal_charge_atoms_impl(mol) -> Set[int]:
     """Return atom indices whose formal charges are bonding features, not ionic.
 
     Two complementary mechanisms, because the Blue Book itself describes the
-    class in two ways ``:42509``, quoted in
+    class in two ways (quoted in
     ``_semipolar_chalcogenide_atoms``):
 
     1. Named prefix-only groups whose cation is a SECOND-ROW element and which
@@ -229,8 +229,8 @@ def _get_internal_charge_atoms_impl(mol) -> Set[int]:
     Note: Only organic azides [N]=[N+]=[N-] are filtered, NOT the azide anion
     [N-]=[N+]=[N-] which is a genuine ion.
 
-     B3 (root cause, mirrors errors.py's carbon-free structural honesty
-    floor): every class above is, by its own / definition, a
+    B3 (root cause, mirrors errors.py's carbon-free structural honesty
+    floor): every class above is, by its own /definition, a
     SUBSTITUENT GROUP hung off a carbon-bearing organic skeleton -- Table 5.1
     lists nitro/N-oxide/azide/diazo as prefix-only groups, never as a
     whole-molecule anion word on their own. Two of the five SMARTS above
@@ -239,7 +239,7 @@ def _get_internal_charge_atoms_impl(mol) -> Set[int]:
     carbon-free oxoanion drawn with the same formal-charge pattern (nitrate's
     ``O=[N+]([O-])[O-]`` matches nitro on one reading and aliphatic N-oxide on
     the other -- verified). That falsely marks nitrate's own three charge
-    centres " internal", so ``get_ion_sites`` reports it as carrying NO
+    centres "internal", so ``get_ion_sites`` reports it as carrying NO
     ionic sites at all and ``route_charged`` bails before the correct
     ``_name_inorganic_oxoacid_anion`` ever runs (V36-a trace-B3 c). A carbon-
     free molecule is never a substituent on anything -- it IS the whole ion --
@@ -293,10 +293,10 @@ def _resonance_twin_internal_atoms(mol) -> Set[int]:
 
 
 def detect_species_type(mol) -> str:
-    """Memoising front of:func:`_detect_species_type_impl` (perf lever A7, 2026-09-13).
+    """Memoising front of :func:`_detect_species_type_impl` (perf lever A7, 2026-09-13).
 
     The dispatch predicates (``_is_salt``, ``_is_zwitterion``, ``_is_organometallic``,
-    ``_is_cation_quaternary``,...) and ``_perceive`` call this about 13 times per pipeline
+    ``_is_cation_quaternary``, ...) and ``_perceive`` call this about 13 times per pipeline
     pass on the SAME Mol (30,038 calls per 300 molecules, 3.5 s). The value depends on the
     atoms' formal charges and radical electrons, which can be edited in place on a
     ``Chem.Mol``, so that live signature is part of the memo key; connectivity cannot change
@@ -401,7 +401,7 @@ def _detect_species_type_impl(mol) -> str:
     # 169.6-04 (Task 3): the >20-HA quaternary-N zwitterion size-cutoff band-aid
     # (which reclassified large quat-N net-zero zwitterions — phosphatidyl-
     # cholines etc. — as ``neutral``) was REMOVED. name_zwitterion now delegates
-    # to route_charged GUARD 4 anion-is-parent), and where GUARD 4
+    # to route_charged GUARD 4 (anion-is-parent), and where GUARD 4
     # declines (the multifunctional phospholipid case) it falls through to the
     # neutral-form path — so the charge is no longer silently dropped at
     # perception time. Gate (RESEARCH A2, measured): the self-test-500 only
@@ -432,7 +432,7 @@ def _has_true_zwitterion_character(mol) -> bool:
     - Sulfonyl groups with charge separation
 
     True zwitterions:
-    - Amino acid zwitterions: [NH3+]... [COO-] separated by carbon(s)
+    - Amino acid zwitterions: [NH3+] ... [COO-] separated by carbon(s)
     - Betaines: [N+](C)(C)(C)....[O-] separated by carbons
 
     Args:

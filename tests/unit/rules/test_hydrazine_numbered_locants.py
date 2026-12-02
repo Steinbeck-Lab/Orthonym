@@ -1,10 +1,10 @@
 """Hydrazinecarboxylic acids and their acyl prefixes take the locants 1 and 2 (program 14 / 17 leads, 2026-11-09).
 
- "Hydrazine and derivatives" (the Blue Book): "As a parent hydride, hydrazine is numbered by numerical
-locants, 1 and 2, not N and N'", as in 'N,1-dimethylhydrazine-1-carboxamide (PIN)' (:38637). The acid was spelled
+"Hydrazine and derivatives" (the Blue Book): "As a parent hydride, hydrazine is numbered by numerical
+locants, 1 and 2, not N and N'", as in 'N,1-dimethylhydrazine-1-carboxamide (PIN)'. The acid was spelled
 'N'-methylhydrazinecarboxylic acid' and labelled a PIN.
 
- "Substituent groups derived from hydrazides" (:33985-33990): -CO-NH-NH2 is named "(1) as an acyl group
+"Substituent groups derived from hydrazides": -CO-NH-NH2 is named "(1) as an acyl group
 derived from the corresponding acid, which gives the preferred prefix": 'hydrazinecarbonyl (preferred prefix)'. Ring
 cations spelled it '(aminocarbamoyl)' and labelled the name a PIN.
 """
@@ -21,7 +21,7 @@ pytestmark = pytest.mark.opsin_gate
     ("CN(C)NC(=O)O", "2,2-dimethylhydrazine-1-carboxylic acid"),
     ("CCNN(C)C(=O)O", "2-ethyl-1-methylhydrazine-1-carboxylic acid"),
     ("NNC(=O)O", "hydrazinecarboxylic acid"),
-    # a hydrazide keeps N and N', 'N'-methylacetohydrazide')
+    # a hydrazide keeps N and N' ('N'-methylacetohydrazide')
     ("CNNC(C)=O", "N'-methylacetohydrazide"),
 ])
 def test_hydrazinecarboxylic_acid_is_numbered_1_and_2(smiles, name):
@@ -33,7 +33,7 @@ def test_hydrazinecarboxylic_acid_is_numbered_1_and_2(smiles, name):
     ("NNC(=O)c1cc[n+](C)cc1", "4-(hydrazinecarbonyl)-1-methylpyridin-1-ium"),
     ("NNC(=O)C1CC[N+](C)(C)CC1", "4-(hydrazinecarbonyl)-1,1-dimethylpiperidin-1-ium"),
     ("CNNC(=O)c1cc[n+](C)cc1", "1-methyl-4-(2-methylhydrazine-1-carbonyl)pyridin-1-ium"),
-    # unchanged: the benzene writer already spelled it (book example:34012 form)
+    # unchanged: the benzene writer already spelled it (book example form)
     ("NNC(=O)c1ccc(C(=O)O)cc1", "4-(hydrazinecarbonyl)benzoic acid"),
 ])
 def test_the_acyl_group_of_hydrazinecarboxylic_acid_is_hydrazinecarbonyl(smiles, name):
@@ -58,12 +58,12 @@ def test_a_hydrazide_cited_only_as_a_prefix_is_not_the_pin(smiles):
 
 
 @pytest.mark.parametrize("smiles, name", [
-    # an N=O or N=N on the amide N is no hydrazine: named on 'amino':36415), the carbamoyl form stays
+    # an N=O or N=N on the amide N is no hydrazine: named on 'amino', the carbamoyl form stays
     ("OC(=O)c1ccc(cc1)C(=O)NN=O", "4-(nitrosocarbamoyl)benzoic acid"),
     ("OC(=O)c1ccc(cc1)C(=O)N(C)N=O", "4-[methyl(nitroso)carbamoyl]benzoic acid"),
     ("OC(=O)c1ccc(cc1)C(=O)NN=NC", "4-[(methyldiazenyl)carbamoyl]benzoic acid"),
     # a hydrazone carbon on the second N is a ylidene prefix of the acid, as in
-    # '2-(propan-2-ylidene)hydrazine-1-carboxamide (PIN)' (:5096)
+    # '2-(propan-2-ylidene)hydrazine-1-carboxamide (PIN)'
     ("OC(=O)c1ccc(cc1)C(=O)NN=C(C)C", "4-[2-(propan-2-ylidene)hydrazine-1-carbonyl]benzoic acid"),
     ("OC(=O)c1ccc(cc1)C(=O)NN=Cc1ccccc1", "4-(2-benzylidenehydrazine-1-carbonyl)benzoic acid"),
 ])
@@ -83,14 +83,14 @@ def test_a_ring_second_nitrogen_keeps_its_carbamoyl_name():
     "Oc1ccc(Cl)cc1C(=O)NN=Cc1ccco1",
 ])
 def test_a_phenol_name_over_a_hydrazide_is_not_the_pin(smiles):
-    """ (the Blue Book): '12 Hydrazides' outrank '17 Hydroxy compounds', so '...-2-{2-[...]
+    """(the Blue Book): '12 Hydrazides' outrank '17 Hydroxy compounds', so '...-2-{2-[...]
     hydrazine-1-carbonyl}phenol' is not the PIN (``checks_parent.principal_class_check``; a nitro group drawn
     charge-separated no longer hides a molecule from that check)."""
     assert Orthonym().name_tiered(smiles)["tier"] != "pin_verified"
 
 
 def test_a_ketone_name_over_an_n_nitroso_amide_is_not_the_pin():
-    """An N-nitroso amide is an amide:18186, '11 Amides' before '16 Ketones'), so
+    """An N-nitroso amide is an amide ('11 Amides' before '16 Ketones'), so
     '1-[4-(nitrosocarbamoyl)phenyl]ethan-1-one' is not the PIN, as '4-acetylbenzamide (PIN)' is named on the amide;
     it shipped pin_verified before because the class check skipped every N-N amide."""
     row = Orthonym().name_tiered("CC(=O)c1ccc(cc1)C(=O)NN=O")

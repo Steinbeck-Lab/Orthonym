@@ -5,7 +5,7 @@ A neutral skeletal atom whose bonding number exceeds its standard value (Table
 is ``λ5-phosphanyl``. This module answers the narrow perception question the
 substituent namer needs: "is this phosphorus a λ5 *hydride* (-PH4)?", as opposed
 to a phosphoryl / phosphonic ``P=O`` (also bonding number 5, but named by the
-oxoacid subsystem —.
+oxoacid subsystem —).
 
 The distinction is load-bearing (the collision): both have bonding
 number 5, so the λ-hydride detector fires ONLY when every non-attachment bond of
@@ -13,7 +13,7 @@ the phosphorus is to hydrogen. Fail-closed: a charged P, a radical, a ring P, or
 any O/N/S neighbour / multiple bond declines.
 
 References:
-    IUPAC 2013 Blue Book, / (bonding number, Table 1.3)
+    IUPAC 2013 Blue Book, /(bonding number, Table 1.3)
     IUPAC 2013 Blue Book, (λ-convention on neutral atoms)
     IUPAC 2013 Blue Book, (λ5-phosphanyl substituent)
 """

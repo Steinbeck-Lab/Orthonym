@@ -6,24 +6,24 @@ Every case is named at the best-effort tier and read back through OPSIN independ
 of it, which carries the charges. Each class is pinned with the rule that governs it:
 
 * the nitrate ester on a nitrogen, "Substituent groups derived from esters of nitric acid and nitrous
-  acid" (the Blue Book): '-O-NO2 nitrooxy (preselected prefix)' (:36405), the prefix of the ester oxygen whatever
+  acid" (the Blue Book): '-O-NO2 nitrooxy (preselected prefix)', the prefix of the ester oxygen whatever
   atom the oxygen is on;
-* the ring nitrogen cation of a zwitterion as a prefix, "CATIONIC PREFIX NAMES" (:42290): "all prefix names are
+* the ring nitrogen cation of a zwitterion as a prefix, "CATIONIC PREFIX NAMES": "all prefix names are
   formed by adding the suffixes 'yl', 'ylidene', etc. to the cation name", for a fused or bridged ring the name of the
-  cation made by a hydron at the nitrogen,:41366);
-* the cumulative ionic suffixes of one parent, "Ionic centers in the same parent structure" (:42415): 'ium',
+  cation made by a hydron at the nitrogen;
+* the cumulative ionic suffixes of one parent, "Ionic centers in the same parent structure": 'ium',
   'ylium', 'ide', 'uide' in that order, the centres off the parent cited in their own names;
-* the ring group of an azinate, "General methodology for naming substituent groups" (:15814): the group that
+* the ring group of an azinate, "General methodology for naming substituent groups": the group that
   is double bonded to its parent has the stem and the hydro prefixes of the '-yl' of the same ring;
-* the ion of a parent above its characteristic groups, "SENIORITY ORDER FOR CLASSES" (:18158), Table 4.1: anions,
+* the ion of a parent above its characteristic groups, "SENIORITY ORDER FOR CLASSES", Table 4.1: anions,
   zwitterions and cations rank above acids, so the groups of an ionic parent are prefixes;
-* the boron anion at a spiro junction, "Skeletal replacement ('a') nomenclature for anions" (:41120): the spiro
+* the boron anion at a spiro junction, "Skeletal replacement ('a') nomenclature for anions": the spiro
   parent and the suffix 'uide';
-* the multiplied 'ylium' suffix, "General methodology" (:7029), (c) "before suffixes that are composed of two or
-  more cumulative suffixes" (:7110): 'bis(ylium)' (multiple preferred suffix, describes two 'ylium' suffixes, whereas
-  'diylium' could describe a cation radical suffix,:7114); 'ium', 'ide' and 'uide' keep 'di' (:41409,:41313);
-* the diazonium cation on a group that is no hydrocarbon, "Diazonium ions" (:41607);
-* the azanide of a group on a heteroatom, (:41069): 'acetylazanide (PIN)' (:41079).
+* the multiplied 'ylium' suffix, "General methodology", (c) "before suffixes that are composed of two or
+  more cumulative suffixes": 'bis(ylium)' (multiple preferred suffix, describes two 'ylium' suffixes, whereas
+  'diylium' could describe a cation radical suffix); 'ium', 'ide' and 'uide' keep 'di';
+* the diazonium cation on a group that is no hydrocarbon, "Diazonium ions";
+* the azanide of a group on a heteroatom,: 'acetylazanide (PIN)'.
 
 The names of the classes the Blue Book gives no example of are not PINs: the tier of each is below the PIN's.
 """
@@ -46,48 +46,48 @@ def _reads_back(smiles: str, name: str) -> bool:
 
 CASES = [
     # (smiles, name, rule)
-    # -- the nitrate ester on a nitrogen,:36405)
+    # -- the nitrate ester on a nitrogen
     ("C1COCCN1O[N+](=O)[O-]", "4-(nitrooxy)morpholine", "P-67.1.4.3.1"),
     ("CN(C)O[N+](=O)[O-]", "[methyl(nitrooxy)amino]methane", "P-67.1.4.3.1"),
     ("C(NO[N+](=O)[O-])O[N+](=O)[O-]", "(nitrooxy)[(nitrooxy)amino]methane", "P-67.1.4.3.1"),
     ("C1(=NN(C(=N1)N)NO[N+](=O)[O-])N", "1-[(nitrooxy)amino]-1H-1,2,4-triazole-3,5-diamine", "P-67.1.4.3.1"),
-    # -- the ring cation of a zwitterion as a prefix: the cation named by a hydron at its nitrogen,:42290)
+    # -- the ring cation of a zwitterion as a prefix: the cation named by a hydron at its nitrogen
     ("CS(=O)(=O)[N-][N+]1=CC2=CC=CC=C2C=C1", "(isoquinolin-2-ium-2-yl)(methanesulfonyl)azanide", "P-73.6"),
     ("CC1=CC=C(C=C1)S(=O)(=O)[N-][N+]2=CC3=CC=CC=C3C=C2C",
      "(4-methylbenzene-1-sulfonyl)(3-methylisoquinolin-2-ium-2-yl)azanide", "P-73.6"),
     ("C1C2=CC=CC=C2[N+]1=[N-]", "(7-azabicyclo[4.2.0]octa-1,3,5-trien-7-ium-7-ylidene)azanide", "P-73.6"),
-    # -- the cumulative suffixes of one parent, the centres off it in their own names,:42417;
+    # -- the cumulative suffixes of one parent, the centres off it in their own names ()
     ("[B-]1(F)(F)N2C(C)=CC(C)=C2C=C2C(C)=CC(CCC[N+](C)(C)C)=[N+]12",
      "2,2-difluoro-4,6,10-trimethyl-12-[3-(trimethylazaniumyl)propyl]-1,3-diaza-2-boratricyclo[7.3.0.0^3,7]dodeca-"
      "1(12),4,6,8,10-pentaen-1-ium-2-uide", "P-74.1.1"),
     ("[B-]1(F)(F)N2C(C)=CC(C)=C2C=C2C(C)=CC(CCCS(=O)(=O)[O-])=[N+]12",
      "2,2-difluoro-4,6,10-trimethyl-12-(3-sulfonatopropyl)-1,3-diaza-2-boratricyclo[7.3.0.0^3,7]dodeca-"
      "1(12),4,6,8,10-pentaen-1-ium-2-uide", "P-74.1.1"),
-    # -- an ion of the parent ranks above every characteristic group, Table 4.1,:18158): the groups are prefixes
+    # -- an ion of the parent ranks above every characteristic group (Table 4.1): the groups are prefixes
     ("[B-]1(F)(F)N2C(C)=CC(C)=C2C(CCC(=O)O)=C2C(C)=CC(C)=[N+]12",
      "8-(2-carboxyethyl)-2,2-difluoro-4,6,10,12-tetramethyl-1,3-diaza-2-boratricyclo[7.3.0.0^3,7]dodeca-"
      "1(12),4,6,8,10-pentaen-1-ium-2-uide", "P-41"),
     ("[B-]1(F)(F)N2C(C)=CC(C)=C2C(CCC(=O)OC)=C2C(C)=CC(C)=[N+]12",
      "2,2-difluoro-8-(3-methoxy-3-oxopropyl)-4,6,10,12-tetramethyl-1,3-diaza-2-boratricyclo[7.3.0.0^3,7]dodeca-"
      "1(12),4,6,8,10-pentaen-1-ium-2-uide", "P-41"),
-    # -- the boron anion at a spiro junction: the spiro parent and 'uide',:41120)
+    # -- the boron anion at a spiro junction: the spiro parent and 'uide'
     ("C1CC[B-]2(C1)CCCC2", "5-boraspiro[4.4]nonan-5-uide", "P-72.4"),
     ("[B-]12(OCCO1)OCCO2", "1,4,6,9-tetraoxa-5-boraspiro[4.4]nonan-5-uide", "P-72.4"),
     ("CC1(C)C[B-]2(OC1)OCCO2", "8,8-dimethyl-1,4,6-trioxa-5-boraspiro[4.4]nonan-5-uide", "P-72.4"),
     # -- the ring group of an azinate: the '-ylidene' on the stem and the hydro prefixes of the universal namer's '-yl'
     ("C1=CC=C2C(=C1)C(=[N+]([O-])[O-])C=CN2", "(1,4-dihydroquinolin-4-ylidene)azinate", "P-29.2"),
     ("C1=CC(=[N+]([O-])[O-])C2=CC=NNC2=C1", "(1,5-dihydrocinnolin-5-ylidene)azinate", "P-29.2"),
-    # -- two 'ylium' centres of one parent are 'bis(ylium)', never 'diylium' (c),:7110, example:7114)
+    # -- two 'ylium' centres of one parent are 'bis(ylium)', never 'diylium' (example)
     ("C=C(C[CH-]C[CH2+])C[CH-]CCC[CH2+]", "5-methylideneundecane-1,11-bis(ylium)-3,7-diide", "P-16.3.2"),
     ("C[C-]1C(C2=C([N+]1=C)C=CC3=C2[CH+]C=C[CH+]3)(C)C",
      "3,3,4-trimethyl-5-methylidene-5-azatricyclo[7.4.0.0^2,6]trideca-1(9),2(6),7,11-tetraen-5-ium-10,13-bis(ylium)-4-ide",
      "P-16.3.2"),
-    # -- the diazonium cation on a group that is no hydrocarbon,:41607)
+    # -- the diazonium cation on a group that is no hydrocarbon
     ("CC(C)CS(=O)(=O)[N+]#N", "(2-methylpropane-1-sulfonyl)diazonium", "P-73.2.2.3"),
     ("CCCCCCO[N+]#N", "(hexyloxy)diazonium", "P-73.2.2.3"),
     ("C1C(=O)N(C(=S)S1)[N+]#N", "(4-oxo-2-sulfanylidene-1,3-thiazolidin-3-yl)diazonium", "P-73.2.2.3"),
     ("COC1=CC=C(C=C1)C=N[N+]#N", "{[(4-methoxyphenyl)methylidene]amino}diazonium", "P-73.2.2.3"),
-    # -- the azanide of a group on a heteroatom,:41079)
+    # -- the azanide of a group on a heteroatom
     ("CS(=O)(=O)[NH-]", "(methanesulfonyl)azanide", "P-72.2.2.2.4"),
     ("CS[NH-]", "(methylsulfanyl)azanide", "P-72.2.2.2.4"),
     ("CC(C)P(C(C)C)[NH-]", "[di(propan-2-yl)phosphanyl]azanide", "P-72.2.2.2.4"),
@@ -138,7 +138,7 @@ def test_controls_keep_their_names(smiles, expected):
     assert name_best_effort(smiles)["name"] == expected
 
 
-# -- the cumulative suffixes of a parent, without a JVM,:42417)
+# -- the cumulative suffixes of a parent, without a JVM
 def _locants_of_charged_atoms(mol, locants):
     """``{atom index: locant}`` for the charged atoms of ``mol`` in the order of ``locants``: the anion first."""
     charged = sorted((a for a in mol.GetAtoms() if a.GetFormalCharge()), key=lambda a: (a.GetFormalCharge() > 0, a.GetIdx()))
@@ -167,7 +167,7 @@ def test_a_cumulative_suffix_needs_a_centre_of_the_parent():
     assert _cumulative_charge_suffix_text(mol, carbons) is None
 
 
-# -- the nitrate ester oxygen, without a JVM,:36405)
+# -- the nitrate ester oxygen, without a JVM
 @pytest.mark.parametrize("smiles,expected_atoms", [
     ("C1COCCN1O[N+](=O)[O-]", 4),     # on a nitrogen: the nitrate nitrogen is the one that holds the two terminal oxygens
     ("CCO[N+](=O)[O-]", 4),           # on a carbon, as before
@@ -195,7 +195,7 @@ def test_as_ylidene(name, expected):
     assert _as_ylidene(name) == expected
 
 
-# -- the multiplied ionic suffixes, without a JVM (c), the Blue Book, example:7114).
+# -- the multiplied ionic suffixes, without a JVM (the Blue Book, example).
 # "Numerical terms for compound or complex features" (the Blue Book): the prefixes are "formed by adding the
 # ending 'kis' to the basic multiplicative prefix ending in 'a'", so 'heptakis' and 'octakis' follow 'hexakis'
 # (eight ylium centres: '...-octakis(ylium)', which OPSIN reads back); the tables end at ten.

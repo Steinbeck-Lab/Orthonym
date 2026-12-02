@@ -7,11 +7,11 @@ but InChI round-trip fails due to wrong/missing stereochemistry.
 Root cause analysis:
   - Compound 4 (diazine sec-butyl): CIP label on substituent was dropped
     during retained-name path in name_substituent_fragment. Fixed by adding
-    _add_substituent_stereo call for retained substituent names.
+    _add_substituent_stereo() call for retained substituent names.
   - Compound 2 (peptide): CIP label (2S) IS present in generated name, but
     OPSIN requires bracket format for correct parsing. The peptide is routed
     through decomposition (not peptide assembler) because proline's N-terminus
-    is secondary (NH not NH2), which fails _is_valid_peptide. The stereo
+    is secondary (NH not NH2), which fails _is_valid_peptide(). The stereo
     label is present but OPSIN format is a separate issue.
   - Compounds 1, 3 (steroids): Input SMILES have NO @/@@ stereo atoms.
     Orthonym correctly omits stereo descriptors. OPSIN adds default steroid
@@ -45,11 +45,11 @@ class TestStereoMismatchCompounds:
         """
         smiles = "CC[C@@H](C)c1ncc(C(C)C)[nH]c1=O"
         name = name_compound(smiles)
-        # 'sec-butyl' is not a preferred prefix: 'butan-2-yl (preferred prefix)... (not
-        # sec-butyl)', the Blue Book under; a stereodescriptor on a substituent is
+        # 'sec-butyl' is not a preferred prefix: 'butan-2-yl (preferred prefix) ... (not
+        # sec-butyl)', the Blue Book under a stereodescriptor on a substituent is
         # cited inside the enclosing marks, '[(2R)-butan-2-yl]' (the Blue Book, '1-[(2R)-butan-2-
         # yl]-3-[(2S)-butan-2-yl]benzene (PIN)'); 'isopropyl' is general nomenclature
-        # only ('propan-2-yl (preferred prefix)', the Blue Book,.
+        # only ('propan-2-yl (preferred prefix)', the Blue Book).
         assert "[(2R)-butan-2-yl]" in name, (
             f"Expected [(2R)-butan-2-yl] in name, got: {name}"
         )
@@ -84,7 +84,7 @@ class TestSystemicSubstituentStereo:
     """Verify the sec-butyl stereo fix works broadly for retained substituents.
 
     These compounds are NOT from the benchmark 500. They test that the
-    _add_substituent_stereo fix in name_substituent_fragment works
+    _add_substituent_stereo() fix in name_substituent_fragment() works
     systemically for any retained substituent name with a stereocenter.
     """
 
@@ -93,7 +93,7 @@ class TestSystemicSubstituentStereo:
         # 3-[(R)-sec-butyl]pyridine
         smiles = "CC[C@@H](C)c1cccnc1"
         name = name_compound(smiles)
-        # Must have the CIP descriptor on the butan-2-yl prefix (the Blue Book,;
+        # Must have the CIP descriptor on the butan-2-yl prefix (the Blue Book,
         # the Blue Book for the '[(2R)-butan-2-yl]' spelling)
         assert name == "3-[(2R)-butan-2-yl]pyridine", (
             f"Expected stereo on butan-2-yl, got: {name}"

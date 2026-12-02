@@ -39,7 +39,7 @@ class TestDataCompleteness:
             )
 
     def test_validate_all_entries_function(self):
-        """The _validate_all_entries helper must return True."""
+        """The _validate_all_entries() helper must return True."""
         assert _validate_all_entries() is True
 
     def test_minimum_entry_count(self):

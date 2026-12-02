@@ -2,13 +2,13 @@
 (``heterocycles.heteromonocycle_ring_hydrogen`` in the heterocycle assembly), at both tiers.
 
 The rules: (the Blue Book) indicated hydrogen of the mancude monocycle;
- (:24768) it sits on the suffix position ('4H-pyran-4-one (PIN) pyran-4-one',
-:28414); (:24794) the remaining one at the lowest position ('2H,4H-1,3-dioxin-4-
-one'); (:24689) 'added indicated hydrogen' when the parent has none to give
-('oxepin-3(2H)-one'; 'pyridin-2(1H)-one (PIN)':21316), "preferred over the use of
+it sits on the suffix position ('4H-pyran-4-one (PIN) pyran-4-one',
+); the remaining one at the lowest position ('2H,4H-1,3-dioxin-4-
+one'); 'added indicated hydrogen' when the parent has none to give
+('oxepin-3(2H)-one'; 'pyridin-2(1H)-one (PIN)'), "preferred over the use of
 nondetachable hydro prefixes" ('2H-pyran-3(6H)-one', not '3,6-dihydro-2H-pyran-3-one');
- Note (:24691) hydrogen placed after the group is introduced is "not recommended"
-('2H-oxepin-3-one'); (:24864) a prefix =X is placed after the hydrogen
+Note hydrogen placed after the group is introduced is "not recommended"
+('2H-oxepin-3-one'); a prefix =X is placed after the hydrogen
 ('4-methylidene-4H-imidazole'). The retained stems of (imidazole, pyrazole,
 pyrrole, pyran) replace the Hantzsch-Widman stems where the table holds the mancude ring.
 Every expected name reads back to the input's full InChIKey with OPSIN 2.9.0."""
@@ -28,10 +28,10 @@ MONOCYCLES = [
     ("O=C1C=COC=CN1", "1,4-oxazepin-5(4H)-one"),
     ("S=C1C=NN=C1", "4H-pyrazole-4-thione"),
     # the ring =S / =Se is the suffix when the ring holds no senior group: ketones,
-    # pseudoketones and heterones with their chalcogen analogues class 16,
-    # the Blue Book;:29504 '=S -thione and sulfanylidene';:29561
-    # 'C=O > C=S > C=Se > C=Te') come before the class 17 hydroxy compounds (:18190) and the
-    # class 19 amines (:18192) these rings carry. OPSIN 2.9.0 reads every name back to the
+    # pseudoketones and heterones with their chalcogen analogues (class 16,
+    # the Blue Book; '=S -thione and sulfanylidene'
+    # 'C=O > C=S > C=Se > C=Te') come before the class 17 hydroxy compounds and the
+    # class 19 amines these rings carry. OPSIN 2.9.0 reads every name back to the
     # input's full InChIKey.
     ("S=c1occo1", "2H-1,3-dioxole-2-thione"),
     ("S=C1C=CC=N1", "2H-pyrrole-2-thione"),
@@ -58,11 +58,11 @@ MONOCYCLES = [
 UNCHANGED = [
     ("C1=COCO1", "2H-1,3-dioxole"),
     ("CC1=COCO1", "4-methyl-2H-1,3-dioxole"),
-    ("O=C1C=CC(=O)N1", "1H-pyrrole-2,5-dione"),                                  #:33843
-    ("O=c1cccc[nH]1", "pyridin-2(1H)-one"),                                      #:21316
+    ("O=C1C=CC(=O)N1", "1H-pyrrole-2,5-dione"),                                  #
+    ("O=c1cccc[nH]1", "pyridin-2(1H)-one"),                                      #
     ("O=C1CCOC=C1", "2,3-dihydro-4H-pyran-4-one"),
     ("O=C1C=CC=CO1", "2H-pyran-2-one"),
-    ("O=C1CCOCC1", "oxan-4-one"),                                                #:24772
+    ("O=C1CCOCC1", "oxan-4-one"),                                                #
 ]
 
 
@@ -81,9 +81,9 @@ def test_a_heteromonocycle_with_a_group_cites_its_hydrogen(smiles, name, tier):
     assert (row.get("name"), row["tier"]) == (name, "pin_verified"), (row.get("name"), row["tier"])
 
 
-#: a group cited as a prefix beside a SENIOR suffix stays the PIN: nitriles 14 (:18187) and
-#: aldehydes 15 (:18188) before class 16; amines 19 (:18192) before imines 20 (:18193); C=O
-#: before C=S:29561, '2-sulfanylidene-1,3-thiazolidin-4-one (PIN)':29569).
+#: a group cited as a prefix beside a SENIOR suffix stays the PIN: nitriles 14 and
+#: aldehydes 15 before class 16; amines 19 before imines 20; C=O
+#: before C=S ('2-sulfanylidene-1,3-thiazolidin-4-one (PIN)').
 GROUP_BESIDE_A_SENIOR_SUFFIX = [
     ("S=c1ccoc(C#N)c1", "4-sulfanylidene-4H-pyran-2-carbonitrile"),
     ("S=c1ccoc(C=O)c1", "4-sulfanylidene-4H-pyran-2-carbaldehyde"),
@@ -102,7 +102,7 @@ def test_a_ring_group_beside_a_senior_suffix_stays_the_pin(smiles, name, tier):
 
 def test_the_numberings_that_keep_the_heteroatom_locants():
     """One helper enumerates the numberings of a monocycle that keep its heteroatom
-    locants (b) before (c)-(g)); the indicated-hydrogen writers choose among
+    locants (before (c)-(g)); the indicated-hydrogen writers choose among
     them. 1,3-dioxine: two (O1 and O3 swap), both with the oxygen atoms at 1 and 3;
     pyridine: two (the two directions from N1)."""
     from rdkit import Chem

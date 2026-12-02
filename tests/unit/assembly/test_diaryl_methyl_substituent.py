@@ -1,10 +1,10 @@
-"""a phase  — diaryl-methyl-ether + diaryl-ether-amine class tests.
+"""a phase — diaryl-methyl-ether + diaryl-ether-amine class tests.
 
 Two independent root-cause bugs from the AUTONOM head-to-head (B):
 
   SITE #1 (Plan 167-03 turns these green): Ar2CH-O- (diphenylmethyl ether) is
   mis-named `benzyloxy` because three byte-duplicated code sites never count the
-  central carbon's aryl neighbours. PIN is `diphenylmethoxy` (; NOT the
+  central carbon's aryl neighbours. PIN is `diphenylmethoxy` (NOT the
   Beilstein `benzhydryloxy`). Fixed via ONE shared aryl-count helper.
 
   SITE #2 (Plan 167-04 turns these green): `_name_amino_branch` only handles a
@@ -88,7 +88,7 @@ class TestDiarylMethoxy:
     Plan 167-03 makes these green.
     """
 
-    # >=3 diphenylmethoxy analogs  spanning chain length.
+    # >=3 diphenylmethoxy analogs spanning chain length.
     DIPHENYLMETHOXY = [
         "OCCOC(c1ccccc1)c1ccccc1",    # 2-(diphenylmethoxy)ethan-1-ol
         "OCCCOC(c1ccccc1)c1ccccc1",   # 3-(diphenylmethoxy)propan-1-ol

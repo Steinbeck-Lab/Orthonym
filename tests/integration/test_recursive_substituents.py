@@ -7,7 +7,7 @@ utility functions (apply_enclosing_marks, format_substituent_prefix).
 Test categories:
 1. Regression guards: simple molecules that MUST NOT change
 2. Branched alkyl substituent detection on chains
-3. Enclosing marks : parentheses, brackets, braces
+3. Enclosing marks: parentheses, brackets, braces
 4. Compound substituent formatting and multipliers
 5. Utility function behavior (is_complex_substituent, format_substituent_prefix)
 """
@@ -163,7 +163,7 @@ class TestCompoundSubstituentFormatting:
 
     @pytest.mark.integration
     def test_sec_butyl_parens(self):
-        """sec-butyl is a SIMPLE substituent -> NO enclosing marks (b);
+        """sec-butyl is a SIMPLE substituent -> NO enclosing marks (
         cf. the contributor guide '3-tert-butyl-...'). The old parens-for-any-hyphen rule
         was stale."""
         result = format_substituent_prefix("sec-butyl", [3], 1)
@@ -208,13 +208,13 @@ class TestIsComplexSubstituent:
 
     @pytest.mark.integration
     def test_complex_sec_butyl(self):
-        # (b): sec-butyl is a SIMPLE substituent (the italic 'sec-' is
+        # sec-butyl is a SIMPLE substituent (the italic 'sec-' is
         # not a locant/complexity marker), so it is NOT complex.
         assert is_complex_substituent("sec-butyl") is False
 
     @pytest.mark.integration
     def test_complex_tert_butyl(self):
-        # (b): tert-butyl is SIMPLE (cf. the contributor guide '3-tert-butyl-...').
+        # tert-butyl is SIMPLE (cf. the contributor guide '3-tert-butyl-...').
         assert is_complex_substituent("tert-butyl") is False
 
 
@@ -232,7 +232,7 @@ class TestParentToPrefix:
     @pytest.mark.integration
     def test_branched_alkane_to_yl(self):
         # The capped name's '2-' is the CAPPED molecule's locant: right for
-        # -CH2-CH(CH3)2, wrong for -C(CH3)3 /: the prefix is
+        # -CH2-CH(CH3)2, wrong for -C(CH3)3 (/ the prefix is
         # numbered from the free valence). The string converter cannot tell the two
         # apart and declines; the located chain namer names the fragment.
         assert parent_to_prefix("2-methylpropane", 3, attach_locant=ATTACH_LOCANT_UNKNOWN) is None

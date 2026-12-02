@@ -1,7 +1,7 @@
 """An unsaturated lactone ring kept as the parent beside a senior fused ring ketone is not the PIN.
 
- (the Blue Book): "There is no seniority order difference between ketones and pseudoketones...
-between rings and ring systems, are considered". (d) (:19415): the system with more rings is senior, so a
+(the Blue Book): "There is no seniority order difference between ketones and pseudoketones ...
+between rings and ring systems, are considered".: the system with more rings is senior, so a
 1-benzopyran-4-one outranks a 2H-pyran-2-one ring. The heterocycle producer names such a molecule on the lactone
 ring; rules.lactones.lactone_parent_checked labels that name below the PIN (best-effort keeps it), and the label
 stays on the name when the input's stereodescriptors are placed on it (metrics.provenance.record_derived_non_pin_label).
@@ -31,7 +31,7 @@ def test_lactone_parent_beside_senior_fused_ketone_is_not_pin(smiles, name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # a heterocycle outranks a carbocycle (a),:19412): the lactone ring stays the parent
+    # a heterocycle outranks a carbocycle: the lactone ring stays the parent
     ("O=C1OC(CC=C1)C1CCC(=O)c2ccccc21", "6-(4-oxo-1,2,3,4-tetrahydronaphthalen-1-yl)-5,6-dihydro-2H-pyran-2-one"),
     ("O=C1OC(CC=C1)C1CC(=O)c2ccccc21", "6-(3-oxo-2,3-dihydro-1H-inden-1-yl)-5,6-dihydro-2H-pyran-2-one"),
     ("O=C1OC(CC=C1)C1CCC(=O)CC1", "6-(4-oxocyclohexyl)-5,6-dihydro-2H-pyran-2-one"),

@@ -44,7 +44,7 @@ pytestmark = [pytest.mark.integration]
 
 # The user's case: a von Baeyer name of an ortho-fused system (not the PIN; the PIN
 # would be a hydro-fusion name), built by the general engine, verified by the gate
-#  and read back by OPSIN to the input's full InChIKey.
+# and read back by OPSIN to the input's full InChIKey.
 CASE = "C1CC2CCC1(CC2)C3CCC4(CCC5(CCCC5C4C3)C)C"
 CASE_NAME = "12-(bicyclo[2.2.2]octan-1-yl)-6,9-dimethyltricyclo[7.4.0.0^2,6]tridecane"
 

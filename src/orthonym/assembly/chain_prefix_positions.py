@@ -1,7 +1,7 @@
 """The substituent positions that the prefixes of a chain parent cite.
 
-The locant of a lone substituent on ethane is omitted (b), the Blue Book,
-'ethanol'). Citation of locants (:2869) cites all locants of a unit when any is
+The locant of a lone substituent on ethane is omitted (the Blue Book,
+'ethanol'). Citation of locants cites all locants of a unit when any is
 essential, so a second prefix on the same chain makes the locant of the first essential. The
 prefixes of a chain come from more than one writer (the branch namer, the functional-group
 prefix loop, the ring-prefix generator), and the branch namer sees only its own.

@@ -1,8 +1,8 @@
 """Slice S4 routing: the natural-product route (NATURAL_PRODUCT, priority 1100) offers the
 bridged fused PIN first (``dispatch_table._systematic_pin_before_natural_product``).
 
- (the Blue Book): "When the full structure is known, a 'systematic name' may be
-generated in accordance with Rules described in Chapters through... Preferred IUPAC
+(the Blue Book): "When the full structure is known, a 'systematic name' may be
+generated in accordance with Rules described in Chapters through ... Preferred IUPAC
 names (PINs) are not identified for the compounds in this Chapter." Where the strict path
 builds that name, it replaces the trivial or name at every tier; where it does not, or
 where OPSIN does not read it back to the input's full InChIKey, the natural-product name is
@@ -55,7 +55,7 @@ def _raise(*args, **kwargs):
 
 def test_an_internal_error_of_the_builder_leaves_the_natural_product_name(monkeypatch):
     # name_bridged_fused_pin runs the builder under builder_declining_on_error: an internal
-    # error is a decline, so the route keeps 'morphine' and name does not raise
+    # error is a decline, so the route keeps 'morphine' and name() does not raise
     import orthonym.rules.bridged_fused_pin as bfp
     monkeypatch.setattr(bfp, "build", _raise)
     assert _handle(MORPHINE) == "morphine"
@@ -65,7 +65,7 @@ def test_an_internal_error_of_the_class_check_keeps_the_name_and_its_label(monke
     # has_bridged_fused_reading runs the selection under the same guard: an internal error
     # answers False, so the route returns 'diamorphine' (a member the builder declines, an
     # ester principal group) as before the check existed (no relabel) instead of raising
-    # out of name
+    # out of name()
     import orthonym.metrics.provenance as prov
     import orthonym.rules.bridged_fused_pin as bfp
     from orthonym.rules.bridged_fused_pin import selection
@@ -91,7 +91,7 @@ def test_the_trivial_option_does_not_bring_back_the_trivial_name():
 def test_cholesterol_takes_its_systematic_name(tier_flags):
     # NPL 2026-11-01 (was: keeps 'cholesterol' at pin_verified): INTRODUCTION (the Blue Book) "Preferred
     # IUPAC names (PINs) are not identified for the compounds in this Chapter", so the route offers the systematic
-    # name of Chapters to (:50943) before the trivial name; OPSIN 2.9.0 reads it back to the full InChIKey.
+    # name of Chapters to before the trivial name; OPSIN 2.9.0 reads it back to the full InChIKey.
     from tests.support.rt_assert import name_is_rt_exact
     with jvm_slots(1, purpose="bf-s4"):
         row = Orthonym(style="pin", **tier_flags).name_tiered(CHOLESTEROL)

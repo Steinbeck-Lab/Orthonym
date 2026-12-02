@@ -116,8 +116,8 @@ class TestKetonePGLocationProtect:
         ("CC(=O)c1ccccc1", "1-phenylethan-1-one"),  # Wave2 T1d: acetophenone de-headlined to the PIN
         ("CC(=O)C1CCCCC1", "1-cyclohexylethan-1-one"),
         ("O=C(CC)c1ccccc1", "1-phenylpropan-1-one"),
-        # (c) (the Blue Book): no locant '1' in a monosubstituted
-        # homogeneous monocycle; 'cyclohexanethiol (PIN)' (:2917).
+        # (the Blue Book): no locant '1' in a monosubstituted
+        # homogeneous monocycle; 'cyclohexanethiol (PIN)'.
         ("O=C1CCCCC1", "cyclohexanone"),
         ("CC(=O)CC1CCCCC1", "1-cyclohexylpropan-2-one"),
         ("CC(=O)Cc1ccccc1", "1-phenylpropan-2-one"),
@@ -132,7 +132,7 @@ class TestKetonePGLocationProtect:
 
 @pytest.mark.unit
 class TestExocyclicDecorationPrefixGold:
-    """B —: an exocyclic -CHO on a ring whose senior group is the
+    """B — an exocyclic -CHO on a ring whose senior group is the
     acid must be 'formyl', never the ring-ketone 'oxo' (which describes a
     structurally DIFFERENT molecule)."""
 
@@ -186,11 +186,11 @@ class TestExocyclicDecorationProtect:
 
 @pytest.mark.unit
 class TestRingNitrogenNotAmineGold:
-    """E —: a ring N is a skeletal heteroatom, never an amine FG.
+    """E — a ring N is a skeletal heteroatom, never an amine FG.
     The amine SMARTS matched ring N, made it the principal group, and the
     amine emitter CUT the ring open ('N,N-dibutyl-N-cyclohexylcyclohexan-1-
     amine' for cyclohexylmorpholine). N-substituents on N-heterocycles cite
-    the numeric ring locant (PIN,."""
+    the numeric ring locant (PIN)."""
 
     def test_cyclohexylmorpholine(self):
         assert (
@@ -224,9 +224,9 @@ class TestRingNitrogenNotAmineProtect:
         ("CCN(CC)CC", "N,N-diethylethanamine"),
         ("CCNCC", "N-ethylethanamine"),
         ("CN(C)C", "N,N-dimethylmethanamine"),
-        ("C1CCCCC1N", "cyclohexanamine"),  # (c), the Blue Book
-        # (c) (the Blue Book): the ring carries only the amine;
-        # '*N*-butylcyclopropanamine (PIN)' (:26292,.
+        ("C1CCCCC1N", "cyclohexanamine"),  # the Blue Book
+        # (the Blue Book): the ring carries only the amine;
+        # '*N*-butylcyclopropanamine (PIN)' ().
         ("CNC1CCCCC1", "N-methylcyclohexanamine"),
         ("C1COCCN1", "morpholine"),
         ("C1CCNCC1", "piperidine"),
@@ -276,7 +276,7 @@ class TestEsterChainAcidWithRingGold:
 
 @pytest.mark.unit
 class TestNoPGReplacementChainGold:
-    """ + /: with no PG, a heteroatom skeletal chain
+    """+ /with no PG, a heteroatom skeletal chain
     admissible for replacement nomenclature (>=4 hetero units) is senior to
     an all-carbon ring, and the chain stem cites the oxa locants."""
 

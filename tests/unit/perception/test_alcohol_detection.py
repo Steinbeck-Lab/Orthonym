@@ -1,9 +1,9 @@
 """
-Unit tests for generic alcohol detection .
+Unit tests for generic alcohol detection.
 
 Ensures the generic alcohol catch-all SMARTS [OX2H][CX4] detects hydroxyl
 groups on sp3 carbons regardless of non-carbon neighbors (halogens, nitrogen,
-sulfur, etc.). Also verifies that specific sub-type patterns (primary_alcohol,
+sulfur, etc.).  Also verifies that specific sub-type patterns (primary_alcohol,
 secondary_alcohol, tertiary_alcohol) still work, and that phenol is NOT caught
 by the generic alcohol pattern.
 """

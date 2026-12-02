@@ -1,8 +1,8 @@
 """Wave-2 completion Tier 1: bare hydrides, skeletal-replacement unsaturation,
 bipyridine retained-key fix, ketenes (WAVE2-COMPLETION-PLAN T1).
 
-All expected names BB-verified / / /
- / and OPSIN-RT probed at build time.
+All expected names BB-verified (/ / /
+/) and OPSIN-RT probed at build time.
 """
 
 import pytest
@@ -20,7 +20,7 @@ def _name(smiles):
     return name_compound(Chem.CanonSmiles(smiles))
 
 
-# --- Bare / lambda mononuclear parent hydrides / ---
+# --- Bare / lambda mononuclear parent hydrides (/) ---
 
 BARE_HYDRIDES = [
     ("[SiH4]", "silane"),
@@ -83,7 +83,7 @@ SKELETAL_ENE = [
     ("C=CCOCCOCCOCCOC", "2,5,8,11-tetraoxatetradec-13-ene"),
     ("C#CCOCCOCCOCCOC", "2,5,8,11-tetraoxatetradec-13-yne"),
     # fix a performance pass (was 2,5,8-trioxaundec-10-ene): three heterounits, no 'a' PIN
-    #, the Blue Book); see test_three_unit_ene_is_substitutive.
+    # (the Blue Book); see test_three_unit_ene_is_substitutive.
     ("COCCOCCOCC=C", None),
 ]
 
@@ -101,8 +101,8 @@ def test_skeletal_ene_e2e(smiles, expected):
 
 def test_skeletal_saturated_protect():
     # fix a performance pass: these chains carry 3, 2 and 3 heterounits, so the 'a' name
-    # is not the PIN, the Blue Book: "four or more heterounits";
-    # "(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)":27756). Were
+    # is not the PIN (the Blue Book: "four or more heterounits";
+    # "(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)"). Were
     # '2,5,8-trioxadecane', '3,6-dioxaoctan-1-ol', '2,6-dioxa-4-thiaheptane'.
     assert try_skeletal_replacement_name(Chem.MolFromSmiles("COCCOCCOCC")) is None
     assert try_skeletal_replacement_name(Chem.MolFromSmiles("OCCOCCOCC")) is None
@@ -114,7 +114,7 @@ def test_skeletal_saturated_protect():
 
 
 def test_three_unit_ene_is_substitutive():
-    # fix a performance pass (was '2,5,8-trioxaundec-10-ene'): (:23348);
+    # fix a performance pass (was '2,5,8-trioxaundec-10-ene'):;
     # the longest chain carrying the double bond is the parent. OPSIN RT exact.
     assert _name("COCCOCCOCC=C") == "3-[2-(2-methoxyethoxy)ethoxy]prop-1-ene"
 
@@ -167,7 +167,7 @@ def test_ketene_fail_closed():
     # general ketone principles (unbuilt) -> None.
     assert name_ketene(Chem.MolFromSmiles("CC=C=O")) is None
     # NOTE: O=C=C1CCCCC1 (cyclohexylidenemethanone) is now BUILT — see
-    # W2E-P1FG Task 3 (scope-decision #4, (3) oxomethylidene ring case).
+    # W2E-P1FG Task 3 (scope-decision #4, oxomethylidene ring case).
     assert name_ketene(Chem.MolFromSmiles("O=C=C1CCCCC1")) == \
         "cyclohexylidenemethanone"
     # Non-ketene cumulenes / carbonyls decline.

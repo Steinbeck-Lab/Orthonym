@@ -57,12 +57,12 @@ def name_acyclic_polyol_polyester(mol) -> Optional[str]:
         return None
 
     # --- Classify every oxygen. ---
-    # free_oh[core_c] -> a -OH on that core carbon
-    # ether_arm[(core_c, o)] -> a bridging ether O to an arm (alkoxy prefix)
-    # acyloxy[(core_c, o, cc)] -> an -O-C(=O)- ester (acyloxy prefix)
+    # free_oh[core_c]           -> a -OH on that core carbon
+    # ether_arm[(core_c, o)]    -> a bridging ether O to an arm (alkoxy prefix)
+    # acyloxy[(core_c, o, cc)]  -> an -O-C(=O)- ester (acyloxy prefix)
     # Any oxygen that does not fit exactly one role -> decline.
     # --- Ester carbonyl carbons (-C(=O)-O-): excluded from the parent carbon
-    # skeleton so an arm's ester O separates the arm from the core cleanly. ---
+    #     skeleton so an arm's ester O separates the arm from the core cleanly. ---
     def _is_ester_carbonyl(a) -> bool:
         if a.GetSymbol() != 'C':
             return False
@@ -117,9 +117,9 @@ def name_acyclic_polyol_polyester(mol) -> Optional[str]:
         return None  # branched core beyond a single chain -> decline (v1)
 
     # --- Classify EACH CORE CARBON's own substituents. Arm-internal oxygens
-    # (an -OH or ester INSIDE an arm) are named by name_substituent on the
-    # arm, never classified here -- only the O directly bonded to a core
-    # carbon is a core role (suffix -ol / alkoxy prefix / acyloxy prefix). ---
+    #     (an -OH or ester INSIDE an arm) are named by name_substituent on the
+    #     arm, never classified here -- only the O directly bonded to a core
+    #     carbon is a core role (suffix -ol / alkoxy prefix / acyloxy prefix). ---
     core_set = set(core)
     prefix_on: Dict[int, List[str]] = {}
     suffix_carbons: Set[int] = set()
@@ -317,7 +317,7 @@ def _assemble(mol, parent, numbering, suffix_carbons, prefix_on) -> Optional[str
     loc_str = render_locants(ol_locs)
     suffix = f"-{loc_str}-{ol_mult}ol"
 
-    # (a) (the Blue Book): the parent's final 'e' is elided before
+    # (the Blue Book): the parent's final 'e' is elided before
     # a vowel-initial suffix ('propan-2-ol'); a multiplier keeps it ('-2,3-diol').
     base = f"{stem}an" if not ol_mult else f"{stem}ane"
     name = f"{prefix_str}{base}{suffix}" if prefix_str else f"{base}{suffix}"

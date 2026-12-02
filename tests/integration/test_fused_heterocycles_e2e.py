@@ -202,7 +202,7 @@ class TestFusedHeterocycleE2E:
     @pytest.mark.parametrize("smiles,expected_contains,alt_result", [
         # Substituted indoles
         ('Cc1ccc2[nH]ccc2c1', '5-methyl', None),  # 5-methylindole
-        # N-methylindole: ring N takes the numeric locant (the Blue Book,. The id
+        # N-methylindole: ring N takes the numeric locant (the Blue Book). The id
         # keeps the original 'N-methyl' spelling so the row identity is stable.
         pytest.param('Cn1ccc2ccccc12', '1-methyl-1H-indole', None,
                      id='Cn1ccc2ccccc12-N-methyl-None'),

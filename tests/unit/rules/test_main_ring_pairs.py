@@ -1,8 +1,8 @@
 """The set-arithmetic pair searches of the von Baeyer main-ring search are exact.
 
- "Selection of the main ring" (``the Blue Book Blue Book``), "Selection of the
-main bridge" (``:9603``) and "Selection of the main bridge and secondary bridges", rule
- (``:9661``) fix which pair of interior-disjoint bridgehead paths is the main ring. The
+"Selection of the main ring" (the Blue Book), "Selection of the
+main bridge" and "Selection of the main bridge and secondary bridges", rule
+fix which pair of interior-disjoint bridgehead paths is the main ring. The
 two loops that chose it by testing every pair of the paths of a bridgehead pair
 (``polycyclic._best_disjoint_path_pair``, Cases 1 and 2, and ``polycyclic._consider_multiatom_bridges``,
 Case 3) are quadratic in the number of paths, which is in the thousands for a ring system of 13 or more
@@ -321,7 +321,7 @@ def _recorded_non_pin(smiles, monkeypatch, max_rings):
 
 
 def test_a_cage_above_the_pin_ring_ceiling_is_recorded_as_not_a_pin(monkeypatch):
-    """ (``the Blue Book``) is not applied to every numbering of a cage that only the
+    """(the Blue Book) is not applied to every numbering of a cage that only the
     lifted ceilings analyse, so its descriptor is recorded as a non-PIN fragment (the name is unchanged)."""
     smiles = "C12C3C4CCC(CC(CCC1)CCC2)(CC4)C3"                 # tetracyclo[6.3.3.2^3,6.1^2,6]heptadecane, 4 rings
     name, within = _recorded_non_pin(smiles, monkeypatch, max_rings=8)

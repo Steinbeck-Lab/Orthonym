@@ -13,7 +13,7 @@ def test_pool_store_cleared_between_tests():
     """If conftest fixture is active, _pool_store.stack contains at most
     a single fresh pool at test start (no leaked candidates from prior runs).
 
-    Note: clear_pool replaces the top of the stack with a fresh pool
+    Note: clear_pool() replaces the top of the stack with a fresh pool
     (or pushes one if empty), so the stack should hold 0 or 1 pools at
     test start — never more.
     """
@@ -41,7 +41,7 @@ def test_confidence_store_cleared_between_tests():
     """
     from orthonym.assembly.coverage_scoring import retrieve_confidence
     info = retrieve_confidence()
-    # After clear_confidence, retrieve returns the empty default dict
+    # After clear_confidence(), retrieve returns the empty default dict
     assert info.get('name') == '', (
         f"Stale confidence: {info!r}; cleanup failed"
     )

@@ -1,5 +1,5 @@
-"""A substituted ethenyl prefix cites its free-valence locant: '2-phenylethen-1-yl', the Blue Book),
-'2-chloroethen-1-yl (preferred prefix)',:3003), '[(E)-2-{...}ethen-1-yl]' in a PIN (:50807). The aryl-vinyl
+"""A substituted ethenyl prefix cites its free-valence locant: '2-phenylethen-1-yl' (the Blue Book),
+'2-chloroethen-1-yl (preferred prefix)', '[(E)-2-{...}ethen-1-yl]' in a PIN. The aryl-vinyl
 producer spells it so (assembly/substituent_naming._name_aryl_vinyl_substituent), and the label check
 (validation/spelling/checks_ethenyl_locant.py) keeps a name with the bare form below the PIN label."""
 import pytest
@@ -38,10 +38,10 @@ def test_a_preferred_prefix_is_not_flagged(name):
     ("Oc1cccc(C=Cc2ccccc2)c1C=Cc1ccccc1", "2,3-bis(2-phenylethen-1-yl)phenol"),
     ("C=C(c1ccccc1)c1ccncc1", "4-(1-phenylethen-1-yl)pyridine"),
     ("CCOP(=O)(C=Cc1ccc(Cl)cc1)OCC", "diethyl [2-(4-chlorophenyl)ethen-1-yl]phosphonate"),
-    # no isomer: no locant at all,:2953; 'trichloroethenyl')
+    # no isomer: no locant at all ('trichloroethenyl')
     ("C1=CC=C(C=C1)C(=C(c1ccccc1)c1ccccc1)c1ccncc1", "4-(triphenylethenyl)pyridine"),
     ("OC(=O)c1ccc(C(=C(c2ccccc2)c2ccccc2)c2ccccc2)cc1", "4-(triphenylethenyl)benzoic acid"),
-    # a ylidene keeps its locants: '4-(2-bromoethen-1-ylidene)heptane-3,5-dithiol (PIN)' (:45805)
+    # a ylidene keeps its locants: '4-(2-bromoethen-1-ylidene)heptane-3,5-dithiol (PIN)'
     ("CCCC(=C=Cc1ccc(Br)cc1)C(=O)OCC", "ethyl 2-[2-(4-bromophenyl)ethen-1-ylidene]pentanoate"),
     ("C(=C=Cc1ccccc1)(CO)CO", "2-(2-phenylethen-1-ylidene)propane-1,3-diol"),
 ])
@@ -58,7 +58,7 @@ def test_the_producer_cites_the_free_valence_locant(smiles, name):
 ])
 def test_a_locanted_ethynyl_is_flagged(name):
     """An ethynyl group has no isomer, so it cites no locant: 'chlorodiazenyl (preferred prefix)', 'ethylidenehydrazinyl
-    (preferred prefix) (not 2-ethylidenehydrazin-1-yl)', the Blue Book-2988)."""
+    (preferred prefix) (not 2-ethylidenehydrazin-1-yl)' (the Blue Book)."""
     assert check(None, name) is not None
 
 
@@ -66,7 +66,7 @@ def test_a_locanted_ethynyl_is_flagged(name):
     ("O=Cc1cccc(C#Cc2ccccc2)c1", "3-(phenylethynyl)benzaldehyde"),
     ("CCOP(=O)(C#Cc1cccnc1)OCC", "diethyl [(pyridin-3-yl)ethynyl]phosphonate"),
     ("C[Si](C)(C)C#Cc1ccccc1", "trimethyl(phenylethynyl)silane"),
-    # a compound prefix is enclosed,:7232) also when no locant forces it
+    # a compound prefix is enclosed also when no locant forces it
     ("O=Cc1cccc(C#CC2CO2)c1", "3-(oxiranylethynyl)benzaldehyde"),
 ])
 def test_the_producer_writes_ethynyl_without_a_locant(smiles, name):

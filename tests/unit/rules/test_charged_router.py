@@ -4,7 +4,7 @@ CHOKE-01 (universal routing) + CHOKE-02 (the 4 IUPAC guards). Each test cites th
 governing Blue Book P-rule. The Wave-0 file named in 169.6-VALIDATION.md.
 
 route_charged(mol, style) GENERALIZES the proven _name_oxoacid_anion template
-(neutralize -> re-enter Orthonym(style).name -> re-apply the class-correct
+(neutralize -> re-enter Orthonym(style).name() -> re-apply the class-correct
 ionic suffix). These tests prove the carbon-counting stubs (the heptanolate bug
 class) are dead: a branched/substituted alkoxide now names structurally-complete.
 """
@@ -24,7 +24,7 @@ class TestPerClass:
     """One worked target per charged class (CHOKE-01 universal routing)."""
 
     def test_anion_sulfonate(self):
-        """: an aryl sulfonate anion ->...sulfonate (acid anion),
+        """an aryl sulfonate anion -> ...sulfonate (acid anion),
         via neutralize (sulfonic acid) -> re-enter -> -sulfonate suffix."""
         assert _rc("CCS(=O)(=O)[O-]") == "ethanesulfonate"
 
@@ -38,20 +38,20 @@ class TestPerClass:
         assert _rc("[O-]C(=O)CCC(=O)[O-]") == ""  # succinate stays on proven path
 
     def test_anion_oxoacid_sulfonate(self):
-        """: an S/P-oxoacid anion IS owned by route_charged (it
+        """an S/P-oxoacid anion IS owned by route_charged (it
         shares the deleted-stub neighborhood) -> -sulfonate."""
         assert _rc("CCCS(=O)(=O)[O-]") == "propane-1-sulfonate" or \
             "sulfonate" in _rc("CCCS(=O)(=O)[O-]")
 
     def test_cation_carbenium(self):
-        """: carbenium PIN is methylium (NOT 'carbenium'); class-keyed
+        """carbenium PIN is methylium (NOT 'carbenium'); class-keyed
         ane->ylium on the parent hydride restored by adding the lost hydride."""
         assert _rc("[CH3+]") == "methylium"
         assert _rc("CC[CH2+]") == "propylium"
 
     def test_dianion_via_guard2(self):
-        """(a) (GUARD 2): a fully-deprotonated S/P-oxoacid DIANION's parent
-        bears BOTH centers and keeps the charge ->...phosphonate (both [O-]
+        """(GUARD 2): a fully-deprotonated S/P-oxoacid DIANION's parent
+        bears BOTH centers and keeps the charge -> ...phosphonate (both [O-]
         neutralized to the acid, then the single ionic suffix re-applied). (The
         CARBOXYLATE dianion is deferred to the proven path; see
         test_anion_carboxylate_deferred_to_proven_path.)"""
@@ -59,20 +59,20 @@ class TestPerClass:
         assert "phosphonate" in out and "acid" not in out
 
     def test_radical_monovalent(self):
-        """: a monovalent alkyl radical ->...yl (the radical center is
+        """a monovalent alkyl radical -> ...yl (the radical center is
         H-saturated, the neutral alkane re-entered, the -yl suffix re-applied).
         CC[CH2] is the propyl radical (3 carbons)."""
         assert _rc("CC[CH2]") == "propyl"
         assert _rc("[CH3]") == "methyl"
 
     def test_radical_divalent(self):
-        """: a divalent (carbene) radical ->...ylidene."""
+        """a divalent (carbene) radical -> ...ylidene."""
         assert _rc("[CH2]") == "methylidene"
 
 
 @pytest.mark.unit
 class TestGuard1NoCrossFire:
-    """GUARD 1 vs: FG class chosen BEFORE the suffix,
+    """GUARD 1 (vs): FG class chosen BEFORE the suffix,
     so an alkoxide names with -olate and a sulfonate with -sulfonate and they can
     NEVER cross-fire. This is the heptanolate-bug-dead proof on a branched/
     substituted substrate (the deleted _name_alkoxide_systematic counted carbons
@@ -83,7 +83,7 @@ class TestGuard1NoCrossFire:
         (NOT a bare carbon-count name) -- proves _name_alkoxide_systematic
         (heptanolate) dead. Uses a genuinely SYSTEMATIC branched alkoxide;
         CC(C)(C)[O-] is NOT used here because tert-butoxide is a RETAINED PIN
-        (BB, lines 28180/41017: "tert-butoxide... is also retained
+        (BB lines 28180/41017: "tert-butoxide ... is also retained
         as a preferred IUPAC name"), so it never exercises the systematic path."""
         assert _rc("CCC(C)C[O-]") == "2-methylbutoxide"
 
@@ -108,20 +108,20 @@ class TestGuard1NoCrossFire:
         assert "olate" not in out
 
     def test_thiolate_not_olate(self):
-        """: a thiolate (-S-) takes -thiolate, never -olate."""
+        """a thiolate (-S-) takes -thiolate, never -olate."""
         out = _rc("[S-]CC")
         assert out == "ethanethiolate"
 
 
 @pytest.mark.unit
 class TestGuard2MultiCenter:
-    """GUARD 2 a-c): on a multi-center ion the parent maximizes anionic
+    """GUARD 2 (a-c): on a multi-center ion the parent maximizes anionic
     center count before length -- realized by neutralizing ALL same-sign
     centers so the re-entered pipeline names the multi-suffix parent."""
 
     def test_phosphonate_dianion_keeps_charge(self):
         """A fully-deprotonated S/P-oxoacid dianion ships the anion name
-        (methanephosphonate), NOT the neutral acid (a) /). GUARD 2:
+        (methanephosphonate), NOT the neutral acid (/). GUARD 2:
         BOTH [O-] are neutralized so the single phosphonate parent is named."""
         out = _rc("CP(=O)([O-])[O-]")
         assert "phosphonate" in out
@@ -135,7 +135,7 @@ class TestGuard2MultiCenter:
 
 @pytest.mark.unit
 class TestGuard3ElementSeniority:
-    """GUARD 3 /: a skeletal heteroatom charge picks the senior
+    """GUARD 3 (/): a skeletal heteroatom charge picks the senior
     element (N>P>...>O>S>...>C) as the parent-bearing atom. For the single-center
     majority the re-entered cascade applies the SAME element order, so
     the senior-element parent is chosen automatically."""
@@ -147,7 +147,7 @@ class TestGuard3ElementSeniority:
 
     def test_aminide_charge_on_nitrogen(self):
         """An amide/amine anion's charge on N routes to the N-bearing parent
-        : N is the most senior). The chokepoint neutralizes + re-enters;
+        (N is the most senior). The chokepoint neutralizes + re-enters;
         if no canonical -aminide transform applies it falls through ('')."""
         # Mechanism check: route returns either a valid aminide name or '' (never
         # a carbon-counted carbanion misname); both are acceptable fall-through.
@@ -161,7 +161,7 @@ class TestDeferrals:
     '' (deferred to Plan 04) so the legacy path is byte-identical this plan."""
 
     def test_metal_complex_deferred(self):
-        """_has_metal -> '' (simple-metal-salt composition is Plan 04,."""
+        """_has_metal -> '' (simple-metal-salt composition is Plan 04)."""
         assert _rc("CCC(=O)[O-].[K+]") == ""
         assert _rc("CCC(=O)[O-].[Na+]") == ""
 
@@ -170,7 +170,7 @@ class TestDeferrals:
         assert _rc("CC(=O)[O-].CC(=O)[O-]") == ""
 
     def test_zwitterion_p74_1_2_skeletal_implemented(self):
-        """F- (DD3,: a zwitterion whose cation is SKELETAL to the
+        """F- (DD3): a zwitterion whose cation is SKELETAL to the
         anion's parent ring (a pyridinium-2-carboxylate ring N+) is now named with
         the cumulative ``<ring>-<N-locant>-ium-<carboxyl-locant>-carboxylate``
         suffix via ``emit_zwitterion_ring_carboxylate`` (was deferred to '' in
@@ -202,14 +202,14 @@ class TestFailSafe:
 class TestNoSizeCap:
     """route_charged sets no heavy-atom limit: a charged molecule of any size is
     routed, and the work of its full-pipeline re-entry is bounded by the budgets
-    of the outermost name (fragment attempts, inner operations, analysis calls)
+    of the outermost name() (fragment attempts, inner operations, analysis calls)
     plus _MAX_ROUTE_DEPTH. The 14.5 h hang once attributed to size was the [99Tc]
     radical recursion (see TestMetalRadicalHangGuard).
 
-     'Anions derived from hydroxy compounds' (the Blue Book;
-    sentence:41013): an anion from a hydroxy group "is preferably named by using
-    suffixes 'olate',..."; (:41429) "Cationic suffixes derived from
-    names of... amines... are formed by adding the suffix 'ium'", example
+    'Anions derived from hydroxy compounds' (the Blue Book;
+    sentence): an anion from a hydroxy group "is preferably named by using
+    suffixes 'olate', ..."; "Cationic suffixes derived from
+    names of ... amines ... are formed by adding the suffix 'ium'", example
     '*N*,*N*,*N*-trimethylmethanaminium (PIN)'."""
 
     def test_large_alkoxide_is_routed(self):
@@ -224,7 +224,7 @@ class TestNoSizeCap:
 
     def test_large_carboxylate_left_to_the_anion_path(self):
         # A carboxylate is not built by the route at any size (its -ate is formed
-        # on the anion path of name); the route returns '' for it.
+        # on the anion path of name()); the route returns '' for it.
         big = "C" * 54 + "(=O)[O-]"
         assert Chem.MolFromSmiles(big).GetNumHeavyAtoms() > 50
         assert _rc(big) == ""

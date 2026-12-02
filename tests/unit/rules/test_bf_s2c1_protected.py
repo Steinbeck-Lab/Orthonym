@@ -4,11 +4,11 @@ Each is the Blue Book PIN spelling today and is reached by a code path S2c-1 cha
 fusion numbering of systems with a five-membered ring (compute_fused_numbering), the
 base-component choice of the two-ring fusion namer (fused_ring_selection), the catalogue and
 its prefix-to-parent joins, and the bridged fused parent source (parents._parent_for_key).
-Book lines (the Blue Book): '1,3-benzoxazole' and '1,3-benzothiazole':11815,
-:43538), '2H-1-benzothiopyran' (:17006), 'pteridine', 'quinoline', 'isoquinoline', '1H-indole',
+Book lines (the Blue Book): '1,3-benzoxazole' and '1,3-benzothiazole' (
+), '2H-1-benzothiopyran', 'pteridine', 'quinoline', 'isoquinoline', '1H-indole',
 '9H-carbazole', 'phenanthridine' (Table 2.8), '9H-fluorene' (Table 2.7),
-'1H-naphtho[2,3-d][1,2,3]triazole (PIN)' (:13980); the bridged rows are protection rows of the
-S2 and S2b slices; 'pyrazino[2,3-d]pyridazine (PIN)' (:12403) is already the name for these two
+'1H-naphtho[2,3-d][1,2,3]triazole (PIN)'; the bridged rows are protection rows of the
+S2 and S2b slices; 'pyrazino[2,3-d]pyridazine (PIN)' is already the name for these two
 SMILES spellings (the other spellings are S2c-1 targets)."""
 import pytest
 

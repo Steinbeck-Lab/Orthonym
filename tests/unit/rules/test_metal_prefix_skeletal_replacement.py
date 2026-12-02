@@ -5,9 +5,9 @@ The capped fragment ``C=[Al]`` is named as a coordination compound ('methylidene
 ``BONDED_NAMES`` (lanes B1 and B2, 2026-10-30) let that prefix reach the substituent cascade first and void the later
 tiers, so every such drawing lost the name it had had ('3-(1-aluminaeth-1-en-1-yl)-5-methyl-1,2,4-oxadiazole').
 
- ORGANOMETALLIC COMPOUNDS INVOLVING THE ELEMENTS OF GROUPS 13 THROUGH 16 (the Blue Book): "named
+ORGANOMETALLIC COMPOUNDS INVOLVING THE ELEMENTS OF GROUPS 13 THROUGH 16 (the Blue Book): "named
 substitutively by prefixing the appropriate substituent names to the name of a parent hydride"; the metal joined to a
-parent takes a prefix of its parent hydride or of skeletal replacement ('a' prefixes,, never the
+parent takes a prefix of its parent hydride or of skeletal replacement ('a' prefixes), never the
 coordination name with '-yl'. No PIN: PREFERRED IUPAC NAMES (the Blue Book) lists no Group 13 element.
 """
 import pytest

@@ -275,7 +275,7 @@ def _opsin_own_stdinchikey(name):
 
 
 def test_opsin_reads_both_orders_as_one_molecule():
-    """The name's meaning does not depend on the order involves no
+    """The name's meaning does not depend on the order (involves no
     stereodescriptor, the Blue Book): OPSIN's own key is the same."""
     both = {_opsin_own_stdinchikey(PAPER_NAME), _opsin_own_stdinchikey(ORDERED_NAME)}
     assert len(both) == 1 and next(iter(both)).startswith("DAXAGMLYVBTTGA-")
@@ -330,9 +330,9 @@ def test_corpus_p_row_labels_are_those_as_written_and_it_ships():
     assert_full_rt(res.get("name"), CORPUS_P_ROW)
     assert res.get("prefix_order_fallback") is False
     # roadmap N5 (name-quality lane L2): with the book spellings ('(propan-2-yl)oxy', the Blue Book,
-    # '(CH3)2CH-O- isopropoxy 1-methylethoxy (propan-2-yl)oxy (preferred prefix)'; 'phenyl',:16290) the
+    # '(CH3)2CH-O- isopropoxy 1-methylethoxy (propan-2-yl)oxy (preferred prefix)'; 'phenyl') the
     # general engine names the row. With '1-methylethoxy' the order ('2-(1-methylethoxy)' before '3-phenyl')
-    # read back; 'phenyl' now precedes 'propan-2-yl',:3436), that order does not (RDKit's reading of OPSIN's
+    # read back; 'phenyl' now precedes 'propan-2-yl', that order does not (RDKit's reading of OPSIN's
     # SMILES of the lone-pair centre, this module's rung), and the name that reads back cites the P-substituent first.
     # change-asserted-value: the quote; the read-back below; HEAD spells '1-methylethoxy'.
     res = name_best_effort(CORPUS_P_ROW)

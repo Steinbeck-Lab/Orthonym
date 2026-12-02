@@ -7,7 +7,7 @@ Validates:
 - Acyloxy prefixes are correctly bracketed: "(acetyloxy)", "(propanoyloxy)"
 - No generated name contains standalone bare 'oxy' prefix
 - Polyol ester compounds produce correct multiplicative acyloxy brackets
-- Tricyclo+stereo OPSIN failures are vocabulary limits , not format
+- Tricyclo+stereo OPSIN failures are vocabulary limits, not format
 """
 
 import re
@@ -24,7 +24,7 @@ class TestAcyloxyBracketFormat:
     def test_acyloxy_brackets_on_benzene(self):
         """Acyloxy prefix on benzene ring is bracketed: 4-(acetyloxy)benzoic acid.
 
-        Wave-3: the acyl group is 'acetyl' (PIN,; 'ethanoyl' is
+        Wave-3: the acyl group is 'acetyl' (PIN); 'ethanoyl' is
         general-only, so the bracketed prefix is '(acetyloxy)'.
         """
         name = name_compound("CC(=O)Oc1ccc(C(=O)O)cc1")
@@ -40,9 +40,9 @@ class TestAcyloxyBracketFormat:
 
         Wave-3: acetyl is the PIN acyl group, so the bracketed prefix is
         '(acetyloxy)' (ethanoyloxy is general-only). The parent is the retained
-        'acetic acid (PIN) (substitution allowed; see '
+        'acetic acid (PIN) (substitution allowed; see)'
         (the Blue Book), without a locant ('difluoroacetic acid (PIN)
-        (not 2,2-difluoroacetic acid)',:3037).
+        (not 2,2-difluoroacetic acid)').
         """
         name = name_compound("CC(=O)OCC(=O)O")
         assert name == "(acetyloxy)acetic acid", (
@@ -64,7 +64,7 @@ class TestAcyloxyBracketFormat:
         'alcoholic' component) names it by functional class multiplicative nomenclature,
         ``butane-1,2,3,4-tetrayl tetraacetate`` (tests/unit/rules/test_polyol_esters_identical_anions.py); the
         prefix form is the name of a polyol whose anions are different, for which method (1) of
-         (:31831) is not built: the acyloxy formatting is verified on that one.
+        is not built: the acyloxy formatting is verified on that one.
         """
         # glycerol triacetate is now the lipid Form B (intended Phase-180 behavior)
         assert name_compound("CC(=O)OCC(OC(C)=O)COC(C)=O") == "propane-1,2,3-triyl triacetate"

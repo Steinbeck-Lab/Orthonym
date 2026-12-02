@@ -1,74 +1,74 @@
 """PIN class program, Task 9: spiro names.
 
- (the Blue Book, heading ' Linear polyspiro alicyclic ring systems'):
+(the Blue Book, heading 'Linear polyspiro alicyclic ring systems'):
 "The compound is numbered in the order in which the numbers of the von Baeyer spiro descriptor
 are cited, including spiro atoms when encountered for the first time. Each time a spiro atom is
 reached for the second time its locant, which has already been assigned, is cited as a
-superscript number to the number of the preceding linking atoms." (:9977)
-'dispiro[3.2.3^7.2^4]dodecane (PIN)' (:9981), 'dispiro[2.2.3^6.2^3]undecane (PIN)' (:9985).
-:9989: "it is recommended that they be used to name all polyspiro compounds, especially when
+superscript number to the number of the preceding linking atoms."
+'dispiro[3.2.3^7.2^4]dodecane (PIN)', 'dispiro[2.2.3^6.2^3]undecane (PIN)'.
+: "it is recommended that they be used to name all polyspiro compounds, especially when
 IUPAC preferred names are required."
- (:10079): '6,7,13,14-tetraoxadispiro[4.2.4^8.2^5]tetradecane (PIN)' (:10087).
- (:19584): '5,11-diazadispiro[3.2.3^7.2^4]dodecane (PIN)' (:19597).
- (:49156): '(5R,7S)-1,8-dioxadispiro[4.1.4^7.2^5]tridecane (PIN)' (:49166).
+: '6,7,13,14-tetraoxadispiro[4.2.4^8.2^5]tetradecane (PIN)'.
+: '5,11-diazadispiro[3.2.3^7.2^4]dodecane (PIN)'.
+: '(5R,7S)-1,8-dioxadispiro[4.1.4^7.2^5]tridecane (PIN)'.
 The engine writes a superscript as '^n' (the branched polyspiro walk already does:
 'trispiro[2.2.2^6.2.2^11.2^3]pentadecane').
 
- (:7469): "In determining the nesting order in a name the square brackets of ring
+: "In determining the nesting order in a name the square brackets of ring
 fusion, spiro fusion, ring assembly, or the extended von Baeyer names are ignored."
-'tris(tetracyclo[3.2.0.0^2,7.0^4,6]heptane)' (:10824): a descriptor with superscript locants is
+'tris(tetracyclo[3.2.0.0^2,7.0^4,6]heptane)': a descriptor with superscript locants is
 one of those square brackets, so a substituent prefix holding one is enclosed in parentheses.
 
- (the Blue Book): "Monospiro ring systems consisting of two identical polycyclic ring
+(the Blue Book): "Monospiro ring systems consisting of two identical polycyclic ring
 components are named by placing the nondetachable prefix 'spirobi' before the name of the
-component ring system enclosed in square brackets." (:10152): "the maximum number of
+component ring system enclosed in square brackets.": "the maximum number of
 noncumulative double bonds is added (i.e., the system is made mancude) after construction of the
-complete skeleton." Note (:10162): "brackets are used to enclose locants belonging to component
-names (see ". (:10168): "If there is a choice for assigning primed locants,
+complete skeleton." Note: "brackets are used to enclose locants belonging to component
+names ".: "If there is a choice for assigning primed locants,
 the lower number at the spiro atom is unprimed." '3H,3'H-2,2'-spirobi[[1]benzothiophene] (PIN)'
-(:10160), '2'H,3H-2,3'-spirobi[[1]benzothiophene] (PIN)' (:10176), '2,4'-spirobi[[1]benzopyran]
-(PIN)' (:10182).
- (:10184, sentence:10186): "When ring components of 'spirobi' compounds are named by von
+, '2'H,3H-2,3'-spirobi[[1]benzothiophene] (PIN)', '2,4'-spirobi[[1]benzopyran]
+(PIN)'.
+(sentence): "When ring components of 'spirobi' compounds are named by von
 Baeyer nomenclature, heteroatoms are indicated by skeletal replacement ('a') nomenclature. The
 spirobi ring system is named as the saturated bi- or polycyclic alicyclic hydrocarbon and the
 heteroatoms are denoted by 'a' prefixes cited at the front of the completed 'spirobi' hydrocarbon
 name. If there is a choice, low locants are given to the spiro atom, then to the heteroatoms".
-'6-sila-2,2'-spirobi[bicyclo[2.2.1]heptane] (PIN)' (:10201), '6-oxa-6'-thia-2,2'-spirobi[bicyclo
-[2.2.1]heptane] (PIN)' (:10203).
- (:16761): "the ending 'ene' is cited after the last bracket of the spiro name. The
+'6-sila-2,2'-spirobi[bicyclo[2.2.1]heptane] (PIN)', '6-oxa-6'-thia-2,2'-spirobi[bicyclo
+[2.2.1]heptane] (PIN)'.
+: "the ending 'ene' is cited after the last bracket of the spiro name. The
 final letter 'e' of the saturated hydrocarbon name is elided if followed by a vowel. If there is
 a choice, low locants are assigned, in order, to spiro junction(s), heteroatoms and double bonds".
-'2,2'-spirobi[bicyclo[2.2.1]heptan]-5-ene (PIN)' (:16771), '5,6'-dioxa-2,2'-spirobi[bicyclo
-[2.2.2]octane]-7,7'-diene (PIN)' (:16775). (:3193): "Primed locants are placed
+'2,2'-spirobi[bicyclo[2.2.1]heptan]-5-ene (PIN)', '5,6'-dioxa-2,2'-spirobi[bicyclo
+[2.2.2]octane]-7,7'-diene (PIN)'.: "Primed locants are placed
 immediately after the corresponding unprimed locants in a set arranged in ascending order".
 
- (the Blue Book): "Monospiro ring systems with different ring components... are
-formed by placing the ring component names in alphanumerical order within square brackets....
+(the Blue Book): "Monospiro ring systems with different ring components ... are
+formed by placing the ring component names in alphanumerical order within square brackets. ...
 Locants of the second ring component are primed and thus any locants needed to name it are placed
-in square brackets. Indicated hydrogen (see is cited in front of the name if needed in the
-complete structure." (:10295): alphanumerical order, then "italic fusion
+in square brackets. Indicated hydrogen is cited in front of the name if needed in the
+complete structure.": alphanumerical order, then "italic fusion
 letters and numbers, heteroatom locants"; "All locants present in bicyclic fused benzo ring
 component or Hantzsch-Widman named component are placed in brackets". '2'H,5H-spiro[thieno
-[2,3-b]furan-4,3'-thieno[3,2-b]furan] (PIN)' (:10310). (:19601):
-'2'H-spiro[cyclopentane-1,1'-isoquinoline] (PIN)' (:19607), '1'H-spiro[cyclopentane-1,2'-quinoline]
-(PIN)' (:19632), '2'H-spiro[cyclopentane-1,3'-quinoline] (PIN)' (:19636). (:17042)
-'4'a,5',6',7',8',8'a-hexahydro-1'H-spiro[imidazolidine-4,2'-quinoxaline] (PIN)' (:17050): hydro
-prefixes, then indicated hydrogen, in front of the spiro name. (:49156):
-'(1R)-5'H-spiro[indene-1,2'-[1,3]oxazole] (PIN)' (:49162). (b) (:3246): indicated hydrogen
+[2,3-b]furan-4,3'-thieno[3,2-b]furan] (PIN)'.:
+'2'H-spiro[cyclopentane-1,1'-isoquinoline] (PIN)', '1'H-spiro[cyclopentane-1,2'-quinoline]
+(PIN)', '2'H-spiro[cyclopentane-1,3'-quinoline] (PIN)'.
+'4'a,5',6',7',8',8'a-hexahydro-1'H-spiro[imidazolidine-4,2'-quinoxaline] (PIN)': hydro
+prefixes, then indicated hydrogen, in front of the spiro name.:
+'(1R)-5'H-spiro[indene-1,2'-[1,3]oxazole] (PIN)'.: indicated hydrogen
 takes the lowest locants among the descriptions of the structure. 'spiro[[1,3]dioxolane-2,1'-indene]
-(PIN)' (:14910), 'spiro[piperidine-4,9'-xanthene] (PIN)' (:10268), '1'H-spiro[imidazolidine-4,2'-
-quinoxaline] (PIN)' (:10270).
+(PIN)', 'spiro[piperidine-4,9'-xanthene] (PIN)', '1'H-spiro[imidazolidine-4,2'-
+quinoxaline] (PIN)'.
 Where the component's preferred form cannot be built (a double bond of a von Baeyer or
-carbocyclic component, cited as an 'ene' ending after the bracket,:16761 and
-:17052), the older name is labelled below the PIN. A spiro name that cites the principal
-characteristic group as a prefix ('trihydroxy', '3-oxo') is not the PIN either; the suffix
-form 'spiro[4.5]decane-1,7-dione (PIN)',:28404): the default tier declines it.
+carbocyclic component, cited as an 'ene' ending after the bracket, and
+), the older name is labelled below the PIN. A spiro name that cites the principal
+characteristic group as a prefix ('trihydroxy', '3-oxo') is not the PIN either (the suffix
+form 'spiro[4.5]decane-1,7-dione (PIN)'): the default tier declines it.
 
- Cyclic ketones (the Blue Book): "Ketones resulting from the substitution of >CH2
+Cyclic ketones (the Blue Book): "Ketones resulting from the substitution of >CH2
 groups are named substitutively using the suffix 'one' to designate the principal
-characteristic group." (:28390) 'spiro[4.5]decane-1,7-dione (PIN)' (:28404). (:9941): the
+characteristic group." 'spiro[4.5]decane-1,7-dione (PIN)'.: the
 spiro rules apply to "parent hydrides containing free spiro unions": the rings joined by a spiro
-atom are one parent hydride, so every ketone on it is a suffix. (:25207): "if the number
+atom are one parent hydride, so every ketone on it is a suffix.: "if the number
 of occurrences of the principal group is the same in two or more portions, the ring or ring system
 is chosen as parent hydride".
 """
@@ -87,10 +87,10 @@ pytestmark = pytest.mark.opsin_gate
 
 # Build A: superscript locants in the dispiro descriptor.
 DISPIRO_ROWS = [
-    ("C1CC2(C1)CCC1(CCC1)CC2", "dispiro[3.2.3^7.2^4]dodecane"),                       #:9981
-    ("C1CC2(C1)CCC1(CC2)CC1", "dispiro[2.2.3^6.2^3]undecane"),                        #:9985
-    ("C1CCC2(C1)OOC1(CCCC1)OO2", "6,7,13,14-tetraoxadispiro[4.2.4^8.2^5]tetradecane"),  #:10087
-    ("C1CC2(C1)CNC1(CCC1)CN2", "5,11-diazadispiro[3.2.3^7.2^4]dodecane"),              #:19597
+    ("C1CC2(C1)CCC1(CCC1)CC2", "dispiro[3.2.3^7.2^4]dodecane"),                       #
+    ("C1CC2(C1)CCC1(CC2)CC1", "dispiro[2.2.3^6.2^3]undecane"),                        #
+    ("C1CCC2(C1)OOC1(CCCC1)OO2", "6,7,13,14-tetraoxadispiro[4.2.4^8.2^5]tetradecane"),  #
+    ("C1CC2(C1)CNC1(CCC1)CN2", "5,11-diazadispiro[3.2.3^7.2^4]dodecane"),              #
 ]
 
 # Class members: dispiro systems of other shapes (adjacent spiro atoms, a charged spiro atom).
@@ -103,20 +103,20 @@ DISPIRO_CLASS_ROWS = [
     ("CC1CC11OCC11CN1", "5-methyl-7-oxa-1-azadispiro[2.0.2^4.2^3]octane"),
     # (the Blue Book): the cation at a spiro junction has four ring bonds, one above the valence of 3 of
     # the nitrogen of the parent hydride, so it is the ylium of the lambda5 hydride, '5λ5-arsaspiro[4.4]nonan-5-ylium
-    # (PIN)' (:41802); the name asserted here before, '6-azadispiro[...]-6-ium', cited a hydride OPSIN has no parent
+    # (PIN)'; the name asserted here before, '6-azadispiro[...]-6-ium', cited a hydride OPSIN has no parent
     # for. The row and its reading are those of test_charged_spiro.py (the molecule is the same one).
     ("C1CCCCC12[N+]1(CCCCC1)CCC2", "6λ5-azadispiro[5.0.5^7.3^6]pentadecan-6-ylium"),
 ]
 
 # Build D: numbering of a spiro parent with prefixes. "(f) detachable alphabetized
-# prefixes, all considered together in a series of increasing numerical order" (:3301), "(g)
-# lowest locants for the substituent cited first as a prefix in the name" (:3307), "(j)... the
-# lower locant is assigned to CIP stereodescriptors Z, R, M, and r... that are preferred to E,
-# S, P, and s" (:3346). (:49156): '(5R,7S)-1,8-dioxadispiro[4.1.4^7.2^5]tridecane
-# (PIN)' (:49166), '(1S,5R,7S)-1,7-dimethylspiro[4.5]decane (PIN)' (:49172).
+# prefixes, all considered together in a series of increasing numerical order", "(g)
+# lowest locants for the substituent cited first as a prefix in the name", "(j) ... the
+# lower locant is assigned to CIP stereodescriptors Z, R, M, and r ... that are preferred to E,
+# S, P, and s".: '(5R,7S)-1,8-dioxadispiro[4.1.4^7.2^5]tridecane
+# (PIN)', '(1S,5R,7S)-1,7-dimethylspiro[4.5]decane (PIN)'.
 NUMBERING_ROWS = [
-    ("C1CO[C@@]2(C1)CC[C@]1(CCCO1)C2", "(5R,7S)-1,8-dioxadispiro[4.1.4^7.2^5]tridecane"),  #:49166
-    ("C[C@H]1CCC[C@]2(CCC[C@@H]2C)C1", "(1S,5R,7S)-1,7-dimethylspiro[4.5]decane"),        #:49172
+    ("C1CO[C@@]2(C1)CC[C@]1(CCCO1)C2", "(5R,7S)-1,8-dioxadispiro[4.1.4^7.2^5]tridecane"),  #
+    ("C[C@H]1CCC[C@]2(CCC[C@@H]2C)C1", "(1S,5R,7S)-1,7-dimethylspiro[4.5]decane"),        #
 ]
 
 NUMBERING_CLASS_ROWS = [
@@ -132,37 +132,37 @@ NUMBERING_CLASS_ROWS = [
 
 # Build B: 'spirobi' names.
 SPIROBI_ROWS = [
-    ("c1ccc2c(c1)CC1(Cc3ccccc3S1)S2", "3H,3'H-2,2'-spirobi[[1]benzothiophene]"),          #:10160
-    ("c1ccc2c(c1)CC1(CSc3ccccc31)S2", "2'H,3H-2,3'-spirobi[[1]benzothiophene]"),          #:10176
-    ("C1=CC2(C=Cc3ccccc3O2)c2ccccc2O1", "2,4'-spirobi[[1]benzopyran]"),                   #:10182
-    ("C1CC2CC1CC21CC2C[SiH2]C1C2", "6-sila-2,2'-spirobi[bicyclo[2.2.1]heptane]"),          #:10201
-    ("C1OC2CC1CC21CC2CSC1C2", "6-oxa-6'-thia-2,2'-spirobi[bicyclo[2.2.1]heptane]"),       #:10203
-    ("C1=CC2CC1CC21CC2CCC1C2", "2,2'-spirobi[bicyclo[2.2.1]heptan]-5-ene"),               #:16771
-    ("C1=CC2OCC1CC21CC2C=CC1CO2", "5,6'-dioxa-2,2'-spirobi[bicyclo[2.2.2]octane]-7,7'-diene"),  #:16775
+    ("c1ccc2c(c1)CC1(Cc3ccccc3S1)S2", "3H,3'H-2,2'-spirobi[[1]benzothiophene]"),          #
+    ("c1ccc2c(c1)CC1(CSc3ccccc31)S2", "2'H,3H-2,3'-spirobi[[1]benzothiophene]"),          #
+    ("C1=CC2(C=Cc3ccccc3O2)c2ccccc2O1", "2,4'-spirobi[[1]benzopyran]"),                   #
+    ("C1CC2CC1CC21CC2C[SiH2]C1C2", "6-sila-2,2'-spirobi[bicyclo[2.2.1]heptane]"),          #
+    ("C1OC2CC1CC21CC2CSC1C2", "6-oxa-6'-thia-2,2'-spirobi[bicyclo[2.2.1]heptane]"),       #
+    ("C1=CC2CC1CC21CC2CCC1C2", "2,2'-spirobi[bicyclo[2.2.1]heptan]-5-ene"),               #
+    ("C1=CC2OCC1CC21CC2C=CC1CO2", "5,6'-dioxa-2,2'-spirobi[bicyclo[2.2.2]octane]-7,7'-diene"),  #
 ]
 
 SPIROBI_CLASS_ROWS = [
-    ("C12CC3(CC(C1)OC2)CC1CC(C3)OC1", "6,6'-dioxa-3,3'-spirobi[bicyclo[3.2.1]octane]"),   #:10197
-    ("C1CC2SCC1CC21CC2CCC1CS2", "5,6'-dithia-2,2'-spirobi[bicyclo[2.2.2]octane]"),        #:10195
+    ("C12CC3(CC(C1)OC2)CC1CC(C3)OC1", "6,6'-dioxa-3,3'-spirobi[bicyclo[3.2.1]octane]"),   #
+    ("C1CC2SCC1CC21CC2CCC1CS2", "5,6'-dithia-2,2'-spirobi[bicyclo[2.2.2]octane]"),        #
     ("C1=CC2CC1CC21CC2C=CC1C2", "2,2'-spirobi[bicyclo[2.2.1]heptane]-5,5'-diene"),
-    ("C1=Cc2ccccc2C12C=Cc1ccccc12", "1,1'-spirobi[indene]"),                              #:10164
+    ("C1=Cc2ccccc2C12C=Cc1ccccc12", "1,1'-spirobi[indene]"),                              #
     ("C1CC2CC1CC21CC2CCC1C2", "2,2'-spirobi[bicyclo[2.2.1]heptane]"),
 ]
 
 # Build C: components by their mancude names, indicated hydrogen and hydro prefixes in front.
 COMPONENT_ROWS = [
-    ("c1cc2c(o1)SCC21COc2ccsc21", "2'H,5H-spiro[thieno[2,3-b]furan-4,3'-thieno[3,2-b]furan]"),  #:10310
-    ("C1=Cc2ccccc2C2(CCCC2)N1", "2'H-spiro[cyclopentane-1,1'-isoquinoline]"),       #:19607
-    ("C1=CC2(CCCC2)Nc2ccccc21", "1'H-spiro[cyclopentane-1,2'-quinoline]"),          #:19632
-    ("C1=c2ccccc2=NCC12CCCC2", "2'H-spiro[cyclopentane-1,3'-quinoline]"),           #:19636
-    ("C1=C[C@]2(N=CCO2)c2ccccc21", "(1R)-5'H-spiro[indene-1,2'-[1,3]oxazole]"),     #:49162
+    ("c1cc2c(o1)SCC21COc2ccsc21", "2'H,5H-spiro[thieno[2,3-b]furan-4,3'-thieno[3,2-b]furan]"),  #
+    ("C1=Cc2ccccc2C2(CCCC2)N1", "2'H-spiro[cyclopentane-1,1'-isoquinoline]"),       #
+    ("C1=CC2(CCCC2)Nc2ccccc21", "1'H-spiro[cyclopentane-1,2'-quinoline]"),          #
+    ("C1=c2ccccc2=NCC12CCCC2", "2'H-spiro[cyclopentane-1,3'-quinoline]"),           #
+    ("C1=C[C@]2(N=CCO2)c2ccccc21", "(1R)-5'H-spiro[indene-1,2'-[1,3]oxazole]"),     #
 ]
 
 COMPONENT_CLASS_ROWS = [
-    ("N1CNC2(C1)Nc1ccccc1N=C2", "1'H-spiro[imidazolidine-4,2'-quinoxaline]"),       #:10270
-    ("C1COC2(O1)C=Cc1ccccc12", "spiro[[1,3]dioxolane-2,1'-indene]"),                #:14910
-    ("C1CNCCC12c1ccccc1Oc1ccccc12", "spiro[piperidine-4,9'-xanthene]"),             #:10268
-    ("C1CCC2(CC1)C=Cc1ccccc12", "spiro[cyclohexane-1,1'-indene]"),                  #:10266
+    ("N1CNC2(C1)Nc1ccccc1N=C2", "1'H-spiro[imidazolidine-4,2'-quinoxaline]"),       #
+    ("C1COC2(O1)C=Cc1ccccc12", "spiro[[1,3]dioxolane-2,1'-indene]"),                #
+    ("C1CNCCC12c1ccccc1Oc1ccccc12", "spiro[piperidine-4,9'-xanthene]"),             #
+    ("C1CCC2(CC1)C=Cc1ccccc12", "spiro[cyclohexane-1,1'-indene]"),                  #
     ("C1CNCCC12CNc1ccccc12", "1,2-dihydrospiro[indole-3,4'-piperidine]"),          # was spiro[2,3-dihydro-1H-indole-3,4'-piperidine]
 ]
 
@@ -196,7 +196,7 @@ DECLINED_ROWS = [
 
 # Build E: every ketone of the spiro parent is a suffix.
 DIONE_ROWS = [
-    ("O=C1CCCC2(CCCC2=O)C1", "spiro[4.5]decane-1,7-dione"),  #:28404, was 1-oxospiro[4.5]decan-7-one
+    ("O=C1CCCC2(CCCC2=O)C1", "spiro[4.5]decane-1,7-dione"),  #, was 1-oxospiro[4.5]decan-7-one
 ]
 
 DIONE_CLASS_ROWS = [
@@ -211,24 +211,24 @@ DIONE_CLASS_ROWS = [
      "(6R)-1,9-dihydroxy-9-(hydroxymethyl)-1,5,5-trimethylspiro[5.5]undecane-2,8-dione"),
 ]
 
-#: a ketone on a pendant CHAIN of the ring parent stays a prefix ('2-oxobutyl').
+# a ketone on a pendant CHAIN of the ring parent stays a prefix ('2-oxobutyl').
 DIONE_CONTROL_ROWS = [
     ("CCC(=O)CC1CCCC(=O)C1=O", "3-(2-oxobutyl)cyclohexane-1,2-dione"),
 ]
 
 CONTROL_ROWS = [
-    ("C1CCC2(C1)CCCC2", "spiro[4.4]nonane"),                       #:9973
+    ("C1CCC2(C1)CCCC2", "spiro[4.4]nonane"),                       #
     ("C1CC12CCC1(CC1)CCC1(CC1)CC2", "trispiro[2.2.2^6.2.2^11.2^3]pentadecane"),
 ]
 
-#: the substituent prefix around a superscripted descriptor takes parentheses.
+# the substituent prefix around a superscripted descriptor takes parentheses.
 ENCLOSURE_ROWS = [
     ("C1CCC12CCC1(CCC1)CC2CC(=O)O", "(dispiro[3.2.3^7.2^4]dodecan-5-yl)acetic acid"),
     ("OC(=O)CC1CC2CC1C1CC21", "(tricyclo[3.2.1.0^2,4]octan-6-yl)acetic acid"),
     # the two-atom bridges of the bicyclo[2.2.2] core are interchangeable in the fixed numbering, so the free
     # valence can take 7, 8, 9 or 10 (OPSIN reads each back to the input); 'Substituent prefixes derived
     # from saturated cyclic parent hydrides' (the Blue Book): "Low locants are assigned to free valences
-    # 'yl'... in accordance with the numbering of the parent hydride" -> 7 (c),:3256)
+    # 'yl' ... in accordance with the numbering of the parent hydride" -> 7
     ("OC(=O)CC1CC2CCC1C1CCC21", "(tricyclo[4.2.2.0^2,5]decan-7-yl)acetic acid"),
 ]
 
@@ -322,7 +322,7 @@ def test_superscripted_descriptor_bracket_is_not_a_nesting_mark(prefix):
 # Batch 2 fix a performance pass (F-06): the spliced two-component form built on the von Baeyer floor or the
 # per-ring-system path ('allow_vonbaeyer_component' / 'restrict_atoms') is labelled below the PIN
 # when a component keeps its own indicated hydrogen or hydro prefixes inside the brackets
-#,:10152;,:10260), as on the default-argument path.
+# (), as on the default-argument path.
 def _mixed_spiro_name_and_records(smiles, **kwargs):
     from rdkit import Chem
 

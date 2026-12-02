@@ -5,31 +5,31 @@ OPSIN-XML-driven authoritative validator + round-trip-gated suggest_fix.
 Layered ON TOP OF a phase format_validator heuristics per internal notes.
 
 Architecture (Plan-02 deliverable):
-    - Module-import-time XML loader : parses
+    - Module-import-time XML loader: parses
       `opsin/.../regexTokens.xml`, expands `%name%` placeholders to fixed
       point, and compiles each into a Python `re.Pattern`. Loud
       `ImportError` on adapter mismatch — never silent degradation
       .
     - `OpsinGrammar.validate(name) -> bool`: hot-path API. Layer-
-      cake : format_validator pre-screen first, then OPSIN-XML
+      cake: format_validator pre-screen first, then OPSIN-XML
       strict checks for {bracket, hyphen, stereo} surfaces.
     - `OpsinGrammar.suggest_fix(name, source_smiles=None)` (
       LOCKED signature, name FIRST, source_smiles SECOND): tries the
       bounded repair tables from `internal notes` in order
       [bracket, hyphen, stereo], gates each candidate through
-      `validate` AND `opsin_roundtrip_check(smiles, candidate)`
+      `validate()` AND `opsin_roundtrip_check(smiles, candidate)`
       (SMILES-first inside the oracle), and returns
       `(repaired, repair_class)` on success or `(None, None)`
-      otherwise. One repair attempt only  — no retry loop
+      otherwise. One repair attempt only — no retry loop
       .
-    - Per-instance `_stats` counter (,) — never module-
+    - Per-instance `_stats` counter () — never module-
       global mutable state.
 
 Anti-pattern hygiene (internal notes):
     /: no `_postprocess_name`/`re.sub` chains outside the
         explicit `_suggest_*` table.
     : every `_suggest_*` regex literal cites its internal notes
-         row.
+        row.
     : repairs only re-position / re-bracket / re-hyphenate;
         never change parent/locants/substituents.
     : `_load_opsin_token_regexes` raises `ImportError` on miss.
@@ -57,7 +57,7 @@ logger = logging.getLogger(__name__)
 # Module-level constants (+)
 # ---------------------------------------------------------------------------
 
-# OPSIN version this module is calibrated against .
+# OPSIN version this module is calibrated against.
 OPSIN_GRAMMAR_VERSION = "2.9.0"
 
 # Module-level path: from src/orthonym/validation/opsin_grammar.py up to
@@ -77,12 +77,12 @@ _REGEX_TOKEN_MAP: Dict[str, str] = {
     "close_bracket": "closeBracket",                            # line 23
     "indicated_hydrogen": "indicatedHydrogen",                  # line 33
     "compound_locant_or_added_h": "compoundLocantOrAddedHydrogen",  # line 34
-    # Surface B — Stereo descriptor position /
+    # Surface B — Stereo descriptor position (/)
     "rs_stereochem_after_locant": "RSstereochemAfterLocant",    # line 35
     "all_locant_forms": "allLocantForms",                       # line 36
     "locant_types": "locantTypes",                              # line 31
     "stereochem_possibilities": "stereochemPossibilities",      # line 73
-    # Surface C — Hyphen placement /
+    # Surface C — Hyphen placement (/)
     "forms_where_hyphen_is_optional": "formsWhereHyphenIsOptional",  # line 37
     "locant_types_optional_hyphen": "locantTypesOptionalHyphen",     # line 32
     # Atomic locant pattern (cross-cuts surfaces B + C)
@@ -103,12 +103,12 @@ _PLACEHOLDER_RE = re.compile(r"%([A-Za-z]+)%")
 
 #: a comma-separated locant list followed directly by a lowercase letter
 # ('2,4dichloro'). A fusion carbon locant is a number with one Roman letter
-#, the Blue Book: "Each fusion carbon atom is given the same
+# (the Blue Book: "Each fusion carbon atom is given the same
 # number as the immediately preceding nonfusion skeletal atom, modified by a Roman
 # letter 'a', 'b', 'c', 'd', etc."), so a locant is a number with at most one
 # letter, and the word after a locant list starts with at least two letters (every
 # prefix and parent does). The lettered locants inside a list are not a missing
-# hyphen: '1,2,3,4,4a,9,9a,10-octahydro-9,10-ethanoanthracene (PIN)' (:19964).
+# hyphen: '1,2,3,4,4a,9,9a,10-octahydro-9,10-ethanoanthracene (PIN)'.
 _HY3_MISSING_HYPHEN_RE = re.compile(
     r"(?P<digits>\d+[a-z]?(?:,\d+[a-z]?)+)(?P<letter>[a-z]{2})")
 # The repair splits only after a list whose last locant is a bare number: '2,4dichloro'
@@ -271,14 +271,14 @@ class OpsinGrammar:
            per.
         2. `suggest_fix(name, source_smiles=None)` — bounded repair
            function with the LOCKED signature (name FIRST). Each
-           repair candidate is gated through `validate` AND
+           repair candidate is gated through `validate()` AND
            `opsin_roundtrip_check(smiles, candidate)` (SMILES-first
            inside the oracle). One attempt per repair class; NO retry
            loop (/).
         3. Per-instance telemetry via `self._stats` and
-           `get_validation_stats`.
+           `get_validation_stats()`.
 
-    Construction: `OpsinGrammar` (or `OpsinGrammar(stats=shared_dict)`
+    Construction: `OpsinGrammar()` (or `OpsinGrammar(stats=shared_dict)`
     to share counters with an outer container per ref-pass
     pattern).
     """
@@ -297,7 +297,7 @@ class OpsinGrammar:
     def __init__(self, stats: Optional[Dict[str, int]] = None) -> None:
         # Per-instance counter (/). When `stats` is supplied
         # the caller (e.g., Orthonym) shares the same dict by reference
-        # so its `get_validation_stats` reads the live counters.
+        # so its `get_validation_stats()` reads the live counters.
         if stats is None:
             self._stats: Dict[str, int] = {k: 0 for k in self.STAT_KEYS}
         else:
@@ -318,7 +318,7 @@ class OpsinGrammar:
         return ok
 
     def _validate_detailed(self, name: str) -> Tuple[bool, str]:
-        """Like validate but returns (ok, reason_code).
+        """Like validate() but returns (ok, reason_code).
 
         Layer-cake order per: format_validator pre-screen first
         (cheap heuristic), then OPSIN-XML-driven strict checks
@@ -328,7 +328,7 @@ class OpsinGrammar:
         if not name:
             return False, "format_validator: empty_name"
 
-        # Layer 1 : a phase heuristic pre-screen.
+        # Layer 1: a phase heuristic pre-screen.
         from .format_validator import validate_name_format
         ok, reason = validate_name_format(name)
         if not ok:
@@ -359,8 +359,8 @@ class OpsinGrammar:
                 positional arg per.**
             source_smiles: Original SMILES for the round-trip gate.
                 When `None` the round-trip gate is replaced by a
-                `validate`-only check and an INFO log records the
-                degraded path .
+                `validate()`-only check and an INFO log records the
+                degraded path.
 
         Returns:
             `(repaired_name, repair_class)` if a repair fired AND
@@ -391,14 +391,14 @@ class OpsinGrammar:
             if candidate is None or candidate == name:
                 continue
 
-            # Gate 1: candidate must pass validate .
+            # Gate 1: candidate must pass validate() ().
             if not self.validate(candidate):
                 self._stats["repair_failed_validate"] = (
                     self._stats.get("repair_failed_validate", 0) + 1
                 )
                 continue
 
-            # Gate 2: round-trip via OPSIN JAR .
+            # Gate 2: round-trip via OPSIN JAR.
             if source_smiles is None:
                 # Documented degraded path per — log INFO.
                 logger.info(
@@ -435,7 +435,7 @@ class OpsinGrammar:
         return None, None
 
     def get_validation_stats(self) -> Dict[str, int]:
-        """Return a defensive copy of the per-instance counters ."""
+        """Return a defensive copy of the per-instance counters."""
         return dict(self._stats)
 
     # -----------------------------------------------------------------
@@ -448,7 +448,7 @@ class OpsinGrammar:
         Detects the audit-locked drift shapes (/ /):
         directly-nested same-type brackets such as `((...))`, `[[...]]`,
         `{{...}}` (and the depth-3 form `((((...))))`). The IUPAC rule
-         prescribes escalation to the next bracket type
+        prescribes escalation to the next bracket type
         when consecutive same-level marks would result; literal
         `((...))` violates that.
 
@@ -469,13 +469,13 @@ class OpsinGrammar:
             _RING_ASSEMBLY_BRACKET_RE,
             _STEREO_PAREN_RE,
         )
-        # Strip non-nesting brackets + +
+        # Strip non-nesting brackets (+ +
         # stereo). Replace with placeholders that contain
         # NO bracket characters so the consecutive-opener check sees
         # only nesting-relevant brackets.
         working = _INDICATED_H_RE.sub("__IH__", name)
         # A ring-assembly enclosure with its integral component marks
-        # ('[1,1'-bi(cyclohexan)]') is non-nesting too,.
+        # ('[1,1'-bi(cyclohexan)]') is non-nesting too.
         working = _RING_ASSEMBLY_BRACKET_RE.sub("__RA__", working)
         working = _FUSION_BRACKET_RE.sub("__FB__", working)
         working = _STEREO_PAREN_RE.sub("__SP__", working)
@@ -495,7 +495,7 @@ class OpsinGrammar:
         return True, "ok"
 
     def _check_stereo_position(self, name: str) -> Tuple[bool, str]:
-        """ / stereo descriptor position validator.
+        """/ stereo descriptor position validator.
 
         Uses regexTokens.xml line 35 (%RSstereochemAfterLocant%) and
         line 36 (%allLocantForms%). Each R/S stereo bracket must be at
@@ -532,9 +532,9 @@ class OpsinGrammar:
         return True, "ok"
 
     def _check_hyphen_placement(self, name: str) -> Tuple[bool, str]:
-        """ / hyphen-around-locant validator.
+        """/ hyphen-around-locant validator.
 
-        Catches,,, drift patterns from
+        Catches, drift patterns from
         internal notes Hyphen sub-table.
         """
         #.fix: composite locant ending in H followed by a literal
@@ -576,13 +576,13 @@ class OpsinGrammar:
         return True, "ok"
 
     # -----------------------------------------------------------------
-    # Bounded repair tables (internal notes — implemented 1:1,)
+    # Bounded repair tables (internal notes — implemented 1:1)
     # -----------------------------------------------------------------
 
     def _suggest_bracket_renest(self, name: str) -> Optional[str]:
         """Bracket re-nesting via a phase-02 `apply_enclosing_marks`.
 
-        Implements internal notes A rows,,. Returns
+        Implements internal notes A rows,. Returns
         `None` when no audit row matches (sanity).
 
         Per + this method NEVER reimplements depth logic;
@@ -619,7 +619,7 @@ class OpsinGrammar:
 
         Each repair preserves the (locant, descriptor) tuple verbatim;
         only the token POSITION changes (/). Source SMILES
-        is NEVER read here ; the round-trip gate (in
+        is NEVER read here; the round-trip gate (in
         `suggest_fix`) is the sole consumer.
         """
         #: internal notes B.fix (strip space inside stereo
@@ -718,10 +718,10 @@ class OpsinGrammar:
 # Module bottom: eager load, version-drift check, public helpers
 # ---------------------------------------------------------------------------
 
-# Eager module-import-time XML load . ImportError propagates per.
+# Eager module-import-time XML load. ImportError propagates per.
 _TOKEN_REGEX: Dict[str, "re.Pattern[str]"] = _load_opsin_token_regexes()
 
-# JAR-vs-XML version-drift WARN  — wrapped in try/except so JAR
+# JAR-vs-XML version-drift WARN — wrapped in try/except so JAR
 # absence never blocks module load.
 _check_jar_version_drift()
 

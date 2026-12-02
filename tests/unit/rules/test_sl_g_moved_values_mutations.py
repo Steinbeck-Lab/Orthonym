@@ -6,16 +6,16 @@ value is credible when the test that holds it fails without the change that move
 a fresh interpreter (the namer memoises names within a process, so a patch made after a first call is not
 seen), against the tree under test.
 
-* G1, (the Blue Book) "Multiplicative prefixes... are the principal method for describing
+* G1, (the Blue Book) "Multiplicative prefixes ... are the principal method for describing
   a multiplicity of identical features of a structure in chemical names"; the italic N before the numerals
-  ,:3195). With the grouping off (``identical_prefixes_cited_apart``) AND the spelling
+  . With the grouping off (``identical_prefixes_cited_apart``) AND the spelling
   check off, the old value '3-(4-methyl-N-methylanilino)propanenitrile' comes back as pin_verified: the
   grouping is the lever. With the grouping off and the check on, the check lowers the old spelling and the
   default tier declines, and the breadth tier names the molecule with the general '[methyl(4-methylphenyl)
   amino]' prefix: the check is the second lever. The row's value is UNVERIFIED by a verbatim example
   (the book prints no anilino prefix with the same substituent on the ring and on the nitrogen); it is
   rule-backed, no verbatim BB example.
-* G3, (:29715) "only acetic acid, benzoic acid, and oxamic acid can be substituted", row:29725
+* G3, "only acetic acid, benzoic acid, and oxamic acid can be substituted", row
   'acetic acid (PIN) ethanoic acid'. With ``retained_c2_name`` patched out of the general engine the two
   rows come back as '2-{[bis(...amino)phosphoryl]oxy}ethanoic acid'.
 """

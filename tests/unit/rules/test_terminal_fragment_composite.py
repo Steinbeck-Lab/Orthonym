@@ -29,8 +29,8 @@ def _whole(smiles, attach=0):
 
 @pytest.mark.parametrize("smiles,attach,expected", [
     # roadmap N5d (name-quality lane L2): the book's names of the rings -- 'cyclohexyl'
-    # (1), the Blue Book), 'oxan-4-yl',:8482), 'phenyl'
-    #,:16290). Were 'cyclohexan-1-yl', '1-oxacyclohexan-4-yl' and
+    # (the Blue Book), 'oxan-4-yl', 'phenyl'
+    #. Were 'cyclohexan-1-yl', '1-oxacyclohexan-4-yl' and
     # 'cyclohexa-1,3,5-trien-1-yl' (derived from terminal_ring_name, 2026-08-04).
     ("C1CCCCC1", 0, "cyclohexyl"),
     ("C1CCOCC1", 0, "oxan-4-yl"),

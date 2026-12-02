@@ -134,7 +134,7 @@ def test_all_subpaths_fallthrough_returns_none():
 def test_byte_identical_simple_ester_via_inline_cascade():
     """Byte-identical: composer.py inline cascade produces the same name
     as the composite for a representative simple-ester SMILES."""
-    # composer.py inline path is what Orthonym.name(...) goes through today.
+    # composer.py inline path is what Orthonym().name(...) goes through today.
     namer = Orthonym()
     try:
         inline_name = namer.name("CCOC(=O)C")  # ethyl acetate

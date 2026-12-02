@@ -1,7 +1,7 @@
 """
-Tests for find_principal_chain behavior with FG carbons.
+Tests for find_principal_chain() behavior with FG carbons.
 
-IUPAC: The principal chain must contain the principal
+IUPAC The principal chain must contain the principal
 characteristic group and be the longest chain meeting all criteria.
 
 Non-principal FG terminal carbons whose prefix form includes the carbon
@@ -11,10 +11,10 @@ and ensures correct round-trip naming.
 
 A NON-PRINCIPAL nitrile is the 'cyano' prefix whose carbon belongs to the
 prefix (-C#N), NOT the parent chain, so it is EXCLUDED (Phase B / DD1
-Fix 1,. When the nitrile IS the principal group its carbon
+Fix 1). When the nitrile IS the principal group its carbon
 stays in the chain (the -nitrile suffix counts it).
 
-W3-P03-5, BB 30384): a non-principal PRIMARY amide -CO-NH2 at a
+W3-P03-5 (the Blue Book): a non-principal PRIMARY amide -CO-NH2 at a
 chain end is DIFFERENT — per the Blue Book its carbon STAYS in the chain and
 the group is expressed as 'oxo' (=O) + 'amino' (-NH2): "4-amino-4-oxobutanoic
 acid" (PIN), NOT the non-PIN "3-carbamoylpropanoic acid". So primary_amide is
@@ -23,7 +23,7 @@ amidine amino+imino decisions). The 'carbamoyl' prefix remains the PIN only
 for a RING-attached amide, where the carbon cannot join the ring.
 
 Ref: IUPAC 2013 (amide amino+oxo, chain end),
- (cyano-prefix exclusion).
+(cyano-prefix exclusion).
 """
 
 from rdkit import Chem
@@ -38,7 +38,7 @@ class TestChainFGBehavior:
     def test_linear_amide_acid_includes_amide_carbon(self):
         """NC(=O)CCCC(=O)O -- 5-amino-5-oxopentanoic acid (PIN).
 
-        W3-P03-5, BB 30384): the chain-end primary amide C STAYS in
+        W3-P03-5 (the Blue Book): the chain-end primary amide C STAYS in
         the chain, expressed as oxo+amino. Chain = 5 carbons (pentanoic acid).
         Round-trip: OPSIN parses "5-amino-5-oxopentanoic acid" correctly.
         """
@@ -120,7 +120,7 @@ class TestChainFGBehavior:
     def test_nitrile_amino_acid_excludes_nitrile_carbon(self):
         """N#CCCCC(N)C(=O)O -- amino acid with a nitrile side chain.
 
-         Phase B (DD1 Fix 1,: the carboxylic acid is the
+        Phase B (DD1 Fix 1): the carboxylic acid is the
         principal group, so the nitrile is a non-principal 'cyano' PREFIX whose
         carbon (-C#N) is EXCLUDED from the parent chain. The backbone is the
         5-carbon pentanoic acid (-> 2-amino-5-cyanopentanoic acid), NOT a 6-carbon

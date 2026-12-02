@@ -4,25 +4,25 @@ because a name spelled a multiplying count as DIGITS (``hexahexaconta-1,3,...,65
 count OPSIN 2.9.0 can read, with a full read-back (full InChIKey + radical identity + protonation
 site, a fresh OPSIN call); the others keep no name and never a digit multiplier.
 
-Governing rules (the Blue Book Blue Book):
-* 'Basic multiplicative prefixes' (:2790, Table 1.4 at:2794): "Basic multiplicative prefixes
+Governing rules (the Blue Book):
+* 'Basic multiplicative prefixes' (Table 1.4 at): "Basic multiplicative prefixes
   denote simple features and, in general, are the first choice among such prefixes to specify
   multiplicity". The terms above 20 are composed by 'Derivation of basic numerical terms'
-  (:2811, text:2813): "composite numerical terms are formed systematically by citing the basic
+  (text): "composite numerical terms are formed systematically by citing the basic
   terms in the order opposite to that of the constituent digits in the arabic numbers. The composite
   terms are formed by direct joining of the basic terms, without hyphen(s). The letter 'i' in
-  'icosa' is elided after a vowel." Examples (:2820-:2822): 21 henicosa, 22 docosa, 23 tricosa, 24
+  'icosa' is elided after a vowel." Examples: 21 henicosa, 22 docosa, 23 tricosa, 24
   tetracosa, 41 hentetraconta, 52 dopentaconta, 111 undecahecta.
-* 'Numerical terms for compound or complex features' (:2824, text:2826): "Multiplicative
-  prefixes for compound or complex entities... are formed by adding the ending 'kis' to the basic
-  multiplicative prefix ending in 'a'". Example (:2832): 231 hentriacontadictakis.
-* 'General methodology', (:16497): "The multiplying prefixes 'di', 'tri', etc.,
-  are placed before endings denoting unsaturation... when the endings 'ene' and 'yne' are preceded
+* 'Numerical terms for compound or complex features' (text): "Multiplicative
+  prefixes for compound or complex entities ... are formed by adding the ending 'kis' to the basic
+  multiplicative prefix ending in 'a'". Example: 231 hentriacontadictakis.
+* 'General methodology',: "The multiplying prefixes 'di', 'tri', etc.,
+  are placed before endings denoting unsaturation ... when the endings 'ene' and 'yne' are preceded
   by a multiplying prefix and a locant the letter 'a' is inserted. There is no elision of the final
   letter 'a' of a multiplying prefix before 'ene' or 'yne', for example, 'tetraene' and 'pentayne'."
-* 'Elision of vowels', (c) (:7619): the terminal 'a' of a numerical multiplicative
+* 'Elision of vowels',: the terminal 'a' of a numerical multiplicative
   prefix is elided before a suffix beginning with 'a' or 'o' ('benzenehexol').
-* 'Hydrocarbons' (:7984): the chain stem is a numerical term plus 'ane' (tricosane (PIN),
+* 'Hydrocarbons': the chain stem is a numerical term plus 'ane' (tricosane (PIN),
   heptacontane (PIN)).
 
 PIN track: the four rows the PIN path names (``PIN_CASES``) carry the same chain, 'ene'/'yne' and
@@ -123,10 +123,10 @@ def test_the_old_entry_points_agree_with_the_one_function():
         assert simple_multiplier_word(n) == multiplying_prefix(n)
         assert get_multiplier(n) == multiplying_prefix(n)
         assert get_multiplier(n, True) == multiplying_prefix(n, "complex")
-        # (a): a substituted prefix takes the derived ('kis') multiplier, a simple one 'di'...
+        # a substituted prefix takes the derived ('kis') multiplier, a simple one 'di'...
         assert get_multiplier_prefix(n, "chloromethyl") == multiplying_prefix(n, "complex")
         assert get_multiplier_prefix(n, "methyl") == multiplying_prefix(n)
-        # (b): only 'dithioic acid' and its kind take the derived multiplier
+        # only 'dithioic acid' and its kind take the derived multiplier
         assert get_suffix_multiplier_prefix(n, "dithioic acid") == multiplying_prefix(n, "complex")
         assert get_suffix_multiplier_prefix(n, "ol") == multiplying_prefix(n)
     assert get_multiplier(1) == "" and simple_multiplier_word(1) is None
@@ -138,7 +138,7 @@ def test_the_old_entry_points_agree_with_the_one_function():
 # ---------------------------------------------------------------------------------------------
 
 def test_hydrocarbon_endings_take_the_multiplier_word():
-    """ (:16497): 'a' + locants + multiplier + 'ene'/'yne', the multiplier's 'a' kept."""
+    """(): 'a' + locants + multiplier + 'ene'/'yne', the multiplier's 'a' kept."""
     from orthonym.assembly.composition_primitives import _build_hydrocarbon_name
     assert (_build_hydrocarbon_name("hexahexacont", [], list(range(1, 66, 2)))
             == f"hexahexaconta-{_locants(1, 66, 2)}-tritriacontayne")
@@ -149,7 +149,7 @@ def test_hydrocarbon_endings_take_the_multiplier_word():
 
 
 def test_skeletal_replacement_prefixes_take_the_multiplier_word():
-    """ (:23348) skeletal replacement ('a') names: '3,6,9,12-tetraoxatetradecane', and past
+    """() skeletal replacement ('a') names: '3,6,9,12-tetraoxatetradecane', and past
     20 the term is composed."""
     from orthonym.rules.skeletal_replacement import _build_replacement_name
     oxa = [(3 * k, "O") for k in range(1, 22)]                      # 21 O at 3,6,...,63
@@ -239,8 +239,8 @@ def test_synthetic_long_chain_has_a_word_multiplier_and_reads_back(what, smiles)
     name = assert_full_rt(res.get("name"), smiles, what=f"{what}: ")
     assert not re.search(DIGIT_MULTIPLIER, name), name
     if what.startswith("polyether"):
-        # "Skeletal replacement ('a') nomenclature in acyclic chains" (:23346),
-        # (:23348): "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative
+        # "Skeletal replacement ('a') nomenclature in acyclic chains"
+        #: "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative
         # names must be used to generate preferred IUPAC names for acyclic structures when four or more
         # heterounits are present in a unbranched chain containing at least one carbon atom and when
         # none of the heteroatoms constitute all or part of the principal characteristic group of the
@@ -291,14 +291,14 @@ def _pairs(*args):
 
 # Names OPSIN 2.9.0 cannot read (no count word from 51 up) that ship because the reconstructor reads their
 # structure from the name text. Each is built here from the rules, not copied from the engine: count words
-# (:2794; 'heptaheptaconta' 77, 'tetrapentaconta' 54, 'nonapentaconta' 59), chain stems
-# (:7984, a numerical term followed by 'ane'), 'a' kept before 'ene' (:16497).
+# ('heptaheptaconta' 77, 'tetrapentaconta' 54, 'nonapentaconta' 59), chain stems
+# (a numerical term followed by 'ane'), 'a' kept before 'ene'.
 RECONSTRUCTED = {
     # 80 C chain from the CH2= end, 77 cumulated double bonds; C78 carries the second propan-2-yl
     "123257338": f"79-methyl-78-(propan-2-yl)octaconta-{_locants(1, 78)}-heptaheptacontaene",
     # 42 C, iodine at 15 and 28, fluorine on every other hydrogen position: 3 + 2*12 + 2*12 + 3 = 54
     # 'fluoro' before 'iodo': (the Blue Book) leaves every multiplying prefix out of the order, as
-    # in '...-pentacosafluoro-7-(...hexafluoro...)dodecane (PIN)' (:25799)
+    # in '...-pentacosafluoro-7-(...hexafluoro...)dodecane (PIN)'
     "165366016": f"1,1,1,{_pairs(2, 14)},{_pairs(30, 42)},42,42,42-tetrapentacontafluoro-15,28-diiododotetracontane",
     # 29 C, one hydrogen left on C29: 3 + 2*28 = 59 fluorine
     "17970089": f"1,1,1,{_pairs(2, 30)}-nonapentacontafluorononacosane",
@@ -330,8 +330,8 @@ def test_default_tier_never_claims_a_pin_without_a_citation(cid, smiles):
 
 
 # PIN track. Each name is built here from the rules, not copied from the engine: chain stem
-# (:7984, 'a numerical term (see Table 1.4) followed by the ending ane'), multiplier
-# (:2811), 'a' + locants + multiplier + 'yne'/'ene' with no elision (:16497), the (PIN)
+# ('a numerical term (see Table 1.4) followed by the ending ane'), multiplier
+#, 'a' + locants + multiplier + 'yne'/'ene' with no elision, the (PIN)
 # spellings past 20 ':25799' pentacosafluoro and ':17098' tetracosahydro.
 PIN_CASES = [
     # 66 C stem 'hexa'+'hexaconta'; 33 triple bonds at 1,3,...,65: 'tri'+'triaconta' + 'yne'
@@ -350,7 +350,7 @@ PIN_CASES = [
 
 
 # Acyclic 'a'-chains with more than 20 oxygens. "Skeletal replacement ('a') nomenclature in
-# acyclic chains" (:23346), (:23348): "Skeletal replacement ('a') nomenclature rather than
+# acyclic chains",: "Skeletal replacement ('a') nomenclature rather than
 # substitutive or multiplicative names must be used to generate preferred IUPAC names for acyclic
 # structures when four or more heterounits are present in a unbranched chain containing at least one
 # carbon atom and when none of the heteroatoms constitute all or part of the principal characteristic
@@ -359,8 +359,8 @@ PIN_CASES = [
 # (PIN). Before the multiplier past 20 had a spelled word these names were not built and the default
 # tier gave the substitutive '1-methoxy-2-[2-(...' name (pin_verified), which that rule excludes. The
 # names are built here from the rule: the 'a' term 'docosa' (22) / 'tetracosa' (24) from
-# (:2811), oxygen at 2,5,...,3k-1 of the CH3-O-[CH2CH2-O]n chain, chain stem 'hexahexaconta' (66) and
-# 'triheptaconta' (73),:7984), suffix 'an-73-oic acid' as in ':25317'.
+#, oxygen at 2,5,...,3k-1 of the CH3-O-[CH2CH2-O]n chain, chain stem 'hexahexaconta' (66) and
+# 'triheptaconta' (73), suffix 'an-73-oic acid' as in ':25317'.
 GLYCOL_CASES = [
     ("22 O, 66-atom dimethyl ether", "CO" + "CCO" * 21 + "C",
      f"{_locants(2, 66, 3)}-docosaoxahexahexacontane"),

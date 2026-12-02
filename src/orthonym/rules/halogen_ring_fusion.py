@@ -1,26 +1,26 @@
 """A benzene ring fused to a heteromonocycle with a halogen ring atom in the lambda state.
 
 The benziodoxolones and their relatives: ``1-methoxy-1λ3,2-benziodoxol-3(1H)-one (PIN)``
- "Nomenclature based on halogen parent hydrides", the Blue Book, the example at
-:39674) and ``1H-1λ3-benziodole (PIN)`` (:39692). Before this module the fusion producers had no
+("Nomenclature based on halogen parent hydrides", the Blue Book, the example at
+) and ``1H-1λ3-benziodole (PIN)``. Before this module the fusion producers had no
 component for a ring halogen, so every such system went unnamed.
 
 The name is the one of a benzoheterocycle, "Heteromonocyclic components fused to a
-benzene ring" (:11813): "the locant(s) indicating the position(s) of the heteroatom(s) at the front
-of the name consisting of the fusion prefix 'benzo' followed by... a Hantzsch-Widman systematic
-name... The locants cited correspond to the full bicyclic structure. As in Hantzsch-Widman names,
+benzene ring": "the locant(s) indicating the position(s) of the heteroatom(s) at the front
+of the name consisting of the fusion prefix 'benzo' followed by ... a Hantzsch-Widman systematic
+name ... The locants cited correspond to the full bicyclic structure. As in Hantzsch-Widman names,
 locants are placed in the order corresponding to the order of citation of the heteroatoms in the
 heterocyclic component. The locant '1' is always assigned to the atom of the heterocyclic component
-next to a fusion atom... The letter 'o' of the 'benzo' prefix is elided when followed by a vowel.
+next to a fusion atom ... The letter 'o' of the 'benzo' prefix is elided when followed by a vowel.
 Indicated hydrogen is placed at the front of the name, when required."
 
 The lambda symbol of a fused system, "Fused ring systems with skeletal atoms with nonstandard
-bonding numbers" (:14531) and (:12452), "follows the locant of the atom with the
+bonding numbers" and, "follows the locant of the atom with the
 nonstandard bonding number in accordance with the numbering of the fused system". In a benzo name
 the locant of the halogen is one of the heteroatom locants at the front, so the symbol sits inside
-that list: ``1λ4,5-benzodithiepine (PIN)`` and ``3H-3λ3,2,4-benziodadioxepine (PIN)`` (:14549,
-:14557). The Hantzsch-Widman builder (``heterocycles.build_hw_name``) already writes that list for a
-monocycle (``1,3λ5-oxaphosphole``,; this module gives it the locants of the fusion
+that list: ``1λ4,5-benzodithiepine (PIN)`` and ``3H-3λ3,2,4-benziodadioxepine (PIN)`` (
+). The Hantzsch-Widman builder (``heterocycles.build_hw_name``) already writes that list for a
+monocycle (``1,3λ5-oxaphosphole``); this module gives it the locants of the fusion
 numbering and puts 'benzo' in front of its stem.
 
 Everything else is the rules the other fused producers share: the fusion numbering
@@ -167,7 +167,7 @@ def name_halogen_benzo_system(mol) -> Optional[str]:
 def halogen_benzo_candidates(mol, ring_atoms: Set[int]):
     """The parents of a benzene ring fused to a heteromonocycle with a halogen ring atom in the lambda
     state, in the shape ``partial_saturation._resolve_oxo_parent`` gives the catalogue's parents to
-    ``fused_forms.fused_system_form``: ``[(parent name, [(atom -> locant, None)], None),...]``, one per
+    ``fused_forms.fused_system_form``: ``[(parent name, [(atom -> locant, None)], None), ...]``, one per
     numbering of the system's symmetry (the locants are inside the name, so each numbering spells its own
     parent), or None when ``ring_atoms`` is not such a system, and none of the writers of a ring system
     as a substituent or a parent hydride has a name for it.
@@ -210,12 +210,12 @@ def halogen_benzo_candidates(mol, ring_atoms: Set[int]):
 
 def halogen_benzo_substituent_name(sub, attach_sub, allow_mancude: bool = False) -> Optional[str]:
     """``1H-1λ3-benziodol-1-yl`` for a detached benzene ring fused to a heteromonocycle with a halogen ring atom
-    in the lambda state, the free valence numbered per (2) (the Blue Book: the final 'e' of the
+    in the lambda state, the free valence numbered per (the Blue Book: the final 'e' of the
     parent is elided before 'yl' and the locant is cited; added hydrogen when the free valence is on
     the atom with no hydrogen, ``fused_forms``); ``None`` for every other ring system, whose name this function
     does not change. Offered by ``ring_substituents._polycyclic_substituent_name`` before the von Baeyer
-    polyene of the universal cage namer: a benzoheterocycle is named by fusion nomenclature,
-    :11813), never as a von Baeyer system, where the fusion name is built."""
+    polyene of the universal cage namer: a benzoheterocycle is named by fusion nomenclature (
+    ), never as a von Baeyer system, where the fusion name is built."""
     from .fused_forms import _halogen_benzo_parents, fused_system_form
     ring = set(range(sub.GetNumAtoms()))
     if _halogen_benzo_parents(sub, ring) is None:

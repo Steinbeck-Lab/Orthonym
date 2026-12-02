@@ -1,10 +1,10 @@
 """A mixture whose adduct name OPSIN reads only with its radical component cited last is named in that order
 (``rules/adduct_radical_last.py``), where the adduct naming used to refuse it.
 
- "Organic adducts" (the Blue Book): "Names are formed by citing the names of individual compounds"; the
+"Organic adducts" (the Blue Book): "Names are formed by citing the names of individual compounds"; the
 order of the components carries no structure. OPSIN reads a radical component ('boranuidyl', '-ylidene') only as the
 last component; with seven components '...—methanol—boranuidyl—magnesium(2+)' is not read, '...—magnesium(2+)—
-boranuidyl' is. An adduct name with a radical component is no PIN,:37556). Only where the OPSIN in use
+boranuidyl' is. An adduct name with a radical component is no PIN. Only where the OPSIN in use
 reads adducts with a radical component (``opsin_capabilities.radical_adduct_enabled``; OPSIN 2.9.0 reads none).
 """
 import pytest

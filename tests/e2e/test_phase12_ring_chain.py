@@ -5,8 +5,8 @@ These tests verify the complete naming workflow from SMILES input
 to IUPAC name output for compounds with both rings and functionalized chains.
 
 IUPAC Rules tested:
--: Parent selection (where is principal group?)
--: Ring substituent naming (phenyl, cyclohexyl, etc.)
+- Parent selection (where is principal group?)
+- Ring substituent naming (phenyl, cyclohexyl, etc.)
 
 RINGCHAIN-05: Retained names must be preserved (tested explicitly).
 """
@@ -102,7 +102,7 @@ class TestEdgeCases:
 
     def test_acetophenone_ring_is_parent(self):
         """Acetophenone: ketone directly on ring. Wave2 T1d: PIN is the
-        substitutive 1-phenylethan-1-one (acetophenone de-headlined,."""
+        substitutive 1-phenylethan-1-one (acetophenone de-headlined)."""
         result = name_compound('c1ccc(C(=O)C)cc1')
         assert result == '1-phenylethan-1-one', f'Got: {result}'
 

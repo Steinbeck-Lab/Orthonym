@@ -1,6 +1,6 @@
 """Choline-family acid-ester-anion zwitterions (a phase B1).
 
-Wires the cation-bearing-owner-substituent capability  into the
+Wires the cation-bearing-owner-substituent capability into the
 GUARD-4 zwitterion path (`charged_router._route_zwitterion`) so a cation +
 acid-ester anion zwitterion (a single P/S oxoacid mono-ester whose owner arm
 carries the quaternary cation, e.g. choline sulfate/phosphate) gets a real

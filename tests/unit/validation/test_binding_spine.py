@@ -696,7 +696,7 @@ def test_p4_a_suffix_after_a_saturation_ending_is_at_a_boundary():
 
 
 def test_p4_multiplier_with_its_vowel_elided_still_counts():
-    """(a): a multiplying prefix drops its terminal vowel before a
+    """a multiplying prefix drops its terminal vowel before a
     vowel-initial suffix -- 'butane-1,2,3,4-tetraol' is written '...-tetrol'.
 
     The elided form is the SAME morpheme, so it must serve both as boundary
@@ -786,7 +786,7 @@ def test_the_boundary_lexicons_are_directional_in_both_directions():
     """
     # A right-only morpheme ('e', an elision vowel) is not left evidence...
     assert not bs._left_ok("ethan-1-ol", 1, "than", frozenset({"than"}))
-    #...while on the right it must still hold, or 'phen|anthrene' and every
+    # ...while on the right it must still hold, or 'phen|anthrene' and every
     # '...an-1-ol' would be refused.
     assert bs._right_ok("phenanthrene", 4, "phen", frozenset({"phen"}))
     # And the mirror: a left-only morpheme ('cyclo' opens a ring name, it never

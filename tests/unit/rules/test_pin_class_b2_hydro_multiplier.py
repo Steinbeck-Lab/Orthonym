@@ -2,21 +2,21 @@
 
 The rule
 --------
- (the Blue Book): "Parentheses (round brackets) (see are used to enclose
+(the Blue Book): "Parentheses (round brackets) are used to enclose
 multiplied components that are: (a) simple substituent prefixes having locants"
 ('di(propan-2-yl)'); (b) "simple substituent prefixes modified by 'ene' and 'yne' endings and
-that have locants" ('di(prop-1-en-2-yl)',:7104). (:7104): "The numerical prefixes
+that have locants" ('di(prop-1-en-2-yl)').: "The numerical prefixes
 'bis', 'tris', 'tetrakis', etc. are used to indicate a multiplicity of: (a) compound or complex
 (i.e. substituted) prefixes". Hydro prefixes "are now classified as detachable prefixes but are
 not included in the category of alphabetized detachable prefixes which describe substitution"
-(the summary of changes, item 5,:1682), so the rule text does not settle the multiplier.
+(the summary of changes, item 5), so the rule text does not settle the multiplier.
 
 The Blue Book's one multiplied prefix that carries hydro prefixes takes 'bis':
-'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN) (Ge is senior to S)'
-Substituted parent hydrides,:38232). The book has no 'di(' before such a prefix (a search of
+'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN) (Ge is senior to S)' (
+Substituted parent hydrides). The book has no 'di(' before such a prefix (a search of
 the whole text for a basic multiplier followed by a hydro-prefixed component finds none).
-Indicated hydrogen alone keeps 'di': 'di(1H-imidazol-1-yl)methanethione (PIN)',
-:29544); 'di(naphthalen-2-yl)ethanedione (PIN)',:28380).
+Indicated hydrogen alone keeps 'di': 'di(1H-imidazol-1-yl)methanethione (PIN)' (
+); 'di(naphthalen-2-yl)ethanedione (PIN)'.
 
 At the batch-2 fix-a performance pass head the shared multiplier (``naming_utils.get_multiplier_prefix``)
 and the duplicate-prefix merger of the composer (``composer._merge_duplicate_prefixes``, a
@@ -38,11 +38,11 @@ pytestmark = pytest.mark.opsin_gate
 PIN_ROWS = [
     # the ketone parent of a C=O bridge between ring nitrogens (rules/multiplicative.py)
     ("O=C(N1CCc2ccccc21)N1CCc2ccccc21", "bis(2,3-dihydro-1H-indol-1-yl)methanone"),
-    # the prefix of:38232 on a ketone (the shared multiplier)
+    # the prefix of on a ketone (the shared multiplier)
     ("O=C(C1=CCCS1)C1=CCCS1", "bis(4,5-dihydrothiophen-2-yl)methanone"),
     ("OC(C1CCc2ccccc2C1)C1CCc2ccccc2C1", "bis(1,2,3,4-tetrahydronaphthalen-2-yl)methanol"),
     ("C[Si](C)(c1ccc2CCCc2c1)c1ccc2CCCc2c1",
-     "bis(2,3-dihydro-1H-inden-5-yl)di(methyl)silane"),                                 # as:38232
+     "bis(2,3-dihydro-1H-inden-5-yl)di(methyl)silane"),                                 # as
     ("CC(=O)N(c1ccc2CCCc2c1)c1ccc2CCCc2c1", "N,N-bis(2,3-dihydro-1H-inden-5-yl)acetamide"),
     ("c1cc(C2CCc3ccccc32)nc(C2CCc3ccccc32)c1", "2,6-bis(2,3-dihydro-1H-inden-1-yl)pyridine"),
     # the duplicate-prefix merger of the composer
@@ -54,20 +54,20 @@ PIN_ROWS = [
 # Unchanged: indicated hydrogen alone, an unsubstituted ring system, a saturated ring named
 # without hydro prefixes, a substituted prefix.
 CONTROL_ROWS = [
-    ("S=C(n1ccnc1)n1ccnc1", "di(1H-imidazol-1-yl)methanethione"),                        #:29544
-    ("O=C(c1ccc2ccccc2c1)C(=O)c1ccc2ccccc2c1", "di(naphthalen-2-yl)ethanedione"),        #:28380
+    ("S=C(n1ccnc1)n1ccnc1", "di(1H-imidazol-1-yl)methanethione"),                        #
+    ("O=C(c1ccc2ccccc2c1)C(=O)c1ccc2ccccc2c1", "di(naphthalen-2-yl)ethanedione"),        #
     ("O=C(N1CCCC1)N1CCCC1", "di(pyrrolidin-1-yl)methanone"),
     ("O=C(c1ccc(Cl)cc1)c1ccc(Cl)cc1", "bis(4-chlorophenyl)methanone"),
 ]
 
 HELPER_ROWS = [
     ("2,3-dihydro-1H-indol-1-yl", True, "bis"),
-    ("4,5-dihydrothiophen-2-yl", True, "bis"),                                          #:38232
+    ("4,5-dihydrothiophen-2-yl", True, "bis"),                                          #
     ("(2,3-dihydro-1H-inden-5-yl)", True, "bis"),
     ("1,2,3,4-tetrahydronaphthalen-1-yl", True, "bis"),
     ("4a,8a-dihydronaphthalen-2-yl", True, "bis"),
-    ("1H-imidazol-1-yl", False, "di"),                                                  #:29544
-    ("naphthalen-2-yl", False, "di"),                                                   #:28380
+    ("1H-imidazol-1-yl", False, "di"),                                                  #
+    ("naphthalen-2-yl", False, "di"),                                                   #
     ("2H-pyran-3(4H)-yl", False, "di"),
     ("propan-2-yl", False, "di"),
     ("2,3-dihydroxypropyl", False, "bis"),
@@ -101,7 +101,7 @@ def test_control(smiles, pin):
 
 # The multiplier of a hydro-prefixed prefix is 'bis' where the free valence is on the nitrogen of a hydro-azine too.
 # The nitrogen of quinoline and isoquinoline has no hydrogen to give, so the attachment is expressed by added hydrogen,
-# (the Blue Book), '1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one (PIN)' (:29376): 'bis(3,4-dihydroquinolin-
+# (the Blue Book), '1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one (PIN)': 'bis(3,4-dihydroquinolin-
 # 1(2H)-yl)methanone'. These two were below the PIN while the prefix was written with 'hydro' only
 # ('bis(1,2,3,4-tetrahydroquinolin-1-yl)methanone'); the prefix is built now (lane PINREST) and 'bis' is.
 @pytest.mark.parametrize("smiles,name", [

@@ -2,12 +2,12 @@
 ``hetero_fusion._senior``) and the side letters of a parent component, each on the Blue Book's
 own example.
 
- (the Blue Book) "If there is a choice for selecting the parent component, the
-following criteria are considered, in order, until a decision can be made": (a):12139, (b)
-:12163, (c):12234, (d):12260, (e):12282, (f):12298, (g):12317, (h):12392, (i):12407;
-the book's own reasons are cited row by row. (:11911) the side letters "beginning
+(the Blue Book) "If there is a choice for selecting the parent component, the
+following criteria are considered, in order, until a decision can be made": (a), (b)
+, (c), (d), (e), (f), (g), (h), (i);
+the book's own reasons are cited row by row. the side letters "beginning
 with a for the side numbered '1,2', b for '2,3'", on the parent's own numbering (acridine and
-carbazole keep their traditional numbering,:12493)."""
+carbazole keep their traditional numbering)."""
 import pytest
 from rdkit import Chem
 
@@ -47,11 +47,11 @@ def test_the_parent_component_is_the_senior_one(smiles, senior, why):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("C1=Cc2c(ccc3cc4ccccc4nc23)OC1", "pyrano[2,3-c]acridine"),   #:10818, acridine numbering
-    ("c1ccc2c(c1)[nH]c1cc3nccnc3cc12", "pyrazino[2,3-b]carbazole"),  #:12232, carbazole numbering
-    ("C1=Cc2cc3cccc-3cn2C1", "cyclopenta[f]indolizine"),           #:49192, fusion N numbered 4
+    ("C1=Cc2c(ccc3cc4ccccc4nc23)OC1", "pyrano[2,3-c]acridine"),   #, acridine numbering
+    ("c1ccc2c(c1)[nH]c1cc3nccnc3cc12", "pyrazino[2,3-b]carbazole"),  #, carbazole numbering
+    ("C1=Cc2cc3cccc-3cn2C1", "cyclopenta[f]indolizine"),           #, fusion N numbered 4
 ])
 def test_the_parent_sides_are_lettered_on_its_own_numbering(smiles, name):
-    # (:11911) "a for the side numbered '1,2', b for '2,3'", the periphery walked
-    # from locant 1, the traditional numberings of acridine and carbazole kept (:12493)
+    # "a for the side numbered '1,2', b for '2,3'", the periphery walked
+    # from locant 1, the traditional numberings of acridine and carbazole kept
     assert hetero_fusion.rule_name(_key(smiles)) == name

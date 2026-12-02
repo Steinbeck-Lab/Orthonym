@@ -2,7 +2,7 @@
 Organometallic complex detection + hapticity perception (a phase).
 
 This module provides RDKit-graph-based detection of metal-organometallic
-complexes per IUPAC 2013 Blue Book § + IUPAC Red Book § + Salzer
+complexes per IUPAC 2013 Blue Book §+ IUPAC Red Book § + Salzer
 1999 IUPAC Recommendations.
 
 All functions are PREDICATE-PURE per internal notes + a phase + a phase hard invariant:
@@ -14,7 +14,7 @@ All functions are PREDICATE-PURE per internal notes + a phase + a phase hard inv
 
 The integrity test ``test_side_effect_inventory_is_empty`` parametrized
 over ``list(StoutClass)`` at ``tests/unit/routing/test_dispatch_table.py``
-will auto-extend to ORGANOMETALLIC after Plan-02 ships and assert ````
+will auto-extend to ORGANOMETALLIC after Plan-02 ships and assert ``()``
 for the new entry.
 
 a phase (first scope-expansion phase per -07).
@@ -33,7 +33,7 @@ from ..data.metal_scope import (BONDED_NAMES, CARBANION_SALTS, CONNECT_ANION, DA
 from ..data.organometallics import TERMINAL_LIGAND_PREFIXES
 from .molcache import atoms_of, bonds_of  # audit 2026-09-03 (S2): per-call atom/bond tuples
 
-# Allowlist for is_metal_element per RESEARCH
+# Allowlist for is_metal_element() per RESEARCH
 # Groups 1-17 metals/semimetals. Hydrogen EXCLUDED (never metal).
 # Compiled from IUPAC periodic table (2023).
 METAL_ELEMENT_SYMBOLS: FrozenSet[str] = frozenset({
@@ -66,7 +66,7 @@ METAL_ELEMENT_SYMBOLS: FrozenSet[str] = frozenset({
 })
 
 
-# -04 : Group-14/13 metalloids that, when a ring member of a covalent
+# -04: Group-14/13 metalloids that, when a ring member of a covalent
 # heterocycle, are a Hantzsch-Widman ring parent (silolane/silole/borole/stannole),
 # NOT an organometallic complex. detect_metal_complex defers these to the
 # heterocycle path. Scope per the requirement: Si/Ge/Sn/Pb (Group 14) + B (Group 13).
@@ -76,11 +76,11 @@ _GROUP_14_13_RING_DEFER: FrozenSet[str] = frozenset({'Si', 'Ge', 'Sn', 'Pb', 'B'
 
 
 # metal classification for mixed-metal covalent compounds:
-# (1) metals of Groups 1 through 12 -> central-atom eligible;
-# (2) metals of Groups 13 through 16 -> cited as a substituent group.
+#   (1) metals of Groups 1 through 12  -> central-atom eligible;
+#   (2) metals of Groups 13 through 16 -> cited as a substituent group.
 # When exactly ONE class-1 metal and >=1 class-2 metalloid are present in a single
 # covalent component, the class-1 metal is the central atom and the class-2
-# metalloid sits inside a ligand: e.g. C6H5-Hg-C6H4-Sb(C6H5)2 ->
+# metalloid sits inside a ligand (e.g. C6H5-Hg-C6H4-Sb(C6H5)2 ->
 # [4-(diphenylstibanyl)phenyl](phenyl)mercury). _CLASS_2 = Groups 13-16 metals/
 # metalloids; _CLASS_1 = every other (Groups 1-12) metal in METAL_ELEMENT_SYMBOLS.
 _CLASS_2_METALLOIDS: FrozenSet[str] = frozenset({
@@ -94,10 +94,10 @@ _CLASS_1_METALS: FrozenSet[str] = METAL_ELEMENT_SYMBOLS - _CLASS_2_METALLOIDS
 
 def has_only_class_2_metals(mol: "Chem.Mol") -> bool:
     """True when the molecule has at least one metal atom and every one is of Groups 13 through 16
-    (class (2) of, the Blue Book): Si, Ge, Sn, Pb, B, As, Sb, Bi... (:39737)
+    (class (2) of the Blue Book): Si, Ge, Sn, Pb, B, As, Sb, Bi ...
     "Organometallic compounds involving the elements of Groups 13 through 16 are named
     substitutively by prefixing the appropriate substituent names to the name of a parent hydride",
-    so the seniority of classes, Table 4.1,:18158) decides the parent."""
+    so the seniority of classes (Table 4.1) decides the parent."""
     symbols = {a.GetSymbol() for a in atoms_of(mol) if is_metal_element(a.GetSymbol())}
     return bool(symbols) and symbols <= _CLASS_2_METALLOIDS
 
@@ -279,7 +279,7 @@ def detect_metal_complex(mol: "Chem.Mol") -> Optional[MetalComplex]:
             metal_idx = metal_atom_indices[0]
             central_indices = tuple(metal_atom_indices)
             walk_through = frozenset()
-        # -04 : a single ring-member Group-14/13 metalloid
+        # -04: a single ring-member Group-14/13 metalloid
         # (Si/Ge/Sn/Pb/B) in a covalent heterocycle is NOT an organometallic
         # complex — it is a Hantzsch-Widman ring parent (silolane / silole /
         # borole / stannole). Defer to the heterocycle path (CFR cascade-continue)
@@ -356,7 +356,7 @@ def _build_sigma_ligand_groups(mol: "Chem.Mol",
 
     A metal admitted to ``BONDED_NAMES`` (``data/metal_scope.py``) also takes a terminal atom joined
     by a double bond (the =O of ``O=[Zn]``) as a ligand of its own, and a metal that carries
-    hydrogens takes no ligand at all (``[ZnH2]``): the hydrogens are its ligands Compounds
+    hydrogens takes no ligand at all (``[ZnH2]``): the hydrogens are its ligands (Compounds
     with at least one metal-carbon single bond: "The presence of hydrogen attached to a metal atom
     must always be indicated by the prefix 'hydrido'"), and an organic group joined by one double or
     triple bond from a carbon or a nitrogen atom is a ligand too ('methylidene', 'phenylimino'). Every
@@ -413,7 +413,7 @@ def _build_sigma_ligand_groups(mol: "Chem.Mol",
         # single bonds; aromatic-ring atoms inside the ring are aromatic but
         # the M-C bond itself is single. A metal admitted to BONDED_NAMES also takes an organic group
         # joined by one double or triple bond from a carbon or a nitrogen atom (=CH2, =CH-C6H5, #C-CH3,
-        # =N-C6H5): its ligand name is the 'ylidene', 'ylidyne' or 'imino' prefix of
+        # =N-C6H5): its ligand name is the 'ylidene', 'ylidyne' or 'imino' prefix of (
         # Definitions of terms, "names for substituent groups as defined in Section can also be used
         # as ligand names"; ``rules.organometallics._multiply_bonded_ligand_name``).
         # A silicon or germanium atom joined by such a bond is the 'silylidene', 'germylidene' (or '-ylidyne')
@@ -735,7 +735,7 @@ def assembly_has_out_of_scope_metal(mol: "Chem.Mol") -> bool:
     Metalloids (Si/Ge/Sn/B/As/... -- excluded from ``_TRUE_METAL_SYMBOLS_FOR_VETO``)
     are IN scope and never trip this.
 
-    A salt or an adduct of a Group 1 or Group 2 cation with organic ions is IN scope
+    A salt or an adduct of a Group 1 or Group 2 cation with organic ions is IN scope (
     binary salt / adduct); those elements are the ones the table admits to
     ``ION_SALTS``.
     """
@@ -778,10 +778,10 @@ def holds_beta_diketonate_salt_of_group_3_12_metal(mol: "Chem.Mol") -> bool:
     """True iff ``mol`` holds a true metal of Groups 3-12 with no bond to another atom and an anion of the beta-diketonate
     kind ``O(-)-C=C-C=O`` (the acetylacetonate ligand of a chelate drawn ionic).
 
-     (the Blue Book) puts the compounds of the Group 3-12 metals with their ligands into coordination
-    nomenclature, and (:39735) notes no PIN for them; an enolate of this kind is the chelating ligand of the
+    (the Blue Book) puts the compounds of the Group 3-12 metals with their ligands into coordination
+    nomenclature, and notes no PIN for them; an enolate of this kind is the chelating ligand of the
     compound, drawn here as the salt it is written as. A salt of a metal of Group 1 or 2 keeps the label of a salt of a
-    hydroxy compound,:28178). Structure only; the name-dependent exclusions are the caller's. PURE."""
+    hydroxy compound. Structure only; the name-dependent exclusions are the caller's. PURE."""
     if mol is None:
         return False
     metals = [a for a in mol.GetAtoms() if a.GetSymbol() in GROUP_3_12_METAL_SYMBOLS]
@@ -793,15 +793,15 @@ def holds_beta_diketonate_salt_of_group_3_12_metal(mol: "Chem.Mol") -> bool:
 def holds_carbanion_salt_of_group_3_12_metal(mol: "Chem.Mol") -> bool:
     """True iff ``mol`` is, structurally, a salt of a carbanion with a metal cation of Groups 1-12 (the name keeps
     its history): it holds a true metal of Groups 1-12 ('lithium butan-1-ide', 'magnesium benzenide bromide';
-     (:40189) 'lithium methanide (compositional name...)'), has no bond from a true metal to carbon, and a fragment of
+    'lithium methanide (compositional name ...)'), has no bond from a true metal to carbon, and a fragment of
     negative net charge holds a carbon atom with formal charge -1 that has no positively charged
     neighbour and is not the carbon of a cyanide anion.
 
-     INTRODUCTION (the Blue Book): "Organometallic compounds are compounds having at
+    INTRODUCTION (the Blue Book): "Organometallic compounds are compounds having at
     least one bond between one metal atom and one carbon atom"; a salt of a carbanion has no such
-    bond (it is named by composition,,:40173: "it is a compositional name analogous to
+    bond (it is named by composition,: "it is a compositional name analogous to
     sodium chloride"), and the status of its name is that of the organometallic compounds of the
-    metal: (:39735) "neither preferred IUPAC names or preselected names... for
+    metal: "neither preferred IUPAC names or preselected names ... for
     organometallic compounds involving the transition elements (including the Group 3 elements)
     and Groups 1 and 2 elements, except for 'ocene' compounds, are noted". A carbon with a
     positively charged neighbour is an ylide or an isocyanide, and the carbon of a cyanide anion is
@@ -844,7 +844,7 @@ def single_bond_metal_heteroatom_sites(mol: "Chem.Mol") -> Optional[List[Tuple[i
     written) when
 
     * there is no such bond;
-    * a true metal is bonded to carbon INTRODUCTION, "Organometallic compounds are
+    * a true metal is bonded to carbon (INTRODUCTION, "Organometallic compounds are
       compounds having at least one bond between one metal atom and one carbon atom": the key of
       such a drawing is not the key of its ionic drawing), to another metal or a metalloid (a Group 1
       or 2 metal may bond to arsenic, antimony or tellurium: ``[Na][TeH]`` is ``sodium tellanide``);
@@ -954,7 +954,7 @@ def connect_anion_to_organometal_cation_sites(mol: "Chem.Mol") -> Optional[List[
     ``CONNECT_ANION`` (``data/metal_scope.py``) covers.
 
     The drawing is ``[Cl-].[Zn+]c1ccccc1``: one cation of a true metal that carries a bond to
-    carbon INTRODUCTION, "Organometallic compounds are compounds having at least one bond
+    carbon (INTRODUCTION, "Organometallic compounds are compounds having at least one bond
     between one metal atom and one carbon atom") and the free anion that neutralises it. Each site
     is the bond from the metal to the donor atom of such an anion. ``None`` (the drawing is left as
     it is written) unless
@@ -979,8 +979,8 @@ def connect_anion_to_organometal_cation_sites(mol: "Chem.Mol") -> Optional[List[
     """
     if mol is None:
         return None
-    # the true metals, and a Group 14 or 13 metal that the table admits to CONNECT_ANION (tin, lead, aluminium,...:
-    # the bonded drawing is a substituted stannane, plumbane or alumane,,
+    # the true metals, and a Group 14 or 13 metal that the table admits to CONNECT_ANION (tin, lead, aluminium, ...:
+    # the bonded drawing is a substituted stannane, plumbane or alumane)
     metals = [a for a in atoms_of(mol) if a.GetSymbol() in _TRUE_METAL_SYMBOLS_FOR_VETO
               or (a.GetSymbol() in ('Sn', 'Pb') + GROUP_13_HYDRIDE_METALS
                   and has_mechanism(a.GetSymbol(), CONNECT_ANION))]
@@ -1153,7 +1153,7 @@ def atom_and_charge_ledger_ok(before: "Chem.Mol", after: "Chem.Mol",
     gains one radical electron for each, and the metal's radical electrons are not compared (RDKit gives
     a bare metal atom the radical electrons of its default valence: ``[Li]`` 1, ``[Sn]`` 4).
     The metal of a site that ends as a bare ion is not compared on the radical electrons RDKit infers
-    for that bare ion (``[Fe+3]`` 1,:func:`_bare_ion_bookkeeping_radicals`).
+    for that bare ion (``[Fe+3]`` 1, :func:`_bare_ion_bookkeeping_radicals`).
     A bond listed twice, a bond that ``before`` does not have, or any RDKit error is False.
     PURE: read-only inspection of both molecules."""
     if before is None or after is None:
@@ -1220,13 +1220,13 @@ def has_covalent_metal_carbon_bond(mol: "Chem.Mol") -> bool:
     """W8-P9 Task 9.2: True iff a TRUE metal atom (see
     ``_TRUE_METAL_SYMBOLS_FOR_VETO``) shares a DIRECT bond with a carbon atom
     (same connected fragment) — the structural definition of a
-    organometallic compound (BB: "Organometallic compounds are
+    organometallic compound (BB "Organometallic compounds are
     compounds having at least one bond between one metal atom and one carbon
     atom"), scoped to metals that have NO legitimate alternate substitutive
     nomenclature system in this codebase.
 
     Deliberately excludes dot-separated ionic topologies (e.g. ferrocene
-    `[Fe+2].c1cc[cH-]c1.c1cc[cH-]c1`): RDKit ``GetBonds`` only enumerates
+    `[Fe+2].c1cc[cH-]c1.c1cc[cH-]c1`): RDKit ``GetBonds()`` only enumerates
     bonds that exist in the graph, so a metal cation and an anionic Cp ring
     in SEPARATE fragments (no bond between them) correctly return False here
     — those compounds legitimately cascade to SALT@100 (ionic complex, no
@@ -1235,7 +1235,7 @@ def has_covalent_metal_carbon_bond(mol: "Chem.Mol") -> bool:
     Also deliberately excludes Group 13-16 metalloids (Si/Ge/Sn/Pb/B/As/Sb/
     Bi/Ga/In/Tl/Te/Po) even though they ARE metals/semimetals per
     ``is_metal_element`` — those have a legitimate alternate substitutive
-    path / MONONUCLEAR_HYDRIDE / -04 heterocycle defer) that names
+    path (/ MONONUCLEAR_HYDRIDE / -04 heterocycle defer) that names
     the whole molecule via a DIFFERENT CFR class; flagging them here would
     false-positive-suppress correct names like 'trimethylarsane',
     'trimethylgallane', or '1-methyl-1H-silole'.
@@ -1363,11 +1363,11 @@ def detect_metallacycle(mol: "Chem.Mol") -> Optional["MetallacycleInfo"]:
 def enumerate_metal_ligand_groups(mol: "Chem.Mol") -> Tuple[LigandGroup, ...]:
     """For each metal atom in mol, partition coordinated atoms into ligand groups.
 
-    STUB BODY (Plan-02): returns  always. Plan-03 implements per
+    STUB BODY (Plan-02): returns () always. Plan-03 implements per
     RESEARCH lines 549-567.
 
     Algorithm (Plan-03 implementation):
-    1. Identify all metal atoms via is_metal_element(atom.GetSymbol).
+    1. Identify all metal atoms via is_metal_element(atom.GetSymbol()).
     2. For each metal: collect bond-distance-1 neighbors (ligand-shell).
     3. For each ligand-shell atom: BFS over non-metal bonds to find
        contiguous ligand component.

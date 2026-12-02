@@ -43,8 +43,8 @@ def test_senior_heteroatom_takes_locant_one_before_the_lowest_set(monkeypatch, s
 # --- the pseudoesters of one polyacid ---------------------------------------------------------------------------
 #
 # "Fully esterified acids derived from a single acid" (the Blue Book): "Fully esterified acids
-# derived from a single acid are systematically named by placing the name(s) of the hydroxylic component... in front
-# of the name of the acid component", 'dimethyl butanedioate (PIN)' (:31775). A pseudoester: the
+# derived from a single acid are systematically named by placing the name(s) of the hydroxylic component ... in front
+# of the name of the acid component", 'dimethyl butanedioate (PIN)'. A pseudoester (the
 # hydroxylic component an organyl of Group 13-15) is named as the ester: 'trimethylsilyl acetate'. The producer cut
 # ONE group (the first match of the perception, so the atom order decided which) and left the other as an
 # 'oxo[(...)oxy]methyl' prefix, which gave two names for one molecule; a bracket atom of a random SMILES (`[O]`)
@@ -80,7 +80,7 @@ def test_two_pseudoester_groups_of_different_organyls_are_cut_in_one_canonical_o
 
 @pytest.mark.opsin_gate
 def test_a_bracket_oxygen_of_a_pseudoester_takes_its_hydrogen_back_on_the_cut():
-    """ (:32049) "the pseudoester is named as a traditional ester": the spelling RDKit writes
+    """() "the pseudoester is named as a traditional ester": the spelling RDKit writes
     for a tin ester (`[O]`, `[CH2]`) names the ester as the plain one does, not as '1-oxo-1-[(...)oxy]ethane'."""
     namer = _tiered_namer("pin", "best-effort")
     for smiles in ("CC(=O)[O][Sn]([CH2]CCC)([CH2]CCC)[CH2]CCC", "CC(=O)O[Sn](CCCC)(CCCC)CCCC"):
@@ -89,7 +89,7 @@ def test_a_bracket_oxygen_of_a_pseudoester_takes_its_hydrogen_back_on_the_cut():
 
 # "Pseudoesters" (the Blue Book): the pseudoester R-CO-O-E "is named as a traditional ester, unless
 # other names must be selected in accordance with the seniority order of classes, in decreasing order: salts > acids >
-# anhydrides > esters"; the monobasic acids of P, As and (acyclic) B make anhydrides, (:35982, 'acetic
+# anhydrides > esters"; the monobasic acids of P, As and (acyclic) B make anhydrides, ('acetic
 # dimethylarsinic anhydride (PIN)'). A group of such an E is therefore no ester of a fully esterified acid, and the
 # polyacid keeps the name of one cut group, as before the polyacid name existed.
 _ANHYDRIDE_E_DIESTERS = [
@@ -125,7 +125,7 @@ def test_one_organyl_esterified_by_one_acid_has_one_name_in_every_spelling():
     identical functional class multiplicative nomenclature is used" ('ethane-1,2-diyl diacetate'); the one-cut name
     '(acetyloxy)dibutylstannyl acetate' is no name of that rule, so the ionic drawing, the bonded drawing and a bracket
     spelling of it have one name: the group of the hydride cited before the multiplied anion ('dibutylstannanediyl
-    diacetate', lane/l17 item 11; the book's 'dimethyl dibutylstannanediyl dibutanedioate',,:38202)."""
+    diacetate', lane/l17 item 11; the book's 'dimethyl dibutylstannanediyl dibutanedioate')."""
     namer = _tiered_namer("pin", "best-effort")
     names = {smi: namer.name_tiered(smi)["name"] for smi in (
         "CCCC[Sn+2]CCCC.CC(=O)[O-].CC(=O)[O-]", "CCCC[Sn](CCCC)(OC(C)=O)OC(C)=O",

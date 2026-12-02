@@ -1,5 +1,5 @@
 """The spelling reader models a substituent unit written on a bare chain stem with one double or triple bond and one
-free valence ('prop-2-en-1-yl', 'prop-1-en-2-yl', 'but-3-en-2-yl', 'pent-4-yn-1-yl'):, the substituent groups
+free valence ('prop-2-en-1-yl', 'prop-1-en-2-yl', 'but-3-en-2-yl', 'pent-4-yn-1-yl'): the substituent groups
 of unsaturated acyclic hydrocarbons, 'but-3-en-2-yl (preferred prefix)' (the Blue Book). The stem carries no
 euphonic 'a' there, because the first ending begins with a vowel.
 

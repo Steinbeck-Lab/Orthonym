@@ -1,8 +1,8 @@
 """Two identical fused ring systems, one aromatic and one with indicated hydrogen, form one ring assembly.
 
- (the Blue Book): "The maximum number of noncumulative double bonds is then added taking into account
+(the Blue Book): "The maximum number of noncumulative double bonds is then added taking into account
 the junction positions. Any remaining saturated ring positions are designated as indicated hydrogen, placed together
-with the appropriate locant(s) at the front of the name of the assembly"; '2'H-1,4'a-binaphthalene (PIN)' (:15630).
+with the appropriate locant(s) at the front of the name of the assembly"; '2'H-1,4'a-binaphthalene (PIN)'.
 """
 import pytest
 

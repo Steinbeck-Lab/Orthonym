@@ -82,10 +82,10 @@ def test_no_spurious_bare_amino_prefix(namer, smiles):
         ("NCC(=O)N", "2-aminoacetamide"),      # glycinamide: real -NH2
         ("CC(=O)N", "acetamide"),
         ("CCC(=O)N", "propanamide"),
-        # 'acetamide' is a retained PIN that can be substituted,
+        # 'acetamide' is a retained PIN that can be substituted (
         # the Blue Book, "Only the following four retained names are
-        # preferred IUPAC names and can be substituted", 'acetamide (PIN)':32693),
-        # and it keeps the '2-' locant,:7304, "Locants are required
+        # preferred IUPAC names and can be substituted", 'acetamide (PIN)'),
+        # and it keeps the '2-' locant ("Locants are required
         # for related compounds where additional substitutable positions are
         # available, for example acetamide")
         ("OCC(=O)N", "2-hydroxyacetamide"),

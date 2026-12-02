@@ -1,21 +1,21 @@
 """PIN class program, topic HX: hydroximic and thiohydroximic acids with a substituted acyl group.
 
- "Substitutive nomenclature, suffix mode" (the Blue Book-30096): "Acids in which the
+"Substitutive nomenclature, suffix mode" (the Blue Book): "Acids in which the
 carbonyl oxygen atom of a carboxylic acid group has been replaced by =N-OH are named as *N*-hydroxy
 derivatives of imidic acids named as described in. This method is used to generate preferred
 IUPAC names." The N-hydroxy is a prefix like any other, so it is cited with the acyl group's own
-prefixes in one alphanumerical series "ALPHANUMERICAL ORDER", the Blue Book,:3440;
-'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)',:32879, puts the italic N and the numbers in one list),
-its italic locant is essential "Citation of locants",:2869) so no licence withholds a
-locant beside it, and one that the acyl group also carries is one multiplied prefix (b),:7067).
+prefixes in one alphanumerical series ("ALPHANUMERICAL ORDER", the Blue Book;
+'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)', puts the italic N and the numbers in one list),
+its italic locant is essential ("Citation of locants") so no licence withholds a
+locant beside it, and one that the acyl group also carries is one multiplied prefix.
 The chalcogen analogues are named the same way on the imidothioic, imidoselenoic and imidotelluroic acids
-,:30208: 'N-hydroxycyclohexanecarboximidoselenoic acid (PIN)',:30273).
+(: 'N-hydroxycyclohexanecarboximidoselenoic acid (PIN)').
 
 The engine used to build only a bare acyl group (an unbranched chain or one bare ring): it put 'N-hydroxy'
 in front of the name of the imidic acid, which is right only when that name has no prefix of its own. The
 substituted group got the spelling 'N-hydroxy2-methylpropanimidic acid' at the best-effort tier, nothing at
 the default tier, or (for the thio, seleno and telluro acids) the name of a thiol, which is not the PIN
-(the acid outranks the thiol, Table 4.3,:18537).
+(the acid outranks the thiol, Table 4.3).
 
 A row is the Blue Book's own where the comment quotes its line; the others are what the rules above give
 for a compound the book does not print, and each is read back by OPSIN (``assert_pin_at_both_tiers``)
@@ -42,17 +42,17 @@ pytestmark = pytest.mark.opsin_gate
 
 # the Blue Book's own (PIN) rows
 BB_ROWS = [
-    ("ON=C(C)O", "N-hydroxyethanimidic acid"),                                #:30106
-    ("ON=C(O)c1ccccc1", "N-hydroxybenzenecarboximidic acid"),                 #:30108
-    ("ON=C(O)CCC", "N-hydroxybutanimidic acid"),                              #:30110
-    ("ON=C(O)CC", "N-hydroxypropanimidic acid"),                              #:17576
-    ("ON=C([SeH])C1CCCCC1", "N-hydroxycyclohexanecarboximidoselenoic acid"),  #:30273
-    # (1),:30131: the group demoted by a senior one on a ring is a compound prefix
-    ("OC(=O)c1ccc(C(O)=NO)cc1", "4-(C,N-dihydroxycarbonimidoyl)benzoic acid"),  #:30138
+    ("ON=C(C)O", "N-hydroxyethanimidic acid"),                                #
+    ("ON=C(O)c1ccccc1", "N-hydroxybenzenecarboximidic acid"),                 #
+    ("ON=C(O)CCC", "N-hydroxybutanimidic acid"),                              #
+    ("ON=C(O)CC", "N-hydroxypropanimidic acid"),                              #
+    ("ON=C([SeH])C1CCCCC1", "N-hydroxycyclohexanecarboximidoselenoic acid"),  #
+    #: the group demoted by a senior one on a ring is a compound prefix
+    ("OC(=O)c1ccc(C(O)=NO)cc1", "4-(C,N-dihydroxycarbonimidoyl)benzoic acid"),  #
     ("ON=C(O)C1CCCC1C(=O)O",
-     "2-(C,N-dihydroxycarbonimidoyl)cyclopentane-1-carboxylic acid"),         #:30134
-    # (2),:30132: at the end of a chain it is 'hydroxy' and 'hydroxyimino'
-    ("ON=C(O)CCCC(=O)O", "5-hydroxy-5-(hydroxyimino)pentanoic acid"),         #:30140
+     "2-(C,N-dihydroxycarbonimidoyl)cyclopentane-1-carboxylic acid"),         #
+    # (2),: at the end of a chain it is 'hydroxy' and 'hydroxyimino'
+    ("ON=C(O)CCCC(=O)O", "5-hydroxy-5-(hydroxyimino)pentanoic acid"),         #
 ]
 
 # the rules above composed for a compound the book does not print
@@ -78,7 +78,7 @@ CHAIN_ROWS = [
     ("ON=C(S)C(O)C", "N,2-dihydroxypropanimidothioic acid"),
     ("ON=C(O)CC(O)CO", "N,3,4-trihydroxybutanimidic acid"),
     # the N locant is essential, so the locants beside it are all cited, whatever the
-    # hydrogens left on the chain would license without it,
+    # hydrogens left on the chain would license without it
     ("ON=C(O)C(F)(F)C(F)(F)F", "2,2,3,3,3-pentafluoro-N-hydroxypropanimidic acid"),
     ("ON=C(S)CS", "N-hydroxy-2-sulfanylethanimidothioic acid"),
     ("ON=C(S)CSC", "N-hydroxy-2-(methylsulfanyl)ethanimidothioic acid"),
@@ -89,7 +89,7 @@ CHAIN_ROWS = [
 ]
 
 STEREO_ROWS = [
-    # the descriptor opens the name,:44639); C=N: the OH on N against the OH or SH on C
+    # the descriptor opens the name; C=N: the OH on N against the OH or SH on C
     ("O/N=C(/S)Cc1c[nH]c2ccccc12", "(1E)-N-hydroxy-2-(1H-indol-3-yl)ethanimidothioic acid"),
     ("O/N=C(\\O)Cc1c[nH]c2ccccc12", "(1Z)-N-hydroxy-2-(1H-indol-3-yl)ethanimidic acid"),
     ("C/C(O)=N/O", "(1Z)-N-hydroxyethanimidic acid"),
@@ -117,7 +117,7 @@ RING_ROWS = [
     ("Nc1ccc(C(O)=NO)cc1", "4-amino-N-hydroxybenzene-1-carboximidic acid"),
     ("ON=C([SeH])c1ccccc1", "N-hydroxybenzenecarboximidoselenoic acid"),
     ("ON=C([TeH])c1ccccc1", "N-hydroxybenzenecarboximidotelluroic acid"),
-    # the N-hydroxy imidic acid is senior to the sulfonic acid class 7a,:18172: each acid is
+    # the N-hydroxy imidic acid is senior to the sulfonic acid (class 7a,: each acid is
     # 'followed in turn by the corresponding peroxy, imidic, and hydrazonic acids', then the next acid)
     ("ON=C(O)c1ccc(S(=O)(=O)O)cc1", "N-hydroxy-4-sulfobenzene-1-carboximidic acid"),
 ]
@@ -129,14 +129,14 @@ def test_blue_book_hydroximic_acid_pin(smiles, pin):
 
 
 # the neighbouring N-hydroxy classes, which this change does not touch: the hydroxamic acids are named as
-# N-hydroxy amides,:30144), the hydroximic acids of the sulfonic and sulfinic acids as
-# N-hydroxy sulfonimidic acids,:31230)
+# N-hydroxy amides, the hydroximic acids of the sulfonic and sulfinic acids as
+# N-hydroxy sulfonimidic acids
 BB_CONTROL_ROWS = [
-    ("ONC(C)=O", "N-hydroxyacetamide"),                                       #:30148
-    ("ONC(CC)=O", "N-hydroxypropanamide"),                                    #:32825
-    ("ONC(=O)C1CCCCC1", "N-hydroxycyclohexanecarboxamide"),                   #:30150
-    ("CS(=O)(=O)NO", "N-hydroxymethanesulfonamide"),                          #:38338
-    ("CS(=O)(=NO)O", "N-hydroxymethanesulfonimidic acid"),                    #:31234
+    ("ONC(C)=O", "N-hydroxyacetamide"),                                       #
+    ("ONC(CC)=O", "N-hydroxypropanamide"),                                    #
+    ("ONC(=O)C1CCCCC1", "N-hydroxycyclohexanecarboxamide"),                   #
+    ("CS(=O)(=O)NO", "N-hydroxymethanesulfonamide"),                          #
+    ("CS(=O)(=NO)O", "N-hydroxymethanesulfonimidic acid"),                    #
 ]
 
 
@@ -181,19 +181,19 @@ def test_the_isomeric_read_back_sees_the_configuration_the_key_does_not():
 
 
 # A ring parent has no locant of its own for the carbon of the suffix, so the configuration of the C=N is the
-# descriptor at the front of the name. "NAMING OF STEREOISOMERS" (the Blue Book, the paragraph at:44643):
+# descriptor at the front of the name. "NAMING OF STEREOISOMERS" (the Blue Book, the paragraph at):
 # "In preferred IUPAC names, stereodescriptors are placed immediately at the front of the part of the name to which
-# they relate. They are placed at the front of the complete name when related to the parent structure... When they
+# they relate. They are placed at the front of the complete name when related to the parent structure ... When they
 # relate to substituent groups, they are cited at the front of the corresponding prefix. They are preceded by a
-# numerical or letter locant... when such locants are present". "Stereogenic units" (:44718): "In preferred
+# numerical or letter locant ... when such locants are present". "Stereogenic units": "In preferred
 # IUPAC names, all stereogenic units must be specified, unless an omission is allowed according to ", which
-# "Omission of stereodescriptors" (:44637) allows for the fixed double bonds of three- to seven-membered rings, not for
+# "Omission of stereodescriptors" allows for the fixed double bonds of three- to seven-membered rings, not for
 # a C=N outside the ring. The book prints the pattern for a methanimine, '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)
-# methanimine (PIN)' (:47666), and for a group of a ring parent, '1-[(Z)-ethylidene]-3-[(E)-ethylidene]cyclopentane'
-# (:48292). It prints no imidic acid of a ring parent with a configured C=N (ASSUMED by analogy: the descriptor is cited
+# methanimine (PIN)', and for a group of a ring parent, '1-[(Z)-ethylidene]-3-[(E)-ethylidene]cyclopentane'
+#. It prints no imidic acid of a ring parent with a configured C=N (ASSUMED by analogy: the descriptor is cited
 # as for these two). Where the numbering leaves a choice between two prefixes of one name (the 3,5 rows) Z takes the
-# lower locant: "NUMBERING" (j) (:3346), "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r
-#... that are preferred to E, S, P, and s". The C=N is read as the OH of N against the group of C: CIP puts the
+# lower locant: "NUMBERING" (j), "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r
+# ... that are preferred to E, S, P, and s". The C=N is read as the OH of N against the group of C: CIP puts the
 # chalcogen of C above the ring carbon.
 RING_STEREO_ROWS = [
     ("O/N=C(\\O)c1ccccc1", "(Z)-N-hydroxybenzenecarboximidic acid"),
@@ -205,14 +205,14 @@ RING_STEREO_ROWS = [
     ("O/N=C(/O)c1ccc(C)cc1", "(E)-N-hydroxy-4-methylbenzene-1-carboximidic acid"),
     ("O/N=C(\\S)C1CCC(C)CC1", "(Z)-N-hydroxy-4-methylcyclohexane-1-carboximidothioic acid"),
     ("O/N=C(/O)c1ccc(cc1)[C@H](C)Cl", "(E)-4-[(1S)-1-chloroethyl]-N-hydroxybenzene-1-carboximidic acid"),
-    # the group demoted by a senior one (1),:30131): the descriptor is that of the prefix
+    # the group demoted by a senior one: the descriptor is that of the prefix
     ("O/N=C(/O)c1ccc(C(=O)O)cc1", "4-[(E)-C,N-dihydroxycarbonimidoyl]benzoic acid"),
     ("O/N=C(\\O)c1ccc(C(=O)O)cc1", "4-[(Z)-C,N-dihydroxycarbonimidoyl]benzoic acid"),
     ("O/N=C(/O)c1ccc(C(=O)O)cc1C", "4-[(E)-C,N-dihydroxycarbonimidoyl]-3-methylbenzoic acid"),
     ("O/N=C(\\O)C1CCC(C(=O)O)CC1", "4-[(Z)-C,N-dihydroxycarbonimidoyl]cyclohexane-1-carboxylic acid"),
     # two groups: each prefix carries its own descriptor; two of one configuration are one multiplied prefix
-    # (b),:7067), two of different configurations are two prefixes, cited in alphanumerical order
-    # with the descriptors ignored for it,:3436), the lower locant first
+    #, two of different configurations are two prefixes, cited in alphanumerical order
+    # with the descriptors ignored for it, the lower locant first
     ("OC(=O)c1cc(/C(O)=N/O)ccc1/C(O)=N\\O",
      "2-[(E)-C,N-dihydroxycarbonimidoyl]-5-[(Z)-C,N-dihydroxycarbonimidoyl]benzoic acid"),
     ("OC(=O)c1cc(/C(O)=N/O)ccc1/C(O)=N/O", "2,5-bis[(Z)-C,N-dihydroxycarbonimidoyl]benzoic acid"),
@@ -270,7 +270,7 @@ def test_ring_hydroximic_acid_pin(smiles, pin):
 
 def test_the_indole_row_is_the_pin_not_a_thiol():
     """The row the milestone census shipped as '(1E)-1-(hydroxyimino)-2-(1H-indol-3-yl)ethane-1-thiol': the
-    acid outranks the thiol class 7a before 18,:18162,:18190)."""
+    acid outranks the thiol (class 7a before 18)."""
     smiles = "O/N=C(/S)Cc1c[nH]c2ccccc12"
     for res in (name_default(smiles), name_breadth(smiles)):
         assert res["name"] == "(1E)-N-hydroxy-2-(1H-indol-3-yl)ethanimidothioic acid", res
@@ -280,8 +280,8 @@ def test_the_indole_row_is_the_pin_not_a_thiol():
 # The boundary: what is not built keeps a name that reads back and is not labelled a PIN, or none at the
 # default tier. None of these may be a name that omits or relocates a group.
 BOUNDARY_ROWS = [
-    # two hydroximic groups: their N locants carry the parent's numbers (:30112,:30125)
-    "ON=C(O)CCC(O)=NO",                 # 'N1,N4-dihydroxybutanediimidic acid (PIN)',:30112
+    # two hydroximic groups: their N locants carry the parent's numbers
+    "ON=C(O)CCC(O)=NO",                 # 'N1,N4-dihydroxybutanediimidic acid (PIN)'
     "ON=C(O)CCCC(O)=NO",
     "ON=C(S)CCCC(S)=NO",
     "ON=C(O)c1ccc(C(O)=NO)cc1",
@@ -290,7 +290,7 @@ BOUNDARY_ROWS = [
     # the S, Se and Te analogues have no prefix form in the book: nothing to cite them demoted
     "OC(=O)c1ccc(C(S)=NO)cc1",
     # the ring is not benzene or a saturated carbocycle: 'N2-hydroxy-1H-pyrrole-2-carboximidic acid (PIN)'
-    # (:30121) numbers the N with its ring position, which is not built
+    # numbers the N with its ring position, which is not built
     "ON=C(O)c1ccc[nH]1",
     "ON=C(O)c1cccnc1",
     "ON=C(S)c1ccc2ccccc2c1",
@@ -305,7 +305,7 @@ def test_unbuilt_hydroximic_acid_is_not_labelled_a_pin(smiles):
 def test_no_spelling_defect_over_the_panel():
     """Over every row above and the boundary: a name is the structure (OPSIN, full InChIKey) and cites
     'N-hydroxy' as a prefix, with its hyphen ('N-hydroxy2-methyl' is not a name; the order of the prefixes,
-    ,:3440, is pinned by the rows themselves)."""
+    , is pinned by the rows themselves)."""
     rows = [s for s, _ in BB_ROWS + CHAIN_ROWS + STEREO_ROWS + RING_ROWS] + BOUNDARY_ROWS
     for smiles in rows:
         for res in (name_default(smiles), name_breadth(smiles)):
@@ -323,7 +323,7 @@ def test_no_spelling_defect_over_the_panel():
     ("ON=C(C)[TeH]", "imidotelluroic_acid"),
 ])
 def test_a_hydroximic_acid_is_written_with_the_suffix_of_its_imidic_acid(smiles, group):
-    """ (:30096): the N-hydroxy derivative of the imidic acid of the same acid chalcogen."""
+    """(): the N-hydroxy derivative of the imidic acid of the same acid chalcogen."""
     from orthonym.perception.functional_groups import detect_functional_groups
     mol = Chem.MolFromSmiles(smiles)
     matches = detect_functional_groups(mol)["hydroximic_acid"]
@@ -334,10 +334,10 @@ def test_a_hydroximic_acid_is_written_with_the_suffix_of_its_imidic_acid(smiles,
 # The rank of the group. class 7a (the Blue Book): the acids "each followed in turn by the
 # corresponding peroxy, imidic, and hydrazonic acids. Chalcogen analogues follow each of the corresponding oxygen
 # acids": the N-hydroxy derivative of an imidic acid has its rank, so it is senior to the hydrazonic acids and to
-# the imidothioic acids, and of one rank with the plain imidic acid. (:30129): the prefixes are for
-# "another group... that has seniority for citation as principal group": a plain imidic acid is none, so two
+# the imidothioic acids, and of one rank with the plain imidic acid.: the prefixes are for
+# "another group ... that has seniority for citation as principal group": a plain imidic acid is none, so two
 # imidic acids are a dicarboximidic acid with an N-hydroxy on one ('N1,N'4-dihydroxybenzene-1,4-dicarboximidic
-# acid (PIN)',:30125), which is not built. Before: the group ranked BELOW the hydrazonic acids and was demoted
+# acid (PIN)'), which is not built. Before: the group ranked BELOW the hydrazonic acids and was demoted
 # to 'C,N-dihydroxycarbonimidoyl' or to 'hydroxy' and 'hydroxyimino' under any acid, one of its own rank included.
 RANK_PIN_ROWS = [
     ("ON=C(O)CCC(=NN)O", "4-hydrazinylidene-N,4-dihydroxybutanimidic acid"),
@@ -405,11 +405,11 @@ def test_a_hydroximic_acid_is_junior_only_to_a_senior_group():
     ("CC(O)=NO", "(1E)-N-hydroxyethanimidic acid", "mismatch"),         # states what the input leaves open
     # CHANGED ok -> mismatch. Source: "Stereogenic units" (the Blue Book): "In preferred IUPAC
     # names, all stereogenic units must be specified, unless an omission is allowed according to ", whose
-    # omissions (:44637) are the fixed double bonds of three- to seven-membered rings; a C=N outside a ring is none.
+    # omissions are the fixed double bonds of three- to seven-membered rings; a C=N outside a ring is none.
     # Independent check: OPSIN's isomeric reading of the name differs from the input
     # (``test_a_name_without_the_descriptor_does_not_read_back_to_a_configured_input``); mutation: the old verdict
     # returned 'ok' for this row and for the swap rows below. Would make it wrong: a Blue Book licence to omit the
-    # configuration of a hydroximic C=N (none found: prints only '(Z)-N-hydroxy...methanimine',:47666).
+    # configuration of a hydroximic C=N (none found: prints only '(Z)-N-hydroxy...methanimine').
     ("C/C(O)=N/O", "N-hydroxyethanimidic acid", "mismatch"),
     ("CC(O)=NO", "N-hydroxyethanimidic acid", "ok"),
     ("O/N=C(/S)CCc1ccccc1", "(1E)-N-hydroxy-3-phenylpropanimidothioic acid", "ok"),
@@ -420,7 +420,7 @@ def test_the_cn_configuration_verdict_reads_the_descriptor_back(smiles, name, ve
     assert cn_configuration_verdict(smiles, _independent_parse(name, smiles)) == verdict
 
 
-# The verdict compares bond by bond. A configured C=N of the input "Stereogenic units", the Blue Book:
+# The verdict compares bond by bond. A configured C=N of the input ("Stereogenic units", the Blue Book:
 # "all stereogenic units must be specified") that the reading of the name does not configure is a name for another
 # molecule, as is a swap of two groups' configurations (a comparison of the sorted lists passes it).
 @pytest.mark.parametrize("smiles,reading,verdict", [
@@ -478,7 +478,7 @@ def test_a_name_that_states_no_configuration_of_a_configured_cn_does_not_ship(sm
 
 # "General methodology" (c) (the Blue Book): "any component which is substituted automatically requires
 # use of the multiplicative forms 'bis', 'tris', etc."; "Numerical terms for compound or complex features"
-# (:2826): "Multiplicative prefixes for compound or complex entities, such as substituted substituents... 'bis' and
+#: "Multiplicative prefixes for compound or complex entities, such as substituted substituents ... 'bis' and
 # 'tris' correspond to 'di' and 'tri'". 'C,N-dihydroxycarbonimidoyl' is a substituted substituent prefix, so it is
 # multiplied by 'bis', not 'di'.
 @pytest.mark.parametrize("smiles,pin", [
@@ -493,7 +493,7 @@ def test_a_multiplied_carbonimidoyl_prefix_is_bis(smiles, pin):
 
 
 # one rank, three groups: the two plain imidic acids are the principal groups and the N-hydroxy is theirs ('N1,N'4-
-# dihydroxybenzene-1,4-dicarboximidic acid (PIN)',:30125), not a 'C,N-dihydroxycarbonimidoyl' prefix of a
+# dihydroxybenzene-1,4-dicarboximidic acid (PIN)'), not a 'C,N-dihydroxycarbonimidoyl' prefix of a
 # dicarboximidic acid: not built, so no PIN label
 @pytest.mark.parametrize("smiles", [
     "ON=C(O)c1cc(C(=N)O)cc(C(=N)O)c1",
@@ -516,8 +516,8 @@ def test_a_declined_row_keeps_a_systematic_best_effort_name(smiles):
     assert b.get("tier") in ("systematic_verified", "pin_unverified") and name_is_rt_exact(b["name"], smiles), b
 
 
-# Every reader of the order ranks the group by the imidic acid of its acid chalcogen class 7a,
-#:18172: "Chalcogen analogues follow each of the corresponding oxygen acids")
+# Every reader of the order ranks the group by the imidic acid of its acid chalcogen (class 7a,
+#: "Chalcogen analogues follow each of the corresponding oxygen acids")
 @pytest.mark.parametrize("smiles,rank_name", [
     ("ON=C(C)O", "imidic_acid"),
     ("ON=C(C)S", "imidothioic_acid"),

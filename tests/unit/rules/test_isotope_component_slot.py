@@ -1,8 +1,8 @@
 """A nuclide on a later component of a multi-part name that opens with a locant (program 22, 2026-11-10).
 
- (the Blue Book): the name of an isotopically substituted compound is formed by "inserting the nuclide
-symbol(s)... before the part of the compound that is isotopically substituted", and when that part "includes a
-preceding locant, a hyphen is inserted" ('(15N)-1H-indole (PIN)',:43790). The descriptor had no slot in front of the
+(the Blue Book): the name of an isotopically substituted compound is formed by "inserting the nuclide
+symbol(s) ... before the part of the compound that is isotopically substituted", and when that part "includes a
+preceding locant, a hyphen is inserted" ('(15N)-1H-indole (PIN)'). The descriptor had no slot in front of the
 '1H-' of 'ethanol—1H-imidazole (1/1)', so the labelled adduct got no name although '(2-2H)-1H-imidazole' alone was
 named (``rules.isotope_slots.COMPONENT_LOCANT_START_RE``).
 """
@@ -35,7 +35,7 @@ def test_slot_is_the_digit_after_the_component_separator():
 
 
 def test_an_unlabelled_component_keeps_its_unmodified_name(best_effort):
-    """ (the Blue Book) requires every locant of the compound whose label needs one; the other
+    """(the Blue Book) requires every locant of the compound whose label needs one; the other
     component of the adduct keeps its own name ('ethanol', not 'ethan-1-ol')."""
     row = best_effort.name_tiered("CCO.[2H]c1nc[nH]c1")
     assert row["name"].startswith("ethanol—") and "(4-2H)" in row["name"], row

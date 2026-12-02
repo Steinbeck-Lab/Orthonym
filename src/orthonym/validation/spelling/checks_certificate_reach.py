@@ -19,7 +19,7 @@ from .models import read_units
 def hydro_prefixed_ring_ylidene_unread(mol, name):
     """ "Nondetachable hydro prefixes vs. indicated hydrogen" (the Blue Book): "Names formed by the
     'added indicated hydrogen' method are preferred to names using 'hydro' prefixes" ('naphthalen-3-yl-1(2H)-
-    ylidene (PIN)',:40580, not '1,2-dihydronaphthalen-3-yl-1-ylidene'). A ring unit whose hydro prefixes cover the
+    ylidene (PIN)', not '1,2-dihydronaphthalen-3-yl-1-ylidene'). A ring unit whose hydro prefixes cover the
     position of its own '-ylidene' ('2,6-dioxo-1,2,3,6-tetrahydropyridin-3-ylidene', '5-oxo-4,5-dihydro-1H-pyrazol-
     4-ylidene') makes room for the ylidene by hydro prefixes; no check builds the added-hydrogen form, so ABSTAIN.
     Hydro prefixes beside added hydrogen on the ylidene ('3,4-dihydronaphthalen-1(2H)-ylidene') are not this case."""
@@ -36,14 +36,14 @@ def hydro_prefixed_ring_ylidene_unread(mol, name):
     return None
 
 
-#: an ester name ('methyl... -oate', 'ethyl...carboxylate') that carries an alkoxycarbonyl prefix
+#: an ester name ('methyl ... -oate', 'ethyl ...carboxylate') that carries an alkoxycarbonyl prefix
 _ESTER_WORD = re.compile(r"\S(?:oate|carboxylate)$")
 _OXYCARBONYL = re.compile(r"oxy[)\]}]*carbonyl[)\]}]")  # '(methoxycarbonyl)', '[(benzyloxy)carbonyl]'
 
 
 @register('P-44.1.1')
 def ester_with_oxycarbonyl_prefix_unread(mol, name):
-    """ (the Blue Book) "The senior parent structure has the maximum number of substituents
+    """(the Blue Book) "The senior parent structure has the maximum number of substituents
     corresponding to the principal characteristic group": an alkoxycarbonyl prefix beside an ester suffix may be a
     second ester group the parent should carry ('dimethyl butanedioate', not 'methyl 3-(methoxycarbonyl)
     propanoate'). The principal-group count check has no ester class, so it does not read this: ABSTAIN."""
@@ -68,8 +68,8 @@ def _multiplicative_name(name) -> bool:
 @register('P-51.3.1')
 def n_centre_twin_halves_unread(mol, name):
     """ "Preferred IUPAC multiplicative names" (the Blue Book): "Multiplicative nomenclature is
-    preferred to substitutive nomenclature... to express multiple occurrences of identical parent structures"
-    ('4,4'-azanediyldibenzonitrile (PIN)',:26419). The multiplicative check does not read an acyclic N centre; when
+    preferred to substitutive nomenclature ... to express multiple occurrences of identical parent structures"
+    ('4,4'-azanediyldibenzonitrile (PIN)'). The multiplicative check does not read an acyclic N centre; when
     such an N joins two halves of the same constitution (stereodescriptors left out: the parent structures are
     identical in constitution, and their descriptors are cited separately) that each hold a principal group, and
     the name is not multiplicative, ABSTAIN."""
@@ -110,7 +110,7 @@ _CLASS_BY_ENDING = (
 
 @register('P-44.1.1')
 def principal_group_across_a_one_position_link_unread(mol, name):
-    """ (the Blue Book) "The senior parent structure has the maximum number of substituents
+    """(the Blue Book) "The senior parent structure has the maximum number of substituents
     corresponding to the principal characteristic group", then the longer chain and the other criteria: when an
     enclosed 'amino', 'oxy' or 'sulfamoyl' unit (decided without a reader model, ``coverage._one_atom_unit``) holds a
     group of the name's principal class, the choice between the parent and the chain across the N or O link is one

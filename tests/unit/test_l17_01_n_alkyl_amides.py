@@ -1,9 +1,9 @@
 """An N-alkyl amide whose acyl carries a ring is named on its acyl chain (lane/l17 item 1).
 
- "N-Substitution", (the Blue Book): R-CO-NHR' is named "by citing the substituents R' and
+"N-Substitution", (the Blue Book): R-CO-NHR' is named "by citing the substituents R' and
 R'' as prefixes preceded by the locant N" ('N-(propan-2-yl)acetamide (PIN)'): the parent chain of the amide is its acyl
 chain and the N-substituent is a prefix, however many carbons it has. "SENIORITY ORDER FOR PARENT STRUCTURES"
-(:18875): "The senior parent structure has the maximum number of substituents corresponding to the principal
+: "The senior parent structure has the maximum number of substituents corresponding to the principal
 characteristic group (suffix)": the acyl chain bears the amide, a ring that does not bear it is no senior parent.
 
 The chain finder took the N-substituent carbon of the amide match as a host as well, so a three-carbon N-alkyl chain beat
@@ -42,7 +42,7 @@ _TARGETS = [
 @pytest.mark.parametrize("tier", _TIERS)
 @pytest.mark.parametrize("smiles,name", _TARGETS)
 def test_the_acyl_chain_is_the_parent_of_an_n_alkyl_amide(smiles, name, tier):
-    """ (the Blue Book): the N-substituents are prefixes with the locant N; the acyl chain is the
+    """(the Blue Book): the N-substituents are prefixes with the locant N; the acyl chain is the
     parent, the ring on it a prefix ('2-phenyl-N-(propan-2-yl)acetamide')."""
     row = tier_row(smiles, tier)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
@@ -55,15 +55,15 @@ _CONTROLS = [
     ("CNC(=O)CN1CCCC1", "N-methyl-2-(pyrrolidin-1-yl)acetamide"),
     ("C1CCCCC1NC(=O)Cc1ccccc1", "N-cyclohexyl-2-phenylacetamide"),
     ("CC(C)NC(=O)CC1CCCC1", "2-cyclopentyl-N-(propan-2-yl)acetamide"),
-    # the acyl chain as long as the N-chain, and the ring on the carbonyl carbon (a ring amide is the parent,
+    # the acyl chain as long as the N-chain, and the ring on the carbonyl carbon (a ring amide is the parent)
     ("CC(C)NC(=O)CCc1ccccc1", "3-phenyl-N-(propan-2-yl)propanamide"),
     ("CC(C)NC(=O)c1ccccc1", "N-(propan-2-yl)benzamide"),
     ("CC(C)NC(=O)C1CCCCC1", "N-(propan-2-yl)cyclohexanecarboxamide"),
     # the acid outranks the amide: the amide is the prefix '2-oxo-2-(propylamino)ethyl' on the benzoic acid
     ("CCCNC(=O)Cc1ccc(C(=O)O)cc1", "4-[2-oxo-2-(propylamino)ethyl]benzoic acid"),
-    # an ester outranks a lactone, a pseudoketone "Lactones", the Blue Book: "A lactone, as a
+    # an ester outranks a lactone, a pseudoketone ("Lactones", the Blue Book: "A lactone, as a
     # pseudoketone, ranks lower in the seniority of classes than an acid or an ester"; 'ethyl 3-(2-oxooxan-3-yl)propanoate
-    # (PIN)',:32126): the lactone is the prefix on the acetic acid of the ester
+    # (PIN)'): the lactone is the prefix on the acetic acid of the ester
     ("CCOC(=O)CCC1CCCOC1=O", "ethyl 3-(2-oxooxan-3-yl)propanoate"),
     ("CCOC(=O)CC1CCC(=O)O1", "ethyl (5-oxooxolan-2-yl)acetate"),
 ]
@@ -80,7 +80,7 @@ def test_the_controls_keep_their_names(smiles, name, tier):
 # the gold rows that name an amide on a chain through a polyfunctional N-substituent, and the formamide PIN whose
 # one-carbon acyl is the single-carbon case of the parent choice (it keeps its route: 'formamide', not 'methanamide')
 _PIN_ROWS = [
-    # gold rows W2E-P1AM-17 and W2E-P1FS-17, the Blue Book verbatim)
+    # gold rows W2E-P1AM-17 and W2E-P1FS-17 (the Blue Book verbatim)
     ("CN(CC(O)CO)C(=O)CN", "2-amino-N-(2,3-dihydroxypropyl)-N-methylacetamide"),
     ("O=CN/C=C\\c1ccc(O)cc1", "N-[(1Z)-2-(4-hydroxyphenyl)ethen-1-yl]formamide"),
     ("O=CNCCCc1ccccc1", "N-(3-phenylpropyl)formamide"),
@@ -95,8 +95,8 @@ def test_the_gold_rows_and_the_formamide_keep_their_pins(smiles, name):
 
 
 # the group -N(R')-CO-R of a three-carbon R' whose acyl carries a ring is the amido prefix of method (1): the prefix is the
-# complete name of the amide with the final 'e' changed to 'o', the Blue Book; '2-(N-methylpropanamido)
-# benzene-1-sulfonic acid (PIN)',:33040), and the amide it asks for is now named
+# complete name of the amide with the final 'e' changed to 'o' (the Blue Book; '2-(N-methylpropanamido)
+# benzene-1-sulfonic acid (PIN)'), and the amide it asks for is now named
 _AMIDO = [
     ("OC(=O)c1ccc(N(C(C)C)C(=O)CN2CCCC2)cc1", "4-[N-(propan-2-yl)-2-(pyrrolidin-1-yl)acetamido]benzoic acid"),
     ("OC(=O)c1ccc(N(C(C)C)C(=O)Cc2ccccc2)cc1", "4-[2-phenyl-N-(propan-2-yl)acetamido]benzoic acid"),
@@ -130,7 +130,7 @@ _HETERO_ON_ACYL = [
 @pytest.mark.parametrize("tier", _TIERS)
 @pytest.mark.parametrize("smiles,name", _HETERO_ON_ACYL)
 def test_a_heteroatom_substituent_of_the_acyl_chain_is_a_prefix_of_the_amide(smiles, name, tier):
-    """ (the Blue Book): the substituents of the acyl parent and the N-substituents are prefixes of
+    """(the Blue Book): the substituents of the acyl parent and the N-substituents are prefixes of
     one amide name; no atom of the molecule is dropped."""
     row = tier_row(smiles, tier)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
@@ -138,7 +138,7 @@ def test_a_heteroatom_substituent_of_the_acyl_chain_is_a_prefix_of_the_amide(smi
 
 
 # the acyl chain is the parent, so the comparison of the chain it is given (the N-substituent's chain of the same
-# length bears more prefixes) never takes the N-substituent's chain: it is no host of the amide,
+# length bears more prefixes) never takes the N-substituent's chain: it is no host of the amide
 # (the Blue Book) cites it as prefixes with the locant N. The name stayed right at the wider tiers and was lost at
 # the PIN tier ('senior_alternative').
 _N_CHAIN_OF_THE_SAME_LENGTH = [
@@ -159,7 +159,7 @@ def test_an_n_chain_of_the_acyl_length_with_more_prefixes_is_no_parent(smiles, n
 
 @pytest.mark.parametrize("tier", _TIERS)
 def test_the_amine_on_the_acyl_ring_is_no_oxo_ethyl_substituent_of_aniline(tier):
-    """ (the Blue Book) and (:18189): the amide outranks the amine, so the acyl chain is the
+    """(the Blue Book) and: the amide outranks the amine, so the acyl chain is the
     parent ('2-(2-aminophenyl)-N-propylacetamide'); the ring parent '2-[2-oxo-2-(propylamino)ethyl]aniline' was a false
     PIN of the unfixed chain choice."""
     smiles = "CCCNC(=O)Cc1ccccc1N"
@@ -187,9 +187,9 @@ def test_a_hydrogen_isotope_on_the_acyl_chain_is_no_hetero_substituent():
 
 
 # the N-substituent carbons of the amide match are no atoms of the parent compound: acetamide keeps '2-' because its N-H
-# are substitutable too, the Blue Book: "All locants are omitted for parent compounds when all
-# substitutable hydrogen atoms have the same locant"; 'N-carbamoyl-2-phenylacetamide (PIN)',:33364), and an italic N
-# locant says which atom carries the group,:2869). With them counted as the group's, the N held no hydrogen,
+# are substitutable too (the Blue Book: "All locants are omitted for parent compounds when all
+# substitutable hydrogen atoms have the same locant"; 'N-carbamoyl-2-phenylacetamide (PIN)'), and an italic N
+# locant says which atom carries the group. With them counted as the group's, the N held no hydrogen,
 # the licence held for the chain carbon alone and the prefixes lost their locants ('[N-(2,3-dihydroxypropyl)]
 # (N-methyl)(phenyl)acetamide', a false PIN).
 _N_SUBSTITUTED_ACETAMIDE = [

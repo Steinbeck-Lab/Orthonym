@@ -1,18 +1,18 @@
-"""Spelling check: an ester of cyanic, thiocyanic or selenocyanic acid written as a prefix where no
-group senior to the esters is present (registered with:func:`orthonym.validation.pin_spelling.register`).
+"""Spelling check an ester of cyanic, thiocyanic or selenocyanic acid written as a prefix where no
+group senior to the esters is present (registered with :func:`orthonym.validation.pin_spelling.register`).
 
- "Cyanic acid" (the Blue Book): "Cyanic acid is classified as an acid, thus generating anhydrides... and
-esters"; (:18182) ranks "9 Esters" above acid halides (10), amides (11), nitriles, aldehydes, ketones,
-alcohols and amines. (:32035): "In the presence of a characteristic group having seniority for
-citation as suffix, an ester group is indicated by appropriate prefixes" -- 'propan-2-yl thiocyanate (PIN)' (:32033),
-'3-(thiocyanato)propanoic acid (PIN)' (:31013), 'S-ethyl 3-(thiocyanato)propanethioate (PIN)' (:32041). So with no
+"Cyanic acid" (the Blue Book): "Cyanic acid is classified as an acid, thus generating anhydrides ... and
+esters"; ranks "9 Esters" above acid halides (10), amides (11), nitriles, aldehydes, ketones,
+alcohols and amines.: "In the presence of a characteristic group having seniority for
+citation as suffix, an ester group is indicated by appropriate prefixes" -- 'propan-2-yl thiocyanate (PIN)',
+'3-(thiocyanato)propanoic acid (PIN)', 'S-ethyl 3-(thiocyanato)propanethioate (PIN)'. So with no
 principal group, or one junior to the esters, the ester names the molecule ('2-hydroxyethyl thiocyanate', as
-'3-oxobutyl bromate (PIN)',:35974), and a name that does not end in the ester word ('2-(thiocyanato)ethan-1-ol') is
-correct but is no PIN. Two or more esters take the multiplied ester word ('ethane-1,2-diyl diacetate (PIN)',:31823),
+'3-oxobutyl bromate (PIN)'), and a name that does not end in the ester word ('2-(thiocyanato)ethan-1-ol') is
+correct but is no PIN. Two or more esters take the multiplied ester word ('ethane-1,2-diyl diacetate (PIN)'),
 so a name with the prefix AND the ester word ('2-(thiocyanato)ethyl thiocyanate') is no PIN either.
 
-Not this group: an acyl thiocyanate (R-CO-S-CN, an anhydride), an -OCN on a heteroatom (an anhydride,,
-:35690), ions and radicals (classes 1-6, senior to esters). The structure side is a carbon-X-C#N group (X = O, S, Se)
+Not this group: an acyl thiocyanate (R-CO-S-CN, an anhydride), an -OCN on a heteroatom (an anhydride,
+), ions and radicals (classes 1-6, senior to esters). The structure side is a carbon-X-C#N group (X = O, S, Se)
 whose carbon carries no double bond to O, S or N; the name side is the end of the name and the prefix words. Reads
 perception only, never naming code or OPSIN.
 """
@@ -27,9 +27,9 @@ from ..pin_spelling import SpellingFailure, register
 _ESTER = Chem.MolFromSmarts('[#6;!$([#6]=[O,S,N])]-[O,S,Se;X2]-[C;X2]#[N;X1]')
 _NITRO = Chem.MolFromSmarts('[N+](=O)[O-]')
 # A lactone is a pseudoketone, class 16: "A lactone, as a pseudoketone, ranks lower in the seniority of classes than
-# an acid or an ester" "Lactones", the Blue Book); only open esters count below.
+# an acid or an ester" ("Lactones", the Blue Book); only open esters count below.
 #: carbamic and carbonic acids, their esters: carbon acids senior to cyanic acid ("... carbonic acid > cyanic acid",
-#:,:30746)
+#:)
 _CARBONIC = Chem.MolFromSmarts('[#7,#8][CX3](=[O,S])[OX2,SX2]')
 _ESTER_WORD = re.compile(r'\s\S*cyanate\)?$')
 _PREFIX_WORD = re.compile(r'(?<!iso)(?:thio|seleno)?cyanato')
@@ -46,17 +46,17 @@ def _charged_or_radical(mol) -> bool:
                for a in mol.GetAtoms())
 
 
-#: groups of a class senior to the esters of cyanic acid, or an ester ranked by its acid,:18172-:18182;
-#: "... carbonic acid > cyanic acid",:30746): acids (carboxylic, chalcogen, peroxy, and the oxoacids of S, Se, P, As,
+#: groups of a class senior to the esters of cyanic acid, or an ester ranked by its acid (
+#: "... carbonic acid > cyanic acid"): acids (carboxylic, chalcogen, peroxy, and the oxoacids of S, Se, P, As,
 #: B, N), anhydrides, open carboxylic and noncarbon oxoacid esters. A lactone (class 16) is not among them. Read from the
 #: structure only (the checks import no naming code); anything else leaves the cyanate ester senior.
 _SENIOR_TO_CYANATE_ESTERS = tuple(Chem.MolFromSmarts(s) for s in (
     '[CX3](=[O,S,Se,N])[OX2H1,SX2H1,SeX2H1]',          # carboxylic, thio, seleno, imidic acids
     '[CX3](=O)O[OX2H1]',                               # peroxy acids
-    '[!#6;!#1;!#7](=O)[OX2H1]',                        # oxoacids of S, Se, P, As, B,...
+    '[!#6;!#1;!#7](=O)[OX2H1]',                        # oxoacids of S, Se, P, As, B, ...
     '[CX3](=[O,S])[OX2,SX2][CX3]=[O,S]',               # anhydrides
     '[#6][CX3](=[O,S,Se])[OX2,SX2,SeX2;!R][#6]',        # open carboxylic and thio esters
-    '[!#6;!#1;!#7](=O)[OX2;!R][#6]',                   # esters of noncarbon oxoacids (sulfonate, phosphate,...)
+    '[!#6;!#1;!#7](=O)[OX2;!R][#6]',                   # esters of noncarbon oxoacids (sulfonate, phosphate, ...)
     '[O,S]=[N+]([O-])[OX2][#6]', '[OX1]=[NX2][OX2][#6]',   # nitrates and nitrites
 ))
 

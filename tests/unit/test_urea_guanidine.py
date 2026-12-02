@@ -2,7 +2,7 @@
 
 Covers:
 - Retained names: urea, guanidine
-- substituted derivatives: methylurea (mono omits the locant,,
+- substituted derivatives: methylurea (mono omits the locant),
   N,N-dimethylurea, N,N'-dimethylurea (disubstituted keep both)
 - FG collision avoidance: urea NOT amide, guanidine NOT imine
 - OPSIN round-trip validation for generated names
@@ -21,13 +21,13 @@ class TestUreaRetainedName:
     """Test urea naming using retained name with N-substitution."""
 
     def test_urea_n_methyl(self):
-        """Monosubstituted urea -> 'methylurea', the Blue Book verbatim
+        """Monosubstituted urea -> 'methylurea' (the Blue Book verbatim
         `CH3-NH-CO-NH2 methylurea (PIN)`: urea's four N-H are one orbit, so the
         italic-N locant is omitted). NOT 'N-methylurea'."""
         assert name_compound("CNC(=O)N") == "methylurea"
 
     def test_urea_n_ethyl(self):
-        """Monosubstituted urea -> 'ethylurea', same licence)."""
+        """Monosubstituted urea -> 'ethylurea' (same licence)."""
         assert name_compound("CCNC(=O)N") == "ethylurea"
 
     def test_urea_nn_dimethyl_same_nitrogen(self):
@@ -35,12 +35,12 @@ class TestUreaRetainedName:
         assert name_compound("CN(C)C(=O)N") == "N,N-dimethylurea"
 
     def test_urea_n_phenyl(self):
-        """Monosubstituted (aryl) urea -> 'phenylurea', same licence)."""
+        """Monosubstituted (aryl) urea -> 'phenylurea' (same licence)."""
         assert name_compound("NC(=O)Nc1ccccc1") == "phenylurea"
 
     def test_urea_tetrasubstituted(self):
         """Fully substituted urea -> 'tetramethylurea': all four N-H substituted in
-        the same way, (the Blue Book; 'tetrafluorourea (PIN)',:3025)."""
+        the same way, (the Blue Book; 'tetrafluorourea (PIN)')."""
         assert name_compound("CN(C)C(=O)N(C)C") == "tetramethylurea"
 
     def test_urea_mixed_substitution(self):
@@ -131,15 +131,15 @@ class TestPrefixForms:
 
     def test_diaminomethylidene_tautomer_prefix(self):
         """(H2N)2C=N- takes '(diaminomethylidene)amino (preferred prefix)'
-        (the Blue Book-34272); '4-[(diaminomethylidene)amino]butanoic acid (PIN)'
-        (:34282) verbatim."""
+        (the Blue Book); '4-[(diaminomethylidene)amino]butanoic acid (PIN)'
+        verbatim."""
         assert name_compound("NC(N)=NCCCC(=O)O") == "4-[(diaminomethylidene)amino]butanoic acid"
 
 
 # ---------------------------------------------------------------------------
 # a phase task 2: guanidine N/N'/N'' LOCANT ASSIGNMENT uses a
 # "minimum number of primes" -> the nitrogen bearing the MOST substituents takes
-# the lowest-primed locants (the Blue Book, 34258, 34262 'N,N'-dimethylguanidine' NOT
+# the lowest-primed locants (the Blue Book 'N,N'-dimethylguanidine' NOT
 # 'N,N''-' at the Blue Book). Citation order among distinct names is alphanumerical
 #. All rows are OPSIN-RT gold PINs.
 # ---------------------------------------------------------------------------

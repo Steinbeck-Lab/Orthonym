@@ -1,9 +1,9 @@
 """An N-substituted methanimine name that leaves its one carbon prefix without the locant 1 is no PIN.
 
- "Citation of locants" (the Blue Book): if any locant is essential, all are cited. The book's PINs of
-N-substituted aldimines cite the carbon locant: 'N,1-bis(4-chlorophenyl)methanimine (PIN)' (:26524), '(1E)-1-[...]-N-
-[...]methanimine (PIN)' (:50452). A carbon that carries two prefixes has no other position to number:
-'(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)' (:47666). So 'N-ethyl(furan-2-yl)methanimine' (PIN
+"Citation of locants" (the Blue Book): if any locant is essential, all are cited. The book's PINs of
+N-substituted aldimines cite the carbon locant: 'N,1-bis(4-chlorophenyl)methanimine (PIN)', '(1E)-1-[...]-N-
+[...]methanimine (PIN)'. A carbon that carries two prefixes has no other position to number:
+'(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)'. So 'N-ethyl(furan-2-yl)methanimine' (PIN
 'N-ethyl-1-(furan-2-yl)methanimine') is a correct name that is not the PIN.
 
 Read: a one-word name on 'methanimine' with a prefix on N and exactly one top-level prefix without a locant

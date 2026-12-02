@@ -50,7 +50,7 @@ class TestPath2RingAlkylRingSub:
 class TestPath3RingAsSub:
     """Path 3: _generate_ring_substituent_prefixes - ring as substituent on chain.
 
-    This is the reference path, already using get_ring_substituent_name.
+    This is the reference path, already using get_ring_substituent_name().
     Tests verify it continues to work correctly.
     """
 
@@ -76,7 +76,7 @@ class TestPath5RecursiveNbranch:
     """Path 5: _name_heteroatom_substituent - ring on N-branch (fix).
 
     When a non-phenyl ring is attached to a nitrogen on the principal chain,
-    it should be named using get_ring_substituent_name and formatted with
+    it should be named using get_ring_substituent_name() and formatted with
     the amino context.
     """
 
@@ -168,19 +168,19 @@ class TestPath6Polyfunctional:
 
 @pytest.mark.integration
 class TestAmineNSubRing:
-    """_assemble_amine_name N-sub path (fix).
+    """_assemble_amine_name() N-sub path (fix).
 
     When an amine has a non-phenyl ring N-substituent, it should be named
-    using get_ring_substituent_name instead of falling back to alkyl naming.
+    using get_ring_substituent_name() instead of falling back to alkyl naming.
     """
 
     def test_n_cyclohexyl_amine(self):
         """Ethyl(cyclohexyl)amine: the RING is the parent and carries only the amine.
 
-         (the Blue Book, 'Secondary and tertiary amines'):
-        '*N*-butylcyclopropanamine (PIN)... (not *N*-cyclopropylbutan-1-amine)'
-        (:26292), so the ring is the parent (the old 'cyclohexyl' expectation had
-        the chain as parent), and (c) (:2891/:2913) omits the locant '1'
+        (the Blue Book, 'Secondary and tertiary amines'):
+        '*N*-butylcyclopropanamine (PIN) ... (not *N*-cyclopropylbutan-1-amine)'
+        , so the ring is the parent (the old 'cyclohexyl' expectation had
+        the chain as parent), and omits the locant '1'
         on the monosubstituted ring -- the N-substituent hangs off the nitrogen.
         """
         assert name_compound("CCNC1CCCCC1") == "N-ethylcyclohexanamine"

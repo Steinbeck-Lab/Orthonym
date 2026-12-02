@@ -4,11 +4,11 @@
 derivation holds on the entry.
 
 '[1]benzofuro[3,2-e]isoquinoline', the parent of '4,12-methano[1]benzofuro[3,2-e]-
-isoquinoline' (the 4,5-epoxymorphinans): (a)/(b) (the Blue Book,:12163)
-isoquinoline is the parent component; (:13437) 1-benzofuran is one attached unit;
- (:11907,:11911) '[1]benzofuro', side e (a peripheral side of isoquinoline),
+isoquinoline' (the 4,5-epoxymorphinans): /(b) (the Blue Book)
+isoquinoline is the parent component; 1-benzofuran is one attached unit;
+'[1]benzofuro', side e (a peripheral side of isoquinoline),
 attached locants '3,2'; the fusion atom 12b carries four ring bonds, as naphthalene 8a in
-'naphtho[1,8a-b]azirine (PIN)',:14011); (:12501) the peripheral
+'naphtho[1,8a-b]azirine (PIN)'; the peripheral
 numbering."""
 import re
 import subprocess
@@ -94,12 +94,12 @@ def test_the_rings_and_heteroatoms_of_the_morphine_parent():
     assert mol.GetAtomWithIdx(at["3"]).GetSymbol() == "N"
     assert mol.GetAtomWithIdx(at["8"]).GetSymbol() == "O"
     # the fusion atom 12b (isoquinoline 4a) carries four ring bonds, as naphthalene 8a in
-    # 'naphtho[1,8a-b]azirine (PIN)',:14007,:14011)
+    # 'naphtho[1,8a-b]azirine (PIN)'
     assert mol.GetAtomWithIdx(at["12b"]).GetDegree() == 4
 
 
 def test_the_parent_component_is_isoquinoline_and_the_descriptor_is_3_2_e():
-    # (a), (b): the nitrogen component with more rings is C + D; N is bonded to
+    # (b): the nitrogen component with more rings is C + D; N is bonded to
     # locant 4, which is bonded to the fusion atom 4a: isoquinoline N2 / C1 / C8a. Then
     # isoquinoline 4a = 12b and isoquinoline 5 = 7a, so side e (4a-5) is the bond 12b-7a.
     mol, at = _by_locant()
@@ -113,13 +113,13 @@ def test_the_parent_component_is_isoquinoline_and_the_descriptor_is_3_2_e():
     assert furan & ring_c == set(side_e)
     # 1-benzofuran: O1, C2 (bonded to O1), C3 (bonded to C3a, a benzene fusion atom). C3
     # lies on isoquinoline 4a (12b) and C2 on isoquinoline 5 (7a): in the direction of
-    # lettering, 4a -> 5, the attached locants are '3,2',:11911)
+    # lettering, 4a -> 5, the attached locants are '3,2'
     assert mol.GetBondBetweenAtoms(at["7a"], at["8"]) is not None       # C2-O1
     assert mol.GetBondBetweenAtoms(at["12b"], at["12a"]) is not None    # C3-C3a
 
 
 def test_the_peripheral_numbering_follows_the_periphery():
-    # (:12501): consecutive locants are bonded around the periphery, and each
+    #: consecutive locants are bonded around the periphery, and each
     # fusion carbon atom takes the number of the preceding nonfusion atom with a letter
     mol, at = _by_locant()
     order = ["1", "2", "3", "4", "4a", "5", "6", "7", "7a", "8", "8a", "9", "10", "11", "12",
@@ -136,7 +136,7 @@ MORPHINE = "CN1CC[C@]23c4c5ccc(O)c4O[C@H]2[C@@H](O)C=C[C@H]3[C@H]1C5"
 
 
 def test_the_methano_reading_wins_on_the_morphine_ring_system():
-    # (a) (:14261), (b) (:14271): the 17-atom four-ring parent with a methano
+    #, (b): the 17-atom four-ring parent with a methano
     # bridge, not phenanthro[4,5-bcd]furan (15 atoms) with an azanoethano bridge
     mol = Chem.MolFromSmiles(MORPHINE)
     splits = selection.best_splits(mol, selection.ring_system(mol))
@@ -160,7 +160,7 @@ def test_the_methano_reading_wins_on_the_morphine_ring_system():
 def test_the_builder_names_the_epoxymorphinans_on_the_derived_parent(smiles, name):
     # the spelling OPSIN does not police: '[1]' in the prefix (OPSIN also reads
     # '4,12-methanobenzofuro[3,2-e]isoquinoline'), indicated hydrogen 1H, no hydro locant on
-    # the bridge atom 13:14245; OPSIN rejects '...-2,4,4a,7,7a,13-hexahydro...')
+    # the bridge atom 13 (OPSIN rejects '...-2,4,4a,7,7a,13-hexahydro...')
     got = bfp.build(Chem.MolFromSmiles(smiles))
     assert got is not None and got[0] == name, got
 
@@ -172,8 +172,8 @@ def test_the_builder_names_the_epoxymorphinans_on_the_derived_parent(smiles, nam
     # test_buprenorphine_is_named_with_its_side_chain_descriptor below)
     # an ester principal group: diamorphine
     "CN1CC[C@]23c4c5ccc(OC(C)=O)c4O[C@H]2[C@@H](OC(C)=O)C=C[C@H]3[C@H]1C5",
-    # a morphinan without the 4,5-epoxy bridge: phenanthrene + azanoethano
-    #:14155), which OPSIN 2.9.0 cannot read: dextromethorphan
+    # a morphinan without the 4,5-epoxy bridge: phenanthrene + azanoethano (
+    #), which OPSIN 2.9.0 cannot read: dextromethorphan
     "CN1CC[C@@]23CCCC[C@@H]2[C@@H]1CC4=C3C=C(C=C4)OC",
 ])
 def test_the_builder_declines_what_it_does_not_certify(smiles):
@@ -185,7 +185,7 @@ BUPRENORPHINE = "C[C@]([C@H]1C[C@@]23CC[C@@]1([C@H]4[C@@]25CCN([C@@H]3CC6=C5C(=C
 
 def test_buprenorphine_is_named_with_its_side_chain_descriptor():
     """LO4a: declined as "a stereocentre outside the ring system" until the builder proved its own name.
-     NAMING OF STEREOISOMERS (the Blue Book),:44643: "When they relate to substituent groups,
+    NAMING OF STEREOISOMERS (the Blue Book),: "When they relate to substituent groups,
     they are cited at the front of the corresponding prefix": '[(2S)-2-hydroxy-3,3-dimethylbutan-2-yl]'.
     OPSIN 2.9.0 reads the name back to the input's full InChIKey and canonical SMILES."""
     from tests.support.rt_assert import name_is_rt_exact

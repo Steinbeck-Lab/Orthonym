@@ -1,9 +1,9 @@
 """lane/l18 item 2, fix a performance pass: the locants of an isotope descriptor that cite an atom of a phane amplificant.
 
- Numbering, Numbering of phane parent hydrides, (the Blue Book): "locants for
+Numbering, Numbering of phane parent hydrides, (the Blue Book): "locants for
 amplificant atoms are constructed by citing the actual locants of the amplificant as superscripts to the locant of
 the superatom that represents the amplificant in the simplified skeleton" (atom 4 of the amplificant at superatom 1
-is ``1^4``); (:15115) orders composite locants by their primary locants first; (:44208)
+is ``1^4``); orders composite locants by their primary locants first
 "Specific positions of nuclides must be indicated in the isotopic descriptor by appropriate locants".
 
 The placement search writes integers, and OPSIN reads ``14`` as ``1^4`` in a phane name, so the integer spelling
@@ -32,7 +32,7 @@ def _accepts(*needles):
 
 
 def test_superatom_locants_are_read_from_the_amplification_blocks():
-    """ superatom locants, attachment locants in parentheses."""
+    """superatom locants, attachment locants in parentheses."""
     assert superatom_locants(HEPTAPHANE) == [1, 3, 5, 7]
     assert superatom_locants("(14-2H)-" + HEPTAPHANE) == [1, 3, 5, 7]
     assert superatom_locants("3(2,5)-pyridina-1,7(1),5(1,4)-tribenzenaheptaphane") == [1, 3, 5, 7]
@@ -41,7 +41,7 @@ def test_superatom_locants_are_read_from_the_amplification_blocks():
 
 
 def test_an_integer_locant_of_an_amplificant_atom_becomes_a_composite_locant():
-    """: atom 4 of the benzene at superatom 1 is cited ``1^4``."""
+    """atom 4 of the benzene at superatom 1 is cited ``1^4``."""
     assert composite_locants("(14-2H)-" + HEPTAPHANE, _accepts("1^4")) == "(1^4-2H)-" + HEPTAPHANE
     assert composite_locants("(12-2H)-" + HEXAPHANE, _accepts("1^2")) == "(1^2-2H)-" + HEXAPHANE
 
@@ -58,7 +58,7 @@ def test_the_composite_locant_is_the_lowest_primary_locant_that_reads_back():
 
 
 def test_a_node_of_the_simplified_skeleton_keeps_its_integer_locant():
-    """: the atoms that do not belong to amplificants keep the locants of the simplified skeleton, and a
+    """the atoms that do not belong to amplificants keep the locants of the simplified skeleton, and a
     locant that no split reads back as is the number of such a node."""
     plain = "(2,2-2H2)-1,3(1,4)-dibenzenacyclopentaphane"
     assert composite_locants(plain, _accepts("never")) == plain
@@ -67,7 +67,7 @@ def test_a_node_of_the_simplified_skeleton_keeps_its_integer_locant():
 
 
 def test_composite_locants_of_a_group_follow_the_primary_locants():
-    """ (:15115): the primary locants first, so ``1^3`` comes before ``2``."""
+    """(): the primary locants first, so ``1^3`` comes before ``2``."""
     got = composite_locants("(2,13-2H2)-" + HEXAPHANE, _accepts("1^3"))
     assert got == "(1^3,2-2H2)-" + HEXAPHANE
     got = composite_locants("(12,13,15,16-2H4)-" + HEXAPHANE, lambda c: True)
@@ -80,7 +80,7 @@ def test_every_group_of_a_mixed_descriptor_is_spelt_on_its_own():
 
 
 def test_composite_locant_is_an_integer_that_is_written_and_ordered_as_a_composite_locant():
-    """ (:15115): the primary locant first, then the superscript, a letter after its number."""
+    """(): the primary locant first, then the superscript, a letter after its number."""
     one_four, one_five, seven_two, four_a = (CompositeLocant(1, 4), CompositeLocant(1, 5), CompositeLocant(7, 2),
                                              CompositeLocant(1, 4, "a"))
     assert [str(x) for x in (one_four, four_a, seven_two)] == ["1^4", "1^4a", "7^2"]
@@ -92,7 +92,7 @@ def test_composite_locant_is_an_integer_that_is_written_and_ordered_as_a_composi
 
 
 def test_the_search_is_offered_the_composite_locants_of_the_amplificants_lowest_first():
-    """ for each superatom locant of the name, the amplificant locants 1... the atoms of the ring system."""
+    """for each superatom locant of the name, the amplificant locants 1 ... the atoms of the ring system."""
     from rdkit import Chem
     mol = Chem.MolFromSmiles("C1CCCCCc2ccc(cc2)CCCCCc2cc([2H])c1cc2")
     tokens = [str(t) for t in composite_tokens("1,7(1,4)-dibenzenacyclotridecaphane", mol)]
@@ -129,7 +129,7 @@ def test_composites_are_asked_where_opsin_reads_them_and_not_beyond(monkeypatch)
 
 
 def test_node_count_is_read_from_the_skeleton_word():
-    """: the number of nodes, superatoms included, and 'phane'."""
+    """the number of nodes, superatoms included, and 'phane'."""
     assert skeleton_node_count("1,7(1,4)-dibenzenacyclotridecaphane") == 13
     assert skeleton_node_count(HEPTAPHANE) == 7
     assert skeleton_node_count(HEXAPHANE) == 6
@@ -153,7 +153,7 @@ def _recorded(name, original_smiles, reads_back):
 
 
 def test_a_respelling_in_a_skeleton_where_an_integer_can_be_a_node_is_labelled_below_the_pin():
-    """From 11 nodes on, ``11``... ``19`` can be nodes, so a search that wrote integers could not reach the composite
+    """From 11 nodes on, ``11`` ... ``19`` can be nodes, so a search that wrote integers could not reach the composite
     locant of that integer and the set it found is not proven the lowest: the name is recorded below the PIN."""
     smiles = "C1CCCCCc2ccc(cc2)CCCCCc2cc([2H])c1cc2"
     got, below = _recorded("(15-2H)-1,7(1,4)-dibenzenacyclotridecaphane", smiles, _accepts("1^5"))
@@ -188,7 +188,7 @@ NAMES = [
     # atom 6 of the naphthalene amplificant
     ("[2H]c1ccc2cc(ccc2c1)Oc1ccc(cc1)Oc1ccc(cc1)Oc1ccc(cc1)",
      "(1^6-2H)-2,4,6-trioxa-1(2)-naphthalena-3,5(1,4),7(1)-tribenzenaheptaphane"),
-    # skeleton of 13 nodes: 12 and 13 are nodes, so the integer search skipped 1^2 and 1^3, lowest set)
+    # skeleton of 13 nodes: 12 and 13 are nodes, so the integer search skipped 1^2 and 1^3 (lowest set)
     ("C1CCCCCc2ccc(cc2)CCCCCc2c([2H])cc1cc2", "(1^2-2H)-1,7(1,4)-dibenzenacyclotridecaphane"),
     ("C1CCCCCc2ccc(cc2)CCCCCc2cc([2H])c1cc2", "(1^3-2H)-1,7(1,4)-dibenzenacyclotridecaphane"),
     ("[2H]C1CCCCCc2ccc(cc2)CCCCCc2c([2H])cc1cc2", "(1^2,13-2H2)-1,7(1,4)-dibenzenacyclotridecaphane"),

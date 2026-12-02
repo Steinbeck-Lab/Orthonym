@@ -76,10 +76,10 @@ class TestSulfoxideAsNonPrincipal:
         result = name_compound("OC(=O)CCS(=O)C")
         # PIN per R8: "SULFOXIDES AND SULFONES" "(1) substitutively, by prefixing the name
         # of the acyl group R′-SO– or R′-SO2– to the name of the parent hydride"
-        # the Blue Book, "Methods (1) and (3) generate preferred names.":28088;
+        # the Blue Book, "Methods (1) and (3) generate preferred names.";
         # "the preferred prefixes are enclosed in parentheses even though they are
-        # simple prefixes":31262; "2-(methanesulfonyl)ethan-1-ol (PIN)
-        # 2-(methylsulfonyl)ethan-1-ol":28150. OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
+        # simple prefixes"; "2-(methanesulfonyl)ethan-1-ol (PIN)
+        # 2-(methylsulfonyl)ethan-1-ol". OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         assert result == "3-(methanesulfinyl)propanoic acid"
 
 # ============================================================================
@@ -95,10 +95,10 @@ class TestSulfoneAsNonPrincipal:
         result = name_compound("OC(=O)CCS(=O)(=O)C")
         # PIN per R8: "SULFOXIDES AND SULFONES" "(1) substitutively, by prefixing the name
         # of the acyl group R′-SO– or R′-SO2– to the name of the parent hydride"
-        # the Blue Book, "Methods (1) and (3) generate preferred names.":28088;
+        # the Blue Book, "Methods (1) and (3) generate preferred names.";
         # "the preferred prefixes are enclosed in parentheses even though they are
-        # simple prefixes":31262; "2-(methanesulfonyl)ethan-1-ol (PIN)
-        # 2-(methylsulfonyl)ethan-1-ol":28150. OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
+        # simple prefixes"; "2-(methanesulfonyl)ethan-1-ol (PIN)
+        # 2-(methylsulfonyl)ethan-1-ol". OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         assert result == "3-(methanesulfonyl)propanoic acid"
 
 
@@ -114,9 +114,9 @@ class TestThioetherAsNonPrincipal:
         """OC(=O)CSC -> (methylsulfanyl)acetic acid."""
         result = name_compound("OC(=O)CSC")
         # PIN per R3: "only acetic acid, benzoic acid, and oxamic acid can be
-        # substituted" the Blue Book, "acetic acid (PIN) ethanoic acid":29725;
+        # substituted" the Blue Book, "acetic acid (PIN) ethanoic acid";
         # "All locants are omitted for parent compounds when all substitutable
-        # hydrogen atoms have the same locant.":3031; "sulfanylacetic acid (PIN)":4967. OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
+        # hydrogen atoms have the same locant."; "sulfanylacetic acid (PIN)". OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         assert result == "(methylsulfanyl)acetic acid"
 
     @pytest.mark.integration
@@ -124,14 +124,14 @@ class TestThioetherAsNonPrincipal:
         """OC(=O)CSCC -> (ethylsulfanyl)acetic acid."""
         result = name_compound("OC(=O)CSCC")
         # PIN per R3: "only acetic acid, benzoic acid, and oxamic acid can be
-        # substituted" the Blue Book, "acetic acid (PIN) ethanoic acid":29725;
+        # substituted" the Blue Book, "acetic acid (PIN) ethanoic acid";
         # "All locants are omitted for parent compounds when all substitutable
-        # hydrogen atoms have the same locant.":3031; "sulfanylacetic acid (PIN)":4967. OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
+        # hydrogen atoms have the same locant."; "sulfanylacetic acid (PIN)". OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         assert result == "(ethylsulfanyl)acetic acid"
 
 
 # ============================================================================
-# TestThreePlusFGAlphabetization (,)
+# TestThreePlusFGAlphabetization ()
 # ============================================================================
 
 class TestThreePlusFGAlphabetization:
@@ -149,10 +149,10 @@ class TestThreePlusFGAlphabetization:
         result = name_compound("OC(CS(=O)C)CC(=O)O")
         # PIN per R8: "SULFOXIDES AND SULFONES" "(1) substitutively, by prefixing the name
         # of the acyl group R′-SO– or R′-SO2– to the name of the parent hydride"
-        # the Blue Book, "Methods (1) and (3) generate preferred names.":28088;
+        # the Blue Book, "Methods (1) and (3) generate preferred names.";
         # "the preferred prefixes are enclosed in parentheses even though they are
-        # simple prefixes":31262; "2-(methanesulfonyl)ethan-1-ol (PIN)
-        # 2-(methylsulfonyl)ethan-1-ol":28150. OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
+        # simple prefixes"; "2-(methanesulfonyl)ethan-1-ol (PIN)
+        # 2-(methylsulfonyl)ethan-1-ol". OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         assert result == "3-hydroxy-4-(methanesulfinyl)butanoic acid"
         # Verify ordering: hydroxy before methanesulfinyl
         hydroxy_pos = result.index("hydroxy")
@@ -180,10 +180,10 @@ class TestCompoundPrefixParenthesization:
         result = name_compound("OC(=O)CS(=O)C")
         # PIN per R8: "SULFOXIDES AND SULFONES" "(1) substitutively, by prefixing the name
         # of the acyl group R′-SO– or R′-SO2– to the name of the parent hydride"
-        # the Blue Book, "Methods (1) and (3) generate preferred names.":28088;
+        # the Blue Book, "Methods (1) and (3) generate preferred names.";
         # "the preferred prefixes are enclosed in parentheses even though they are
-        # simple prefixes":31262; "2-(methanesulfonyl)ethan-1-ol (PIN)
-        # 2-(methylsulfonyl)ethan-1-ol":28150; and per R3 (acetic acid, no locant). OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
+        # simple prefixes"; "2-(methanesulfonyl)ethan-1-ol (PIN)
+        # 2-(methylsulfonyl)ethan-1-ol"; and per R3 (acetic acid, no locant). OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         assert result == "(methanesulfinyl)acetic acid", \
             f"Expected '(methanesulfinyl)acetic acid', got '{result}'"
 
@@ -193,10 +193,10 @@ class TestCompoundPrefixParenthesization:
         result = name_compound("OC(=O)CS(=O)(=O)C")
         # PIN per R8: "SULFOXIDES AND SULFONES" "(1) substitutively, by prefixing the name
         # of the acyl group R′-SO– or R′-SO2– to the name of the parent hydride"
-        # the Blue Book, "Methods (1) and (3) generate preferred names.":28088;
+        # the Blue Book, "Methods (1) and (3) generate preferred names.";
         # "the preferred prefixes are enclosed in parentheses even though they are
-        # simple prefixes":31262; "2-(methanesulfonyl)ethan-1-ol (PIN)
-        # 2-(methylsulfonyl)ethan-1-ol":28150; and per R3 (acetic acid, no locant). OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
+        # simple prefixes"; "2-(methanesulfonyl)ethan-1-ol (PIN)
+        # 2-(methylsulfonyl)ethan-1-ol"; and per R3 (acetic acid, no locant). OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         assert result == "(methanesulfonyl)acetic acid", \
             f"Expected '(methanesulfonyl)acetic acid', got '{result}'"
 
@@ -316,6 +316,6 @@ class TestExistingPolyfunctionalNoRegression:
         """OC(=O)CCOC(=O)C -> 3-(acetyloxy)propanoic acid."""
         # PIN per R4: "acetyl (preferred prefix) ethanoyl" the Blue Book;
         # "Esters cited as prefixes" "The systematic name 'acetyloxy' is preferred
-        # to the contracted name 'acetoxy'":31700; "3-(benzoyloxy)propanoic acid (PIN)":31711.
+        # to the contracted name 'acetoxy'"; "3-(benzoyloxy)propanoic acid (PIN)".
         # OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         assert name_compound("OC(=O)CCOC(=O)C") == "3-(acetyloxy)propanoic acid"

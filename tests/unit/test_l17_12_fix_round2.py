@@ -2,11 +2,11 @@
 sultone prefix, the acyl name of a ketone with an amido prefix, the cyano prefix of a chain, and the class of an ester beside
 the ester of sulfuric acid.
 
- SENIORITY ORDER FOR CLASSES, Table 4.1 (the Blue Book): "9 Esters (functional class names are given to noncyclic
-esters; lactones and other cyclic esters are named as heterocycles; see 16 below)" and "16 Ketones... pseudoketones", with
-the note "See Classes 8, 9, 11 and 13, on lactones, lactams, anhydrides, imides" (:18189): a lactone, a lactam and a sultone
+SENIORITY ORDER FOR CLASSES, Table 4.1 (the Blue Book): "9 Esters (functional class names are given to noncyclic
+esters; lactones and other cyclic esters are named as heterocycles; see 16 below)" and "16 Ketones ... pseudoketones", with
+the note "See Classes 8, 9, 11 and 13, on lactones, lactams, anhydrides, imides": a lactone, a lactam and a sultone
 are pseudoketones, below every acyclic ester, so the ester of sulfuric or phosphoric acid is the principal group beside them
- "Esters of mononuclear noncarbon oxoacids",:35916) and the ring is cited as a prefix of its organyl group.
+("Esters of mononuclear noncarbon oxoacids") and the ring is cited as a prefix of its organyl group.
 """
 import pytest
 from rdkit import Chem
@@ -36,9 +36,9 @@ _ESTER_OVER_RING = [
 
 @pytest.mark.parametrize("smiles,name", _ESTER_OVER_RING)
 def test_an_oxoacid_ester_is_the_parent_beside_a_lactam_or_a_lactone(smiles, name):
-    """ (:18182,:18189): the acyclic ester is class 9, the lactam and the lactone class 16; the book's
-    '2-oxopyrrolidin-1-yl' / '2-oxooxolan-3-yl' prefixes are those of a pseudoketone ring "In cyclic
-    pseudoketones, the prefix 'oxo'... [is] used to denote a carbonyl group"). The lactam handler named these
+    """(): the acyclic ester is class 9, the lactam and the lactone class 16; the book's
+    '2-oxopyrrolidin-1-yl' / '2-oxooxolan-3-yl' prefixes are those of a pseudoketone ring ("In cyclic
+    pseudoketones, the prefix 'oxo' ... [is] used to denote a carbonyl group"). The lactam handler named these
     '1-[2-(sulfooxy)ethyl]pyrrolidin-2-one' at the best-effort tier (and declined at the PIN tier for the phosphate), the
     lactone one '3-[2-(sulfooxy)ethyl]oxolan-2-one', while the PIN tier gave the ester name for the first.
 
@@ -56,7 +56,7 @@ def test_an_oxoacid_ester_is_the_parent_beside_a_lactam_or_a_lactone(smiles, nam
 
 
 def test_the_principal_group_of_an_oxoacid_ester_beside_a_lactone_is_the_ester():
-    """A lactone head is a pseudoketone "Cyclic anhydrides, esters and amides are named as pseudoketones",
+    """A lactone head is a pseudoketone ("Cyclic anhydrides, esters and amides are named as pseudoketones",
     the Blue Book) and ranks as a ketone, below the esters of sulfuric and phosphoric acid; the head group that is only a
     cyclic ester no longer blocks the promotion (it was ranked as the carboxylic ester it is, class 9, senior to these)."""
     assert _principal("O=C1OCCC1CCOS(=O)(=O)O") == "sulfate_monoester"
@@ -83,8 +83,8 @@ _SULTONE_PREFIXES = [
 def test_the_sultone_ring_prefix_is_the_hantzsch_widman_name(smiles, name):
     """ "Heteroacyclic and heteromonocycles", (the Blue Book): "Preferred IUPAC names for
     heteromonocyclic rings with no more than ten ring members are Hantzsch-Widman names"; "Heteromonocyclic
-    hydrides having heteroatoms with nonstandard bonding numbers" (:9158): "The λ-convention is used to denote heteroatoms
-    with nonstandard bonding numbers in heteromonocycles... The symbol λ^n... is cited immediately after the locant denoting
+    hydrides having heteroatoms with nonstandard bonding numbers": "The λ-convention is used to denote heteroatoms
+    with nonstandard bonding numbers in heteromonocycles ... The symbol λ^n ... is cited immediately after the locant denoting
     the heteroatom with the nonstandard bonding number" ('1,2λ6-oxathiolane', the ring namer's name of the sultone:
     'OCC1CCOS1(=O)=O' -> '3-(hydroxymethyl)-1,2λ6-oxathiolane-2,2-dione'). The prefix of the ring was the
     skeletal replacement name '2,2-dioxo-1-oxa-2λ6-thiacyclopentan-3-yl' (a von Baeyer-style spelling for a ring the
@@ -118,9 +118,9 @@ _KETONE_ACYL = [
 
 @pytest.mark.parametrize("smiles,name", _KETONE_ACYL)
 def test_a_ketone_acyl_with_an_amido_prefix_is_named_by_the_acyl_name(smiles, name):
-    """ (the Blue Book) "substitution on acyl groups is identical to that of acids... Preferred IUPAC names
-    are systematic substitutive names" ('chloroacetyl', (chloroacetyl)oxyl (PIN),:40694); the nitrogen of the chain is the
-    amido prefix of (:32991, 'Method (1) generates preferred IUPAC names'). The same acyl group on a benzoic
+    """(the Blue Book) "substitution on acyl groups is identical to that of acids ... Preferred IUPAC names
+    are systematic substitutive names" ('chloroacetyl', (chloroacetyl)oxyl (PIN)); the nitrogen of the chain is the
+    amido prefix of ('Method (1) generates preferred IUPAC names'). The same acyl group on a benzoic
     acid is '4-[(N-methylacetamido)acetyl]benzoic acid' (a PIN of the ring parent); on the owner of an ester of sulfuric
     acid the consumer of the amido prefix left every C=O to an acyl tier that had no such prefix, and the group was
     '2-[acetyl(methyl)amino]-1-oxoethyl' (best-effort) or no name (PIN tier).
@@ -151,10 +151,10 @@ _CYANO_CHAINS = [
 
 @pytest.mark.parametrize("smiles,name", _CYANO_CHAINS)
 def test_the_cyano_prefix_of_a_chain_substituent_is_a_pin_prefix(smiles, name):
-    """ (the Blue Book): "the -CN group is designated by the preferred prefix 'cyano'"; the substituent
-    group of a chain that carries it is '2-cyanoethyl' ('S-(2-cyanoethyl) cyclohexanesulfinothioate (PIN)',:31765),
+    """(the Blue Book): "the -CN group is designated by the preferred prefix 'cyano'"; the substituent
+    group of a chain that carries it is '2-cyanoethyl' ('S-(2-cyanoethyl) cyclohexanesulfinothioate (PIN)'),
     numbered from the free valence. The polyfunctional chain producer consumed the carboxy group as a prefix and
-    declined every C#N ('C#C / C#N / C=N... -> decline'), so the PIN tier had no name for a 2-cyanoethyl group
+    declined every C#N ('C#C / C#N / C=N ... -> decline'), so the PIN tier had no name for a 2-cyanoethyl group
     ('2-cyanoethyl acetate', 'N#CCCOS(=O)(=O)O') and the best-effort tier named it 'pin_unverified' (the strict path did not
     build it), while the aryl ('4-cyanophenyl hydrogen sulfate') and the one-carbon ('cyanomethyl') group were
     pin_verified.
@@ -174,12 +174,12 @@ def test_the_cyano_prefix_of_a_chain_substituent_is_a_pin_prefix(smiles, name):
 def test_a_carboxylic_ester_ranks_above_the_ester_of_sulfuric_acid():
     """ "When anions are different, two methods are used" (the Blue Book): "(2) one anion is chosen as
     principal anion and all other ester groups are expressed as prefixes in the name of the organyl group. The seniority
-    order of anions is corresponding to that of acids (see seniority order of acids in ", so the anion of acetic acid
+    order of anions is corresponding to that of acids (see seniority order of acids in)", so the anion of acetic acid
     (class 7a) is the principal anion beside that of sulfuric acid (class 7d): '2-(sulfooxy)ethyl acetate'; the book's own
-    name of a phosphatidylethanolamine is a diester of the carboxylic acid with the phosphate in the prefix
-    Phosphatidylethanolamine,:55180 '(2R)-3-{[(2-aminoethoxy)hydroxyphosphoryl]oxy}propane-1,2-diyl dihexadecanoate'). A hydrogen
-    sulfate keeps an acid hydroxy group, but (:35916) names the partial ester of an inorganic acid as an ester
-    (by the method of 'hydrogen salts',,:40993), not as an acid, so it is no class 7 acid that ranks above the
+    name of a phosphatidylethanolamine is a diester of the carboxylic acid with the phosphate in the prefix (
+    Phosphatidylethanolamine, '(2R)-3-{[(2-aminoethoxy)hydroxyphosphoryl]oxy}propane-1,2-diyl dihexadecanoate'). A hydrogen
+    sulfate keeps an acid hydroxy group, but names the partial ester of an inorganic acid as an ester
+    (by the method of 'hydrogen salts'), not as an acid, so it is no class 7 acid that ranks above the
     class 9 ester. The name is method (2); method (1), 'ethane-1,2-diyl acetate hydrogen sulfate' (PIN), is not read by OPSIN
     2.9.0 and is not built (``esters.record_polyol_mixed_anion_non_pin`` labels method (2) below the PIN)."""
     assert _principal("CC(=O)OCCOS(=O)(=O)O") == "ester"
@@ -205,11 +205,11 @@ _DEPSIPEPTIDES = [
 
 @pytest.mark.parametrize("smiles,name,tier", _DEPSIPEPTIDES)
 def test_the_amide_of_a_chain_is_the_parent_of_a_cyclic_depsipeptide(smiles, name, tier):
-    """ (:18184,:18189): a chain amide (class 11) is senior to the lactone and the lactams of the ring
+    """(): a chain amide (class 11) is senior to the lactone and the lactams of the ring
     (class 16), so the ring is a prefix of the amide parent with its oxo groups: at the commit that let the ring esters
     step aside (``) these molecules were named on the ring with every group cited as a prefix and no suffix
     ('...-hexaoxo-...-1-oxa-...cyclononadecane', the amide an amido prefix), because the amide parent was not built; the
-    amide-parent selection of item 7 (``, builds it."""
+    amide-parent selection of item 7 (``) builds it."""
     row = tier_row(smiles, "best-effort")
     assert row["name"] == name, row
     assert row["tier"] == tier, row

@@ -1,6 +1,6 @@
 """Imidic acid esters beyond the =NH oxygen ester: imidothioates, N-substituted imidates, hydrazonates,
-carbamimidothioates "Esters of acids modified by functional replacement nomenclature",
-, the Blue Book-31999;.
+carbamimidothioates ("Esters of acids modified by functional replacement nomenclature",
+the Blue Book).
 
 Each was named by the systematic imine/hydrazone form and shipped ``pin_verified``
 ('1-(methylsulfanyl)ethan-1-imine', '1-ethoxy-N-methylethan-1-imine',
@@ -17,7 +17,7 @@ from tests.support.read_back import same_key
 pytestmark = pytest.mark.opsin_gate
 
 
-# (smiles, PIN): the first five are Blue Book examples (:31993-:31999,:33473-:33485)
+# (smiles, PIN): the first five are Blue Book examples
 BOOK = [
     ("CSC(=N)c1ccccc1", "methyl benzenecarboximidothioate"),
     ("CCOC(CC)=NN", "ethyl propanehydrazonate"),
@@ -46,10 +46,10 @@ def test_imidic_ester_pin(namer, smiles, expected):
 # A ring stem without a strict-path name for its imidic acid (a heteroaromatic or fused ring) takes the name of
 # the carboxylic acid of the same ring with '-carboxylic acid' turned into the ester suffix:
 # (the Blue Book) "names of esters are all derived from acids modified by functional replacement whose
-# substitutive names are systematically formed", 'methyl benzenecarboximidothioate (PIN)' (:31997). These were
+# substitutive names are systematically formed", 'methyl benzenecarboximidothioate (PIN)'. These were
 # '1-(methylsulfanyl)-1-(pyridin-4-yl)methanimine' and the like, shipped pin_verified; the molecule with a
-# stereo element in the organyl group R' cites it there ('(2S)-2-chloropropyl'), as (:44639) "When they
-# relate to substituent groups, they are cited at the front of the corresponding prefix" (:44643).
+# stereo element in the organyl group R' cites it there ('(2S)-2-chloropropyl'), as "When they
+# relate to substituent groups, they are cited at the front of the corresponding prefix".
 RING_STEMS = [
     ("CSC(=N)c1ccncc1", "methyl pyridine-4-carboximidothioate"),
     ("CSC(=N)c1ccco1", "methyl furan-2-carboximidothioate"),
@@ -71,14 +71,14 @@ def test_a_ring_stem_without_an_imidic_acid_name_and_a_stereo_organyl_group(smil
 
 
 # The ester of an imidic acid is class 9, senior to the amides, nitriles, aldehydes, ketones and alcohols
-#,:18162); a name that cites the group as an imine is not the PIN, and a molecule whose ester
+#; a name that cites the group as an imine is not the PIN, and a molecule whose ester
 # this handler does not build (a group on the N of a heteroaromatic stem, a stereo element in the stem) is no
 # longer labelled one.
 @pytest.mark.parametrize("smiles", [
     "CSC(=N)CCO", "CSC(=N)CC(=O)N", "CSC(=N)CC#N", "CSC(=N)CC(=O)C", "CSC(=N)CC=O",
     "CSC(=NC)c1ccncc1",
     "C[C@H](Cl)CSC(=N)C1CCC[C@@H](C)C1",
-    # class 7a (:18172) puts the carboximidic acids before the sulfonic and the sulfinic acids, and
+    # class 7a puts the carboximidic acids before the sulfonic and the sulfinic acids, and
     # the esters keep the order of their acids (ASSUMED: class 9 states no order): the sulfonate and the sulfinate
     # are junior to the imidic ester
     "CSC(=N)CCS(=O)(=O)OC", "CSC(=N)CCS(=O)OC", "CSC(=N)c1ccc(cc1)S(=O)(=O)OC",
@@ -97,8 +97,8 @@ def test_an_imine_name_of_an_imidic_ester_is_not_a_pin(smiles):
 def test_a_phosphate_group_beside_the_imidic_ester_is_a_prefix_at_the_default_tier(smiles, expected):
     # the default tier reads the group as the imine and builds the ester; the best-effort tier reads the phosphate
     # ester as the principal group and named the molecule 'propyl dimethyl phosphate', below the PIN. The class 7c
-    # esters of phosphorus (:18172) are junior to the imidic ester, so both give the ester (the second row's best-effort
-    # name is a prefix spelling below the PIN,
+    # esters of phosphorus are junior to the imidic ester, so both give the ester (the second row's best-effort
+    # name is a prefix spelling below the PIN)
     from tests.support.pin_tiers import name_breadth, name_default
     from tests.support.rt_assert import name_is_rt_exact
     default, breadth = name_default(smiles), name_breadth(smiles)
@@ -114,7 +114,7 @@ def test_the_tier_of_a_fused_ring_stem_does_not_depend_on_the_tier_asked():
     assert name_default(smiles)["tier"] == name_breadth(smiles)["tier"] == "pin_verified"
 
 
-# an unsaturated chain: the principal chain is the longest "Greater number of skeletal atoms"),
+# an unsaturated chain: the principal chain is the longest ("Greater number of skeletal atoms"),
 # then the one with the greater number of multiple bonds, then of double bonds;
 # its multiple bonds are cited by 'ene' / 'yne' endings, never as an ylidene / ylidyne prefix on a shorter chain
 UNSATURATED = [
@@ -164,8 +164,8 @@ def test_n_hydroxy_imidic_ester(namer, smiles, expected):
 
 
 # An N-alkoxy imidic ester. The ester is class 9 of (the Blue Book), senior to the imines
-# (class 20), so the ester names the molecule and the N group is a prefix, as 'N-hydroxy' (: and 'N-sulfanyl'
-# are: 'ethyl N-sulfanylbenzenecarboximidothioate (PIN)',:31999). The old path named these
+# (class 20), so the ester names the molecule and the N group is a prefix, as 'N-hydroxy' (:) and 'N-sulfanyl'
+# are: 'ethyl N-sulfanylbenzenecarboximidothioate (PIN)'. The old path named these
 # '1-methoxy-1-(methoxyimino)ethane' (changed from "left to the old path"; OPSIN reads each name below back to the input).
 N_ALKOXY = [
     ("CC(=NOC)OC", "methyl N-methoxyethanimidate"),
@@ -206,7 +206,7 @@ def test_n_hydroxy_and_hydrazonothio_edges_are_not_claimed(namer, smiles):
 
 
 @pytest.mark.parametrize("smiles,name,producer", [
-    ("CC(=N)OC", "methyl ethanimidate", "inner:imidate"),                  #:31993
+    ("CC(=N)OC", "methyl ethanimidate", "inner:imidate"),                  #
     ("CCOC(=N)N(C)C", "ethyl N,N-dimethylcarbamimidate", "inner:imidate"),
 ])
 def test_the_imidate_handler_keeps_its_molecules(namer, smiles, name, producer):

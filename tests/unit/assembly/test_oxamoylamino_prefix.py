@@ -1,7 +1,7 @@
-"""The group H2N-CO-CO-NH- is 'oxamoylamino' (preferred prefix), the Blue Book), and H2N-CO-CO- is
-'oxamoyl (preferred prefix)' (:17784): the acyl writers map the acid name 'amino(oxo)acetic acid' to them
+"""The group H2N-CO-CO-NH- is 'oxamoylamino' (preferred prefix) (the Blue Book), and H2N-CO-CO- is
+'oxamoyl (preferred prefix)': the acyl writers map the acid name 'amino(oxo)acetic acid' to them
 (assembly/substituent_naming.acid_name_to_amido_prefix, acid_name_to_acyl_prefix). 'oxamoyl' numbers none of its
-atoms, so a labelled molecule keeps the located form,:44251)."""
+atoms, so a labelled molecule keeps the located form."""
 import pytest
 
 from orthonym.assembly.substituent_naming import acid_name_to_acyl_prefix, acid_name_to_amido_prefix
@@ -34,7 +34,7 @@ def test_a_labelled_group_keeps_the_located_form():
 
 
 def test_oxamoyl_is_cited_bare():
-    """'2-oxamoylpyridine-3-carboxylic acid (PIN)' (:32966): a simple prefix, no enclosing marks."""
+    """'2-oxamoylpyridine-3-carboxylic acid (PIN)': a simple prefix, no enclosing marks."""
     from orthonym.cli import _tiered_namer
     row = _tiered_namer("pin", "best-effort").name_tiered("NC(=O)C(=O)NNC(=S)Nc1cc(S(=O)(=O)N(C)C)ccc1C")
     assert "(oxamoyl)" not in (row["name"] or "") and "2-oxamoylhydrazin-1-yl" in (row["name"] or ""), row

@@ -1,7 +1,7 @@
 """The acid word of an ester of a ring acid cites its stereodescriptors at the ring's own locants (lane/c4, 2026-11-19).
 
- "General methodology" (the Blue Book): "All preferred IUPAC names for esters are named by functional
-class nomenclature." "NAMING OF STEREOISOMERS" (:44639): stereodescriptors "do not change the name or the numbering
+"General methodology" (the Blue Book): "All preferred IUPAC names for esters are named by functional
+class nomenclature." "NAMING OF STEREOISOMERS": stereodescriptors "do not change the name or the numbering
 of a compound"; "When they relate to substituent groups, they are cited at the front of the corresponding prefix."
 
 ``rules.esters._collect_ester_fragment_stereo`` numbers the acid part by counting bonds out from the C=O carbon. For a

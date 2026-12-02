@@ -317,7 +317,7 @@ def _uid() -> int:
 
 def _trusted(path: Path, directory: bool) -> bool:
     """``path`` is a real directory (``directory``) or a regular file of this user that no one else can write:
-    no symlink (``os.lstat``), owned by ``_uid``, no group or other write bit."""
+    no symlink (``os.lstat``), owned by ``_uid()``, no group or other write bit."""
     try:
         st = os.lstat(path)
     except OSError:

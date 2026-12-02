@@ -8,7 +8,7 @@ of a bicycle, and named the rest as an open chain: '4-(acetyloxy)-2-(ethan-1-yl)
 1-methylpiperidine' for tropan-3-yl acetate, and, with the acid-word defect,
 '2-(ethan-1-yl)-1-methyl-4-(nonanoyloxy)piperidine' for tropisetron.
 (the Blue Book) names a monocycle only ("The names of saturated monocyclic
-hydrocarbons are formed by attaching the nondetachable prefix 'cyclo'..."), so
+hydrocarbons are formed by attaching the nondetachable prefix 'cyclo' ..."), so
 the parent must be a whole monocyclic ring system, the guard
 `_handler_shared._generate_ring_parent` already uses.
 """

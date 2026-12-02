@@ -16,7 +16,7 @@ import orthonym.namer as _namer
 
 pytestmark = pytest.mark.unit
 
-# OPSIN-authoritative naphthalene-4a,8a-diol (BB 3755/24744/26866 verbatim PIN).
+# OPSIN-authoritative naphthalene-4a,8a-diol (the Blue Book verbatim PIN).
 DIOL = "OC12C=CC=CC1(O)C=CC=C2"
 
 
@@ -39,9 +39,9 @@ def test_r12_unsubstituted_hydrofused_unregressed(smiles, expected):
 
 
 def test_r7_benzene_carbothioamide():
-    """R7, BB 18762): a ring-attached -C(=S)NH2 on benzene is named
+    """R7 (the Blue Book): a ring-attached -C(=S)NH2 on benzene is named
     with the -carbothioamide suffix. PIN uses the no-locant `benzenecarbo...` form
-    (BB 6666 benzenecarbodithioic acid, 30000 benzenecarboximidic acid), matching
+    (the Blue Book benzenecarbodithioic acid, 30000 benzenecarboximidic acid), matching
     the existing benzenecarboximidamide / benzenecarbothiohydrazide siblings.
     Was abstaining (fell to substituent naming -> mangled -> unknown)."""
     from orthonym.namer import name_compound
@@ -68,7 +68,7 @@ def test_r7_n_substituted_thioamide_no_atom_drop(smiles, label):
 
 
 def test_r6_benzophenone_demoted_to_diphenylmethanone():
-    """R6, BB 28326/28378): benzophenone is retained for GENERAL
+    """R6 (the Blue Book): benzophenone is retained for GENERAL
     nomenclature only; the PIN is the systematic diphenylmethanone. Mirror of the
     already-demoted acetophenone -> 1-phenylethan-1-one."""
     from orthonym.namer import name_compound
@@ -80,7 +80,7 @@ def test_r6_substituted_diaryl_ketone_unregressed():
     cases (regression guard for the benzophenone demotion)."""
     from orthonym.namer import name_compound
     # (the Blue Book): "The second and further substituents are each enclosed with
-    # parentheses even for simple substituents"; '(4-chlorophenyl)(phenyl)methanone oxime' (:47666)
+    # parentheses even for simple substituents"; '(4-chlorophenyl)(phenyl)methanone oxime'
     assert name_compound("O=C(c1ccccc1)c1ccc(C)cc1", style="pin") == "(4-methylphenyl)(phenyl)methanone"
 
 

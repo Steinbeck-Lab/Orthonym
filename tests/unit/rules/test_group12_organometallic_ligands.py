@@ -5,15 +5,15 @@ A functionalised organyl ligand on Zn/Cd/Hg ('C1CCC(=O)C(C1)[Hg]Cl', a milestone
 best-effort gap row) is named at the best-effort tier only:
 (the Blue Book) "Coordination nomenclature is the primary nomenclature method
 used to name organometallic compounds containing elements of Groups 3 through 12", so
-the metal is the central atom whatever its ligand carries, and (:39735) notes
+the metal is the central atom whatever its ligand carries, and notes
 no PIN for these metals. The name takes the producer's compositional form, as in
-'methylmagnesium iodide',:40197).
+'methylmagnesium iodide'.
 
 The producer now encloses a compound or locant-bearing ligand prefix --
-(the Blue Book) "Parentheses are used around compound... and complex...
-prefixes"; (:7255) around simple prefixes with locants, as in
-'(propan-2-yl)cyanamide (PIN)' (:33535) -- and multiplies identical ligands once,
-as in '1,4-di(propan-2-yl)cyclohexane (PIN)' (:25719). It used to ship
+(the Blue Book) "Parentheses are used around compound ... and complex ...
+prefixes"; around simple prefixes with locants, as in
+'(propan-2-yl)cyanamide (PIN)' -- and multiplies identical ligands once,
+as in '1,4-di(propan-2-yl)cyclohexane (PIN)'. It used to ship
 'propan-2-ylmercury chloride' and '(propan-2-yl)(propan-2-yl)zinc'.
 
 Every expected name is read back by a FRESH OPSIN call (tests.support.rt_assert).
@@ -71,7 +71,7 @@ def _assert_reads_back_exactly(name, smiles):
     assert name_is_rt_exact(name, smiles), f"{name!r}: no full-key round trip"
 
 
-# Group-12 spellings /, the Blue Book /:7255).
+# Group-12 spellings (/ the Blue Book).
 GROUP12 = [
     ("CC(C)[Hg]Cl", "(propan-2-yl)mercury chloride"),
     ("CC(C)[Zn]C(C)C", "di(propan-2-yl)zinc"),
@@ -87,7 +87,7 @@ def test_group12_ligand_spelling(smiles, expected, tier):
     name = row.get("name")
     assert name == expected, f"{smiles} ({tier}): {name!r}"
     _assert_reads_back_exactly(name, smiles)
-    assert row["is_pin"] is False  #, the Blue Book
+    assert row["is_pin"] is False  # the Blue Book
 
 
 @pytest.mark.parametrize("smiles,expected", [

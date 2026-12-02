@@ -6,9 +6,9 @@
 * An input with iodine of its own: each choice of iodine stems to respell is read back; the first that OPSIN reads to
   the input's drawing ships.
 * A stem that begins an enclosed prefix ships when the spelling parser shows the prefixes keep their alphanumerical
-  order "Simple prefixes... are arranged alphabetically", the Blue Book), so (g) numbers them
+  order ("Simple prefixes ... are arranged alphabetically", the Blue Book), so numbers them
   as in the iodine name.
-* A neutral chlorine with two bonds is the λ3 radical "Nonstandard bonding numbers"); a chloranuide with
+* A neutral chlorine with two bonds is the λ3 radical ("Nonstandard bonding numbers"); a chloranuide with
   three bonds has an odd number of electrons and no name.
 Every name is systematic_verified, never a PIN (another drawing never certifies one).
 """

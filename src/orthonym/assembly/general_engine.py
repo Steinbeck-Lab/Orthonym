@@ -42,18 +42,18 @@ _SUPPORTED_SUFFIX_STYLES = {
 # adds no skeletal atom: it CONVERTS one parent-hydride atom into the
 # characteristic group, so its locant designates THAT atom and no other.
 #
-# "Cyclic ketones" (the Blue Book Blue Book heading;
-# sentence at:28386) -- "Names of cyclic ketones are formed substitutively
-# by using the suffix 'one'. As the formation of ketones is achieved by the
-# conversion of a methylene, >CH2, group into a >C=O group, the suffix 'one'
-# with appropriate locants can be added to the name of parent hydrides having
-# such groups.":28390 -- "Ketones resulting from the substitution of >CH2
-# groups are named substitutively using the suffix 'one' to designate the
-# principal characteristic group." The section's own example is
-# `bicyclo[3.2.1]octan-2-one (PIN)` (:28396) -- a von Baeyer ketone whose
-# locant is the carbonyl carbon, not a neighbour of it.
+# "Cyclic ketones" (the Blue Book heading;
+# sentence at) -- "Names of cyclic ketones are formed substitutively
+#   by using the suffix 'one'.  As the formation of ketones is achieved by the
+#   conversion of a methylene, >CH2, group into a >C=O group, the suffix 'one'
+#   with appropriate locants can be added to the name of parent hydrides having
+# such groups." -- "Ketones resulting from the substitution of >CH2
+#   groups are named substitutively using the suffix 'one' to designate the
+#   principal characteristic group."   The section's own example is
+# `bicyclo[3.2.1]octan-2-one (PIN)` -- a von Baeyer ketone whose
+#   locant is the carbonyl carbon, not a neighbour of it.
 #
-# The FG SMARTS match is NOT a proxy for that atom. The shipped ketone pattern
+# The FG SMARTS match is NOT a proxy for that atom.  The shipped ketone pattern
 # is `[#6][CX3](=O)[#6]` (perception/functional_groups.py:342), so a match also
 # contains BOTH flanking carbons; the previous `min(atom_to_locant[i] for i in
 # on_cage)` therefore cited whichever neighbour happened to number lowest.
@@ -67,7 +67,7 @@ def _inline_suffix_locant(pg, match, parent_set, atom_to_locant):
     -- the primitive that already owns the "which atom of this SMARTS match
     bears the locant" question, driven by ``seniority.PG_ATTACHMENT_INDICES``
     (``ketone`` -> ``[1]``, the alcohol/thiol/amine family -> the carbon(s),
-    ``imine`` -> the SMARTS-leading carbon by default). ``min`` over the
+    ``imine`` -> the SMARTS-leading carbon by default).  ``min()`` over the
     survivors matches that primitive's documented contract for multi-position
     groups such as ``secondary_amine`` -> ``[1, 2]``.
 
@@ -91,17 +91,17 @@ def _inline_suffix_locant(pg, match, parent_set, atom_to_locant):
 # and whose SMARTS have been audited to lead with the locant-bearing atom, so
 # ``_pg_attachment_atoms``' index-0 default is correct for them:
 #
-# carboxylic_acid [CX3](=O)[OX2H1] -> 0 is the acyl C
-# ester [CX3](=O)[OX2][#6] -> 0 is the acyl C
-# primary/secondary/
-# tertiary_amide [CX3](=O)[NX3...] -> 0 is the acyl C
-# primary/secondary/
-# tertiary_sulfonamide [SX4](=O)(=O)[NX3...] -> 0 is the S
-# amidine [CX3](=[NX2])[NX3;...] -> 0 is the amidine C
-# nitrile [CX2]#[NX1] -> 0 is the nitrile C
-# aldehyde [CX3;H1,H2](=O) -> 0 is the carbonyl C
+#   carboxylic_acid        [CX3](=O)[OX2H1]                -> 0 is the acyl C
+#   ester                  [CX3](=O)[OX2][#6]              -> 0 is the acyl C
+#   primary/secondary/
+#     tertiary_amide       [CX3](=O)[NX3...]               -> 0 is the acyl C
+#   primary/secondary/
+#     tertiary_sulfonamide [SX4](=O)(=O)[NX3...]           -> 0 is the S
+#   amidine                [CX3](=[NX2])[NX3;...]          -> 0 is the amidine C
+#   nitrile                [CX2]#[NX1]                     -> 0 is the nitrile C
+#   aldehyde               [CX3;H1,H2](=O)                 -> 0 is the carbonyl C
 #
-# This list is NOT decoration. ``_pg_attachment_atoms`` silently falls back to
+# This list is NOT decoration.  ``_pg_attachment_atoms`` silently falls back to
 # SMARTS index 0 for any unknown FG, and for the ``phenol``/``aromatic_amine``/
 # ``enol`` SMARTS index 0 is the HETEROATOM -- a gap that became a live
 # regression once before (see the C2 block in seniority.py). Anything
@@ -118,14 +118,14 @@ _LEADING_ANCHOR_RING_PGS = frozenset({
 def _pg_bearing_ring_atoms(mol, pg, match, ring_set):
     """Ring atoms that BEAR the principal characteristic group.
 
-    The raw SMARTS match is not the answer. ``[#6][CX3](=O)[#6]`` matches a
+    The raw SMARTS match is not the answer.  ``[#6][CX3](=O)[#6]`` matches a
     ring ketone's carbonyl carbon *and both of its ring neighbours*, so
     intersecting the whole match with the ring hands the numbering comparator
     three atoms for a monoketone and all six for a para-dione -- identical for
     every candidate orientation, which silently neuters the principal-group
     criterion and lets ring unsaturation win instead.
-    (``the Blue Book``) settles the intended outcome at ``:28320``:
-    ``1,4-benzoquinone cyclohexa-2,5-diene-1,4-dione (PIN)`` -- the dione
+    (the Blue Book) settles the intended outcome at:
+    ``1,4-benzoquinone   cyclohexa-2,5-diene-1,4-dione (PIN)`` -- the dione
     takes 1,4, the diene takes 2,5.
 
     So ask the one question both ring-suffix styles share: *which ring atom
@@ -135,13 +135,13 @@ def _pg_bearing_ring_atoms(mol, pg, match, ring_set):
       characteristic atom is itself a ring atom; that is the answer.
     * appended suffix (``carboxylic acid``/``carbaldehyde``/``carbonitrile``/
       ``carboxamide``/``sulfonamide``/...) -- the anchor hangs off the ring, so
-      the locant belongs to the ring atom it is attached to. Intersecting the
+      the locant belongs to the ring atom it is attached to.  Intersecting the
       raw match with the ring returns *nothing* for these, which is why an
       unsubstituted ring acid numbered its own attachment carbon 4.
 
     Atom selection is delegated to ``parent_selection._pg_attachment_atoms``
     (driven by ``seniority.PG_ATTACHMENT_INDICES``) -- the primitive that
-    already owns "which atom of this SMARTS match bears the locant". An FG with
+    already owns "which atom of this SMARTS match bears the locant".  An FG with
     neither a table entry nor a place on ``_LEADING_ANCHOR_RING_PGS`` is treated
     as undeclared and falls back to the historical whole-match behaviour rather
     than silently trusting SMARTS index 0.
@@ -168,7 +168,7 @@ def _pg_bearing_ring_atoms(mol, pg, match, ring_set):
 
 
 def _urea_ring_carboxamide_match(mol, functional_groups, ring_set):
-    """ (the Blue Book): '...the -CO-NH2 group attached to a ring, ring
+    """(the Blue Book): '...the -CO-NH2 group attached to a ring, ring
     system, or to a heteroacyclic parent' takes the ring '-carboxamide' suffix
     (``piperidine-1-carboxamide (PIN)``), NOT a 'carbamoyl' substituent prefix.
 
@@ -291,7 +291,7 @@ def _common_refusal(mol, allow_charged: bool = False) -> Optional[str]:
 
 
 def _skeletal_anion_base(mol, acls, atom_idx) -> Optional[str]:
-    """ skeletal-atom ``-ide``/``-uide`` base for an anion ALREADY
+    """skeletal-atom ``-ide``/``-uide`` base for an anion ALREADY
     known to sit on the parent-hydride skeleton (a ring/chain atom of the
     numbered parent).
 
@@ -303,7 +303,7 @@ def _skeletal_anion_base(mol, acls, atom_idx) -> Optional[str]:
     ``-ide`` on the ring parent (``pyrrol-1-ide``, ``1,2,3-triazol-1-ide``,
     ``1,3,5-triazin-1-ide``; every one OPSIN-round-trips). An ACYCLIC aminide is
     an amine substituent (``-NH-``) that is not skeletal to a hydrocarbon/ring
-    parent -- the Blue Book's own ``...triazol-4-ium-3-aminide`` (:42460) is an
+    parent -- the Blue Book's own ``...triazol-4-ium-3-aminide`` is an
     N-substituted EXOCYCLIC aminide the ring/cage producer cannot build -- so it
     returns None (fail closed), leaving that class to the PIN/cage path.
 
@@ -335,11 +335,11 @@ def _skeletal_anion_base(mol, acls, atom_idx) -> Optional[str]:
 def _multiplied_ionic_suffix(kind: str, n: int) -> Optional[str]:
     """The ionic suffix ``kind`` ('ium', 'ylium', 'ide', 'uide') cited ``n`` times, or None beyond the tables.
 
-     "General methodology" (the Blue Book), (c) "before suffixes that are composed of two or more cumulative
-    suffixes" (:7110), example:7114: 'bis(ylium)' (multiple preferred suffix, describes two 'ylium' suffixes, see
-    ; whereas 'diylium' could describe a cation radical suffix), 'ethane-1,2-bis(ylium) (PIN)' (:41539). The
-    'ylium' suffix is composed of 'yl' and 'ium', so it takes 'bis', 'tris',...; 'ium', 'ide' and 'uide' are simple suffixes
-    and keep 'di', 'tri' ('1,4-dioxane-1,4-diium (PIN)':41409, '1,3-dithiocane-1,3-diide (PIN)':41313)."""
+    "General methodology" (the Blue Book), (c) "before suffixes that are composed of two or more cumulative
+    suffixes", example: 'bis(ylium)' (multiple preferred suffix, describes two 'ylium' suffixes, see
+    whereas 'diylium' could describe a cation radical suffix), 'ethane-1,2-bis(ylium) (PIN)'. The
+    'ylium' suffix is composed of 'yl' and 'ium', so it takes 'bis', 'tris', ...; 'ium', 'ide' and 'uide' are simple suffixes
+    and keep 'di', 'tri' ('1,4-dioxane-1,4-diium (PIN)', '1,3-dithiocane-1,3-diide (PIN)')."""
     if n == 1:
         return kind
     if kind == 'ylium':
@@ -356,7 +356,7 @@ def _charge_suffix_text(mol, atom_to_locant, parent_only: bool = False,
     ``-1-ium`` / ``-2-ylium`` / ``-1-ide`` / ``-1-uide`` (or the multiplied
     ``-1,4-diium`` / ``-1,2-bis(ylium)`` / ``-1,4-diide`` forms: ``_multiplied_ionic_suffix``).
 
-      ``parent_only``: the DEFAULT (False) keeps the GLOBAL scope --
+    ``parent_only``: the DEFAULT (False) keeps the GLOBAL scope --
     the whole molecule must be single-sign (a plain cation OR anion), which is
     right for ``general_engine``'s whole-molecule suffix. The universal
     coverage-floor calls it with ``parent_only=True`` because it resolves charge
@@ -390,7 +390,7 @@ def _charge_suffix_text(mol, atom_to_locant, parent_only: bool = False,
         charge sits on an off-parent oxygen -- the PIN charged path owns those;
       * diazonium / acylium cations -- the PIN path owns those;
       * a multiply-charged single atom, mixed sign centres, mixed suffix kinds,
-        an internal-only nitro/azide/N-oxide/diazo) charge, or a
+        an internal-only (nitro/azide/N-oxide/diazo) charge, or a
         multiplicity beyond the simple table.
     """
     from ..perception.ions import get_ion_sites
@@ -429,11 +429,11 @@ def _charge_suffix_text(mol, atom_to_locant, parent_only: bool = False,
             ccls = classify_cation(mol, site)
             from ..rules.lambda_convention import ring_halogen_ion
             if ring_halogen_ion(mol, idx) == 'cation':
-                ccls = 'ylium'        # a ring iodonium centre: the lambda hydride less a hydride,
+                ccls = 'ylium'        # a ring iodonium centre: the lambda hydride less a hydride
             if ccls == 'ylium':
-                base = 'ylium'        #: loss of H- from a skeletal C
+                base = 'ylium'        # loss of H- from a skeletal C
             elif ccls in ('aminium', 'onium', 'quaternary'):
-                base = 'ium'          #: protonated / substituted skeletal heteroatom
+                base = 'ium'          # protonated / substituted skeletal heteroatom
             else:
                 return None           # diazonium / acylium -> PIN path owns it
         per_locant_base.append((atom_to_locant[idx], base))
@@ -454,7 +454,7 @@ def _charge_suffix_text(mol, atom_to_locant, parent_only: bool = False,
 
 
 #: The order of the cumulative ionic suffixes of one parent hydride, "Ionic centers in the same parent
-#: structure" (the Blue Book), sentence:42417: "combining appropriate cumulative suffixes at the end of the name of a
+#: structure" (the Blue Book), sentence: "combining appropriate cumulative suffixes at the end of the name of a
 #: parent hydride in the order 'ium', 'ylium', 'ide', 'uide'".
 _CUMULATIVE_SUFFIX_ORDER = ('ium', 'ylium', 'ide', 'uide')
 
@@ -463,10 +463,10 @@ def _cumulative_charge_suffix_text(mol, atom_to_locant) -> Optional[Tuple[str, T
     """The cumulative ionic suffix of the skeletal centres of ONE numbered parent, however many of each kind it holds:
     ``-1-ium-2-uide``, ``-1,3-diium``, ``-1,3-diium-2-ide``; the ionic centres off the parent are the caller's.
 
-     (the Blue Book): "Zwitterionic compounds with the ionic centers in the same parent structure may be
+    (the Blue Book): "Zwitterionic compounds with the ionic centers in the same parent structure may be
     named by combining appropriate cumulative suffixes at the end of the name of a parent hydride in the order 'ium',
-    'ylium', 'ide', 'uide'" (:42417) and "Multiplying prefixes 'di-', 'tri-', etc.... are added to specify the number of
-    each kind of ionic center" (:42419); the locants of one kind are cited together before its suffix, as in
+    'ylium', 'ide', 'uide'" and "Multiplying prefixes 'di-', 'tri-', etc. ... are added to specify the number of
+    each kind of ionic center"; the locants of one kind are cited together before its suffix, as in
     '5lambda5,7lambda5-spiro[...]-5,7-bis(ylium)-6-uide (PIN)'. The kinds are those of ``_charge_suffix_text`` (the same
     perception and classifiers, so the two never disagree about what a centre spells), here any mixture of them on the
     parent. None (the caller refuses) for a parent with no ionic centre of its own, a multiply charged atom, a centre
@@ -521,7 +521,7 @@ def _append_charge_suffix(name: str, mol, atom_to_locant,
     ``-ide``/``-uide``) start with i/y/u. The MULTIPLIED forms
     (``-1,4-diium``/``-1,4-diide``/...) begin with the consonant of the
     multiplier (di/tri/...), so the terminal 'e' must be RETAINED
-    (a) elides only before a vowel or 'y'), e.g.
+    (elides only before a vowel or 'y'), e.g.
     ``1,4-diazine``->``1,4-diazine-1,4-diium`` (NOT
     ``diazin-1,4-diium``). Returns ``(charged_name, charged_atom_ids)``, or
     None to FAIL CLOSED (a charge that is not expressible, or a co-occurring
@@ -536,18 +536,18 @@ def _append_charge_suffix(name: str, mol, atom_to_locant,
 
 
 def _elide_before_ionic_suffix(name: str, cs: str) -> str:
-    """(a) / (:42417) parent-'e' elision before an ionic suffix.
+    """/ parent-'e' elision before an ionic suffix.
 
-    The governing rule is ** "ELISION OF VOWELS"** (:7591), clause
-    **(a)** (:7595): *"the terminal letter 'e' in names of parent
+    The governing rule is "ELISION OF VOWELS"**, clause
+    : *"the terminal letter 'e' in names of parent
     hydrides or endings 'ene' and 'yne' when followed by a suffix or 'en' ending
-    beginning with 'a', 'e', 'i', 'o', 'u', or 'y'"*. ** "Ionic centers
-    in the same parent structure"** (:42417) restates it for ionic suffixes
+    beginning with 'a', 'e', 'i', 'o', 'u', or 'y'"*. "Ionic centers
+    in the same parent structure"** restates it for ionic suffixes
     specifically: *"The final letter 'e' of the name of a parent hydride, or of
     an 'ide' or 'uide' suffix, is elided before the letter 'i' or 'y', or before
-    a cumulative suffix beginning with a vowel."* (NOT, which is
+    a cumulative suffix beginning with a vowel."* (NOT which is
     "The basic numerical prefixes 'di', 'tri', 'tetra', etc." -- multiplication,
-    not elision.) The single-charge bases
+    not elision.)  The single-charge bases
     (``ium``/``ylium``/``ide``/``uide``/``olate``) start with a vowel or 'y' ->
     elide (``...pentaene`` -> ``...pentaen-6-ium``). The MULTIPLIED forms
     (``-1,4-diium``) begin with the multiplier's consonant -> the 'e' is
@@ -567,8 +567,8 @@ def _genuine_ion_sites(mol):
     ``4-methyl-2-oxo-1,2-oxaphospholane`` for ``CC1CO[PH+](C1)[O-]``.
 
     That subtraction has moved to its root cause,
-    ``perception/ions.py::_semipolar_chalcogenide_atoms`` /
-    , so ``get_ion_sites`` no longer reports the pair at all and
+    ``perception/ions.py::_semipolar_chalcogenide_atoms`` (/
+    ), so ``get_ion_sites`` no longer reports the pair at all and
     every other caller is fixed too, not just this one.
 
     The local version is not merely redundant, it was WRONG, and it is worth
@@ -610,8 +610,8 @@ def _orient_chain_for_ionic_centres(mol, chain, atom_to_locant):
     """``atom_to_locant`` of a chain parent with the numbering direction that gives its ionic
     centres the lowest locants.
 
-     NUMBERING (the Blue Book), criterion (c) "principal characteristic groups and
-    free valences (suffixes)" (:3256): a cumulative suffix ('-ylium', (2),:4777,
+    NUMBERING (the Blue Book), criterion (c) "principal characteristic groups and
+    free valences (suffixes)": a cumulative suffix ('-ylium',
     "Cumulative suffixes are used to designate radicals, ions, radical ions") is a suffix, and
     it is decided before unsaturation and the detachable prefixes. The chain numbering the
     features carry does not know the charge, so 'CC[CH2+]' and '[CH2+]CC' were numbered by the
@@ -641,7 +641,7 @@ _ZWIT_CATION_BASES = {
 # input InChIKey; they are the parametrised cases in
 # ``tests/unit/assembly/test_general_engine_zwitterion.py::SKELETAL_ZWITTERIONS``.
 # NB ``classify_anion`` returns 'aminide' for a ring N(-), which is deliberately
-# NOT in this table -- the Blue Book's own aminide zwitterion (:42460,
+# NOT in this table -- the Blue Book's own aminide zwitterion (
 # ``N,1,4-triphenyl-1H-1,2,4-triazol-4-ium-3-aminide``) needs an N-substituted
 # aminide the cage producer cannot build, so it fails closed instead.
 _ZWIT_SKELETAL_ANION_BASES = {
@@ -655,47 +655,47 @@ def _zwitterion_suffix_plan(mol, atom_to_locant, allow_fg_anion: bool = True):
     """Cumulative ionic suffixes for a NET-NEUTRAL zwitterion whose ionic
     centres lie in THIS numbered parent.
 
-    **The governing case is ** "Zwitterionic compounds with at least one
-    ionic center on a characteristic group" (heading:42445). Its sentence
-    (:42447): *"Zwitterionic compounds with at least one ionic center on a
+    **The governing case is "Zwitterionic compounds with at least one
+    ionic center on a characteristic group" (heading). Its sentence
+    : *"Zwitterionic compounds with at least one ionic center on a
     characteristic group may be named by adding the appropriate ionic suffix to
-    the name of the ionic parent hydride. In names, cationic suffixes are cited
-    before anionic suffixes."* Worked (PIN) example (:42456)
+    the name of the ionic parent hydride.  In names, cationic suffixes are cited
+    before anionic suffixes."* Worked (PIN) example
     ``1-methyl-4,6-diphenylpyridin-1-ium-2-carboxylate`` — a SKELETAL ring
     ``-ium`` plus a characteristic-group-derived anionic suffix, which is exactly
     the shape of the R7 target's ``-6-ium-2-olate`` (the ``-olate`` branch below).
 
-    **** "Ionic centers in the same parent structure" (heading:42415)
+    "Ionic centers in the same parent structure" (heading)
     governs the other branch — both centres skeletal to the parent hydride — and
-    supplies the construction and elision used by BOTH branches.:42419: *"For
+    supplies the construction and elision used by BOTH branches.: *"For
     nomenclature purposes, zwitterionic compounds having the ionic centers in the
-    same parent structure are not considered as neutral compounds."*:42417:
+    same parent structure are not considered as neutral compounds."*:
     *"…may be named by combining appropriate cumulative suffixes at the end of
-    the name of a parent hydride in the order 'ium', 'ylium', 'ide', 'uide'. …
+    the name of a parent hydride in the order 'ium', 'ylium', 'ide', 'uide'.  …
     In either case anionic suffixes are cited after cationic suffixes in the
-    name… The final letter 'e' … is elided before the letter 'i' or 'y'…"*
+    name…  The final letter 'e' … is elided before the letter 'i' or 'y'…"*
 
     This is the ZWITTERION widening of the -P5 charge-suffix layer. That
     layer (``_charge_suffix_text``) is gated on NET molecular charge and
     explicitly declines the mixed-sign case, so a zwitterion (net 0) reached
     neither the suffix nor the refusal and shipped a NEUTRAL name -- the error
-    the Blue Book itself calls out at:42439,
+    the Blue Book itself calls out at,
     ``2-methyl-4-oxo-3,4-dihydro-1H-2-benzoselenopyran-2-ium-3-ide (PIN)``
     *(not ``…-2-ium-3-id-4-one``)*.
 
-    LOCANTS. (:42447) closes with *"For assignment of lower locants,
+    LOCANTS. closes with *"For assignment of lower locants,
     ionic centers on skeletal atoms of the parent hydride are preferred to the
     locants for positions of attachment of characteristic groups denoted by
-    ionic suffixes."* This function does NOT re-number: it consumes the
-    ``atom_to_locant`` the ring/chain engine already fixed. That is sound
+    ionic suffixes."*  This function does NOT re-number: it consumes the
+    ``atom_to_locant`` the ring/chain engine already fixed.  That is sound
     because the ionic criterion never gets a choice here — for a heterocyclic
-    von Baeyer parent, (:9765) fixes the numbering from the hydrocarbon
-    system and (:9777) then assigns *"low locants … to the
+    von Baeyer parent, fixes the numbering from the hydrocarbon
+    system and then assigns *"low locants … to the
     heteroatoms considered together as a set"*, which is decided strictly BEFORE
-    any ionic-suffix locant. For the R7 target the four numberings the
+    any ionic-suffix locant.  For the R7 target the four numberings the
     bicyclo[4.4.0] descriptor permits give heteroatom sets {1,2,4}, {1,8,10},
     {3,5,6} and {6,7,9} — all distinct, so decides alone and the
-     locant sentence is satisfied VACUOUSLY (zero remaining freedom).
+    locant sentence is satisfied VACUOUSLY (zero remaining freedom).
     See ``test_p74_1_2_ionic_locant_rule_has_no_freedom_here`` and the xfail
     ``test_von_baeyer_heteroatom_locants_should_be_lowest_set`` for the separate,
     PRE-EXISTING defect that the cage engine picks {3,5,6}.
@@ -763,7 +763,7 @@ def _zwitterion_suffix_plan(mol, atom_to_locant, allow_fg_anion: bool = True):
         anion_locant = atom_to_locant[neighbour.GetIdx()]
         held.add(anion_idx)
 
-    # (:42447): cationic suffix first, then the anionic suffix.
+    #: cationic suffix first, then the anionic suffix.
     text = '-%s-%s-%s-%s' % (cation_locant, cation_base,
                             anion_locant, anion_base)
     return frozenset(held), text
@@ -796,7 +796,7 @@ def _charge_tail(name, mol, atom_to_locant, frag_bindings, has_fg_suffix: bool, 
     parent that holds it does, and a ring ion of a group is theirs). A net-neutral molecule whose parent holds ionic
     centres has those take their cumulative suffixes and those of its groups their own names
     (``_distribute_ring_zwitterion_charges``, "Ionic centers in the same parent structure",
-    the Blue Book, and "CATIONIC PREFIX NAMES",:42290), every charged atom claimed by a binding. A
+    the Blue Book, and "CATIONIC PREFIX NAMES"), every charged atom claimed by a binding. A
     parent with a suffix of its own has no cumulative ionic suffix (the scope of ``_append_charge_suffix``), a two-carbon
     chain that omits its locants has none either, and neither has a parent that holds no ionic centre itself: those
     refuse, as they did."""
@@ -826,7 +826,7 @@ def _distribute_ring_zwitterion_charges(
     name, mol, atom_to_locant, frag_bindings, has_fg_suffix,
 ):
     """NET-NEUTRAL zwitterion whose ionic centres split between the ring PARENT
-    and its SUBSTITUENTS /.
+    and its SUBSTITUENTS (/).
 
     The class: an aromatic azolide/azinide ring anion (a deprotonated ring N,
     ``-ide`` on the ring parent) conjugated to an exocyclic amidinium/iminium/
@@ -878,7 +878,7 @@ def _distribute_ring_zwitterion_charges(
             pids = tuple(sorted(s['atom_idx'] for s, _ in parent_sites))
         else:
             # more centres than one of each sign on the parent, or some in the substituents: the cumulative suffixes of
-            # the parent's own centres,
+            # the parent's own centres
             cumulative = _cumulative_charge_suffix_text(mol, atom_to_locant)
             if cumulative is None:
                 return None
@@ -968,7 +968,7 @@ def _partition(mol, features, chain, allow_mancude: bool = False,
     atom. Folding it into the suffix left everything beyond it unreachable by
     substituent discovery, and the partition was refused. A context carbon
     bonded to a chain atom is an ordinary substituent; one bonded to the amide
-    nitrogen is an N-substituent, cited with the locant *N*,
+    nitrogen is an N-substituent, cited with the locant *N* (
     see ``_amide_n_substituents``).
     """
     from ..rules.seniority import get_suffix
@@ -1002,7 +1002,7 @@ def _partition(mol, features, chain, allow_mancude: bool = False,
             if not on_chain:
                 return _refuse("PG instance not on parent chain")
             if suffix_core in _INLINE_SUFFIX_CORES:
-                # (:28386): an inline suffix CONVERTS a parent atom,
+                #: an inline suffix CONVERTS a parent atom,
                 # so its locant is that atom's -- never a flanking atom of the
                 # SMARTS match, and never an attachment atom standing in for a
                 # characteristic carbon that is off the chain.
@@ -1066,7 +1066,7 @@ def _partition(mol, features, chain, allow_mancude: bool = False,
 
 def _alpha_key(prefix: str) -> str:
     """Alphabetization key: letters only; sec-/tert- excluded, iso/neo/cyclo
-    included (IUPAC.
+    included (IUPAC).
 
     : the italicized-prefix strip is the shared primitive, not a re-derived
     copy of the literal tuple (this loop form is one of the two the
@@ -1085,7 +1085,7 @@ def _alpha_key(prefix: str) -> str:
     # regression). strip_alphanumerical_noise removes exactly what bars.
     # The letters are tier-1 letters (naming_utils._key_letters): an
     # italic 'tert'/'sec' INSIDE a compound prefix ('{2-[(tert-butoxy...)amino]
-    #...propyl}') and an isolated locant letter are not counted, exactly as in
+    # ...propyl}') and an isolated locant letter are not counted, exactly as in
     # alpha_sort_key / prefix_citation_sort_key -- the Blue Book cites
     # '2-(tert-butylimino)-3-methyl-...butanoic acid (PIN)', 'b' before 'm'.
     from .naming_utils import _key_letters
@@ -1094,12 +1094,12 @@ def _alpha_key(prefix: str) -> str:
 
 def _citation_key(prefix: str) -> tuple:
     """The order of citation of a substituent prefix: its letters (``_alpha_key``), the locants inside its name
-    (``****``, ``the Blue Book``, under ``### **** ALPHANUMERICAL ORDER``: "the lowest
+    (````, the Blue Book, under ``### ALPHANUMERICAL ORDER``: "the lowest
     locant(s) at the first point of difference"), then its R/S configuration. Prefixes that differ only in
-    configuration tie in (``:3446`` leaves the descriptors out); ``****`` (``:22603``, under
-    ``### **** CRITERIA RELATED ONLY TO CONFIGURATION``) applies "when names based on alphanumerical
-    order... are the same" and cites R before S, whatever locant each is attached at (``**** Sequence
-    Rule 4a``, ``:45465``: ``5-[(1R)-1-chloroethyl]-3-[(1S)-1-chloroethyl]``). Without these tiers the order the
+    configuration tie in (leaves the descriptors out)```` (under
+    ``### CRITERIA RELATED ONLY TO CONFIGURATION``) applies "when names based on alphanumerical
+    order ... are the same" and cites R before S, whatever locant each is attached at (``Sequence
+    Rule 4a``, : ``5-[(1R)-1-chloroethyl]-3-[(1S)-1-chloroethyl]``). Without these tiers the order the
     substituents were met decided it. The book gives no order for a Z and an E prefix: those keep the order
     they were met in."""
     from .naming_utils import _own_locants, rs_descriptor_rank_key
@@ -1122,11 +1122,11 @@ def _is_complex_prefix(name: str) -> bool:
     )
     if italicized_prefix_is_bare(name):
         return False
-    # /: consult the codebase's canonical "does this prefix need
+    # / consult the codebase's canonical "does this prefix need
     # enclosing marks" predicate. needs_brackets already knows the compound-
-    # heteroatom prefixes (nitrooxy, thiocyanato,...) that this general-engine copy
+    # heteroatom prefixes (nitrooxy, thiocyanato, ...) that this general-engine copy
     # otherwise missed, emitting them bare ('3-nitrooxy...' instead of '3-(nitrooxy)
-    #...'). A compound prefix takes bis+enclosure, a simple one di+bare -- the same
+    # ...'). A compound prefix takes bis+enclosure, a simple one di+bare -- the same
     # criterion drives both, so unifying here keeps the enclosure and multiplier
     # choices consistent (per the milestone's "one predicate, not four" rule).
     if needs_brackets(name):
@@ -1147,14 +1147,14 @@ def _is_complex_prefix(name: str) -> bool:
 def _mult_prefix(n: int, name: str) -> Optional[str]:
     """'2,2-' + this -> 'dimethyl' / 'bis(2-chloroethyl)'. None if n too big."""
     # a phase (B): enclose a complex prefix via the shared escalation
-    # primitive (-> [ -> { instead of a raw f"({name})", which produced a
+    # primitive ( -> [ -> { instead of a raw f"({name})", which produced a
     # double `((...)...)` when the name already held an inner mark (e.g. a
     # stereo-led substituent '(7S)-7-hydroxyoctyl').
     from .naming_utils import apply_enclosing_marks, _is_fully_enclosed
 
     def _enclose(nm: str) -> str:
         # A prefix that already arrives in its own marks ('{2-[...]ethoxy}', a
-        # composed prefix enclosed by its producer, is not wrapped a
+        # composed prefix enclosed by its producer) is not wrapped a
         # second time: '({2-[...]ethoxy})' is a mark directly around a mark.
         return nm if _is_fully_enclosed(nm) else apply_enclosing_marks(nm, -1)
 
@@ -1165,7 +1165,7 @@ def _mult_prefix(n: int, name: str) -> Optional[str]:
         return None
     if table is _MULT_COMPLEX:
         return f"{table[n]}{_enclose(name)}"
-    # (b)/(d) second leg: 'di-tert-butyl', never 'ditert-butyl'.
+    # /second leg: 'di-tert-butyl', never 'ditert-butyl'.
     from .naming_utils import multiplier_needs_hyphen
     return f"{table[n]}{'-' if multiplier_needs_hyphen(name) else ''}{name}"
 
@@ -1182,9 +1182,9 @@ def _stereo_prefix(mol, atom_to_locant) -> str:
 
 
 def _apply_parent_stereo(name: str, mol, locant_map) -> str:
-    """ ST.1 : inject parent-scope stereo, RT-gating the numbering at
+    """ ST.1: inject parent-scope stereo, RT-gating the numbering at
     TOP LEVEL exactly as the sibling ring producers do (``composer.py:4615``,
-    ``polycyclic.py:3354``, ``tier_a_ring.py:546``, all Wave-E).
+    ``polycyclic.py:3354````tier_a_ring.py:546``, all Wave-E).
 
     The general engine used to inject via a plain ``_stereo_prefix`` with NO
     RT-gate, so an OPSIN-UNPARSEABLE stereo layer (e.g. a pseudoasymmetric
@@ -1199,7 +1199,7 @@ def _apply_parent_stereo(name: str, mol, locant_map) -> str:
     STRIPPED to the constitution (stereo omitted per
     feedback_stereo_omission_is_not_wrong_molecule) — never a wrong stereoisomer.
 
-    Sub-fragment naming (``is_top_level_naming`` False) keeps the direct prefix
+    Sub-fragment naming (``is_top_level_naming()`` False) keeps the direct prefix
     (no per-fragment OPSIN calls); the whole-molecule gate downstream still
     applies. The reanchor fails OPEN to candidate A when OPSIN is unavailable, so
     a missing JVM never hard-fails a name.
@@ -1216,7 +1216,7 @@ def _apply_parent_stereo(name: str, mol, locant_map) -> str:
         # that is complete, wrong for one whose only descriptors belong to a
         # SUBSTITUENT: '6-(beta-D-glucopyranosyloxy)-...-15-{(1S)-1-[(2S)-...]
         # ethyl}pentacyclo[...]...' carries the glycosyl and carrier
-        # configuration but not the parent's nine centres: every
+        # configuration but not the parent's nine centres (every
         # stereogenic centre is specified). This path owns the parent numbering,
         # so when the parent block is missing and the injector declined, offer
         # the parent block here and keep it only if the whole name round-trips
@@ -1263,7 +1263,7 @@ def _stem_block(mol, chain, atom_to_locant) -> Optional[Tuple[str, str]]:
     yne.sort()
     if not ene and not yne:
         return base, base + "ane"
-    # (d) (the Blue Book): the one multiple bond of a two-carbon chain takes no
+    # (the Blue Book): the one multiple bond of a two-carbon chain takes no
     # locant -- 'ethene', 'ethyne', never 'eth-1-ene' (the shared primitive says when).
     if bond_locant_omitted_on_dinuclear_chain(base, ene, yne):
         return base, base + ("ene" if ene else "yne")
@@ -1304,9 +1304,9 @@ def _suffix_block(style: str, core: str, locants: List[int]) -> Optional[str]:
 
 
 def _multiplied_core(mult: Optional[str], core: str) -> str:
-    """The multiplier joined to the suffix with the (c) elision (the Blue Book
-    :7619, "the terminal letter 'a' in the names of numerical multiplicative prefixes when
-    followed by a suffix beginning with 'a' or 'o'";:7625 'benzenehexol (PIN, (not
+    """The multiplier joined to the suffix with the elision (the Blue Book
+    , "the terminal letter 'a' in the names of numerical multiplicative prefixes when
+    followed by a suffix beginning with 'a' or 'o'"; 'benzenehexol (PIN) (not
     benzenehexaol)'): 'tetrol', 'pentol', 'tetramine', 'tetrone', through the shared
     naming_utils._join_multiplied_suffix."""
     from .naming_utils import _join_multiplied_suffix
@@ -1394,7 +1394,7 @@ def _assemble(mol, features, chain, part,
 
     # Prefix text abuts the stem directly ('3-ethyl-2,2-dimethylhexane').
     name = (('' if omit_2c else '-').join(prefix_parts) + body) if prefix_parts else body
-    # (the Blue Book)... a substituted two-carbon acid, nitrile, amide or aldehyde
+    # (the Blue Book) ... a substituted two-carbon acid, nitrile, amide or aldehyde
     # is named on its retained word ('[2-(3-hydroxypropyl)quinolin-3-yl]acetic acid'), never
     # 'ethanoic acid'; the one parent binding then spells the retained word.
     retained = retained_c2_name(
@@ -1416,7 +1416,7 @@ def _assemble(mol, features, chain, part,
     bindings.extend(tail[1])
     #: parent-scope stereo from structure (substituent-internal
     # stereo is already handled inside name_substituent's stereo route).
-    # ST.1 : RT-gated at top level (see _apply_parent_stereo).
+    # ST.1: RT-gated at top level (see _apply_parent_stereo).
     _stereo_locants = {a: atom_to_locant[a] for a in chain}
     name = _apply_parent_stereo(name, mol, _stereo_locants)
     bindings.append(TokenBinding(parent_atoms, parent_token, 'parent'))
@@ -1431,10 +1431,10 @@ def _assemble(mol, features, chain, part,
 # forced the ring engine to abstain. All are gated on the engine tier
 # (allow_aromatic_general) via name_general_ring/_monocycle, so the PIN default
 # is byte-identical; each emission is -verified downstream.
-# * 'sulfonamide' / 'carboximidamide' (amidine) attach directly to the ring
-# carbon (like -carboxamide) -> 'appended' /.
+#   * 'sulfonamide' / 'carboximidamide' (amidine) attach directly to the ring
+# carbon (like -carboxamide) -> 'appended' (/).
 # * 'imine' is the aza-'-one' -> 'inline'; it shares the ketone
-# valence guard (see the suffix_core in ('one','imine') check below).
+#     valence guard (see the suffix_core in ('one','imine') check below).
 _RING_SUFFIX_STYLES = {
     'ol': 'inline', 'one': 'inline', 'amine': 'inline', 'thiol': 'inline',
     'imine': 'inline',
@@ -1453,13 +1453,13 @@ _RING_SUFFIX_STYLES = {
 def _detect_ring_lactone(mol, pg_matches, ring_set):
     """A LACTONE (cyclic ester) on THIS ring, or ``None``.
 
-     RISK 5 Class 1. Returns ``(carbonyl_c, exo_o)`` -- the ring carbonyl carbon
+    RISK 5 Class 1. Returns ``(carbonyl_c, exo_o)`` -- the ring carbonyl carbon
     and its exocyclic double-bonded O -- when an ``ester`` match's carbonyl carbon
     AND its single-bonded (ester) O are BOTH in ``ring_set`` (the ester is
     ring-internal). The double-bonded O must be exocyclic. Fail-closed (``None``)
     for an acyclic/aryl ester (ester O off-ring), a thioester, or a malformed match
     -- those keep the existing ester/carboxylate handling. Mirrors the carbonyl-C /
-    ester-O identification in ``_extract_ring_ester`` (:876-893), applied per match.
+    ester-O identification in ``_extract_ring_ester``, applied per match.
     """
     for match in pg_matches:
         carbonyl_c = dbl_o = single_o = None
@@ -1587,8 +1587,8 @@ def _amide_n_substituents(mol, pg_matches, allow_mancude, parent_atoms=None):
     ``parent_atoms`` (the chain path passes the chain and suffix atoms) adds the
     scope checks of (the Blue Book, "... citing the
     substituents R' and R'' as prefixes preceded by the locant *N* when one amide
-    group is present. In di- and polyamides... *N* locants with superscripted
-    arabic numbers... are used"): a molecule with more than one amide group
+    group is present. In di- and polyamides ... *N* locants with superscripted
+    arabic numbers ... are used"): a molecule with more than one amide group
     that carries an N-substituent needs the superscript locants, which are not
     built, so it fails closed; so does an amide nitrogen in a ring (the ring is
     then not an N-substituent) and any N-substituent fragment that reaches a
@@ -1665,7 +1665,7 @@ def _amide_n_substituents(mol, pg_matches, allow_mancude, parent_atoms=None):
 
 
 def _ring_amide_n_prefixes(mol, pg_matches, allow_mancude):
-    """ /: collect and format N-substituents on a
+    """ (/): collect and format N-substituents on a
     ring carboxamide / sulfonamide.
 
     The N-substituents come from ``_amide_n_substituents``; each is cited with
@@ -1700,11 +1700,11 @@ def _ring_amide_n_prefixes(mol, pg_matches, allow_mancude):
             mult = SIMPLE_MULTIPLIERS.get(cnt)
             if mult is None:
                 return None
-            # (d) (the Blue Book, "to separate italic letters from
-            # Roman letters", example 'di-*tert*-butyl':6964): the multiplier keeps
+            # (the Blue Book, "to separate italic letters from
+            # Roman letters", example 'di-*tert*-butyl'): the multiplier keeps
             # a hyphen before a bare italicized prefix -- 'N,N-di-tert-butyl', not
-            # 'N,N-ditert-butyl' -- and none before an enclosed one,
-            #:6968). The shared primitive decides it.
+            # 'N,N-ditert-butyl' -- and none before an enclosed one (
+            #). The shared primitive decides it.
             from .naming_utils import multiplier_needs_hyphen
             if multiplier_needs_hyphen(disp):
                 mult += "-"
@@ -1754,7 +1754,7 @@ def name_general_ring(
         cage_seed = None
 
     # Roadmap N5b: a fusable ring system takes its fusion name before the von
-    # Baeyer polyene the Blue Book,:24221).
+    # Baeyer polyene (the Blue Book).
     if allow_aromatic_general and cage_seed:
         try:
             fused = _emit_fused_ring(mol, features, cage_seed, allow_aromatic_general,
@@ -1823,7 +1823,7 @@ def _emit_ring_from_analysis(
             mol, cage.cage_atoms)
         # Phase S Task 2: the bare fusion word carries NO stereo block, so
         # take this early-return ONLY when the parent has no defined stereo
-        # element (all-or-nothing,). If a mancude fused parent DID carry a
+        # element (all-or-nothing). If a mancude fused parent DID carry a
         # ring stereocentre / ring-bond E/Z, fall through to the VB polyene tail
         # (line ~893) whose _stereo_prefix expresses it — never ship a stereo-
         # dropping fusion word past the stereo-blind. For the common
@@ -1837,7 +1837,7 @@ def _emit_ring_from_analysis(
     # --- suffix (ring forms; every PG instance must touch the cage) ---
     pg = getattr(features, 'principal_group', None)
     if pg and allow_charged and _ionic_centre_atoms(mol, cage_set):
-        pg = None   #: an ion ranks above the groups, cited as prefixes:42445 keeps an anionic one a suffix: not built)
+        pg = None   # an ion ranks above the groups, cited as prefixes (keeps an anionic one a suffix: not built)
     pg_matches = list(getattr(features, 'principal_group_atoms', None) or [])
     suffix_core = None
     suffix_atoms: set = set()
@@ -1879,7 +1879,7 @@ def _emit_ring_from_analysis(
                 seen.add(key)
                 on_cage = [i for i in match if i in cage_set]
                 if suffix_core in _INLINE_SUFFIX_CORES:
-                    # (:28386) -- see _inline_suffix_locant.
+                    # -- see _inline_suffix_locant.
                     loc = _inline_suffix_locant(pg, match, cage_set,
                                                 atom_to_locant)
                     if loc is None:
@@ -1899,7 +1899,7 @@ def _emit_ring_from_analysis(
                         # cage (a SECOND carboxylic acid borne on an off-ring
                         # methine). It is NOT a ring suffix -- leave its atoms
                         # for discover_substituents to fold into a compound ring
-                        # substituent: ring is parent; the off-ring acid
+                        # substituent (ring is parent; the off-ring acid
                         # becomes a `[...(carboxy)...]` prefix). Only ONE PG
                         # instance need touch the cage for the ring to bear the
                         # suffix (guarded post-loop). Previously refused whole.
@@ -1949,12 +1949,12 @@ def _emit_ring_from_analysis(
             return _refuse("ring ketone/imine locant coincides with ring double "
                            "bond (valence)")
 
-    # (the Blue Book, sentence:42447) is the governing case for
+    # (the Blue Book, sentence) is the governing case for
     # the R7 shape -- a skeletal ring cation plus a characteristic-group-derived
-    # anionic suffix. (:42419) supplies the construction: a zwitterion
+    # anionic suffix. supplies the construction: a zwitterion
     # whose ionic centres lie in THIS parent is "not considered as a neutral
-    # compound" -> cumulative ionic suffixes (cationic before anionic,
-    #:42447). Planned BEFORE discovery because the anionic oxygen of an -olate
+    # compound" -> cumulative ionic suffixes (cationic before anionic
+    #). Planned BEFORE discovery because the anionic oxygen of an -olate
     # must be HELD OUT of the substituent partition -- otherwise it is also
     # spelled as a neutral 'oxo'/'hydroxy' prefix and the atom is counted twice.
     # Declined when an FG suffix is already present: the cumulative FG+charge
@@ -2035,7 +2035,7 @@ def _emit_ring_from_analysis(
     else:
         name = core
 
-    #: cumulative ionic suffixes for a net-neutral zwitterion, then the
+    # cumulative ionic suffixes for a net-neutral zwitterion, then the
     # net-charge suffix, then the fail-closed backstop. A molecule with a
     # genuine ionic centre must NEVER receive a neutral name -- that is a
     # different (uncharged) species, not an approximation.
@@ -2051,7 +2051,7 @@ def _emit_ring_from_analysis(
         name = tail[0]
         bindings.extend(tail[1])
 
-    # / ST.1 : parent-scope stereo from structure (VB locants),
+    # / ST.1: parent-scope stereo from structure (VB locants),
     # routed through the RT-gated reanchor at TOP LEVEL so an OPSIN-unverifiable
     # layer degrades to the flat constitution instead of forcing an abstain.
     #
@@ -2060,7 +2060,7 @@ def _emit_ring_from_analysis(
     # stereodescriptor belongs on the ACID ring component (`ethyl (1R)-...
     # carboxylate`), so for the ester form inject it directly on the ring word
     # BEFORE the alcoholic word is prepended (the reanchor front-prepends to the
-    # whole two-word string, which would misplace it as `(1R)-ethyl...` and fail
+    # whole two-word string, which would misplace it as `(1R)-ethyl ...` and fail
     # RT, stripping a currently-correct descriptor). The non-ester ring form runs
     # the reanchor on its final constitution.
     if ester_r_word is not None:
@@ -2083,10 +2083,10 @@ def _emit_fused_ring(mol, features, ring_atoms, allow_aromatic_general: bool,
     fusion name (``rules.fused_forms.fused_system_form``) instead of the von Baeyer
     polyene, or ``None`` (the caller keeps its von Baeyer route).
 
-     (the Blue Book): "Fusion nomenclature gives preferred IUPAC names
+    (the Blue Book): "Fusion nomenclature gives preferred IUPAC names
     only to compounds having at least two rings of at least five or more members";
-     (:24221): the partly and fully saturated systems take 'hydro' prefixes;
-     (:24864): every group not expressed as a suffix is a prefix, so a ring
+    : the partly and fully saturated systems take 'hydro' prefixes;
+    : every group not expressed as a suffix is a prefix, so a ring
     C=O is 'oxo' on a saturated position of the parent ('1-oxo-1,2-dihydrophthalazine').
 
     Scope: a parent with no principal-group suffix -- the molecule has none, or the
@@ -2094,17 +2094,17 @@ def _emit_fused_ring(mol, features, ring_atoms, allow_aromatic_general: bool,
     prefix; a neutral molecule (a charge suffix on a fused parent is the ring-ion
     producers'), or under ``allow_charged`` one whose only charge is a ring iodanuide or
     iodonium of the parent (``halogen_ring_ions``: the fusion name of its lambda hydride and
-    the ending 'ide' or 'ylium',, '1lambda3-benziodol-1-ylium (PIN)'); every
+    the ending 'ide' or 'ylium', '1lambda3-benziodol-1-ylium (PIN)'); every
     substituted ring atom takes a numbered locant. Substituents, their order and marks, and the parent-scope stereo come from the same
     helpers as ``_emit_ring_from_analysis``.
 
     The one suffix the assembly tier does cite: the ring C=O groups of the fusion parent
     when no group senior to ketones is present (``_ketone_class_ring_suffix_atoms``).
-     (the Blue Book) names a ketone of a mancude parent by 'added indicated
-    hydrogen' ('naphthalen-1(2H)-one (PIN)',:28418; 'quinolin-2(1H)-one (PIN)',:28334), and
-     (PSEUDOKETONES,:29370) counts the ring lactams, the lactones and the hidden amides
+    (the Blue Book) names a ketone of a mancude parent by 'added indicated
+    hydrogen' ('naphthalen-1(2H)-one (PIN)'; 'quinolin-2(1H)-one (PIN)'), and
+    (PSEUDOKETONES) counts the ring lactams, the lactones and the hidden amides
     in that class: '1-oxo-1,2-dihydrophthalazine' is the parent with its group demoted to a
-    prefix, which (:29446) allows only where a senior group is present or the C=O
+    prefix, which allows only where a senior group is present or the C=O
     cannot be the suffix. The hidden amide is then the acyl prefix of the ring that holds its
     nitrogen ('azetidine-1-carbonyl'). The form is built by ``fused_forms.fused_system_ketone_form``;
     a ring it does not read keeps the prefix spelling."""
@@ -2230,11 +2230,11 @@ def _same_skeleton(name: str, mol) -> bool:
 #: Perceived classes that are NOT entries of ``SENIORITY_ORDER`` (the perception reads them as a
 #: whole: an acyclic urea, carbamate, carbamimidate, guanidine or cyanamide; a ring urea is read as
 #: ring C=O) and still rank above ketones. 'Seniority order of urea among amides'
-#: (the Blue Book), sentence:33386: "Amides are ranked in the same way as the corresponding
-#: acids (see " -- class 11 of Table 4.1 (:18184), the chalcogen analogue (thiourea) with it;
-#: (:34266) puts guanidine under 'item 11 in '; (:33529) names
-#: cyanamide the amide of cyanic acid; a carbamate and a carbamimidate are esters (class 9,:18182)
-#: of carbamic and carbamimidic acid,:30758).
+#: (the Blue Book), sentence: "Amides are ranked in the same way as the corresponding
+#: acids " -- class 11 of Table 4.1, the chalcogen analogue (thiourea) with it;
+#: puts guanidine under 'item 11 in '; names
+#: cyanamide the amide of cyanic acid; a carbamate and a carbamimidate are esters (class 9)
+#: of carbamic and carbamimidic acid.
 _UNRANKED_SENIOR_TO_KETONES = frozenset({
     'urea', 'thiourea', 'carbamate', 'carbamimidate', 'guanidine', 'cyanamide'})
 
@@ -2243,11 +2243,11 @@ def _ketone_class_ring_suffix_atoms(mol, features, ring_set) -> Optional[frozens
     """The ring carbons of ``ring_set`` whose C=O is cited as the '-one' suffix of the ring
     parent, or None when the molecule has a group the suffix may not outrank.
 
-    Ketones, pseudoketones and heterones are one class, the Blue Book), below
+    Ketones, pseudoketones and heterones are one class (the Blue Book), below
     the acids, the acid derivatives, the amides, the imides and the nitriles and above the
-    alcohols and amines 'SENIORITY ORDER FOR CLASSES',:18158, classes 16 and 17). A
+    alcohols and amines ('SENIORITY ORDER FOR CLASSES', classes 16 and 17). A
     group of the perceived classes that ranks above ketones keeps the C=O a prefix, except a
-    hidden amide -- an acyl group on a ring nitrogen -- which (:29370) names as a
+    hidden amide -- an acyl group on a ring nitrogen -- which names as a
     pseudoketone ('Acyclic pseudoketones, including those in which the carbonyl group is linked
     to a heteroatom of a heterocycle (hidden amides, for instance), are named substitutively
     by using the suffix 'one''). The perceived classes outside ``SENIORITY_ORDER`` that rank
@@ -2377,7 +2377,7 @@ def _ring_suffix_text(core: str, locants: List[int]) -> Optional[str]:
 def _bond_ring_locant(la: int, lb: int, n: int) -> int:
     """Ring-bond locant for a bond between ring positions ``la`` and ``lb``
     (1..n): the lower endpoint, except the wraparound bond {n, 1} which is
-    cited as ``n`` lowest-locant numbering already handled by the
+    cited as ``n`` (lowest-locant numbering already handled by the
     orienter; this only formats the chosen orientation)."""
     if {la, lb} == {1, n}:
         return n
@@ -2387,14 +2387,14 @@ def _bond_ring_locant(la: int, lb: int, n: int) -> int:
 def _orient_carbocycle(mol, ring_order, sub_positions, pg_ring_atoms, ionic=False):
     """Number an all-carbon monocycle by lowest locants to, in order:
     principal group -> ring unsaturation -> substituents -> canonical rank
-     /. Returns (oriented_ring, atom_to_locant).
+    (/). Returns (oriented_ring, atom_to_locant).
 
     ``ionic``: the carbon that carries a cumulative ionic suffix ('-ylium') is numbered like a
     principal characteristic group: NUMBERING (the Blue Book), criterion (c)
-    "principal characteristic groups and free valences (suffixes)" (:3256).
+    "principal characteristic groups and free valences (suffixes)".
 
     A tie of those goes to NUMBERING (the Blue Book), criterion "(g) lowest locants for
-    the substituent cited first as a prefix in the name" (:3307): the keys of the prefixes the ring
+    the substituent cited first as a prefix in the name": the keys of the prefixes the ring
     carries are asked of ``heterocycles._ring_prefix_names``, as the heteromonocycle numbering does;
     when one cannot be named (g) is skipped.
 
@@ -2431,7 +2431,7 @@ def _orient_carbocycle(mol, ring_order, sub_positions, pg_ring_atoms, ionic=Fals
             uns.sort()
             dbl.sort()
             sub = sorted(loc[i] for i in sub_positions if i in loc)
-            # (e)(ii) /: after the COMBINED ene+yne locant set
+            # (ii) / after the COMBINED ene+yne locant set
             # (`uns`) is made as low as possible, the remaining choice is broken
             # by giving the DOUBLE bonds (`ene`) the lower locants -- i.e.
             # cycloicos-1-en-3-yne, NOT cycloicos-3-en-1-yne. This mirrors
@@ -2510,7 +2510,7 @@ def name_general_monocycle(
     """: general LONE-monocycle ring-parent path (opt-in engine only).
 
     Names a molecule whose SENIOR ring system is a single (non-fused) ring
-    -- benzene, pyridine, thiophene, imidazole,... -- with its substituents
+    -- benzene, pyridine, thiophene, imidazole, ... -- with its substituents
     coming from the never-None universal recursion
     (``substituent_enumerator.name_substituent``) instead of the default
     composer's finite per-class vocabulary. That is the root-cause fix for
@@ -2520,7 +2520,7 @@ def name_general_monocycle(
     machinery (``name_heterocycle`` + ``orient_heterocycle_with_substituents``
     for heterocycles; ``benzene``/cycloalkane for all-carbon). Fail-closed
     (returns None) on anything outside this scope; the E1 atom-partition and
-     OPSIN round-trip are the downstream authorities.
+    OPSIN round-trip are the downstream authorities.
 
     Gated behind ``allow_aromatic_general`` -- inert (returns None) when the
     flag is False, so the PIN/default path stays byte-identical.
@@ -2545,8 +2545,8 @@ def name_general_monocycle(
         return _refuse("chain parent (chain path owns it)")
 
     # --- identify the parent monocycle: the SENIOR ring system must be a
-    # single, non-fused ring (substituents MAY carry their own rings; the
-    # universal recursion names them). ---
+    #     single, non-fused ring (substituents MAY carry their own rings; the
+    #     universal recursion names them). ---
     ring_systems = list(getattr(features, 'ring_systems', None) or [])
     if ring_systems:
         senior = mono.senior_ring_system(mol, ring_systems, features)
@@ -2593,7 +2593,7 @@ def name_general_monocycle(
     # heteroatom (named by `name_heterocycle`), the exocyclic =O is the '-one'.
     # Both references decompose the ring ester at perception the same way (refR5).
     # The synthetic match `(exo_o, carbonyl_c)` puts the carbonyl C at index 1 for
-    # `_pg_attachment_atoms('ketone',...)` and leaves the exocyclic O as the sole
+    # `_pg_attachment_atoms('ketone', ...)` and leaves the exocyclic O as the sole
     # off-ring suffix atom. Verified RT: O=C1OCC=C1 -> 2,5-dihydrofuran-2-one.
     if pg == 'ester' and pg_matches:
         _lac = _detect_ring_lactone(mol, pg_matches, ring_set)
@@ -2669,7 +2669,7 @@ def name_general_monocycle(
             seen.add(key)
             on_ring = [i for i in match if i in ring_set]
             if suffix_core in _INLINE_SUFFIX_CORES:
-                # (:28386) -- see _inline_suffix_locant.
+                # -- see _inline_suffix_locant.
                 loc = _inline_suffix_locant(pg, match, ring_set,
                                             atom_to_locant)
                 if loc is None:
@@ -2699,7 +2699,7 @@ def name_general_monocycle(
             for m in pg_matches for i in m if i in ring_set):
         return _refuse("ring ketone on aromatic carbon (added-H not built)")
 
-    # / (the Blue Book,:24689): the hydrogen of a hetero ring that
+    # / (the Blue Book): the hydrogen of a hetero ring that
     # carries a ring '-one' is that of its mancude parent with the group accommodated, under
     # the numbering the suffix selects ('5,6-dihydro-2H-pyran-2-one', 'oxepin-3(2H)-one'):
     # the shared rule the composer applies to every heteromonocycle with an exocyclic
@@ -2759,14 +2759,14 @@ def name_general_monocycle(
         frag_bindings.append(TokenBinding(tuple(sorted(frag)), prefix,
                                           'prefix'))
 
-    # (c) (the Blue Book): "The locant '1' is omitted:...
+    # (the Blue Book): "The locant '1' is omitted: ...
     # (c) in monosubstituted homogeneous monocyclic rings" -- 'bromobenzene (PIN)'
-    # (:2919), '[(1R)-1-chloropropyl]benzene (PIN)' (:44668). Decided by the shared
+    #, '[(1R)-1-chloropropyl]benzene (PIN)'. Decided by the shared
     # licence checker over the PARENT HYDRIDE (ring + unsaturation,
     # substituents stripped), exactly as the composer does (composer.py -06):
     # one prefix instance, no suffix, no charge, an all-carbon ring whose every
     # substitutable position is equivalent. Anything else keeps its locants
-    # (DENY by default,:2869).
+    # (DENY by default).
     _omit_ring_locant = False
     if (len(subs) == 1 and not suffix_core and not has_hetero
             and Chem.GetFormalCharge(mol) == 0 and not _has_ionic_centres(mol)):
@@ -2797,8 +2797,8 @@ def name_general_monocycle(
             _loc_end = suffix_text.index('-', 1)
             suffix_text = (suffix_text[:_loc_end] + f"({_added_hydrogen})"
                            + suffix_text[_loc_end:])
-        # (c) for a lone suffix ('cyclohexanone (PIN)' the Blue Book,
-        # 'cyclohexanethiol (PIN)':2917): the same deny-by-default licence the
+        # for a lone suffix ('cyclohexanone (PIN)' the Blue Book,
+        # 'cyclohexanethiol (PIN)'): the same deny-by-default licence the
         # composer's ring-suffix path uses (bare saturated carbocycle + one
         # suffix heteroatom, BB-evidenced suffix classes only).
         if (not prefix_parts and len(pg_locants) == 1 and features is not None
@@ -2823,11 +2823,11 @@ def name_general_monocycle(
 
     # Charge handling (best-effort / allow_charged only; PIN default is
     # byte-identical because every branch below is behind allow_charged):
-    # * NET-charged, single sign on the parent -> P5 skeletal suffix .
-    # * NET-neutral zwitterion /.2) -> distribute the charge: the ring
-    # parent expresses its own sign as a skeletal -ide/-ium suffix and the
-    # opposite sign rides inside a substituent's prefix (the azolide + exocyclic
-    # amidinium class), or BOTH centres are skeletal to the ring parent
+    # * NET-charged, single sign on the parent -> P5 skeletal suffix.
+    # * NET-neutral zwitterion -> distribute the charge: the ring
+    #     parent expresses its own sign as a skeletal -ide/-ium suffix and the
+    #     opposite sign rides inside a substituent's prefix (the azolide + exocyclic
+    #     amidinium class), or BOTH centres are skeletal to the ring parent
     # (triazin-1-ide-5-ium). Every charged atom is CLAIMED; verifies.
     if allow_charged and Chem.GetFormalCharge(mol) != 0:
         tail = _charge_tail(name, mol, atom_to_locant, frag_bindings, bool(suffix_core), allow_charged, 'monocycle')
@@ -2845,7 +2845,7 @@ def name_general_monocycle(
         name, extra_charge_bindings = dist
         bindings.extend(extra_charge_bindings)
     elif _has_ionic_centres(mol):
-        # (:42419) fail-closed backstop -- see the chain producer.
+        # fail-closed backstop -- see the chain producer.
         return _refuse("ionic centres not expressible as a monocycle-parent "
                        "suffix")
 
@@ -2884,7 +2884,7 @@ def _principal_group_ring_atoms(mol, features, ring_atoms) -> Optional[set]:
 def _prefix_ring_atoms(mol, features, ring_atoms) -> list:
     """One entry per substituent prefix on ``ring_atoms``: each ring atom once for every
     exocyclic heavy neighbour that is not part of a principal-group match (a gem-
-    dimethyl carbon appears twice). Feeds the (f) prefix tier of the monospiro
+    dimethyl carbon appears twice). Feeds the prefix tier of the monospiro
     numbering."""
     ring_atoms = set(ring_atoms)
     pg = {a for m in (getattr(features, 'principal_group_atoms', None) or [])
@@ -2967,7 +2967,7 @@ def _name_spiro_cluster(mol, features, seed, scopes, allow_aromatic_general, all
     component-name method (``_spiro_vonbaeyer_component_fallback``) for each of ``scopes``."""
     from ..rules.vonbaeyer_universal import analyze_spiro_universal
     # NUMBERING (the Blue Book): after indicated hydrogen comes "(c)
-    # principal characteristic groups and free valences (suffixes)" (:3256), before
+    # principal characteristic groups and free valences (suffixes)", before
     # the 'ene'/'yne' endings of (e). The monospiro numbering ranks heteroatoms, then
     # its suffix-atom tier, then ring multiple bonds (spiro.get_spiro_numbering), so
     # hand it the ring atoms that carry the principal characteristic group; without
@@ -3003,7 +3003,7 @@ def name_general_spiro_alternative(
     system declined.
 
     The senior ring system of a molecule that carries a monocycle of its own (a morpholine, a
-    pyridine, a piperidine) is that monocycle "General criteria for determining ring
+    pyridine, a piperidine) is that monocycle ("General criteria for determining ring
     seniority", the Blue Book: "(b) has at least one nitrogen atom"), which no spiro analysis
     names, and the monocycle producer names the molecule from it. Where that and every later rung
     declined, the clusters of more than one ring, other than the senior one, are offered in a fixed
@@ -3033,8 +3033,8 @@ def _ring_needs_added_hydrogen(mol, cluster) -> bool:
 
     The substituent speller of the engine (``ring_substituents._decorated_fused_substituent_name``) cites
     no added hydrogen where the universal speller of the producer does: ``4-oxoquinazolin-3-yl`` for
-    ``4-oxoquinazolin-3(4H)-yl``, "'Added indicated hydrogen'" (the Blue Book),
-    (:16071). A name that the cluster-scoped spiro attempt builds for such a molecule would be spelled
+    ``4-oxoquinazolin-3(4H)-yl``, "'Added indicated hydrogen'" (the Blue Book)
+    . A name that the cluster-scoped spiro attempt builds for such a molecule would be spelled
     worse than the name it displaces, so that attempt declines and names the molecule as before."""
     cluster = set(cluster)
     return any(
@@ -3044,10 +3044,10 @@ def _ring_needs_added_hydrogen(mol, cluster) -> bool:
 
 
 def _spiro_vonbaeyer_component_fallback(mol, cluster=None) -> Optional[GeneralEngineResult]:
-    """ component-name spiro (mixed fused+spiro) as a best-effort ring
+    """component-name spiro (mixed fused+spiro) as a best-effort ring
     parent: ``name_spiro_vonbaeyer`` core + ``_enrich_complex_ring_with_subs``
     prefixes + ring stereo. Returns a GeneralEngineResult or None (fail-closed).
-    A single whole-molecule parent binding certifies atom coverage (E1);
+    A single whole-molecule parent binding certifies atom coverage (E1)
     proves the name denotes the right structure. ``cluster``: the ring atoms of the spiro
     system to name, when the molecule has other rings (``rules.ring_cluster``)."""
     from ..rules.ring_cluster import ring_cluster_scope
@@ -3151,11 +3151,11 @@ def _name_terminal_ring_parent(
 
     ``allow_mancude`` is not a parameter of ``terminal_ring_name``: it delegates
     to ``analyze_cage_universal``/``analyze_spiro_universal`` with
-    ``allow_mancude=True`` unconditionally (``terminal_ring.py:645``, ``:650``),
+    ``allow_mancude=True`` unconditionally (``terminal_ring.py:645``),
     which is what lets it express fused aromatics. No existing default changes.
 
     Every guard inside ``terminal_ring`` stays in force -- the reconstruction
-    audit, the charged-skeletal-atom refusal, ``MAX_CAGE_ATOMS`` and
+    audit, the charged-skeletal-atom refusal``MAX_CAGE_ATOMS`` and
     ``MAX_CAGE_RINGS``. A refused ring system abstains, and that is correct.
     """
     if not allow_aromatic_general:
@@ -3168,22 +3168,22 @@ def _name_terminal_ring_parent(
     # ``terminal_ring``, and the fourth is wrong for this tier:
     #
     # * multi-fragment -- impossible here: the ``ring == heavy`` test plus the
-    # connectivity walk below admit only ONE connected ring system, so a second
-    # fragment refuses either as a non-ring heavy atom or as a disjoint system.
+    #   connectivity walk below admit only ONE connected ring system, so a second
+    #   fragment refuses either as a non-ring heavy atom or as a disjoint system.
     # * net/atom charge -- ``terminal_ring_name`` refuses ANY charged skeletal
-    # ring atom is a different naming class), and every heavy atom here
-    # IS a skeletal ring atom, so its guard is the stricter of the two.
+    # ring atom (is a different naming class), and every heavy atom here
+    #   IS a skeletal ring atom, so its guard is the stricter of the two.
     # * isotope -- kept, explicitly: a parent hydride expresses no isotope, so
-    # naming an isotopologue with it would denote a different species.
+    #   naming an isotopologue with it would denote a different species.
     # * radical -- DELIBERATELY NOT refused, and this is the whole reason the
-    # tier could not fire without saying so. RDKit reports a skeletal atom in a
-    # non-standard valence state as carrying radical electrons: in
-    # ``C1CC[Al]CC1`` the ring aluminium has two bonds against a default
-    # valence of three, so ``GetNumRadicalElectrons`` is 1. That is not a
-    # radical, it is exactly the case the lambda convention exists to express
+    #   tier could not fire without saying so. RDKit reports a skeletal atom in a
+    #   non-standard valence state as carrying radical electrons: in
+    #   ``C1CC[Al]CC1`` the ring aluminium has two bonds against a default
+    #   valence of three, so ``GetNumRadicalElectrons()`` is 1. That is not a
+    #   radical, it is exactly the case the lambda convention exists to express
     #, and ``build_replacement_prefix`` already emits it --
-    # ``1lambda2-aluminacyclohexane``, which round-trips through OPSIN to the
-    # input. A radical on a skeletal CARBON is a genuine radical and belongs to
+    #   ``1lambda2-aluminacyclohexane``, which round-trips through OPSIN to the
+    #   input. A radical on a skeletal CARBON is a genuine radical and belongs to
     # radical nomenclature, which this tier does not build, so it refuses.
     if any(a.GetIsotope() for a in atoms_of(mol)):
         return _refuse("isotope (a parent hydride expresses none)")
@@ -3240,7 +3240,7 @@ def _name_terminal_ring_parent(
     # function's underlying namer DOES silently drop real, RDKit-detected
     # ring stereo it structurally cannot express -- e.g. a bare
     # 8/9-membered-ring endocyclic C=C carries a genuine defined E/Z
-    # ``_CIPCode`` admits E/Z on rings >=8) and ``terminal_ring_name``
+    # ``_CIPCode`` (admits E/Z on rings >=8) and ``terminal_ring_name``
     # emits no descriptor for it. But this tier is the LAST of five in
     # ``name_general``'s dispatch (cage/spiro/monocycle all tried first), and
     # ``name_general_monocycle`` -- which DOES thread stereo -- already
@@ -3290,7 +3290,7 @@ def _name_terminal_ring_assembly(
     tail gives **44 of 71**. The tail owns the three things a hand join gets
     wrong -- ``_mult_prefix`` (enclosing marks and ``bis``/``tris``, so
     ``15-(2-methylpropyl)`` rather than ``15-2-methylpropyl``), ``_alpha_key``
-     order), and ``_stereo_prefix``. The last one is why the gain
+    (order), and ``_stereo_prefix``. The last one is why the gain
     lands in **rt_exact and not merely rt_constitutional**.
 
     ⚠ **Conformance debt, deliberately incurred and recorded.** A PG-suppressed
@@ -3317,7 +3317,7 @@ def _name_terminal_ring_assembly(
     # `complete` would assert RT-VERIFIED status for an ill-formed name.
     #
     # Scoped to the case that is actually ill-formed: with no principal
-    # characteristic group there is no required suffix to omit only
+    # characteristic group there is no required suffix to omit (only
     # mandates a suffix when such a group is present), so that name is
     # well-formed and may run wherever this tier runs. Suppressing a PG that
     # DOES exist is the ill-formed construction, and that needs T4.
@@ -3353,7 +3353,7 @@ def _name_terminal_ring_assembly(
     # reconstruction audit at the emission point. Its answer is not merely a
     # hint -- if it declines, this tier declines.
     # Roadmap N5b: a fusable senior ring system takes its fusion name, every group
-    # cited as a prefix, the Blue Book), before the von Baeyer route.
+    # cited as a prefix (the Blue Book), before the von Baeyer route.
     try:
         fused = _emit_fused_ring(mol, features, senior, allow_aromatic_general,
                                  suppress_principal_group=True)
@@ -3454,7 +3454,7 @@ def name_general(
     ``valid`` / the PIN default (``allow_aromatic_general`` False) charge is
     still refused -> byte-identical to pre-P5.
     """
-    # (g) (the Blue Book): the engine's ring numberings key their prefix tier on
+    # (the Blue Book): the engine's ring numberings key their prefix tier on
     # the names of the prefixes it cites, so they are asked with the argument it names them with
     from .engine_prefix_ordering import engine_prefix_ordering
     with engine_prefix_ordering(allow_aromatic_general):
@@ -3465,7 +3465,7 @@ def name_general(
 def _name_general_dispatch(
     mol, features, allow_aromatic_general: bool, allow_suffix_free: bool,
 ) -> Optional[GeneralEngineResult]:
-    """The body of:func:`name_general` (the engine run its prefix-ordering scope covers)."""
+    """The body of :func:`name_general` (the engine run its prefix-ordering scope covers)."""
     allow_charged = allow_aromatic_general
     ring_atoms = any(a.IsInRing() for a in atoms_of(mol)) if mol else False
     if not ring_atoms or getattr(features, 'chain_is_parent', False):

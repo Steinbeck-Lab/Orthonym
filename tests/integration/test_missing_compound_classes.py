@@ -8,7 +8,7 @@ Validates end-to-end naming for:
   : Thiocarboxylic Acids (S-acid, O-acid, dithioic)
   : Carbamic Acid (parent and N-substituted)
 
-Each test calls name_compound on real-world SMILES and verifies the
+Each test calls name_compound() on real-world SMILES and verifies the
 expected IUPAC name. OPSIN round-trip validation confirms parseability
 of all generated names.
 """
@@ -89,7 +89,7 @@ class TestCLS01Acetals:
         # nomenclature, prefix mode" "Hydroxy groups are indicated by the prefix 'hydroxy'
         # when: (1) a group having priority for citation as the principal characteristic
         # group is present; or (2) a hydroxy group cannot be denoted by a suffix."
-        # the Blue Book-27260 -- neither holds, so the -OH is the '-ol' suffix;
+        # the Blue Book -- neither holds, so the -OH is the '-ol' suffix;
         # OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         assert name == "oxan-2-ol", f"Expected 'oxan-2-ol', got '{name}'"
 
@@ -134,7 +134,7 @@ class TestCLS02Disulfides:
         """Symmetric trisulfide: CCSSSCC."""
         # PIN per R9: "Compounds with three or more contiguous identical
         # chalcogen atoms are treated as parent hydrides in substitutive nomenclature."
-        # the Blue Book; "dimethyltrisulfane (PIN) dimethyl trisulfide":39339;
+        # the Blue Book; "dimethyltrisulfane (PIN) dimethyl trisulfide";
         # OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         assert name_compound("CCSSSCC") == "diethyltrisulfane"
 
@@ -142,7 +142,7 @@ class TestCLS02Disulfides:
     def test_trithiaoctane_asymmetric(self):
         """Asymmetric trisulfide: CCSSSCCC."""
         # PIN per R9: (the Blue Book, as above); "methyl(phenyl)triselane
-        # (PIN) methyl phenyl triselenide":39341 (the second prefix in parentheses);
+        # (PIN) methyl phenyl triselenide" (the second prefix in parentheses);
         # OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         assert name_compound("CCSSSCCC") == "ethyl(propyl)trisulfane"
 
@@ -152,14 +152,14 @@ class TestCLS02Disulfides:
 
         a phase cleanup: extended the substring check to accept the
         multiplicative `disulfanediyl` connector form (IUPAC /
-         valid PIN) in addition to the substitutive `sulfanyl`
+        valid PIN) in addition to the substitutive `sulfanyl`
         and functional-class `disulfide` forms. The current output
         `1,1'-disulfanediyldibenzene` uses the multiplicative form per
-         — equally valid for symmetric aromatic disulfides.
+        — equally valid for symmetric aromatic disulfides.
         """
         name = name_compound("c1ccc(SSc2ccccc2)cc1")
         # PhSSPh names: 'sulfanyl' (substitutive), 'disulfanediyl'
-        # (multiplicative connector,, or 'disulfide'
+        # (multiplicative connector), or 'disulfide'
         # (functional class). All are valid IUPAC PIN forms.
         assert "sulfan" in name or "disulfide" in name, (
             f"Expected 'sulfan*' or 'disulfide' in '{name}'"
@@ -304,9 +304,9 @@ class TestCLS04ThiocarboxylicAcids:
 class TestCLS05CarbamicAcid:
     """Carbamic acid naming -- parent and N-substituted forms.
 
-     (the Blue Book): the substituents of the retained 'carbamic
+    (the Blue Book): the substituents of the retained 'carbamic
     acid' take no italic-N locant -- '(CH3)2N-COOH dimethylcarbamic acid (PIN)'
-    (:30762), 'phenylcarbamic acid (PIN)' (:6798).
+    , 'phenylcarbamic acid (PIN)'.
     """
 
     @pytest.mark.integration

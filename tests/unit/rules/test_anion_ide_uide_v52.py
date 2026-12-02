@@ -3,16 +3,16 @@ completeness (IUPAC.x).
 
 Three root-cause fixes, each cited to its governing rule:
 
-* **N-aminide**, the Blue Book *"Amines... having one
+* **N-aminide** (the Blue Book *"Amines ... having one
   negative charge on each nitrogen atom are named by using the suffix
   'aminide'"*): ``[NH-]c1ccccc1`` -> ``benzenaminide``. The default ionize seam
   converts ``amine``->``aminide`` on the re-entered neutral, but an aromatic amine
   re-enters as the RETAINED ``aniline`` (no ``-amine`` token). The new emitter
   builds the SYSTEMATIC ``benzenamine`` parent and converts it, RT-gated.
 
-* **Multiply-bonded skeletal Si -ide**, the Blue Book *"Anions
+* **Multiply-bonded skeletal Si -ide** (the Blue Book *"Anions
   derived from parent hydrides and their derivatives"*): ``C#[Si-]`` ->
-  ``methylidynesilanide``. ``classify_anion``'s valence gate used ``GetDegree``
+  ``methylidynesilanide``. ``classify_anion``'s valence gate used ``GetDegree()``
   (a neighbour count) which undercounts a triple bond, so the silanide fell to
   'unknown'; and the neutralize->re-enter path names the neutral ``silylmethane``
   (carbon wins parent selection), so the anion is now named DIRECTLY on the
@@ -24,7 +24,7 @@ Three root-cause fixes, each cited to its governing rule:
   ``1,1,1-trimethylmethanide``); it now returns 'cyano', and the single-carbon
   (methane) parent omits its substituent locants.
 
-All three targets reproduce with the PLAIN engine (``Orthonym.name(...)`` and
+All three targets reproduce with the PLAIN engine (``Orthonym().name(...)`` and
 ``.name_tiered(...)`` — verified 2026-09-22); the general/best-effort flags used by
 the fixture are for parity with the bb harness and do not change these outputs.
 """
@@ -83,7 +83,7 @@ def test_anion_controls_unchanged(namer, smiles, expected):
     assert namer.name_tiered(smiles)["name"] == expected
 
 
-# The multiply-bonded-skeletal generalization is not Si-only covers
+# The multiply-bonded-skeletal generalization is not Si-only (covers
 # the whole Group-14/15 -ide family): Ge behaves identically.
 def test_methylidynegermanide(namer):
     assert namer.name_tiered("C#[Ge-]")["name"] == "methylidynegermanide"
@@ -139,7 +139,7 @@ def test_occupied_valence_triple_bond():
 
 # --------------------------------------------------- shared-consumer 0-wrong --
 # The cyano widening of classify_substituent also reaches emit_chalcogen_ylium
-# chalcogen ylium). That return is now full-InChIKey RT-gated
+# (chalcogen ylium). That return is now full-InChIKey RT-gated
 # (charged_router), so the emitted cyano name is PROVEN, not lucky. Lock it.
 def test_chalcogen_ylium_cyano_is_gated_and_correct(namer):
     from orthonym.validation.opsin_roundtrip import opsin_parse

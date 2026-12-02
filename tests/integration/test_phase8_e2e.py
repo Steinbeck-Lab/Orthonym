@@ -2,13 +2,13 @@
 a phase End-to-End Integration Tests.
 
 Tests the complete a phase extended features:
--: Partial saturation detection (dihydro-, tetrahydro-, perhydro-)
--: Ring junction stereochemistry (cis/trans decalin)
--: Complex fusion descriptors ([a,c], [2,3-b])
--: Expanded retained names (150+ entries)
--: Expanded fused heterocycle data (60+ entries)
--: Performance under 100ms for 95th percentile
--: Xanthine derivatives (caffeine, theophylline)
+- Partial saturation detection (dihydro-, tetrahydro-, perhydro-)
+- Ring junction stereochemistry (cis/trans decalin)
+- Complex fusion descriptors ([a,c], [2,3-b])
+- Expanded retained names (150+ entries)
+- Expanded fused heterocycle data (60+ entries)
+- Performance under 100ms for 95th percentile
+- Xanthine derivatives (caffeine, theophylline)
 """
 
 
@@ -227,13 +227,13 @@ class TestDataExpansion:
     def test_new_amino_acid_entries(self):
         """Test that amino acid entries exist and are nameable.
 
-         a phase (root-cause architecture change, not a value error):
+        a phase (root-cause architecture change, not a value error):
         `RETAINED_NAMES` used to carry a SECOND, stereo-blind copy of every
         common amino acid's flat SMILES, and it was checked BEFORE the
         stereo-aware `data.amino_acids` path in the naming dispatch order --
         so a genuinely stereo-undefined input matched this dumb copy first and
         silently asserted an implicit L configuration it does not define
-        , the Blue Book). deleted the 19 duplicate,
+        (the Blue Book). deleted the 19 duplicate,
         alpha-stereocentre-bearing entries here (glycine, the sole achiral one,
         stays); every deleted name is still nameable via
         `data.amino_acids.STANDARD_AMINO_ACIDS`, which this test now also
@@ -335,9 +335,9 @@ class TestRetainedNameExpansion:
         """Test allyl alcohol naming."""
         smiles = "C=CCO"
         result = name_molecule(smiles)
-        # 'allyl' is general nomenclature only, the Blue Book); the
-        # suffix takes the lowest locant before the 'ene' ending (c)
-        #:3256, (e)(i):3289).
+        # 'allyl' is general nomenclature only (the Blue Book); the
+        # suffix takes the lowest locant before the 'ene' ending (
+        #, (e)(i)).
         assert result == "prop-2-en-1-ol"
 
 

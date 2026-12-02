@@ -1,10 +1,10 @@
-""" / alphanumerical name comparison + locant ordering.
+"""/ alphanumerical name comparison + locant ordering.
 
 Pure string logic — no RDKit, no imports from handlers (safe to import from
 anywhere in assembly/ or rules/ without cycles).
 
-BB (the Blue Book-3195): "Primed locants are placed immediately
-after the corresponding unprimed locants...; locants consisting of a number
+BB (the Blue Book): "Primed locants are placed immediately
+after the corresponding unprimed locants ...; locants consisting of a number
 and a lower-case letter with or without primes as 4a and 4'a (not 4a') are
 placed immediately after the corresponding numeric locant and are followed by
 locants having superscripts. Italic capital and lower-case letter locants are
@@ -26,8 +26,8 @@ _GREEK = {
 }
 
 # ASCII locant token grammar used by Orthonym names:
-# numeral form: 4 | 4a | 2' | 4'a | 3a^1 | 1^2 | 1λ5 | 1lambda5
-# italic form: N | N' | N2 | N2' | O | S | P
+#   numeral form:  4 | 4a | 2' | 4'a | 3a^1 | 1^2 | 1λ5 | 1lambda5
+#   italic form:   N | N' | N2 | N2' | O | S | P
 _NUMERAL_TOKEN_RE = re.compile(
     r"^(?P<num>\d+)(?P<primes1>'*)(?P<letter>[a-z]?)(?P<primes2>'*)"
     r"(?:\^(?P<sup>\d+))?(?:(?:λ|lambda)(?P<lam>\d+))?$"
@@ -46,9 +46,9 @@ def locant_sort_key(token: str) -> tuple:
       with primes ranking between the bare number and the letter-suffixed
       forms (4 < 4' < 4a < 4'a), superscripts last (3a < 3a^1).
 
-    The λ bonding-number mark material) does NOT perturb the
-     order — the base locant decides; the λ value is exposed via
-    parse_lambda_locant for the comparator (Task 4).
+    The λ bonding-number mark (material) does NOT perturb the
+    order — the base locant decides; the λ value is exposed via
+    parse_lambda_locant() for the comparator (Task 4).
     """
     tok = token.strip()
     m = _NUMERAL_TOKEN_RE.match(tok)
@@ -103,7 +103,7 @@ def compare_locant_str_sets(set_a: List[str], set_b: List[str]) -> int:
 # — alphanumerical order of complete names
 # ---------------------------------------------------------------------------
 
-# Stereodescriptor parenthetical: (R)-, (2S)-, (1R,2S)-, (E)-, (2E,4Z)-...
+# Stereodescriptor parenthetical: (R)-, (2S)-, (1R,2S)-, (E)-, (2E,4Z)- ...
 _STEREO_DESC_RE = re.compile(r"\((?:\d*[a-zA-Z]?'*[RSEZrsez](?:,\d*[a-zA-Z]?'*[RSEZrsez])*)\)-?")
 # Leading/embedded indicated hydrogen: 1H-, 9aH-, 2H,3H- (italic H + locant)
 _IH_STEM_RE = re.compile(r"\d+[a-z]?'*H[,-]")
@@ -126,7 +126,7 @@ from .naming_utils import _FUSION_BRACKET_RE, _INDICATED_H_RE  # noqa: E402
 def _roman_letter_key(name: str) -> str:
     """Tier 1: Roman letters in order of appearance; italic elements removed.
 
-    Removes (per BB stereodescriptors, indicated-hydrogen descriptors,
+    Removes (per BB) stereodescriptors, indicated-hydrogen descriptors,
     fusion/von-Baeyer bracket contents, and italic heteroatom locants, then
     keeps only alphabetic characters, lowercased.
     """
@@ -140,7 +140,7 @@ def _roman_letter_key(name: str) -> str:
 
 def _italic_letter_key(name: str) -> str:
     """Tier 2: italic letters in order of appearance (fusion letters, H,
-    heteroatom locants) — BB P-45.5 / P-14.5.3."""
+    heteroatom locants) — BB /."""
     out: List[str] = []
     for m in _FUSION_BRACKET_RE.finditer(name):
         out.extend(ch for ch in m.group(0) if ch.isalpha())
@@ -158,7 +158,7 @@ def _numeral_key(name: str) -> Tuple[tuple, ...]:
 
 
 def compare_names(a: str, b: str) -> int:
-    """ alphanumerical comparison of two complete candidate names.
+    """alphanumerical comparison of two complete candidate names.
 
     Returns -1 if a is earlier (preferred as PIN), 1 if b, 0 if equal.
     Tier 1: Roman letters in order of appearance (italics excluded).
@@ -184,7 +184,7 @@ _LAMBDA_SPLIT_RE = re.compile(r"^(?P<base>\d+'*[a-z]?'*)(?:λ|lambda)(?P<bond>\d
 def parse_lambda_locant(token: str):
     """Split '1λ5' / '1lambda5' / "2'λ4" into (base_locant, bonding_number).
 
-    Returns None for tokens without a λ mark.: the λ symbol is
+    Returns None for tokens without a λ mark. the λ symbol is
     'cited in conjunction with an appropriate locant'.
     """
     m = _LAMBDA_SPLIT_RE.match(token.strip())
@@ -194,12 +194,12 @@ def parse_lambda_locant(token: str):
 
 
 def compare_lambda_locant_sets(set_a: List[str], set_b: List[str]) -> int:
-    """ (the Blue Book): 'The preferred IUPAC name has the
+    """(the Blue Book): 'The preferred IUPAC name has the
     lower locant set for substituent group(s) with the higher bonding
     number(s) cited as prefixes.'
 
     Only λ-bearing tokens participate; their BASE locants are compared with
-     first-point-of-difference semantics. Returns 0 when neither
+    first-point-of-difference semantics. Returns 0 when neither
     side cites a λ prefix (tier does not apply).
     """
     a_bases = [p[0] for p in (parse_lambda_locant(t) for t in set_a) if p]
@@ -207,7 +207,7 @@ def compare_lambda_locant_sets(set_a: List[str], set_b: List[str]) -> int:
     if not a_bases and not b_bases:
         return 0
     if a_bases and not b_bases:
-        return -1   #: more higher-bonding-number prefixes wins
+        return -1   # more higher-bonding-number prefixes wins
     if b_bases and not a_bases:
         return 1
     return compare_locant_str_sets(a_bases, b_bases)

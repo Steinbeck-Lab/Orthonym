@@ -2,16 +2,16 @@
 against every name of the class the Blue Book prints on a fused or monocyclic parent.
 
 ``hydro.accommodate`` chooses the indicated hydrogen, the 'added indicated hydrogen' and the
-hydro positions for one numbering:24766-:24841,:24693-:24721;
-(b):3246 "a higher locant may be needed at another position to accommodate a substituent
+hydro positions for one numbering (
+(b) "a higher locant may be needed at another position to accommodate a substituent
 suffix"). Each case is OPSIN 2.9.0's structure and numbering of the printed name (`-o
 extendedsmi`, ``$_AV`` locants), the suffix atoms with the hydrogen each needs (two for =O
 or =S, one for -OH, -COOH or a free valence), and the printed indicated hydrogen, added
 hydrogen and hydro locants ('' = none; a printed name without hydro locants lists every
 remaining saturated position). The bridged fused rows of the class are in
 ``test_bf_s3_targets.py``. Not tested here: the Table 3.2 row '2,3-dihydro-1H-isoindol-2-yl'
-(:17380), which and the book's own '1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl'
-(:25477) contradict (S3 TRIAGE)."""
+, which and the book's own '1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl'
+contradict (S3 TRIAGE)."""
 import pytest
 from rdkit import Chem
 
@@ -19,7 +19,7 @@ from orthonym.rules.bridged_fused_pin import hydro
 from orthonym.rules.bridged_fused_pin.selection import Split, ring_system
 
 # (printed name, OPSIN extended SMILES, the Blue Book line, [(suffix locant, H needed)],
-# indicated hydrogen, added hydrogen, hydro locants)
+#  indicated hydrogen, added hydrogen, hydro locants)
 CASES = [
     ('5H-inden-5-one',
      'C=1C=CC2=CC(C=CC12)=O |$_AV:1;2;3;3a;4;5;6;7;7a;O$|',
@@ -170,7 +170,7 @@ def test_the_book_rows_of_the_class_are_rebuilt(name, ext, line, groups, ih, add
 
 def test_without_a_lacking_group_the_s2_choice_is_kept():
     # no suffix atom lacks hydrogen: the indicated hydrogen is the one the builder chose
-    # before slice S3:24641, choose_indicated_hydrogen) on every numbering
+    # before slice S3 (choose_indicated_hydrogen) on every numbering
     # of an indicated-hydrogen parent (3a,4,5,6,7,7a-hexahydro-1H-indene, 2,3,4,5-tetrahydro-
     # 1H-2-benzazepine)
     for smi in ("C1C=CC2CCCCC12", "C1NCCCc2ccccc21"):
@@ -207,8 +207,8 @@ def test_three_indicated_hydrogen_atoms():
 
 
 def test_total_hydrogenation_keeps_its_locants_only_in_the_printed_case():
-    #:24800 '5,6-dihydro-1H,3H,4H-3a,6a-methanocyclopenta[c]furan-1,3-dione (PIN)': the
-    # indicated hydrogen holds the two diones (1H,3H) and one (4H) holds none;:33849
+    # '5,6-dihydro-1H,3H,4H-3a,6a-methanocyclopenta[c]furan-1,3-dione (PIN)': the
+    # indicated hydrogen holds the two diones (1H,3H) and one (4H) holds none
     # 'hexahydro-1H-isoindole-1,3(2H)-dione (PIN)': every indicated hydrogen holds a group
     mol, state, a2l = _bridged_state("O=C1OC(=O)C23CCCC12C3")
     need = frozenset(a for a in state.eligible if hydro.lacks_hydrogen(state, a, 2)

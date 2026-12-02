@@ -1,7 +1,7 @@
 """A main-ring search that ran the perf budget out is not run again by the rescues of the same naming (SPD2).
 
 ``VonBaeyerAnalyzer._find_main_ring`` stores a search that finishes (and replays its units on a hit), but not one
-that raises ``PerfBudgetExceeded``. The outermost ``name`` then offers a rescue and a run under the PIN-tier
+that raises ``PerfBudgetExceeded``. The outermost ``name()`` then offers a rescue and a run under the PIN-tier
 ceilings (``budget_rescue.pin_ceiling_name``): a whole naming that reaches the same search with the same structure and
 the same budget, and runs it out again (measured: 35% of the wall time of the search-bound rows of PubChem, which spend
 the whole 12M budget twice). The search is a function of the structure and of the budget it starts with: a trip is the

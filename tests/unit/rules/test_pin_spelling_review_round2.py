@@ -5,65 +5,65 @@ Every expected name below was read back by an independent OPSIN 2.9.0 call to th
 input's full InChIKey (``tests/support/rt_assert``); the old spelling is the mutation
 each name test rejects (``scripts/mutation_check.py``).
 
-  A2-1 a multiplied prefix that is substituted takes 'bis', also when its first
+  A2-1  a multiplied prefix that is substituted takes 'bis', also when its first
         detachable prefix is an italicized one after a locant ('4-tert-butylphenyl'):
-         (c) (the Blue Book, "any component which is substituted
+        (the Blue Book, "any component which is substituted
         automatically requires use of the multiplicative forms 'bis', 'tris', etc."),
-         (a) (:7104, "compound or complex (i.e. substituted) prefixes");
+        ("compound or complex (i.e. substituted) prefixes");
         a multiplied italic prefix inside an aryl prefix keeps its hyphen,
-         (d) (:6958, 'di-*tert*-butyl':6964).
+        ('di-*tert*-butyl').
   A2-4 every producer joins a multiplier through the shared primitive
         (``naming_utils.multiplied_component``): (the Blue Book,
-        "Parentheses... are used to enclose multiplied components that are:")
+        "Parentheses ... are used to enclose multiplied components that are:")
         (a) "simple substituent prefixes having locants" ('di(propan-2-yl)
-        disulfite (PIN)':36921), (c) those "beginning with a multiplicative
-        prefix" and (d) those "beginning with 'dec'" (:7104, 'di(dodecyl)',
-        'di(decyl)'; 'di(dodecyl)silane (PIN)':38222); (a) 'bis' for a
-        substituted prefix (:7104). The Blue Book gives no row for 'undecyl' or
-        'icosyl' (c)), so those stay bare, as before.
-  A1-1 a label on one member of an identical-prefix group: the members are cited
-        apart, the Blue Book, "When two substituent groups
+        disulfite (PIN)'), (c) those "beginning with a multiplicative
+        prefix" and (d) those "beginning with 'dec'" ('di(dodecyl)',
+        'di(decyl)'; 'di(dodecyl)silane (PIN)'); 'bis' for a
+        substituted prefix. The Blue Book gives no row for 'undecyl' or
+        'icosyl', so those stay bare, as before.
+  A1-1  a label on one member of an identical-prefix group: the members are cited
+        apart (the Blue Book, "When two substituent groups
         are isotopically modified in different ways so that they cannot be combined
-        together using multiplicative terms... they are cited separately"); the
+        together using multiplicative terms ... they are cited separately"); the
         isotope decorator names the skeleton again with the groups apart
         (``composition_primitives.identical_prefixes_cited_apart``). Best-effort
         rows, labelled below the PIN.
-  A1-2 a charge-delocalized group is one species whatever atom a drawing puts the
-        charge on, the Blue Book): the isotope round trip's
+  A1-2  a charge-delocalized group is one species whatever atom a drawing puts the
+        charge on (the Blue Book): the isotope round trip's
         Kekule check accepts two drawings that differ by an alternating path whose
         ends exchange the charge, and still refuses a bond-shift isomer.
-  A2-2 a fused mancude parent cites no ene locants, so of the two bond-shift
+  A2-2  a fused mancude parent cites no ene locants, so of the two bond-shift
         drawings of a labelled or substituted pentalene, heptalene or s-indacene one
         is numbered away from the lowest locants ('(3-2H)pentalene', '5-methyl-
-        heptalene'); its PIN carries a Delta descriptor "Localized
-        double bonds", the Blue Book,:14597, '1,6-dimethyl-Delta1(10a)-
-        heptalene (PIN)':14601) that OPSIN 2.9.0 cannot read, so the name is kept
+        heptalene'); its PIN carries a Delta descriptor ("Localized
+        double bonds", the Blue Book, '1,6-dimethyl-Delta1(10a)-
+        heptalene (PIN)') that OPSIN 2.9.0 cannot read, so the name is kept
         and labelled below the PIN. The lowest-locant drawing keeps its PIN label
-        ('3-(as-indacen-3-yl)-5-(s-indacen-1-yl)pyridine (PIN)',. An
-        italic designator of the parent is set off by a hyphen, (d)
-        (:6960, '*as*-indacene':6966): '3-methyl-s-indacene'.
-  A1-5 the decorated name carries the provenance of the skeleton it is built on,
+        ('3-(as-indacen-3-yl)-5-(s-indacen-1-yl)pyridine (PIN)'). An
+        italic designator of the parent is set off by a hyphen
+        ('*as*-indacene'): '3-methyl-s-indacene'.
+  A1-5  the decorated name carries the provenance of the skeleton it is built on,
         so one name gets one label at both tiers.
-  A2-3 an N-substituted ring carboxamide / amine: the suffix-nitrogen prefixes
-        are cited in the one alphanumerical series of the ring prefixes,
-        the Blue Book;,:3477); the suffix of an N-substituted amide
-        takes the lowest locant before the prefixes (c),:3256;
-        '2-chloropyridine-3-carboxamide (PIN)':32895); the mark around an aryl
-        prefix escalates past its own marks,:7444,
+  A2-3  an N-substituted ring carboxamide / amine: the suffix-nitrogen prefixes
+        are cited in the one alphanumerical series of the ring prefixes (
+        the Blue Book); the suffix of an N-substituted amide
+        takes the lowest locant before the prefixes (
+        '2-chloropyridine-3-carboxamide (PIN)'); the mark around an aryl
+        prefix escalates past its own marks (
         '{[4-(hydroxymethyl)phenyl]methoxy}').
-  A2-5 isotope descriptors: after an italic element locant ('N-(2H3)methyl',
-        ,:43718); a shared locant must name the labelled position
-        ('(2,2,2-2H3)ethyl', (1),:15813); a D on a parent nitrogen with
-        other hydrogen-bearing positions takes its locant,:44202;
-        '(N-2H1)acetamide (PIN)':43828).
-  A2-6 pin tests of the class-2 grouping of the chain-amide, chain-amine and
+  A2-5  isotope descriptors: after an italic element locant ('N-(2H3)methyl',
+        ); a shared locant must name the labelled position
+        ('(2,2,2-2H3)ethyl'); a D on a parent nitrogen with
+        other hydrogen-bearing positions takes its locant (
+        '(N-2H1)acetamide (PIN)').
+  A2-6  pin tests of the class-2 grouping of the chain-amide, chain-amine and
         ring-parent producers (``composer._amide_with_identical_prefixes_merged``,
         ``heterocycles._identical_prefix_names_to_merge``).
-    (lane-3 re-review) the ester prefixes of every mononuclear noncarbon
-        oxoacid, derived from the acyl prefixes ('nitrooxy', 'sulfooxy',...), are
-        labelled below the PIN under a class junior to esters,
-        the Blue Book-35918;,:36401).
-    (lane-3 re-review) binary names of salts of element ions ('aluminium
+  (lane-3 re-review) the ester prefixes of every mononuclear noncarbon
+        oxoacid, derived from the acyl prefixes ('nitrooxy', 'sulfooxy', ...), are
+        labelled below the PIN under a class junior to esters (
+        the Blue Book).
+  (lane-3 re-review) binary names of salts of element ions ('aluminium
         azanetriide', 'trimagnesium bis(phosphanetriide)').
 """
 import pytest
@@ -107,7 +107,7 @@ def _pin_verified_name(smiles):
 
 
 # --------------------------------------------------------------------------
-# A2-1 'bis(4-tert-butylphenyl)', never 'di(4-tert-butylphenyl)'
+# A2-1  'bis(4-tert-butylphenyl)', never 'di(4-tert-butylphenyl)'
 # --------------------------------------------------------------------------
 
 SUBSTITUTED_ITALIC_LED_ROWS = [
@@ -146,7 +146,7 @@ def test_substituted_italic_led_prefix_takes_bis(smiles, expected):
     ("2-tert-butyl-4-methylphenyl", True),
     ("4-sec-butylphenyl", True),
     ("N-tert-butylcarbamoyl", True),
-    # simple prefixes stay simple (a),:7033)
+    # simple prefixes stay simple
     ("tert-butyl", False),
     ("sec-butyl", False),
     ("tert-pentyl", False),
@@ -159,7 +159,7 @@ def test_is_substituted_substituent_reads_past_an_italic_prefix(prefix, substitu
 
 
 def test_bis_term_is_enclosed():
-    """ (the Blue Book): a term multiplied by 'bis' is enclosed,
+    """(the Blue Book): a term multiplied by 'bis' is enclosed,
     whatever the caller's own marks ('bis(sulfanyl)', never 'bissulfanyl')."""
     from orthonym.assembly.naming_utils import multiplied_component
     assert multiplied_component(2, "sulfanyl", "sulfanyl") == "bis(sulfanyl)"
@@ -169,11 +169,11 @@ def test_bis_term_is_enclosed():
 
 
 # --------------------------------------------------------------------------
-# A2-4 one multiplier primitive for every producer
+# A2-4  one multiplier primitive for every producer
 # --------------------------------------------------------------------------
 
 MULTIPLIER_ROWS = [
-    # (c)/(d): esters, amides, amines, phosphates
+    # /(d): esters, amides, amines, phosphates
     ("CCCCCCCCCCCCOC(=O)C(=O)OCCCCCCCCCCCC", "di(dodecyl) oxalate"),
     ("CCCCCCCCCCOC(=O)C(=O)OCCCCCCCCCC", "di(decyl) oxalate"),
     ("CCCCCCCCCCCCOC(=O)CCC(=O)OCCCCCCCCCCCC", "di(dodecyl) butanedioate"),
@@ -184,7 +184,7 @@ MULTIPLIER_ROWS = [
     ("CCCCCCCCCCCCOP(=O)(O)OCCCCCCCCCCCC", "di(dodecyl) hydrogen phosphate"),
     ("CCCCCCCCCCCCOP(=O)(OCCCCCCCCCCCC)OCCCCCCCCCCCC", "tri(dodecyl) phosphate"),
     ("CCCCCCCCCCCCc1ccc2[nH]c3ccc(CCCCCCCCCCCC)cc3c2c1", "3,6-di(dodecyl)-9H-carbazole"),
-    # (a): fused ring C-prefixes (rules/fused_rings.py)
+    # fused ring C-prefixes (rules/fused_rings.py)
     ("Clc1ccc(-c2ccc3[nH]c4cc(-c5ccc(Cl)cc5)ccc4c3c2)cc1",
      "2,6-bis(4-chlorophenyl)-9H-carbazole"),
     ("CC(C)(C)c1ccc(-c2ccc3[nH]c4ccc(-c5ccc(C(C)(C)C)cc5)cc4c3c2)cc1",
@@ -193,13 +193,13 @@ MULTIPLIER_ROWS = [
     ("BrCc1ccc2[nH]c3ccc(CBr)cc3c2c1", "3,6-bis(bromomethyl)-9H-carbazole"),
     ("Clc1ccc(-c2[nH]c3ccccc3c2-c2ccc(Cl)cc2)cc1", "2,3-bis(4-chlorophenyl)-1H-indole"),
     ("Clc1ccc(-c2cc(-c3ccc(Cl)cc3)c3ccccc3n2)cc1", "2,4-bis(4-chlorophenyl)quinoline"),
-    # (a): inorganic-acid esters (rules/phosphorus.py)
+    # inorganic-acid esters (rules/phosphorus.py)
     ("CC(C)OP(=O)(O)OC(C)C", "di(propan-2-yl) hydrogen phosphate"),
     ("CC(C)OP(=O)(OC(C)C)OC(C)C", "tri(propan-2-yl) phosphate"),
     ("CC(C)OP(OC(C)C)OC(C)C", "tri(propan-2-yl) phosphite"),
     ("CC(C)OS(=O)(=O)OC(C)C", "di(propan-2-yl) sulfate"),
     ("CCC(C)OS(=O)(=O)OC(C)CC", "di(butan-2-yl) sulfate"),
-    # (a): diamine N-substituents (assembly/composer.py)
+    # diamine N-substituents (assembly/composer.py)
     ("CC(C)N(C(C)C)CCCCCN", "N1,N1-di(propan-2-yl)pentane-1,5-diamine"),
     ("CC(C)N(C(C)C)CCN", "N1,N1-di(propan-2-yl)ethane-1,2-diamine"),
     ("CC(C)NCCCCCN", "N1-(propan-2-yl)pentane-1,5-diamine"),
@@ -227,23 +227,23 @@ def test_p1634_marks_in_the_primitive():
 
 
 # --------------------------------------------------------------------------
-# A1-1 labelled member of an identical-prefix group: cited apart
+# A1-1  labelled member of an identical-prefix group: cited apart
 # --------------------------------------------------------------------------
 
 LABEL_ON_ONE_MEMBER_ROWS = [
     ("[2H]C1=C(C(=C(C(=C1[2H])[2H])C2=CC3=C(C=C2)N(C4=C3C=C(C=C4)N(C5=CC=CC=C5)"
      "C6=CC=CC=C6)C7=CC=C(C=C7)C(C)(C)C8=CC=CC=C8)[2H])[2H]",
-     # a performance pass: the labelled copy is cited first, the Blue Book,
+     # a performance pass: the labelled copy is cited first (the Blue Book,
      # "The isotopically modified substituent is preferred alphabetically to the
      # unmodified substituent") and a complete phenyl cites no locants
-     #,:44196)
+     #
      "6-(2H5)phenyl-N,N-diphenyl-9-[4-(2-phenylpropan-2-yl)phenyl]-"
      "9H-carbazol-3-amine", "pin_unverified"),
     ("[2H]C1=C(C(=C(C(=C1[2H])[2H])NC(=O)C2=C(N(C(=C2C3=CC=CC=C3)C4=CC=C(C=C4)F)"
      "CCC5CC(OC(O5)(C)C)CC(=O)OC(C)(C)C)C(C)C)[2H])[2H]",
-     # the ester is the parent, "All preferred IUPAC names for esters are named by functional
+     # the ester is the parent ("All preferred IUPAC names for esters are named by functional
      # class nomenclature"), the PIN tier's own name; it was '1-{2-[6-(2-tert-butoxy-2-oxoethyl)-...]ethyl}-
-     #...-N-(2H5)phenyl-...-1H-pyrrole-3-carboxamide' (pin_unverified)
+     # ...-N-(2H5)phenyl-...-1H-pyrrole-3-carboxamide' (pin_unverified)
      "tert-butyl [6-(2-{2-(4-fluorophenyl)-3-phenyl-4-[(2H5)phenylcarbamoyl]-5-(propan-2-yl)-1H-pyrrol-1-yl}"
      "ethyl)-2,2-dimethyl-1,3-dioxan-4-yl]acetate", "pin_verified"),
     # roadmap N5b/N5d (name-quality lane L2): the carbazole takes its fusion name and
@@ -291,7 +291,7 @@ def test_prefixes_apart_context_keeps_sources_apart():
 
 
 # --------------------------------------------------------------------------
-# A1-2 one delocalized species, whatever atom carries the charge
+# A1-2  one delocalized species, whatever atom carries the charge
 # --------------------------------------------------------------------------
 
 DELOCALIZED_ROWS = [
@@ -314,7 +314,7 @@ DELOCALIZED_ROWS = [
 
 
 #: a salt of a carbanion with a Group 1 or 2 metal is an organometallic compound named by composition, with no PIN
-#:, the Blue Book; 'lithium methanide (compositional name...)':40189); changed asserted value
+#: (the Blue Book; 'lithium methanide (compositional name ...)'); changed asserted value
 #: 2026-11-30, was pin_verified (rules/metal_labels.is_carbanion_salt_of_group_3_12_metal now reads Groups 1-2)
 _NO_PIN = {"sodium (1-2H)cyclopenta-2,4-dien-1-ide"}
 
@@ -331,7 +331,7 @@ def test_sodium_nitrate_18o_is_named():
     assert name == "sodium (18O)nitrate", name
     # carbon-free: no PIN. Changed asserted label (2026-11-02, user decision "decide what the Blue Book says";
     # was pin_verified, the paper-run label of 2026-09-30): PREFERRED IUPAC NAMES (the Blue Book): the label 'PIN' goes to names of compounds "that also contain at least one carbon atom in their structure";
-    #:2058 "... the label 'preselected name' is added to appropriate names"
+    # "... the label 'preselected name' is added to appropriate names"
     assert tier == "systematic_verified", tier
 
 
@@ -375,8 +375,8 @@ def test_kekule_check_is_bounded_without_a_charge_preserving_map():
 
 
 # --------------------------------------------------------------------------
-# A2-2 (spelling part) an italic designator of the parent keeps its hyphen,
-# (d) (the Blue Book, '*as*-indacene':6966)
+# A2-2 (spelling part)  an italic designator of the parent keeps its hyphen,
+# (the Blue Book, '*as*-indacene')
 # --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected", [
@@ -399,7 +399,7 @@ def test_italic_designator_predicate():
 
 
 # --------------------------------------------------------------------------
-# A2-2 bond-shift drawings of fused mancude parents; the italic hyphen
+# A2-2  bond-shift drawings of fused mancude parents; the italic hyphen
 # --------------------------------------------------------------------------
 
 BOND_SHIFT_DRAWING_ROWS = [
@@ -438,7 +438,7 @@ def test_bond_shift_drawing_of_a_fused_mancude_parent(smiles, expected, tier):
 
 
 # --------------------------------------------------------------------------
-# A2-3 N-substituted ring carboxamides and amines
+# A2-3  N-substituted ring carboxamides and amines
 # --------------------------------------------------------------------------
 
 RING_AMIDE_ROWS = [
@@ -475,24 +475,24 @@ def test_n_substituted_ring_carboxamide_spelling(smiles, expected):
 
 
 # --------------------------------------------------------------------------
-# A2-5 isotope descriptors: after an italic locant, a locant that names the
+# A2-5  isotope descriptors: after an italic locant, a locant that names the
 # labelled position, the locant of a D on a parent nitrogen
 # --------------------------------------------------------------------------
 
 ISOTOPE_DESCRIPTOR_ROWS = [
-    # (:43718): the descriptor follows the italic element locant
+    #: the descriptor follows the italic element locant
     ("[2H]C([2H])([2H])NC(=O)c1ccccc1", "N-(2H3)methylbenzamide", "pin_verified"),
     ("[2H]C([2H])([2H])NC(C)=O", "N-(2H3)methylacetamide", "pin_verified"),
     ("[2H]C([2H])([2H])Nc1ccccc1", "N-(2H3)methylaniline", "pin_verified"),
     ("[2H]C([2H])([2H])SC(C)=O", "S-(2H3)methyl ethanethioate", "pin_verified"),
     ("[2H]C([2H])([2H])NCCc1ccccc1", "N-(2H3)methyl-2-phenylethan-1-amine", "pin_verified"),
-    # (1) (:15813): C1 of ethyl bears the free valence, two H only
+    #: C1 of ethyl bears the free valence, two H only
     ("[2H]C([2H])([2H])Cc1ccccc1", "(2,2,2-2H3)ethylbenzene", "pin_verified"),
     ("[2H]C([2H])([2H])Cc1ccc(C(N)=O)cc1", "4-(2,2,2-2H3)ethylbenzamide", "pin_verified"),
     ("[2H]C([2H])([2H])Cc1ccc(C(=O)O)cc1", "4-(2,2,2-2H3)ethylbenzoic acid", "pin_verified"),
     ("[2H]C([2H])([2H])Cc1ccncc1", "4-(2,2,2-2H3)ethylpyridine", "pin_verified"),
     ("[2H]C([2H])([2H])CNC(C)=O", "N-(2,2,2-2H3)ethylacetamide", "pin_verified"),
-    # (:44202): a D on a parent nitrogen with other H positions
+    #: a D on a parent nitrogen with other H positions
     ("[2H]Nc1ccccc1", "(N-2H1)aniline", "pin_verified"),
     ("[2H]N1CCCCC1", "(1-2H)piperidine", "pin_verified"),
     ("[2H]N1CCCC1", "(1-2H)pyrrolidine", "pin_verified"),
@@ -505,7 +505,7 @@ ISOTOPE_DESCRIPTOR_ROWS = [
     ("[2H]N1CCC(C)CC1", "4-methyl(1-2H)piperidine", "pin_verified"),
     ("[2H]NC", "(N-2H1)methanamine", "pin_verified"),
     ("[2H]NCc1ccccc1", "1-phenyl(N-2H1)methanamine", "pin_verified"),  # (Task 11)
-    # the Blue Book cites 'N' once ('(N-2H2)aniline (PIN)',:43830), which OPSIN
+    # the Blue Book cites 'N' once ('(N-2H2)aniline (PIN)'), which OPSIN
     # 2.9.0 cannot read: the best-effort tier ships the readable spelling below the PIN,
     # a correct systematic name that is not the PIN (user decision 2026-09-30); the
     # default tier spells the printed form and ships it through its twin spelling
@@ -516,9 +516,9 @@ ISOTOPE_DESCRIPTOR_ROWS = [
     ("[2H]NC(C)=O", "(N-2H1)acetamide", "pin_verified"),
     # One H per ring position: "When polysubstitution at a single position is
     # possible, the number of atoms substituted is always specified as a right
-    # subscript", the Blue Book) does not apply, so the preferred
+    # subscript" (the Blue Book) does not apply, so the preferred
     # spelling is '(2H)benzene', which OPSIN 2.9.0 reads as 2H-benzene; the
-    # readable '(2H1)' fallback ships below the PIN (a performance pass,).
+    # readable '(2H1)' fallback ships below the PIN (a performance pass).
     # spelling a performance pass records the forced count subscript as not the PIN form; a
     # verified name the code records as not the PIN is systematic_verified (the
     # paper, Methods, "Tiers"; user decision 2026-09-30)
@@ -536,11 +536,11 @@ def test_isotope_descriptor_placement(smiles, expected, tier):
 
 
 # --------------------------------------------------------------------------
-# A2-6 the class-2 grouping of chain amides, chain amines and ring parents
+# A2-6  the class-2 grouping of chain amides, chain amines and ring parents
 #: 'N,2-diphenylacetamide', not '2-phenyl-N-phenylacetamide'.
-# (the Blue Book) (b) (:7067); '*N*,4-dimethyl-*N*-(3-methyl-
-# phenyl)benzamide (PIN)' (:32879), '*N*,*N*,2-trimethyl-...propanamide (PIN)'
-# (:21624); locants in the order (:3195).
+# (the Blue Book) (b); '*N*,4-dimethyl-*N*-(3-methyl-
+# phenyl)benzamide (PIN)', '*N*,*N*,2-trimethyl-...propanamide (PIN)'
+#; locants in the order.
 # --------------------------------------------------------------------------
 
 IDENTICAL_N_AND_C_PREFIX_ROWS = [
@@ -571,13 +571,13 @@ def test_amide_with_identical_prefixes_merged_direct():
     assert merge([("2-methyl", None, [2])], [{"name": "methyl"}],
                  "propanamide") == "N,2-dimethylpropanamide"
     # no shared name: a performance pass cites the N-substituent in the one alphanumerical
-    # series all the same, the Blue Book;,:3477)
+    # series all the same (the Blue Book)
     assert merge([("2-methyl", "methyl", [2])], [{"name": "ethyl"}],
                  "propanamide") == "N-ethyl-2-methylpropanamide"
     # nothing to merge or reorder: the caller keeps its own spelling
     assert merge([("2-methyl", "methyl", [2])], [], "propanamide") is None
     # the context (identical_prefixes_cited_apart) keeps them apart,
-    # the italic N first,:3195)
+    # the italic N first
     from orthonym.assembly.composition_primitives import identical_prefixes_cited_apart
     with identical_prefixes_cited_apart():
         assert merge([("2-phenyl", "phenyl", [2])], [{"name": "phenyl"}],
@@ -598,20 +598,20 @@ def test_identical_prefix_names_to_merge_direct():
 # --------------------------------------------------------------------------
 # (lane-3 re-review) the ester prefixes of the noncarbon oxoacids,
 # derived from the acyl prefixes: 'nitrooxy' under a class junior to esters is
-# not the PIN, the Blue Book-35918;,:36401;
+# not the PIN (the Blue Book;;
 # '2-hydroxyethyl nitrate' is the PIN of the first row)
 # --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected,tier", [
-    # quick-wins Q4e: the nitrate ester outranks the junior group,:18182) and names
+    # quick-wins Q4e: the nitrate ester outranks the junior group and names
     # the molecule; was '2-(nitrooxy)ethan-1-ol' (systematic_verified)
     ("OCCO[N+](=O)[O-]", "2-hydroxyethyl nitrate", "pin_verified"),
     # the ester is the only characteristic group: its functional-class name is
-    # built,:35918, "Alkyl groups, aryl groups, etc. are cited as
-    # separate words... followed by the name of the appropriate anion")
+    # built ("Alkyl groups, aryl groups, etc. are cited as
+    # separate words ... followed by the name of the appropriate anion")
     ("CCO[N+](=O)[O-]", "ethyl nitrate", "pin_verified"),
     # quick-wins Q4e (as the first row): the amide's prefix is '3-amino-3-oxopropyl', as
-    # '5-(2-amino-2-oxoethyl)furan-2-carboxylic acid (PIN)' (:32940); the old names were
+    # '5-(2-amino-2-oxoethyl)furan-2-carboxylic acid (PIN)'; the old names were
     # '3-(nitrooxy)propanamide', '4-(nitrooxy)phenol', '4-(nitrooxy)butan-2-one' and
     # '2-(nitrooxy)ethan-1-amine' (systematic_verified)
     ("NC(=O)CCO[N+](=O)[O-]", "3-amino-3-oxopropyl nitrate", "pin_verified"),
@@ -621,15 +621,15 @@ def test_identical_prefix_names_to_merge_direct():
     ("OCC(O[N+](=O)[O-])CO[N+](=O)[O-]", "2,3-bis(nitrooxy)propan-1-ol", "systematic_verified"),
     # change-asserted-value (lane/l17 fix a performance pass; it already failed at c302d83df4, from item 12): '3-(sulfooxy)propanamide'
     # (systematic_verified) -> '3-amino-3-oxopropyl hydrogen sulfate' (pin_verified), the sulfur sibling of the nitrate row above.
-    # Quote: SENIORITY ORDER FOR CLASSES, Table 4.1 (the Blue Book): "9 Esters" (:18182) ranks above "11 Amides"
-    # (:18184); "Esters of mononuclear noncarbon oxoacids" (:35916) names 'methyl hydrogen sulfate (PIN)' (:35968) and
-    # (:36484) cites a sulfur group by a prefix only beside "another substituent having priority... as principal
+    # Quote: SENIORITY ORDER FOR CLASSES, Table 4.1 (the Blue Book): "9 Esters" ranks above "11 Amides"
+    #; "Esters of mononuclear noncarbon oxoacids" names 'methyl hydrogen sulfate (PIN)' and
+    # cites a sulfur group by a prefix only beside "another substituent having priority ... as principal
     # group", which an amide has not; the amide is the prefix '3-amino-3-oxopropyl' as '5-(2-amino-2-oxoethyl)furan-2-carboxylic
-    # acid (PIN)' (:32940). Independent check: ``assert_full_rt`` in the test body (a fresh OPSIN read to the input's key).
+    # acid (PIN)'. Independent check: ``assert_full_rt`` in the test body (a fresh OPSIN read to the input's key).
     # Mutation: with ``seniority._OXOACID_ESTERS_PROMOTED`` empty the old name returns and this row fails.
     ("NC(=O)CCOS(=O)(=O)O", "3-amino-3-oxopropyl hydrogen sulfate", "pin_verified"),
     # a senior head keeps the prefix PIN ('2-(tert-butylimino)-3-methyl-3-
-    # (nitrooxy)butanoic acid (PIN)',:25963; '3-(sulfooxy)propanoic acid (PIN)')
+    # (nitrooxy)butanoic acid (PIN)'; '3-(sulfooxy)propanoic acid (PIN)')
     ("OC(=O)CCO[N+](=O)[O-]", "3-(nitrooxy)propanoic acid", "pin_verified"),
     ("CCOC(=O)CCO[N+](=O)[O-]", "ethyl 3-(nitrooxy)propanoate", "pin_verified"),
     ("OC(=O)CCOS(=O)(=O)O", "3-(sulfooxy)propanoic acid", "pin_verified"),
@@ -653,18 +653,18 @@ def test_oxoacid_ester_prefixes_come_from_the_prefix_table():
 
 # --------------------------------------------------------------------------
 # (lane-3 re-review) binary names of salts of element ions: the cation
-# name followed by the anion name, the Blue Book), the anion of
-# a mononuclear parent hydride by its '-ide' name,:40900-40902)
+# name followed by the anion name (the Blue Book), the anion of
+# a mononuclear parent hydride by its '-ide' name
 # where OPSIN 2.9.0 reads no structure from the table word; 'bis' for a
-# multiplied hydride anion (d),:7037). No PIN for these inorganic
-# compounds,:4667;,:2056-2058).
+# multiplied hydride anion. No PIN for these inorganic
+# compounds ().
 # --------------------------------------------------------------------------
 
 # Labels: a carbon-free salt has a preselected name at most, never a PIN (changed asserted labels 2026-11-02,
 # user decision "decide what the Blue Book says"; were pin_verified, the paper-run labels of 2026-09-30):
 # PREFERRED IUPAC NAMES (the Blue Book): the label 'PIN' goes to names of compounds "that also contain at least one carbon atom in their structure";
-#:2058 "... the label 'preselected name' is added to appropriate names"; an
-# aluminium compound keeps the no-PIN-status label (the Blue Book,:2062) and the
+# "... the label 'preselected name' is added to appropriate names"; an
+# aluminium compound keeps the no-PIN-status label (the Blue Book) and the
 # metal carbide the / one.
 @pytest.mark.parametrize("smiles,expected,tier", [
     ("[Al+3].[N-3]", "aluminium azanetriide", "systematic_verified"),

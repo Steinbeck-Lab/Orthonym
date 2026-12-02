@@ -1,6 +1,6 @@
 """A ring -SH of a polycyclic arene parent: the '-thiol' suffix when it is the principal group, else 'sulfanyl'.
 
- class 17 (the Blue Book): hydroxy compounds 'and chalcogen analogues', after -OH and before amines (class 19,:18192).
+class 17 (the Blue Book): hydroxy compounds 'and chalcogen analogues', after -OH and before amines (class 19).
 These rows had no PIN-tier name: the arene writer named no ring -SH at all.
 """
 import pytest

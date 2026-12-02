@@ -1,7 +1,7 @@
 """Substituted arsanium, stibanium and bismuthanium cations (``rules/pnictogen_onium.py``).
 
- (the Blue Book): the cation of a mononuclear parent hydride takes the suffix 'ium' and its groups
-are prefixes, '[6-(dimethylsulfaniumyl)hexyl]tri(methyl)phosphanium (PIN)' (:42358). A group with a heteroatom
+(the Blue Book): the cation of a mononuclear parent hydride takes the suffix 'ium' and its groups
+are prefixes, '[6-(dimethylsulfaniumyl)hexyl]tri(methyl)phosphanium (PIN)'. A group with a heteroatom
 reached no producer; the name is systematic_verified (built by the all-organic program, never a PIN).
 """
 import pytest

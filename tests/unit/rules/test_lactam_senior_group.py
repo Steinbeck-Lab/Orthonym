@@ -1,11 +1,11 @@
 """A lactam with a separate acid, ester or amide: the ring C=O is the prefix 'oxo'.
 
- "Cyclic anhydrides, esters and amides are named as pseudoketones; the resulting names are preferred
-IUPAC names." (the Blue Book) and "Lactams and lactims" (:33218): "Method (1) generates
+"Cyclic anhydrides, esters and amides are named as pseudoketones; the resulting names are preferred
+IUPAC names." (the Blue Book) and "Lactams and lactims": "Method (1) generates
 preferred IUPAC names", method (1) being "as heterocyclic pseudoketones". "SENIORITY ORDER FOR CLASSES"
-Table 4.1 (:18189) puts "16 Ketones..., pseudoketones..." below the acids, esters, acid halides and amides.
- (:29477): "In cyclic pseudoketones, the prefix 'oxo' and/or acyl group prefixes are used to denote
-a carbonyl group". The lactone handler already yields to a senior group on that ground,:32112:
+Table 4.1 puts "16 Ketones ..., pseudoketones ..." below the acids, esters, acid halides and amides.
+: "In cyclic pseudoketones, the prefix 'oxo' and/or acyl group prefixes are used to denote
+a carbonyl group". The lactone handler already yields to a senior group on that ground (:
 "A lactone, as a pseudoketone, ranks lower in the seniority of classes than an acid or an ester"); the lactam
 handler did not, so '5-oxopyrrolidine-2-carboxylic acid' was named '5-carboxypyrrolidin-2-one' and the PIN tier
 declined every such molecule.
@@ -14,7 +14,7 @@ The book prints no lactam with a carboxylic acid; the names are what these rules
 read-back (``opsin_gate``) confirms each to the full InChIKey.
 
 A thioamide, a hydrazide, an amidine, a nitrile, an aldehyde and an amide of the lactam's own class are senior to the
-pseudoketone as well (classes 11 to 15 of Table 4.1,:18162-18188). They were not seen as senior: the order of
+pseudoketone as well (classes 11 to 15 of Table 4.1). They were not seen as senior: the order of
 ``rules.seniority.SENIORITY_ORDER`` ranks a ring amide among the amides, so the principal group was the lactam and
 '1-(2-hydrazinyl-2-oxoethyl)pyrrolidin-2-one' (a hydrazide demoted to a prefix) shipped as a PIN; the ring amides now
 step aside for a group senior to the ketone (``seniority._head_principal_group``). Names such as
@@ -63,7 +63,7 @@ def test_a_separate_senior_group_owns_the_suffix(smiles, expected):
     ("O=C1CCCCCN1", "azepan-2-one"),
     ("O=C1CCC(C)N1C", "1,5-dimethylpyrrolidin-2-one"),
     ("O=C1CCCN1C(=O)C", "1-acetylpyrrolidin-2-one"),
-    # an alcohol and an amine rank below the pseudoketone, 17 and 19)
+    # an alcohol and an amine rank below the pseudoketone (17 and 19)
     ("O=C1CCC(CO)N1", "5-(hydroxymethyl)pyrrolidin-2-one"),
     ("O=C1CCC(N)N1", "5-aminopyrrolidin-2-one"),
 ])

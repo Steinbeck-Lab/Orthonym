@@ -1,24 +1,24 @@
-""" with: the isotope names of radicals, and of molecules OPSIN reads as a tautomer.
+"""with the isotope names of radicals, and of molecules OPSIN reads as a tautomer.
 
 ``rules.isotopes._isotope_round_trips`` accepts a name only when OPSIN reads it as the input with its
 isotopes (``rules.isotope_compare``).
 
 Cited rules (the Blue Book, with their section headings):
 
-* GENERAL METHODOLOGY (:40400): "Radicals are named by modifying a parent hydride name to signal the
+* GENERAL METHODOLOGY: "Radicals are named by modifying a parent hydride name to signal the
   subtraction or addition of one or more hydrogen atoms"; "The suffixes 'yl' (-H.), 'ylidene' (-2H.), 'ylidyne'
   (-3H.) denote the removal of hydrogen atoms". A name with a free valence does not parse without OPSIN's
   ``-r``, which the read-back gives only for an input that has radical electrons
   (``validation/read_back_policy.py``).
-* (heading 'Guanidine and its derivatives',:34248): "Hydrocarbyl derivatives are named as
+* (heading 'Guanidine and its derivatives'): "Hydrocarbyl derivatives are named as
   substituted guanidines. When the position of the double bond is unknown, the preferred IUPAC name uses a
-  minimum number of primes." ('Substituted amidines',:34375): "Because of tautomerism, the
+  minimum number of primes." ('Substituted amidines'): "Because of tautomerism, the
   locants N, N', etc. are used when only one substituent is present on each imidamide group." No rule makes
   the name of another kind of tautomer (an amide and its imidic acid, an azole NH) neutral, so a name read as
   one of those is not accepted as the name of the input.
-*: the descriptor stands "before the part of the compound that is isotopically substituted"
+* the descriptor stands "before the part of the compound that is isotopically substituted"
   ('(2H3)methoxy' of a methoxysulfinyl radical).
-* /: a descriptor cites the position it needs; a nuclide on a carbon or a heavy atom is
+* / a descriptor cites the position it needs; a nuclide on a carbon or a heavy atom is
   fixed by the key whichever tautomer the name is read as.
 """
 import pytest
@@ -69,7 +69,7 @@ def test_the_isotope_name_of_a_radical_reads_back_as_the_radical(smiles, expecte
     "CCO.[99Tc]", "CCO.[64Cu]", "CCO.[57Co]", "CCO.[23Na]", "[99Tc]", "C([C@H]([C@H]([C@@H]([C@@H](CO)O)O)O)O)O.[99Tc]"])
 def test_a_bare_metal_atom_has_radical_electrons_and_no_chemical_radical(smiles):
     """RDKit gives a bare metal atom radical electrons; ``validation.radical_identity`` does not count them
-    : they are no radical of a molecule), so its verdict for such an input is "n/a", which is no
+    (they are no radical of a molecule), so its verdict for such an input is "n/a", which is no
     contradiction: the full key and the isotope layer decide, as they did before the radical reading."""
     from orthonym.validation.radical_identity import radical_identity_verdict
     mol = Chem.MolFromSmiles(smiles)

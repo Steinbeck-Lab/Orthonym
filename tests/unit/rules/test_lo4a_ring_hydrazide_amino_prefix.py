@@ -7,9 +7,10 @@ record, LO4a Left).
 
 1. ``CCCC1C(=O)N2C(N(C)C)=Nc3ccc(C)cc3N2C1=O``: the principal group the perception reports is 'hydrazide'
    (the ring -CO-N-N-CO-), a class the builder did not read as a ring group, so it declined.
-   Pseudoketones (the Blue Book),:28262 "(a) cyclic compounds in which a carbonyl group in a ring is
-   bonded to one or two skeletal heteroatoms"; (:29314) "Cyclic anhydrides, esters and amides are
-   named as pseudoketones; the resulting names are preferred IUPAC names"; the class is 16 of (:18189). The carbonyls of a ring N-N diacyl are bonded to ring nitrogens, so they are pseudoketones.
+   Pseudoketones (the Blue Book), "(a) cyclic compounds in which a carbonyl group in a ring is
+   bonded to one or two skeletal heteroatoms"; "Cyclic anhydrides, esters and amides are
+   named as pseudoketones; the resulting names are preferred IUPAC names"; the class is 16 of Table
+   4.1. The carbonyls of a ring N-N diacyl are bonded to ring nitrogens, so they are pseudoketones.
    ASSUMED (the book prints no cyclic diacylhydrazine, and hydrazides are class 12): the whole -CO-N-N-
    unit must lie in the ring system (an N-amino lactam keeps declining); the engine's default tier
    already names '5-amino-2,3-dihydrophthalazine-1,4-dione' the same way.
@@ -17,7 +18,7 @@ record, LO4a Left).
    fragment namer (``name_substituent_fragment``) reads an N-attached fragment as a carbon chain and wrote
    'amino-N-methylmethyl' for 'dimethylamino' and 'aminomethyl' for 'methylamino', a WRONG molecule that
    OPSIN rejected, so the builder never shipped an N-alkylamino prefix. /
-   (:7272) "The second and further substituents are each enclosed with parentheses even for simple
+   "The second and further substituents are each enclosed with parentheses even for simple
    substituents": '(dimethylamino)', 'ethyl(methyl)amino'. The enumerator's namer
    (``substituent_enumerator.name_substituent``) spells them; ``polycyclics.exocyclic_substituent_name``
    routes a neutral substituted nitrogen to it.
@@ -86,9 +87,9 @@ def test_an_n_aryl_prefix_keeps_the_fragment_namer():
     ("CN(C)C1CCc2ccccc2C1=O", "dimethylamino"),
     ("O=C=NC1CCc2ccccc2C1=O", "isocyanato"),
     ("CN=C1CCc2ccccc2C1=O", "methylimino"),
-    ("NC(=N)NC1CCc2ccccc2C1=O", "carbamimidoylamino"),        #, the Blue Book
+    ("NC(=N)NC1CCc2ccccc2C1=O", "carbamimidoylamino"),        # the Blue Book
     ("CC(=O)NC1CCc2ccccc2C1=O", "acetamido"),
-    ("C[N+](C)(C)C1CCc2ccccc2C1=O", "N,N-dimethylmethanaminiumyl"),  # a charged nitrogen keeps the fragment namer (:42473)
+    ("C[N+](C)(C)C1CCc2ccccc2C1=O", "N,N-dimethylmethanaminiumyl"),  # a charged nitrogen keeps the fragment namer
     ("NNC1CCc2ccccc2C1=O", "hydrazinyl"),                     # a nitrogen with a heteroatom neighbour too
 ])
 def test_exocyclic_substituent_name(smiles, expected):

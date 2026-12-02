@@ -9,12 +9,12 @@ from rdkit import Chem
 #: route are read by the check only: a parent ('5α-cholestan-3β-ol') is no PIN (user decision
 #: 2026-10-31, which replaces the 2026-09-30 ruling that kept these labels), while the route's systematic names
 #: ('morphine' as its bridged fused name) are read as before; the lipid route for its sugar parts. The
-#: carbohydrate, amino-acid and peptide routes are read by every check relabel 2026-10-31).
+#: carbohydrate, amino-acid and peptide routes are read by every check (relabel 2026-10-31).
 _SPELLING_CHECK_SKIPPED_CLASSES = ()
 _SPELLING_CHECK_P100_ONLY_CLASSES = ("LIPID", "NATURAL_PRODUCT")
 #: and, on the lipid route, the class order of a free acid beside the acyl esters: a phospholipid with a free P-OH
 #: named on its carboxylic esters ("...(hydroxyphosphoryl)oxy...propane-1,2-diyl dihexadecanoate") is no PIN
-#: (validation/spelling/checks_acid_beside_ester.py,; ruling UNVERIFIED, internal notes)
+#: (validation/spelling/checks_acid_beside_ester.py, ruling UNVERIFIED, internal notes)
 _ROUTE_EXTRA_RULES = {("LIPID", "P-65.6.3.2.3")}
 
 

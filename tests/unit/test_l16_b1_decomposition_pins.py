@@ -3,16 +3,16 @@
 L1. The group word of the alcohol half of an ester is the substituent group of the alcohol, and a substituent group is
 named by its principal chain. "THE PRINCIPAL SUBSTITUENT CHAIN" (the Blue Book), (b): "the greater number
 of skeletal atoms, i.e., the longest chain", which comes before unsaturation, 'In acyclic substituents the order of
-seniority between unsaturation and length of chain given in earlier recommendations is reversed' (:22639); so the chain
+seniority between unsaturation and length of chain given in earlier recommendations is reversed'; so the chain
 runs THROUGH the free-valence atom when that atom lies inside the carbon chain: '1-hydroxypropan-2-yl (preferred
-prefix) [not 1-(hydroxymethyl)ethyl]' (:22744). The writer of the best-effort group counted the chain from the free
+prefix) [not 1-(hydroxymethyl)ethyl]'. The writer of the best-effort group counted the chain from the free
 valence ('2-hydroxy-1-methyl-4-phenylbut-3-yn-1-yl'), and the PIN tier shipped that word as a PIN; the PIN is
 '3-hydroxy-5-phenylpent-4-yn-2-yl acetate'.
 
 L2. A molecule with two esters is named from the senior one. "Polyester names formed by using
-substitutive nomenclature, and/or multiplicative nomenclature, and functional class nomenclature" (:31858): "When
+substitutive nomenclature, and/or multiplicative nomenclature, and functional class nomenclature": "When
 required, seniority of rings, ring systems, and chains; number and location of substituents; and alphanumerical order is
-applied in forming the alcoholic component of a functional class ester name (see through ", and the acid
+applied in forming the alcoholic component of a functional class ester name (see through)", and the acid
 component by "Systems composed of rings and chains" (1): "Within the same class, a ring or ring system has
 seniority over a chain". The decomposition cleaved the ester bond that halves the molecule most evenly, whatever its
 rank, and named the molecule from an acetate of a ring acid's ester.
@@ -146,7 +146,7 @@ def _group_word(hydroxyl_first_smiles):
     ("OC(C)C(O)C=CC", "3-hydroxyhex-4-en-2-yl"),
 ])
 def test_an_unsaturated_chain_through_the_free_valence_is_named_by_its_principal_chain(smiles, word):
-    """ (b) (:22632): the chain runs through the free valence; (d) the multiple bonds are cited in it."""
+    """(): the chain runs through the free valence; (d) the multiple bonds are cited in it."""
     assert _group_word(smiles) == word
 
 

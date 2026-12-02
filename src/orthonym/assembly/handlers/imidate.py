@@ -4,7 +4,7 @@ IUPAC cite: (imidic acids and imidates; "alkyl alkanimidate"
 functional-class naming for R-C(=NH)-O-R').
 
 Mirrors handlers/isothiocyanate.py structurally: predicate-pure + direct-
-return + pool.add + _inject_stereo_if_missing wrapping.
+return + pool.add() + _inject_stereo_if_missing wrapping.
 
 References:
 - handlers/isothiocyanate.py (Tier-B retained-name handler; structural template per internal notes)
@@ -126,7 +126,7 @@ def name_imidate(
     if alkyl_word is None:
         return None
 
-    # (BB 33398): the imidic-ester tautomer of urea,
+    # (the Blue Book): the imidic-ester tautomer of urea,
     # H2N-C(OH)=NH -> 'carbamimidic acid', has the retained stem
     # 'carbamimidate' (NOT the systematic '1-aminomethanimidate' the chain
     # path would emit). Detect it by building the acid analog (ester O-alkyl
@@ -166,7 +166,7 @@ def name_imidate(
 
 def _name_carbamimidate(mol: Any, match: "tuple[int, ...]",
                         thio: bool = False) -> Optional[str]:
-    """ (BB 33408): R''2N-C(=NR')-O-R -> the carbamimidate ester
+    """(the Blue Book): R''2N-C(=NR')-O-R -> the carbamimidate ester
     PIN 'R N'-R'-N,N-R''-carbamimidate'.
 
     N = amino (sp3) N substituents; N' = imino (=N-) N substituent. The whole
@@ -180,7 +180,7 @@ def _name_carbamimidate(mol: Any, match: "tuple[int, ...]",
     carbamimidate SMARTS ``[CX3](=[NX2])([NX3])[OX2][#6]``.
 
     ``thio=True`` names the S-ester (match[3] is the sulfur): the stem is
-    'carbamimidothioate', 'ethyl N,N-dimethylcarbamimidothioate (PIN)').
+    'carbamimidothioate' ('ethyl N,N-dimethylcarbamimidothioate (PIN)').
     """
     from collections import OrderedDict
 
@@ -238,9 +238,9 @@ def _name_carbamimidate(mol: Any, match: "tuple[int, ...]",
 
 def _retained_imidate_stem(mol: Any, c_carbonyl_idx: int, nh_idx: int,
                            o_idx: int, c_alkyl_idx: int) -> Optional[str]:
-    """ (BB 33398): if the imidate's ACID analog (ester
+    """(the Blue Book): if the imidate's ACID analog (ester
     -O-alkyl replaced by -OH) is EXACTLY a tabled retained / functional-
-    replacement inorganic acid (carbamimidic acid, carbonimidic acid,...),
+    replacement inorganic acid (carbamimidic acid, carbonimidic acid, ...),
     return its '-ate' stem ('carbamimidate'), else None (chain path owns it).
 
     PURE: builds a throwaway RWMol copy; no mutation of the input mol."""
@@ -297,7 +297,7 @@ def _name_alkyl_fragment(mol: Any, atoms: "tuple[int, ...]",
                          anchor: int) -> Optional[str]:
     """Generate the alkyl-word for the R'-O- side of the imidate.
 
-     fix (a phase post-merge): delegate to the universal substituent
+    fix (a phase post-merge): delegate to the universal substituent
     naming pipeline (substituent_enumerator.name_substituent) so branched
     and substituted alkyl sides — isopropyl, 2-hydroxyethyl, tert-butyl,
     benzyl, etc. — are rendered correctly instead of being collapsed to a
@@ -338,19 +338,19 @@ def _name_chain_with_imidate_suffix(mol: Any, atoms: "tuple[int, ...]",
                                     anchor: int) -> Optional[str]:
     """Generate the chain-stem-with-imidate-suffix for the R-C(=N)- side.
 
-     fix (a phase post-merge): find the longest carbon chain through
+    fix (a phase post-merge): find the longest carbon chain through
     the anchor C(=N) and enumerate branch substituents via the composer's
     universal-prefix integrator. The previous version counted atoms only,
     producing ``methyl pentanimidate`` for tert-butyl acetimidate
     (CC(C)(C)C(=N)OC; correct stem is 2,2-dimethylpropanimidate).
 
-    Naming rules per IUPAC:
+    Naming rules per IUPAC
     - phenyl at anchor -> "benzenecarboximidate" (FRN-).
       (the Blue Book): "Preferred names of imidic acids are those derived
       from systematic substitutive preferred IUPAC names of carboxylic acids";
       "The use of systematic substitutive names for imidic acids is a change for
-      formic acid, acetic acid, benzoic acid, and oxalic acid" (:29986);
-      "benzenecarboximidic acid (PIN) benzimidic acid" (:30000). So
+      formic acid, acetic acid, benzoic acid, and oxalic acid";
+      "benzenecarboximidic acid (PIN) benzimidic acid". So
       'benzimidate' is general nomenclature only, like 'acetimidate'.
     - N-C linear stem -> "{chainprefix}animidate" (SYSTEMATIC PIN; BBv2 L31993:
       'methyl ethanimidate (PIN) methyl acetimidate' -> acetimidate is general-
@@ -363,7 +363,7 @@ def _name_chain_with_imidate_suffix(mol: Any, atoms: "tuple[int, ...]",
         return None
 
     # Aromatic-ring case: phenyl ring (6 aromatic C) plus the anchor C
-    # gives 7 C atoms total -> "benzenecarboximidate",:30000)
+    # gives 7 C atoms total -> "benzenecarboximidate"
     n_aromatic_c = sum(
         1 for idx in atoms
         if mol.GetAtomWithIdx(idx).GetIsAromatic()
@@ -384,7 +384,7 @@ def _name_chain_with_imidate_suffix(mol: Any, atoms: "tuple[int, ...]",
     if chain_len < 1:
         return None
 
-    # Build base stem. W3-P08, BBv2 L31993): the PIN is the
+    # Build base stem. W3-P08 (BBv2 L31993): the PIN is the
     # SYSTEMATIC '{chainprefix}animidate' for EVERY chain length. 'acetimidate'
     # (2C) is general-nomenclature only, so 2C -> 'ethanimidate' via the same
     # path as all other lengths (get_chain_prefix(2)='eth').

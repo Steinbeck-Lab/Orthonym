@@ -9,7 +9,7 @@ witnesses of each class:
 
 * "pin_verified (the strict PIN path built it, certified it as the PIN, and OPSIN read
   it back)" -- verified 'opsin' and an independent full-key read-back;
-* "The default tier makes a few exceptions for names OPSIN cannot read in full...
+* "The default tier makes a few exceptions for names OPSIN cannot read in full ...
   `--provenance` marks each of them. The wider tiers ship none of them, except the
   metal-complex list names" -- a grammar carve-out (inositol), a constitution-only
   name (cis-cyclohexane-1,4-diol) and the heme b list name;
@@ -71,7 +71,7 @@ SPECIMEN = [
      "(2R)-2-[4-(2-methylpropyl)phenyl]propanoic acid", "pin_verified"),
     ("CCCCCCCCCCCCC/C=C/[C@H]([C@H](CO)N)O", "valid",
      # NPL 2026-11-01 (was pin_unverified): the natural-product route offers the systematic name of Chapters to
-     # first INTRODUCTION, the Blue Book,:50943), and OPSIN 2.9.0 reads it back in full: pin_verified.
+     # first (INTRODUCTION, the Blue Book), and OPSIN 2.9.0 reads it back in full: pin_verified.
      # The README specimen (alt text and assets/readme-specimen.svg, drawn by docs/readme/build.py) still says
      # pin_unverified and is to be redrawn.
      "(2S,3R,4E)-2-aminooctadec-4-ene-1,3-diol", "pin_verified"),
@@ -122,7 +122,7 @@ def test_specimen_xenon_difluoride_declines():
 
 # README "Output tiers" / "Checked.": the default tier's marked exceptions
 def test_default_tier_exceptions_are_marked_and_not_shipped_at_the_wider_tiers():
-    # an inositol (a name form outside OPSIN's grammar) is no PIN:50943, relabel 2026-10-31): the
+    # an inositol (a name form outside OPSIN's grammar) is no PIN (relabel 2026-10-31): the
     # default tier declines it and the best-effort tier ships it on its exact InChIKey (guide/tiers.md)
     inositol = "O[C@H]1[C@H](O)[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O"
     assert _row(inositol)["limit_code"] == "NO_VERIFIED_PIN"
@@ -171,7 +171,7 @@ def test_default_tier_twin_checked_pin_spelling_is_read_back_through_its_twin():
 
 # README "Checked." / "Output tiers": the twin families the engine has no other spelling for ship at
 # every tier (validation.twin_spellings.general_tier_twin_round_trip). (the Blue Book)
-# 'diphenyliodanuide (PIN)'; (:39785) the halido ligand word of an additive organometallic name, a class
+# 'diphenyliodanuide (PIN)'; the halido ligand word of an additive organometallic name, a class
 # gives no PIN. The last column is the capability of the OPSIN in use (``opsin_capabilities``) that reads the
 # name itself: OPSIN's main branch reads a halogen -uide name, so the name needs no twin there and its label is
 # ``opsin``; no OPSIN reads the halido ligand word.
@@ -202,8 +202,8 @@ def test_a_twin_family_with_no_other_spelling_ships_through_its_twin_at_every_ti
 
 # README "Checked." / "Output tiers": a thioperoxol is named in the form OPSIN reads at a wider tier (user decision
 # 2026-10-22, "Best-effort ships readable"); its PIN spelling, THE SUFFIXES 'SO-THIOPEROXOL', AND CHALOGEN
-# ANALOGUES (the Blue Book) 'CH3-S-OH methane-SO-thioperoxol (PIN)' (:24326), ships through its twin at the
-# default tier, and at a wider tier only for a molecule that has no name OPSIN reads (the anion,,:41035).
+# ANALOGUES (the Blue Book) 'CH3-S-OH methane-SO-thioperoxol (PIN)', ships through its twin at the
+# default tier, and at a wider tier only for a molecule that has no name OPSIN reads (the anion).
 def test_a_thioperoxol_is_named_in_the_form_opsin_reads_at_a_wider_tier():
     smiles, pin, readable = "CSO", "methane-SO-thioperoxol", "(hydroxysulfanyl)methane"
     assert _independent_parse(pin, smiles) is None                    # OPSIN has no grammar for the PIN spelling
@@ -239,7 +239,7 @@ def _hydrolysed_keys(smiles):
 
 
 def test_default_tier_poly_anhydride_is_read_back_through_its_acids():
-    # Di- and polyanhydrides (the Blue Book): 'diacetic butanedioic dianhydride (PIN)' (:32386)
+    # Di- and polyanhydrides (the Blue Book): 'diacetic butanedioic dianhydride (PIN)'
     smiles = "CC(=O)OC(=O)CCC(=O)OC(=O)C"
     name = "diacetic butanedioic dianhydride"
     row = _row(smiles)

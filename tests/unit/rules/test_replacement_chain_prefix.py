@@ -1,9 +1,9 @@
 """A chain substituent with four or more heterounits is named by skeletal replacement ('a') nomenclature.
 
- (the Blue Book) "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative
+(the Blue Book) "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative
 names must be used to generate preferred IUPAC names for acyclic structures when four or more heterounits are
 present in a unbranched chain"; the heteroatoms fix the numbering and the free valence follows it,
-'2,5,8,11-tetraoxatridec-12-en-13-yl (preferred prefix) (not 3,6,9,12-tetraoxatridec-1-en-1-yl...)' (:24543).
+'2,5,8,11-tetraoxatridec-12-en-13-yl (preferred prefix) (not 3,6,9,12-tetraoxatridec-1-en-1-yl ...)'.
 """
 import pytest
 from rdkit import Chem
@@ -62,7 +62,7 @@ def test_the_prefix_stops_at_the_count_word_opsin_reads():
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("units", [51, 52, 60])
 def test_a_chain_of_more_than_fifty_heterounits_is_named_and_is_not_the_pin(units):
-    """ (the Blue Book) gives the whole unbranched chain one 'a' name, which has a count word OPSIN cannot
+    """(the Blue Book) gives the whole unbranched chain one 'a' name, which has a count word OPSIN cannot
     read; the chain is named with nested substituent prefixes (read back by OPSIN) and the name is no PIN: the default
     tier declines, the best-effort tier labels it systematic_verified."""
     from tests.support.pin_tiers import assert_declined_at_default

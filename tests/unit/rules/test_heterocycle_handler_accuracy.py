@@ -2,7 +2,7 @@
 
 a phase-02: Tests heterocycle retained name routing, fused heterocycle
 identification, and basic heterocycle naming accuracy. Derived from
- diagnostic analysis of 500-compound benchmark failures.
+diagnostic analysis of 500-compound benchmark failures.
 
 Tests cover:
 - Nucleobase retained names (xanthine, adenine, guanine, hypoxanthine, uracil)
@@ -44,17 +44,17 @@ HETEROCYCLE_ACCURACY_CASES = [
 
     # --- Tricyclic fused heterocycles ---
 
-    # ---: retained tricyclic As/Sb/P/Se ring parents /
-    #, each a BB verbatim-(PIN). In scope organic ring
+    # ---: retained tricyclic As/Sb/P/Se ring parents (/
+    #), each a BB verbatim-(PIN). In scope (organic ring
     # nomenclature; only organometallics is out of scope). OPSIN-RT clean.
     ("C1=c2ccccc2=c2ccccc2=[As]1", "arsanthridine"),      # the Blue Book (PIN)
     ("C1=c2ccccc2=[As]c2ccccc21", "acridarsine"),         # the Blue Book (PIN)
     ("c1ccc2pc3ccccc3cc2c1", "acridophosphine"),          # the Blue Book (PIN)
     ("c1ccc2c(c1)Oc1ccccc1[Se]2", "phenoxaselenine"),     # the Blue Book (PIN)
-    # The 4 X-H members cite the indicated hydrogen of their X-H at 10,
+    # The 4 X-H members cite the indicated hydrogen of their X-H at 10 (
     # the Blue Book): the Blue Book list them as "<name> (PIN, 10H-isomer
     # shown)" beside "the PIN is 10H-phenoxazine" (the Blue Book) for the N analogue; the
-    # PIN cites it the Blue Book, the Blue Book, the Blue Book). The
+    # PIN cites it (the Blue Book). The
     # bare spelling is a listing spelling, by analogy with Note 1 (the Blue Book, the
     # note of the seniority lists: "Indicated hydrogen atoms are not shown in
     # this kind of listing").
@@ -63,7 +63,7 @@ HETEROCYCLE_ACCURACY_CASES = [
     ("c1cc[c]2c(c1)Oc1cccc[c]1[SbH]2", "10H-phenoxastibinine"),  # the Blue Book
     ("c1ccc2c(c1)Sc1ccccc1[AsH]2", "10H-phenothiarsinine"),  # the Blue Book
     # phenoxathiine — the S member of the same family (was mis-spelled
-    # 'phenoxathiin'); PIN keeps the terminal 'e', the Blue Book).
+    # 'phenoxathiin'); PIN keeps the terminal 'e' (the Blue Book).
     ("c1ccc2c(c1)Oc1ccccc1S2", "phenoxathiine"),
 
     # --- Basic monocyclic heterocycles (regression checks) ---

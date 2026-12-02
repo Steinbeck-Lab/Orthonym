@@ -15,7 +15,7 @@ from tests.support.opsin_marks import release_aminiumyl_only
 # The unsaturated betaine and L-carnitine left the list when the cation prefix stopped being glued in front of the
 # parent's descriptor and prefixes: their best-effort names are pinned below and in test_azaniumyl_zwitterions.py.
 DEFAULT_TIER_DECLINES = frozenset()
-#... whose best-effort name is another one (it reads back exactly)
+# ... whose best-effort name is another one (it reads back exactly)
 BEST_EFFORT_NAMES_IT_OTHERWISE = frozenset()
 
 
@@ -66,7 +66,7 @@ def test_parent_has_chain_locants_retained_2_naphthoate():
     assert _parent_has_chain_locants("2-naphthoate") is False
 
 
-# Integration tests with Orthonym.name — require OPSIN gate ON
+# Integration tests with Orthonym().name() — require OPSIN gate ON
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smi,expected", [
     # saturated betaine (regression check)
@@ -80,7 +80,7 @@ def test_unsaturated_betaine_integration(namer, smi, expected):
 @release_aminiumyl_only
 @pytest.mark.opsin_gate
 def test_the_unsaturated_betaine_cites_its_descriptor_in_front():
-    """ "NAMING OF STEREOISOMERS" (the Blue Book),:44643: stereodescriptors "are placed at the
+    """ "NAMING OF STEREOISOMERS" (the Blue Book),: stereodescriptors "are placed at the
     front of the complete name when related to the parent structure". The route names the parent without the
     cation and used to glue the prefix in front of the parent's descriptor ('4-(trimethylazaniumyl)(2E)-but-2-
     enoate'); the parent's E/Z block is now cited in front of the whole name."""
@@ -90,7 +90,7 @@ def test_the_unsaturated_betaine_cites_its_descriptor_in_front():
     row = tier_row(smi, "best-effort")
     assert (row["name"], row["tier"]) == ("(2E)-4-(trimethylazaniumyl)but-2-enoate", "systematic_verified"), row
     assert_full_rt(row["name"], smi)
-    # the PIN spells the cation as '(N,N-dimethylmethanaminiumyl)acetate (PIN)' does (:42473)
+    # the PIN spells the cation as '(N,N-dimethylmethanaminiumyl)acetate (PIN)' does
     row = tier_row(smi, "pin")
     assert (row["name"], row["tier"]) == ("(2E)-4-(N,N-dimethylmethanaminiumyl)but-2-enoate", "pin_verified"), row
 

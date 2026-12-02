@@ -9,34 +9,34 @@ is labelled below the PIN and the default tier declines the molecule. The builde
 (``bridged_fused_pin.build_fused``) names the same molecules from the PIN parents, but it was
 reached only when the older namer declined, so it never ran for them.
 
-Blue Book (VERIFIED, ``the Blue Book Blue Book``):
+Blue Book (VERIFIED, the Blue Book):
 
-* NAMES OF HETEROCYCLIC PARENT RING COMPONENTS, (:11505): "Retained names for
+* NAMES OF HETEROCYCLIC PARENT RING COMPONENTS,: "Retained names for
   heterocycles (also called trivial names) with the maximum number of noncumulative double bonds
   (called mancude ring systems) used for parent components and as attached components are given
-  in Table 2.8"; Table 2.8 (:11511) gives "(9) quinazoline (PIN)" (:11553). The descriptor name
+  in Table 2.8"; Table 2.8 gives "(9) quinazoline (PIN)". The descriptor name
   'benzo[d]pyrimidine' is therefore not the name of the parent.
-* SUBSTITUENT GROUPS MODIFIED BY THE PREFIXES 'HYDRO' OR 'DEHYDRO' (:16870),
-  (:16872): the hydro prefixes "are cited immediately at the front of the name of the parent
+* SUBSTITUENT GROUPS MODIFIED BY THE PREFIXES 'HYDRO' OR 'DEHYDRO'
+  : the hydro prefixes "are cited immediately at the front of the name of the parent
   hydride", and the numbering gives "lowest locants to fixed numbering of a polycyclic ring
-  system, as in naphthalene, quinoline, etc." (:16876): '1,4-dihydroquinazolin-2-amine'.
-* (:24221): "Retained fusion names are used for the fully unsaturated compounds (see
-  ; they are the preferred IUPAC names. Preferred IUPAC names for the partially saturated and
+  system, as in naphthalene, quinoline, etc.": '1,4-dihydroquinazolin-2-amine'.
+* "Retained fusion names are used for the fully unsaturated compounds (see
+  ); they are the preferred IUPAC names. Preferred IUPAC names for the partially saturated and
   fully saturated compounds are formed by using 'hydro' prefixes." Polycyclic mancude
-  compounds (:17024),:17026: "Total hydrogenation is indicated by the appropriate multiplicative
+  compounds,: "Total hydrogenation is indicated by the appropriate multiplicative
   prefixes indicating the total number of hydrogen atoms attached, but locants are omitted": the
   saturated bicycles take 'octahydroindolizine', 'hexahydro-1H-pyrrolizine' (Table 2.8 (21)
-  "the PIN is 1H-pyrrolizine",:11628), 'octahydro-2H-quinolizine' (Table 2.8 (15) "the PIN is
-  4H-quinolizine",:11582), not 'indolizidine', 'pyrrolizidine', 'quinolizidine' (0 hits in the
+  "the PIN is 1H-pyrrolizine"), 'octahydro-2H-quinolizine' (Table 2.8 (15) "the PIN is
+  4H-quinolizine"), not 'indolizidine', 'pyrrolizidine', 'quinolizidine' (0 hits in the
   book). ASSUMED (no book example): '2H' is the lowest indicated-hydrogen locant that exists for
   quinolizine (1H would leave C4 without a double-bond partner). '(3aR,7aS)-octahydro-1H-indole
-  (PIN)' (:49612) is the book's own total-hydrogenation spelling.
-* 'Added indicated hydrogen' (:24687): "'Added indicated hydrogen' is cited in parentheses
+  (PIN)' is the book's own total-hydrogenation spelling.
+* 'Added indicated hydrogen': "'Added indicated hydrogen' is cited in parentheses
   after the locant of the structural feature to which it refers. This method is preferred over
-  the use of nondetachable hydro prefixes for preferred IUPAC names." (:24689):
+  the use of nondetachable hydro prefixes for preferred IUPAC names.":
   '2H-1,4-benzoxazin-3(4H)-one', not '3,4-dihydro-2H-1,4-benzoxazin-3-one'. The 1-benzopyran
-  parent is '2H-1-benzopyran (PIN)' (:19453), '3,4-dihydro-2H-1-benzopyran (PIN)' (:24673).
-* Localized double bonds (:14595),:14597: "If it is necessary to identify isomers that
+  parent is '2H-1-benzopyran (PIN)', '3,4-dihydro-2H-1-benzopyran (PIN)'.
+* Localized double bonds,: "If it is necessary to identify isomers that
   differ only by virtue of the location of localized double bonds, this differentiation is
   indicated by the use of the Greek letter Δ" ('1,6-dimethyl-Δ1-heptalene (PIN)'): the standard
   InChI does not see the location of the localized double bonds of a non-aromatic mancude ring
@@ -118,8 +118,8 @@ def test_item_rows_best_effort_producer_and_default_tier():
 STILL_NOT_PIN_ROWS = [
     # change-asserted-value (lane/l17 fix a performance pass; it already failed at c302d83df4, from item 12): the old name was
     # '6-chloro-2-[5-chloro-2-(phosphonooxy)phenyl]quinazolin-4(1H)-one' (systematic_verified). (the Blue Book)
-    # puts "9 Esters" (:18182) above the ketone-like '-one' ring group (class 16,:18189), so the phosphate ester is the parent
-    #,:35916 'methyl dihydrogen phosphate (PIN)',:35940) and the quinazolinone a prefix of its organyl group; the
+    # puts "9 Esters" above the ketone-like '-one' ring group (class 16), so the phosphate ester is the parent
+    # ('methyl dihydrogen phosphate (PIN)') and the quinazolinone a prefix of its organyl group; the
     # name is in PIN form with the hydro-prefix spelling of a drawn 1H tautomer that no strict producer certifies, so it is
     # pin_unverified (a breadth producer built it) and the default tier declines it. Read back below by ``name_is_rt_exact``;
     # mutation: with ``seniority._OXOACID_ESTERS_PROMOTED`` empty the old name returns.
@@ -148,8 +148,8 @@ def test_pin_names_are_unchanged(smiles, pin):
 
 # A bond-shift partner is a different drawing with the same standard InChI: the builder names the
 # partner ('1-methylheptalene' for the drawing whose own name is '5-methylheptalene'), OPSIN reads
-# it back to the InChI of the input, and the offer would label it a PIN:14595,
-#:14597: such isomers are told apart by the Δ descriptor). The read-back is the same drawing.
+# it back to the InChI of the input, and the offer would label it a PIN (
+#: such isomers are told apart by the Δ descriptor). The read-back is the same drawing.
 BOND_SHIFT_ROWS = [
     ("CC1=C2C=CC=CC=C2C=CC=C1", "5-methylheptalene", "1-methylheptalene"),
     ("CC1=C2C=C3C=CC=C3C=C2C=C1", "3-methyl-s-indacene", "1-methyl-s-indacene"),

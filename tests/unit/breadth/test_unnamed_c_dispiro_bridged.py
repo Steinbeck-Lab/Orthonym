@@ -4,25 +4,25 @@ by the polyspiro chain builder, which accepted the bare ring system only (the ad
 trioxolane / tetroxane family). Best-effort must now name each row with a full read-back (full
 InChIKey + radical identity + protonation site, a fresh OPSIN call).
 
-Governing rules (the Blue Book Blue Book):
+Governing rules (the Blue Book):
 * 'UNBRANCHED POLYSPIRO RING SYSTEMS WITH DIFFERENT RING COMPONENTS ONE BEING A POLYCYCLIC
-  RING SYSTEM' (:10705): "Unbranched polyspiro ring systems with at least two different ring
+  RING SYSTEM': "Unbranched polyspiro ring systems with at least two different ring
   components and at least one of which is a polycyclic ring are named by placing the ring component
   names in order of their occurrence in the structure beginning with the terminal ring component
-  lower in alphabetical order and enclosing within square brackets." The example (:10717) is
+  lower in alphabetical order and enclosing within square brackets." The example is
   '3,6-dioxadispiro[bicyclo[2.2.1]heptane-2,2'-[1,4]dioxane-5',2''-pyran] (PIN)'.
-* (:10719): "If there is a choice of locants, the lowest set of locants for all spiro atoms
+* "If there is a choice of locants, the lowest set of locants for all spiro atoms
   is selected when compared in increasing numerical order and, if there is still a choice, in order
   of their citation in the name". The ring between two spiro atoms numbers the junction toward the
   earlier-cited component 1 and gives the other junction its lowest locant.
-* NUMBERING (:3219), (f) "detachable alphabetized prefixes, all considered together in a
-  series of increasing numerical order" (:3301): after the spiro atoms, a substituent takes the
+* NUMBERING, (f) "detachable alphabetized prefixes, all considered together in a
+  series of increasing numerical order": after the spiro atoms, a substituent takes the
   lowest locant its ring allows, whatever the atom order of the input.
 
-PIN track: none (best-effort only). 'RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES' (:9879):
+PIN track: none (best-effort only). 'RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES':
 "The retained names adamantane and cubane are used in general nomenclature and as preferred IUPAC
 names", so the PIN of the adamantane rows cites 'adamantane', and as the first-cited component
-(alphanumerical order,. The strict path spells the cage 'tricyclo[3.3.1.1^3,7]decane' (it
+(alphanumerical order). The strict path spells the cage 'tricyclo[3.3.1.1^3,7]decane' (it
 builds no retained cage name inside a spiro name) and labels the bare ring system
 ``systematic_verified``; so none of the names of this lane is a PIN, and the default tier must
 decline every row below. The PIN path is also untouched for a substituted fluorene chain: it keeps
@@ -47,8 +47,8 @@ pytestmark = pytest.mark.opsin_gate
 
 # ---------------------------------------------------------------------------------------------
 # 1. The rows: real PubChem rows that main did not name (the lead's trace: the chain builder returns
-# None at ``len(spiro_atoms) != 2`` or at its unsubstituted-only gate), and rows of the unnamed
-# panel with the same signature.
+#    None at ``len(spiro_atoms) != 2`` or at its unsubstituted-only gate), and rows of the unnamed
+#    panel with the same signature.
 # ---------------------------------------------------------------------------------------------
 RED_ROWS = [
     # (cid, smiles)
@@ -136,8 +136,8 @@ def test_one_name_in_every_atom_order(cid, smiles):
     ("C1CC(C)CCC12OC3(C4CC5CC(C4)CC3C5)OO2", "4"),
 ])
 def test_a_ring_substituent_takes_the_lowest_locant_whatever_the_atom_order(smiles, locant):
-    """ (f) (:3301): the methyl of the cyclohexane component is 3 (or 4), never 5, in every
-    atom order of the input; the cyclohexane spiro atom is locant 1,:10719)."""
+    """(): the methyl of the cyclohexane component is 3 (or 4), never 5, in every
+    atom order of the input; the cyclohexane spiro atom is locant 1."""
     stem = "-methyldispiro[cyclohexane-1,3'-[1,2,4]trioxolane-5',2''-tricyclo[3.3.1.1^3,7]decane]"
     for s in [smiles] + _atom_orders(smiles, 3, 7):
         name = assert_full_rt(name_best_effort(s).get("name"), s, what=f"{s}: ")
@@ -200,6 +200,6 @@ def test_a_ring_that_touches_no_spiro_atom_is_a_substituent_not_a_component():
 
 def test_a_substituted_fluorene_chain_stays_off_the_default_tier():
     """The PIN path is not widened: the substituted fluorene chain is declined at the default tier
-    as before (the example (:10711) is the unsubstituted system)."""
+    as before (the example is the unsubstituted system)."""
     row = default_tier_row("Cc1ccc2c(c1)-c1ccccc1C21CCC2(CC1)C=Cc1ccccc12")
     assert row["tier"] == "abstain" and row["is_pin"] is False and is_failure_name(row["name"]), row

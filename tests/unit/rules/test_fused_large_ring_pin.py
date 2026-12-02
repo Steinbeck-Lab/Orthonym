@@ -2,12 +2,12 @@
 
 The Blue Book sets no upper ring size for a fusion component: (the Blue Book,
 "Prefixes for attached components") "There is no upper ring-size limit to this criterion";
- (:11984, "Heteromonocycles") "Heteromonocycles having more than ten members... are
-used as parent components in preferred IUPAC fusion names"; (:11968, "Monocyclic
-hydrocarbons (annulenes)") the [n]annulene parent; (:23831, "Mancude systems attached
-to adjacent atoms of an alicyclic large ring") "Fusion names... are preferred IUPAC names", with
+("Heteromonocycles") "Heteromonocycles having more than ten members ... are
+used as parent components in preferred IUPAC fusion names"; ("Monocyclic
+hydrocarbons (annulenes)") the [n]annulene parent; ("Mancude systems attached
+to adjacent atoms of an alicyclic large ring") "Fusion names ... are preferred IUPAC names", with
 '5,6,7,8,9,10,11,12,13,14,15,16-dodecahydrobenzo[14]annulene (PIN)'. An ortho-fused benzo on a
-large ring is not a cyclophane: the mancude ring must be attached at nonadjacent
+large ring is not a cyclophane (the mancude ring must be attached at nonadjacent
 positions), so the fusion name stands.
 
 Three groups: BOOK holds the book's own fused names (PIN, or the (PIN) of a name that is also
@@ -142,7 +142,7 @@ def test_a_ring_above_the_lane_limit_declines_cleanly(pin):
 
 @pytest.mark.parametrize("smiles,name", [
     # (the Blue Book) hydro prefixes stand immediately before the parent; the book writes 'hydro[' (6 times)
-    # and never 'hydro-[': 'octahydro[1,4]dioxocino[2,3-c][1,6]dioxecine-2,5,9,12-tetrone (PIN)' (:32191)
+    # and never 'hydro-[': 'octahydro[1,4]dioxocino[2,3-c][1,6]dioxecine-2,5,9,12-tetrone (PIN)'
     ("O1C(CCC(OC2C1COC(CCC(OC2)=O)=O)=O)=O", "octahydro[1,4]dioxocino[2,3-c][1,6]dioxecine-2,5,9,12-tetrone"),
     ("C1COC2=C(O1)OCCO2", "2,3,6,7-tetrahydro[1,4]dioxino[2,3-b][1,4]dioxine"),
 ])

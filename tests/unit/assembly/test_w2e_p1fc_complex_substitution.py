@@ -1,4 +1,4 @@
-"""W2E-P1FC Task 6 — (BB 18108): complex prefixes by substitution.
+"""W2E-P1FC Task 6 — (the Blue Book): complex prefixes by substitution.
 "Names of complex substituent prefixes may be formed by substituting a simple
 or compound substituent prefix into a compound substituent prefix."
 Examples: (chloromethyl)amino, (4-chlorophenyl)methoxy."""

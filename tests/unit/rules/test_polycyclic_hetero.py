@@ -469,7 +469,7 @@ class TestVBIntegration:
 
 
 # ============================================================================
-# a phase: lambda-convention / in the VB 'a'-prefix
+# a phase: lambda-convention (/) in the VB 'a'-prefix
 # ============================================================================
 
 class TestVonBaeyerLambdaConvention:
@@ -504,14 +504,14 @@ class TestVonBaeyerLambdaConvention:
     @pytest.mark.unit
     def test_full_name_round_trippable_pin(self):
         from orthonym.namer import name_compound
-        # S1 : the replacement 'a'-prefix attaches DIRECTLY to the von-Baeyer
+        # S1: the replacement 'a'-prefix attaches DIRECTLY to the von-Baeyer
         # descriptor — no hyphen. PIN is `3λ4-thiabicyclo[3.2.1]octane`.
         name = name_compound("C12C[SH2]CC(CC1)C2")
         assert name == "3λ4-thiabicyclo[3.2.1]octane"
 
 
 class TestVonBaeyerReplacementPrefixNoStrayHyphen:
-    """S1 : hetero von-Baeyer replacement prefix must not emit a stray hyphen
+    """S1: hetero von-Baeyer replacement prefix must not emit a stray hyphen
     before the descriptor. PIN = `2-oxabicyclo[...]`, NOT `2-oxa-bicyclo[...]`
     . The spiro/bicyclo.py paths were already correct; polycyclic.py's
     `get_heteroatom_replacement_prefix` appended a trailing '-' (the duplicated-

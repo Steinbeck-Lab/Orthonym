@@ -1,7 +1,7 @@
 """A ring C=O beside a senior suffix group is an 'oxo' PREFIX on the indicated-hydrogen /
 hydro parent -- never a second suffix glued on.
 
- fix a performance pass (wp4-ring-suffix), research group malformed-chromone (items 1-7) and
+fix a performance pass (wp4-ring-suffix), research group malformed-chromone (items 1-7) and
 the open item '9-oxo-9H-xanthene acids/esters'. The fused assembler
 (``fused_rings._assemble_fused_heterocycle_name``) glued '-4-one' and '-2-carboxylic
 acid' into 'benzo[b]pyran-4-one2-carboxylic acid' at pin_verified (OPSIN parses it only
@@ -16,26 +16,26 @@ Every expected name is an OPSIN 2.9.0 round trip to the input's full standard In
 checked here outside the engine (``tests/support/rt_assert.py``).
 
 Rules (the Blue Book): "General compound classes listed in decreasing
-order of seniority" (:18162): 7 acids (:18172) > 11 amides (:18184) > 14 nitriles
-(:18187) > 15 aldehydes (:18188) > 16 "Ketones..., pseudoketones" (:18189) > 17 hydroxy
-compounds (:18190) > 19 amines (:18192). "Prefix nomenclature" (:24862):
+order of seniority": 7 acids > 11 amides > 14 nitriles
+> 15 aldehydes > 16 "Ketones ..., pseudoketones" > 17 hydroxy
+compounds > 19 amines. "Prefix nomenclature":
 "After the introduction of indicated and 'added indicated hydrogen' atoms, all
-substituent groups not expressed as suffixes are cited as prefixes" (:24864).
- (:24639): "in preferred IUPAC names indicated hydrogen must always be cited
-when present in the corresponding structure". "NUMBERING" (:3219): "(b)
-indicated hydrogen" (:3246, '2H-pyran-6-carboxylic acid (PIN)':3252) before "(c)
+substituent groups not expressed as suffixes are cited as prefixes".
+: "in preferred IUPAC names indicated hydrogen must always be cited
+when present in the corresponding structure". "NUMBERING": "(b)
+indicated hydrogen" ('2H-pyran-6-carboxylic acid (PIN)') before "(c)
 principal characteristic groups" before "(e) saturation" (hydro prefixes) before "(f)
 detachable alphabetized prefixes"; '3,4-dihydro-2H-1-benzopyran (PIN) (not 2,3-dihydro-
-4H-1-benzopyran' (:24673); '2,3-dihydro-1H-inden-2-yl (preferred prefix)' (:17374).
+4H-1-benzopyran'; '2,3-dihydro-1H-inden-2-yl (preferred prefix)'.
 (PIN) examples of the pattern: '9,10-dioxo-9,10-dihydroanthracene-2-carboxylic acid'
-(:29471), '5,8-dioxo-5,6,7,8-tetrahydronaphthalene-2-carboxylic acid' (:24890),
-'5-oxo-2,5-dihydrofuran-2-carboxylic acid' (:29276), '2,2-dimethyl-1,3-dioxo-2,3-
-dihydro-1H-isoindol-2-ium' (:41447). Parent spellings: '2H-1-benzopyran' is the PIN,
-not chromene (Table 2.8 row (23),:11656); benzo names, not 'benzo[b]pyran',
-'3-benzoxepine (PIN) benzo[d]oxepine':11821); '9H-xanthene' (Table 2.8 row (22));
-naphthyridine isomers (Table 2.8 row (11),:11561-11563). Suffixes:
-(:32669) "The suffix 'carboxamide' is always used to name amides with the -CO-NH2 group
-attached to a ring"; (:34720) "The suffix 'carbonitrile' is always used to
+, '5,8-dioxo-5,6,7,8-tetrahydronaphthalene-2-carboxylic acid',
+'5-oxo-2,5-dihydrofuran-2-carboxylic acid', '2,2-dimethyl-1,3-dioxo-2,3-
+dihydro-1H-isoindol-2-ium'. Parent spellings: '2H-1-benzopyran' is the PIN,
+not chromene (Table 2.8 row (23)); benzo names, not 'benzo[b]pyran' (
+'3-benzoxepine (PIN) benzo[d]oxepine'); '9H-xanthene' (Table 2.8 row (22));
+naphthyridine isomers (Table 2.8 row (11)). Suffixes:
+"The suffix 'carboxamide' is always used to name amides with the -CO-NH2 group
+attached to a ring"; "The suffix 'carbonitrile' is always used to
 name nitriles having the -CN group attached to a ring or ring system".
 """
 import re
@@ -115,7 +115,7 @@ PIN_ROWS = [
     ("Nc1nc2ccccc2cc1C(=O)O", "2-aminoquinoline-3-carboxylic acid"),
     ("Nc1c(C(=O)O)cnc2ccccc12", "4-aminoquinoline-3-carboxylic acid"),
     ("Nc1ccc2[nH]ccc2c1C(=O)O", "5-amino-1H-indole-4-carboxylic acid"),
-    # carboxamide / carbonitrile on a ring (were '3-cyanoquinoline', '5-carbamoyl-1H-indole',...)
+    # carboxamide / carbonitrile on a ring (were '3-cyanoquinoline', '5-carbamoyl-1H-indole', ...)
     ("N#Cc1cnc2ccccc2c1", "quinoline-3-carbonitrile"),
     ("NC(=O)c1cnc2ccccc2c1", "quinoline-3-carboxamide"),
     ("N#Cc1ccc2[nH]ccc2c1", "1H-indole-5-carbonitrile"),
@@ -139,7 +139,7 @@ PIN_ROWS = [
     # item 7 (b) polycyclic: the 9-oxo was dropped (a different molecule; abstain before)
     ("OC(=O)c1ccc2-c3ccccc3C(=O)c2c1", "9-oxo-9H-fluorene-2-carboxylic acid"),
     # found while mapping the class (same producers)
-    ("OC(=O)c1ccc2c(=O)c3ccccc3c(=O)c2c1",  # the BB's own PIN,:29471 (abstain before)
+    ("OC(=O)c1ccc2c(=O)c3ccccc3c(=O)c2c1",  # the BB's own PIN, (abstain before)
      "9,10-dioxo-9,10-dihydroanthracene-2-carboxylic acid"),
     ("OC(=O)c1cc(=O)c2ccccc2[nH]1", "4-oxo-1,4-dihydroquinoline-2-carboxylic acid"),
     ("O=C(O)c1cc2ccccc2c(=O)[nH]1",  # was 'isoquinolin-1-one3-carboxylic acid'
@@ -153,7 +153,7 @@ PIN_ROWS = [
     ("COC(=O)c1ccc(=O)[nH]c1", "methyl 6-oxo-1,6-dihydropyridine-3-carboxylate"),
     ("CCOC(=O)c1cc(=O)cco1", "ethyl 4-oxo-4H-pyran-2-carboxylate"),
     ("NC(=O)c1ccc(=O)[nH]c1", "6-oxo-1,6-dihydropyridine-3-carboxamide"),
-    #: hydroxy compounds (17) and nitriles (14) / acids (7) over amines (19);
+    # hydroxy compounds (17) and nitriles (14) / acids (7) over amines (19);
     # amides (11) over aldehydes (15); nitriles (14) over hydroxy (17)
     ("Nc1ccc2cccc(O)c2n1", "2-aminoquinolin-8-ol"),  # was '8-hydroxyquinolin-2-amine'
     ("Nc1ncnc2[nH]c(C(=O)O)nc12", "6-amino-9H-purine-8-carboxylic acid"),
@@ -186,7 +186,7 @@ def test_never_a_glued_second_suffix(smiles):
 
 
 def test_catalog_acridone_and_xanthone_locants():
-    """ (:12493) traditional acridine / xanthene numbering: C9 lies between
+    """() traditional acridine / xanthene numbering: C9 lies between
     C8a and C9a, the ring heteroatom (position 10) between C4a and C10a. The acridone
     map had both benzo rings reflected; the xanthone / thioxanthone maps called the ring
     chalcogen '10a' and its fusion neighbour '4b'."""
@@ -211,7 +211,7 @@ def test_catalog_acridone_and_xanthone_locants():
 
 # A group senior to the one the fused name expresses as its suffix, cited as a prefix
 # or sitting in a substituent: the name still round-trips but is not a PIN
-#,:18162;, so it ships below pin_verified. Each row: the
+# (), so it ships below pin_verified. Each row: the
 # SMILES and the name that was labelled pin_verified.
 SENIOR_PREFIX_ROWS = [
     # 'CNC(=O)c1cnc2ccccc2c1' left this list: the amide is now the suffix, 'N-methylquinoline-3-carboxamide'
@@ -233,7 +233,7 @@ def test_senior_group_as_prefix_is_not_pin_verified(smiles, old):
 
 def test_ring_pseudoketone_is_not_a_senior_group():
     """A lactone / lactam / cyclic imide inside the ring system is the '-one'
-    pseudoketone class 16,:18189) even when perception labels it 'ester' /
+    pseudoketone (class 16) even when perception labels it 'ester' /
     'tertiary_amide' / 'imide'; an exocyclic amide or acid is senior."""
     from rdkit import Chem
     from orthonym.rules.fused_rings import _senior_group_outside_ring

@@ -30,7 +30,7 @@ def _best_effort():
 RECLAIM_CASES = [
     # p4-trace witness: a deuterated oxatricyclic skeleton the general engine names
     # only at the best-effort tier (PIN abstains on the fused tricycle).
-    # (item 3,: the descriptor carries its REQUIRED locant and is
+    # (item 3): the descriptor carries its REQUIRED locant and is
     # front-placed. The old locant-free `3-(2H1)oxatricyclo…` was Blue-Book-wrong
     # (it only round-tripped via OPSIN's default placement on this asymmetric cage);
     # positions 2 and 4 are inequivalent so the locant cannot be omitted.
@@ -50,9 +50,9 @@ RECLAIM_CASES = [
 # closed though the stripped skeleton names. These name at the PIN tier (the
 # stripped skeletons are PIN-nameable with NO best-effort flags), so they are a
 # strict PIN reclaim, not a best-effort one. Descriptors are PIN-correct:
-# (2H2) — locant OMITTED per: both ring methine positions (3,6) carry
-# D, and 2 D on the 2 available parent positions admit no isomer.
-# (4-11C) — locant KEPT: position 4 is one of several equivalent-looking carbons.
+# (2H2) — locant OMITTED per both ring methine positions (3,6) carry
+#            D, and 2 D on the 2 available parent positions admit no isomer.
+#   (4-11C) — locant KEPT: position 4 is one of several equivalent-looking carbons.
 # HEAD (before the offset fix) abstained on all of these.
 PIN_TIER_INTERIOR_LOCANT_CASES = [
     ("[2H]C1(C(=O)OC(C(=O)O1)([2H])C)C",

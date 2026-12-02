@@ -29,9 +29,9 @@ from ..perception.rings import (
 
 
 class RingSystemType(IntEnum):
-    """ type hierarchy. Lower value = more senior.
+    """type hierarchy. Lower value = more senior.
 
-    IUPAC 2013:
+    IUPAC 2013
     1. Spiro ring systems
     2. Cyclic phane parent hydrides
     3. Fused ring systems
@@ -56,22 +56,22 @@ class RingSystemType(IntEnum):
 # Heteroatom Seniority for
 # ============================================================================
 
-# Higher value = more senior. Used negated in scoring tuple so min wins.
-# ring selection uses (b) heteroatom order plus halogens.
+# Higher value = more senior. Used negated in scoring tuple so min() wins.
+# ring selection uses heteroatom order plus halogens.
 # Expanded per IUPAC 2013 errata (BBerrors.html) to include all 20 elements
 # that can appear as heteroatoms in ring systems.
 _HETEROATOM_SENIORITY = {
-    'N': 20,     # Most senior heteroatom per (b)
-    'F': 19,     # Halogen ring comparison)
+    'N': 20,     # Most senior heteroatom per
+    'F': 19,     # Halogen (ring comparison)
     'Cl': 18,    # Halogen
     'Br': 17,    # Halogen
     'I': 16,     # Halogen
-    'O': 15,     # (b) Group 16
+    'O': 15,     # Group 16
     'S': 14,
     'Se': 13,
     'Te': 12,
-    'P': 11,     # (b) Group 15
-    'As': 10,    # Per (b) errata
+    'P': 11,     # Group 15
+    'As': 10,    # Per errata
     'Sb': 9,
     'Bi': 8,
     'Si': 7,     # Group 14
@@ -83,9 +83,9 @@ _HETEROATOM_SENIORITY = {
     'Ga': 1,
 }
 
-# Seniority order for (g) term-by-term variety comparison.
+# Seniority order for term-by-term variety comparison.
 # Tuple position i represents the count of element _HETEROATOM_VARIETY_ORDER[i].
-# Negated counts so min selects ring with MORE of senior element.
+# Negated counts so min() selects ring with MORE of senior element.
 _HETEROATOM_VARIETY_ORDER = [
     'F', 'Cl', 'Br', 'I', 'O', 'S', 'Se', 'Te', 'N',
     'P', 'As', 'Sb', 'Bi', 'Si', 'Ge', 'Sn', 'Pb', 'B', 'Al', 'Ga'
@@ -155,9 +155,9 @@ def classify_ring_system_type(
         return RingSystemType.SPIRO
 
     # a phase.A +: Cyclophane classification fires after spiro and
-    # before bridged-fused hierarchy: SPIRO=1 < CYCLIC_PHANE=2 < FUSED=3).
-    # Source: 155-internal notes,,; ring_selection.py:48 enum.
-    # NOTE (root-cause-only,): narrow exception scope to ImportError
+    # before bridged-fused (hierarchy: SPIRO=1 < CYCLIC_PHANE=2 < FUSED=3).
+    # Source: 155-internal notes; ring_selection.py:48 enum.
+    # NOTE (root-cause-only): narrow exception scope to ImportError
     # only -- circular-import-safe lazy import idiom (matches multiplicative.py
     # lazy-import pattern). Runtime errors from is_cyclophane MUST bubble up;
     # do NOT swallow them. is_cyclophane already returns False (not raises) for
@@ -177,10 +177,10 @@ def classify_ring_system_type(
     # 1. bridged-fused (detect_bridged_fused) FIRST
     # 2. bicyclo (is_bicyclo_system) -- pure 2-ring bridged
     # 3. classify_fused_system 'bridged-fused' -- catches cases missed by
-    # detect_bridged_fused (e.g., benzonorbornadiene). Must come BEFORE
-    # is_polycyclic_system because that function would catch these as VB.
+    #    detect_bridged_fused (e.g., benzonorbornadiene). Must come BEFORE
+    #    is_polycyclic_system because that function would catch these as VB.
     # 4. polycyclic-bridged (is_polycyclic_system) -- tricyclo+ pure VB
-    # Must come after bridged-fused checks to avoid misclassification.
+    #    Must come after bridged-fused checks to avoid misclassification.
     # 5. fused (ortho-fused/ortho-peri-fused)
 
     from .bicyclo import is_bicyclo_system
@@ -304,12 +304,12 @@ def _build_submol(mol: Chem.Mol, atom_indices: Set[int]) -> Optional[Chem.Mol]:
 
 
 # ============================================================================
-# Ring System Scoring General Criteria)
+# Ring System Scoring (General Criteria)
 # ============================================================================
 
 
 def _spiro_fusion_count(mol: Chem.Mol, system_atoms: Set[int]) -> int:
-    """: number of spiro fusions in this ring system (spiro atoms
+    """number of spiro fusions in this ring system (spiro atoms
     that lie within the system). 0 for a non-spiro system. Deterministic
     (depends only on the atom set, not SMILES order)."""
     return len(get_spiro_atoms(mol) & set(system_atoms))
@@ -323,7 +323,7 @@ _SPIRO_LOCANT_SENTINEL = 10 ** 6
 
 
 def _is_saturated_monocyclic_spiro(mol: Chem.Mol, system_atoms: Set[int]) -> bool:
-    """ criterion (b): the system is a spiro system whose every
+    """criterion (b): the system is a spiro system whose every
     component ring is a SATURATED MONOCYCLE (no ring multiple/aromatic bonds).
     Deterministic (atom-set only)."""
     spiro_in = get_spiro_atoms(mol) & set(system_atoms)
@@ -349,7 +349,7 @@ def _is_saturated_monocyclic_spiro(mol: Chem.Mol, system_atoms: Set[int]) -> boo
 
 
 def _spiro_atom_locant_set(mol: Chem.Mol, system_atoms: Set[int]) -> Tuple[int, ...]:
-    """: the spiro-atom locant set (increasing, fixed-width padded).
+    """the spiro-atom locant set (increasing, fixed-width padded).
     Uses the deterministic spiro numbering (get_spiro_numbering /
     _get_polyspiro_numbering, both CanonicalRankAtoms-tiebroken). Returns an
     all-sentinel tuple for a non-spiro system (so it never wins the tier).
@@ -397,7 +397,7 @@ def _fused_system_name(mol: Chem.Mol, system_atoms: Set[int]) -> Optional[str]:
     if len(rings_in) < 2:
         return None  # monocyclic / non-fused -> no fusion descriptor
     if get_spiro_atoms(mol) & set(system_atoms):
-        return None  # a spiro system has no fusion descriptor (its components are named by
+        return None  # a spiro system has no fusion descriptor (its components are named by)
     try:
         from .spiro import _name_fused_component
         rings = [list(r) for r in rings_in]
@@ -410,9 +410,9 @@ def _fused_system_name(mol: Chem.Mol, system_atoms: Set[int]) -> Optional[str]:
 
 
 def _fusion_descriptor_letters(mol: Chem.Mol, system_atoms: Set[int]) -> Tuple[int, ...]:
-    """ criterion (c): the fused system's italic fusion-descriptor
+    """criterion (c): the fused system's italic fusion-descriptor
     LETTERS, compared as a set (lower letters = senior). Returns a fixed-width
-    tuple of letter ordinals (a>=1), padded with a sentinel. ````-equivalent
+    tuple of letter ordinals (a>=1), padded with a sentinel. ``()``-equivalent
     (all sentinel) when the system has no explicit fusion descriptor (retained
     names like quinoline/isoquinoline, or non-fused). Spelling-independent."""
     pad = (_FUSION_LETTER_SENTINEL,) * _FUSION_LETTER_WIDTH
@@ -431,7 +431,7 @@ def _fusion_descriptor_letters(mol: Chem.Mol, system_atoms: Set[int]) -> Tuple[i
 
 
 def _fusion_descriptor_numbers(mol: Chem.Mol, system_atoms: Set[int]) -> Tuple[int, ...]:
-    """ criterion (d): the fused system's fusion-descriptor NUMBERS
+    """criterion (d): the fused system's fusion-descriptor NUMBERS
     (attachment locants inside the bracket, in citation order; lower = senior).
     Returns a fixed-width tuple padded with a sentinel; all-sentinel when no
     explicit descriptor. Spelling-independent (deterministic namer)."""
@@ -456,7 +456,7 @@ _P25_8_SENTINEL = 10 ** 6
 
 
 def _p25_8_component_rank(mol: Chem.Mol, system_atoms: Set[int]) -> Tuple[int, ...]:
-    """ criterion (e): the senior ring COMPONENT per. Two
+    """criterion (e): the senior ring COMPONENT per. Two
     fused systems that tie on all prior criteria are separated by the seniority
     of their (base) component. The sub-criterion that distinguishes e.g.
     quinoline (N at locant 1) from isoquinoline (N at 2) is the HETEROATOM
@@ -483,7 +483,7 @@ def _p25_8_component_rank(mol: Chem.Mol, system_atoms: Set[int]) -> Tuple[int, .
 
     def _base_int(v):
         # CP2 widened the fused-component locant map to also carry lettered
-        # fusion locants ('4a') and (int, primes) tuples. This (e)-criterion
+        # fusion locants ('4a') and (int, primes) tuples. This -criterion
         # het-locant tiebreak must use the BASE integer of each (as it did pre-CP2,
         # when the map was coerced to int upstream) so a heteroatom on a ring-fusion
         # carbon still contributes its number -- not be silently dropped by an
@@ -512,7 +512,7 @@ def _p25_8_component_rank(mol: Chem.Mol, system_atoms: Set[int]) -> Tuple[int, .
 def _bridged_fused_prebridge_metrics(
     mol: Chem.Mol, system_atoms: Set[int]
 ) -> Tuple[int, int, int, int]:
-    """ criteria (a),(b),(c),(n) — the cheaply + deterministically
+    """criteria (a),(b),(c),(n) — the cheaply + deterministically
     computable subset of the 14 bridged-fused tiebreakers:
       (a) more rings, (b) more ring atoms, (c) fewer heteroatoms,
       (n) more noncumulative double bonds — scoped to the bridged-fused system.
@@ -546,7 +546,7 @@ def _bridged_fused_prebridge_metrics(
         if a in system_atoms and b in system_atoms:
             if bond.GetIsAromatic() or bond.GetBondType() == Chem.BondType.DOUBLE:
                 num_double += 1
-    # (a) more rings, (b) more atoms, (n) more double bonds -> negate for min;
+    # (a) more rings, (b) more atoms, (n) more double bonds -> negate for min();
     # (c) FEWER heteroatoms -> keep positive so fewer sorts first.
     return (-num_rings, -num_ring_atoms, num_hetero, -num_double)
 
@@ -558,7 +558,7 @@ def ring_system_score(
     """Memoised per (mol object, ring-system atom set) within one naming call (Lever E,
     2026-09-12). The key also carries what the score reads from the live molecule (element,
     aromatic flag and charge of the system's atoms; type and aromatic flag of its bonds), so an
-    in-place edit forces a recompute. See:func:`_ring_system_score_impl` for the scoring."""
+    in-place edit forces a recompute. See :func:`_ring_system_score_impl` for the scoring."""
     sys_atoms = tuple(sorted(system_atoms))
     sset = system_atoms if isinstance(system_atoms, (set, frozenset)) else set(system_atoms)
     atoms = atoms_of(mol)
@@ -576,9 +576,9 @@ def _ring_system_score_impl(
     """Score a ring system for principal ring system selection.
 
     Returns a scoring tuple where ALL values are arranged so that
-    ``min`` selects the most senior ring system.
+    ``min()`` selects the most senior ring system.
 
-    IUPAC: General criteria are applied BEFORE type
+    IUPAC General criteria are applied BEFORE type
     hierarchy. Type hierarchy is a tiebreaker within the
     same general criteria class. unsaturation is a FURTHER
     tiebreaker, applied only after type seniority (so e.g.
@@ -587,20 +587,20 @@ def _ring_system_score_impl(
     Tuple ordering (39 elements; Tasks 12-17 + the pre-bridge
     metrics append.x tiebreakers AFTER the tier so they only
     break within-type ties):
-    - [0] -has_heteroatom: (a) heterocyclic preferred (negated)
-    - [1] -has_nitrogen: (b) N-containing preferred (negated)
-    - [2] -senior_heteroatom_rank: (c) most senior heteroatom (negated)
-    - [3] -num_rings: (d) more rings = senior (negated)
-    - [4] -num_skeletal_atoms: (e) more atoms = senior (negated)
-    - [5] -num_heteroatoms: (f) more heteroatoms = senior (negated)
-    - [6..25] heteroatom_variety_tuple: (g) term-by-term comparison
+    - [0] -has_heteroatom: heterocyclic preferred (negated)
+    - [1] -has_nitrogen: N-containing preferred (negated)
+    - [2] -senior_heteroatom_rank: most senior heteroatom (negated)
+    - [3] -num_rings: more rings = senior (negated)
+    - [4] -num_skeletal_atoms: more atoms = senior (negated)
+    - [5] -num_heteroatoms: more heteroatoms = senior (negated)
+    - [6..25] heteroatom_variety_tuple: term-by-term comparison
               (20 elements: -count_N, -count_F, -count_Cl, -count_Br, -count_I,
-               -count_O, -count_S, -count_Se, -count_Te, -count_P,...)
+               -count_O, -count_S, -count_Se, -count_Te, -count_P, ...)
     - [26] type_rank: type hierarchy (tiebreaker, lower = senior)
     - [27] -num_multiple_bonds: max ring multiple bonds (negated)
     - [28] -num_double_bonds: then max double bonds (negated)
     - [29] -spiro_fusions: more spiro fusions = senior (negated)
-    - [30] -sat_monocyclic_spiro: (b) all-sat-monocyclic (negated)
+    - [30] -sat_monocyclic_spiro: all-sat-monocyclic (negated)
     - [31] spiro-atom locant set: lower locants (nested tuple)
     - [32] fusion-descriptor letters: lower letters (nested tuple)
     - [33] fusion-descriptor numbers: lower numbers (nested tuple)
@@ -611,7 +611,7 @@ def _ring_system_score_impl(
     The unsaturation tier (S1, V21.1) breaks the among-equal-carbocycle
     tie that previously made ``C1CCCCC1c1ccccc1`` resolve to the arbitrary
     list-order winner ``phenylcyclohexane``; benzene now wins on unsaturation
-     -> ``cyclohexylbenzene``. Appended AFTER type_rank so it can
+    -> ``cyclohexylbenzene``. Appended AFTER type_rank so it can
     never override type seniority. RDKit reports benzene bonds as
     AROMATIC, so the counter must treat AROMATIC as multiple (a naive
     DOUBLE-only count gives benzene zero).
@@ -621,7 +621,7 @@ def _ring_system_score_impl(
         system_atoms: Set of atom indices in this ring system
 
     Returns:
-        Tuple suitable for comparison with min to select most senior
+        Tuple suitable for comparison with min() to select most senior
     """
     if not system_atoms:
         return (
@@ -682,9 +682,9 @@ def _ring_system_score_impl(
             if bond.GetIsAromatic() or bt == Chem.BondType.DOUBLE:
                 num_double_bonds += 1
 
-    # (g): heteroatom variety -- term-by-term comparison by seniority
-    # Build tuple: (-count_of_N, -count_of_F,..., -count_of_P)
-    # Negated so min selects ring with MORE of the most-senior element
+    # heteroatom variety -- term-by-term comparison by seniority
+    # Build tuple: (-count_of_N, -count_of_F, ..., -count_of_P)
+    # Negated so min() selects ring with MORE of the most-senior element
     heteroatom_variety_tuple = tuple(
         -heteroatom_counts.get(elem, 0)
         for elem in _HETEROATOM_VARIETY_ORDER
@@ -697,28 +697,28 @@ def _ring_system_score_impl(
     spiro_fusions = _spiro_fusion_count(mol, system_atoms)
     # (Task 13): (b) all-saturated-monocyclic-spiro preferred,
     # then the lower spiro-atom locant set. Applied AFTER the Task-12 spiro-
-    # fusion term "applied successively"). Both are deterministic.
+    # fusion term ("applied successively"). Both are deterministic.
     sat_mono = _is_saturated_monocyclic_spiro(mol, system_atoms)
     spiro_locants = _spiro_atom_locant_set(mol, system_atoms)
 
-    #: General criteria applied BEFORE type hierarchy
+    # General criteria applied BEFORE type hierarchy
     return (
-        -int(has_heteroatom),               # (a): heterocyclic preferred
-        -int(has_nitrogen),                 # (b): N-containing preferred
-        -senior_heteroatom_rank,            # (c): most senior heteroatom
-        -num_rings,                         # (d): more rings = senior
-        -num_skeletal_atoms,                # (e): more atoms = senior
-        -num_heteroatoms,                   # (f): more heteroatoms
-        *heteroatom_variety_tuple,          # (g): 20 elements, term-by-term
-        type_rank,                          #: type hierarchy (tiebreaker)
-        -num_multiple_bonds,                #: max ring multiple bonds
-        -num_double_bonds,                  #: then max double bonds
-        -spiro_fusions,                     #: more spiro fusions
-        -int(sat_mono),                     # (b): sat-monocyclic-spiro
-        spiro_locants,                      #: lower spiro-atom locants
-        _fusion_descriptor_letters(mol, system_atoms),  #: fusion letters
-        _fusion_descriptor_numbers(mol, system_atoms),  #: fusion numbers
-        _p25_8_component_rank(mol, system_atoms),        #: component
+        -int(has_heteroatom),               # heterocyclic preferred
+        -int(has_nitrogen),                 # N-containing preferred
+        -senior_heteroatom_rank,            # most senior heteroatom
+        -num_rings,                         # more rings = senior
+        -num_skeletal_atoms,                # more atoms = senior
+        -num_heteroatoms,                   # more heteroatoms
+        *heteroatom_variety_tuple,          # 20 elements, term-by-term
+        type_rank,                          # type hierarchy (tiebreaker)
+        -num_multiple_bonds,                # max ring multiple bonds
+        -num_double_bonds,                  # then max double bonds
+        -spiro_fusions,                     # more spiro fusions
+        -int(sat_mono),                     # sat-monocyclic-spiro
+        spiro_locants,                      # lower spiro-atom locants
+        _fusion_descriptor_letters(mol, system_atoms),  # fusion letters
+        _fusion_descriptor_numbers(mol, system_atoms),  # fusion numbers
+        _p25_8_component_rank(mol, system_atoms),        # component
         *_bridged_fused_prebridge_metrics(mol, system_atoms),  # (a,b,c,n)
     )
 
@@ -732,7 +732,7 @@ def _ylidene_linked_parent_ring(
     mol: Chem.Mol,
     ring_systems: List[Set[int]],
 ) -> Optional[Tuple[int, int, int, int, int]]:
-    """Find the one methine carbon that links two ring systems by '=' and '-' ylidene linkage).
+    """Find the one methine carbon that links two ring systems by '=' and '-' (ylidene linkage).
 
     Detects a single exocyclic methine/methanediyl carbon that is double-bonded
     into exactly ONE ring system and single-bonded into exactly ONE OTHER ring
@@ -740,7 +740,7 @@ def _ylidene_linked_parent_ring(
     single_ring_index, linker_atom, double_side_atom, single_side_atom)``; the
     caller decides which ring is the parent. The double-bonded ring is the parent
     unless decides otherwise (``select_principal_ring_system``); the other
-    ring + the methine carbon form the ylidene substituent benzylidene
+    ring + the methine carbon form the ylidene substituent (benzylidene
     for a bare phenyl).
 
     This is the choice between two ring systems that TIE on only
@@ -830,7 +830,7 @@ def _ylidene_sides_identical(mol: Chem.Mol, linker: int, dbl_atom: int, sgl_atom
 
 
 def _principal_group_matches(mol: Chem.Mol) -> Optional[List[Tuple[int, ...]]]:
-    """The atom tuples of the principal characteristic groups of ``mol``, ```` when it has none,
+    """The atom tuples of the principal characteristic groups of ``mol``, ``[]`` when it has none,
     None when they cannot be read."""
     try:
         from ..perception.functional_groups import detect_functional_groups
@@ -914,7 +914,7 @@ def _saturated_monocycle(mol: Chem.Mol, ring_atoms: Set[int]) -> Optional[List[i
 
 def _suffix_locants(mol: Chem.Mol, ring_atoms: Set[int], suffix_atoms: List[int]) -> Optional[Tuple[int, ...]]:
     """The lowest set of locants a carbocyclic monocycle gives to the ring atoms its principal groups are cited at
-     first, "Lowest set of locants", the Blue Book: the sets compare term by term in
+    (first, "Lowest set of locants", the Blue Book: the sets compare term by term in
     increasing order), or None when the ring is not one ring of carbon atoms (fused, bridged, a heteroatom)."""
     cyc = _carbocyclic_monocycle(mol, ring_atoms)
     if cyc is None:
@@ -927,8 +927,8 @@ def _suffix_locants(mol: Chem.Mol, ring_atoms: Set[int], suffix_atoms: List[int]
 
 def _ring_stereo_specified(mol: Chem.Mol, ring_atoms: Set[int]) -> bool:
     """True when a ring atom has a specified configuration or a ring bond a specified E/Z or cis/trans one
-    , criterion (l): the senior ring has one or more stereogenic centres, and the criteria of
-     and the CIP rules 4 and 5 compare their configurations)."""
+    (criterion (l): the senior ring has one or more stereogenic centres, and the criteria of
+    and the CIP rules 4 and 5 compare their configurations)."""
     if any(mol.GetAtomWithIdx(a).GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for a in ring_atoms):
         return True
     specified = (Chem.BondStereo.STEREOE, Chem.BondStereo.STEREOZ, Chem.BondStereo.STEREOCIS,
@@ -942,7 +942,7 @@ def _numbered_locants(mol: Chem.Mol, ring_atoms: Set[int], suffix_atoms: List[in
     """``(suffix locants, prefix locants)`` of a saturated carbocyclic monocycle under its lowest numbering, or None.
 
     The ring has no 'ene', no hydro prefix and no heteroatom, so its numbering is free but for the groups:
-     gives the lowest locants to the principal characteristic groups first (``suffix_atoms``, the
+    gives the lowest locants to the principal characteristic groups first (``suffix_atoms``, the
     ring atoms the suffix is cited at), and then to all the detachable prefixes together; the
     sets compare term by term in increasing order, "Lowest set of locants" (the Blue Book). A
     heavy neighbour outside the ring is one prefix group, a gem pair counts twice; the atoms of the principal
@@ -993,59 +993,59 @@ def _ylidene_tie_choice(mol: Chem.Mol, ring_systems: List[Set[int]], tied: List[
     """``(parent ring, decided)`` for two ring systems that tie on and are joined by one =CH- linker;
     None when there is no such linker.
 
-     "Unsymmetrical substituent groups having terminal atoms with different types of free
+    "Unsymmetrical substituent groups having terminal atoms with different types of free
     valencies" (the Blue Book): the two rings are the parent structure of the name; ring seniority
-     has already tied, so the criteria that follow decide, in the order the book applies them (each
+    has already tied, so the criteria that follow decide, in the order the book applies them (each
     one only if the earlier ones tie):
 
-    * (:18875): the parent has the maximum number of principal characteristic groups (the suffix of
-      the name), so the ring that carries more of them is the parent, before any criterion of or;
+    * the parent has the maximum number of principal characteristic groups (the suffix of
+      the name), so the ring that carries more of them is the parent, before any criterion of or
     * the two sides being the same group (the same atoms, groups and configurations, and the same labels on the
       parents, if any), every criterion below ties and "Criteria related to alphanumerical
-      order of names" (:22234) decides: "The preferred IUPAC name is the name that is earlier in alphanumerical
+      order of names" decides: "The preferred IUPAC name is the name that is earlier in alphanumerical
       order": '-ylidenemethyl' is earlier than '-ylmethylidene' ('i' before 'm' after the common 'cyclohexyl'),
       so the single-bonded ring is the parent: '(cyclohexylidenemethyl)cyclohexane'. This is the criterion that
-       example (2) (:6398) applies to '(hydroxycyclohexyl)ethylidene' and
+      example (2) applies to '(hydroxycyclohexyl)ethylidene' and
       '(hydroxycyclohexylidene)ethyl'; there the order falls the other way round ('e' of 'ethylidene' before
       'i' of 'ylidene'), so the parent is not the same ring;
-    * "SENIORITY CRITERIA APPLICABLE TO RINGS, RING SYSTEMS, OR ACYCLIC CHAINS" (:21014),
-      (:21016), criterion (h),:21305): "The senior ring, ring system, or principal chain has the
+    * "SENIORITY CRITERIA APPLICABLE TO RINGS, RING SYSTEMS, OR ACYCLIC CHAINS"
+      , criterion (h): "The senior ring, ring system, or principal chain has the
       lower locants for characteristic groups cited as a suffix": 'cyclohexane-1,2-diol' is senior to
-      'cyclohexane-1,3-diol' (the book's 'octane-1,7-diol (PIN) is senior to octane-1,8-diol (PIN)',:21327),
+      'cyclohexane-1,3-diol' (the book's 'octane-1,7-diol (PIN) is senior to octane-1,8-diol (PIN)'),
       so the ring whose principal groups take the lower locants under its own numbering is the parent, before
-      ; worked out for rings of carbon atoms in one ring (:func:`_suffix_locants`), the criteria below
+      worked out for rings of carbon atoms in one ring (:func:`_suffix_locants`), the criteria below
       deciding other rings (fused, bridged, hetero) as they always have;
-    * criterion (k),:21473) comes before as well: the senior parent structure (the
-      ring with its principal groups) has the greater number of isotopically modified atoms (.1,:21477: 'two 2H
+    * criterion (k) comes before as well: the senior parent structure (the
+      ring with its principal groups) has the greater number of isotopically modified atoms (.1,: 'two 2H
       atoms are senior to one 14C'), then the greater number of nuclides of higher atomic number (.2), of higher
       mass number (.3), then the lowest locants for the modified atoms (.4), for the nuclides of higher atomic
-      number (.5) and of higher mass number (.6);:func:`ring_tie_isotopes.senior_ring_by_isotopes`. Parents with
+      number (.5) and of higher mass number (.6); :func:`ring_tie_isotopes.senior_ring_by_isotopes`. Parents with
       the same labels go on to the criteria below;
-    * (:21600) "The preferred IUPAC name is based on the senior parent structure that has the maximum
+    * "The preferred IUPAC name is based on the senior parent structure that has the maximum
       number of substituents cited as prefixes": the ring with more exocyclic groups, not counting the atoms of
       the principal groups, which are the suffix, is the parent
       ('1-(cyclohexylidenemethyl)-4-methylcyclohexane', as '1-methyl-4-(phenoxymethyl)benzene (PIN) [not
-      [(4-methylphenyl)methoxy]benzene; the PIN parent structure has more substituents]',:21618);
-    * (:21698) "the senior parent structure that has the lower locant or set of locants for
+      [(4-methylphenyl)methoxy]benzene; the PIN parent structure has more substituents]');
+    * "the senior parent structure that has the lower locant or set of locants for
       substituents cited as prefixes": '1-methyl-3-[(4-methylcyclohexylidene)methyl]cyclohexane' (locants 1,3),
       not '1-methyl-4-[(3-methylcyclohexyl)methylidene]cyclohexane' (1,4); the locants of the prefixes only,
       the ring numbered suffix first (:func:`_numbered_locants`): '4-[(2-hydroxy-3-methylcyclohexyl)
       methylidene]-2-methylcyclohexan-1-ol' (2,4), not '2-[(4-hydroxy-3-methylcyclohexylidene)methyl]-6-
       methylcyclohexan-1-ol' (2,6); worked out for saturated carbocyclic monocycles;
-    * with equal locant sets and different groups, (:21791) on the locants in the order of citation of
-      the two names and then on their letters, which:func:`ring_tie_names.senior_ring_by_names` works
+    * with equal locant sets and different groups, on the locants in the order of citation of
+      the two names and then on their letters, which :func:`ring_tie_names.senior_ring_by_names` works
       out from the names of the prefixes of each ring ('1-[(4-ethylcyclohexyl)methylidene]-4-methylcyclohexane',
       'ethylc' before 'ethylm', not '1-ethyl-4-[(4-methylcyclohexylidene)methyl]cyclohexane'); and
       (nonstandard bonding numbers and isotopic modification of substituents), which come between the two,
-      leave it undecided where a prefix has one, and so does criterion (l) of,:21529,
+      leave it undecided where a prefix has one, and so does criterion (l) of (
       "has one or more stereogenic centers") where a ring has a specified configuration (not worked out;
-       and count and locate the groups and decide such rings as they always have);
+      and count and locate the groups and decide such rings as they always have);
 
     ``decided`` is False where a criterion that this function does not work out would decide (a ring that is
     not a saturated carbocyclic monocycle, a principal group on two ring atoms, labels (k) cannot compare: on a
     principal group, or on a ring that is not such a monocycle, or a labelled molecule that cannot be read; a
     stereo-specified ring for the names step, a prefix without a name, names that tie down to the numerals of
-    , or a string of letters that is the start of the other); the double-bonded ring is returned, as
+    or a string of letters that is the start of the other); the double-bonded ring is returned, as
     before, and the caller keeps the name below the PIN."""
     link = _ylidene_linked_parent_ring(mol, ring_systems)
     if link is None or link[0] not in tied:
@@ -1113,7 +1113,7 @@ def _ylidene_tie_choice(mol: Chem.Mol, ring_systems: List[Set[int]], tied: List[
 def _is_carbon_fused_system(mol, atoms: Set[int]) -> bool:
     """True iff ``atoms`` form an all-carbon ring system of >=2 fused rings
     (a triterpene/steroid-type aglycone core). Used ONLY by the best-effort
-    glycoside-parent preference in:func:`select_principal_ring_system`."""
+    glycoside-parent preference in :func:`select_principal_ring_system`."""
     ri = mol.GetRingInfo()
     n_rings = sum(1 for r in ri.AtomRings() if set(r) <= set(atoms))
     if n_rings < 2:
@@ -1157,14 +1157,14 @@ def _is_monosaccharide_ring(mol, atoms: Set[int]) -> bool:
 def ring_assembly_outranks(mol: Chem.Mol, chosen_system: Set[int]) -> bool:
     """True when a ring assembly of ``mol`` is senior, as one ring system, to ``chosen_system``.
 
-     (the Blue Book): "Seniority criteria for ring assemblies are based on the
+    (the Blue Book): "Seniority criteria for ring assemblies are based on the
     appropriate criteria for rings and ring systems given in ", so an assembly stands in the seniority of
     ring systems as one system whose rings and skeletal atoms are the sums of its components
     (``assembly.complex_ring_group.assembly_units``); with equal criteria the type order of
-     (:19536) puts the fused ring system before the ring assembly, as the printed pair
-    'benzo[8]annulene (PIN) > 1,1'-biphenyl (PIN) [fused ring system (c) > ring assembly (g)]' (:19563)
+    puts the fused ring system before the ring assembly, as the printed pair
+    'benzo[8]annulene (PIN) > 1,1'-biphenyl (PIN) [fused ring system (c) > ring assembly (g)]'
     shows. '[1,1'-biphenyl]' (2 rings, 12 skeletal atoms) is senior to naphthalene (2 rings, 10 skeletal atoms)
-    by " The senior ring or ring system has the greater number of skeletal atoms" (:19469), so the
+    by "The senior ring or ring system has the greater number of skeletal atoms", so the
     parent of a naphthalene with a biphenylyl group is the biphenyl and not the naphthalene. The score of each
     assembly is compared with the score of the chosen system; a tie is not senior.
 
@@ -1187,7 +1187,7 @@ def record_junior_ring_parent(features, name: str) -> None:
     """Take the PIN label away from ``name``, a name the ring cascade built on the principal ring system of ``features``,
     when a ring assembly that the name cites as a prefix is senior to that parent.
 
-    : a ring assembly is one ring system in the seniority of ring systems, and the parent of a molecule with
+    a ring assembly is one ring system in the seniority of ring systems, and the parent of a molecule with
     no principal characteristic group (and no chain as the parent) is the senior ring or ring system:
     '[1,1'-biphenyl]' (2 rings, 12 atoms) is senior to naphthalene (2 rings, 10 atoms). The cascade takes no assembly as
     one unit, so '2-([1,1'-biphenyl]-4-yl)naphthalene' is a valid systematic name and not the PIN (:func:`ring_assembly_outranks`).
@@ -1216,7 +1216,7 @@ def _aromatic_heterocycle(mol, system) -> bool:
 
 def _most_prefixes_then_canonical(mol, ring_systems, tied, exo_count) -> int:
     """Of tied aromatic heterocycles that ``ring_tie_locants`` leaves tied, the one with the most substituent
-    groups cited as prefixes, "the maximum number of substituent groups cited as prefixes",
+    groups cited as prefixes ("the maximum number of substituent groups cited as prefixes",
     the Blue Book), then the one whose atoms come first in the canonical ranking. The tie used to fall to
     ``tied[0]``, the order of the input atoms, so the parent changed with the SMILES spelling (two pyridines,
     one of which carries four prefixes); ranks without broken ties are the same for every spelling. When every
@@ -1242,13 +1242,13 @@ def select_principal_ring_system(
 ) -> Tuple[int, ...]:
     """Select the most senior ring system from a list of candidates.
 
-    Uses ring_system_score to compare candidates. The system with the
-    minimum score tuple is the most senior hierarchy).
+    Uses ring_system_score() to compare candidates. The system with the
+    minimum score tuple is the most senior (hierarchy).
 
     Args:
         mol: RDKit Mol object
         ring_systems: List of sets, each set contains atom indices in
-                      one ring system (from get_ring_systems)
+                      one ring system (from get_ring_systems())
 
     Returns:
         Tuple of sorted atom indices of the most senior ring system,
@@ -1262,7 +1262,7 @@ def select_principal_ring_system(
 
     # tail (glycoside convention, best-effort only): a GLYCOSIDE names its
     # AGLYCONE as the parent and every sugar as a glycosyloxy substituent
-    # / the natural-product convention), even though strict makes
+    # (/ the natural-product convention), even though strict makes
     # a heterocyclic sugar ring senior to an all-carbon ring system. When exactly
     # one all-carbon FUSED ring system (>=2 rings) competes with ONLY
     # monosaccharide-like rings (a single ring, exactly one ring O, no other ring
@@ -1296,9 +1296,9 @@ def select_principal_ring_system(
     except Exception:  # pragma: no cover - a hint must never break selection
         pass
 
-    #: the senior parent bears the principal characteristic group, and
+    # the senior parent bears the principal characteristic group, and
     # that outranks the ring-type hierarchy scored below. ``ring_system_
-    # score`` takes only the ring atoms, so it cannot honour; the optional
+    # score`` takes only the ring atoms, so it cannot honour the optional
     # ``principal_group_atoms`` hint supplies it. POSITIVE EVIDENCE only -- the
     # override fires ONLY when EXACTLY ONE ring system bears the group, so an
     # absent, empty, or ambiguous hint falls through to the unchanged scoring
@@ -1334,14 +1334,14 @@ def select_principal_ring_system(
     best_score = min(scores)
     tied = [i for i, s in enumerate(scores) if s == best_score]
     if len(tied) > 1:
-        # W2E-D2 /: of ring systems that TIE on, the one
+        # W2E-D2 (/): of ring systems that TIE on the one
         # on the double-bond side of a lone =CH- linker is the parent and the other
         # ring + the methine is its ylidene substituent (benzylidene,
         # '(cyclohexylmethylidene)cyclohexane'). Only a TIE is decided here: the
         # linker never overrules ring seniority, which the Blue Book applies
         # to the two rings alone -- '(cyclohexylidenemethyl)benzene (PIN) [not
         # (phenylmethylidene)cyclohexane; benzene is senior to cyclohexane (see
-        # ]', "Unsymmetrical substituent groups having
+        #)]' ("Unsymmetrical substituent groups having
         # terminal atoms with different types of free valencies", the Blue Book).
         # The override used to run BEFORE the scoring because the ring-ylidene
         # substituent of the senior ring had no producer (now
@@ -1356,11 +1356,11 @@ def select_principal_ring_system(
         # ring-system score, the senior parent is the one carrying the MAXIMUM
         # number of substituents cited as prefixes (the Blue Book, "
         # the maximum number of substituent groups cited as prefixes"; worked
-        # examples:6235/:6249/:6257). Before this the tie fell to list order
+        # examples). Before this the tie fell to list order
         # (ring_systems[0]) -- a non-preferred parent for e.g. a carotenoid/terpene
         # of two carbocycles joined by a chain (the 3- vs 4-substituent ring).
         # NARROWED to NON-AROMATIC ALL-CARBON tied rings: the aromatic ring path
-        # already resolves, and a ring with skeletal heteroatoms (a
+        # already resolves and a ring with skeletal heteroatoms (a
         # glycoside's pyranose) is owned by conventions where an exocyclic-bond
         # count is not the prefix count. Blast-radius measured (0 name changes / 0
         # RT-regressions on pubchem_2000+a dev split+chebi_5000): the narrowing fires
@@ -1378,7 +1378,7 @@ def select_principal_ring_system(
         if len(elig) > 1 and len(elig) == len(tied):
             best_idx = max(elig, key=lambda i: _exo_count(ring_systems[i]))
         else:
-            from .ring_tie_locants import senior_by_prefix_locants    #, (heteroaromatic monocycles)
+            from .ring_tie_locants import senior_by_prefix_locants    # (heteroaromatic monocycles)
             best_idx = senior_by_prefix_locants(mol, ring_systems, tied)
             if best_idx is None:
                 best_idx = (_most_prefixes_then_canonical(mol, ring_systems, tied, _exo_count)
@@ -1390,7 +1390,7 @@ def select_principal_ring_system(
 
 
 def select_principal_ring_system_with_groups(features) -> Tuple[int, ...]:
-    """``select_principal_ring_system`` of the molecule, then: a ring system with more principal
+    """``select_principal_ring_system`` of the molecule, then a ring system with more principal
     characteristic groups than the senior one is the parent instead (``parent_selection.
     ring_system_with_most_groups``)."""
     senior = select_principal_ring_system(features.mol, features.ring_systems)
@@ -1400,7 +1400,7 @@ def select_principal_ring_system_with_groups(features) -> Tuple[int, ...]:
         richer = ring_system_with_most_groups(
             features.mol, features.ring_systems, senior, groups, getattr(features, 'principal_group', None))
         # a sugar ring is left to the glycoside convention of ``select_principal_ring_system`` (the aglycone is the
-        # parent and the sugar a glycosyloxy prefix,, which this rule does not overrule
+        # parent and the sugar a glycosyloxy prefix), which this rule does not overrule
         if richer and not _is_monosaccharide_ring(features.mol, richer):
             return tuple(sorted(richer))
     if senior and len(features.ring_systems) >= 2:
@@ -1447,11 +1447,11 @@ def _cycloalkane_parent_key(mol, ring, group_atoms) -> tuple:
 
 def _tied_cycloalkane_with_lower_locants(mol, ring_systems, senior, group_atoms) -> Optional[Tuple[int, ...]]:
     """Two or more identical saturated carbocyclic monocycles that each carry the same number of principal
-    characteristic groups and substituent bonds tie on every criterion before: the parent is the ring whose
-    prefixes take the lower locants. ``## ****`` (the Blue Book) "The preferred IUPAC name is based on
+    characteristic groups and substituent bonds tie on every criterion before the parent is the ring whose
+    prefixes take the lower locants. ``## `` (the Blue Book) "The preferred IUPAC name is based on
     the senior parent structure that has the lower locant or set of locants for substituents cited as prefixes";
     '2-[(4-carboxycyclohexyl)methyl]cyclohexane-1-carboxylic acid (PIN) [not 4-[(2-carboxycyclohexyl)methyl]...;
-    the substituent locant '2' is lower than '4' (see, ]' (:23328-23330). None when the senior
+    the substituent locant '2' is lower than '4' ]'. None when the senior
     ring is not such a ring, no other ring ties with it, or the lowest key is shared."""
     group_atoms = {a for match in (group_atoms or ()) for a in (match if isinstance(match, (tuple, list, set, frozenset))
                                                               else (match,))}

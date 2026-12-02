@@ -1,6 +1,6 @@
 """
 Tests for ring-parent N/N'-substituted hydrazides (Blue Book /
- /, closing the Wave2 Tier-3 documented micro-gap
+/), closing the Wave2 Tier-3 documented micro-gap
 "ring N-substituted hydrazide".
 
 Three independent root causes were fixed:
@@ -14,20 +14,20 @@ Three independent root causes were fixed:
     N/N' prefix. Fail-closed: coverage guard rejects ring-substituted +
     N-substituted combos (needs combined alphanumeric locants).
 
-(2): 'benzohydrazide' is one of the five RETAINED hydrazide PINs
+(2) 'benzohydrazide' is one of the five RETAINED hydrazide PINs
     and "can be substituted in the same way as corresponding amides" — the
     benzene assembly emitted the systematic 'benzenecarbohydrazide' stem.
 
 (3) The decomposition engine labelled hydrazide C(=O)-N bonds as cleavable
     amides; functional-class cleavage cannot express WHICH nitrogen carries
     the acyl ('N-benzoylphenylhydrazine' names the wrong constitution) and
-     rejects acyl-hydrazine names outright
+    rejects acyl-hydrazine names outright
     ['not (cyclohexanecarbonyl)hydrazine'].
 
 Also fixed while here (shipped- formatter defect): identical substituents
 on N and N' now share one multiplier across the nitrogens
 ("N,N'-dimethyl...", the BB 'N1,N'4-dimethylnaphthalene-1,4-dicarbohydrazide'
-style, instead of being cited twice ("N-methyl-N'-methyl...").
+style) instead of being cited twice ("N-methyl-N'-methyl...").
 
 All expected PINs below are OPSIN-round-trip verified (scripts/diagnose.py).
 """
@@ -39,7 +39,7 @@ from orthonym import name_compound
 
 # ---------------------------------------------------------------------------
 # (1) Ring-parent N/N'-substituted hydrazides -- previously 'unknown'.
-# N = the nitrogen bonded to the acyl C; N' = the terminal nitrogen
+#     N = the nitrogen bonded to the acyl C; N' = the terminal nitrogen
 #.
 # ---------------------------------------------------------------------------
 
@@ -71,7 +71,7 @@ def test_ring_hydrazide_nn_substituted(smiles, expected):
 
 # ---------------------------------------------------------------------------
 # (2) Retained benzo stem for the benzene carbohydrazide,
-# substituted the same way as benzamide.
+#     substituted the same way as benzamide.
 # ---------------------------------------------------------------------------
 
 @pytest.mark.unit
@@ -121,24 +121,24 @@ def test_chain_hydrazide_merged_nn_multiplier(smiles, expected):
         ("NNS(=O)(=O)c1ccccc1", "benzenesulfonohydrazide"),
         ("Cc1ccc(cc1)S(=O)(=O)NN", "4-methylbenzenesulfonohydrazide"),
         # acyclic N/N' path (T3d) unchanged
-        # (the Blue Book-33944): 'acetohydrazide (PIN)... can be substituted in the same way
+        # (the Blue Book): 'acetohydrazide (PIN) ... can be substituted in the same way
         # as corresponding amides'; the two rows spelled 'ethanehydrazide' and shipped it as pin_verified.
         # change-asserted-value: Blue Book row 66.3.3.1 'N-methylacetohydrazide' (benchmarks/bb_conformance);
         # independent check = tests/unit/rules/test_acetohydrazide_spelling.py (OPSIN read-back); mutation =
         # dropping the 'hydrazide' entry of composition_primitives.RETAINED_C2_ACYL_BY_SUFFIX fails both.
         ("CNNC(C)=O", "N'-methylacetohydrazide"),
         ("CN(N)C(C)=O", "N-methylacetohydrazide"),
-        ("CNNC(=O)O", "2-methylhydrazine-1-carboxylic acid"),  #:38507, hydrazine takes 1 and 2
+        ("CNNC(=O)O", "2-methylhydrazine-1-carboxylic acid"),  # hydrazine takes 1 and 2
         ("CNNC(=S)C", "N'-methylethanethiohydrazide"),
         # dihydrazide via the decomposition quality gate (C1)
         ("NNC(=O)CCC(=O)NN", "butanedihydrazide"),
         # amide neighbours (decomposition amide cleavage NOT affected)
         ("CNC(=O)c1ccccc1", "N-methylbenzamide"),
         ("O=C(Nc1ccccc1)c1ccccc1", "N-phenylbenzamide"),
-        # retained 'acetic acid (PIN)' (the Blue Book), no locant (:3037)
+        # retained 'acetic acid (PIN)' (the Blue Book), no locant
         ("O=C(NCC(=O)O)c1ccccc1", "benzamidoacetic acid"),
         # semicarbazide / urea family (urea C(=O)-NH2 side still cleavable)
-        # (BB 38623): hydrazinecarboxamide is the PIN;
+        # (the Blue Book): hydrazinecarboxamide is the PIN;
         # semicarbazide is general nomenclature only (plan P1AM Task 2).
         ("O=C(NN)N", "hydrazinecarboxamide"),
         ("NC(=O)N", "urea"),

@@ -10,7 +10,7 @@ Test taxonomies (internal notes):
   1. Regression-lock (>= 11 tests, 1 per errata) -- assert a phase/155.C
      deliverables intact. Suffix: _locked_157.
   2. Re-verification meta-tests (>= 2 tests) -- subprocess greps for NA-
-     classified rules dehydro, compound-locants) per
+     classified rules (dehydro, compound-locants) per
      internal notes. Suffix: _not_applicable_grep_157.
   3. Net-new errata tests (>= 0 tests) -- per Plan-01 NO-OP-CONFIRMED on
      both (internal notes S3.4) and (internal notes S4.5),
@@ -30,7 +30,7 @@ Per internal notes / / / (mutual-exclusion contracts): this
 test module ONLY IMPORTS from a phase / 155.C / 151 / 137-02 deliverables;
 it MUST NOT modify any of them.
 
-test_carbonochloridoyl_locked_157 asserts the (1) prefix of every acid
+test_carbonochloridoyl_locked_157 asserts the prefix of every acid
 halide ('carbonochloridoyl', 'carbonobromidoyl', 'carbonofluoridoyl'); OPSIN 2.9.0
 reads each of them.
 """
@@ -58,18 +58,18 @@ def _repo_root() -> Path:
 
 
 class TestP18bSeniorityLock157:
-    """(b) regression: 20-element seniority dict preserved post-Phase-156.
+    """regression: 20-element seniority dict preserved post-Phase-156.
 
     a phase-01 ERRATA-01 expanded _HETEROATOM_SENIORITY from 10 to 20.
-     mutual-exclusion: NO edit on a phase deliverables. Failure here
+    mutual-exclusion: NO edit on a phase deliverables. Failure here
     BLOCKS a phase + triggers audit of which upstream phase reverted.
 
-    Source: BBerrors.html (b) Jan 2019 errata.
+    Source: BBerrors.html Jan 2019 errata.
     Source: internal notes row 1 + S1.1 row 1 grep transcript.
     """
 
     def test_heteroatom_seniority_dict_size_locked_157(self) -> None:
-        """20-element dict preserved per BBerrors.html (b) Jan 2019 errata."""
+        """20-element dict preserved per BBerrors.html Jan 2019 errata."""
         from orthonym.rules.ring_selection import _HETEROATOM_SENIORITY
 
         assert len(_HETEROATOM_SENIORITY) == 20, (
@@ -87,7 +87,7 @@ class TestP18bSeniorityLock157:
         )
 
     def test_heteroatom_seniority_p18b_elements_locked_157(self) -> None:
-        """All 10 (b) ERRATA-01 elements present (As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga)."""
+        """All 10 ERRATA-01 elements present (As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga)."""
         from orthonym.rules.ring_selection import _HETEROATOM_SENIORITY
 
         for added in ('As', 'Sb', 'Bi', 'Si', 'Ge', 'Sn', 'Pb', 'B', 'Al', 'Ga'):
@@ -99,8 +99,8 @@ class TestP18bSeniorityLock157:
     def test_heteroatom_variety_order_locked_157(self) -> None:
         """_HETEROATOM_VARIETY_ORDER uses criterion (g) order (F>Cl>Br>I>O>S>Se>Te>N>...).
 
-        NOTE: VARIETY_ORDER criterion g) is intentionally different from
-        _HETEROATOM_SENIORITY (b) criterion f where N is most senior).
+        NOTE: VARIETY_ORDER (criterion g) is intentionally different from
+        _HETEROATOM_SENIORITY (criterion f where N is most senior).
         They serve different Blue Book criteria. See fix (Wave 1 R9).
         """
         from orthonym.rules.ring_selection import (
@@ -108,7 +108,7 @@ class TestP18bSeniorityLock157:
         )
 
         # The variety order must contain exactly the same 20 elements as the
-        # seniority dict --- it's the (g) "greater heteroatom variety"
+        # seniority dict --- it's the "greater heteroatom variety"
         # tuple-position mapping per ring_selection.py:88-94.
         assert len(_HETEROATOM_VARIETY_ORDER) == 20, (
             f"P-44.2.1.8 regression: VARIETY_ORDER size "
@@ -119,7 +119,7 @@ class TestP18bSeniorityLock157:
             "SENIORITY keys. AUDIT REQUIRED."
         )
         # criterion (g): variety order is F>Cl>Br>I>O>S>Se>Te>N>P>...
-        # (halogens first, then chalcogens, then N — different from (b) where N is first).
+        # (halogens first, then chalcogens, then N — different from where N is first).
         assert _HETEROATOM_VARIETY_ORDER[0] == 'F', (
             f"P-44.2.1.8 regression: VARIETY_ORDER[0] must be 'F' (not "
             f"'{_HETEROATOM_VARIETY_ORDER[0]}'). AUDIT REQUIRED."
@@ -133,7 +133,7 @@ class TestP18bSeniorityLock157:
 
 
 class TestHWCorrectionsLock157:
-    """ regression: Hantzsch-Widman name corrections preserved.
+    """regression: Hantzsch-Widman name corrections preserved.
 
     a phase-01 ERRATA-06 verified `thiazolidine` (NOT `thioxazolidine`)
     in retained-names dict at retained_names.py:237. Multiple HW spellings
@@ -173,7 +173,7 @@ class TestHWCorrectionsLock157:
 
 
 class TestCarbonochloridoylLock157:
-    """ regression: chlorocarbonyl -> carbonochloridoyl.
+    """regression: chlorocarbonyl -> carbonochloridoyl.
 
     CRITICAL per internal notes Pitfall 3: BBerrors.html Nov 2020 errata
     renamed ONLY -COCl from `chlorocarbonyl` to `carbonochloridoyl`. The
@@ -190,7 +190,7 @@ class TestCarbonochloridoylLock157:
     """
 
     def test_carbonochloridoyl_locked_157(self) -> None:
-        """acid halides -> carbono...idoyl (1))."""
+        """acid halides -> carbono...idoyl."""
         from orthonym.rules.seniority import PREFIX_FORMS
 
         # The Nov 2020 errata renamed -COCl prefix:
@@ -199,19 +199,19 @@ class TestCarbonochloridoylLock157:
             f"{PREFIX_FORMS.get('acid_chloride')!r} != 'carbonochloridoyl'. "
             f"Phase 137 ERRATA-09 silently reverted. AUDIT REQUIRED."
         )
-        # (1) (the Blue Book) is the same for every halide: the book's own PIN
-        # '3-(carbonobromidoyloxy)-3-oxopropanoic acid (PIN)' (:31547), and the table
-        # ('carbonobromidothioyl (preferred prefix) bromocarbonothioyl',:30879). No correction on the
+        # (the Blue Book) is the same for every halide: the book's own PIN
+        # '3-(carbonobromidoyloxy)-3-oxopropanoic acid (PIN)', and the table
+        # ('carbonobromidothioyl (preferred prefix) bromocarbonothioyl'). No correction on the
         # online changes page keeps 'bromocarbonyl'. F and I follow the rule text (no worked example).
         assert PREFIX_FORMS.get("acid_bromide") == "carbonobromidoyl"
         assert PREFIX_FORMS.get("acid_fluoride") == "carbonofluoridoyl"
 
 
 class TestBracketNestingSubsectionsLock157:
-    """ regression: 5 bracket-nesting subsections preserved.
+    """regression: 5 bracket-nesting subsections preserved.
 
-    a phase-02 ERRATA-07 implemented `compute_nesting_depth` +
-    `apply_enclosing_marks` per BBerrors.html Dec 2025 errata.
+    a phase-02 ERRATA-07 implemented `compute_nesting_depth()` +
+    `apply_enclosing_marks()` per BBerrors.html Dec 2025 errata.
     Both functions must remain importable and exhibit the documented
     invariants (depth-0 fusion brackets, depth-1 stereo descriptors,
     auto-detect sentinel `depth=-1`).
@@ -250,9 +250,9 @@ class TestBracketNestingSubsectionsLock157:
 
 
 class TestFirstSubstituentNoMarksLock157:
-    """ regression: first-substituent-no-marks for mononuclear hydrides.
+    """regression: first-substituent-no-marks for mononuclear hydrides.
 
-    a phase-02 ERRATA-10 implemented `_build_substituent_string` for
+    a phase-02 ERRATA-10 implemented `_build_substituent_string()` for
     phosphane prefix assembly per BBerrors.html May 2021 errata.
     The first substituent gets NO enclosing marks; subsequent substituents
     do. Smoke-test on a typical phosphane prefix list.
@@ -268,7 +268,7 @@ class TestFirstSubstituentNoMarksLock157:
             f"P-16.5.1.3 regression: single substituent got marks: {single!r}. "
             "Expected 'methyl'. AUDIT REQUIRED."
         )
-        # Two substituents --- first bare, second wrapped per:
+        # Two substituents --- first bare, second wrapped per
         pair = _build_substituent_string(["methyl", "ethyl"])
         # The first must NOT begin with `[` or `(`:
         assert not pair.startswith("("), (
@@ -282,7 +282,7 @@ class TestFirstSubstituentNoMarksLock157:
 
 
 class TestP25224SeniorityBandsLock157:
-    """ regression: 4 corrected benzo-heterocycle seniority bands.
+    """regression: 4 corrected benzo-heterocycle seniority bands.
 
     a phase.C ERRATA-25224 corrected 4 entries in MONOCYCLIC_COMPONENTS
     per BBerrors.html Jan 2022 errata. mutual-exclusion:
@@ -291,9 +291,9 @@ class TestP25224SeniorityBandsLock157:
     post-155.C numbers.
 
     Sentinel values per internal notes-C.md + internal notes row 9 + S1.1 row 9:
-      imidazole = 50 (was 47 pre-155.C)
-      pyrazole = 51 (was 48 pre-155.C)
-      thiazole = 80 (was 77 pre-155.C)
+      imidazole = 50  (was 47 pre-155.C)
+      pyrazole  = 51  (was 48 pre-155.C)
+      thiazole  = 80  (was 77 pre-155.C)
       isothiazole = 81 (was 78 pre-155.C)
     """
 
@@ -327,15 +327,15 @@ class TestP25224SeniorityBandsLock157:
 
         # Per internal notes-C.md cite-blocks: lower seniority number = MORE senior
         # is FALSE in this catalog --- higher number = MORE senior.
-        # Invariants documented at fusion_components.py:110-112 +:123-126:
-        # imidazole(50) < pyrrole(55) preserved (pyrrole more senior than imidazole)
-        # pyrazole(51) < pyrrole(55) preserved
-        # pyrazole(51) > imidazole(50) preserved (pyrazole more senior)
+        # Invariants documented at fusion_components.py:110-112 +:
+        #   imidazole(50) < pyrrole(55) preserved (pyrrole more senior than imidazole)
+        #   pyrazole(51) < pyrrole(55) preserved
+        #   pyrazole(51) > imidazole(50) preserved (pyrazole more senior)
         # Per fusion_components.py:172-174:
-        # isothiazole(81) < thiophene(85) preserved
-        # isothiazole(81) > thiazole(80) preserved (... wait, isothiazole=81 > thiazole=80
-        # so isothiazole is MORE senior; the comment claims "thiazole more senior"
-        # --- this is the inverted-numeric convention where higher rank = more senior).
+        #   isothiazole(81) < thiophene(85) preserved
+        #   isothiazole(81) > thiazole(80) preserved (... wait, isothiazole=81 > thiazole=80
+        #   so isothiazole is MORE senior; the comment claims "thiazole more senior"
+        #   --- this is the inverted-numeric convention where higher rank = more senior).
         # Smoke: the 4 numbers form the expected ordering.
         comp = MONOCYCLIC_COMPONENTS
         # Pyrazole more senior than imidazole (51 > 50):
@@ -348,13 +348,13 @@ class TestP25224SeniorityBandsLock157:
 
 
 class TestP2543222BridgeNumberingLock157:
-    """ regression: a phase cite-line preserved.
+    """regression: a phase cite-line preserved.
 
     Per internal notes S4.5 verdict NO-OP-CONFIRMED: a phase already
     complies with the Dec 2019 revised rule because a phase shipped post-Dec-2019 and reads current Blue Book.
 
     The protective regression-lock invariants are:
-      (a) polycyclic.py:18 docstring cites ", through "
+      (a) polycyclic.py:18 docstring cites " through "
           (the Blue Book post-Dec-2019 form per internal notes S4.2).
       (b) Bridge-numbering canary smoke: norbornane round-trips and the
           [2.2.1] bracket descriptor appears in substituted-bicyclic output.
@@ -373,7 +373,7 @@ class TestP2543222BridgeNumberingLock157:
     def test_p2543222_bridge_numbering_smoke_locked_157(
         self, smiles: str, expected_token: list, case_label: str,
     ) -> None:
-        """ smoke: bridge-descriptor invariant on canary fixtures."""
+        """smoke: bridge-descriptor invariant on canary fixtures."""
         from orthonym.namer import name_compound
 
         name = name_compound(smiles)
@@ -392,7 +392,7 @@ class TestP2543222BridgeNumberingLock157:
 
 
 class TestP2581QuinolizineLock157:
-    """ regression: NO-OP-CONFIRMED protective infrastructure.
+    """regression: NO-OP-CONFIRMED protective infrastructure.
 
     Per internal notes S3.4 verdict NO-OP-CONFIRMED: no comparison path in
     the codebase ever pits quinolizine vs quinoline / isoquinoline at
@@ -484,18 +484,18 @@ _DEHYDRO_SITES = {
     # curated retained names of corrin complexes (CHEBI) -- looked up, not composed
     "data/coordination_retained.py",
     # the ONE generator: didehydro_benzene_name builds '1,2-didehydrobenzene', the PIN of
-    # benzyne, added by 297928851, 2026-07-08); composer.py is its call site and
+    # benzyne (added by 297928851, 2026-07-08); composer.py is its call site and
     # _handler_shared.py cites it in a docstring
     "rules/benzene.py",
     "assembly/composer.py",
     "assembly/handlers/_handler_shared.py",
-    # comments/docstrings that cite the hydro/dehydro prefix rules (e)(i),
+    # comments/docstrings that cite the hydro/dehydro prefix rules ((i),
     # natural-product stereoparents such as 7,8-didehydromorphinan)
     "rules/natural_products.py",
     "rules/heterocycles.py",
     "rules/partial_saturation.py",
     "decomposition/fragment_assembly.py",
-    # docstrings that quote (e)(i) "low locants are given to hydro/dehydro prefixes": they
+    # docstrings that quote (i) "low locants are given to hydro/dehydro prefixes": they
     # rank the locants of names already built, they build no dehydro prefix
     "assembly/form_choice.py",
     # the amide-parent selection quotes "the maximum number of substituents cited as prefixes (other than
@@ -505,7 +505,7 @@ _DEHYDRO_SITES = {
     # quotation, it compares the locants of names already built and builds no dehydro prefix
     "rules/amide_tie_names.py",
     "rules/ring_cation_hydro.py",
-    # the spiro component namer quotes (e) in its docstring (UN U2, 2026-10-19);
+    # the spiro component namer quotes in its docstring (UN U2, 2026-10-19);
     # it numbers ring double bonds, it builds no dehydro prefix
     "rules/spiro_carbocycle.py",
     # the =CH- ring-tie names step quotes "(other than 'hydro/dehydro' prefixes)" in its
@@ -518,20 +518,20 @@ _DEHYDRO_SITES = {
 
 
 def test_dehydro_not_applicable_grep_157() -> None:
-    """ re-verification: 'dehydro' only at the classified sites (_DEHYDRO_SITES).
+    """re-verification: 'dehydro' only at the classified sites (_DEHYDRO_SITES).
 
     Per internal notes S5.1 the token once occurred in exactly 3 places, all static
     OPSIN-imported retained-name strings in ``data/opsin_imports/``
     ('dehydroalan', 'dehydrophenylalan', 'dehydroascorbic acid'), and this test pinned
     that count. The premise no longer holds, on purpose: since 297928851 (2026-07-08)
     ``rules/benzene.py::didehydro_benzene_name`` builds '1,2-didehydrobenzene', which
-     "The prefix 'dehydro'" (the Blue Book) makes the preferred name
+    "The prefix 'dehydro'" (the Blue Book) makes the preferred name
     ("Applied to benzene, it leads to the name '1,2-didehydrobenzene', the preferred IUPAC
     name, rather than 'benzyne' that was formerly used"); the PIN is asserted end to end
     in test_wave2_completion_b4_misc.py. The tripwire is kept in the form that still
     holds: the token may occur only in the files classified above. A hit in any other file
     means dehydro-prefix generation may have been introduced somewhere new, and then
-     ordering applies there: see 157-internal notes + internal notes S5.1.
+    ordering applies there: see 157-internal notes + internal notes S5.1.
     """
     src_dir = _repo_root() / "src" / "orthonym"
     result = subprocess.run(
@@ -561,7 +561,7 @@ def test_dehydro_not_applicable_grep_157() -> None:
 
 
 def test_compound_locants_not_applicable_grep_157() -> None:
-    """ NA re-verification: only comments + token-name strings.
+    """NA re-verification: only comments + token-name strings.
 
     Per internal notes S5.2: `grep -rn "compound.locant\\|compound_locant"
     src/orthonym/` returns 3 hits, all non-generation:

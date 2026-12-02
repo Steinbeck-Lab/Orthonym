@@ -28,7 +28,7 @@ from tests.support.default_tier import (  # noqa: E402
 from tests.support.opsin_marks import release_aminiumyl_only
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
 # Default tier: the paper, Methods, "Tiers" (L73): "The default configuration emits a
@@ -37,10 +37,10 @@ pytestmark = pytest.mark.usefixtures("np_producer_only")
 # as not the PIN is declined at the default tier with NO_VERIFIED_PIN; for the
 # molecules below the test asserts that decline, the strict path's name and label,
 # and the same name at the best-effort tier (tests/support/default_tier.py).
-# The carnitine ester left the list when its cation prefix was cited among the parent's prefixes:3477,
-# (b):6936): the PIN tier now builds its PIN (test_carnitine_ester_zwitterion_tier_contract).
+# The carnitine ester left the list when its cation prefix was cited among the parent's prefixes (
+#): the PIN tier now builds its PIN (test_carnitine_ester_zwitterion_tier_contract).
 DEFAULT_TIER_DECLINES = frozenset()
-#... whose best-effort name is another one (it reads back exactly)
+# ... whose best-effort name is another one (it reads back exactly)
 BEST_EFFORT_NAMES_IT_OTHERWISE = frozenset()
 
 
@@ -173,9 +173,9 @@ marks=_XF_MACROLIDE,
         "CC(C)=CCC/C(C)=C/COC[C@H]1O[C@@H]"
         "(N2CCC(=O)NC2=O)[C@H](O)[C@@H]1O",
         # the ring that carries the principal characteristic group is the parent
-        #, the Blue Book); the cyclic amide is a pseudoketone
-        #,:29314, "Cyclic anhydrides, esters and amides are named as
-        # pseudoketones"; '1,3-diazinane-2,4,6-trione (PIN)':29344), so the
+        # (the Blue Book); the cyclic amide is a pseudoketone
+        # ("Cyclic anhydrides, esters and amides are named as
+        # pseudoketones"; '1,3-diazinane-2,4,6-trione (PIN)'), so the
         # oxolane is a substituent
         "oxolan-2-yl]-1,3-diazinane-2,4-dione",
         id="geranyl-nucleoside-thf-parent",
@@ -209,14 +209,14 @@ POLYCYCLIC_VB_FIXES = [
         "Oc1ccc2c(c1)O[C@H](c1ccc(O)c(O)c1)[C@@H](O)[C@@H]2O",
         # 'chromane' is not a PIN: (the Blue Book), "Names
         # listed in Table 3.1 are retained names that are not used as preferred
-        # IUPAC names"; 'chromane 3,4-dihydro-2H-1-benzopyran (PIN)' (:17004)
+        # IUPAC names"; 'chromane 3,4-dihydro-2H-1-benzopyran (PIN)'
         "3,4-dihydro-2H-1-benzopyran-3,4,7-triol",
         id="catechin-trihydroxychromane",
     ),
     pytest.param(
         "O=C1c2c(O)cc(O)cc2O[C@@H](c2ccc(O)c(O)c2)"
         "[C@@H]1O[C@@H]1OC[C@@H](O)[C@H](O)[C@H]1O",
-        # (:16980,:17004), as above
+        #, as above
         "2,3-dihydro-4H-1-benzopyran-4-one",
         id="xylopyranoside-trihydroxychromanone",
     ),
@@ -305,7 +305,7 @@ CHARGED_SPECIES_FIXES = [
         "OCC[N+](C)(C)C)OC(C)=O",
         # 'palmitic acid' is retained for general nomenclature only:
         # (the Blue Book, "The following names are retained for general
-        # nomenclature"), 'palmitic acid hexadecanoic acid (PIN)' (:29787)
+        # nomenclature"), 'palmitic acid hexadecanoic acid (PIN)'
         "hexadecanoyloxy",
         id="phospholipid-palmitate-ester",
     ),
@@ -320,8 +320,8 @@ CHARGED_SPECIES_FIXES = [
         # The inner salt is named as the '-ate' zwitterion and the acyl is
         # 3-hydroxyhexadecanoyl. The PIN spells the cation as in
         # '(N,N-dimethylmethanaminiumyl)acetate (PIN)' (the Blue Book) and cites
-        # it among the parent's prefixes in alphanumerical order, (:3477),
-        # with the hyphen of (b) (:6936)
+        # it among the parent's prefixes in alphanumerical order,
+        # with the hyphen of
         # (test_carnitine_ester_zwitterion_tier_contract).
         "4-(N,N-dimethylmethanaminiumyl)-3-[(3-hydroxyhexadecanoyl)oxy]butanoate",
         id="carnitine-palmitoyl-acid",
@@ -473,8 +473,8 @@ marks=_XF_MACROLIDE,
         # '...oxacyclohexadecane': (the Blue Book), "In rings
         # modified by skeletal replacement ('a') nomenclature, low locants are
         # assigned first to heteroatoms and then to unsaturated sites"
-        # ('1,4,7,10-tetraoxacyclododec-2-ene (PIN)':16562; the 'a' before
-        # 'diene' as in 'cycloocta-1,3,5,7-tetraene (PIN)':16554)
+        # ('1,4,7,10-tetraoxacyclododec-2-ene (PIN)'; the 'a' before
+        # 'diene' as in 'cycloocta-1,3,5,7-tetraene (PIN)')
         "1,5,11-trioxacyclohexadeca-7,13-diene-2,6,12-trione",
         id="macrolide-trilactone-16ring",
     ),
@@ -593,16 +593,16 @@ def test_steroid_decoration_completeness(smiles, expected_substr):
 
 
 # The two stereo-free steroids below carry no stereocentre in the input, so the
-# stereoparent names (stigmastane, ergostane) cannot be used, the Blue Book);
+# stereoparent names (stigmastane, ergostane) cannot be used (the Blue Book);
 # the name is the hydro-prefixed fusion parent. "Five-membered ring
-# requirement" (the Blue Book-23710): fusion nomenclature gives preferred names to
+# requirement" (the Blue Book): fusion nomenclature gives preferred names to
 # systems with at least two rings of five or more members, so the cyclopenta[a]phenanthrene
 # name, not a von Baeyer name, is the one. The assertion is the name AND its OPSIN round trip
 # to the input's full InChIKey.
 # Leads program L3 (N8f): the side chain is '5-ethyl-6-methylheptan-2-yl', not '5-(propan-2-yl)heptan-2-yl'. The
 # two chains through C-24 are as long (seven atoms): 'THE PRINCIPAL SUBSTITUENT CHAIN' (the Blue Book),
-# (:22740) "The principal substituent chain has the greatest number of substituents of any kind",
-# '6,7-dichloro-5-(2-chloropropyl)octan-2-yl (preferred prefix) [not 7-chloro-5-(1,2-dichloropropyl)octan-2-yl]' (:22746):
+# "The principal substituent chain has the greatest number of substituents of any kind",
+# '6,7-dichloro-5-(2-chloropropyl)octan-2-yl (preferred prefix) [not 7-chloro-5-(1,2-dichloropropyl)octan-2-yl]':
 # two substituents (ethyl, methyl) against one (propan-2-yl). The old string kept the first of the tied arms in atom
 # order. The new name is read back to the input's full InChIKey by a fresh OPSIN call.
 STEREO_FREE_STEROID_FUSION_NAMES = [

@@ -174,7 +174,7 @@ class TestEndToEndCodes:
     # unnamed panel (benchmarks/unnamed_panel) that abstain with this code and detail under this config.
     # Replacement witness 2026-10-23: the phosphonic diamide anion that stood here (PubChem CID 101220894,
     # 'CC(C)(C)NP(=O)(C1=CC=CC=C1)[N-]C(C)(C)C') is named now at best-effort, '(tert-butyl)[(tert-butylamino)
-    # (phenyl)phosphoryl]azanide': the azanide of the phosphoryl group of an amide-type nitrogen,
+    # (phenyl)phosphoryl]azanide' (the azanide of the phosphoryl group of an amide-type nitrogen,
     # read back to the full InChIKey by tests.support.rt_assert; labelled below the PIN, 'tert-butyl' is no PIN
     # prefix). The replacement is a row of the frozen unnamed panel (benchmarks/unnamed_panel) with the same
     # abstention code and detail under this config: a tricyclic with a trivalent iodine ring atom, a ring
@@ -194,7 +194,7 @@ class TestEndToEndCodes:
     _RING_FALLBACK_SMI = "C[Si-](C)(C)CCOC(=O)ONc1cc(C(F)(F)F)ccc1N[NH3+]"
     # The same ladder exhaustion on a ring whose numbering has no tie. ``_RING_FALLBACK_SMI`` still
     # abstains with BRANCH_UNNAMEABLE (asserted above), but its phenyl ring has two equivalent
-    # orientations, and the (g) tie-break of ``general_engine._orient_carbocycle`` names the
+    # orientations, and the tie-break of ``general_engine._orient_carbocycle`` names the
     # ring's prefix speculatively (``name_substituent_for_ordering``) before the real assembly does.
     # That speculative call reaches ``_descriptive_fallback`` and writes ``enumerator_last_resort``
     # into the first-writer-wins slot ahead of the ladder's own ``enumerator_ring_fallback`` record;
@@ -203,7 +203,7 @@ class TestEndToEndCodes:
     # 1,4-disubstituted piperazine fixtures). The witness must reach the ladder's own record, so it
     # carries no ring whose prefix the tie-break names first. UN lane Q (2026-10-19) names the sydnone
     # that stood here (CID 24846373, '[4-(2-methoxy-2-oxoethyl)-5-oxido-1,2,3-oxadiazol-3-ium-3-yl]
-    # cyclohexane': its ring N+=N cation is no longer classed diazonium,, so it was replaced
+    # cyclohexane': its ring N+=N cation is no longer classed diazonium), so it was replaced
     # by a neutral row of the frozen unnamed panel that abstains with this code and detail under this config.
     # PubChem CID 176863056 with a nitrile on the pyridine ring: since program 15 the plain molecule is named under this
     # config as the hidden-amide methanone; the nitrile keeps the acyl ring N a prefix, and the unnameable
@@ -212,7 +212,7 @@ class TestEndToEndCodes:
     # A metal coordination compound (the technetium twin of cisplatin, drawn with explicit NH3 ligands; platinum and
     # nickel are admitted to the metal mechanisms since 2026-10-30 and their twins are named): the
     # Java-free organometallic/coordination veto (namer.py, has_metal_coordination_bond;
-    # coordination compounds are out of scope, suppresses the generated name.
+    # coordination compounds are out of scope) suppresses the generated name.
     _COORDINATION_VETO_SMI = "[NH3][Tc]([NH3])(Cl)Cl"
 
     def test_branch_unnameable_fixture(self, be_namer):
@@ -304,10 +304,10 @@ class TestEndToEndCodes:
 # Telemetry surface: name_with_confidence carries the code (additive key)
 # ---------------------------------------------------------------------------
 
-# A titanium complex: out of scope (organometallics,, so it stays unnamed under the
+# A titanium complex: out of scope (organometallics), so it stays unnamed under the
 # max-breadth namer whatever the organic producers come to name; its branch is the one that
-# records BRANCH_UNNAMEABLE. ``name_with_confidence`` names through ``name``, so the
-# organic fixture above (bis(pyrazolyl)boranyl, which ``name`` names as
+# records BRANCH_UNNAMEABLE. ``name_with_confidence`` names through ``name()``, so the
+# organic fixture above (bis(pyrazolyl)boranyl, which ``name()`` names as
 # 'di(1H-pyrazol-5-yl)boranyl') can no longer stand for an abstention here.
 _ORGANOMETALLIC_BRANCH_SMI = "CCC1=CC[C-]=C1C.CCC1=CC[C-]=C1C.CC(=[Ti+2])C.[Cl-].[Cl-]"
 
@@ -348,8 +348,8 @@ class TestConfidenceSurface:
         assert meta.get("abstention") == "BRANCH_UNNAMEABLE"
 
     def test_confidence_name_is_the_name_of_name(self):
-        # One pipeline: name_with_confidence['name'] is what name gives, for a
-        # molecule only name's late rescue names (bis(pyrazolyl)boranyl radical,
+        # One pipeline: name_with_confidence()['name'] is what name() gives, for a
+        # molecule only name()'s late rescue names (bis(pyrazolyl)boranyl radical,
         # which the producer chain alone declines) and for one the producer chain names.
         be = Orthonym(general_fallback=True, general_fallback_unverified=True,
                       allow_aromatic_general=True)

@@ -1,9 +1,9 @@
-"""W2F-P8 Task 3: substituted-phenoxy substitutive builder (O-linked,.
+"""W2F-P8 Task 3: substituted-phenoxy substitutive builder (O-linked).
 
 A benzene parent bearing an -O-(substituted aryl) substituent yields the
-`(...phenoxy)` complex prefix (braces/brackets per instead of failing
+`(...phenoxy)` complex prefix (braces/brackets per) instead of failing
 closed. The parent ring is chosen by alphanumerical order over the two
-candidate names (verified against the Blue Book /:6273 'bromochloro <
+candidate names (verified against the Blue Book 'bromochloro <
 bromophenyl'): for the methyl-vs-1-chloroethyl ether the chloroethyl ring is the
 parent because 'chloroethyl...methyl...' precedes 'chloroethyl...phenoxy...'.
 """
@@ -12,7 +12,7 @@ import orthonym
 
 def test_asymmetric_phenoxy_methyl():
     # methyl arm vs 1-chloroethyl arm: different constitution -> substitutive.
-    # Parent = chloroethyl ring: '...methylphenoxy' < '...phenoxymethyl').
+    # Parent = chloroethyl ring ('...methylphenoxy' < '...phenoxymethyl').
     assert orthonym.name_compound(
         "Cc1ccc(Oc2ccc(C(C)Cl)cc2)cc1", style="pin"
     ) == "1-(1-chloroethyl)-4-(4-methylphenoxy)benzene"

@@ -63,7 +63,7 @@ POLYCYCLIC_DATA: Dict[str, Dict[str, Any]] = {
         'num_rings': 6,
     },
     'heptacene': {
-        # Linear 7-fused-ring acene, next member of the acene series
+        # Linear 7-fused-ring acene (next member of the acene series
         # after hexacene). AUTHORITATIVE numbering derived 2026-08-18 from
         # OPSIN 2.9.0 `heptacene -o extendedsmi` ($_AV: locants) —
         # C1=CC=CC2=CC3=CC4=CC5=CC6=CC7=CC=CC=C7C=C6C=C5C=C4C=C3C=C12
@@ -105,13 +105,13 @@ POLYCYCLIC_DATA: Dict[str, Dict[str, Any]] = {
         'smarts': 'c1ccc2ccccc2c1',  # For substructure matching
         'num_atoms': 10,
         # IUPAC numbering for naphthalene:
-        # 8 1
-        # / \ /
-        # 7 2
-        # | |
-        # 6 3
-        # \ / \
-        # 5 4
+        #     8  1
+        #    /  \ /
+        #   7    2
+        #   |    |
+        #   6    3
+        #    \  / \
+        #     5  4
         # Maps canonical atom index -> IUPAC position (1-indexed)
         # Note: This mapping is determined empirically based on RDKit's canonical ordering
         # Empirically derived from RDKit canonical SMILES 'c1ccc2ccccc2c1':
@@ -125,11 +125,11 @@ POLYCYCLIC_DATA: Dict[str, Dict[str, Any]] = {
         'num_rings': 2,
     },
     'azulene': {
-        # Retained fused-ring hydrocarbon (IUPAC 2013, Table 28.1):
+        # Retained fused-ring hydrocarbon (IUPAC 2013 Table 28.1):
         # a 5-membered ring ortho-fused to a 7-membered ring, fully mancude
         # (aromatic). Carbocyclic, so it is NOT caught by name_fused_heterocycle,
         # and being aromatic it is NOT caught by _name_saturated_fused_carbocyclic
-        # either -- without this entry identify_polycyclic returns None and the
+        # either -- without this entry identify_polycyclic() returns None and the
         # molecule falls through to the acyclic chain catch-all, which emits the
         # malformed empty stem 'ane' (V-1 / theme T10).
         'canonical_smiles': 'c1ccc2cccc-2cc1',
@@ -161,7 +161,7 @@ POLYCYCLIC_DATA: Dict[str, Dict[str, Any]] = {
         'smarts': 'c1ccc2cc3ccccc3cc2c1',
         'num_atoms': 14,
         # IUPAC numbering for anthracene (linear tricyclic). AUTHORITATIVE:
-        # re-derived 2026-06-22  from OPSIN `anthracene -o extendedsmi`
+        # re-derived 2026-06-22 ( ) from OPSIN `anthracene -o extendedsmi`
         # ($_AV: locants) mapped onto this canonical SMILES. The prior numbering
         # was INVALID — it placed a *meso* carbon (central-ring atoms 4 & 11) at
         # locant 5 instead of the correct 9/10, so 9-substituted/9,10-dihydro
@@ -195,7 +195,7 @@ POLYCYCLIC_DATA: Dict[str, Dict[str, Any]] = {
     },
     '1H-cyclopenta[a]naphthalene': {
         # Ortho-fused cyclopenta + naphthalene (3-ring cata-fused carbocycle,
-        #. The mancude parent CARRIES an intrinsic indicated hydrogen
+        #). The mancude parent CARRIES an intrinsic indicated hydrogen
         # (the >CH2 at position 1), so the parent-name KEY itself is
         # '1H-cyclopenta[a]naphthalene' (as '1H-indene' is stored in
         # FUSED_HETEROCYCLE_DATA) — the '1H-' is a detachable added-IH cited
@@ -209,7 +209,7 @@ POLYCYCLIC_DATA: Dict[str, Dict[str, Any]] = {
         # keyed by it, so the written-order key never matched), and
         # iupac_numbering is re-keyed onto it by the unique substructure match
         # (every bond maps to the same locant pair).
-        # 5-ring: 1,2,3,3a,9b; 6-rings share the 3a/5a/9a/9b fusion carbons.
+        # 5-ring: 1,2,3,3a,9b ; 6-rings share the 3a/5a/9a/9b fusion carbons.
         'canonical_smiles': 'C1=Cc2ccc3ccccc3c2C1',
         'smarts': 'C1C=CC=2C1=C1C=CC=CC1=CC2',
         'num_atoms': 13,
@@ -225,7 +225,7 @@ POLYCYCLIC_DATA: Dict[str, Dict[str, Any]] = {
         'smarts': 'c1cc2ccc3cccc4ccc(c1)c2c34',
         'num_atoms': 16,
         # IUPAC numbering for pyrene (peri-condensed tetracyclic). AUTHORITATIVE:
-        # re-derived 2026-06-22  from OPSIN `pyrene -o extendedsmi`
+        # re-derived 2026-06-22 ( ) from OPSIN `pyrene -o extendedsmi`
         # ($_AV: locants) mapped onto this canonical SMILES. The prior numbering
         # was INVALID (interior/fusion locants '3b'/'10a' instead of the correct
         # peri carbons 10a/10b/10c), so substituted pyrenes were mis-numbered.
@@ -362,7 +362,7 @@ POLYCYCLIC_DATA: Dict[str, Dict[str, Any]] = {
         'num_rings': 5,
     },
     'perylene': {
-        # Peri-condensed PAH: two naphthalene units joined peri., Table 2.7 'Retained names
+        # Peri-condensed PAH: two naphthalene units joined peri. Table 2.7 'Retained names
         # for hydrocarbon parent ring components in descending order of seniority': '(5) perylene
         # (PIN)' (the Blue Book). The SMILES is OPSIN 2.9.0's `perylene`; the one this row
         # carried before was a different C20 skeleton (six rings), so a substituted perylene
@@ -398,7 +398,7 @@ POLYCYCLIC_DATA: Dict[str, Dict[str, Any]] = {
     'coronene': {
         # 7 rings, hexagonal symmetry. Numbering: OPSIN 2.9.0 `coronene -o extendedsmi`
         # ($_AV: 1;2;2a;3;4;4a;5;6;6a;7;8;8a;9;10;10a;11;12;12a;12g;12f;12e;12d;12c;12b), mapped
-        # onto this SMILES by GetSubstructMatch. The periphery is; the six interior
+        # onto this SMILES by GetSubstructMatch. The periphery is the six interior
         # atoms keep OPSIN's lettering after 12a as pyrene's 10b, 10c do. Without a numbering a
         # substituted coronene fell to the naphthalene-only peripheral guess, which numbers by
         # the order the atoms are listed in.
@@ -411,7 +411,7 @@ POLYCYCLIC_DATA: Dict[str, Dict[str, Any]] = {
     },
     'ovalene': {
         # retained PAH parent, Table 2.7 entry (1) (OCR'd as a figure before '(2) pyranthrene (PIN)',
-        # the Blue Book; named in the seniority list,:14776; 10 rings, 32 atoms). Numbering: OPSIN
+        # the Blue Book; named in the seniority list; 10 rings, 32 atoms). Numbering: OPSIN
         # `ovalene -o extendedsmi` ($_AV: 1;2;2a;3;4;4a;5;6;6a;7;7a;8;9;9a;10;11;11a;12;13;13a;14;14a..14k), in the atom
         # order of the RDKit canonical SMILES below, mapped from OPSIN's atom order by a substructure match (the reverse
         # lookup ``_SMILES_TO_NAME`` reads the canonical form, as for pleiadene).
@@ -498,7 +498,7 @@ POLYCYCLIC_DATA: Dict[str, Dict[str, Any]] = {
         'substituent_positions': [1, 2, 3, 4, 5, 6, 7, 8],
         'num_rings': 2,
     },
-    # ── Wave-2 completion C BB-cited PAH parents;
+    # ── Wave-2 completion C (BB-cited PAH parents;
     # locants OPSIN-extendedsmi-derived). ──
     'cyclopenta[ij]pentaleno[2,1,6-cde]azulene': {
         'canonical_smiles': 'c1cc2ccc3cc4cc5ccc1c5c4c23',
@@ -524,7 +524,7 @@ POLYCYCLIC_DATA: Dict[str, Dict[str, Any]] = {
         'substituent_positions': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
         'num_rings': 9,
     },
-    # W2F-P10 core / identical-attached-components).
+    # W2F-P10 (core / identical-attached-components).
     # Curated named-fusion-parent catalog entries (same mechanism as
     # dinaphtho[1,2-c:2',1'-m]picene above, added fad413e7). The general
     # polycomponent orientation/renumbering engine is not built (multi-week
@@ -574,7 +574,7 @@ POLYCYCLIC_DATA: Dict[str, Dict[str, Any]] = {
 # rings on, and so are the rest of (acenes, aphenes, alenes, phenylenes,
 # naphthylenes): ``rules/hydrocarbon_series.py`` reads, spells and numbers a member from the
 # ring graph, and ``rules/polycyclics._pah_entry`` serves its entry for any name this table
-# does not list. The rows above (pentacene.. hexahelicene) are the members whose numbering was
+# does not list. The rows above (pentacene .. hexahelicene) are the members whose numbering was
 # entered by hand from OPSIN's labels; ``tests/unit/rules/test_hydrocarbon_series.py`` holds
 # the class to reproduce each of them.
 
@@ -598,7 +598,7 @@ def get_polycyclic_by_smiles(canonical_smiles: str) -> Optional[Dict[str, Any]]:
 
     Example:
         >>> get_polycyclic_by_smiles('c1ccc2ccccc2c1')
-        {'name': 'naphthalene', 'canonical_smiles': 'c1ccc2ccccc2c1',...}
+        {'name': 'naphthalene', 'canonical_smiles': 'c1ccc2ccccc2c1', ...}
     """
     name = _SMILES_TO_NAME.get(canonical_smiles)
     if name is None:
@@ -636,7 +636,7 @@ def match_polycyclic_core(mol) -> Optional[Tuple[str, Dict[int, int]]]:
 
     Example:
         >>> from rdkit import Chem
-        >>> mol = Chem.MolFromSmiles('Cc1ccc2ccccc2c1') # 2-methylnaphthalene
+        >>> mol = Chem.MolFromSmiles('Cc1ccc2ccccc2c1')  # 2-methylnaphthalene
         >>> name, mapping = match_polycyclic_core(mol)
         >>> name
         'naphthalene'
@@ -690,9 +690,9 @@ def get_pah_core_atoms(mol, pah_name: str) -> Optional[Set[int]]:
 
     Example:
         >>> from rdkit import Chem
-        >>> mol = Chem.MolFromSmiles('Cc1ccc2ccccc2c1') # 2-methylnaphthalene
+        >>> mol = Chem.MolFromSmiles('Cc1ccc2ccccc2c1')  # 2-methylnaphthalene
         >>> core = get_pah_core_atoms(mol, 'naphthalene')
-        >>> len(core) # 10 atoms in naphthalene core
+        >>> len(core)  # 10 atoms in naphthalene core
         10
     """
     from rdkit import Chem

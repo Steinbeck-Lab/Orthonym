@@ -1,6 +1,6 @@
 """The free valence of an unsaturated von Baeyer substituent takes its low locant before the 'ene' and 'yne' endings.
 
-``### ****...`` criteria of numbering: (indicated hydrogen, then principal characteristic groups
+``### ...`` criteria of numbering: (indicated hydrogen, then principal characteristic groups
 and free valences) come before (hydro/dehydro prefixes and 'ene' and 'yne' endings).
 (the Blue Book): '2-[bicyclo[6.6.1]pentadeca-8(15)-en-1-yl]ethan-1-ol (PIN)', not '...pentadec-1(15)-en-8-yl...'.
 The cage analyzer numbers the ring system for the parent (the enes low); ``ring_substituents._lowest_locant_cage_numbering``

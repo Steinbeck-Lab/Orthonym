@@ -105,7 +105,7 @@ class TestSubstitutedPahNaming:
     @pytest.mark.parametrize("smi,expected", [
         # angular / branched cata-fused (numbering engine)
         # Polyaphenes: n=4 ortho-fused rings is "tetraphene", the PIN
-        # (the Blue Book;:25762 "2,6-di(tetraphen-1-yl)pyridine (PIN)").
+        # (the Blue Book; "2,6-di(tetraphen-1-yl)pyridine (PIN)").
         ("Cc1ccc2ccc3cc4ccccc4cc3c2c1", "2-methyltetraphene"),
         ("Cc1ccc2c3ccccc3c3ccccc3c2c1", "2-methyltriphenylene"),
         ("Cc1ccc2ccc3c4ccccc4ccc3c2c1", "3-methylchrysene"),

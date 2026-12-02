@@ -1,10 +1,10 @@
 """A compound prefix on a monosubstituted benzene or cycloalkane takes enclosing marks.
 
- (the Blue Book) "Parentheses are used around compound (see and complex
-(see prefixes", and (:7444) nests them {}. (:27802) prints the
-class on monosubstituted rings: '(cyclopentylselanyl)benzene (PIN)' (:27834),
-'[(penta-1,4-dien-3-yl)sulfanyl]cyclobutane (PIN)' (:27836), '(methylsulfanyl)benzene (PIN)'
-(:27848), and on a chain '[(methylsulfanyl)oxy]ethane (PIN)' (:27914).
+(the Blue Book) "Parentheses are used around compound and complex
+prefixes", and () nests them {[( )]}. () prints the
+class on monosubstituted rings: '(cyclopentylselanyl)benzene (PIN)',
+'[(penta-1,4-dien-3-yl)sulfanyl]cyclobutane (PIN)', '(methylsulfanyl)benzene (PIN)'
+, and on a chain '[(methylsulfanyl)oxy]ethane (PIN)'.
 
 The polysubstituted branches already enclosed by the union of needs_brackets,
 is_complex_substituent and an inner enclosing mark (format_substituent_prefix); the
@@ -29,7 +29,7 @@ ENCLOSED = [
 ]
 
 # The same two branches, names that were right before and stay as they are: simple prefixes
-# bare, 'tert-butyl' bare (b)), a fully enclosed or stereo-led prefix enclosed once.
+# bare, 'tert-butyl' bare, a fully enclosed or stereo-led prefix enclosed once.
 UNCHANGED = [
     ("CSC1CCCCC1", "(methylsulfanyl)cyclohexane"),
     ("C=CC(C=C)SC1CCC1", "[(penta-1,4-dien-3-yl)sulfanyl]cyclobutane"),

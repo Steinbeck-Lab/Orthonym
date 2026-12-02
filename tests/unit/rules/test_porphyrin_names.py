@@ -13,7 +13,7 @@ following structural factors (if present), considered successively in the order 
 is reached: (a) hydrogen atoms expressed as "indicated hydrogen" (b) principal groups named as suffix
 (c) substituents named as prefixes and hydro prefixes all considered together in one series in ascending
 numerical order (d) the substituent named as a prefix, which is cited first in a name." The same
-criteria are (b), (c), (f) and (g). Blue Book INTRODUCTION: "Preferred IUPAC names (PINs)
+criteria are (c), (f) and (g). Blue Book INTRODUCTION: "Preferred IUPAC names (PINs)
 are not identified for the compounds in this Chapter".
 """
 import csv
@@ -92,7 +92,7 @@ def test_every_in_scope_row_is_in_scope():
 @pytest.mark.parametrize("row", [r for r in DECLINES if r["code"] == "suffix_group"], ids=lambda r: r["id"])
 def test_no_senior_group_name_is_built(row):
     # a carboxylic acid, phenol, amine, sulfonic acid, aldehyde or nitrile anywhere makes another parent
-    # senior,: the name is another one, e.g. the multiplicative
+    # senior: the name is another one, e.g. the multiplicative
     # 4,4',4'',4'''-(porphyrin-5,10,15,20-tetrayl)tetrabenzoic acid
     assert name_substituted_porphyrin(_molecule(row["smiles"])) is None
 

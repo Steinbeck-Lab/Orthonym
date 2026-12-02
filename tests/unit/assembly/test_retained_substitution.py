@@ -70,7 +70,7 @@ class TestType1Branch:
 
 def _real_principal_group(smiles):
     """The actual ``features.principal_group`` value the controller compares against — driven
-    through the perception layer so a test cannot encode a stale literal ."""
+    through the perception layer so a test cannot encode a stale literal."""
     from orthonym.perception.functional_groups import detect_functional_groups
     from orthonym.rules.seniority import get_principal_group
     mol = Chem.MolFromSmiles(smiles)
@@ -81,7 +81,7 @@ def _real_principal_group(smiles):
 class TestType2aBranch:
     """Type 2a: principal-group-bound swap; refuses on PG mismatch (Pitfall 2).
 
-     + (code review 2026-05-30): these drive ``_type_2a_check`` with the REAL
+    + (code review 2026-05-30): these drive ``_type_2a_check`` with the REAL
     ``get_principal_group`` output (NOT a hand-written literal). The pre-fix seed required
     "primary_alcohol"/"primary_amine", but perception returns "phenol"/"aromatic_amine", so the
     phenol/aniline swaps could NEVER fire — and the old ``test_phenol_swap_with_matching_pg``
@@ -134,7 +134,7 @@ class TestType2cBranch:
     """Type 2c: default-to-Type-3 when no locus override (hydroxylamine).
 
     F- (DD6): anisole was removed from the seed table — it is no longer a PIN
-    (the PIN is methoxybenzene,, so the triviality controller must NOT swap
+    (the PIN is methoxybenzene), so the triviality controller must NOT swap
     methoxybenzene -> anisole. The Type-2c bare/substituted dispatch is now exercised via
     hydroxylamine, the remaining Type-2c entry; ``test_anisole_removed_from_seed`` locks the
     F- policy.
@@ -186,7 +186,7 @@ class TestType3Branch:
 
 class TestFrozenDataclassInvariants:
     """Rewrites never mutate the input; parent-changing rewrite resets fragment_legacy;
-     multiplier is re-derived via the SSOT predicates (NOT statically None)."""
+    multiplier is re-derived via the SSOT predicates (NOT statically None)."""
 
     @pytest.mark.unit
     def test_rewrite_does_not_mutate_input(self):
@@ -227,8 +227,8 @@ class TestFrozenDataclassInvariants:
         ``is_complex_substituent`` at **zero** calls from ``get_multiplier_prefix``.
         Measured, ``1,2-xylene`` is complex=True but **substituted=False**, so ``di`` is
         both what the code produces and what the Blue Book requires — /
-        , with ``:25719``'s ``di(propan-2-yl)`` the analogous unsubstituted case
-        against ``:25811``'s ``1,2-bis(bromomethyl)benzene (PIN)``.
+        with 's ``di(propan-2-yl)`` the analogous unsubstituted case
+        against 's ``1,2-bis(bromomethyl)benzene (PIN)``.
 
         Reachable scope: **0 shipped names.** ``_recompute_multiplicative_prefix`` is
         reached only through ``apply_triviality_controller``, whose callers pass an

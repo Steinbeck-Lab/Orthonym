@@ -1,4 +1,4 @@
-"""a phase unit tests for organometallic perception + Salzer 1999).
+"""a phase unit tests for organometallic perception (+ Salzer 1999).
 
 Mirrors tests/unit/perception/test_ions.py class-per-concern pattern.
 Tests the public API of orthonym.perception.metals + internal notes purity
@@ -38,7 +38,7 @@ class TestIsMetalElement:
         assert is_metal_element('C') is False
 
     def test_hydrogen_excluded(self):
-        """H is excluded per RESEARCH §3.1 line 460 (never metal)."""
+        """H is excluded per RESEARCH line 460 (never metal)."""
         assert is_metal_element('H') is False
 
     def test_lithium_is_metal(self):
@@ -46,7 +46,7 @@ class TestIsMetalElement:
         assert is_metal_element('Li') is True
 
     def test_tin_is_metal(self):
-        """Sn is Group 14; part of allowlist per RESEARCH §3.1."""
+        """Sn is Group 14; part of allowlist per RESEARCH """
         assert is_metal_element('Sn') is True
 
     def test_allowlist_size_ge_60(self):
@@ -76,7 +76,7 @@ class TestIsMetalElement:
 
 # ---------------------------------------------------------------------------
 # Class 2 — TestDetectMetalComplex (≥ 10 tests; one per Tier-1 metallocene
-# + negative cases)
+#  + negative cases)
 # ---------------------------------------------------------------------------
 
 
@@ -200,7 +200,7 @@ class TestComputeHapticity:
     """Test compute_hapticity per LIGAND_ETA_DEFAULTS entry + graph-walk fallback."""
 
     def test_cyclopentadienyl_hapticity_5(self):
-        """Cp(-1) ligand → η⁵ per AUDIT § 2 + LIGAND_ETA_DEFAULTS."""
+        """Cp(-1) ligand → η⁵ per AUDIT + LIGAND_ETA_DEFAULTS."""
         mol = Chem.MolFromSmiles('[Fe+2].c1cc[cH-]c1.c1cc[cH-]c1')
         # Find Cp ring atoms (5 aromatic carbons)
         cp_atoms = tuple(
@@ -256,9 +256,9 @@ class TestComputeHapticity:
 
 @pytest.mark.unit
 class TestEnumerateMetalLigandGroups:
-    """Test enumerate_metal_ligand_groups partitioning (Plan-02 stub: returns ).
+    """Test enumerate_metal_ligand_groups partitioning (Plan-02 stub: returns ()).
 
-    Per Plan-03 SUMMARY, enumerate_metal_ligand_groups is still a stub returning .
+    Per Plan-03 SUMMARY, enumerate_metal_ligand_groups is still a stub returning ().
     The actual ligand-group enumeration happens inside detect_metal_complex.
     These tests verify the stub contract; a phase+ may flesh out the helper.
     """
@@ -276,7 +276,7 @@ class TestEnumerateMetalLigandGroups:
         assert groups == ()
 
     def test_stub_returns_tuple_type(self):
-        """Stub returns Tuple[LigandGroup,...] type (immutable)."""
+        """Stub returns Tuple[LigandGroup, ...] type (immutable)."""
         mol = Chem.MolFromSmiles('[Li][CH3]')
         groups = enumerate_metal_ligand_groups(mol)
         assert isinstance(groups, tuple)
@@ -325,7 +325,7 @@ class TestPurityInvariants:
             hapticity_n=2,
         )
         with pytest.raises(Exception):
-            lg.hapticity_n = 5  # type: ignore[misc] # frozen → cannot mutate
+            lg.hapticity_n = 5  # type: ignore[misc]  # frozen → cannot mutate
 
     def test_dataclasses_are_frozen_metal_complex(self):
         """MetalComplex is a frozen dataclass per."""
@@ -336,7 +336,7 @@ class TestPurityInvariants:
             is_multimetal=False,
         )
         with pytest.raises(Exception):
-            mc.is_multimetal = True  # type: ignore[misc] # frozen
+            mc.is_multimetal = True  # type: ignore[misc]  # frozen
 
     def test_metal_element_symbols_is_frozenset(self):
         """METAL_ELEMENT_SYMBOLS is a frozenset (immutable)."""

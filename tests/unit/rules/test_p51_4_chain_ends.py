@@ -1,9 +1,9 @@
 """The chain of a skeletal replacement ('a') name ends in carbon, and an O, N or S that ends the longest path is a substituent.
 
- (the Blue Book, section "Skeletal replacement ('a') nomenclature in acyclic chains"):
+(the Blue Book, section "Skeletal replacement ('a') nomenclature in acyclic chains"):
 "The chain must be terminated by C or one of the following heteroatoms: P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-In, or Tl." (:23348): the 'a' name is used "when four or more heterounits are present in a unbranched
-chain containing at least one carbon atom". (:18917): the parent with the senior atom (O above C) is the
+In, or Tl.": the 'a' name is used "when four or more heterounits are present in a unbranched
+chain containing at least one carbon atom".: the parent with the senior atom (O above C) is the
 senior one "whether cyclic or acyclic", so the chain of oxa units is the parent and the ring a prefix. A chain whose
 longest path ends on an ether oxygen bonded to a ring was named from that oxygen
 ('1-cyclohexyl-1,4,7,10,13-pentaoxatetradecane'), a chain terminated by O.
@@ -16,7 +16,7 @@ from tests.support.rt_assert import assert_full_rt, name_best_effort
 
 pytestmark = pytest.mark.opsin_gate
 
-# (SMILES, the PIN): the oxygens in the chain that ends in carbon at both ends, 3 and 6 and 9 and 12...
+# (SMILES, the PIN): the oxygens in the chain that ends in carbon at both ends, 3 and 6 and 9 and 12 ...
 ROWS = [
     ("ICCOCCOCCOCCOCCOC1CCCCC1", "1-(cyclohexyloxy)-14-iodo-3,6,9,12-tetraoxatetradecane"),
     ("ICCOCCOCCOCCOCCOCCOC1CCCCC1", "1-(cyclohexyloxy)-17-iodo-3,6,9,12,15-pentaoxaheptadecane"),
@@ -35,7 +35,7 @@ def test_the_chain_ends_in_carbon_and_the_ring_oxygen_is_a_prefix(smiles, expect
 
 
 def test_three_oxygens_inside_the_chain_stay_a_substitutive_name():
-    """Only three heterounits are inside the chain that ends in carbon needs four)."""
+    """Only three heterounits are inside the chain that ends in carbon (needs four)."""
     smiles = "ICCOCCOCCOCCOC1CCCCC1"
     row = Orthonym(style="pin").name_tiered(smiles)
     assert row["name"] == "(2-{2-[2-(2-iodoethoxy)ethoxy]ethoxy}ethoxy)cyclohexane", row

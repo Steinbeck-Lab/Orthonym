@@ -4,7 +4,7 @@ Root cause (trace-confirmed at HEAD on all 3 witnesses, a project rule):
 for each witness the primary producer builds a NON-failure but RT-INVALID name;
 ``_final_opsin_validity_gate`` -> ``_self_consistency_decision`` voids it to the
 descriptive fallback; the late ``_try_general_engine_recovery`` (namer.py:3278) is
-then reached, but INSIDE ``name`` the general engine's substituent recursion runs
+then reached, but INSIDE ``name()`` the general engine's substituent recursion runs
 with the best-effort contextvars set + an elevated session-depth floor, so it emits
 the SAME RT-failing name (not the systematic replacement-nomenclature name) and
 declines at ``namer.py:4061``. The RT-verifying systematic candidate that
@@ -49,11 +49,11 @@ WITNESSES = [
     # g6 C24, which names this witness before the CQ5 fall-through
     # ('2-(2,2-diiodo-1-methyl-1-aza-2-silaethyl)propane' before). Both are
     # skeletal-replacement names (the Blue Book; a chain may end on
-    # Si,:6428), neither a PIN needs four heteroatoms); OPSIN 2.9.0:
+    # Si), neither a PIN (needs four heteroatoms); OPSIN 2.9.0:
     # both full-key and canonical-SMILES exact.
     # Roadmap N5c (name-quality lane L2): an 'a' chain that ends on N is not a book
-    # form, the Blue Book); the nitrogen roots '(R)amino' with its
-    # substituents,:7272). Was '2-(1,1-diiodo-1-silamethan-1-yl)-3-
+    # form (the Blue Book); the nitrogen roots '(R)amino' with its
+    # substituents. Was '2-(1,1-diiodo-1-silamethan-1-yl)-3-
     # methyl-2-azabutane'.
     ("CC(C)N(C)[SiH](I)I",
      "2-[(diiodosilyl)(methyl)amino]propane"),
@@ -94,7 +94,7 @@ def _rt_inchikey_match(name, smiles):
     return key_or_none(osmi) == key_or_none(smiles)
 
 
-# None => the default pytest id. Entry 0's id is the pre-N5c expected name's id.
+# None => the default pytest id.  Entry 0's id is the pre-N5c expected name's id.
 _WITNESS_IDS = [
     "C=C(O)N(C)[C@H](CCC)C(C)O/C=C/CF-1-[(2R,5E)-7-fluoro-1,3-dimethyl-2-propyl-"
     "4-oxa-1-azahept-5-en-1-yl]eth-1-en-1-ol",
@@ -118,11 +118,11 @@ def test_witness_converts_and_roundtrips(smiles, expected):
 
 # Leads program L3 (43e, change-asserted-value): the azo witness is no longer a PIN abstention.
 # 'Unsymmetrical monoazo compounds are named in two ways' (the Blue Book),
-#:38791: "Monoazo compounds with the general structure R-N=N-R' in which R is substituted by a
+#: "Monoazo compounds with the general structure R-N=N-R' in which R is substituted by a
 # principal characteristic group are named on the basis of the parent hydride, RH, substituted by
 # an organyl diazenyl group, R'-N=N-"; here R is the indole carrying the hydroxy group, R' the
 # 3-(trifluoromethyl)phenyl group. The prefixes are alphanumerical: 'fluoro', 'thietan-3-yl',
-# '[3-(trifluoromethyl)phenyl]diazenyl', 'th' before 'tr'). The PIN tier builds it from
+# '[3-(trifluoromethyl)phenyl]diazenyl' ('th' before 'tr'). The PIN tier builds it from
 # the organyl diazenyl prefix and the OPSIN round trip of the test below reads it back to the
 # input's full InChIKey; on the code before the change the PIN tier abstains (the test fails).
 PIN_NAMES_GAINED = {
@@ -155,7 +155,7 @@ def test_pin_gold_byte_identical(smiles, expected):
 
 
 def test_dispiro_now_converts_after_taskF_descriptor_fix():
-    """Task F fixed the ``rules/spiro.py`` root cause shorter-arc-
+    """Task F fixed the ``rules/spiro.py`` root cause (shorter-arc-
     first numbering), so this molecule -- formerly this file's "stays
     abstained" negative witness -- now emits a real, OPSIN-RT-verified name at
     BOTH best-effort and PIN tiers (a genuine PIN improvement: it previously

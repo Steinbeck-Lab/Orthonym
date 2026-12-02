@@ -1,9 +1,9 @@
 """Halides of the mononuclear oxoacids of sulfur, selenium and tellurium (``rules.chalcogen_acid_halides``).
 
- "Acid halides and pseudohalides" (the Blue Book): the name is the acid name with the class
-name(s) of the halides, "Exceptionally... halides... with identical atoms or groups and derived from phosphoric
+"Acid halides and pseudohalides" (the Blue Book): the name is the acid name with the class
+name(s) of the halides, "Exceptionally ... halides ... with identical atoms or groups and derived from phosphoric
 acid, sulfuric acid, selenic acid and telluric acid are named by adding the class name(s) to the acyl group name
-'phosphoryl', 'sulfuryl',... 'selenonyl' and 'telluronyl'". A compound without carbon gets no PIN.
+'phosphoryl', 'sulfuryl', ... 'selenonyl' and 'telluronyl'". A compound without carbon gets no PIN.
 """
 import pytest
 

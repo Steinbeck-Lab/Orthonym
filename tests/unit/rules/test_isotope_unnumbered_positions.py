@@ -1,9 +1,9 @@
-""": a nuclide on a position a retained name does not number takes the systematic name.
+"""a nuclide on a position a retained name does not number takes the systematic name.
 
- 'Location of nuclides on positions not normally denoted by locants' (the Blue Book),
-: "When the nuclide is located at a position in a retained name that is not numbered a systematic
+'Location of nuclides on positions not normally denoted by locants' (the Blue Book),
+"When the nuclide is located at a position in a retained name that is not numbered a systematic
 name that identifies separately the relevant atom is used for the IUPAC preferred name." Its examples
-(:44253-:44259): 'benzene(13C)carbonitrile (PIN)', 'benzene(13C)carboxylic acid (PIN)'.
+: 'benzene(13C)carbonitrile (PIN)', 'benzene(13C)carboxylic acid (PIN)'.
 
 The decorator of ``rules.isotopes`` names the isotope-stripped molecule with the retained names first. When
 no descriptor placement reads back on that skeleton it names the molecule again inside
@@ -16,17 +16,17 @@ get_ring_acid_name``), and 'valinate', 'leucinate' and 'isoleucinate' number one
 declined, so no name that ships without the scope changes.
 
 The retained prefix 'benzyl' numbers no position of its methylene either ('[phenyl(13C)methyl]hydrazine (PIN)',
-:44259): the producers of the prefix (``assembly.book_prefixes.retained_group_prefix``, ``assembly.
+): the producers of the prefix (``assembly.book_prefixes.retained_group_prefix``, ``assembly.
 substituent_naming._check_retained_substituent`` and ``_name_aryl_methyl_ether``, ``rules.ring_substituents``,
 ``rules.esters``) spell 'phenylmethyl' ('phenylmethoxy') inside the scope where a label sits on the methylene, so
 the assembler sorts, multiplies and encloses it like any other prefix; a benzyl group none of whose methylene
 is labelled keeps 'benzyl'.
 
 The other cases here are the small gaps found on the way: the letter locant ``O`` of a hydroxyl on boron or
-phosphorus,:44282), the nitrogens of a geminal diamine cited ``N`` and ``N'``,
-:7739), the slot before the heteroatom locants of a Hantzsch-Widman substituent ring,:43718: "when
+phosphorus, the nitrogens of a geminal diamine cited ``N`` and ``N'`` (
+), the slot before the heteroatom locants of a Hantzsch-Widman substituent ring (: "when
 the name, or a part of a name, includes a preceding locant, a hyphen is inserted"), and one nuclide cited
-without locants beside another cited with them in one descriptor ('(2-13C,15N)acetamido',,:44190).
+without locants beside another cited with them in one descriptor ('(2-13C,15N)acetamido').
 """
 import pytest
 from rdkit import Chem
@@ -68,13 +68,13 @@ def _assert_pin_row(smiles, expected):
 ])
 def test_a_label_on_the_formyl_of_a_substituted_benzaldehyde(smiles, expected):
     """'benzaldehyde' numbers neither the carbon, the oxygen nor the hydrogen of its formyl: the systematic
-    'benzene-1-carbaldehyde' does, and the locant 1 is cited beside the other substituents,
+    'benzene-1-carbaldehyde' does, and the locant 1 is cited beside the other substituents (
     the Blue Book: deny by default)."""
     _assert_row(smiles, expected)
 
 
 def test_the_default_tier_emits_the_systematic_name_of_a_labelled_formyl_as_the_pin():
-    """ makes the systematic name the PIN ('benzene(13C)carbonitrile (PIN)'); the default tier spells
+    """makes the systematic name the PIN ('benzene(13C)carbonitrile (PIN)'); the default tier spells
     the count of one as the book does."""
     _assert_pin_row("[2H]C(=O)C1=CC=C(C=C1)SC", "4-(methylsulfanyl)benzene-1-(2H)carbaldehyde")
     _assert_pin_row("[2H]C(=O)C1=CC=CC=C1", "benzene(2H)carbaldehyde")
@@ -124,7 +124,7 @@ def test_the_carboxyl_of_a_benzoate_ester_labelled_with_its_ring():
 def test_both_methyls_of_a_valinate_labelled(smiles, expected):
     """The retained 'valinate' numbers one methyl of the isopropyl (C-4); the other is a substituent of the
     chain, and a label on both has no place in 'cyclohexyl (2-2H)L-valinate'. The stereodescriptor stands at
-    the front of the acid word,:44643)."""
+    the front of the acid word."""
     _assert_row(smiles, expected)
 
 
@@ -153,7 +153,7 @@ def test_the_atoms_a_retained_amino_acid_name_does_not_number(smiles, expected):
     ("CP(=O)(O)O[2H]", "methyl(O-2H)phosphonic acid"),
 ])
 def test_the_hydroxyl_hydrogen_of_a_boronic_or_phosphonic_acid(smiles, expected):
-    """ (the Blue Book): an italic capital letter is the locant of an atom the numbers do not
+    """(the Blue Book): an italic capital letter is the locant of an atom the numbers do not
     reach, '(O-2H, 18O)acetic acid'; OPSIN reads it on the hydroxyl of boron and of phosphorus."""
     _assert_row(smiles, expected, tier="pin_verified")
 
@@ -161,7 +161,7 @@ def test_the_hydroxyl_hydrogen_of_a_boronic_or_phosphonic_acid(smiles, expected)
 # --- the nitrogens of a geminal diamine (rules/isotopes.py) -------------------------------------------------
 
 def test_the_nitrogens_of_methanediamine_are_cited_n_and_n_prime():
-    """ under ' PRIMES' (the Blue Book, sentence:7739): the numbers of the parent differentiate
+    """under 'PRIMES' (the Blue Book, sentence): the numbers of the parent differentiate
     the nitrogen atoms of di- and polyamines, "except for geminal amines, imines, and amides", whose nitrogens
     are told apart by primes, N and N'."""
     _assert_row("[2H]NCNC", "N-methyl(N'-2H1)methanediamine", tier="pin_verified")
@@ -177,7 +177,7 @@ def test_a_label_on_a_dioxolanyl_prefix_takes_the_slot_before_its_locants():
 # --- one nuclide cited with locants beside another cited without (rules/isotope_scopes.py) ---------------
 
 def test_two_nuclides_of_one_slot_one_with_locants_and_one_without():
-    """'(2-13C,15N)acetamido': the one nitrogen of the unit needs no locant, the Blue Book:
+    """'(2-13C,15N)acetamido': the one nitrogen of the unit needs no locant (the Blue Book:
     "Locants are omitted when there is only one atom of a given element"), the carbon does."""
     smiles = "CN(C)CC1CCCN1[13CH2]C(=O)[15NH][13CH2][13CH2][13C](=O)[15NH][13CH2][13CH2][13C](=O)O"
     original = Chem.MolFromSmiles(smiles)
@@ -197,7 +197,7 @@ def test_two_nuclides_of_one_slot_one_with_locants_and_one_without():
     ("[2H]C([2H])(OC(=O)C)c1ccccc1", "phenyl(2H2)methyl acetate"),
     # the ring and the methylene of one benzyl group, labelled apart
     ("[2H]C1=C(C(=C(C=C1)C([2H])([2H])OC(=O)C2=CC=CC=C2)[2H])[2H]", "(2,3,4-2H3)phenyl(2H2)methyl benzoate"),
-    # the Blue Book's own example (:44259), and its benzyloxy counterpart
+    # the Blue Book's own example, and its benzyloxy counterpart
     ("[13CH2](c1ccccc1)NN", "[phenyl(13C)methyl]hydrazine"),
     ("[2H]C([2H])(c1ccccc1)OCC(=O)O", "[phenyl(2H2)methoxy]acetic acid"),
     # the substituent of a nitrogen, with and without the stereocentre the label induces; the prefixes are cited in
@@ -207,8 +207,8 @@ def test_two_nuclides_of_one_slot_one_with_locants_and_one_without():
      "(1R)-2,2,2-trifluoro-1-methoxy-1-phenyl-N-[(1R)-phenyl(2H1)methyl]ethan-1-amine"),
 ])
 def test_the_methylene_of_a_benzyl_group_takes_phenylmethyl_where_it_is_labelled(smiles, expected):
-    """ (the Blue Book): the retained 'benzyl' numbers no position of its methylene, so a label there
-    takes the systematic prefix ('[phenyl(13C)methyl]hydrazine (PIN)',:44259). Both tiers name it as the PIN."""
+    """(the Blue Book): the retained 'benzyl' numbers no position of its methylene, so a label there
+    takes the systematic prefix ('[phenyl(13C)methyl]hydrazine (PIN)'). Both tiers name it as the PIN."""
     _assert_pin_row(smiles, expected)
     _assert_row(smiles, expected, tier="pin_verified")
 
@@ -274,17 +274,17 @@ def test_the_methylene_of_a_benzyl_group_labelled_beside_other_labels(smiles, mu
      "ethyl (2E,3Z)-4-phenyl-2-[phenyl(13C)methylidene](4-13C)but-3-enoate"),
 ])
 def test_a_one_carbon_methylidene_unit_cites_no_locant(smiles, expected):
-    """ (the Blue Book): "locants are omitted if no locants are necessary in unmodified names"; the
-    methine of a benzylidene is the whole unit of its marks,:44210: "all locants must be cited for the parent
-    structure or that structural unit" that needs them), as in '[phenyl(13C)methyl]hydrazine (PIN)' (:44259) and
-    '(1-14C)pentan(3H)oic acid (PIN)' (:43812)."""
+    """(the Blue Book): "locants are omitted if no locants are necessary in unmodified names"; the
+    methine of a benzylidene is the whole unit of its marks (: "all locants must be cited for the parent
+    structure or that structural unit" that needs them), as in '[phenyl(13C)methyl]hydrazine (PIN)' and
+    '(1-14C)pentan(3H)oic acid (PIN)'."""
     _assert_pin_row(smiles, expected)
 
 
 # --- the lowest locants of the modified atoms (rules/isotope_scopes.py) -----------------------------------------
 
 def test_the_composer_cites_the_lowest_locants_whatever_the_spelling_of_the_input():
-    """ NUMBERING criterion (i) (the Blue Book): "the starting point and the direction of numbering of
+    """NUMBERING criterion (i) (the Blue Book): "the starting point and the direction of numbering of
     the analogous isotopically substituted compound are chosen so as to give lowest locants to the modified atoms or
     groups considered together as a set in increasing numerical order". A phenyl ring is read onto the input in two
     ways; the name cites the lower set, and the same name whatever order the atoms of the input are written in."""
@@ -302,23 +302,23 @@ def test_the_composer_cites_the_lowest_locants_whatever_the_spelling_of_the_inpu
     # the two equivalent ends of a ring: {3,3,5} and not {3,5,5}, and the configuration is cited at the atom that has it.
     # change-asserted-value (lane/l17 fix a performance pass; it already failed at c302d83df4, from an earlier item of the lane): the name was
     # '1-[(6S)-4-oxo(2,2,6-2H3)cyclohexyl]-4-propylcyclohexane', which cites the ketone as the prefix 'oxo' of a hydrocarbon
-    # parent. (the Blue Book) ranks "16 Ketones" (:18189) above the hydrocarbons, so the ring that bears the
-    # C=O is the parent and the group its suffix,:18875); the ring numbered from the carbonyl, and the
-    # lowest set of the modified atoms (i),:3336) is {3,3,5}, the configuration at the CHD atom 5. Independent check: a
+    # parent. (the Blue Book) ranks "16 Ketones" above the hydrocarbons, so the ring that bears the
+    # C=O is the parent and the group its suffix; the ring numbered from the carbonyl, and the
+    # lowest set of the modified atoms is {3,3,5}, the configuration at the CHD atom 5. Independent check: a
     # fresh OPSIN call reads the name to the input's full InChIKey (``name_is_rt_exact`` in ``_assert_row``). Mutation: with the
     # ketone not the principal group the old name returns and this row fails.
     ("[H][C@@]1(CC(=O)CC(C1C2CCC(CC2)CCC)([2H])[2H])[2H]",
      "(5S)-4-(4-propylcyclohexyl)(3,3,5-2H3)cyclohexan-1-one"),
 ])
 def test_the_lowest_set_of_locants_is_cited_for_a_symmetric_skeleton(smiles, expected):
-    """ NUMBERING (i) (the Blue Book): "lowest locants to the modified atoms or groups considered
+    """NUMBERING (i) (the Blue Book): "lowest locants to the modified atoms or groups considered
     together as a set in increasing numerical order"."""
     _assert_row(smiles, expected)
 
 
 def test_a_unit_cited_without_locants_is_not_a_lower_numbering():
     """Three pivalates of one sugar carry one deuterium each on a methyl: the descriptor cites the position, '(3-2H1)'
-    , the Blue Book, locants are omitted only "if no locants are necessary in unmodified names", and
+    (the Blue Book, locants are omitted only "if no locants are necessary in unmodified names", and
     '2,2-dimethylpropanoyl' needs them); a reading of the skeleton whose unit holds every position of its nuclide is
     another spelling, not another numbering, and does not replace it."""
     smiles = ("[2H]CC(C)(C)C(=O)OC[C@@H]1[C@H]([C@@H]([C@H](C(O1)N)OC(=O)C(C)(C)C[2H])OC(=O)C(C)(C)C[2H])"
@@ -335,7 +335,7 @@ def test_a_unit_cited_without_locants_is_not_a_lower_numbering():
     ("[2H]OC(=O)c1ccc(P(=O)(O)O)cc1", "4-phosphono(O-2H)benzoic acid"),
 ])
 def test_the_hydroxyls_of_a_prefix_do_not_number_the_letter_locant(smiles, expected):
-    """ (the Blue Book) writes '(O-2H, 18O)acetic acid': one letter, not 'O1'. The hydroxyls of the
+    """(the Blue Book) writes '(O-2H, 18O)acetic acid': one letter, not 'O1'. The hydroxyls of the
     'borono' and 'phosphono' of a prefix are not oxygens of the parent, so they do not make the bare letter
     ambiguous: both names are what the engine shipped before the letter was offered on boron and phosphorus."""
     _assert_pin_row(smiles, expected)

@@ -37,8 +37,8 @@ def _run(monkeypatch, depth=_DEPTH):
         pv.record_non_pin_fragment("frag-%d" % level)
         if level < depth:
             nxt = list(range(level + 1, depth + 2))
-            sn.name_substituent_fragment(mol_, nxt, level + 1, [])      # named for the sort key...
-            sn.name_substituent_fragment(mol_, nxt, level + 1, [])      #... and again for the assembly
+            sn.name_substituent_fragment(mol_, nxt, level + 1, [])      # named for the sort key ...
+            sn.name_substituent_fragment(mol_, nxt, level + 1, [])      # ... and again for the assembly
         pv.record_non_pin_fragment("frag-%d" % level)                   # a repeat inside one call
         return "name-%d" % level
     monkeypatch.setattr(sn, "_name_substituent_fragment_uncached", fake)

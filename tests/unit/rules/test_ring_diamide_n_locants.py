@@ -1,11 +1,11 @@
 """Ring dicarboxamides cite each N-substituent with the N-locant of its own nitrogen.
 
- 'N-Substitution', (the Blue Book): "In di- and polyamides, except for geminal
+'N-Substitution', (the Blue Book): "In di- and polyamides, except for geminal
 diamides, N locants with superscripted arabic numbers, which are the locants of the parent structure, are used to
 differentiate the nitrogen atoms"; 'N1-methylbutanediamide (PIN)', 'N3-ethyl-N1-methylnaphthalene-1,3-disulfonamide
 (PIN)'. The heterocycle producer wrote a bare 'N-' ('N-methylpyridine-2,4-dicarboxamide', pin_verified), which does
 not say which nitrogen carries the group; with one primary and one N-substituted amide the ring was also numbered
-without the second amide (c),:3256: every suffix group takes the lowest locants first).
+without the second amide (: every suffix group takes the lowest locants first).
 """
 import pytest
 
@@ -48,7 +48,7 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
     ("Cn1cc(C(=O)NC)c2cc(C(=O)NC)ccc21", "N3,N5,1-trimethyl-1H-indole-3,5-dicarboxamide"),
     ("CNC(=O)c1ccc2oc3ccc(C(N)=O)cc3c2c1", "N2-methyldibenzo[b,d]furan-2,8-dicarboxamide"),
     ("CN(C)C(=O)c1cnc2ccc(C(=O)N(C)C)cc2c1", "N3,N3,N6,N6-tetramethylquinoline-3,6-dicarboxamide"),
-    # (f) before the N-locants: 'N4,2-dimethylpentane-2,4-diamine (PIN)' (the Blue Book)
+    # before the N-locants: 'N4,2-dimethylpentane-2,4-diamine (PIN)' (the Blue Book)
     ("CNC(=O)c1cc(C(N)=O)ccc1Cl", "4-chloro-N3-methylbenzene-1,3-dicarboxamide"),
     ("CNS(=O)(=O)c1cc(S(N)(=O)=O)ccc1Cl", "4-chloro-N3-methylbenzene-1,3-disulfonamide"),
     ("CNc1cc(N)ccc1Cl", "4-chloro-N3-methylbenzene-1,3-diamine"),
@@ -66,7 +66,7 @@ def test_ring_diamide_n_locants(smiles, name):
     ("CN(C)C(=O)c1ccccc1", "N,N-dimethylbenzamide"),
     ("CNC(=O)c1ccc2ccccc2c1", "N-methylnaphthalene-2-carboxamide"),
     ("NC(=O)c1ccc2cc(C(N)=O)ccc2c1", "naphthalene-2,6-dicarboxamide"),
-    # an acylamino N or a lactam on the ring is a prefix, not a second suffix group (c) vs (f),:3256)
+    # an acylamino N or a lactam on the ring is a prefix, not a second suffix group (vs (f))
     ("CC(=O)Nc1cc(C(N)=O)cs1", "5-acetamidothiophene-3-carboxamide"),
     ("O=C(Nc1cc(C(N)=O)cs1)c1ccccc1", "5-benzamidothiophene-3-carboxamide"),
     ("NC(=O)C1CNC(=O)C1", "5-oxopyrrolidine-3-carboxamide"),

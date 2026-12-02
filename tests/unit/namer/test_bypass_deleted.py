@@ -16,7 +16,7 @@ import pytest
 def test_bypass_function_is_deleted():
     """: importing the deleted bypass must raise ImportError.
 
-    Per a phase internal notes, ``_should_bypass_fused_guard`` is removed
+    Per a phase internal notes``_should_bypass_fused_guard`` is removed
     entirely (no feature-flagged code path).
     """
     with pytest.raises(ImportError):

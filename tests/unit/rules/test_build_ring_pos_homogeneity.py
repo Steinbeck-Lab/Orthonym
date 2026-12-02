@@ -1,7 +1,7 @@
 """
 Tests for _build_ring_pos tuple-locant acceptance and homogeneity coercion.
 
-a phase Plan 01 Task 2 (, evidence).
+a phase Plan 01 Task 2 (evidence).
 
 These tests cover:
 - Pure-int back-compat (fallback to sorted atom indices when no ring_info)
@@ -9,19 +9,19 @@ These tests cover:
 - Mixed int + (int, str) tuple iupac_locants → homogeneity coercion at return
 - Pure-tuple iupac_locants pass-through
 - Partial coverage falls back to sorted-int (back-compat)
-- Regression test for parent_selection.py:416 min hazard
+- Regression test for parent_selection.py:416 min() hazard
   (RESEARCH Risk 3): mixed int + tuple in the returned dict would cause
   min(ring_pos[a], ring_pos[b]) to raise TypeError. After a phase coercion,
-  the dict is homogeneous and min is safe.
+  the dict is homogeneous and min() is safe.
 - Non-int/tuple locant values (e.g. legacy string) are filtered out and
   partial coverage triggers sorted fallback.
 
 IUPAC source: https://iupac.qmul.ac.uk/BlueBook/P4.html +
-              https://iupac.qmul.ac.uk/BlueBook/P1.html,
+              https://iupac.qmul.ac.uk/BlueBook/P1.html
 
 Project source: a phase internal notes (tuple encoding);
                 a phase internal notes, (back-compat preservation);
-                a phase RESEARCH Risk 3 (min hazard at:416).
+                a phase RESEARCH Risk 3 (min() hazard at).
 """
 
 from orthonym.rules.parent_selection import _build_ring_pos
@@ -68,7 +68,7 @@ def test_mixed_int_and_tuple_coerces_all_to_tuple():
     Output: {0:(1,''), 1:(2,''), 2:(3,''), 3:(4,'a')}
 
     This is the core a phase behavior — homogeneity invariant
-    enforced at function return so downstream min/sort is safe.
+    enforced at function return so downstream min()/sort() is safe.
 
     Source: a phase internal notes (tuple encoding).
     Source: https://iupac.qmul.ac.uk/BlueBook/P1.html
@@ -128,17 +128,17 @@ def test_non_int_non_tuple_values_filtered_triggering_fallback():
 
 
 # ----------------------------------------------------------------------------
-# Regression guard for parent_selection.py:416 min hazard
+# Regression guard for parent_selection.py:416 min() hazard
 # ----------------------------------------------------------------------------
 
 
 def test_min_safe_after_coercion():
-    """Regression guard for parent_selection.py:416 min hazard.
+    """Regression guard for parent_selection.py:416 min() hazard.
 
     _compare_multiple_bond_locants does min(ring_pos[a], ring_pos[b]).
     Mixed int + tuple would raise TypeError on Python 3. After a phase
     homogeneity coercion inside _build_ring_pos, every value is the
-    same type, so min is safe.
+    same type, so min() is safe.
 
     This is the acceptance evidence — the hazard that made a phase
     a correctness prerequisite rather than an optional polish.
@@ -153,7 +153,7 @@ def test_min_safe_after_coercion():
     )
     # Every value must be a tuple (coercion applied).
     assert all(isinstance(v, tuple) for v in ring_pos.values())
-    # min over any pair must not raise TypeError.
+    # min() over any pair must not raise TypeError.
     result = min(ring_pos[0], ring_pos[3])
     assert result == (1, '')
     # Also: min across all values

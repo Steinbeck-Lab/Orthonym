@@ -3,12 +3,12 @@
 name is the spelling gold, the book's own non-PIN spellings are negative controls, and the
 numbering is OPSIN's reading of the produced name.
 
- (the Blue Book) parent and attached components, (:11907) heteroatom locants of
-a component in square brackets, (:11911) the side letters and attached locants, (:11917) no
-space or hyphen around the brackets; (:11982) '1,2-oxazole', '1,3-thiazole', never
-'isoxazole', 'thiazole'; (:12137-:12418) the parent component; (:11815)
-benzo names with locants; (:13437-:13463) the benzo-name unit; (:13970)
-locants omitted for 'benzo' and monocyclic hydrocarbon prefixes; (:23710)."""
+(the Blue Book) parent and attached components, heteroatom locants of
+a component in square brackets, the side letters and attached locants, no
+space or hyphen around the brackets; '1,2-oxazole', '1,3-thiazole', never
+'isoxazole', 'thiazole'; the parent component
+benzo names with locants; the benzo-name unit
+locants omitted for 'benzo' and monocyclic hydrocarbon prefixes;."""
 import re
 
 import pytest
@@ -27,82 +27,82 @@ def _skeleton(smiles):
 #: PIN-marked name (the S2c-1 rules study, section 3), on OPSIN 2.9.0's structure of the name;
 #: the comment is one the Blue Book line that prints it
 BOOK_FUSION_NAMES = [
-    ('c1cc2cc[se]c2[se]1', 'selenopheno[2,3-b]selenophene'),  #:7549
-    ('C1=CC2=C(CO1)OCO2', '[1,3]dioxolo[4,5-c]pyran'),  #:10172
-    ('c1ccc2cc3cnccc3cc2c1', 'benzo[g]isoquinoline'),  #:10301
-    ('c1ccc2c(c1)ccc1ccncc12', 'benzo[h]isoquinoline'),  #:10301
-    ('c1cc2ccsc2o1', 'thieno[2,3-b]furan'),  #:10310
-    ('c1cc2sccc2o1', 'thieno[3,2-b]furan'),  #:10310
-    ('c1coc2cccc-2c1', 'cyclopenta[b]pyran'),  #:10713
-    ('c1occ2c1OCS2', 'furo[3,4-d][1,3]oxathiole'),  #:10816
-    ('C1=Cc2c(ccc3cc4ccccc4nc23)OC1', 'pyrano[2,3-c]acridine'),  #:10818
-    ('c1cc2c[se]cc2[se]1', 'selenopheno[3,4-b]selenophene'),  #:11932
-    ('c1cc2[se]ccc2[se]1', 'selenopheno[3,2-b]selenophene'),  #:11936
-    ('c1cc2ccc3ncccc3cc-2c1', 'azuleno[6,5-b]pyridine'),  #:12143
-    ('C1=C2CNC=C2Oc2ccccc21', '[1]benzopyrano[2,3-c]pyrrole'),  #:12157
-    ('C1=CSc2cocc2SC1', '[1,4]dithiepino[2,3-c]furan'),  #:12161
-    ('c1ccc2c(c1)[nH]c1cc3nccnc3cc12', 'pyrazino[2,3-b]carbazole'),  #:12232
-    ('C1=COC2C=COC2=C1', 'furo[3,2-b]pyran'),  #:12246
-    ('C1=NOCc2cccnc21', 'pyrido[2,3-d][1,2]oxazine'),  #:12269
-    ('c1cc2c(o1)OCO2', 'furo[2,3-d][1,3]dioxole'),  #:12278
-    ('c1poc2c1OCO2', '[1,3]dioxolo[4,5-d][1,2]oxaphosphole'),  #:12296
-    ('c1nc2[se]cnc2s1', '[1,3]selenazolo[5,4-d][1,3]thiazole'),  #:12311
-    ('c1csc2[se]ccoc=2o1', '[1,4]oxaselenino[2,3-b][1,4]oxathiine'),  #:12315
-    ('c1ccc2nc3cc4cnc5ccccc5c4cc3cc2c1', 'quinolino[4,3-b]acridine'),  #:12386
-    ('c1cnc2cnncc2n1', 'pyrazino[2,3-d]pyridazine'),  #:12403
-    ('[nH]1oc2os[nH]c=2s1', '[1,3,2]oxathiazolo[4,5-d][1,2,3]oxathiazole'),  #:12416
-    ('c1cc2c([nH]1)OCS2', '[1,3]oxathiolo[5,4-b]pyrrole'),  #:12556
-    ('c1nc2sccc2[nH]1', 'thieno[2,3-d]imidazole'),  #:12576
-    ('c1cnn2ccnc2n1', 'imidazo[1,2-b][1,2,4]triazine'),  #:12590
-    ('c1cc2cc3csnc3cc2s1', 'thieno[3,2-f][2,1]benzothiazole'),  #:13443
-    ('c1cnc2cc3cc4cnoc4cc3cc2c1', '[1,2]benzoxazolo[6,5-g]quinoline'),  #:13449
-    ('C1=Nc2cc3ncccc3cc2SC1', '[1,4]thiazino[2,3-g]quinoline'),  #:13459
-    ('c1ccc2cc3ncccc3cc2c1', 'benzo[g]quinoline'),  #:13978
-    ('C1=C2N=NN=C2Cc2ccccc21', 'naphtho[2,3-d][1,2,3]triazole'),  #:13980
-    ('C1=Cc2cocc2OC1', 'furo[3,4-b]pyran'),  #:14207
-    ('C1=Cc2ccoc2CO1', 'furo[2,3-c]pyran'),  #:14211
-    ('C1=CC=Nc2cc3nnccc3cc2N=C1', '[1,4]diazocino[2,3-g]cinnoline'),  #:14369
-    ('C1=Cc2ccccc2N=Cc2cc3ccccc3cc21', 'naphtho[2,3-c][1]benzazocine'),  #:14377
-    ('C1=COC2C=CC=PC2=C1', 'phosphinino[3,2-b]pyran'),  #:14547
-    ('C1=CC=C2C=CSC=C2C=C1', 'cyclohepta[c]thiopyran'),  #:14559
-    ('C1=CC2=NC=CC2=N1', 'pyrrolo[3,2-b]pyrrole'),  #:14571
-    ('C1=c2ncccc2=NCS1', 'pyrido[3,2-d][1,3]thiazine'),  #:14581
-    ('C1=COC2=C(C=C1)OCO2', '[1,3]dioxolo[4,5-b]oxepine'),  #:14589
-    ('c1cnc2cc[nH]c2c1', 'pyrrolo[3,2-b]pyridine'),  #:14630
-    ('c1scc2c1CSC2', 'thieno[3,4-c]thiophene'),  #:14638
-    ('c1ccc2cc3cc4cc5c[nH]cc5cc4cc3cc2c1', 'anthra[2,3-f]isoindole'),  #:14655
-    ('c1cnc2cc3ccc4ccccc4c3cc2c1', 'naphtho[1,2-g]quinoline'),  #:19763
-    ('c1ccc2c(c1)ccc1c3cccnc3ccc21', 'naphtho[2,1-f]quinoline'),  #:19763
-    ('c1opc2c1OCO2', '[1,3]dioxolo[4,5-c][1,2]oxaphosphole'),  #:19786
-    ('c1ccc2c(c1)ccc1ccc3ncccc3c12', 'naphtho[1,2-f]quinoline'),  #:19792
-    ('c1ccc2cc3c(ccc4ncccc43)cc2c1', 'naphtho[2,3-f]quinoline'),  #:19800
-    ('c1ccc2cc3c(ccc4cnccc43)cc2c1', 'naphtho[2,3-f]isoquinoline'),  #:19800
-    ('c1coc2coccoc-2c1', 'pyrano[3,2-e][1,4]dioxepine'),  #:20912
-    ('C1=CC2=C(CO1)COSO2', 'pyrano[4,3-d][1,3,2]dioxathiine'),  #:21239
-    ('C1=CC2=C(CO1)COOS2', 'pyrano[4,3-d][1,2,3]dioxathiine'),  #:21239
-    ('C1=CC2=C(OC=CC2)OC1', 'pyrano[2,3-b]pyran'),  #:24649
-    ('C1=CC2=COCC2=C1', 'cyclopenta[c]furan'),  #:24800
-    ('C1=CC=CC=CC=CC=CC=CC=CN2C=CC=CC2=COCC=CC=CC=CC=CC=CC=C1', 'pyrido[2,1-c][1,4]oxaazacyclohentriacontine'),  #:24837
-    ('C1=COC=c2occccoc2=COC=C1', '[1,4]dioxocino[2,3-c][1,6]dioxecine'),  #:32191
-    ('C1=COC=C2OC=CC=COC=C2OC=C1', '[1,5]dioxonino[3,2-b][1,5]dioxonine'),  #:32195
-    ('C1=CC2=COC=CC2=CO1', 'pyrano[4,3-c]pyran'),  #:32535
-    ('c1scc2cc3c(cc12)COC3', 'thieno[3,4-f][2]benzofuran'),  #:32555
-    ('B1Oc2nc[nH]c2O1', '[1,3,2]dioxaborolo[4,5-d]imidazole'),  #:37248
-    ('B1=CC2=CC=CC2=C1', 'cyclopenta[c]borole'),  #:41183
-    ('c1ccc2c(c1)[pH]c1ccccc12', 'benzo[b]phosphindole'),  #:41804
-    ('C1=CC2=CN=CCN2C=C1', 'pyrido[1,2-a]pyrazine'),  #:41808
-    ('C1=CC=C2NC=CC=C2C=C1', 'cyclohepta[b]pyridine'),  #:42203
-    ('c1ccc2c3cn4ccccc4cc-3nc2c1', 'indolo[2,3-b]quinolizine'),  #:42431
-    ('B1OC2=CC=CCN2O1', '[1,3,4,2]dioxazaborolo[4,5-a]pyridine'),  #:42435
-    ('B1c2ccccc2-c2nc3ccccc3n21', '[1,3]benzimidazolo[1,2-b][2,1]benzazaborole'),  #:42437
-    ('c1ccc2cc3c(cc2c1)O[SiH2]O3', 'naphtho[2,3-d][1,3,2]dioxasilole'),  #:46235
-    ('c1ccc2c(c1)c1c(c3ccccc32)OPO1', 'phenanthro[9,10-d][1,3,2]dioxaphosphole'),  #:46286
-    ('C1=COc2ccc3cc[nH]c3c2OC1', '[1,4]dioxepino[2,3-g]indole'),  #:49192
-    ('C1=Cc2cc3cccc-3cn2C1', 'cyclopenta[f]indolizine'),  #:49192
-    # (:13996) "Both terminal fusion atom locants for ortho-fusion must be cited even if one is a
-    # fusion atom", example (:14011) 'naphtho[1,8a-b]azirine (PIN)': C8a has four ring bonds and lies in three
+    ('c1cc2cc[se]c2[se]1', 'selenopheno[2,3-b]selenophene'),  #
+    ('C1=CC2=C(CO1)OCO2', '[1,3]dioxolo[4,5-c]pyran'),  #
+    ('c1ccc2cc3cnccc3cc2c1', 'benzo[g]isoquinoline'),  #
+    ('c1ccc2c(c1)ccc1ccncc12', 'benzo[h]isoquinoline'),  #
+    ('c1cc2ccsc2o1', 'thieno[2,3-b]furan'),  #
+    ('c1cc2sccc2o1', 'thieno[3,2-b]furan'),  #
+    ('c1coc2cccc-2c1', 'cyclopenta[b]pyran'),  #
+    ('c1occ2c1OCS2', 'furo[3,4-d][1,3]oxathiole'),  #
+    ('C1=Cc2c(ccc3cc4ccccc4nc23)OC1', 'pyrano[2,3-c]acridine'),  #
+    ('c1cc2c[se]cc2[se]1', 'selenopheno[3,4-b]selenophene'),  #
+    ('c1cc2[se]ccc2[se]1', 'selenopheno[3,2-b]selenophene'),  #
+    ('c1cc2ccc3ncccc3cc-2c1', 'azuleno[6,5-b]pyridine'),  #
+    ('C1=C2CNC=C2Oc2ccccc21', '[1]benzopyrano[2,3-c]pyrrole'),  #
+    ('C1=CSc2cocc2SC1', '[1,4]dithiepino[2,3-c]furan'),  #
+    ('c1ccc2c(c1)[nH]c1cc3nccnc3cc12', 'pyrazino[2,3-b]carbazole'),  #
+    ('C1=COC2C=COC2=C1', 'furo[3,2-b]pyran'),  #
+    ('C1=NOCc2cccnc21', 'pyrido[2,3-d][1,2]oxazine'),  #
+    ('c1cc2c(o1)OCO2', 'furo[2,3-d][1,3]dioxole'),  #
+    ('c1poc2c1OCO2', '[1,3]dioxolo[4,5-d][1,2]oxaphosphole'),  #
+    ('c1nc2[se]cnc2s1', '[1,3]selenazolo[5,4-d][1,3]thiazole'),  #
+    ('c1csc2[se]ccoc=2o1', '[1,4]oxaselenino[2,3-b][1,4]oxathiine'),  #
+    ('c1ccc2nc3cc4cnc5ccccc5c4cc3cc2c1', 'quinolino[4,3-b]acridine'),  #
+    ('c1cnc2cnncc2n1', 'pyrazino[2,3-d]pyridazine'),  #
+    ('[nH]1oc2os[nH]c=2s1', '[1,3,2]oxathiazolo[4,5-d][1,2,3]oxathiazole'),  #
+    ('c1cc2c([nH]1)OCS2', '[1,3]oxathiolo[5,4-b]pyrrole'),  #
+    ('c1nc2sccc2[nH]1', 'thieno[2,3-d]imidazole'),  #
+    ('c1cnn2ccnc2n1', 'imidazo[1,2-b][1,2,4]triazine'),  #
+    ('c1cc2cc3csnc3cc2s1', 'thieno[3,2-f][2,1]benzothiazole'),  #
+    ('c1cnc2cc3cc4cnoc4cc3cc2c1', '[1,2]benzoxazolo[6,5-g]quinoline'),  #
+    ('C1=Nc2cc3ncccc3cc2SC1', '[1,4]thiazino[2,3-g]quinoline'),  #
+    ('c1ccc2cc3ncccc3cc2c1', 'benzo[g]quinoline'),  #
+    ('C1=C2N=NN=C2Cc2ccccc21', 'naphtho[2,3-d][1,2,3]triazole'),  #
+    ('C1=Cc2cocc2OC1', 'furo[3,4-b]pyran'),  #
+    ('C1=Cc2ccoc2CO1', 'furo[2,3-c]pyran'),  #
+    ('C1=CC=Nc2cc3nnccc3cc2N=C1', '[1,4]diazocino[2,3-g]cinnoline'),  #
+    ('C1=Cc2ccccc2N=Cc2cc3ccccc3cc21', 'naphtho[2,3-c][1]benzazocine'),  #
+    ('C1=COC2C=CC=PC2=C1', 'phosphinino[3,2-b]pyran'),  #
+    ('C1=CC=C2C=CSC=C2C=C1', 'cyclohepta[c]thiopyran'),  #
+    ('C1=CC2=NC=CC2=N1', 'pyrrolo[3,2-b]pyrrole'),  #
+    ('C1=c2ncccc2=NCS1', 'pyrido[3,2-d][1,3]thiazine'),  #
+    ('C1=COC2=C(C=C1)OCO2', '[1,3]dioxolo[4,5-b]oxepine'),  #
+    ('c1cnc2cc[nH]c2c1', 'pyrrolo[3,2-b]pyridine'),  #
+    ('c1scc2c1CSC2', 'thieno[3,4-c]thiophene'),  #
+    ('c1ccc2cc3cc4cc5c[nH]cc5cc4cc3cc2c1', 'anthra[2,3-f]isoindole'),  #
+    ('c1cnc2cc3ccc4ccccc4c3cc2c1', 'naphtho[1,2-g]quinoline'),  #
+    ('c1ccc2c(c1)ccc1c3cccnc3ccc21', 'naphtho[2,1-f]quinoline'),  #
+    ('c1opc2c1OCO2', '[1,3]dioxolo[4,5-c][1,2]oxaphosphole'),  #
+    ('c1ccc2c(c1)ccc1ccc3ncccc3c12', 'naphtho[1,2-f]quinoline'),  #
+    ('c1ccc2cc3c(ccc4ncccc43)cc2c1', 'naphtho[2,3-f]quinoline'),  #
+    ('c1ccc2cc3c(ccc4cnccc43)cc2c1', 'naphtho[2,3-f]isoquinoline'),  #
+    ('c1coc2coccoc-2c1', 'pyrano[3,2-e][1,4]dioxepine'),  #
+    ('C1=CC2=C(CO1)COSO2', 'pyrano[4,3-d][1,3,2]dioxathiine'),  #
+    ('C1=CC2=C(CO1)COOS2', 'pyrano[4,3-d][1,2,3]dioxathiine'),  #
+    ('C1=CC2=C(OC=CC2)OC1', 'pyrano[2,3-b]pyran'),  #
+    ('C1=CC2=COCC2=C1', 'cyclopenta[c]furan'),  #
+    ('C1=CC=CC=CC=CC=CC=CC=CN2C=CC=CC2=COCC=CC=CC=CC=CC=CC=C1', 'pyrido[2,1-c][1,4]oxaazacyclohentriacontine'),  #
+    ('C1=COC=c2occccoc2=COC=C1', '[1,4]dioxocino[2,3-c][1,6]dioxecine'),  #
+    ('C1=COC=C2OC=CC=COC=C2OC=C1', '[1,5]dioxonino[3,2-b][1,5]dioxonine'),  #
+    ('C1=CC2=COC=CC2=CO1', 'pyrano[4,3-c]pyran'),  #
+    ('c1scc2cc3c(cc12)COC3', 'thieno[3,4-f][2]benzofuran'),  #
+    ('B1Oc2nc[nH]c2O1', '[1,3,2]dioxaborolo[4,5-d]imidazole'),  #
+    ('B1=CC2=CC=CC2=C1', 'cyclopenta[c]borole'),  #
+    ('c1ccc2c(c1)[pH]c1ccccc12', 'benzo[b]phosphindole'),  #
+    ('C1=CC2=CN=CCN2C=C1', 'pyrido[1,2-a]pyrazine'),  #
+    ('C1=CC=C2NC=CC=C2C=C1', 'cyclohepta[b]pyridine'),  #
+    ('c1ccc2c3cn4ccccc4cc-3nc2c1', 'indolo[2,3-b]quinolizine'),  #
+    ('B1OC2=CC=CCN2O1', '[1,3,4,2]dioxazaborolo[4,5-a]pyridine'),  #
+    ('B1c2ccccc2-c2nc3ccccc3n21', '[1,3]benzimidazolo[1,2-b][2,1]benzazaborole'),  #
+    ('c1ccc2cc3c(cc2c1)O[SiH2]O3', 'naphtho[2,3-d][1,3,2]dioxasilole'),  #
+    ('c1ccc2c(c1)c1c(c3ccccc32)OPO1', 'phenanthro[9,10-d][1,3,2]dioxaphosphole'),  #
+    ('C1=COc2ccc3cc[nH]c3c2OC1', '[1,4]dioxepino[2,3-g]indole'),  #
+    ('C1=Cc2cc3cccc-3cn2C1', 'cyclopenta[f]indolizine'),  #
+    # "Both terminal fusion atom locants for ortho-fusion must be cited even if one is a
+    # fusion atom", example 'naphtho[1,8a-b]azirine (PIN)': C8a has four ring bonds and lies in three
     # rings (LO4b). This row stood in the declined list below, against the book's own PIN.
-    ('C1=CC2=CC=CC3=NC23C=C1', 'naphtho[1,8a-b]azirine'),  #:14011
+    ('C1=CC2=CC=CC3=NC23C=C1', 'naphtho[1,8a-b]azirine'),  #
 ]
 
 
@@ -114,61 +114,61 @@ def test_the_book_fusion_names_are_rebuilt_by_the_rules(smiles, name):
 #: the benzo names the book prints in PIN-marked names (rules study, section 4; the
 #: lambda-convention names aside), on OPSIN 2.9.0's structure
 BOOK_BENZO_NAMES = [
-    ('C1=Cc2ccccc2C=CO1', '3-benzoxepine'),  #:7643
-    ('C1=c2ccccc2=NCO1', '3,1-benzoxazine'),  #:7645
-    ('c1ccc2sccc2c1', '1-benzothiophene'),  #:10160
-    ('C1=Cc2ccccc2OC1', '1-benzopyran'),  #:10182
-    ('c1ccc2c(c1)CSS2', '1,2-benzodithiole'),  #:10312
-    ('c1ccc2c(c1)SCS2', '1,3-benzodithiole'),  #:10312
-    ('C1=NOCc2ccccc21', '2,3-benzoxazine'),  #:10318
-    ('c1ccc2c(c1)OCO2', '1,3-benzodioxole'),  #:10756
-    ('C1=COc2ccccc2O1', '1,4-benzodioxine'),  #:10770
-    ('c1ccc2occc2c1', '1-benzofuran'),  #:11827
-    ('c1ccc2cocc2c1', '2-benzofuran'),  #:11829
-    ('C1=CC=COC=CC=Cc2ccccc2C=CC=COC=C1', '5,12-benzodioxacyclooctadecine'),  #:11831
-    ('C1=CC=Cc2ccccc2C=CNC=C1', '3-benzazacycloundecine'),  #:11835
-    ('C1=COC=c2ccccc2=CSC=CN=C1', '9,2,5-benzoxathiaazacyclododecine'),  #:11839
-    ('c1ccc2[nH]cnc2c1', '1,3-benzimidazole'),  #:12600
-    ('c1ccc2nscc2c1', '2,1-benzothiazole'),  #:13443
-    ('c1ccc2c(c1)N=NCO2', '4,1,2-benzoxadiazine'),  #:14327
-    ('C1=Cc2ccccc2CO1', '2-benzopyran'),  #:14357
-    ('C1=CC=Nc2ccccc2C=C1', '1-benzazocine'),  #:14377
-    ('c1ccc2c(c1)OCS2', '1,3-benzoxathiole'),  #:14575
-    ('C1=COC=c2ccccc2=C1', '2-benzoxepine'),  #:14931
-    ('C1=Cc2ccccc2SC1', '1-benzothiopyran'),  #:17006
-    ('C1=Cc2ccccc2[Se]C1', '1-benzoselenopyran'),  #:17008
-    ('C1=Cc2ccccc2[Te]C1', '1-benzotelluropyran'),  #:17010
-    ('C1=Cc2ccccc2CS1', '2-benzothiopyran'),  #:17018
-    ('C1=Cc2ccccc2C[Se]1', '2-benzoselenopyran'),  #:17020
-    ('C1=Cc2ccccc2C[Te]1', '2-benzotelluropyran'),  #:17022
-    ('C1=[As]c2ccccc2[As]=CO1', '3,1,5-benzoxadiarsepine'),  #:20912
-    ('C1=[SiH]O[SiH2]c2ccccc21', '2,1,3-benzoxadisiline'),  #:21209
-    ('C1=[SiH]c2ccccc2[SiH2]O1', '2,1,4-benzoxadisiline'),  #:21209
-    ('C1=CNC=c2ccccc2=C1', '2-benzazepine'),  #:24774
-    ('c1ccc2c(c1)[O][GeH2][O]2', '1,3,2-benzodioxagermole'),  #:28202
-    ('C1=c2ccccc2=C[O][PbH2][O]1', '2,4,3-benzodioxaplumbepine'),  #:31587
-    ('c1ccc2coccocc2c1', '2,5-benzodioxocine'),  #:32187
-    ('c1ccc2cscc2c1', '2-benzothiophene'),  #:32546
-    ('c1ccc2c(c1)[O][BiH][O]2', '1,3,2-benzodioxabismole'),  #:39298
-    ('B1C=Cc2ccccc21', '1-benzoborole'),  #:41122
-    ('c1ccc2scnc2c1', '1,3-benzothiazole'),  #:43538
-    ('C1=CSc2ccccc2N=C1', '1,5-benzothiazepine'),  #:49307
+    ('C1=Cc2ccccc2C=CO1', '3-benzoxepine'),  #
+    ('C1=c2ccccc2=NCO1', '3,1-benzoxazine'),  #
+    ('c1ccc2sccc2c1', '1-benzothiophene'),  #
+    ('C1=Cc2ccccc2OC1', '1-benzopyran'),  #
+    ('c1ccc2c(c1)CSS2', '1,2-benzodithiole'),  #
+    ('c1ccc2c(c1)SCS2', '1,3-benzodithiole'),  #
+    ('C1=NOCc2ccccc21', '2,3-benzoxazine'),  #
+    ('c1ccc2c(c1)OCO2', '1,3-benzodioxole'),  #
+    ('C1=COc2ccccc2O1', '1,4-benzodioxine'),  #
+    ('c1ccc2occc2c1', '1-benzofuran'),  #
+    ('c1ccc2cocc2c1', '2-benzofuran'),  #
+    ('C1=CC=COC=CC=Cc2ccccc2C=CC=COC=C1', '5,12-benzodioxacyclooctadecine'),  #
+    ('C1=CC=Cc2ccccc2C=CNC=C1', '3-benzazacycloundecine'),  #
+    ('C1=COC=c2ccccc2=CSC=CN=C1', '9,2,5-benzoxathiaazacyclododecine'),  #
+    ('c1ccc2[nH]cnc2c1', '1,3-benzimidazole'),  #
+    ('c1ccc2nscc2c1', '2,1-benzothiazole'),  #
+    ('c1ccc2c(c1)N=NCO2', '4,1,2-benzoxadiazine'),  #
+    ('C1=Cc2ccccc2CO1', '2-benzopyran'),  #
+    ('C1=CC=Nc2ccccc2C=C1', '1-benzazocine'),  #
+    ('c1ccc2c(c1)OCS2', '1,3-benzoxathiole'),  #
+    ('C1=COC=c2ccccc2=C1', '2-benzoxepine'),  #
+    ('C1=Cc2ccccc2SC1', '1-benzothiopyran'),  #
+    ('C1=Cc2ccccc2[Se]C1', '1-benzoselenopyran'),  #
+    ('C1=Cc2ccccc2[Te]C1', '1-benzotelluropyran'),  #
+    ('C1=Cc2ccccc2CS1', '2-benzothiopyran'),  #
+    ('C1=Cc2ccccc2C[Se]1', '2-benzoselenopyran'),  #
+    ('C1=Cc2ccccc2C[Te]1', '2-benzotelluropyran'),  #
+    ('C1=[As]c2ccccc2[As]=CO1', '3,1,5-benzoxadiarsepine'),  #
+    ('C1=[SiH]O[SiH2]c2ccccc21', '2,1,3-benzoxadisiline'),  #
+    ('C1=[SiH]c2ccccc2[SiH2]O1', '2,1,4-benzoxadisiline'),  #
+    ('C1=CNC=c2ccccc2=C1', '2-benzazepine'),  #
+    ('c1ccc2c(c1)[O][GeH2][O]2', '1,3,2-benzodioxagermole'),  #
+    ('C1=c2ccccc2=C[O][PbH2][O]1', '2,4,3-benzodioxaplumbepine'),  #
+    ('c1ccc2coccocc2c1', '2,5-benzodioxocine'),  #
+    ('c1ccc2cscc2c1', '2-benzothiophene'),  #
+    ('c1ccc2c(c1)[O][BiH][O]2', '1,3,2-benzodioxabismole'),  #
+    ('B1C=Cc2ccccc21', '1-benzoborole'),  #
+    ('c1ccc2scnc2c1', '1,3-benzothiazole'),  #
+    ('C1=CSc2ccccc2N=C1', '1,5-benzothiazepine'),  #
     # printed as bracketed components of fusion and spiro PINs
-    ('O1COCC2=C1C=CC=C2', '1,3-benzodioxine'),  #:14462 '[1,3]benzodioxino'
-    ('O1SOC2=C1C=CC=C2', '1,3,2-benzodioxathiole'),  #:10913
-    ('N1PN=CC2=C1C=CC=C2', '1,3,2-benzodiazaphosphinine'),  #:10917
-    ('O1PNC2=C1C=CC=C2', '1,3,2-benzoxazaphosphole'),  #:11230
-    ('O1SSC2=C1C=CC=C2', '1,2,3-benzoxadithiole'),  #:11250
-    ('B1N=CC2=C1C=CC=C2', '2,1-benzazaborole'),  #:42437
-    ('O1POC2=C1C=CC=C2', '1,3,2-benzodioxaphosphole'),  #:46227
-    ('S1OCC2=C1C=CC=C2', '2,1-benzoxathiole'),  #:46247
-    ('c1ccc2c(c1)cno2', '1,2-benzoxazole'),  #:13449
+    ('O1COCC2=C1C=CC=C2', '1,3-benzodioxine'),  # '[1,3]benzodioxino'
+    ('O1SOC2=C1C=CC=C2', '1,3,2-benzodioxathiole'),  #
+    ('N1PN=CC2=C1C=CC=C2', '1,3,2-benzodiazaphosphinine'),  #
+    ('O1PNC2=C1C=CC=C2', '1,3,2-benzoxazaphosphole'),  #
+    ('O1SSC2=C1C=CC=C2', '1,2,3-benzoxadithiole'),  #
+    ('B1N=CC2=C1C=CC=C2', '2,1-benzazaborole'),  #
+    ('O1POC2=C1C=CC=C2', '1,3,2-benzodioxaphosphole'),  #
+    ('S1OCC2=C1C=CC=C2', '2,1-benzoxathiole'),  #
+    ('c1ccc2c(c1)cno2', '1,2-benzoxazole'),  #
 ]
 
 
 @pytest.mark.parametrize("smiles,name", BOOK_BENZO_NAMES)
 def test_the_book_benzo_names_are_rebuilt_by_the_rules(smiles, name):
-    # (:11815): heteroatom locants always cited, the 'o' of 'benzo' elided before
+    #: heteroatom locants always cited, the 'o' of 'benzo' elided before
     # a vowel, the heterocyclic ring numbered first from an atom next to a fusion atom
     assert hetero_fusion.rule_name(_skeleton(smiles)) == name
 
@@ -178,16 +178,16 @@ def test_the_book_benzo_names_are_rebuilt_by_the_rules(smiles, name):
     ("C1=CC2=CCS[SH]2S1", "7lambda4-[1,2]dithiolo[5,1-e][1,2]dithiole :14545: a lambda4 sulfur"),
 ])
 def test_the_book_names_outside_the_class_bounds_are_declined(smiles, why):
-    # an interior atom common to three rings (peri-fusion), and the lambda-convention:12452),
+    # an interior atom common to three rings (peri-fusion), and the lambda-convention,
     # are outside the S2c-1 class (slice S2c-3); the producer never guesses them. An atom with four ring
-    # bonds in three rings is not peri-fusion,:14011): it is in BOOK_FUSION_NAMES above.
+    # bonds in three rings is not peri-fusion: it is in BOOK_FUSION_NAMES above.
     assert hetero_fusion.rule_name(_skeleton(smiles)) is None, why
 
 
 @pytest.mark.parametrize("element", ["Be", "Mg", "Ca", "Sr", "Ba", "Po", "Ra"])
 def test_a_ring_atom_outside_the_a_prefix_order_is_declined(element):
-    # (:8284) and (a) (:12139) order the ring heteroatoms these names
-    # cite, F... Tl; a ring atom of another element is declined, never an exception (RDKit's
+    # and order the ring heteroatoms these names
+    # cite, F ... Tl; a ring atom of another element is declined, never an exception (RDKit's
     # default valence of these elements equals the ring degree, so the lambda test passes them)
     from orthonym.rules.bridged_fused_pin import fusion_components as fc
     key = _skeleton(f"C1=CC=C2C(=C1)C=C[{element}]2")
@@ -231,14 +231,14 @@ def test_other_slices_are_declined(smiles, why):
     ("c1ccc2[nH]ncc2c1", "1H-indazole"), ("c1ccc2[pH]ccc2c1", "1H-phosphindole"),
 ])
 def test_skeletons_with_a_one_component_name_get_no_fusion_name(smiles, name):
-    # (:11903) fusion names only for systems with no retained or systematic name;
-    #:11628 "the PIN is 1H-pyrrolizine" (not pyrrolo[1,2-a]pyrrole)
+    # fusion names only for systems with no retained or systematic name;
+    # "the PIN is 1H-pyrrolizine" (not pyrrolo[1,2-a]pyrrole)
     key = _skeleton(smiles)
     assert hetero_fusion.hetero_component_name(key) is None, name
 
 
-#: (:11982), Note (:11909), Table 2.8 (:11656 chromene),
-#: (:11815 locants cited;:11829 isobenzofuran, benzo[c]furan), (:12045
+#:, Note, Table 2.8 (chromene)
+#: (locants cited; isobenzofuran, benzo[c]furan), (
 #: quino/isoquino general only): spellings the book prints beside the PINs, never produced
 _ALWAYS_BAD = ("isoxazol", "isothiazol", "isoselenazol", "isotellurazol", "benzis", "benz[",
                "chromen", "isobenzofuran", "benzo[c]furan", "benzo[c]thiophene", "cyclohexa[",
@@ -285,17 +285,17 @@ def test_no_produced_name_has_a_non_pin_spelling():
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("c1ccc2cscc2c1", "2-benzothiophene"),            #:32546 prints benzo[c]thiophene too;:11815
-    ("c1ccc2c(c1)cno2", "1,2-benzoxazole"),           # not 1,2-benzisoxazole (:11982,:13449)
-    ("c1ccc2[nH]cnc2c1", "1,3-benzimidazole"),        # not benzimidazole (:11815,:12600)
-    ("c1ccc2[nH]nnc2c1", "1,2,3-benzotriazole"),      # (:11815), no book row
+    ("c1ccc2cscc2c1", "2-benzothiophene"),            # prints benzo[c]thiophene too
+    ("c1ccc2c(c1)cno2", "1,2-benzoxazole"),           # not 1,2-benzisoxazole
+    ("c1ccc2[nH]cnc2c1", "1,3-benzimidazole"),        # not benzimidazole
+    ("c1ccc2[nH]nnc2c1", "1,2,3-benzotriazole"),      #, no book row
     ("c1cnc2c(c1)ocn2", "[1,3]oxazolo[4,5-b]pyridine"),   # not oxazolo[4,5-b]pyridine
     ("c1cnc2c(c1)nco2", "[1,3]oxazolo[5,4-b]pyridine"),
     ("c1cn2ccsc2n1", "imidazo[2,1-b][1,3]thiazole"),      # not imidazo[2,1-b]thiazole
     ("c1cnc2onc(c2c1)", "[1,2]oxazolo[5,4-b]pyridine"),   # not isoxazolo[5,4-b]pyridine
     ("c1ccc2c(c1)ccc1cccnc12", "benzo[h]quinoline"),      # a fusion name
     ("c1ccc2c(c1)ccc1ncccc12", "benzo[f]quinoline"),
-    ("c1cnc2cnncc2n1", "pyrazino[2,3-d]pyridazine"),      #:12403, (h)
+    ("c1cnc2cnncc2n1", "pyrazino[2,3-d]pyridazine"),      #
     ("c1ccc2c(c1)[nH]c1cnccc12", "pyrido[3,4-b]indole"),  # the tables' '9H-beta-carboline' is no PIN
 ])
 def test_the_spellings_the_engine_got_wrong(smiles, name):
@@ -307,7 +307,7 @@ def test_the_spellings_the_engine_got_wrong(smiles, name):
     "c1ccc2c(c1)ccc1cccnc12", "c1cc2ccsc2o1", "c1ccc2c(c1)[nH]c1cc3nccnc3cc12",
 ])
 def test_the_name_does_not_depend_on_the_atom_order(smiles):
-    # the rules read the ring graph only,
+    # the rules read the ring graph only
     import random
     mol = Chem.MolFromSmiles(smiles)
     names = set()
@@ -321,7 +321,7 @@ def test_the_name_does_not_depend_on_the_atom_order(smiles):
 
 @pytest.mark.opsin_gate
 def test_the_parent_is_numbered_by_opsins_reading_of_the_name():
-    # '[1,2]oxazolo[4,5-c]pyridine': O1, N2,... N5 (OPSIN $_AV); the parent source maps the
+    # '[1,2]oxazolo[4,5-c]pyridine': O1, N2, ... N5 (OPSIN $_AV); the parent source maps the
     # locants onto the skeleton and names its source
     key = _skeleton("c1ncc2c(c1)onc2")
     got = parents._parent_for_key(Chem.MolToSmiles(key))
@@ -334,7 +334,7 @@ def test_the_parent_is_numbered_by_opsins_reading_of_the_name():
 
 @pytest.mark.opsin_gate
 def test_two_indicated_hydrogens_are_searched():
-    #:21239 '4H,5H-pyrano[4,3-d][1,2,3]dioxathiine' needs two indicated hydrogens, which the
+    # '4H,5H-pyrano[4,3-d][1,2,3]dioxathiine' needs two indicated hydrogens, which the
     # carbocyclic producer's forms ('', '1H-', '2H-') do not offer
     from orthonym.rules.bridged_fused_pin import fusion_names
     key = _skeleton("C1=CC2=C(CO1)COOS2")
@@ -368,10 +368,10 @@ def test_without_opsins_reading_the_parent_declines(_opsin_reads_nothing):
     assert parents._parent_for_key(Chem.MolToSmiles(key)) is None
 
 
-#: (1) (the Blue Book) read literally on a parent of this producer: the
+#: (the Blue Book) read literally on a parent of this producer: the
 #: bridged fused reading cuts a carbon bridge out of a ring system whose atoms are all sp2
 #: and that a chain-linked ring crosses at nonadjacent positions, so the compound is a
-#: cyclophane:23843 "cyclic phane systems > fused ring systems > bridged fused
+#: cyclophane ("cyclic phane systems > fused ring systems > bridged fused
 #: systems") and the builder declines the reading
 CYCLOPHANE_SHAPED = [
     ("C1=CC=C2C(=C1)OC3=CC=C(C=C3)OOS2",

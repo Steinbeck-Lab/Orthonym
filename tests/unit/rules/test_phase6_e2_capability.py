@@ -13,7 +13,7 @@ independently verified against RDKit before use.
   (`1,1-dimethoxypropyl`, a locant-omission bug -- the locant distinguishes
   propan-2-yl from propan-1-yl). Fixed in `_name_ether_substituted_chain`: the
   terminal-only restriction is lifted, the backbone is now oriented from whichever
-  end gives the free valence the lowest locant, mirroring
+  end gives the free valence the lowest locant (mirroring
   `_located_acyclic_alkyl_name._orient`), and `_ether_chain_locants_omitted` takes
   the real attach locant (forcing citation whenever it is not 1, matching the
   existing sibling licence `_l5_substituent_prefix`'s k>=2 reading).
@@ -38,7 +38,7 @@ independently verified against RDKit before use.
   guard in `parent_to_prefix` refuses the generic '-amide' transform for any
   name ending 'sulfonamide'/'sulfinamide', so even an UNCOVERED sulfonyl shape
   can never fall back to the wrong 'carbamoyl' spelling.
-- Task 10 (E2a, ring-branch ownership,): a substituent whose only
+- Task 10 (E2a, ring-branch ownership): a substituent whose only
   free-standing structure is a ring reachable through a chalcogen link
   (`-S-Ar`) was declined by the generic ring chokepoint (attach_idx is the S,
   not a ring atom) and fell through to the fail-closed guard. Fixed by
@@ -47,7 +47,7 @@ independently verified against RDKit before use.
   `name_substituent_fragment` itself (the SAME trustworthy ring chokepoint this
   function's own Step 1c uses), so a ring-bearing R is now named correctly.
   A second, related bug surfaced and was fixed in the same edit: `parent_chain`
-  is `` at one call site (`substituent_enumerator._name_substituent_cascade`
+  is `[]` at one call site (`substituent_enumerator._name_substituent_cascade`
   Tier 4), which left `get_sulfanyl_prefix`'s "neither side is on the chain"
   same-size tie-break to guess -- and it guessed WRONG for `-S-CH2-C6H5` vs a
   tolyl parent (7 heavy atoms each side, 'benzylsulfanyl' vs the WRONG
@@ -67,7 +67,7 @@ independently verified against RDKit before use.
   unsupported inside `name_substituent_fragment` even though the sibling
   `name_substituent` wrapper already had it), and a new carbamimidoyl-N-
   substituent detector (W3-P02-8) that builds 'N-{R}carbamimidoyl' structurally.
-  The full ornithine `.name` integration is blocked by a SEPARATE,
+  The full ornithine `.name()` integration is blocked by a SEPARATE,
   pre-existing "guanidino FG-prefix-loop double-counts a decorated amidine
   branch" bug in `rules/polyfunctional.py` (confirmed pre-existing: the SAME
   duplication appears on a plain dimethylamino-substituted analogue that never
@@ -185,7 +185,7 @@ def test_task8_fragment_level_pantetheine_arm():
 @pytest.mark.opsin_gate
 def test_task8_name_integration_and_rt(namer):
     """CHOKE-POINT-OFF-PATH guard: a witness where the SAME amide-in-substituent
-    shape is reached end-to-end via `.name` (benzoic acid is senior to the
+    shape is reached end-to-end via `.name()` (benzoic acid is senior to the
     amide, so the amide arm MUST be expressed as a chain substituent, exactly
     exercising the new Pass 1e -- unlike pantetheine, where a separate,
     pre-existing composer bug intervenes before this capability's output is
@@ -194,7 +194,7 @@ def test_task8_name_integration_and_rt(namer):
     assert _key14(smi) == "CTUBSZMLRVDFKF"
     name = _dt_obj_name(namer, smi)
     # 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value: a prefix "is considered to begin with the first letter of its complete name" (the Blue Book): 'oxo' (o) is cited before
-    # '[(2-sulfanylethyl)amino]' (s), and (g) (:3307) then gives oxo the lower
+    # '[(2-sulfanylethyl)amino]' (s), and then gives oxo the lower
     # locant -- here both sit on C3. OPSIN RT exact.
     assert name == "4-{3-oxo-3-[(2-sulfanylethyl)amino]propyl}benzoic acid", name
     assert _full_rt(smi, name), name
@@ -270,7 +270,7 @@ def test_task10_fragment_level_ring_branch():
 def test_task10_name_integration_and_rt(namer):
     """The acid is senior to the thioether, forcing the ring-bearing
     sulfanyl arm to be a chain substituent -- exercising ring-branch
-    ownership end-to-end via `.name`."""
+    ownership end-to-end via `.name()`."""
     smi = "OC(=O)CCSc1ccc(O)cc1O"
     assert _key14(smi) == "RWVORULKTLJCIE"
     name = _dt_obj_name(namer, smi)
@@ -299,7 +299,7 @@ def test_task11_fragment_level_n_nitrosocarbamimidoyl():
 
 def test_task11_bare_nitroso_fragment():
     """The new general nitroso-fragment detector: a bare -N=O substituent
-     fed directly to `name_substituent_fragment` (not via the sibling
+    fed directly to `name_substituent_fragment` (not via the sibling
     `name_substituent` wrapper, which already had this -- see
     `assembly/test_nitroso_substituent.py`)."""
     mol = Chem.MolFromSmiles("N=C(NCCC[C@H](N)C(=O)O)NN=O")
@@ -308,7 +308,7 @@ def test_task11_bare_nitroso_fragment():
 
 @pytest.mark.opsin_gate
 def test_task11_ornithine_still_abstains_safely(namer):
-    """0-wrong guard for the real ornithine witness. The full `.name`
+    """0-wrong guard for the real ornithine witness. The full `.name()`
     integration is blocked by a SEPARATE, pre-existing composer bug: the
     'guanidino' FG-prefix loop in `rules/polyfunctional.py` double-counts a
     decorated amidine branch (duplicating 'guanidino' alongside the correct

@@ -9,46 +9,46 @@ InChIKey (``namer._shipped_name_round_trip``: the radical and the protonation si
 too) and OPSIN gives no ``APPEARS_AMBIGUOUS`` warning for the twin. The twin is never shipped.
 
 Why the ambiguity check: Citation of locants (the Blue Book) "if any locants are
-essential for defining the structure of the parent structure..., then all locants must be
+essential for defining the structure of the parent structure ..., then all locants must be
 cited". A twin that OPSIN reads only by choosing among readings does not prove the structure of
 the name it stands for.
 
-The families (the rules of:data:`TWIN_RULES`, in table order):
+The families (the rules of :data:`TWIN_RULES`, in table order):
 
 * ``bridge_sulfano``, ``bridge_disulfano``, ``bridge_azano``: Divalent bridges,
-   (the Blue Book-14110): "The following names are now recommended as
-  preselected (see bridge prefixes: 'sulfano', –S–;'disulfano', –SS–;... 'azano', –NH–"
-  and "The bridge prefixes 'epithio', 'epidithio', 'episeleno', 'epitelluro', and 'epimino'...
-  may be used in general nomenclature" (:14097); the PIN example '1,4-dihydro-1,4-
+  (the Blue Book): "The following names are now recommended as
+  preselected bridge prefixes: 'sulfano', –S–;'disulfano', –SS–; ... 'azano', –NH–"
+  and "The bridge prefixes 'epithio', 'epidithio', 'episeleno', 'epitelluro', and 'epimino' ...
+  may be used in general nomenclature"; the PIN example '1,4-dihydro-1,4-
   sulfanonaphthalene (PIN)' stands under CYCLIC ETHERS, SULFIDES, SELENIDES AND
-  TELLURIDES (:28063). The twins are 'epithio', 'epidithio' and 'epimino'. 'selano' and
+  TELLURIDES. The twins are 'epithio', 'epidithio' and 'epimino'. 'selano' and
   'tellano' have no twin: OPSIN reads 'episeleno' and 'epitelluro' as a [SeH2] / [TeH2] bridge,
   another structure. A bridge cited more than once ('1,4:5,8-' before the prefix) has no twin
-  rule: 'disulfano' is the name of the –S–S– bridge (:14105), so it cannot stand for two –S–
+  rule: 'disulfano' is the name of the –S–S– bridge, so it cannot stand for two –S–
   bridges.
 * ``interior_phenalene``: Numbering of interior carbon atoms (the Blue Book),
-   (:12658): "The locant for the interior atom is that of the peripheral atom with a
+  : "The locant for the interior atom is that of the peripheral atom with a
   superscript number corresponding to the number of bonds between the two atoms. The previous rule
   ... recommended that interior atoms follow the highest numbered peripheral atom adding Roman letters
   in sequence to the appropriate peripheral number." The interior atom of phenalene is '3a^1' (the
-  former '9b'), as in '1,3a^1,4,9-tetraazaphenalene (PIN)',:14470, example:14491). OPSIN
+  former '9b'), as in '1,3a^1,4,9-tetraazaphenalene (PIN)' (example). OPSIN
   reads the former locant: '1,9b,4,9-tetraazaphenalene'. The numbering of the peripheral atoms is the
   same in both, so the twin is the same structure; the rule applies to a name of the parent
   'phenalene' only.
-* ``aminiumyl_azaniumyl``: "Cationic substituent groups" (the Blue Book), method (1):42296 "all prefix names
-  are formed by adding the suffixes 'yl', 'ylidene', etc. to the cation name" and:42299 "Method (1) leads to preferred
-  IUPAC names", with the cation name 'N,N,N-trimethylmethanaminium (PIN)' (:41438); (:42473)
+* ``aminiumyl_azaniumyl``: "Cationic substituent groups" (the Blue Book), method (1) "all prefix names
+  are formed by adding the suffixes 'yl', 'ylidene', etc. to the cation name" and "Method (1) leads to preferred
+  IUPAC names", with the cation name 'N,N,N-trimethylmethanaminium (PIN)'
   '(N,N-dimethylmethanaminiumyl)acetate (PIN)', whose general-nomenclature name is '(trimethylammoniumyl)acetate'. OPSIN reads
   no '-aminiumyl' prefix and reads the azane-based spelling '(trimethylazaniumyl)acetate'. The rule is the one group of the
   book's own example, a nitrogen with three methyl groups: ``cation_to_prefix`` spells it so at the default tier
   (:func:`pin_spellings_on`); a nitrogen with other groups has no rule (its name stays '...azaniumyl', recorded as no PIN).
-* ``isotope_letter_once``: (heading NAMES,:43824, example:43830) "In a name
+* ``isotope_letter_once``: (heading NAMES, example) "In a name
   consisting of one word, the isotopic descriptor is placed before the name, with an appropriate
   locant", '(N-2H2)aniline (PIN)': a letter locant is cited once for a nuclide that is multiplied.
   OPSIN reads the letter once per atom: '(N,N-2H2)aniline'.
-* ``isotope_count_one``: (heading Omission of locants,:44184) "ethan(2H)ol
-  (PIN) (as in ethanol)", (:44214) '(1-2H1)ethan-1-(2H)ol (PIN)', (heading
-   ORDER OF NUCLIDE SYMBOLS,:43832; the rule:43834) 'methan(2H,18O)ol (PIN)' (:43840): a
+* ``isotope_count_one``: (heading Omission of locants) "ethan(2H)ol
+  (PIN) (as in ethanol)", '(1-2H1)ethan-1-(2H)ol (PIN)', (heading
+  ORDER OF NUCLIDE SYMBOLS; the rule) 'methan(2H,18O)ol (PIN)': a
   hydrogen nuclide that needs neither a count nor a locant is cited bare. OPSIN reads such a
   nuclide with a count: '(2H1)'. A hydrogen nuclide with a locant in its descriptor
   ('(O-2H)acetic acid') is read as written and is not rewritten, and the ``(2H)`` / ``(3H)`` that
@@ -56,42 +56,42 @@ The families (the rules of:data:`TWIN_RULES`, in table order):
   added-hydrogen mark.
 * ``assembly_diyl_enclosed``: (the Blue Book) cites the central group of a concatenated multiplicative
   group first, before its multiplying prefix, and a ring assembly group stands as the book writes it ('10,10'-
-  [[1,1'-biphenyl]-4,4'-diylbis(oxy)]di(decanoic acid) (PIN)',:6126): '[1,1'-biphenyl]-4,4'-diylbis(methylene) diacetate'
+  [[1,1'-biphenyl]-4,4'-diylbis(oxy)]di(decanoic acid) (PIN)'): '[1,1'-biphenyl]-4,4'-diylbis(methylene) diacetate'
   is the same group before 'bis(methylene)'. OPSIN reads the group only when it is enclosed once more:
   '([1,1'-biphenyl]-4,4'-diyl)bis(methylene) diacetate'. The twin encloses a bracketed ring assembly group, its locants
   and its 'diyl' (or 'triyl') that stands in front of a multiplying prefix.
 * ``polyester_acyloxy`` (``validation.polyester_twin``): method (1), the functional-class
   polyol polyester name 'propane-1,2,3-triyl 1,2-diacetate 3-propanoate (PIN)' (the Blue Book)
   and its acyloxy spelling '1,3-bis[acetyloxy]-2-[propanoyloxy]propane', substitutive nomenclature of
-  the same ester,:31968). OPSIN reads the second and not the first. A half ester of a
+  the same ester. OPSIN reads the second and not the first. A half ester of a
   polybasic acid has no acyloxy spelling OPSIN reads, and its name does not ship.
 * ``preselected_cage`` (``validation.preselected_cage_twin``): (the Blue Book) 'bicyclo[4.2.1]nonasilane
-  (preselected name)' (:23618) and its general-nomenclature spelling by skeletal replacement 'nonasilabicyclo[4.2.1]nonane',
+  (preselected name)' and its general-nomenclature spelling by skeletal replacement 'nonasilabicyclo[4.2.1]nonane',
   which OPSIN reads; the preselected name of a von Baeyer or spiro system of one noncarbon element.
 * ``halido_o`` (``validation.halido_twin``): (the Blue Book) 'trichlorido(methyl)titanium'
-  (:39789) and the long-established ligand spelling 'trichloro(methyl)titanium',:39761,:39767),
+  and the long-established ligand spelling 'trichloro(methyl)titanium',
   which OPSIN reads; the additive names of the transition-metal producer, without a hapto descriptor.
 * ``uide_lambda`` (``validation.uide_twin``): ANIONS FORMED BY ADDITION OF HYDRIDE IONS
   (the Blue Book), method (1) 'diphenyliodanuide (PIN)' and its method (2) spelling
-  'diphenyl-lambda3-iodanide' (:41110), which OPSIN reads. The family is structure-blind like the
+  'diphenyl-lambda3-iodanide', which OPSIN reads. The family is structure-blind like the
   others but is not a rewrite of the name alone: the lambda number is the one method (2) pairs with
   an unmarked -uide name of the element, so it lives in its own module and is reached from
   :func:`twin_round_trip`; a general tier ships a name through its twin for this family and the next.
-* ``thioperoxol_sulfenic``, ``thioperoxol_peroxol`` (``validation.thioperoxol_twin``): THE SUFFIXES
+* ``thioperoxol_sulfenic````thioperoxol_peroxol`` (``validation.thioperoxol_twin``): THE SUFFIXES
   'SO-THIOPEROXOL', AND CHALOGEN ANALOGUES (the Blue Book), 'CH3-S-OH methane-SO-thioperoxol (PIN)
-  (not methanesulfenic acid)' (:24326); Basic functional suffixes (:17456), "-OS-thioperoxol for
-  -OSH" is 'peroxol' modified by functional replacement (:17460). The twin of '-SO-thioperoxol' is
+  (not methanesulfenic acid)'; Basic functional suffixes, "-OS-thioperoxol for
+  -OSH" is 'peroxol' modified by functional replacement. The twin of '-SO-thioperoxol' is
   '-sulfenic acid', that of '-OS-thioperoxol' is '-peroxol' read against the structure with the sulfur an
   oxygen; OPSIN has no grammar for either suffix at any tier. The default tier ships them through the twin; a
   general tier ships the name OPSIN reads itself, '(hydroxysulfanyl)methane', and the twin only for the anion of
   -S-OH, which has no such name, and as the safety net of a molecule that only the PIN path names
   (``validation.thioperoxol_twin``).
 * ``anhydride_acids`` (``validation.anhydride_acids``): Di- and polyanhydrides (the Blue Book)
-  'diacetic butanedioic dianhydride (PIN)' (:32386). No twin spelling of such a name exists (OPSIN reads a
+  'diacetic butanedioic dianhydride (PIN)'. No twin spelling of such a name exists (OPSIN reads a
   two-word anhydride only), so the check reads each acid word as ``<acid> acid`` and builds the poly-anhydride
   from those acids; it ships a name at the default tier only.
 * ``long_count`` (``validation.long_count_read_back``): Basic multiplicative prefixes (the Blue Book),
-   Derivation of basic numerical terms (:2811), Hydrocarbons (:7984) 'heptacontane (PIN)'. OPSIN
+  Derivation of basic numerical terms, Hydrocarbons 'heptacontane (PIN)'. OPSIN
   has a numerical term up to 50 and none above, so a name with a count word of 51 and more has no OPSIN reading and
   no twin spelling. The reconstructor builds the structure from the text of the name (the parent chain, its multiple
   bonds, its prefixes) and the constitution must be the input's, at every tier that ships a name OPSIN cannot read.
@@ -131,7 +131,7 @@ def _interior_phenalene(name: str) -> str:
     return _INTERIOR.sub("9b", name) if _PHENALENE.search(name) else name
 
 
-#: the PIN prefix of a nitrogen with three methyl groups,:42473) and the spelling OPSIN reads for it
+#: the PIN prefix of a nitrogen with three methyl groups and the spelling OPSIN reads for it
 _AMINIUMYL = re.compile(r"N,N-dimethylmethanaminiumyl")
 
 
@@ -224,14 +224,14 @@ def _assembly_diyl_enclosed(name: str) -> str:
 
 
 #: the italic element locant of a mixed chalcocarbonic acid ('carbamothioic O-acid', 'carbonodiselenoic Se,Se-acid',
-#::30768), which OPSIN 2.9.0 does not read; the word without it reads to the same InChIKey (the two
+#:), which OPSIN 2.9.0 does not read; the word without it reads to the same InChIKey (the two
 #: tautomers share it), and the locant itself is checked against the structure (spelling.checks_carbamothioic)
 _ACID_LOCANT = re.compile(r"(?<=ic) (?:O|S|Se|Te)(?:,(?:O|S|Se|Te))*-acid\b")
 
 
 def _oxamide_n_locants(name: str) -> str:
-    """'N1,N2-bis(cyanomethyl)oxamide (PIN)', the Blue Book; the N1/N2 locants of a diamide,
-     :32774) -> 'N,N'-bis(cyanomethyl)oxamide', the spelling OPSIN 2.9.0 reads (it finds no N2 on oxamide).
+    """'N1,N2-bis(cyanomethyl)oxamide (PIN)' (the Blue Book; the N1/N2 locants of a diamide,
+    ) -> 'N,N'-bis(cyanomethyl)oxamide', the spelling OPSIN 2.9.0 reads (it finds no N2 on oxamide).
     Only the locants of the part whose parent is 'oxamide', outside every enclosing mark, are rewritten."""
     parts = name.split("\u2014")
     for k, part in enumerate(parts):
@@ -311,7 +311,7 @@ def twin_round_trip(name: str, smiles: Optional[str]) -> Optional[str]:
     return "+".join(rules)
 
 
-#: an adduct name: components joined by em dashes, then the proportions ('ethane—boron (1/1)',
+#: an adduct name: components joined by em dashes, then the proportions ('ethane—boron (1/1)')
 _ADDUCT_NAME = re.compile(r"(?P<body>[^—]+(?:—[^—]+)+) \((?P<ratio>\d+(?:/\d+)+)\)")
 COMPONENT_ORDER_RULE = "component_order"
 
@@ -320,8 +320,8 @@ def component_order_twin(name: str) -> Optional[str]:
     """The adduct name with its first component, and that component's proportion, moved to the end; None when
     ``name`` is not an adduct name of matching proportions.
 
-     "Organic adducts" (the Blue Book): "the individual components are cited in the order of seniority
-    of classes (see ", and radicals head, so a radical component is cited first
+    "Organic adducts" (the Blue Book): "the individual components are cited in the order of seniority
+    of classes ", and radicals head so a radical component is cited first
     ('phenylboranylidene—bromomethane (1/1)'). OPSIN reads a leading radical word as a substituent prefix of the
     rest ("believes there to be 1 components") and reads the same components in the other order
     ('bromomethane—phenylboranylidene (1/1)'). The order of the components carries no structure, so the twin
@@ -334,7 +334,7 @@ def component_order_twins(name: str) -> list:
     """Every rotation of the components of the adduct name ``name`` (with their proportions), the first component
     moved to the end first: a radical component cited in the middle ('pyridine—methylarsanylidene—...',
     the seniority order of within the classes) is last in one of them. Empty when ``name`` is not an adduct
-    name of matching proportions or has more than:data:`_MAX_ROTATED` components."""
+    name of matching proportions or has more than :data:`_MAX_ROTATED` components."""
     m = _ADDUCT_NAME.fullmatch(name)
     if m is None:
         return []
@@ -385,7 +385,7 @@ def general_tier_twin_round_trip(name: str, smiles: Optional[str]) -> Optional[s
     id, or None. A name with a count word above 50 has no other spelling either, and OPSIN has no numerical term
     for it: the reconstructor reads it (``validation.long_count_read_back``). The preselected name of a cage of one
     noncarbon element ('bicyclo[2.2.1]heptasilane', ``validation.preselected_cage_twin``) ships here too: it has no
-    PIN, the Blue Book, a compound without carbon), it is the name (:23614) selects, the 'a'
+    PIN (the Blue Book, a compound without carbon), it is the name selects, the 'a'
     name being only "for use in general nomenclature", and no OPSIN grammar reads it. A biaryl axis cited with its
     locant ('(1M)-', ``validation.axis_identity``) ships here too: the name without the axis leaves a stereogenic unit
     out, and no OPSIN reads a locant before an axial descriptor (dan2097/opsin#356)."""
@@ -455,8 +455,8 @@ def twin_opsin_parse(name: str) -> Optional[str]:
 def twin_gate_ships(name: str, smiles: Optional[str], general_tier: bool = False) -> bool:
     """The twin branch of the validity gate: True, with the outcome ``twin_verified:<rules>``
     (``acid_split_verified:<rule>`` for a poly-anhydride, ``reconstructed:<rule>`` for a name the reconstructor
-    reads) recorded for ``name``, when:func:`twin_round_trip` verifies the twin of ``name``. A general
-    tier (``general_tier``) ships only a name of:func:`general_tier_twin_round_trip` through its twin."""
+    reads) recorded for ``name``, when :func:`twin_round_trip` verifies the twin of ``name``. A general
+    tier (``general_tier``) ships only a name of :func:`general_tier_twin_round_trip` through its twin."""
     rules = general_tier_twin_round_trip(name, smiles) if general_tier else twin_round_trip(name, smiles)
     if rules is None:
         return False

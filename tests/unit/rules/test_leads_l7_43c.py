@@ -1,9 +1,9 @@
 """Leads program L7 / 43c: aryl isocyanates and isothiocyanates are named substitutively.
 
- ISOCYANATES (the Blue Book),:26001: "Preferred IUPAC names are generated
+ISOCYANATES (the Blue Book),: "Preferred IUPAC names are generated
 substitutively using the prefix 'isocyanato' attached directly to a parent hydride.
-Previously, functional class names were recommended for this class." Examples:26007
-'isocyanatocyclohexane (PIN) cyclohexyl isocyanate' and:26009 'isothiocyanatobenzene
+Previously, functional class names were recommended for this class." Examples
+'isocyanatocyclohexane (PIN) cyclohexyl isocyanate' and 'isothiocyanatobenzene
 (PIN) phenyl isothiocyanate'.
 
 The handlers used to keep the functional-class form for an AROMATIC attachment and
@@ -11,8 +11,8 @@ labelled 'phenyl isocyanate' pin_verified (a non-PIN name labelled PIN). Every n
 below is checked by an independent, fresh OPSIN 2.9.0 parse (not the engine's own
 validity oracle) against the input's full InChIKey.
 
-An acyl isocyanate is a different class, the Blue Book; example
-:23138 'CH3-CO-NCO acetyl isocyanate (PIN; '): functional class, unchanged.
+An acyl isocyanate is a different class (the Blue Book; example
+'CH3-CO-NCO acetyl isocyanate (PIN)'): functional class, unchanged.
 """
 import pytest
 
@@ -38,10 +38,10 @@ ARYL = [
 # (smiles, name) -- already substitutive, or a different class: must not change.
 CONTROLS = [
     ("O=C=NC", "isocyanatomethane"),
-    ("O=C=NC1CCCCC1", "isocyanatocyclohexane"),          # BB:26007 verbatim
+    ("O=C=NC1CCCCC1", "isocyanatocyclohexane"),          # the Blue Book verbatim
     ("O=C=NCc1ccccc1", "(isocyanatomethyl)benzene"),
     ("S=C=NCc1ccccc1", "(isothiocyanatomethyl)benzene"),
-    ("CC(=O)N=C=O", "acetyl isocyanate"),                  # acyl: (BB:23138)
+    ("CC(=O)N=C=O", "acetyl isocyanate"),                  # acyl: (the Blue Book)
 ]
 
 

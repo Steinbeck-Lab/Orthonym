@@ -10,8 +10,8 @@ That premise is REFUTED on HEAD 8773c400 for the entry point the eval harness
 (→ ``name_tiered``) actually use: the whole addressable class already EMITS an
 RT-verified (full-InChIKey) name at best-effort tier via the general engine.
 The trace's "abstains today" was an artifact of probing through
-``name_with_confidence`` — an entry point that DIVERGES from
-``name`` / ``name_tiered`` (it abstains where they emit) and is used by
+``name_with_confidence()`` — an entry point that DIVERGES from
+``name()`` / ``name_tiered()`` (it abstains where they emit) and is used by
 neither harness (only ``name_compound(..., include_confidence=True)`` reaches it).
 
 Full analysis: `internal notes`.
@@ -48,8 +48,8 @@ WITNESS = "COP(=O)(O)OC[C@H](N)C(=O)O"  # O-phospho-L-serine methyl ester
 WITNESS_PIN = "(2S)-2-amino-3-{[hydroxy(methoxy)phosphoryl]oxy}propanoic acid"
 
 # --- invariant-14 controls: symmetric / small phosphate (di)esters that ALREADY
-# name and MUST stay byte-identical (they never reach the substituent_no_prefix_form site —
-# polyfunctional declines them, substituent_no_prefix_form does not fire). ---
+#     name and MUST stay byte-identical (they never reach the substituent_no_prefix_form site —
+#     polyfunctional declines them, substituent_no_prefix_form does not fire). ---
 SYMMETRIC_CONTROLS = {
     "COP(=O)(O)OC": "dimethyl hydrogen phosphate",
     "CCOP(=O)(O)OCC": "diethyl hydrogen phosphate",
@@ -80,7 +80,7 @@ def test_symmetric_diester_controls_byte_identical_besteffort(smiles, expected):
 @pytest.mark.opsin_gate  # production runs gate-ON; the rescue depends on it
 def test_witness_emits_pin_ordered_prefix_at_besteffort_tiered():
     """The witness already names via the eval/breadth entry point
-    (``name_tiered``) at best-effort tier T3, with the P-14.5.2 alphabetical
+    (``name_tiered``) at best-effort tier T3, with the alphabetical
     prefix order ``hydroxy(methoxy)phosphoryl`` — NOT the head-first order."""
     res = Orthonym(general_fallback=True).name_tiered(WITNESS)
     assert res.get("name") == WITNESS_PIN

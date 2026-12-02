@@ -2,9 +2,9 @@
 Regression tests for a phase Plan 01 format/decomposition fixes.
 
 Tests cover:
--: Double N- prefix patterns eliminated
--: Amino/hydroxy duplication eliminated
--: HW elision correct, garbled suffix detection
+- Double N- prefix patterns eliminated
+- Amino/hydroxy duplication eliminated
+- HW elision correct, garbled suffix detection
 
 Each test verifies both:
 1. Negative: bad pattern does NOT appear in the generated name

@@ -15,7 +15,7 @@ IUPAC 2013 chain orientation criteria (applied in order):
     c. Lowest locants for double bonds (if tie with triple bonds)
     d. Lowest locants for substituents (detachable prefixes)
 
-Reference: IUPAC 2013 Blue Book,,,
+Reference: IUPAC 2013 Blue Book
 """
 
 from collections import defaultdict
@@ -28,12 +28,12 @@ from .lambda_convention import nonstandard_bonding_number
 # Element-seniority order for numbering tie-breaks (DD4 / Phase E1).
 #
 # Single source of truth for the IUPAC 2013 element-seniority sequence used in
-# numbering decisions / skeletal-replacement;
-# senior-acyclic-heteroatom; (b) fused-ring). Lower rank = SENIOR
+# numbering decisions (/ skeletal-replacement
+# senior-acyclic-heteroatom; fused-ring). Lower rank = SENIOR
 # (gets the lower locant when a positional set ties).
 #
-# F < Cl < Br < I < At < O < S < Se < Te < Po < N < P < As < Sb < Bi
-# < C < Si < Ge < Sn < Pb < B < Al < Ga < In < Tl
+#   F < Cl < Br < I < At < O < S < Se < Te < Po < N < P < As < Sb < Bi
+#     < C < Si < Ge < Sn < Pb < B < Al < Ga < In < Tl
 #
 # Before E1 there were 3+ divergent heteroatom-seniority tables
 # (ring_substituents._HETEROATOM_SENIORITY, ring_selection._HETEROATOM_SENIORITY,
@@ -41,7 +41,7 @@ from .lambda_convention import nonstandard_bonding_number
 # table; the numbering consumer (ring_substituents._HETEROATOM_SENIORITY) is
 # derived from it. ring_selection's table is a genuinely-different
 # ring-selection order (lock) and is intentionally left separate.
-# Source: https://iupac.qmul.ac.uk/BlueBook/P1.html; DD4.
+# Source: https://iupac.qmul.ac.uk/BlueBook/P1.html DD4.
 # ---------------------------------------------------------------------------
 _ELEMENT_NUMBERING_ORDER: List[str] = [
     'F', 'Cl', 'Br', 'I', 'At',
@@ -76,7 +76,7 @@ _Locant = Union[int, Tuple[int, str]]
 # Bare-string fusion/prime locants ('4a', '10b', "2'") are the canonical form
 # stored in the fused-ring iupac_locants catalog tables (data/fused_heterocycles.py
 # et al.). They reach compare_locant_sets through the ring parent-selection pool
-# (p44_scorer._candidate_locants) UNCOERCED, and the fast-path sorted below then
+# (p44_scorer._candidate_locants) UNCOERCED, and the fast-path sorted() below then
 # raises "'<' not supported between 'str' and 'int'" on a str/int-mixed set --
 # which crashed _classify and abstained N fused polycyclics (measured 2026-09-08).
 # _coerce_bare_locant normalizes them to the declared _Locant contract so the sort
@@ -110,7 +110,7 @@ def cascade_locant(loc) -> _Locant:
     beside it, ``('7a', "'")`` (``_locant_display`` renders that as ``7'a``). The cascade's
     consumers (``p44_scorer``, ``_build_ring_pos``) take only ``int`` or ``(int, str)``, so the base
     number moves to the int and the letter and prime to the str: ``('7a', "'") -> (7, "a'")``. The
-    numeric part orders as a number: 4, 4', 4a, 4'a, 10), which the string ``'10a'`` <
+    numeric part orders as a number (4, 4', 4a, 4'a, 10), which the string ``'10a'`` <
     ``'7a'`` did not."""
     prime = ""
     if isinstance(loc, tuple) and len(loc) == 2 and isinstance(loc[0], str):
@@ -130,7 +130,7 @@ def _assert_homogeneous_locants(locants: List[_Locant]) -> None:
     Per a phase: after coercion, a locant list must be uniformly
     int OR uniformly tuple. Mixed types indicate a caller bug (e.g.,
     ring_info populated only partially) and would cause Python's
-    ``sorted`` / ``min`` to raise ``TypeError`` on mixed int/tuple
+    ``sorted()`` / ``min()`` to raise ``TypeError`` on mixed int/tuple
     comparison.
 
     Empty lists are vacuously homogeneous and return silently.
@@ -179,7 +179,7 @@ def build_atom_to_locant(principal_chain: List[int]) -> Dict[int, int]:
     Examples:
         >>> build_atom_to_locant([5, 3, 1, 0])
         {5: 1, 3: 2, 1: 3, 0: 4}
-        >>> build_atom_to_locant()
+        >>> build_atom_to_locant([])
         {}
         >>> build_atom_to_locant([0])
         {0: 1}
@@ -201,7 +201,7 @@ def compare_locant_sets(
     If all compared elements are equal, the shorter set wins (fewer locants
     needed means simpler name). If completely identical, returns 0.
 
-    a phase extension (,): also accepts ``List[Tuple[int, str]]``
+    a phase extension (): also accepts ``List[Tuple[int, str]]``
     with first-point-of-difference semantics for fusion atoms. When one
     list contains tuples and the other contains ints, all ints are coerced
     to ``(n, '')`` tuples internally — empty string sorts before any
@@ -232,13 +232,13 @@ def compare_locant_sets(
         >>> compare_locant_sets([(4, 'a'), (5, '')], [(4, 'b'), (5, '')])
         -1
 
-    Source: https://iupac.qmul.ac.uk/BlueBook/P1.html,
+    Source: https://iupac.qmul.ac.uk/BlueBook/P1.html
     Source: a phase (locant type safety); a phase /
     """
     # Normalize bare-string fusion/prime locants ('4a' -> (4, 'a'), '5' -> 5)
     # to the int / (int, str) contract BEFORE the type dispatch below. Without
     # this a str/int-mixed set (e.g. [1..7, '3a', '7a']) crashed the fast-path
-    # sorted. Pure-int and pure-tuple lists contain no str and are untouched,
+    # sorted(). Pure-int and pure-tuple lists contain no str and are untouched,
     # so their ordering is byte-identical to before this coercion.
     if any(isinstance(x, str) for x in set_a) or any(isinstance(x, str) for x in set_b):
         set_a = [_coerce_bare_locant(x) for x in set_a]
@@ -246,7 +246,7 @@ def compare_locant_sets(
 
     # a phase: tuple-coercion entry path. If either list contains a
     # tuple locant, coerce all ints to (n, '') tuples in BOTH lists so
-    # Python's sorted/comparison operators stay type-safe. Pure-int
+    # Python's sorted()/comparison operators stay type-safe. Pure-int
     # lists fall through to the back-compat fast path unchanged.
     any_tuple = (
         any(isinstance(x, tuple) for x in set_a)
@@ -282,23 +282,23 @@ def compound_aware_multibond_set(
     a2l: Dict[int, int],
     bonds,
 ) -> Tuple[Tuple[int, int], ...]:
-    """(1)/(2) [the Blue Book,:16683] multi-bond / double-
+    """/(2) [the Blue Book, ] multi-bond / double-
     bond-only locant-SET comparator, for use ONLY when a ring triple bond is
     present alongside ring double bond(s) (bi-/polycyclic von Baeyer systems
     with mixed unsaturation).
 
-    Unlike (2)'s explicit "any number in parentheses is ignored"
-    (:16657 -- a NAIVE cited-locant compare, i.e. ``compare_locant_sets`` on
+    Unlike 's explicit "any number in parentheses is ignored"
+    (-- a NAIVE cited-locant compare, i.e. ``compare_locant_sets`` on
     ``sorted(min(a2l[a], a2l[b]) for a, b in bonds)``), 's own
     worked example for this criterion (bicyclo[8.3.1]tetradeca-4,6,10-
-    trien-2-yne, PIN,:16693) is a COUNTER-EXAMPLE to that naive reading:
+    trien-2-yne, PIN) is a COUNTER-EXAMPLE to that naive reading:
     the REJECTED numbering (``...-1(13),4,6-trien-8-yne``) has a lower
     NAIVE cited-locant set (``{1,4,6,8}`` < ``{2,4,6,10}``) yet loses. Each
     bond is therefore ranked by ``(is_compound, cited_locant)`` before
     sorting, so a bond needing a compound locant never wins a rank
     position on the strength of its numerically-low cited half -- "the
-    seniority of single locants over compound locants... extended to von
-    Baeyer systems" (BBv2 Note at:16639) applied as the tie-break within
+    seniority of single locants over compound locants ... extended to von
+    Baeyer systems" (BBv2 Note at) applied as the tie-break within
     this SET.
 
     Returns a tuple of ``(is_compound, cited_locant)`` pairs, sorted --
@@ -307,9 +307,9 @@ def compound_aware_multibond_set(
     tuple here has the same shape: 2-tuples of ints, never a bare int or a
     fusion ``(int, str)`` locant).
 
-    Shared by ``bicyclo.py::get_bicyclo_numbering`` (bicyclic
+    Shared by ``bicyclo.py::get_bicyclo_numbering`` (bicyclic)
     and ``polycyclic.py::VonBaeyerAnalyzer._unsaturation_locant_key``
-    (tri-/polycyclic so the two engines apply one rule, not two.
+    (tri-/polycyclic) so the two engines apply one rule, not two.
     """
     return tuple(sorted(
         (0 if abs(a2l[a] - a2l[b]) == 1 else 1, min(a2l[a], a2l[b]))
@@ -324,13 +324,13 @@ def _compare_heteroatom_seniority(
     """Compare two heteroatom (locant, element) lists for numbering.
 
     Implements the skeletal/replacement + fused-ring numbering rule:
-      1. lowest heteroatom locant SET, kind-agnostic /
-         (a)) — via ``compare_locant_sets`` on the positions;
+      1. lowest heteroatom locant SET, kind-agnostic (/
+         ) — via ``compare_locant_sets`` on the positions;
       2. on a positional tie, the lower locant goes to the element highest in
-         the element-seniority order / (b)) — compared
+         the element-seniority order (/) — compared
          element-by-element from most senior to least.
 
-    Worked example (BlueBook: ``2-oxa-4,6,8-trisilanonane`` — the
+    Worked example (BlueBook): ``2-oxa-4,6,8-trisilanonane`` — the
     locant sets ``{2,4,6,8}`` tie, so O (senior to Si) takes locant 2.
 
     Returns -1 if ``a`` is preferred, +1 if ``b``, 0 if genuinely equivalent.
@@ -360,7 +360,7 @@ def _compare_heteroatom_seniority(
 
 
 def compare_numbering(candidate_a: Dict, candidate_b: Dict) -> int:
-    """Fully-ordered deterministic numbering tie-break + layers).
+    """Fully-ordered deterministic numbering tie-break (+ layers).
 
     The single shared lowest-locant comparator routed through by all three
     numbering engines (skeletal-replacement, fused-ring/PAH, benzene ring) so
@@ -371,23 +371,23 @@ def compare_numbering(candidate_a: Dict, candidate_b: Dict) -> int:
 
     Each candidate is a dict carrying only the tiers relevant to the call; a
     missing key means that tier is unconstrained (ties). Tiers, applied in the
-     order:
+    order:
 
-      'heteroatoms' list of (locant, element) — positional set (b)
-                     then element-seniority lowest-locant /
-      'indicated_h' indicated-hydrogen locant set (c))
-      'pcg' principal-characteristic-group locant set (d))
-      'substituents' detachable-prefix locant set (f))
-      'alpha' sortable key giving the alphabetically-first (g))
+      'heteroatoms' list of (locant, element) — positional set (
+                     then element-seniority lowest-locant /)
+      'indicated_h' indicated-hydrogen locant set
+      'pcg' principal-characteristic-group locant set
+      'substituents' detachable-prefix locant set
+      'alpha' sortable key giving the alphabetically-first
                      prefix the lowest locant
-      'isotopes' ``locant_omission.isotope_locant_key`` (i))
-      'cip' ``naming_utils.numbering_cip_key`` (j))
+      'isotopes' ``locant_omission.isotope_locant_key``
+      'cip' ``naming_utils.numbering_cip_key``
 
     Returns -1 if ``candidate_a`` is preferred, +1 if ``candidate_b``, 0 if
     every active tier ties. ``compare_locant_sets`` is reused unchanged as the
     positional primitive — this comparator is additive alongside it.
     """
-    # Tier 1 — heteroatom set (b) / (b)): positional, then
+    # Tier 1 — heteroatom set (/): positional, then
     # element seniority. Heteroatoms are part of the parent hydride and
     # outrank the suffix for numbering.
     a_het, b_het = candidate_a.get('heteroatoms'), candidate_b.get('heteroatoms')
@@ -396,7 +396,7 @@ def compare_numbering(candidate_a: Dict, candidate_b: Dict) -> int:
         if result != 0:
             return result
 
-    # Tier 2 — indicated hydrogen (c)): lowest locants for
+    # Tier 2 — indicated hydrogen: lowest locants for
     # indicated hydrogen, before the principal-group suffix tier.
     a_ih, b_ih = candidate_a.get('indicated_h'), candidate_b.get('indicated_h')
     if a_ih is not None or b_ih is not None:
@@ -404,21 +404,21 @@ def compare_numbering(candidate_a: Dict, candidate_b: Dict) -> int:
         if result != 0:
             return result
 
-    # Tier 3 — principal characteristic group (d) / (d)).
+    # Tier 3 — principal characteristic group (/).
     a_pcg, b_pcg = candidate_a.get('pcg'), candidate_b.get('pcg')
     if a_pcg is not None or b_pcg is not None:
         result = compare_locant_sets(a_pcg or [], b_pcg or [])
         if result != 0:
             return result
 
-    # Tier 4 — detachable-substituent set (f)).
+    # Tier 4 — detachable-substituent set.
     a_sub, b_sub = candidate_a.get('substituents'), candidate_b.get('substituents')
     if a_sub is not None or b_sub is not None:
         result = compare_locant_sets(a_sub or [], b_sub or [])
         if result != 0:
             return result
 
-    # Tier 5 — alphabetically-first prefix lowest locant (g)).
+    # Tier 5 — alphabetically-first prefix lowest locant.
     a_alpha, b_alpha = candidate_a.get('alpha'), candidate_b.get('alpha')
     if a_alpha is not None or b_alpha is not None:
         if a_alpha is None:
@@ -432,9 +432,9 @@ def compare_numbering(candidate_a: Dict, candidate_b: Dict) -> int:
 
     # Tiers 6 and 7 -- (i) the lowest locants to the isotopically modified atoms (the Blue Book), then
     # (j) the CIP stereodescriptors of the parent and those cited inside its prefixes, together, at their
-    # locants (:3346), as ``assembly.locant_omission.isotope_locant_key`` and ``naming_utils.numbering_cip_key``
-    # build them; (g) leaves R and S out,:3446) and "isotopic modifications have seniority for low
-    # locants over stereodescriptors described in (j) below" (:3346).
+    # locants, as ``assembly.locant_omission.isotope_locant_key`` and ``naming_utils.numbering_cip_key``
+    # build them; (g) leaves R and S out and "isotopic modifications have seniority for low
+    # locants over stereodescriptors described in (j) below".
     for tier in ('isotopes', 'cip'):
         a_key, b_key = candidate_a.get(tier), candidate_b.get(tier)
         if (a_key or ()) != (b_key or ()):
@@ -445,7 +445,7 @@ def compare_numbering(candidate_a: Dict, candidate_b: Dict) -> int:
 
 def suffix_heteroatoms(features) -> Set[int]:
     """The heteroatoms of the principal characteristic group of ``features`` (the N of an amine, the O of an alcohol):
-    the groups they stand in are the suffix, and no prefix of criterion (d) of:func:`orient_chain`."""
+    the groups they stand in are the suffix, and no prefix of criterion (d) of :func:`orient_chain`."""
     matches = getattr(features, 'principal_group_atoms', None) or \
         (getattr(features, 'functional_groups', None) or {}).get(features.principal_group) or ()
     return {a for m in matches for a in m if features.mol.GetAtomWithIdx(a).GetAtomicNum() not in (1, 6)}
@@ -454,13 +454,13 @@ def suffix_heteroatoms(features) -> Set[int]:
 def _detachable_prefix_locants(mol, atom_to_locant, substituent_positions, principal_group_heteroatoms) -> list:
     """The sorted locants of the detachable prefixes of a numbered chain, each a ``(kind, locant)`` pair.
 
-     "Numbering", criterion (f) (the Blue Book): "detachable alphabetized prefixes, all considered together
+    "Numbering", criterion (f) (the Blue Book): "detachable alphabetized prefixes, all considered together
     in a series of increasing numerical order". Every prefix counts, so a chain atom with two of them gives its
     locant twice ({1,1,2} is lower than {1,2,2}). The principal characteristic group is the suffix, decided by
     criterion (c), and is no prefix (its heteroatom is the atom of the group bonded to the chain; a group that holds
     one deeper in a substituent is a prefix); the substituents of the nitrogen of a principal amine are prefixes cited with the
-    italic locant N and the locant of the chain atom of the nitrogen ('N1', 'N2'), and "Italic capital... letter
-    locants are lower than... numerals",:3195): kind 0 for an N-substituent, kind 1 for a numbered one."""
+    italic locant N and the locant of the chain atom of the nitrogen ('N1', 'N2'), and "Italic capital ... letter
+    locants are lower than ... numerals": kind 0 for an N-substituent, kind 1 for a numbered one."""
     keys = []
     for atom, groups in substituent_positions.items():
         locant = atom_to_locant.get(atom)
@@ -496,7 +496,7 @@ def orient_chain(
         b. Lowest locants for multiple bonds (double + triple, as a set)
         c. Lowest locants for double bonds specifically
         d. Lowest locants for substituents (detachable prefixes)
-        e. Lowest locant for alphabetically first substituent (g))
+        e. Lowest locant for alphabetically first substituent
 
     For pure hydrocarbons (no principal group), criterion (a) is skipped.
 
@@ -532,7 +532,7 @@ def orient_chain(
     if principal_group_atoms:
         pg_on_chain = principal_group_atoms & chain_set
         if not pg_on_chain:
-            # (a) /: a principal group whose defining atoms are NOT
+            # / a principal group whose defining atoms are NOT
             # chain atoms (-SO3H / -PO3H2: the S/P and its O's hang OFF a chain
             # carbon) is located by the CHAIN CARBON that bears it. Without this,
             # criterion (a) was skipped for such groups and a mere substituent stole
@@ -593,10 +593,10 @@ def orient_chain(
             if fwd_locants != rev_locants:
                 return forward if fwd_locants < rev_locants else reverse
 
-    # --- Criterion (d.5): (h) nonstandard-valence atom lower locant ---
+    # --- Criterion (d.5): nonstandard-valence atom lower locant ---
     # When the substituent locant SETS tie, the chain position bearing a
     # substituent whose attachment atom is in a NONSTANDARD (λ) valence state
-    # takes the lower locant (BB (h), the Blue Book,3334:
+    # takes the lower locant (BB the Blue Book:
     # 'OC(C[PH4])CP' -> '1-(λ5-phosphanyl)-3-phosphanylpropan-2-ol'; the λ5 arm
     # is given C1). Runs BEFORE the alphanumerical criterion (e). Canonical:
     # driven by the perceived λ bonding number, not atom order.
@@ -624,7 +624,7 @@ def orient_chain(
     prefix_names = _lazy_prefix_names(chain, substituent_positions, mol)
 
     # --- Criterion (e): Lowest locant for alphabetically first substituent ---
-    # (g): when substituent locant sets are identical in both directions,
+    # when substituent locant sets are identical in both directions,
     # prefer the orientation giving the lowest locant to the first-cited prefix
     # (alphabetically first substituent).
     if substituent_positions:
@@ -642,10 +642,10 @@ def orient_chain(
     if iso:
         return forward if iso < 0 else reverse
 
-    # --- Criterion (f): (j) CIP-stereodescriptor lowest-locant tie-break ---
+    # --- Criterion (f): CIP-stereodescriptor lowest-locant tie-break ---
     # Reached only when (a)-(e) all tie: the two orientations differ only in the
     # locants their CIP stereodescriptors receive (meso-type / symmetric chains).
-    # BB (j) (the Blue Book): the lower locant is assigned to the
+    # BB (the Blue Book): the lower locant is assigned to the
     # PREFERRED descriptor of each pair -- Z over E, R over S, M over P, and r
     # over s (pseudoasymmetry). _cip_numbering_key ranks through
     # cip_locant_rank_key, which reads the SAME preference table as the citation
@@ -699,7 +699,7 @@ def get_functional_group_locants(
 
     When an RDKit mol is provided, the function selects the on-chain
     carbon with the most bonds to heteroatoms (O, N, S, etc.) within the
-    match. This correctly handles SMARTS patterns where a neighbor carbon
+    match.  This correctly handles SMARTS patterns where a neighbor carbon
     appears before the key carbon in the match tuple (e.g. the ketone
     pattern ``[#6][CX3](=O)[#6]``).
 
@@ -710,7 +710,7 @@ def get_functional_group_locants(
         fg_atom_tuples: List of atom index tuples from SMARTS matching.
                         Each tuple contains indices of atoms in one FG instance.
         atom_to_locant: Mapping from atom index to locant (from build_atom_to_locant).
-        mol: Optional RDKit Mol object. When provided, used to score
+        mol: Optional RDKit Mol object.  When provided, used to score
              candidate carbon atoms by their heteroatom connectivity.
 
     Returns:
@@ -740,7 +740,7 @@ def _pick_locant_atom(
         1. Collect all carbon atoms in the match that lie on the chain.
         2. If *mol* is available, score each candidate by the number of
            bonds it has to heteroatoms (non-C, non-H) within the same
-           match tuple. The atom with the highest score is the
+           match tuple.  The atom with the highest score is the
            functional-group carbon.
         3. On tie (or when mol is unavailable), return the first
            candidate in match-tuple order.
@@ -769,12 +769,12 @@ def _pick_locant_atom(
         # SMARTS that deliberately exclude the attachment carbon from the match
         # arity and assert it only via a recursive environment -- e.g. the
         # sulfinic / sulfonic oxoacid patterns
-        # '[SX3;$([SX3][#6])](=O)[OX2H1]' / '[SX4;$([SX4][#6])](=O)(=O)[OX2H1]'
+        #   '[SX3;$([SX3][#6])](=O)[OX2H1]' / '[SX4;$([SX4][#6])](=O)(=O)[OX2H1]'
         # match only (S, O, O[, O]); the chain carbon that BEARS the group is a
         # NEIGHBOR of a match atom, not a member of the match (the recursive
         # $(...) keeps the inorganic-oxoacid distinction). Walk the match atoms'
         # neighbors and return the chain carbon that bears the group so its
-        # suffix locant is cited /: 'butane-2-sulfinic acid',
+        # suffix locant is cited (/ 'butane-2-sulfinic acid',
         # 'butane-2-sulfonic acid' -- not the locant-dropped 'butanesulfinic acid'
         # that mis-names a secondary-carbon attachment as a primary one).
         for atom_idx in match_tuple:
@@ -827,7 +827,7 @@ def get_bond_locants(
 
     Examples:
         >>> chain = [0, 1, 2, 3]
-        >>> bonds = [(1, 2)] # bond between atoms 1 and 2
+        >>> bonds = [(1, 2)]  # bond between atoms 1 and 2
         >>> atom_to_locant = {0: 1, 1: 2, 2: 3, 3: 4}
         >>> get_bond_locants(chain, bonds, atom_to_locant)
         [2]
@@ -844,7 +844,7 @@ def get_bond_locants(
 
 
 def _lazy_prefix_names(chain: List[int], substituent_positions: Dict[int, List], mol):
-    """A call that gives:func:`_chain_prefix_names` of the chain, made once and only when a tie asks."""
+    """A call that gives :func:`_chain_prefix_names` of the chain, made once and only when a tie asks."""
     made: List[List[Tuple[int, str]]] = []
 
     def names() -> List[Tuple[int, str]]:
@@ -856,8 +856,8 @@ def _lazy_prefix_names(chain: List[int], substituent_positions: Dict[int, List],
 
 def _isotope_choice(mol, fwd_map: Dict[int, int], rev_map: Dict[int, int]) -> int:
     """-1 when the forward numbering, +1 when the reverse one gives the lower locants to the isotopically modified
-    atoms or groups, 0 when they tie: (i) (the Blue Book, under '### **** NUMBERING'), which comes
-    before (j) (:3346): "isotopic modifications have seniority for low locants over stereodescriptors described in
+    atoms or groups, 0 when they tie: (the Blue Book, under '### NUMBERING'), which comes
+    before (j): "isotopic modifications have seniority for low locants over stereodescriptors described in
     (j) below"."""
     from ..assembly.locant_omission import isotope_locant_key
     fwd, rev = isotope_locant_key(mol, fwd_map), isotope_locant_key(mol, rev_map)
@@ -870,7 +870,7 @@ def _chain_prefix_names(
     mol,
 ) -> List[Tuple[int, str]]:
     """``(chain atom, name of the prefix it carries)`` for every substituent of the chain, the prefix
-    named as it is cited (with its stereodescriptors) -- what (g) orders and (j) reads."""
+    named as it is cited (with its stereodescriptors) -- what orders and (j) reads."""
     from ..assembly.naming_utils import get_alkyl_name
 
     chain_set = set(chain)
@@ -893,7 +893,7 @@ def _chain_prefix_names(
             # (sub_atoms comes from a set — position 0 is arbitrary).
             #
             # 2026-09-25 (pre-existing-failures plan, Task 5, R26): the same holds
-            # for EVERY substituent. (g) (the Blue Book) "lowest locants
+            # for EVERY substituent. (the Blue Book) "lowest locants
             # for the substituent cited first as a prefix in the name" -- cited
             # first by its real prefix name. The fabricated keys were the
             # lower-case element symbol for a carbon-free group and 'alkyl by carbon
@@ -1016,7 +1016,7 @@ def _cip_numbering_key(chain: List[int], atom_to_locant: Dict[int, int],
                        double_bonds: List[Tuple[int, int]],
                        chain_set: Set[int], mol,
                        prefix_names: Optional[List[Tuple[int, str]]] = None) -> tuple:
-    """(j) key of a chain's CIP stereodescriptors WITH their locants.
+    """key of a chain's CIP stereodescriptors WITH their locants.
 
     Collects every stereodescriptor the assembled name would cite for this
     orientation -- atom stereocentres (R/S/r/s/M/P) and stereogenic double bonds
@@ -1026,7 +1026,7 @@ def _cip_numbering_key(chain: List[int], atom_to_locant: Dict[int, int],
     TABLE with the citation tie-break (``prefix_citation_sort_key`` tier 3), so the
     two never disagree -- and a plain string comparison silently gets Z-vs-E
     backwards, because 'Z' is senior to 'E' although 'E' < 'Z' alphabetically
-    (j) /:45363). The locants are part of the key: ranking the codes alone
+    (/). The locants are part of the key: ranking the codes alone
     tied '(2S)-' with '(4S)-pentane-2,4-diol' (one specified centre) and let the
     input direction decide; (j) gives the lower locant to the descriptor.
 
@@ -1037,8 +1037,8 @@ def _cip_numbering_key(chain: List[int], atom_to_locant: Dict[int, int],
 
     ``prefix_names`` are the ``(chain atom, prefix name)`` pairs of the substituents: the descriptors cited
     inside them are ranked together with the chain's own, at the locant of the atom each hangs on
-    (:func:`naming_utils.numbering_cip_key`; ``(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol (PIN)``,:3403,
-    "the choice is between 'E' and 'Z' for position '2', not between 'R' and 'S' for position '4'",:3405).
+    (:func:`naming_utils.numbering_cip_key`; ``(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol (PIN)``,
+    "the choice is between 'E' and 'Z' for position '2', not between 'R' and 'S' for position '4'").
     """
     from ..assembly.naming_utils import numbering_cip_key
     items: List[Tuple[int, str]] = []
@@ -1054,7 +1054,7 @@ def _cip_numbering_key(chain: List[int], atom_to_locant: Dict[int, int],
                               bond.GetProp('_CIPCode')))
     # A stereogenic double bond from a chain atom to a substituent (an '-ylidene'
     # prefix) is cited at that chain atom's locant ('(2Z,3E)-2,3-diethylidene
-    # butanedioic acid'), so (j) (:3346) ranks it with the chain's own.
+    # butanedioic acid'), so ranks it with the chain's own.
     from rdkit import Chem as _Chem
     for bond in mol.GetBonds():
         if (bond.GetBondType() != _Chem.BondType.DOUBLE

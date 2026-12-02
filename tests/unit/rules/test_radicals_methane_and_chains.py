@@ -25,8 +25,8 @@ from tests.support.read_back import same_canonical_smiles
 def test_named(smiles, expected):
     with jvm_slots(1, purpose="test-radical-methane-chain"):
         if is_carbon_free(smiles):
-            # a preselected name, no PIN (user decision 2026-11-02; ``pin_tiers.CARBON_FREE_RULE``,
-            # the Blue Book,:2058): the default tier declines it, the strict path builds the name
+            # a preselected name, no PIN (user decision 2026-11-02``pin_tiers.CARBON_FREE_RULE``
+            # the Blue Book): the default tier declines it, the strict path builds the name
             assert_default_tier_declines(smiles)
             row = strict_path_row(smiles)
         else:

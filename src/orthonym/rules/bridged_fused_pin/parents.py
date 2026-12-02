@@ -1,13 +1,13 @@
 """The fused parent of a bridged fused ring system: its name and every IUPAC numbering.
 
- (the Blue Book): "Bridges are selected so that a recommended fused ring
+(the Blue Book): "Bridges are selected so that a recommended fused ring
 system as described in through is the parent fused ring system that is
-bridged." (:14245): "The ring system that remains after removal of the
-bridge(s) is named according to through." (:14177): "The fused
-ring system to be bridged is numbered in the usual way." (:12493): "Anthracene,
+bridged.": "The ring system that remains after removal of the
+bridge(s) is named according to through.": "The fused
+ring system to be bridged is numbered in the usual way.": "Anthracene,
 phenanthrene, acridine, carbazole, xanthene and its chalcogen analogues, purine, and
 cyclopenta[a]phenanthrene are exceptions; traditional numberings are retained."
- (:12501): numbering proceeds "around the system, including fusion
+: numbering proceeds "around the system, including fusion
 heteroatoms but not fusion carbon atoms. Each fusion carbon atom is given the same number
 as the immediately preceding nonfusion skeletal atom, modified by a Roman letter".
 
@@ -41,7 +41,7 @@ Locant = Union[int, str]
 #: its chalcogen analogues, purine, and cyclopenta[a]phenanthrene are exceptions; traditional
 #: numberings are retained." Of these, the parents whose fusion carbon atoms carry plain
 #: numbers (the steroid numbering 5, 8, 9, 10, 13, 14) are listed here, and purine, whose fusion carbons
-#: are C4 and C5 Numbering (a), the Blue Book: "when the numbering of a system is fixed,
+#: are C4 and C5 (Numbering (a), the Blue Book: "when the numbering of a system is fixed,
 #: for example in purine, anthracene, and phenanthrene, this numbering must be used, both in PINs and in
 #: general nomenclature"); the others keep their lettered fusion locants.
 TRADITIONAL_NUMBERING = frozenset({"cyclopenta[a]phenanthrene", "purine"})
@@ -54,10 +54,10 @@ TRADITIONAL_NUMBERING = frozenset({"cyclopenta[a]phenanthrene", "purine"})
 #: the engine's tables also hold general-nomenclature names ('1,2-benzisoxazole',
 #: 'beta-carboline', 'imidazo[2,1-b]thiazole') that read back to the
 #: right structure but are not PINs. Three names have no bare '(PIN)' line: 'heptalene'
-#: cites the list of hydrocarbon parent components (:14776; the rule
-#::11455 forms the name, and the PIN at:14599 is a dimethyl derivative of it);
+#: cites the list of hydrocarbon parent components (the rule
+#: forms the name, and the PIN at is a dimethyl derivative of it);
 #: 'dibenzo[b,d]thiophene' and 'benzo[7]annulene' cite a derived example, the
-#: 2H-5-lambda4 PIN at:14555 and '6,7-dihydro-5H-benzo[7]annulene (PIN)' at:17032.
+#: 2H-5-lambda4 PIN at and '6,7-dihydro-5H-benzo[7]annulene (PIN)' at.
 PIN_PARENT_NAMES: Dict[str, int] = {
     "acenaphthylene": 11493, "acridine": 11707, "anthracene": 11386,
     "as-indacene": 11408, "azulene": 11412, "benzo[7]annulene": 17032,
@@ -83,10 +83,10 @@ PIN_PARENT_NAMES: Dict[str, int] = {
     "perimidine": 11525, "fluoranthene": 11382, "pleiadene": 11360, "pyranthrene": 11342, "rubicene": 11350,
 }
 
-#: (the Blue Book, heading:11813): a benzene ring ortho-fused to a
-#: heteromonocycle of five or more members is named by a 'benzo name' (examples:11821
-#: '3-benzoxepine (PIN)',:11827 '1-benzofuran (PIN)',:11823 '4H-3,1-benzoxazine (PIN)'):
-#: heteroatom locants ("for preferred IUPAC names locants must be cited",:11815), 'benzo'
+#: (the Blue Book, heading): a benzene ring ortho-fused to a
+#: heteromonocycle of five or more members is named by a 'benzo name' (examples
+#: '3-benzoxepine (PIN)', '1-benzofuran (PIN)', '4H-3,1-benzoxazine (PIN)'):
+#: heteroatom locants ("for preferred IUPAC names locants must be cited"), 'benzo'
 #: (its final 'o' elided before a vowel), and the PIN name of the heteromonocycle. The stems are Hantzsch-Widman / retained PIN names of
 #: (never 'isoxazole' / 'isothiazole', whose PINs are 1,2-oxazole and 1,2-thiazole).
 _BENZO_STEMS = ("furan", "thiophene", "selenophene", "tellurophene", "pyran", "thiopyran",
@@ -271,10 +271,10 @@ def _table_index() -> Dict[str, List[Tuple[str, Chem.Mol, Dict[int, Locant], str
 
 
 def _locant_types_ok(key_mol, numbering: Dict[int, Locant], traditional: bool = False) -> bool:
-    """ (:12501): every nonfusion atom and every heteroatom has a number,
+    """(): every nonfusion atom and every heteroatom has a number,
     every fusion carbon atom a lettered locant; the numbers are distinct. ``traditional``:
     a parent of ``TRADITIONAL_NUMBERING`` numbers its fusion carbon atoms like the others
-    ,:12493), so every locant is a number."""
+    , so every locant is a number."""
     seen = set()
     if traditional:
         locs = [numbering.get(a.GetIdx()) for a in key_mol.GetAtoms()]
@@ -333,7 +333,7 @@ def _parent_for_key(key: str, tables_only: bool = False) -> Optional[Tuple[str, 
     if not candidates and tables_only:
         return None
     if not candidates:
-        # (:11903): no retained or Blue Book name -- a two-component carbocyclic
+        #: no retained or Blue Book name -- a two-component carbocyclic
         # fusion name (``fusion_names``), numbered by OPSIN's reading of it
         from . import fusion_names
         from .fusion_names import opsin_structure, two_component_name
@@ -432,7 +432,7 @@ def _opsin_misnumbers(name: str) -> bool:
     """True when ``name`` is a parent that OPSIN 2.9.0 lays out otherwise than OPSIN main
     (``data.opsin_misnumbered_parents``) while the OPSIN in use is not a main-branch build: a name numbered on it
     would be read by OPSIN main as another structure. The molecule then takes the name the engine gives it without
-    this parent (its von Baeyer name,, as under OPSIN main."""
+    this parent (its von Baeyer name), as under OPSIN main."""
     from ...data.opsin_misnumbered_parents import LAYOUT_MISNUMBERED_PARENTS
     if name not in LAYOUT_MISNUMBERED_PARENTS:
         return False

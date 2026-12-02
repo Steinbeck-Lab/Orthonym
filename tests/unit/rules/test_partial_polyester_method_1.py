@@ -1,9 +1,9 @@
 """A partial polyester of a polyol with different acids is named by method (1), its free hydroxy a prefix.
 
- (the Blue Book): "When anions are different [...] (1) names of anions are cited in
+(the Blue Book): "When anions are different [...] (1) names of anions are cited in
 alphanumerical order preceded by a locant [...] Method (1) generates preferred IUPAC names", 'propane-1,2,3-triyl
 1,2-diacetate 3-propanoate (PIN)'; a free hydroxy is a prefix of the organyl group as in '2-hydroxypropane-1,3-diyl
-diacetate'; a stereodescriptor of an anion is enclosed with it, '... 3-[(9Z)-octadec-9-enoate] (PIN)' (:31846).
+diacetate'; a stereodescriptor of an anion is enclosed with it, '... 3-[(9Z)-octadec-9-enoate] (PIN)'.
 OPSIN reads the form through its acyloxy twin (``validation.polyester_twin``); a general tier ships the
 ester-family name OPSIN reads directly.
 """

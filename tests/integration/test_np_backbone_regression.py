@@ -5,13 +5,13 @@ overruled (the Blue Book), and a chain with the principal group is now the paren
 still guard that every backbone is named.
 
 Per internal notes: when a phase deletes `_should_bypass_fused_guard`,
-`select_parent` runs for ALL cyclic molecules — including NP backbones that
+`select_parent()` runs for ALL cyclic molecules — including NP backbones that
 previously bypassed the cascade via the fused-heterocycle guard. The override
 at `parent_selection.py:594-606` should preserve ring-parent for morphine,
-adenosine, taxol, etc. — but it depends on `detect_natural_product`
-correctly classifying them. If `detect_natural_product` returns None for a
+adenosine, taxol, etc. — but it depends on `detect_natural_product()`
+correctly classifying them. If `detect_natural_product()` returns None for a
 compound that was previously protected by the fused-guard, it will drop into
- cascade, potentially picking the wrong parent.
+cascade, potentially picking the wrong parent.
 
 These tests run BEFORE a phase lands as a regression guard.
 
@@ -24,9 +24,9 @@ Acceptance model (intentionally soft per):
   - The `test_np_canary_name_contains_substring_or_is_systematic` test is
     soft: it accepts either a trivial-name substring match OR a long
     systematic name (>30 chars). Subtle naming differences are caught by
-    a phase Plan 07's ship-gate diagnostic disclosure , not here.
+    a phase Plan 07's ship-gate diagnostic disclosure, not here.
 
- context: per internal notes, paclitaxel == taxol (same compound, different
+context: per internal notes, paclitaxel == taxol (same compound, different
 names). The internal notes list includes both names as intentional duplicates
 (one as "taxol", the other as "paclitaxel"). We keep the SMILES for each
 slot distinct by design — one PubChem canonical paclitaxel SMILES, and a
@@ -49,7 +49,7 @@ from orthonym.errors import is_failure_name  # (DD7 S1) fail-closed signal
 # for the vinca alkaloids (vinblastine / vincristine / vinorelbine) and
 # strychnine because the full Wikipedia structures push PubChem-size
 # canonical strings that drag the test runtime. The simplified forms
-# preserve the indole / alkaloid backbones that detect_natural_product
+# preserve the indole / alkaloid backbones that detect_natural_product()
 # classifies on (parent_selection.py:594-606 NP override).
 
 # NP-backbone scaffold aliases accepted by the soft gate.
@@ -126,7 +126,7 @@ NP_CANARIES = [
     ("testosterone", "C[C@]12CC[C@H]3[C@@H](CCC4=CC(=O)CC[C@]34C)[C@@H]1CC[C@@H]2O"),
     ("progesterone", "CC(=O)[C@H]1CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@]4(C)[C@H]3CC[C@]12C"),
     # a phase: 5 fused-heterocycle NP boundary cases.
-    # Per RESEARCH c-d: detect_natural_product returns None for purines —
+    # Per RESEARCH c-d: detect_natural_product() returns None for purines —
     # caffeine / theobromine / theophylline / xanthine stay ring-parent post-148
     # via cascade NON-entry (chain_len < 2), NOT via the NP override. The
     # acid_on_purine_adv case has chain_len >= 2 — DOES enter the cascade —
@@ -197,7 +197,7 @@ def test_np_canary_name_contains_substring_or_is_systematic(name_substring, smil
     substring match) or defensibly systematic (>30-char name from the cascade).
 
     Subtle naming differences are handled by a phase Plan 07's ship-gate
-    diagnostic disclosure . This test catches suspicious short-name
+    diagnostic disclosure. This test catches suspicious short-name
     outputs that would suggest the cascade failed to fire.
     """
     _skip_if_unparseable(smiles, name_substring)

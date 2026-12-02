@@ -1,9 +1,9 @@
 """Acyl halides on a ring named from the acid they come from: '4-methylbenzoyl chloride'.
 
- 'Acid halides' (the Blue Book): "Acyl halides are named by citing the name of the corresponding acyl
-group followed by the class name(s) of the halide(s)"; (:30624) gives the acyl group of an acid named
+'Acid halides' (the Blue Book): "Acyl halides are named by citing the name of the corresponding acyl
+group followed by the class name(s) of the halide(s)"; gives the acyl group of an acid named
 with the suffix 'carboxylic acid' ('-carbonyl') and the '-ic acid' -> '-yl' acyl groups ('benzoyl').
-'2-carbonocyanidoyl-5-methylbenzoyl chloride (PIN)' (:31543) is a substituted one. The ring acid halide producer
+'2-carbonocyanidoyl-5-methylbenzoyl chloride (PIN)' is a substituted one. The ring acid halide producer
 wrote only 'benzoyl chloride' or 'cyclohexanecarbonyl chloride' and so named no substituted ring: the substituents
 fell to the general engine ('1-[chloro(oxo)methyl]-4-methylbenzene', no PIN). Here the acid with every acyl halide
 group drawn as a carboxy group is named by the engine, and its suffix is changed to the acyl form
@@ -69,8 +69,8 @@ _CARBOXY = Chem.MolFromSmarts("[CX3](=O)[OX2H1,OX1-]")
 
 def _on_ring_atom(mol, match) -> bool:
     """True when the acyl carbon of ``match`` is joined to exactly one other atom, a ring carbon or ring nitrogen:
-    'Carboxy groups attached to cyclic parent hydrides... are always named by using the suffix 'carboxylic acid''
-    , the Blue Book), 'pyrrolidine-1-carboxylic acid (PIN)' (:29892)."""
+    'Carboxy groups attached to cyclic parent hydrides ... are always named by using the suffix 'carboxylic acid''
+    (the Blue Book), 'pyrrolidine-1-carboxylic acid (PIN)'."""
     others = [nb for nb in mol.GetAtomWithIdx(match[0]).GetNeighbors() if nb.GetIdx() not in match]
     return len(others) == 1 and others[0].IsInRing() and others[0].GetSymbol() in ("C", "N")
 
@@ -79,7 +79,7 @@ def _most_groups_on_one_branch(mol, matches) -> int:
     """The largest number of acyl halide groups ``matches`` on one acyclic branch (ring atoms removed), 0 for none.
     Within one class the parent has the most principal groups, and a ring wins a tie: 'for the same number of
     characteristic groups cited as the principal characteristic group, a ring is always selected as the parent
-    hydride', the Blue Book); '4-(3-chloro-3-oxopropyl)benzoyl chloride'."""
+    hydride' (the Blue Book); '4-(3-chloro-3-oxopropyl)benzoyl chloride'."""
     if any(mol.GetAtomWithIdx(m[0]).IsInRing() for m in matches):
         return len(matches) + 1                      # an acyl carbon in a ring: not this producer's shape
     seen, best = set(), 0

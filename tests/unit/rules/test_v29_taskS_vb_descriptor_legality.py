@@ -15,7 +15,7 @@ The replacement rebuilds the skeleton from the STRING using the Blue Book's own
 numbering rules and requires set-equality with the molecule's cage bonds.
 
 No OPSIN here: both downstream gates are documented FAIL-OPEN without Java
-(``namer.py:588``, ``:608``), which is exactly why this Java-free floor exists.
+(``namer.py:588``), which is exactly why this Java-free floor exists.
 Every expected value below was computed and cross-checked against OPSIN
 (319/319 agreement on a 400-descriptor sample) before being asserted.
 """
@@ -53,7 +53,7 @@ def _rebuild_smiles(descriptor):
 # The reconstructor is the oracle -- it must rebuild the Blue Book's own PINs.
 # --------------------------------------------------------------------------
 @pytest.mark.parametrize("descriptor,smiles", [
-    # example (:9589)
+    # example
     ("bicyclo[2.2.1]", "C1CC2CCC1C2"),                        # norbornane
     ("bicyclo[3.2.1]", "C1CC2CCC(C1)C2"),
     ("bicyclo[4.4.0]", "C1CCC2CCCCC2C1"),                     # decalin
@@ -62,7 +62,7 @@ def _rebuild_smiles(descriptor):
     ("tricyclo[2.2.1.0^2,6]", "C1C2CC3C1C3C2"),               # nortricyclene
     ("tricyclo[4.4.0.0^3,8]", "C1CC2CC3CCC2CC13"),            # twistane
     ("pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]", "C12C3C4C1C1C2C3C41"),   # cubane
-    # secondary bridge attached AT a main bridgehead example:9635)
+    # secondary bridge attached AT a main bridgehead (example)
     ("tricyclo[9.3.3.1^1,11]", "C1CCCCC23CCCC(CCCC1)(CCC2)C3"),
 ])
 def test_reconstructor_rebuilds_blue_book_pins(descriptor, smiles):
@@ -73,8 +73,8 @@ def test_reconstructor_rebuilds_blue_book_pins(descriptor, smiles):
 def test_reconstructor_atom_and_bond_counts():
     """Sizes are fixed by (bracket sum + 2 = skeletal atoms).
 
-    Cited as until; that rule (``:9645``) fixes the
-    ring-count WORD, not the atom count. The atom count is ``:9651``.
+    Cited as until; that rule fixes the
+    ring-count WORD, not the atom count. The atom count is.
     """
     assert reconstruct_von_baeyer_skeleton("bicyclo[2.2.1]")[0] == 7
     assert len(reconstruct_von_baeyer_skeleton("bicyclo[2.2.1]")[1]) == 8
@@ -129,18 +129,18 @@ def test_audit_accepts_correct_analysis(smiles, expected_descriptor):
 def test_audit_accepts_secondary_bridge_numbered_from_higher_bridgehead():
     """REGRESSION for the 556/14 false rejections.
 
-     (``the Blue Book``) "Numbering of secondary bridges":
+    (the Blue Book) "Numbering of secondary bridges":
     *"Each atom of a secondary bridge is numbered starting with the atom next to
-    the higher numbered bridgehead."* The analyzer numbers it that way, but its
+    the higher numbered bridgehead."*  The analyzer numbers it that way, but its
     ``BridgeInfo.atoms`` records the reverse order, so the previous audit walked
     a non-bonded pair and refused this perfectly correct cage.
 
     The cage's descriptor is ``tricyclo[3.2.2.1^1,5]``: since e3b71b4a9 (M4 #1,
-    " largest main bridge is the PIN") the main bridge takes the 2-atom path
+    "largest main bridge is the PIN") the main bridge takes the 2-atom path
     and the secondary bridge the 1-atom one, where this test used to pin
-    ``tricyclo[3.2.1.2^1,5]`` (main bridge 1, secondary bridge 2). (:9603)
-    "the main bridge... includes as many of the atoms as possible that are not included
-    in the main ring", (:9661). Both spellings denote the same cage (OPSIN
+    ``tricyclo[3.2.1.2^1,5]`` (main bridge 1, secondary bridge 2).
+    "the main bridge ... includes as many of the atoms as possible that are not included
+    in the main ring",. Both spellings denote the same cage (OPSIN
     2.9.0: an InChIKey); the string's own skeleton is rebuilt below.
     A one-atom secondary bridge has no internal order, so the multi-atom case this
     regression is really about is pinned by the next test.
@@ -152,15 +152,15 @@ def test_audit_accepts_secondary_bridge_numbered_from_higher_bridgehead():
 
 
 @pytest.mark.parametrize("descriptor", [
-    # examples (:9717; the PINs at:9721 and:9727): two-atom / one-atom secondary bridges whose
+    # examples (the PINs at and): two-atom / one-atom secondary bridges whose
     # first-numbered bridge is linked to the HIGHER bridgehead (10 and 11).
     "tetracyclo[4.4.2.2^2,5.2^7,10]",
     "tetracyclo[5.4.2.2^2,6.1^8,11]",
 ])
 def test_audit_accepts_the_blue_book_secondary_bridge_examples(descriptor):
     """The Blue Book's own PINs for 'Numbering of secondary bridges'
-    ('tetracyclo[4.4.2.2^2,5.2^7,10]hexadecane (PIN)',:9721; 'tetracyclo[5.4.2.2^2,6.
-    1^8,11hexadecane (PIN)',:9727): the analyzer reproduces each descriptor for the
+    ('tetracyclo[4.4.2.2^2,5.2^7,10]hexadecane (PIN)'; 'tetracyclo[5.4.2.2^2,6.
+    1^8,11hexadecane (PIN)'): the analyzer reproduces each descriptor for the
     cage it denotes, and the audit accepts it. These carry secondary bridges of two atoms,
     the case the 556/14 false rejections were about. OPSIN 2.9.0 reads both full names back
     to the rebuilt cage (an InChIKey, an InChIKey)."""
@@ -176,7 +176,7 @@ def test_audit_accepts_the_blue_book_secondary_bridge_examples(descriptor):
 def test_audit_rejects_bridge_dropping_descriptor():
     """The live defect this floor exists for.
 
-    ``_analyze_impl`` detects the violation (``:9651`` -- the
+    ``_analyze_impl`` detects the violation (-- the
     bracket sum + 2 must equal the alkane stem) and used to only ``logger.error``
     it, while ``analyze``'s fallback branch ran no validity check at all. The
     result is a name whose brackets account for 11 atoms while its own stem says
@@ -219,8 +219,8 @@ def test_audit_rejects_wrong_size_descriptor():
 def test_audit_rejects_wrong_ring_count_word(wrong_word):
     """The ring-count word is part of the name and must match the skeleton.
 
-    , under "DEFINITIONS AND TERMINOLOGY"
-    (``the Blue Book``): *"A 'polycyclic system' contains a number of rings
+    under "DEFINITIONS AND TERMINOLOGY"
+    (the Blue Book): *"A 'polycyclic system' contains a number of rings
     equal to the minimum number of scissions required to convert the system into
     an acyclic skeleton. The number of rings is indicated by the nondetachable
     prefix 'bicyclo' (not dicyclo), 'tricyclo', 'tetracyclo', etc."*

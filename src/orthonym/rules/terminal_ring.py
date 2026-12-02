@@ -49,7 +49,7 @@ Scope (stated explicitly, per the task contract)
   additionally bounded by ``data.chain_names.get_chain_prefix``. A name built on a
   ring system beyond the PIN ceilings is recorded as not a PIN.
 * **Charge** -- a charged skeletal ring atom REFUSES. A ring cation/anion is
-   (``cation_words`` / ``ion_retained_names``), not replacement
+  (``cation_words`` / ``ion_retained_names``), not replacement
   nomenclature; ``[n+]`` in a ring is a different naming class and inventing a
   neutral 'a'-prefix name for it would name a DIFFERENT species.
 
@@ -64,7 +64,7 @@ IUPAC references
 * "Skeletal replacement ('a') nomenclature" for monocyclic rings.
 * + Table 1.5 -- the closed replacement-prefix set.
 * -- λ placement (immediately after the locant, no hyphen).
-* (1) -- ring multiple-bond locant citation.
+* -- ring multiple-bond locant citation.
 * / -- the ``-yl`` free valence and its lowest locant.
 """
 from __future__ import annotations
@@ -108,16 +108,16 @@ __all__ = [
 class TerminalRingName:
     """One audited terminal ring name.
 
-    ``name`` the emitted string -- the parent hydride when
+    ``name``      the emitted string -- the parent hydride when
                   ``free_valence`` is None, else the ``…-<loc>-yl`` substituent
                   token.
-    ``numbering`` atom idx -> ring locant, the SAME map the name was spelled
+    ``numbering``  atom idx -> ring locant, the SAME map the name was spelled
                   from (never re-derived), so a consumer can place its own
                   substituent locants consistently.
-    ``basis`` which generator + audit produced it: ``'monocycle'``,
+    ``basis``      which generator + audit produced it: ``'monocycle'``,
                   ``'monocycle_book'``, ``'fused_book'``, ``'von_baeyer'`` or
                   ``'spiro'``.
-    ``cites_locant`` ``name`` cites a locant on its own, the Blue Book):
+    ``cites_locant`` ``name`` cites a locant on its own (the Blue Book):
                   its ``MonocycleForm`` / ``FusedForm`` source's own fact, carried here
                   for a caller that does not hold that form.
     """
@@ -203,7 +203,7 @@ def monocycle_numbering(
     """Deterministic -style numbering of a simple monocycle.
 
     Lowest-locant key, applied in order: heteroatoms as a SET, then heteroatoms
-    in element-seniority order ranks, shared with the von Baeyer
+    in element-seniority order (ranks, shared with the von Baeyer
     prefix builder so the two do not disagree), then the free valence
     , then the ring multiple bonds. Every starting atom and both
     directions are enumerated, so the answer is independent of RDKit atom order.
@@ -262,7 +262,7 @@ def _unsaturation_block(double_locs: Sequence[str], triple_locs: Sequence[str],
     """``''`` (saturated -> caller appends ``an``), ``'-1-en'``,
     ``'a-1,3-dien'``, ``'-2-yn'``, ``'a-1,3-dien-5-yn'`` …
 
-    Elision follows: a multiplied ending keeps the stem's terminal
+    Elision follows a multiplied ending keeps the stem's terminal
     ``a`` (``cyclohexa-1,3-diene``); a single ending elides it
     (``cyclohex-1-ene``).
     """
@@ -289,7 +289,7 @@ def build_monocycle_replacement_name(
     """The replacement name for a simple monocycle, or None.
 
     ``mol`` MUST already be kekulized: ``render_ring_unsaturation`` reads
-    ``GetBondType``, and an aromatic bond is neither DOUBLE nor TRIPLE, so an
+    ``GetBondType()``, and an aromatic bond is neither DOUBLE nor TRIPLE, so an
     un-kekulized mancude ring would silently lose every one of its double bonds.
 
     Returns the parent hydride (``1-thiacyclohexane``) when
@@ -331,7 +331,7 @@ def build_monocycle_replacement_name(
         return None
     # A monocycle is numbered consecutively around the ring, so every multiple
     # bond joins locants n and n+1, except the ring-closure bond between locant n and
-    # locant 1, which is cited with the compound locant '1(n)' criterion (1),
+    # locant 1, which is cited with the compound locant '1(n)' (criterion (1),
     # the Blue Book: "A compound locant is used for a double bond if the locants of the atoms at each
     # end of the bond do not differ by a value of one. When a compound locant is required, the higher locant
     # is cited in parentheses", the way the von Baeyer sibling cites a bond between atoms that are not
@@ -356,7 +356,7 @@ def build_monocycle_replacement_name(
     d_locs = sorted(unsat.double_locants, key=_locant_key)
     t_locs = sorted(unsat.triple_locants, key=_locant_key)
 
-    # /: the 'a'-prefix block attaches DIRECTLY to the ring
+    # / the 'a'-prefix block attaches DIRECTLY to the ring
     # stem, no hyphen ('1-thiacyclohexane', never '1-thia-cyclohexane').
     head = f"{repl.prefix}cyclo" if repl.prefix else "cyclo"
     body = _unsaturation_block(d_locs, t_locs)
@@ -395,7 +395,7 @@ _UNSAT_TERM_RE = re.compile(
 
 
 def parse_monocycle_replacement_name(name: str):
-    """``'1-thiacyclohexan-4-yl'`` -> ``(6, {1: 'S'}, frozenset, frozenset,
+    """``'1-thiacyclohexan-4-yl'`` -> ``(6, {1: 'S'}, frozenset(), frozenset(),
     4)``: (ring size, {locant: element}, double-bond edges, triple-bond edges,
     free-valence locant or None). ``None`` when the string is not in the closed
     grammar this module emits.
@@ -609,12 +609,12 @@ def terminal_ring_name(
 
     ``ring_atoms`` must be the skeletal atoms of a single connected ring system
     (the caller owns the partition). ``free_valence_atom`` makes it a ``-yl``
-    substituent token numbered per; ``None`` yields the parent hydride.
+    substituent token numbered per ``None`` yields the parent hydride.
 
     ``substituent_atoms`` (``mol`` indices; default ``None``: the ring system is the parent of
     ``mol``) is the atom set of the group being named, the ring system with its own decorations,
     when the ring system is a SUBSTITUENT of the rest of ``mol``. A cage's neighbour outside it is
-    then the parent its free valence is bonded to: a free valence for (c) "principal
+    then the parent its free valence is bonded to: a free valence for "principal
     characteristic groups and free valences (suffixes)" (the Blue Book), not a detachable
     prefix for (f) and (g). Without it the bond back to the parent was named as a prefix of the cage,
     and that prefix holds the parent's own cages, which did the same in turn.
@@ -637,7 +637,7 @@ def terminal_ring_name(
         return None
     if free_valence_atom is not None and free_valence_atom not in ring:
         return None
-    # SCOPE: charge. A charged skeletal ring atom is, not replacement
+    # SCOPE: charge. A charged skeletal ring atom is not replacement
     # nomenclature; naming it neutral would denote a different species.
     for i in ring:
         if mol.GetAtomWithIdx(i).GetFormalCharge() != 0:
@@ -710,7 +710,7 @@ def _hantzsch_widman_names_halogen_ring(mol, ring, attach: Optional[int] = None)
     """A monocycle of ten or fewer members with an admitted ring halogen that the lambda
     Hantzsch-Widman namer names ('1lambda3-iodinane', '1H-1lambda3-iodepine').
     (the Blue Book): "heteromonocycles with up to and including ten ring members are named by
-    the extended Hantzsch-Widman system", and (:9158) gives its lambda form. The namers
+    the extended Hantzsch-Widman system", and gives its lambda form. The namers
     of ``heterocycles`` and the general engine's route build that name, as a parent and as a
     substituent; this module's 'a' replacement name is for the rings they cannot name (a cumulated
     ring, two atoms of one halogen), so it stands aside where they can."""
@@ -735,12 +735,12 @@ def _hantzsch_widman_names_halogen_ring(mol, ring, attach: Optional[int] = None)
 def _book_monocycle(mol, ring, free_valence_atom) -> Optional[TerminalRingName]:
     """The book's name of a single ring, numbered for its substituents, or ``None``.
 
-     (the Blue Book) 'benzene', (:16290) 'phenyl';
-    (:8482) and (:23682): a heteromonocycle of ten or fewer members takes its
-    Hantzsch-Widman (or retained) name, never 'a' replacement; (1) (:15813) and
-     (c) (:2913) 'cyclopropyl'. ``rules.monocycle_forms`` builds and audits
+    (the Blue Book) 'benzene', 'phenyl'
+    and: a heteromonocycle of ten or fewer members takes its
+    Hantzsch-Widman (or retained) name, never 'a' replacement; and
+    'cyclopropyl'. ``rules.monocycle_forms`` builds and audits
     the name; the numbering gives the substituents of the ring (every heavy neighbour
-    outside it, less the free-valence bond) lowest locants (f))."""
+    outside it, less the free-valence bond) lowest locants."""
     from ..assembly.book_prefixes import ring_forms_enabled
     if not ring_forms_enabled():
         return None
@@ -764,11 +764,11 @@ def _book_fused(mol, ring, free_valence_atom) -> Optional[TerminalRingName]:
     """Roadmap N5b: the fusion name of a fusable ring system, numbered for its
     substituents, or ``None``.
 
-     (the Blue Book): "Fusion nomenclature gives preferred IUPAC names
+    (the Blue Book): "Fusion nomenclature gives preferred IUPAC names
     only to compounds having at least two rings of at least five or more members";
-     (:24221): hydro prefixes for the partly and fully saturated systems.
+    : hydro prefixes for the partly and fully saturated systems.
     ``rules.fused_forms`` builds the name from the catalogue's mancude parent; the
-    numbering gives the substituents of the system lowest locants (f)), the
+    numbering gives the substituents of the system lowest locants, the
     lettered fusion atoms keep their letters."""
     from ..assembly.book_prefixes import book_forms_enabled
     if not book_forms_enabled():
@@ -867,7 +867,7 @@ def _spell_ring_analysis(res, free_valence_atom) -> Optional[str]:
     d_locs = list(res.unsaturation.get('double_bonds') or ())
     t_locs = list(res.unsaturation.get('triple_bonds') or ())
     body = _unsaturation_block(d_locs, t_locs) or 'an'
-    #: the 'a'-prefix block attaches directly to the descriptor
+    # the 'a'-prefix block attaches directly to the descriptor
     # ('2-oxabicyclo[2.2.2]octane'), exactly as the analyzers' own PIN callers
     # concatenate it -- no separator is inserted here.
     head = f"{res.hetero_prefix}{res.descriptor}"

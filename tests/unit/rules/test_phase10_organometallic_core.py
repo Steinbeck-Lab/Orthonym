@@ -62,7 +62,7 @@ class TestMetalCarbonylDotForm:
 
 
 class TestDinuclearHydrideWins:
-    """10c: Group-14 substituent on senior Group-15 parent /."""
+    """10c: Group-14 substituent on senior Group-15 parent (/)."""
 
     @pytest.mark.parametrize("smiles,expected", [
         ("[SiH3][AsH2]", "silylarsane"),
@@ -87,7 +87,7 @@ class TestDinuclearHydrideWins:
         assert name_compound("[PbH3][BiH2]", style="pin") == "plumbylbismuthane"
 
     def test_parent_is_always_the_group15_atom(self):
-        """: Group-15 outranks Group-14, so it is always the parent hydride."""
+        """Group-15 outranks Group-14, so it is always the parent hydride."""
         # germyl (Ge, Group 14) on stibane (Sb, Group 15) — never the reverse.
         assert _dinuc("[GeH3][SbH2]") == "germylstibane"
         assert _dinuc("[SbH2][GeH3]") == "germylstibane"  # SMILES order independent

@@ -5,9 +5,9 @@ ABSTAIN if a bond's descriptor cannot be anchored to a locant" + the LOCKED
 PIN-default-byte-identical constraint):
 
   BUILT (authoritative locant available -> expressed):
-    * parent-chain E/Z -> (3E)-pent-3-enoic acid
-    * near-parent one-hop subst. -> (4E)-4-(prop-1-en-1-yl)benzoic acid
-    * oxime C=N -> (1E)-N-hydroxy-1-phenylethan-1-imine
+    * parent-chain E/Z            -> (3E)-pent-3-enoic acid
+    * near-parent one-hop subst.  -> (4E)-4-(prop-1-en-1-yl)benzoic acid
+    * oxime C=N                   -> (1E)-N-hydroxy-1-phenylethan-1-imine
     * ring-substituent in-map E/Z -> via collect_stereodescriptors bond handling
 
   FAIL-CLOSED (no authoritative substituent-local numbering threaded — naming
@@ -51,9 +51,9 @@ def test_near_parent_one_hop_subst_ez_expressed():
 
 def test_oxime_ez_expressed():
     """The C=N of an oxime is expressed at the front of its name, now of the PIN, the N-hydroxy imine
-    , the Blue Book), where the functional class name was '(E)-...one oxime' (CHANGED: the
+    (the Blue Book), where the functional class name was '(E)-...one oxime' (CHANGED: the
     assertion read 'startswith (E) or (Z)', the form of that name; the PIN cites the locant of the carbon,
-    '(1E)-N-hydroxy-1-phenylethan-1-imine',:44643). Independent check: OPSIN's isomeric reading of the name
+    '(1E)-N-hydroxy-1-phenylethan-1-imine'). Independent check: OPSIN's isomeric reading of the name
     is the input, and the other configuration's is not; mutation: the old builder gives the functional class
     name, which has no locant, and the pattern below fails."""
     import re
@@ -65,10 +65,10 @@ def test_oxime_ez_expressed():
         assert Chem.CanonSmiles(_validity_gate_name_to_smiles(name)) != Chem.CanonSmiles(other)
 
 
-# --- Internal acyclic-substituent E/Z now FULLY expressed  --------------
+# --- Internal acyclic-substituent E/Z now FULLY expressed --------------
 
 def test_internal_acyclic_subst_ez_now_fully_expressed():
-    """but-2-en-1-yl on a ring: the substituent-local E/Z anchoring  now
+    """but-2-en-1-yl on a ring: the substituent-local E/Z anchoring now
     expresses the descriptor with its own locant -> `(2E)-but-2-en-1-yl`, an
     isomeric-EXACT name (no longer the E/Z-dropped superset the -era design
     fell back to). This was change-asserted-value'd from the old

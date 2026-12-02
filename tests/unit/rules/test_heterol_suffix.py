@@ -1,11 +1,11 @@
-""" (Heterols) / (Hydroperoxides): -OH/-OOH on a ring heteroatom
+"""(Heterols) / (Hydroperoxides): -OH/-OOH on a ring heteroatom
 takes the -ol / -peroxol suffix, not a hydroxy/hydroperoxy prefix.
 
 BB verbatim: piperidin-1-ol (PIN), pyrrolidine-1,2-diol (PIN), pyrrolidine-1-peroxol
 (PIN), 3,4,5,6-tetrahydro-1λ4,2-thiazin-1-ol. On a ring heteroatom the hydroxylamine /
 sulfinimidic-acid functional parent cannot exist (its valences are ring bonds), so the
 OH is reclassified into the ordinary alcohol/hydroperoxide suffix machinery and the
- demotion cascade handles it (demoting to hydroxy when a senior group is present).
+demotion cascade handles it (demoting to hydroxy when a senior group is present).
 
 Each naming case uses a fresh engine and does NOT interleave a module-level opsin
 import (see test_composite_oxy_enclosure for the JVM-init-order hazard). Round-trips
@@ -46,12 +46,12 @@ def test_heterol_pins_round_trip(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # senior group present -> OH stays a hydroxy prefix demotion)
+    # senior group present -> OH stays a hydroxy prefix (demotion)
     ("N#CC1CCCN(O)C1", "1-hydroxypiperidine-3-carbonitrile"),  # nitrile senior
     ("ONc1ccc(O)cc1", "4-(hydroxyamino)phenol"),               # phenol senior, N not in ring
     # acyclic hydroxylamine / sulfinimidic acid -> untouched (not ring heteroatoms)
     ("CS(=N)O", "methanesulfinimidic acid"),
-    # v52 P2, BB:38308/:38314): R-NH-OH is named as an
+    # v52 P2 (the Blue Book): R-NH-OH is named as an
     # N-derivative of the senior amine ('N-hydroxymethanamine (PIN)
     # N-methylhydroxylamine' for the CH3 case), not the old functional-class
     # 'N-alkylhydroxylamine' direction.
@@ -59,7 +59,7 @@ def test_heterol_pins_round_trip(smiles, expected):
     ("CCNO", "N-hydroxyethanamine"),
     # ordinary ring-carbon alcohols / peroxols -> unchanged
     ("OC1CCCCC1", "cyclohexanol"),
-    # (c) "The locant '1' is omitted... in monosubstituted homogeneous monocyclic rings"
+    # "The locant '1' is omitted ... in monosubstituted homogeneous monocyclic rings"
     # (the Blue Book, 'cyclohexanethiol (PIN)'): the peroxol of a monosubstituted cyclohexane takes no locant
     # (changed from 'cyclohexane-1-peroxol', which the spelling check of that rule refused at the PIN tier)
     ("OOC1CCCCC1", "cyclohexaneperoxol"),

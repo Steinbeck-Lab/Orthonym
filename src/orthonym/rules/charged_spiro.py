@@ -1,12 +1,12 @@
 """The name of a spiro cation or boron anion: the spiro parent, its groups and the suffix 'ylium', 'ium' or 'uide'.
 
- SKELETAL REPLACEMENT ('a') NOMENCLATURE FOR CATIONS (the Blue Book), method (1): the compound is named
+SKELETAL REPLACEMENT ('a') NOMENCLATURE FOR CATIONS (the Blue Book), method (1): the compound is named
 with the neutral 'a' prefixes and the cationic centre by the suffix 'ium' or 'ylium'. A quaternary onium at a spiro
 junction has four bonds, all in rings: one above the standard bonding number of nitrogen, phosphorus, arsenic and
 antimony, so no neutral parent hydride has it. The book's name is that of the cation as the hydride ion lost from the
-λ5 hydride, '5λ5-arsaspiro[4.4]nonan-5-ylium (PIN)' (:41802), and '1H-2λ5-spiro[isoquinoline-2,2'-pyrido[1,2-a]
-pyrazin]-2-ylium (PIN)' (:41808) for the nitrogen; the 'ium' of a parent with the standard valence ('1-methyl-
-1-azabicyclo[2.2.1]heptan-1-ium (PIN)',:41773) is for the cation that a hydron makes.
+λ5 hydride, '5λ5-arsaspiro[4.4]nonan-5-ylium (PIN)', and '1H-2λ5-spiro[isoquinoline-2,2'-pyrido[1,2-a]
+pyrazin]-2-ylium (PIN)' for the nitrogen; the 'ium' of a parent with the standard valence ('1-methyl-
+1-azabicyclo[2.2.1]heptan-1-ium (PIN)') is for the cation that a hydron makes.
 
 The spiro parent is named by ``spiro.name_spiro_system`` off the λ5 hydride of the cation (the cation with its charge
 replaced by a hydrogen atom: the numbering is the one of the molecule, and the replacement prefix cites the λ of the
@@ -22,8 +22,8 @@ from rdkit import Chem, rdBase
 _YLIUM_ELEMENTS = frozenset({'N', 'P', 'As', 'Sb'})
 
 #: the elements of standard bonding number three whose junction anion has four ring bonds: the hydride ion added to the
-#: spiro hydride, the suffix 'uide' text, the Blue Book, its heading is missing from the OCR; example
-#: '2,2-dimethyl-2-boraspiro[4.5]decan-2-uide (PIN)',:41143)
+#: spiro hydride, the suffix 'uide' (text, the Blue Book, its heading is missing from the OCR; example
+#: '2,2-dimethyl-2-boraspiro[4.5]decan-2-uide (PIN)')
 _UIDE_ELEMENTS = frozenset({'B', 'P', 'As', 'Sb'})
 
 
@@ -101,7 +101,7 @@ def ring_system_is_pure_spiro(mol, cation_idx: int) -> bool:
 
 
 def ium_with_ring_groups(mol, parent_name: str, locant, ring_atoms, atom_to_locant, suffix: str = 'ium') -> str:
-    """``<groups><parent>-<locant>-<suffix>``, the 'e' of the parent elided before the suffix ('ium' or 'ylium',,
+    """``<groups><parent>-<locant>-<suffix>``, the 'e' of the parent elided before the suffix ('ium' or 'ylium',
     the Blue Book 'General rule for systematically naming cationic centers in parent hydrides'), or ''
     when the groups cannot be cited. The caller reads the name back to the full InChIKey."""
     from ..assembly.composer import _enrich_complex_ring_with_subs
@@ -119,7 +119,7 @@ def ring_uide_name(mol, center_idx: int) -> str:
     The junction has four ring bonds, so the spiro hydride whose hydride ion is added has no standard bonding number there:
     the book's 'uide' examples of a ring (the text of "Skeletal replacement ('a') nomenclature", the Blue Book,
     whose heading is missing from the OCR: "Anionic centers in parent hydrides are named by two methods", with
-    '2,2-dimethyl-2-boraspiro[4.5]decan-2-uide (PIN)',:41143) have the centre off the junction, so the name of the junction
+    '2,2-dimethyl-2-boraspiro[4.5]decan-2-uide (PIN)') have the centre off the junction, so the name of the junction
     is valid and no PIN."""
     atom = mol.GetAtomWithIdx(center_idx)
     if atom.GetFormalCharge() == -1 and atom.GetSymbol() in _UIDE_ELEMENTS:

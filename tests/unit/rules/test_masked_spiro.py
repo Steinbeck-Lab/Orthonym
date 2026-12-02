@@ -3,7 +3,7 @@ von-Baeyer bridgehead, so it lies in >=3 SSSR rings and ``get_spiro_atoms``
 (which needs EXACTLY 2 SSSR rings) misses it.
 
 Before this lever every such spiro-with-von-Baeyer-component system
-VOIDED: ``get_spiro_atoms`` returned  so every spiro namer bailed, and
+VOIDED: ``get_spiro_atoms`` returned [] so every spiro namer bailed, and
 ``analyze_cage_universal`` built a whole-system cage descriptor that
 ``audit_von_baeyer_descriptor`` correctly rejected (it is spiro, not a pure
 cage). The best-effort FLOOR then abstained (``unknown organic compound``).
@@ -22,7 +22,7 @@ and the separable name ``spiro[<sideA>-x,y'-<sideB>]`` assembled.
 default path stays byte-identical (it still abstains on these witnesses).
 
 Governing rule: IUPAC 2013 (spiro systems with von-Baeyer components),
- (separable spiro name).
+(separable spiro name).
 """
 import pytest
 from rdkit import Chem

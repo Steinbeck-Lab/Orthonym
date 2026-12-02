@@ -1,14 +1,14 @@
 """An ester molecule is named as an ester, not on a parent hydride that cites the ester in a prefix (lane/l17 item 2).
 
- "General methodology" (the Blue Book): "All preferred IUPAC names for esters are named by functional
-class nomenclature." SENIORITY ORDER FOR CLASSES, Table 4.1 (:18158): class 9 esters rank above class 11 amides,
+"General methodology" (the Blue Book): "All preferred IUPAC names for esters are named by functional
+class nomenclature." SENIORITY ORDER FOR CLASSES, Table 4.1: class 9 esters rank above class 11 amides,
 class 17 hydroxy compounds and class 19 amines, so the ester is the principal characteristic group of these molecules and
-the name that holds it only in an 'acyloxy' or 'alkoxy...oxo' prefix is a name of a lower class "Esters
-cited as prefixes",:31696: for an ester beside a group senior to it).
+the name that holds it only in an 'acyloxy' or 'alkoxy...oxo' prefix is a name of a lower class ("Esters
+cited as prefixes",: for an ester beside a group senior to it).
 
 Two causes, one chain. (1) ``rules.esters._build_ester_acid_word`` named the acid word of 'ethyl cyclohexyl
 butanedioate' as 'ethyl 4-(cyclohexyloxy)butanoate': the =O of the second carboxyl carbon on the acid chain is neither the
-suffix nor an 'oxo' prefix of that word, so the word named an ether,:31769: an ester of one polyacid is
+suffix nor an 'oxo' prefix of that word, so the word named an ether (: an ester of one polyacid is
 named from the acid component). (2) The decomposition engine keeps the pipeline's name when it is "good enough" and
 splits the molecule only when it is poor; at a wider tier that name was a name of another molecule (or an ester cited in a
 prefix, which the probe already read as no name), and the engine kept it, so the ester was left to the ring producers that
@@ -23,7 +23,7 @@ Fix round of the review of that change:
   SMILES are on it again; the wrong 'prop-2-enoic acid' name of an acid fragment came of ``polyfunctional_parts``
   keeping the ring's tertiary alcohol as a chain group ('3-hydroxyprop-2-enoic acid');
 * (I3) the probe rejects a name only when OPSIN was asked and does not read it as the molecule;
-* (I4) 'ethyl (2,3-dihydroxypropyl) butanedioate' is the PIN of an ester of one polyacid, the Blue Book:
+* (I4) 'ethyl (2,3-dihydroxypropyl) butanedioate' is the PIN of an ester of one polyacid (the Blue Book:
   31769), not the glyceride word '2,3-dihydroxypropyl 4-ethoxy-4-oxobutanoate' of the lipid assembler.
 """
 import pytest
@@ -44,8 +44,8 @@ _S_NAME = ("(3S,10S,13R)-10,13-dimethyl-17-[(2R)-6-methylheptan-2-yl]hexadecahyd
 
 @pytest.mark.parametrize("tier", _WIDER)
 def test_the_target_is_named_as_an_ester(tier):
-    """ (:31663): the name is the functional class name of the ester, the acid word holding the second ester
-    as 'oxo' + alkoxy; it is no PIN (an ester of one polyacid has the PIN of,:31769, which the engine
+    """(): the name is the functional class name of the ester, the acid word holding the second ester
+    as 'oxo' + alkoxy; it is no PIN (an ester of one polyacid has the PIN of, which the engine
     does not build for these two alcohols), so its label is below the PIN."""
     row = tier_row(_S, tier)
     assert row["name"] == _S_NAME, row
@@ -59,7 +59,7 @@ def test_the_pin_tier_gives_no_name_for_the_target():
 
 
 # alcohol components with groups of their own: an ester of one polyacid with two different alcohols is named from its acid
-# component,:31769: 'different organyl groups are cited in alphanumerical order'), the PIN, at every tier
+# component (: 'different organyl groups are cited in alphanumerical order'), the PIN, at every tier
 _POLYACID_PINS = [
     ("CCOC(=O)CCC(=O)OCC1NCCCC1O", "ethyl (3-hydroxypiperidin-2-yl)methyl butanedioate"),
     ("CC(C)OC(=O)CCC(=O)OCC1NCCCC1O", "(3-hydroxypiperidin-2-yl)methyl propan-2-yl butanedioate"),
@@ -80,9 +80,9 @@ def test_the_pin_tier_names_the_diester_of_one_acid_with_two_alcohols(tier):
     """Re-asserted 2026-11-05 (lane/l17 item 5, change-asserted-value): 'ethyl cyclohexyl butanedioate' was a no-ether
     abstention test of the PIN tier (it named nothing: the ring cascade's acyloxy name was suppressed). The ring cascade now leaves
     an ester molecule to the producers that name it by its class at the PIN tier, and the name is the PIN of
-     "Fully esterified acids derived from a single acid" (the Blue Book): "different organyl groups
-    are cited in alphanumerical order (see ", 'ethyl methyl butanedioate (PIN)' (:31779). 'cyclohexyl' is cited
-    before 'ethyl', alphanumerical order). The name is read back by OPSIN to the full InChIKey; the same shape
+    "Fully esterified acids derived from a single acid" (the Blue Book): "different organyl groups
+    are cited in alphanumerical order ", 'ethyl methyl butanedioate (PIN)'. 'cyclohexyl' is cited
+    before 'ethyl' (alphanumerical order). The name is read back by OPSIN to the full InChIKey; the same shape
     with 'methyl' for the cyclohexyl is a control below and passes at every tier."""
     smiles = "CCOC(=O)CCC(=O)OC1CCCCC1"
     row = tier_row(smiles, tier)
@@ -103,7 +103,7 @@ def test_a_chain_acid_word_declines_when_it_ends_in_a_second_ester(smiles):
 
 
 # I2: the =O of a second chain carbonyl that is no ester (an amide, a thioester, a hydroxamic acid, a ketone) is a prefix
-# of the acid word ('4-amino-4-oxobutanoate',: the ester, class 9, outranks the amide, class 11), and an
+# of the acid word ('4-amino-4-oxobutanoate', the ester, class 9, outranks the amide, class 11), and an
 # anhydride, a carbamate or a carbonate is no chain ester: each word was a name of another molecule
 _SECOND_CARBONYL = [
     ("CCOC(=O)CCC(=O)NC", "ethyl 4-(methylamino)-4-oxobutanoate"),
@@ -165,7 +165,7 @@ _CLASS = [
 
 
 # the one row of the class sample that is a PIN at the PIN tier: a single ester of a ring is named by its class there
-# (``test_the_pin_tier_names_a_single_ester_of_a_ring_by_its_class``,, lane/l17 item 5)
+# (``test_the_pin_tier_names_a_single_ester_of_a_ring_by_its_class``, lane/l17 item 5)
 _CLASS_PIN = "CC(=O)O[C@H]1C(=C)C=C(C=C1OC)OC"
 # and the diester of a phenol and an allylic alcohol: the book's own pattern '2-[2-(acetyloxy)ethyl]phenyl acetate (PIN)'
 # (``test_the_pin_tier_names_a_phenyl_acetate_with_an_acetyloxy_chain``)
@@ -201,7 +201,7 @@ def test_the_pin_tier_names_a_phenyl_acetate_with_an_acetyloxy_chain():
     ester of the chain a prefix of the organyl group. The name was below the PIN only because the probe of the decomposition
     engine at the PIN tier met the ring cascade's acyloxy name and set the one-way label of the call
     (``tier_a_ring._record_ester_cited_as_prefix``). Read back by OPSIN to the full InChIKey, the stereo layer included.
-    Mutation: with the record of the cascade restored to ``probe_watched and (polycyclic or wider_tier_ctx.get)`` the row
+    Mutation: with the record of the cascade restored to ``probe_watched() and (polycyclic or wider_tier_ctx.get())`` the row
     is ``pin_unverified`` at both tiers."""
     for tier in ("pin", "best-effort"):
         row = tier_row(_CLASS_PIN_DIESTER, tier)
@@ -216,7 +216,7 @@ def test_the_pin_tier_names_a_single_ester_of_a_ring_by_its_class():
     named by functional class, "General methodology" (the Blue Book): "All preferred IUPAC names for
     esters are named by functional class nomenclature"; the organyl group is the substituent group of the ring,
     numbered from the free valence, the double bonds low ('cyclohexa-2,4-dien-1-yl', methoxy 2,4, methylidene 6: the
-    locants {2,4} of the double bonds are lower than {3,5},. Read back by OPSIN to the full InChIKey, the
+    locants {2,4} of the double bonds are lower than {3,5}). Read back by OPSIN to the full InChIKey, the
     stereo layer included."""
     row = tier_row(_CLASS_PIN, "pin")
     assert row["name"] == "(1S)-2,4-dimethoxy-6-methylidenecyclohexa-2,4-dien-1-yl acetate", row
@@ -329,8 +329,8 @@ def test_the_glycerol_ester_of_a_polyacid_is_named_from_its_acid(smiles, name, t
 
 
 def test_the_polyester_builder_cites_different_organyl_groups_in_alphanumerical_order():
-    """``name_polyacid_polyester`` with different alcohol components: "different organyl groups are cited
-    in alphanumerical order (see "); an acid whose groups need locants of their own declines."""
+    """``name_polyacid_polyester`` with different alcohol components ("different organyl groups are cited
+    in alphanumerical order "); an acid whose groups need locants of their own declines."""
     from orthonym.rules.esters import name_polyacid_polyester
     assert name_polyacid_polyester(Chem.MolFromSmiles("CCOC(=O)CCC(=O)OC1CCCCC1")) == "cyclohexyl ethyl butanedioate"
     assert name_polyacid_polyester(Chem.MolFromSmiles("COC(=O)CCC(=O)OCC(O)CO")) == "2,3-dihydroxypropyl methyl butanedioate"
@@ -342,8 +342,8 @@ def test_the_polyester_builder_cites_different_organyl_groups_in_alphanumerical_
             == "1,1-diethyl 3-methyl butane-1,1,3-tricarboxylate")
 
 
-# (M7, closed 2026-11-09) the triester of butane-1,1,3-tricarboxylic acid takes the locants of:
-# '1,1-diethyl 3-methyl butane-1,1,3-tricarboxylate (PIN)' (:31783, verbatim); change-asserted-value: independent check =
+# (M7, closed 2026-11-09) the triester of butane-1,1,3-tricarboxylic acid takes the locants of
+# '1,1-diethyl 3-methyl butane-1,1,3-tricarboxylate (PIN)' (verbatim); change-asserted-value: independent check =
 # assert_full_rt (OPSIN), the name is the book's; mutation = dropping rules.mixed_ester_locants restores the old name
 def test_the_tricarboxylate_with_two_alcohols_takes_the_book_pin():
     row = tier_row("CCOC(=O)C(CC(C)C(=O)OC)C(=O)OCC", "best-effort")
@@ -423,7 +423,7 @@ def test_the_decomposition_labels_a_method_two_ester_name_below_the_pin():
     the label of the pipeline's ester route, asked of the alcohol fragment of the split. The ester oxygens of a split that
     names several ester bonds at once are named as ester groups ('ethane-1,2-diyl diacetate'); an ester far from the alcohol
     component (beyond an amide link, with its own alcohol) is no ester of it; identical anions keep their label (the polyol
-    of, '2-[2-(acetyloxy)ethyl]phenyl acetate (PIN)', cannot be told from here)."""
+    of '2-[2-(acetyloxy)ethyl]phenyl acetate (PIN)', cannot be told from here)."""
     from orthonym.decomposition.engine import _record_split_mixed_anion_non_pin
     from orthonym.metrics import provenance as pv
 
@@ -444,7 +444,7 @@ def test_the_decomposition_labels_a_method_two_ester_name_below_the_pin():
 
 
 # (C2) 'ethyl methyl (2R,3S)-2,3-dimethylbutanedioate' names the two enantiomers of the ethyl methyl ester of the meso acid
-# alike: with a stereo layer the organyl groups need locants "When necessary, locants are cited at the front
+# alike: with a stereo layer the organyl groups need locants ("When necessary, locants are cited at the front
 # of the organyl groups", the Blue Book), which the builder does not cite
 @pytest.mark.parametrize("smiles", [
     "CCOC(=O)[C@H](C)[C@H](C)C(=O)OC", "CCOC(=O)[C@@H](C)[C@@H](C)C(=O)OC",      # the meso acid, both enantiomers
@@ -573,7 +573,7 @@ _CARBAMATE = "O=C1NN=C(Cc2cccc(C(=O)N3CCC3)c2NC(=O)OC)c2ccccc12"
 
 
 def test_a_carbamate_is_not_counted_among_the_esters_of_the_probe():
-    """ (the Blue Book) names the carbamate by its own route SENIORITY ORDER FOR CLASSES, Table 4.1):
+    """(the Blue Book) names the carbamate by its own route (SENIORITY ORDER FOR CLASSES, Table 4.1):
     ``non_carbamate_ester_carbonyl_atoms`` leaves its carbonyl carbon out; a carbonate and a haloformate stay."""
     from orthonym.rules.esters import non_carbamate_ester_carbonyl_atoms
     for smiles, n in [("CCOC(=O)c1ccccc1", 1), ("CC(=O)OC", 1), ("O=COC", 1), ("COC(=O)NC", 0), (_CARBAMATE, 0),

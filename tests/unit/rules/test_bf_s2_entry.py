@@ -2,8 +2,8 @@
 builder, and the all-aromatic routing exemption asks the builder too.
 
 The older bare-system excisions behind ``name_bridged_fused_pin`` named a naphthalene
-parent wherever one existed, missing (b) (the Blue Book, "include the
-maximum number of skeletal atoms"; ex.:14277): they shipped
+parent wherever one existed, missing (the Blue Book, "include the
+maximum number of skeletal atoms"; ex.): they shipped
 '1,2,3,4-tetrahydro-1,4-propanonaphthalene' pin_verified. The builder reproduces every
 other name they built on the 1345 bare ring systems of the S2 census, sample and Blue Book
 corpora (S2 planning notes, the differential run); the names of ``REPRODUCED`` are locked here."""
@@ -73,7 +73,7 @@ PRESELECTED = [
     ("C1CC2CC3CCC2C(C1)N3", "decahydro-1,6-azanonaphthalene"),
 ]
 
-#: (b): the larger parent (benzo[7]/[8]annulene) beats naphthalene + a longer
+#: the larger parent (benzo[7]/[8]annulene) beats naphthalene + a longer
 #: bridge; OPSIN 2.9.0 reads both spellings of each row to the same full InChIKey
 CORRECTED = [
     ("C1CC2CCCC1c1ccccc12", "6,7,8,9-tetrahydro-5H-5,9-ethanobenzo[7]annulene"),

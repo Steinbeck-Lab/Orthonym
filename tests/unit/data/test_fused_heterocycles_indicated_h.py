@@ -6,23 +6,23 @@ that the catalog's ``tautomer_locant`` matches the audit-derived
 
 Verdicts (one per row):
 
-  * CORRECT-None - tautomer_locant is None and the catalog name has
+  * CORRECT-None        - tautomer_locant is None and the catalog name has
     no indicated-H signal (explicit ``\\d+H-`` prefix, embedded
     ``(\\d+H)`` descriptor, or trivial-name lookup).
-  * CORRECT-locant - tautomer_locant is an integer matching the
+  * CORRECT-locant      - tautomer_locant is an integer matching the
     catalog name's indicated-H signal.
-  * WRONG-locant - tautomer_locant disagrees with the name signal
+  * WRONG-locant        - tautomer_locant disagrees with the name signal
     (must be 0 in the post-fix audit per acceptance criterion).
-  * MISSING-locant - tautomer_locant is None but the name has a
+  * MISSING-locant      - tautomer_locant is None but the name has a
     signal (must be 0 in the post-fix audit per acceptance criterion).
-  * OPSIN-UNPARSEABLE - OPSIN cannot parse the catalog name; entry is
+  * OPSIN-UNPARSEABLE   - OPSIN cannot parse the catalog name; entry is
     quarantined for a phase hand-off via xfail(strict=False).
 
 The audit JSON sidecar at ``tests/fixtures/indicated_h/audit_b_results.json``
 is the single source of truth. Re-running ``scripts/audit_indicated_h.py``
 regenerates the sidecar; this test file consumes it.
 
-Source: 155-internal notes,,; internal notes-B.md classification matrix.
+Source: 155-internal notes; internal notes-B.md classification matrix.
 """
 from __future__ import annotations
 

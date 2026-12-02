@@ -1,7 +1,7 @@
 """ a phase — PIN carve-out decoration-mutation atom-coverage certificate.
 
-``namer._final_opsin_validity_gate`` (:1081-1353) has hard-gated ``return name``
-carve-outs (:1152-1237) that ship a PIN WITHOUT the /OPSIN round-trip (``halogen_uide`` ships
+``namer._final_opsin_validity_gate`` has hard-gated ``return name``
+carve-outs that ship a PIN WITHOUT the /OPSIN round-trip (``halogen_uide`` ships
 through its twin read-back since the HU topic: ``validation.uide_twin``,
 ``tests/unit/rules/test_halogen_uide_names.py``; with the CO topic ``thioperoxol`` ships through
 ``validation.thioperoxol_twin`` (``tests/unit/validation/test_thioperoxol_twin.py``) and ``dianhydride`` and
@@ -67,7 +67,7 @@ from orthonym.namer import Orthonym
 from tests.support.opsin_marks import release_opsin_only, release_polyester_only
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 
 # This whole module is ABOUT the OPSIN validity gate's carve-out branches, so
 # it must run gate-ON (tests/conftest.py defaults the gate OFF for speed and
@@ -123,7 +123,7 @@ CASES = [
         # grammar) and, since the CO topic, ships through its acyloxy twin
         # (validation.polyester_twin: '1,3-bis[acetyloxy]-2-[propanoyloxy]propane',
         # the substitutive spelling of the same ester, method (2),
-        # the Blue Book,:31840) read back to the FULL InChIKey of the
+        # the Blue Book) read back to the FULL InChIKey of the
         # input: the gate outcome is the twin's, and the decorated name is
         # proven complete by the same read-back (the marker check stays).
         decorated_smiles="CC(=O)OCC(COC(C)=O)OC(=O)C(Cl)C",
@@ -132,7 +132,7 @@ CASES = [
         gate="twin_verified:polyester_acyloxy",
     ),
     # organometallic_additive: removed 2026-11-01 (user decision): an eta, kappa or mu name has no read-back and no
-    # PIN, the Blue Book), so it ships nowhere; 'C=C.C=C.[Ni]' is 'ethene—nickel (2/1)' at the default tier.
+    # PIN (the Blue Book), so it ships nowhere; 'C=C.C=C.[Ni]' is 'ethene—nickel (2/1)' at the default tier.
     dict(
         carveout="phane",
         bare_smiles="C1Cc2ccc(cc2)CCc2ccc1cc2",
@@ -163,11 +163,11 @@ def test_carveout_baseline_ships_expected_pin(namer, case):
     expected PIN, and the gate outcome is the carve-out itself (not some
     other path that happens to produce the same string)."""
     if case["carveout"] == "inositol":
-        #:50943 (relabel 2026-10-31): the PIN tier declines an inositol; the carve-out ships it at best-effort
+        # (relabel 2026-10-31): the PIN tier declines an inositol; the carve-out ships it at best-effort
         from orthonym.cli import _emit_tier_flags
         namer = Orthonym(style="pin", **_emit_tier_flags("best-effort"))
     if case["carveout"] == "np_stereoparent":
-        #:50943 (user decision 2026-11-02): the PIN tier declines an exact-match list name; the carve-out
+        # (user decision 2026-11-02): the PIN tier declines an exact-match list name; the carve-out
         # ships it on the strict path (the emission rule switched off), unchanged
         from tests.support.default_tier import strict_path_row
         result = strict_path_row(case["bare_smiles"])

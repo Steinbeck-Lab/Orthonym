@@ -119,7 +119,7 @@ def test_terphenyl_detected_as_assembly():
     ("CC1CC1C1CC1", "[1,1'-bi(cyclopropan)]-2-yl"),
 ])
 def test_saturated_assembly_component_is_parenthesised(smi, expected):
-    """ (the Blue Book '[1,1'-bi(cyclohexan)]-4-yl' preferred prefix): a
+    """(the Blue Book '[1,1'-bi(cyclohexan)]-4-yl' preferred prefix): a
     NON-retained (cycloalkane / von Baeyer) assembly component takes parentheses
     in the SUBSTITUENT prefix too, mirroring the parent path's _enclose_component
     — not the buggy paren-less '[1,1'-bicyclohexan]-2-yl' (RT-valid, so it was

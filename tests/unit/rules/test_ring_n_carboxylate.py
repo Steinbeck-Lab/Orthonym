@@ -1,7 +1,7 @@
 """The ester of a carboxylic acid on a ring nitrogen ('tert-butyl piperidine-1-carboxylate').
 
 "Carboxy groups attached to cyclic parent hydrides or heteroacyclic parent hydrides are always named by using the suffix
-'carboxylic acid'" "Carboxylic acids", the Blue Book: 'pyrrolidine-1-carboxylic acid (PIN)'), and
+'carboxylic acid'" ("Carboxylic acids", the Blue Book: 'pyrrolidine-1-carboxylic acid (PIN)'), and
 "All preferred IUPAC names for esters are named by functional class nomenclature". The carbamate namer
 read the two ring bonds of the nitrogen as two N-substituents ('ethyl dipentylcarbamate' for ethyl
 piperidine-1-carboxylate, the ring counted twice), and the decomposition engine dropped an amine it could not cite
@@ -22,8 +22,8 @@ from tests.support.rt_assert import name_is_rt_exact
     ("CCOC(=O)N1CCOCC1", "ethyl morpholine-4-carboxylate"),
     ("CC(C)(C)OC(=O)N1CCN(CC1)c1ccccc1", "tert-butyl 4-phenylpiperazine-1-carboxylate"),
     ("O=C(OCc1ccccc1)N1CCCC1", "benzyl pyrrolidine-1-carboxylate"),
-    # beside a junior group the ester is still the parent: esters, class 9, above amides, nitriles,
-    # ketones, hydroxy compounds and amines; '2-hydroxypropyl (2-aminoethyl)carbamate (PIN)',
+    # beside a junior group the ester is still the parent (esters, class 9, above amides, nitriles,
+    # ketones, hydroxy compounds and amines; '2-hydroxypropyl (2-aminoethyl)carbamate (PIN)')
     ("CC(C)(C)OC(=O)N1CCC(O)CC1", "tert-butyl 4-hydroxypiperidine-1-carboxylate"),
     ("CC(C)(C)OC(=O)N1CCC(CO)CC1", "tert-butyl 4-(hydroxymethyl)piperidine-1-carboxylate"),
     ("CC(C)(C)OC(=O)N1CCC(N)CC1", "tert-butyl 4-aminopiperidine-1-carboxylate"),
@@ -44,7 +44,7 @@ def test_pin(smiles, expected):
 @pytest.mark.parametrize("smiles", [
     "CC(C)(C)OC(=O)N1CCC(O)CC1",      # was 'tert-butyl carbamate' before the gate; the amine is never dropped
     "CC(C)(C)OC(=O)N1CCC(CC1)C(=O)O",  # the carboxylic acid is senior: not this producer's name
-    "CC(C)(C)OC(=O)N1CCC(C(=O)OC)CC1",  # two esters: the PIN cites both ('1-tert-butyl 4-methyl...-1,4-dicarboxylate')
+    "CC(C)(C)OC(=O)N1CCC(C(=O)OC)CC1",  # two esters: the PIN cites both ('1-tert-butyl 4-methyl ...-1,4-dicarboxylate')
 ])
 def test_no_wrong_pin(smiles):
     row = tier_row(smiles, "pin")

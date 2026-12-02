@@ -7,14 +7,14 @@ that is a cyclic phane by is declined (slice S2b). Slice S3 (``hydro.accommodate
 the -one suffix on a ring atom of the fused parent, by indicated hydrogen that accommodates
 it or by 'added indicated hydrogen' ('1,2,3,7,8,8a-hexahydro-4H-3a,7-
 methanoazulene-4,9-dione (PIN)', the Blue Book); cyclic anhydrides, esters and amides
-of the ring system as pseudoketones, '3a,4,7,7a-tetrahydro-1H-4,7-methanoisoindole-
+of the ring system as pseudoketones ('3a,4,7,7a-tetrahydro-1H-4,7-methanoisoindole-
 1,3(2H)-dione'); and every other suffix or free valence on an atom with no hydrogen in the
 mancude parent ('3,4-dihydro-1,4-methanonaphthalen-1(2H)-ol').
 
 ``build(mol)`` returns the complex-ring tuple ``(name, ring_atoms, atom_to_locant, True)``
 or None. ``substituents_included`` is True: this package spells every prefix, suffix and
 stereodescriptor itself on its own numbering, because the numbering choice depends on them
- (b)-(g), the Blue Book-:3307) and the composer's complex-ring enrichment adds
+(-(g), the Blue Book) and the composer's complex-ring enrichment adds
 prefixes only.
 """
 from collections import Counter
@@ -42,12 +42,12 @@ class BridgedParent:
     is_pin_form: bool
 
     def text(self, elide: bool = False) -> str:
-        """ / (:16872,:16880) and (:14642): hydro prefixes,
-        indicated hydrogen, bridge prefixes, fused parent. (a) (:6938): a hyphen
+        """/ and: hydro prefixes,
+        indicated hydrogen, bridge prefixes, fused parent.: a hyphen
         separates the bridge prefix from a parent name that begins with a locant
-        ('2H,7H-4a,7-ethano-1-benzopyran',:14648); (d) (:6960) "to separate italic letters from
-        Roman letters" separates it from the italic designator of 's-indacene',:11404):
-        '1,4-methano-s-indacene', as the book prints '...cyclopenta[cd]-s-indacene (PIN)' (:14505)."""
+        ('2H,7H-4a,7-ethano-1-benzopyran'); (d) "to separate italic letters from
+        Roman letters" separates it from the italic designator of 's-indacene':
+        '1,4-methano-s-indacene', as the book prints '...cyclopenta[cd]-s-indacene (PIN)'."""
         from ...assembly.naming_utils import begins_with_italic_designator
         base = self.base[:-1] if elide and self.base.endswith("e") else self.base
         head = [p for p in (self.hydro, self.indicated_hydrogen) if p]
@@ -57,9 +57,9 @@ class BridgedParent:
             # (the Blue Book): hydro prefixes stand "immediately at the front of
             # the name of the parent hydride"; a stem that begins with a letter follows them
             # without a hyphen ('decahydronaphthalene'), and so does one that begins with an enclosing mark
-            # ('octahydro[1,4]dioxocino[2,3-c][1,6]dioxecine-2,5,9,12-tetrone (PIN)',:32191; the book prints
+            # ('octahydro[1,4]dioxocino[2,3-c][1,6]dioxecine-2,5,9,12-tetrone (PIN)'; the book prints
             # 'hydro[' and never 'hydro-['); one that begins with a locant needs it, and so does the italic
-            # designator of 's-indacene' ("to separate italic letters from Roman letters", (d),:6960):
+            # designator of 's-indacene' ("to separate italic letters from Roman letters"):
             # '1,2,3,5,6,7-hexahydro-s-indacene'
             return self.hydro + ("-" if stem[:1].isdigit() or begins_with_italic_designator(stem)
                                  else "") + stem
@@ -67,12 +67,12 @@ class BridgedParent:
 
 
 #: the most identical suffixes one name cites: the multiplying prefixes of (Table 1.4),
-#: as in 'benzenehexol (PIN, ' (the Blue Book); a bridged fused polyol cites five
+#: as in 'benzenehexol (PIN)' (the Blue Book); a bridged fused polyol cites five
 #: and more ('-pentol'), the tetrodotoxin skeleton among them
 MAX_SUFFIX_COUNT = 12
 
-# The suffixes the package spells -ol, -carboxylic acid,
-# -amine,...), keyed by the principal-group names of rules/seniority.py.
+# The suffixes the package spells (-ol, -carboxylic acid
+# -amine, ...), keyed by the principal-group names of rules/seniority.py.
 _SUFFIX_KIND = {
     "primary_alcohol": "ol", "secondary_alcohol": "ol", "tertiary_alcohol": "ol",
     "alcohol": "ol", "phenol": "ol",
@@ -80,8 +80,8 @@ _SUFFIX_KIND = {
     "primary_amine": "amine", "aromatic_amine": "amine",
     "ketone": "one",
     # (the Blue Book) "The suffix 'carbonitrile' is always used to name
-    # nitriles having the –CN group attached to a ring or ring system";
-    # (:34941) 'carbaldehyde' for a –CHO group on a ring; (:32669) "The
+    # nitriles having the –CN group attached to a ring or ring system"
+    # 'carbaldehyde' for a –CHO group on a ring; "The
     # suffix 'carboxamide' is always used to name amides with the –CO-NH2 group attached
     # to a ring, ring system"
     "nitrile": "carbonitrile",
@@ -106,9 +106,9 @@ _SUFFIX_STEM = {**_PARTIAL_SAT_PCG_SUFFIX, "one": ("one", True), "yl": ("yl", Tr
 
 
 #: (the Blue Book) "Cyclic anhydrides, esters and amides are named as
-#: pseudoketones; the resulting names are preferred IUPAC names" (cyclic imides:,
-#: 'hexahydro-1H-isoindole-1,3(2H)-dione (PIN)':33849); (:29628) "There is no
-#: seniority order difference between ketones and pseudoketones"; (:32112) "A
+#: pseudoketones; the resulting names are preferred IUPAC names" (cyclic imides:
+#: 'hexahydro-1H-isoindole-1,3(2H)-dione (PIN)'); "There is no
+#: seniority order difference between ketones and pseudoketones"; "A
 #: lactone, as a pseudoketone, ranks lower in the seniority of classes than an acid or an
 #: ester, but higher than an alcohol, amine, or imine."
 _PSEUDOKETONE_CLASSES = ("anhydride", "ester", "secondary_amide", "tertiary_amide", "imide", "hydrazide")
@@ -117,7 +117,7 @@ _PSEUDOKETONE_CLASSES = ("anhydride", "ester", "secondary_amide", "tertiary_amid
 def _cyclic_in(mol, system: Set[int], match) -> bool:
     """True when every carbonyl carbon of the group and every heteroatom bonded to one of
     them in the match lies in the ring system (the -CO-X- unit is part of the ring), and every
-    nitrogen of the match does (the N-N of a ring hydrazide: (a), the Blue Book,
+    nitrogen of the match does (the N-N of a ring hydrazide: the Blue Book,
     "cyclic compounds in which a carbonyl group in a ring is bonded to one or two skeletal heteroatoms")."""
     atoms = set(match)
     carbonyl = {a for a in atoms if mol.GetAtomWithIdx(a).GetAtomicNum() == 6 and any(
@@ -143,13 +143,13 @@ def _hidden_amide_beside_ring_carbonyl(mol, system: Set[int], match) -> bool:
     """True when the tertiary amide ``match`` is a 'hidden amide' of this ring system whose carbonyl the
     ring system outranks, so that the ring system is the parent and the N-acyl group an acyl prefix.
 
-     'Hidden' amides (the Blue Book): "An N-acyl group attached to a nitrogen atom of a
-    heterocyclic system is now preferably named as a pseudoketone (see, ".
-    (:29628) "There is no seniority order difference between ketones and pseudoketones. When necessary,
+    'Hidden' amides (the Blue Book): "An N-acyl group attached to a nitrogen atom of a
+    heterocyclic system is now preferably named as a pseudoketone ".
+    "There is no seniority order difference between ketones and pseudoketones. When necessary,
     the maximum number of carbonyl groups or doubly bonded oxygen atoms, the seniority order between chains
     and rings, and between rings and ring systems, are considered" ('4-(4-oxocyclohexyl)oxolan-2-one (PIN)').
-     (:24096): at the same number of principal groups "a ring is always selected as the parent
-    hydride" ('3-(2-oxopropyl)piperidin-2-one (PIN)',:29486), and (2) (:29451) names the side-chain
+    : at the same number of principal groups "a ring is always selected as the parent
+    hydride" ('3-(2-oxopropyl)piperidin-2-one (PIN)'), and names the side-chain
     carbonyl -CO-R by its acyl group ('1-acetylpyrrolidin-2-one'). So: the N is a ring-system atom, the
     carbonyl carbon is outside it and bonded to a carbon (not a urea, carbamate or N-formyl group), the ring
     system carries a carbonyl of its own (otherwise the chain ketone is the PIN, '1-(piperidin-1-yl)ethan-1-one
@@ -186,14 +186,14 @@ def _hidden_amide_beside_ring_carbonyl(mol, system: Set[int], match) -> bool:
 def _pseudoketone_principal(mol, system: Set[int], groups) -> Optional[str]:
     """The principal class when the first-ranked class is a cyclic anhydride, ester or amide of this ring
     system (a pseudoketone): 'ketone' when nothing senior to a ketone is left; the senior group
-    (an aldehyde, a nitrile, a nitro-free amide...) when it has a suffix this builder spells, the
+    (an aldehyde, a nitrile, a nitro-free amide ...) when it has a suffix this builder spells, the
     pseudoketone then being the 'oxo' prefix; None otherwise.
-    Table 4.1 of (the Blue Book, ```` Seniority order for classes) puts "lactones, lactams,
-    anhydrides, imides" in class 16 with the ketones: "16 Ketones..., pseudoketones... See Classes 8, 9, 11
-    and 13, on lactones, lactams, anhydrides, imides"; (:29628) "There is no seniority order
-    difference between ketones and pseudoketones"; (:32112) "A lactone, as a pseudoketone, ranks
+    Table 4.1 of (the Blue Book, Seniority order for classes) puts "lactones, lactams,
+    anhydrides, imides" in class 16 with the ketones: "16 Ketones ..., pseudoketones ... See Classes 8, 9, 11
+    and 13, on lactones, lactams, anhydrides, imides"; "There is no seniority order
+    difference between ketones and pseudoketones"; "A lactone, as a pseudoketone, ranks
     lower in the seniority of classes than an acid or an ester, but higher than an alcohol, amine, or imine"
-    ('8-oxo-7-oxabicyclo[4.2.0]octane-4,5-dicarboxylic acid (PIN)',:32120). An aldehyde (class 15) or a
+    ('8-oxo-7-oxabicyclo[4.2.0]octane-4,5-dicarboxylic acid (PIN)'). An aldehyde (class 15) or a
     nitrile (14) therefore takes the suffix and the ring's lactone is cited as 'oxo'."""
     from ..seniority import SENIORITY_ORDER, get_principal_group
     rest = dict(groups)
@@ -207,7 +207,7 @@ def _pseudoketone_principal(mol, system: Set[int], groups) -> Optional[str]:
                 continue
             return None
     if hidden and _unranked_groups_outside(mol, groups, system):
-        return None                      # a urea, thiourea, guanidine... outside the ring system: not ranked here
+        return None                      # a urea, thiourea, guanidine ... outside the ring system: not ranked here
     other, _ = get_principal_group(mol, rest)
     if other is not None and other != "ketone" and (
             other not in SENIORITY_ORDER
@@ -221,15 +221,15 @@ def _pseudoketone_principal(mol, system: Set[int], groups) -> Optional[str]:
 #: acid and its esters, cyanamide, carbamimidic esters) and that ``rules/seniority.SENIORITY_ORDER``
 #: does not rank, so ``get_principal_group`` answers None for a molecule that carries no ranked group
 #: besides them. (the Blue Book) "The preferred IUPAC name for the 'amidine'
-#: related to carbonic acid... is the retained name 'guanidine'"; (:34266) "In the
-#: presence of a characteristic group having seniority over guanidine (see item 11 in, the
+#: related to carbonic acid ... is the retained name 'guanidine'"; "In the
+#: presence of a characteristic group having seniority over guanidine (see item 11 in), the
 #: following prefixes are used": 'carbamimidoylamino' (preferred), never the 'guanidinyl' the
 #: substituent namer spells. Whether the ring system or such a parent is the parent of the molecule
 #: is the engine's choice, not this builder's.
 _UNRANKED_PARENT_CLASSES = ("urea", "thiourea", "guanidine", "carbamate", "carbamimidate", "cyanamide")
 
 #: the prefix the fragment namer spells for a guanidine group on the ring system, which the Blue
-#: Book does not print:34266 gives 'carbamimidoylamino', the spelling the enumerator's
+#: Book does not print (gives 'carbamimidoylamino', the spelling the enumerator's
 #: namer gives an acyclic N-attached group, ``polycyclics.exocyclic_substituent_name``); a name that
 #: carries it is valid but never a PIN, so it is recorded as a non-PIN fragment (name-scoped, demote
 #: not delete)
@@ -247,8 +247,8 @@ def _unranked_groups_outside(mol, groups, system: Set[int]) -> Set[str]:
 
 #: suffixes that may stand twice on one ring atom: a geminal diol ('...-10,10-diol') names a ring atom
 #: with two hydroxy groups, the hydrate of a ketone. "Citation of locants" (the Blue Book)
-#: "if any locants are essential... then all locants must be cited": the locant is cited once per
-#: group, as the book's 'cyclohexane-1,1-dicarboximidamide (PIN)' (:34236) shows for a suffix repeated
+#: "if any locants are essential ... then all locants must be cited": the locant is cited once per
+#: group, as the book's 'cyclohexane-1,1-dicarboximidamide (PIN)' shows for a suffix repeated
 #: on one ring atom. The atom then needs two hydrogen atoms in the parent, as a ketone does (``_lacking``).
 _GEMINAL_KINDS = ("ol",)
 
@@ -260,12 +260,12 @@ def _each(atoms):
 
 
 def principal_suffix(mol, system: Set[int]):
-    """('none', None, set, set) when the principal characteristic group has no suffix;
+    """('none', None, set(), set()) when the principal characteristic group has no suffix;
     ('suffix', kind, ring atoms, exocyclic suffix atoms) for the suffixes the package spells;
     None (decline) for any other principal group, or when the group does not sit on the
     ring system, or when one substituent carries more of it than the ring system
-    : the parent has the maximum number of principal characteristic groups;
-    : a ring is senior to a chain on a tie). A cyclic anhydride, ester, amide or
+    (the parent has the maximum number of principal characteristic groups;
+    a ring is senior to a chain on a tie). A cyclic anhydride, ester, amide or
     imide of the ring system is a pseudoketone (``_pseudoketone_principal``): suffix 'one'. An
     amidine or guanidine whose carbon is a skeletal atom of the ring system is the ring itself,
     not a group, and its one exocyclic -NH2, if it has one, is an amine
@@ -274,15 +274,15 @@ def principal_suffix(mol, system: Set[int]):
     from ...perception.functional_groups import detect_functional_groups
     from ..seniority import get_principal_group, ring_skeleton_units_resolved
     # an amidine or guanidine whose carbon is a skeletal atom of the ring system is the ring itself,
-    # not a '-imidamide' or 'guanidine' group:34173,:34200;:34242): the
-    # DBU / DBN / TBD skeleton; its one exocyclic -NH2 is an amine:26168)
+    # not a '-imidamide' or 'guanidine' group: the
+    # DBU / DBN / TBD skeleton; its one exocyclic -NH2 is an amine
     groups = ring_skeleton_units_resolved(mol, detect_functional_groups(mol), system)
     pg, _ = get_principal_group(mol, groups)
     outside = _unranked_groups_outside(mol, groups, system)
     if outside:
         # no ranked group: the urea, guanidine or carbamate is the parent, not the ring system.
-        # A senior group (an acid, an ester,...) makes the ring the parent and the group a prefix
-        #:34266). The substituent namer spells a cyanamide as 'carbamoyl' (another
+        # A senior group (an acid, an ester, ...) makes the ring the parent and the group a prefix
+        #. The substituent namer spells a cyanamide as 'carbamoyl' (another
         # molecule) and a guanidine as 'guanidinyl' (not the book's form, so never a PIN); the urea,
         # thiourea and carbamate it does not spell at all.
         if pg is None or "cyanamide" in outside:
@@ -294,8 +294,8 @@ def principal_suffix(mol, system: Set[int]):
         # a guanidine unit of the ring that ``ring_skeleton_units_resolved`` kept has an exocyclic
         # nitrogen that is not a plain -NH2: with no senior group it is the 'imine' (or the
         # substituted amine) of the ring, expressed by a suffix this builder does not spell
-        #:26510 "All imines are named substitutively using the suffix 'imine'"); the
-        # prefix 'imino' is for "characteristic groups having seniority over imines" (:26540)
+        # ("All imines are named substitutively using the suffix 'imine'"); the
+        # prefix 'imino' is for "characteristic groups having seniority over imines"
         return None
     if pg is None:
         return ("none", None, set(), set())
@@ -365,7 +365,7 @@ def _stereo_outside(mol, atom_to_locant: Dict[int, Any]) -> bool:
 def _outside_stereo_spelled(mol, name: str) -> bool:
     """True when OPSIN reads ``name`` back to ``mol`` with every stereogenic unit outside the ring
     system: NAMING OF STEREOISOMERS (the Blue Book), "When they relate to substituent
-    groups, they are cited at the front of the corresponding prefix" (:44643,
+    groups, they are cited at the front of the corresponding prefix" (
     '[(1R)-1-chloropropyl]benzene (PIN)'). The prefix speller cites a substituent's descriptors
     when it can; a prefix that leaves one out reads back to another stereoisomer, so the name is
     declined here and the molecule keeps the older producers' name (``fused_pin_offer._reads_back``
@@ -377,7 +377,7 @@ def _outside_stereo_spelled(mol, name: str) -> bool:
 def _stereo_from_rules_4_and_5(mol, atom_to_locant: Dict[int, Any]) -> bool:
     """True when a stereocentre of the ring system has two ligands of the same
     constitution (equal canonical ranks with chirality ignored): Sequence Rules 1-3 do
-    not rank them, so its descriptor is decided by Rules 4 and 5,
+    not rank them, so its descriptor is decided by Rules 4 and 5 (
     the Blue Book "When the use of Sequence Rules 1, 2, and 3 does not permit the
     determination of the ranking of all ligands of a stereogenic unit, Sequence Rule 4 is
     applied"), as for the 9,10 bridgeheads of an 11-substituted 9,10-ethanoanthracene or
@@ -399,7 +399,7 @@ def _prefix_groups(mol, atom_to_locant, exclude: Set[int], bare: bool = False,
                    hydroperoxy: bool = False) -> List[Tuple[str, List[int]]]:
     """The substituent prefix names in citation order with the ring atoms that carry
     them -- the same naming call ``_partial_sat_substituent_prefix`` makes, used here
-    only to rank numberings by (g) (:3307)."""
+    only to rank numberings by."""
     from ...assembly.naming_utils import alpha_sort_key
     from ..polycyclics import (bare_terminal_prefix, exocyclic_substituent_name, hydroperoxy_atoms,
                                ring_ylidene_prefix)
@@ -435,9 +435,9 @@ def _prefix_groups(mol, atom_to_locant, exclude: Set[int], bare: bool = False,
 def _assemble(mol, system: Set[int], parent: BridgedParent, suffix, added=frozenset()):
     """(stereodescriptors, name without them) on this parent: detachable prefixes, the
     parent hydride (hydro, indicated hydrogen, bridges, fused parent) and the suffix.
-     (the Blue Book): 'added indicated hydrogen' "is enclosed in parentheses
-    and inserted into the name immediately following the locant(s) for... principal
-    characteristic groups" ('pyrimidine-4,6(1H,5H)-dione (PIN)':24709)."""
+    (the Blue Book): 'added indicated hydrogen' "is enclosed in parentheses
+    and inserted into the name immediately following the locant(s) for ... principal
+    characteristic groups" ('pyrimidine-4,6(1H,5H)-dione (PIN)')."""
     from ...assembly.composition_primitives import _join_prefix_to_name
     from ...perception.stereo import assign_stereochemistry
     from ..polycyclics import _offring_substituent_atoms, _partial_sat_substituent_prefix
@@ -451,10 +451,10 @@ def _assemble(mol, system: Set[int], parent: BridgedParent, suffix, added=frozen
         if mult is None:
             return None
         stem, elides = _SUFFIX_STEM[kind]
-        # (c) (:7619) "the terminal letter 'a' in the names of numerical
+        # "the terminal letter 'a' in the names of numerical
         # multiplicative prefixes when followed by a suffix beginning with 'a' or 'o'"
-        # ('tetrahydro-4,8-ethanopyrano[4,3-c]pyran-1,3,5,7-tetrone (PIN)',:32535); also
-        # 'tetrol' (:7625 'benzenehexol (not benzenehexaol)') and 'tetramine' (:26348)
+        # ('tetrahydro-4,8-ethanopyrano[4,3-c]pyran-1,3,5,7-tetrone (PIN)'); also
+        # 'tetrol' ('benzenehexol (not benzenehexaol)') and 'tetramine'
         if mult.endswith("a") and stem[:1] in ("a", "o"):
             mult = mult[:-1]
         extra = f"({hydro.ih_text(added, a2l)})" if added else ""
@@ -476,12 +476,12 @@ def _assemble(mol, system: Set[int], parent: BridgedParent, suffix, added=frozen
 
 def _single_prefix_locant_is_omitted(mol, system: Set[int], parent: BridgedParent,
                                      has_suffix: bool, exo: Set[int]) -> bool:
-    """ (the Blue Book, 'chlorocoronene (PIN)':2947): the one locant of the one
+    """(the Blue Book, 'chlorocoronene (PIN)'): the one locant of the one
     prefix of a parent hydride whose substitutable positions are all alike is not cited. The
     decision is ``assembly.locant_omission.l3_locant_omitted_for_parent_atoms``, which measures
     the symmetry classes of the parent's atoms; it is asked only for a plain mancude parent (no
     hydro prefix, indicated hydrogen or bridge), no suffix, exactly one substituent, and a
-    scope that is the whole molecule named,:2869, denies unless all that holds)."""
+    scope that is the whole molecule named (denies unless all that holds)."""
     if has_suffix or parent.hydro or parent.indicated_hydrogen or parent.bridges:
         return False
     attached = [(a, nb.GetIdx()) for a in system for nb in mol.GetAtomWithIdx(a).GetNeighbors()
@@ -498,7 +498,7 @@ def _single_prefix_locant_is_omitted(mol, system: Set[int], parent: BridgedParen
 
 
 def _other_ring_systems_are_junior(mol, system: Set[int]) -> bool:
-    """ (the Blue Book-:19418, ``selection.p44_2_1_key``): the bridged fused
+    """(the Blue Book``selection.p44_2_1_key``): the bridged fused
     system is the parent only when it is senior to every other ring system of the molecule
     by criteria (a)-(g) (heterocycle, nitrogen, first heteroatom, rings, skeletal atoms,
     heteroatoms, heteroatoms in order). A tie, or a senior other ring system, declines (the
@@ -512,11 +512,11 @@ def _other_ring_systems_are_junior(mol, system: Set[int]) -> bool:
 
 def _lacking(state, kind, atoms) -> FrozenSet[int]:
     """The suffix atoms (or the free-valence atom) without enough hydrogen in the mancude
-    parent (``hydro.lacks_hydrogen``): a ketone needs two, the Blue Book);
+    parent (``hydro.lacks_hydrogen``): a ketone needs two (the Blue Book);
     every other suffix the package spells and a free valence need one, which a bridgehead, a
-    fusion atom or a ring =N- does not have:24719 '1,3,4,5-tetrahydronaphthalene-
-    4a(2H)-carboxylic acid (PIN)';:17340 '1,3,4,5-tetrahydronaphthalen-4a(2H)-yl
-    (preferred prefix)';:7467 '1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one')."""
+    fusion atom or a ring =N- does not have ('1,3,4,5-tetrahydronaphthalene-
+    4a(2H)-carboxylic acid (PIN)'; '1,3,4,5-tetrahydronaphthalen-4a(2H)-yl
+    (preferred prefix)'; '1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one')."""
     if kind is None:
         return frozenset()
 
@@ -543,17 +543,17 @@ def _options(mol, system: Set[int]):
         if not nums:
             return None
         options.append((sp, bps, state, nums))
-    # (i) "have the lowest locants at the location of bridges"
+    # "have the lowest locants at the location of bridges"
     best_i = min(min(n.attachment_set for n in o[3]) for o in options)
     options = [o for o in options if min(n.attachment_set for n in o[3]) == best_i]
-    # (j) (:14395) "have the maximum number of noncumulative double bonds in
-    # the parent ring system" (ex.:14399 '1,4-dihydro-1,4-ethanoanthracene (PIN) (not
+    # "have the maximum number of noncumulative double bonds in
+    # the parent ring system" (ex. '1,4-dihydro-1,4-ethanoanthracene (PIN) (not
     # 1,2,3,4-tetrahydro-1,4-ethenoanthracene)')
     best_j = max(o[2].n_double for o in options)
     options = [o for o in options if o[2].n_double == best_j]
-    # (:23843): a cyclic phane is senior to a bridged fused system; a reading
+    #: a cyclic phane is senior to a bridged fused system; a reading
     # that cuts a mancude ring of a chain-linked compound into a bridge is the book's phane
-    # case (:23895, ``selection.phane_reading``), so the builder declines it
+    # case (``selection.phane_reading``), so the builder declines it
     if any(selection.phane_reading(mol, o[0]) for o in options):
         return None
     return options
@@ -561,16 +561,16 @@ def _options(mol, system: Set[int]):
 
 def has_bridged_fused_reading(mol) -> bool:
     """True when the largest ring system of ``mol`` cannot be named as a fused ring system
-    and (the Blue Book-:14395) selects a reading of it as a bridged
+    and (the Blue Book) selects a reading of it as a bridged
     fused system whose fused parent the parent tables name (``selection.best_splits``),
     whether or not ``build`` completes the name (an ester, a bridge prefix the builder does
     not certify, or a suffix whose indicated or added hydrogen fails the tautomer check or
     exceeds ``hydro.MAX_INDICATED_H`` / ``hydro.MAX_ADDED_H`` can still stop it).
-     (:14241): "When a
+    : "When a
     polycyclic ring system cannot be named completely as a fused ring system, possible
-    ways for naming it as a bridged fused system are considered"; (:23843):
+    ways for naming it as a bridged fused system are considered";:
     "fused ring systems > bridged fused systems > non-fused bridged systems". For such a
-    molecule the PIN is a name, never a trivial or name,:50943).
+    molecule the PIN is a name, never a trivial or name.
 
     The natural-product route asks this for every molecule it names, so the selection runs
     under the builder's error guard (``bridged_fused.builder_declining_on_error``, as
@@ -592,10 +592,10 @@ def has_unchecked_parent_numbering(mol) -> bool:
     """True when a bridged fused reading of ``mol`` names a fused parent that OPSIN numbers
     (``parents`` source ending '+opsin', not a table) and whose skeleton has a tetravalent fusion
     atom (``fusion_components.tetravalent_fusion_atoms``, the 'naphtho[1,8a-b]azirine' topology of
-    , the Blue Book). Nothing checks such a numbering: the engine's
+    the Blue Book). Nothing checks such a numbering: the engine's
     ``compute_fused_numbering`` has no such atom in its grid, so ``parents._parent_for_key`` has no
     second source to agree with OPSIN's, and ``fusion_components.periphery_numbering_ok`` only checks
-    that the locants run round the periphery,:12501). A parent of the tables (the
+    that the locants run round the periphery. A parent of the tables (the
     morphinan '[1]benzofuro[3,2-e]isoquinoline', source 'derived_table') carries its own numbering.
     Under the builder's error guard, as ``has_bridged_fused_reading``: an internal error answers False."""
     if mol is None:
@@ -678,8 +678,8 @@ def build_fused(mol) -> Optional[Tuple[str, Set[int], Dict[int, Any], bool]]:
     tuple as ``build``. (the Blue Book) gives such a system the fusion name as
     its preferred IUPAC name ("When fusion names are not allowed, unsaturated von Baeyer ring
     system names are preferred IUPAC names"); the hydrogenation is spelled as in ``build``
-     :16872,:16880,:24766) and the numbering is chosen by
-     (b)-(g) (:3246-:3307). None when the system is not that class or a step declines;
+    and the numbering is chosen by
+    -(g). None when the system is not that class or a step declines;
     the caller keeps its older path."""
     if mol is None:
         return None
@@ -708,7 +708,7 @@ def _name_options(mol, system: Set[int], options):
     if suffix is None:
         return None
     status, kind, pcg_atoms, exo = suffix
-    # one entry per prefix bond: (f) (:3301) counts every prefix, so a gem pair cites its locant twice
+    # one entry per prefix bond: counts every prefix, so a gem pair cites its locant twice
     sub_atoms = [a for a in system for nb in mol.GetAtomWithIdx(a).GetNeighbors()
                  if nb.GetIdx() not in system and nb.GetIdx() not in exo]
     scored = []
@@ -720,12 +720,12 @@ def _name_options(mol, system: Set[int], options):
             if got is None:
                 continue
             ih, added, hydro_atoms = got
-            key = (nb.attachment_set, nb.citation_order,                      # (a), (b)
-                   numbering.locant_tuple(a2l[a] for a in ih),                 # (b)
-                   numbering.locant_tuple(a2l[a] for a in _each(pcg_atoms)),   # (c)
-                   numbering.locant_tuple(a2l[a] for a in added),              # (d)
-                   numbering.locant_tuple(a2l[a] for a in hydro_atoms),        # (e)
-                   numbering.locant_tuple(a2l[a] for a in sub_atoms))          # (f)
+            key = (nb.attachment_set, nb.citation_order,                      # (b)
+                   numbering.locant_tuple(a2l[a] for a in ih),                 #
+                   numbering.locant_tuple(a2l[a] for a in _each(pcg_atoms)),   #
+                   numbering.locant_tuple(a2l[a] for a in added),              #
+                   numbering.locant_tuple(a2l[a] for a in hydro_atoms),        #
+                   numbering.locant_tuple(a2l[a] for a in sub_atoms))          #
             scored.append((key, sp, bps, state, nb, ih, hydro_atoms, added, need))
     if not scored:
         return None
@@ -745,14 +745,14 @@ def _name_options(mol, system: Set[int], options):
     return (name, set(system), dict(parent.atom_to_locant), True)
 
 
-#: (j) (:3346): "the lower locant is assigned to CIP stereodescriptors Z, R, M, and
+#:: "the lower locant is assigned to CIP stereodescriptors Z, R, M, and
 #: r (pseudoasymmetry) that are preferred to E, S, P, and s, respectively"
 _CIP_PREFERRED = {"Z": (0, 0), "E": (0, 1), "R": (1, 0), "S": (1, 1), "M": (2, 0), "P": (2, 1),
                   "r": (3, 0), "s": (3, 1)}
 
 
 def _cip_key(descriptors):
-    """The (j) comparison key of one numbering's descriptors (sorted by locant), or
+    """The comparison key of one numbering's descriptors (sorted by locant), or
     None for a descriptor (h)-(j) do not rank."""
     out = []
     for loc, code in descriptors:
@@ -763,10 +763,10 @@ def _cip_key(descriptors):
 
 
 def _isotope_then_cip(mol, tied, exo, bare: bool = False, hydroperoxy: bool = False):
-    """The numberings of ``tied`` that stand after (i) (:3336), the lowest locants to the isotopically
-    modified atoms, and (j) (:3346), the CIP stereodescriptors of the parent and those cited inside its
-    prefixes, together, at their locants (``### **** NUMBERING``,:3219). "Isotopic modifications have
-    seniority for low locants over stereodescriptors described in (j) below" (:3346)."""
+    """The numberings of ``tied`` that stand after (i), the lowest locants to the isotopically
+    modified atoms, and (j), the CIP stereodescriptors of the parent and those cited inside its
+    prefixes, together, at their locants (``### NUMBERING``). "Isotopic modifications have
+    seniority for low locants over stereodescriptors described in (j) below"."""
     from ...assembly.locant_omission import isotope_locant_key
     from ...assembly.naming_utils import numbering_cip_key
     from ...perception.stereo import assign_stereochemistry
@@ -793,14 +793,14 @@ def _isotope_then_cip(mol, tied, exo, bare: bool = False, hydroperoxy: bool = Fa
 
 
 def _choose(mol, system, scored, suffix, exo, kind, pcg_atoms):
-    """(name, parent, bridge prefixes) of the numbering and (b)-(g), (j)
+    """(name, parent, bridge prefixes) of the numbering and -(g), (j)
     choose, or None."""
     best = min(s[0] for s in scored)
     tied = [s for s in scored if s[0] == best]
     if len(tied) > 1:
-        # (g) (:3307) "lowest locants for the substituent cited first as a prefix". leaves the
-        # stereodescriptors out (:3446), so the prefixes that tie with the first-cited one on it (its R and S
-        # twins) are that one prefix here; the choice between them is (j)'s, after (i) (:3336,:3346).
+        # "lowest locants for the substituent cited first as a prefix". leaves the
+        # stereodescriptors out, so the prefixes that tie with the first-cited one on it (its R and S
+        # twins) are that one prefix here; the choice between them is (j)'s, after (i).
         from ...assembly.naming_utils import alpha_sort_key
 
         def first_cited(s):
@@ -833,11 +833,11 @@ def _choose(mol, system, scored, suffix, exo, kind, pcg_atoms):
     if len(results) == 1:
         name, (_, _, parent, bps) = next(iter(results.items()))
         return name, parent, bps
-    # (h) nonstandard valence and (i) isotopes come before (j); the package ranks
+    # nonstandard valence and (i) isotopes come before (j); the package ranks
     # neither, so a tie with either present declines.
     if len({v[1] for v in results.values()}) != 1 or any(
             mol.GetAtomWithIdx(a).GetIsotope() for a in system):
-        return None                   # a tie no rule of / (a)-(g) breaks
+        return None                   # a tie no rule of / -(g) breaks
     keyed = [(_cip_key(v[0]), name, v) for name, v in results.items()]
     if any(k is None for k, _, _ in keyed) or len({tuple(l for l, _ in k) for k, _, _ in keyed}) != 1:
         return None
@@ -918,10 +918,10 @@ def build_substituent(mol, attach: int) -> Optional[str]:
     """The '-yl' prefix of a bare bridged fused ring system ``mol`` (a detached ring
     system whose free valence is on atom ``attach``, the broken bond left as a hydrogen),
     or None. (the Blue Book): free-valence locants are "as low as is
-    consistent with any established numbering of the parent hydride"; (:17326):
+    consistent with any established numbering of the parent hydride";:
     "low locants go first to the fixed numbering of the system, then indicated hydrogen,
     followed by free valence suffix, and finally 'hydro' prefixes" -- the free valence
-    takes the place of the suffix in (c) (:3256). Declined: a decorated ring
+    takes the place of the suffix in. Declined: a decorated ring
     system, a stereocentre, an indicated-hydrogen or hydro atom on or next to a ring
     nitrogen whose tautomer OPSIN's reading of the prefix does not share
     (``_same_tautomer_as_radical``)."""
@@ -955,7 +955,7 @@ def build_fused_decorated_substituent(mol, attach: int, outside: Set[int]) -> Op
     """The '-yl' prefix of the fused ring system of ``mol`` that holds ``attach``, with its own prefixes and
     stereodescriptors, when ``outside`` (the parent side, bonded to ``attach`` only) is left out:
     '(3S,8S,9S,10R,13R,14S,17R)-3-hydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl'.
-     (the Blue Book) the free valence; (:23710) the fusion name; (:44643, example:44668) "When they
+    (the Blue Book) the free valence; the fusion name; (example) "When they
     relate to substituent groups, they are cited at the front of the corresponding prefix". The descriptors are the
     whole molecule's CIP labels on the ring locants, so the attachment atom's is the one in context; a stereogenic unit
     of a prefix of the system is cited by that prefix's namer at the front of the prefix ('17-[(2R)-6-methylheptan-2-
@@ -983,7 +983,7 @@ def build_fused_decorated_substituent(mol, attach: int, outside: Set[int]) -> Op
     if _isotope_labels_pending(mol, system) or _lone_pair_centre_in(mol, system):
         return None
     name = _substituent_name(mol, system, attach, _fused_options(mol, system), frozenset({links[0][1]}))
-    # (c) (the Blue Book): a substituted prefix is multiplied by 'bis', 'tris'
+    # (the Blue Book): a substituted prefix is multiplied by 'bis', 'tris'
     from ...assembly.prefix_derivation import built
     return built(name, substituted=bool(side - system)) if name else None
 
@@ -996,7 +996,7 @@ def _substituent_name(mol, system: Set[int], attach: int, options, exo: FrozenSe
     if len({(o[0].parent, tuple(sorted(bp.name for bp in o[1]))) for o in options}) != 1:
         return None
     suffix = ("suffix", "yl", {attach}, set(exo))
-    # the ring atom of each prefix bond, for (f) (:3301; a gem pair twice); none for a bare system
+    # the ring atom of each prefix bond, for (a gem pair twice); none for a bare system
     sub_atoms = [a for a in system for nb in mol.GetAtomWithIdx(a).GetNeighbors()
                  if nb.GetIdx() not in system and nb.GetIdx() not in exo]
     scored = []

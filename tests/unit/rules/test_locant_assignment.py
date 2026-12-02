@@ -1,11 +1,11 @@
-"""Locant assignment / '1'-citation conformance +.
+"""Locant assignment / '1'-citation conformance (+).
 
 These pin the SPELLING of locants on names the engine already emits for the
 right molecule. Every assertion additionally proves, via OPSIN round-trip, that
 the re-cited name denotes the SAME structure as the input (a pure spelling fix,
 never a structure change).
 
-Governing rules (the Blue Book Blue Book):
+Governing rules (the Blue Book):
   * "Citation of locants" (the Blue Book) -- DENY-BY-DEFAULT: once any locant
     in a scope is essential, EVERY locant in that scope is cited.
   * "Omission of locants" (the Blue Book) -- six enumerated licences that
@@ -32,7 +32,7 @@ def _opsin_same_structure(name: str, smiles: str) -> bool:
 
 # ---------------------------------------------------------------------------
 # Sub-fix (ii), OMIT direction: a skeletal-replacement heterocycle that bears a
-# numbered suffix MUST cite the heteroatom locant '1' deny-default).
+# numbered suffix MUST cite the heteroatom locant '1' (deny-default).
 # The '-2-one' suffix cites locant 2, so 'oxa'/'aza' at position 1 is cited too.
 # Before the fix the engine emitted 'oxacyclododecan-2-one' (locant '1' dropped).
 # ---------------------------------------------------------------------------
@@ -58,7 +58,7 @@ def test_replacement_ring_cites_heteroatom_locant_one(smiles, expected):
 
 def test_bare_replacement_parent_still_omits_locant_one():
     """The BARE parent hydride (no numbered suffix) keeps the locant omitted --
-    : nothing else is numbered, so 'thiacyclotridecane' NOT
+    nothing else is numbered, so 'thiacyclotridecane' NOT
     '1-thiacyclotridecane'. Guards against over-citing after the OMIT fix."""
     got = name_compound("C1CCCCCCCCCCCS1")  # 13-membered, one S
     assert got == "thiacyclotridecane", f"got {got!r}"
@@ -66,7 +66,7 @@ def test_bare_replacement_parent_still_omits_locant_one():
 
 # ---------------------------------------------------------------------------
 # Substituent-join hardening: when the parent hydride itself begins with a
-# locant, a substituent prefix is separated from it by a hyphen
+# locant, a substituent prefix is separated from it by a hyphen (
 # letter-to-locant boundary): '3-methyl-1-oxacyclododecan-2-one', never
 # '3-methyl1-oxacyclododecan-2-one'.
 # ---------------------------------------------------------------------------

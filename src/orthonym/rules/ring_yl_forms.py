@@ -1,9 +1,9 @@
 """Two forms of a ring-yl substituent prefix that the composers of ``rules.ring_substituents`` build.
 
-*:func:`phenoxy_form`: "Retained names" (the Blue Book): 'phenoxy' is a retained contraction, "fully
+* :func:`phenoxy_form`: "Retained names" (the Blue Book): 'phenoxy' is a retained contraction, "fully
   substitutable": '(4-chlorophenoxy)methyl', not '[(4-chlorophenyl)oxy]methyl'.
-*:func:`free_valence_stand_in`: the numbering of an unsaturated von Baeyer ring-yl gives the free valence lower locants
-  than the 'ene' endings, (c) "principal characteristic groups and free valences (suffixes)" before
+* :func:`free_valence_stand_in`: the numbering of an unsaturated von Baeyer ring-yl gives the free valence lower locants
+  than the 'ene' endings ("principal characteristic groups and free valences (suffixes)" before
   (e), the 'ene' and 'yne' endings): '4,6,6-trimethylbicyclo[3.1.1]hept-3-en-2-yl', not
   '2,6,6-trimethylbicyclo[3.1.1]hept-2-en-4-yl'.
 """

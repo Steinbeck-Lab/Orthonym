@@ -1,9 +1,9 @@
 """Spelling check (validation/spelling/checks_halo_chalcogen.py): a halogen on a λ4/λ6 S, Se or Te
 written as a substituent prefix ('pentafluoro-λ6-sulfanyl') has no PIN in the book. "Halogen atoms
-attached to heteroatoms": halo prefixes are for B, Al, In, Ga, Tl, Si, Ge, Sn, Pb and Bi,
-the Blue Book); (:25876) "acid halides or esters of inorganic acids may be created when the
+attached to heteroatoms": halo prefixes are for B, Al, In, Ga, Tl, Si, Ge, Sn, Pb and Bi (
+the Blue Book); "acid halides or esters of inorganic acids may be created when the
 halogen atoms are linked to phosphorus or chalcogen atoms. Names must be based on the seniority of classes";
- "Sulfanes, selanes, and tellanes" (:39527) names λ chalcogen compounds on the λ4/λ6 parent hydrides.
+"Sulfanes, selanes, and tellanes" names λ chalcogen compounds on the λ4/λ6 parent hydrides.
 The name is kept below the PIN label.
 """
 import pytest

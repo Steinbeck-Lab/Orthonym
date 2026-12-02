@@ -330,7 +330,7 @@ def test_real_alarms_unwind_clean_and_the_next_naming_is_the_fresh_one():
     # Cold, the early alarms land in the lazy imports and the JVM start; warm (a
     # naming of ~20 ms on an idle machine), they land in the naming itself (seen:
     # namer.name, multiplicative, amino_acids, partial_saturation, polycyclic,
-    # the InChIKey step, and once name's own finally block, which left
+    # the InChIKey step, and once name()'s own finally block, which left
     # session_depth at 1 before the limit put the state back).
     limits = (0.001, 0.01, 0.1, 0.5)
     limits += (None,)  # warm the process

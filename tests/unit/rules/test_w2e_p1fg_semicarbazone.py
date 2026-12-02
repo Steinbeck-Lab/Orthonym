@@ -1,5 +1,5 @@
-""" (BB 5074ff): "the preferred IUPAC names are substitutive
-names for... semicarbazones...: (CH3)2C=N-NH-CO-NH2 acetone
+"""(the Blue Book): "the preferred IUPAC names are substitutive
+names for ... semicarbazones ...: (CH3)2C=N-NH-CO-NH2 acetone
 semicarbazone -> 2-(propan-2-ylidene)hydrazine-1-carboxamide (PIN)".
 Covers both rows (PIN form + OPSIN-RT validation).
 

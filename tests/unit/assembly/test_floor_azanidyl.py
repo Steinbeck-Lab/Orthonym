@@ -1,11 +1,11 @@
 """An anionic nitrogen as an 'azanidyl' prefix in the universal floor (best-effort only).
 
- "Anionic centers in both parent compounds and substituent groups" (the Blue Book): "one anion must be
+"Anionic centers in both parent compounds and substituent groups" (the Blue Book): "one anion must be
 chosen as the parent anion and the other expressed as anionic substituent group(s)"; "Systematically formed
-prefixes that include anionic center(s)" (:41227): '-NH- azanidyl (preselected prefix)', '=N- azanidylidene
+prefixes that include anionic center(s)": '-NH- azanidyl (preselected prefix)', '=N- azanidylidene
 (preselected prefix)'. The floor names a polyanion whose centres no anion producer joins (an N- beside an O-, an
 amidinate, a silylamide) with those prefixes, in a last rung of its ladder (``_azanidyl_rung``), and ships the name
-only when OPSIN reads every charge back on its drawn atom. These names are below the PIN chooses the parent
+only when OPSIN reads every charge back on its drawn atom. These names are below the PIN (chooses the parent
 of a PIN), and an anion that a producer names keeps its PIN.
 """
 import pytest

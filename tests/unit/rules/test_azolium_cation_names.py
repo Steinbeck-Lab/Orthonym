@@ -2,19 +2,19 @@
 or the ring carries a second NH beside the protonated nitrogen (the benzimidazolium of
 c1ccc2[nH+]c[nH]c2c1), or the ring is an amidine of its own (a 2-imidazolinium).
 
- "General rule for systematically naming cationic centers in parent hydrides"
-(the Blue Book),:41368: "A cation derived formally by adding one or more hydrons to
-any position of a neutral parent hydride... is named by replacing the final letter 'e' of
-the parent hydride name, if any, by the suffix 'ium'"; the example at:41396 is
+"General rule for systematically naming cationic centers in parent hydrides"
+(the Blue Book),: "A cation derived formally by adding one or more hydrons to
+any position of a neutral parent hydride ... is named by replacing the final letter 'e' of
+the parent hydride name, if any, by the suffix 'ium'"; the example at is
 '1H-imidazol-3-ium (PIN)'. A substituent replaces a hydrogen of that cation, so the
 N,N'-disubstituted cation keeps the indicated hydrogen of the parent hydride at one nitrogen
 and the added hydron at the other: '1,3-dimethyl-1H-imidazol-3-ium'.
 
-Numbering, "NUMBERING" (:3219): (b) "indicated hydrogen for unsubstituted compounds"
-(:3246), (c) "principal characteristic groups and free valences (suffixes)" (:3256), (f)
+Numbering, "NUMBERING": (b) "indicated hydrogen for unsubstituted compounds"
+, (c) "principal characteristic groups and free valences (suffixes)", (f)
 "detachable alphabetized prefixes, all considered together in a series of increasing
-numerical order" (:3301), (g) "lowest locants for the substituent cited first as a prefix in
-the name" (:3307, '1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene)',:3318).
+numerical order", (g) "lowest locants for the substituent cited first as a prefix in
+the name" ('1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene)').
 The charge is delocalised over both nitrogens, so the drawing does not change the name:
 '1-ethyl-3-methyl-1H-imidazol-3-ium' from either drawing.
 
@@ -85,9 +85,9 @@ def test_the_drawing_does_not_change_the_name(a, b):
     ("CN1CCC=N1", "1-methyl-4,5-dihydro-1H-pyrazole"),
 ])
 def test_partially_saturated_azole_has_one_name_for_every_drawing(smiles, name):
-    """ (the Blue Book): 'imidazole (1H-isomer shown; the PIN is 1H-imidazole)',
+    """(the Blue Book): 'imidazole (1H-isomer shown; the PIN is 1H-imidazole)',
     and the same ring with hydro prefixes, '2-hydrazinyl-4,5-dihydro-1H-imidazole (PIN)'
-    (:19389). The mancude parent's indicated hydrogen is the molecule's own pyrrole-type
+    . The mancude parent's indicated hydrogen is the molecule's own pyrrole-type
     nitrogen, the N-H or the N-substituent; it used to be the first nitrogen in atom order, which
     sent one drawing of 1,2-dimethyl-2-imidazoline to '1,2-dimethyl-4,5-dihydro-1H-1,3-diazole'."""
     jar_or_skip()

@@ -1,8 +1,8 @@
 """The 'carbamimidoyl' prefix of an amidine group -C(=NH)-N(R)R' in a branch, with its N-substituents.
 
-;:17832 "H2N-C(=NH)-NH carbamimidoylamino (preferred prefix)": 'carbamimidoyl', substituted on
+"H2N-C(=NH)-NH carbamimidoylamino (preferred prefix)": 'carbamimidoyl', substituted on
 the amino nitrogen as 'N-methylcarbamimidoyl', 'N,N-dimethylcarbamimidoyl'; the book's
-'4-[methyl(N-methyl-N-phenylcarbamimidoyl)amino]benzoic acid (PIN)' (:34286) carries two substituents there. Moved
+'4-[methyl(N-methyl-N-phenylcarbamimidoyl)amino]benzoic acid (PIN)' carries two substituents there. Moved
 out of ``substituent_naming._name_substituent_fragment_uncached`` (a function of the size baseline), which named none or
 one; with two, the branch fell to the general '[(dimethylamino)(imino)methyl]' form.
 """
@@ -42,7 +42,7 @@ def carbamimidoyl_on_n(mol, attach_idx: int, im_n: int, am_n, sub_set: set, pare
         name = name_substituent_fragment(mol, atoms, seed, list(parent_set | {attach_idx, am_n.GetIdx()}))
         if not name or ' ' in name:
             return None
-        names.append(enclose_if_compound(name))     # 'N-(2-methoxyethyl)-N-methyl',:7232)
+        names.append(enclose_if_compound(name))     # 'N-(2-methoxyethyl)-N-methyl'
     if covered != set(sub_set):
         return None
     prefix = _build_amidine_n_prefix([('N', name) for name in names])

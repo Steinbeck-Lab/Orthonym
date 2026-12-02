@@ -1,12 +1,12 @@
 """ Phase E2 (DD5) — parent/chain seniority cascade, rule-family coverage (A8).
 
-Tests the OUTPUT of the / chain cascade + deterministic
-comparator) and located-substituent re-basing) fixes as RULE FAMILIES,
+Tests the OUTPUT of the (/chain cascade + deterministic
+comparator) and (located-substituent re-basing) fixes as RULE FAMILIES,
 not literal canary rows: secondary vs branched-terminal attachments, the terminal
 fast-path invariant, retained-prefix non-regression, stereo preservation, and the
- tie/determinism behaviour.
+tie/determinism behaviour.
 
- (carbon-over-ether) and (PCG union) are documented A9 masking pairs,
+(carbon-over-ether) and (PCG union) are documented A9 masking pairs,
 deferred (see E2-SUMMARY); their non-regression invariants are asserted here.
 """
 import pytest
@@ -45,7 +45,7 @@ SEN04_TERMINAL_PLAIN = [
 
 # F-T9/DD6 (supersedes the original E2 invariant): these deprecated retained
 # substituent prefixes are no longer emitted — they are de-headlined to the located /
-# systematic PIN. (cumene/isopropyl; isobutyl/sec-butyl.)
+# systematic PIN. (cumene/isopropyl isobutyl/sec-butyl.)
 SEN04_RETAINED = [
     ("CC(C)c1ccccc1", "(propan-2-yl)benzene"),
     ("CC(C)Cc1ccccc1", "(2-methylpropyl)benzene"),
@@ -100,7 +100,7 @@ def test_located_deriver_secondary_returns_alkan_k_yl():
 
 def test_located_deriver_branched_secondary_keeps_branch():
     # Tertiary attachment with a methyl branch: 2-methylhexan-2-yl (NOT hexan-2-yl —
-    # the substituent's own methyl is kept,.
+    # the substituent's own methyl is kept).
     mol = Chem.MolFromSmiles("CC(C)CCCC")  # 7 carbons; atom 1 bears two methyls + butyl
     sub = list(range(mol.GetNumAtoms()))
     res = _located_acyclic_alkyl_name(mol, sub, 1)
@@ -148,7 +148,7 @@ def test_attach_terminus_classification():
 
 
 # ---------------------------------------------------------------------------
-# — / chain cascade + deterministic comparator
+# — /chain cascade + deterministic comparator
 # ---------------------------------------------------------------------------
 
 def test_sen01_p45_citation_order_tiebreak(namer):
@@ -192,7 +192,7 @@ def test_sen01_invariant_no_regression(namer, smiles, expected):
 # ---------------------------------------------------------------------------
 # / deferred — non-regression invariants
 # ---------------------------------------------------------------------------
-# (PCG-atom union, — alcohol class: mixed primary+secondary OH
+# (PCG-atom union) — alcohol class: mixed primary+secondary OH
 # is a diol/triol/pentaol, not N-hydroxy-...-ol.
 # ---------------------------------------------------------------------------
 
@@ -239,8 +239,8 @@ SEN02_CARBON_OVER_ETHER = [
 # Invariants: homogeneous dithioethers + simple sulfides/sulfoxides keep
 # their established (skeletal / functional-class) names — NOT migrated here.
 # NOTE: COCCOC (homogeneous 2-O diether) was previously listed here as
-# "2,5-dioxahexane" but R4 / now routes it substitutive ->
-# '1,2-dimethoxyethane'. Removed from this invariant set.
+# "2,5-dioxahexane" but R4 (/) now routes it substitutive ->
+# '1,2-dimethoxyethane'.  Removed from this invariant set.
 SEN02_INVARIANT = [
     # fix a performance pass (was 2,4-dithiapentane / 3,6,9-trioxadecan-1-ol):
     # (the Blue Book) needs four heterounits; below that the substitutive PIN.

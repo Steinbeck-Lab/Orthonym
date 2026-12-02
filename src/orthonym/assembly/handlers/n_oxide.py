@@ -1,4 +1,4 @@
-"""a phase N-oxide handler — direct-return; recursive name_compound permitted.
+"""a phase N-oxide handler — direct-return; recursive name_compound() permitted.
 
 Verbatim lift of the N-oxide dispatch logic from composer.py:813-820
 (inline branch) + composer.py:2044-2174 (body of _try_name_n_oxide +
@@ -8,16 +8,16 @@ the body stays in composer.py until Plan-03 commit 03-10 thinning.
 IUPAC cite: (N-oxides; functional class naming).
 
 Special case (per internal notes + internal notes-DECOMP.md):
-- _try_name_n_oxide makes a recursive name_fragment_recursively call
+- _try_name_n_oxide() makes a recursive name_fragment_recursively() call
   on a reduced (N-oxide → parent amine) RWMol copy. The recursion is
   PERMITTED because:
   (a) the recursive call instantiates a FRESH push_pool/pop_pool lifecycle
       per a phase;
   (b) RWMol mutation operates on a COPY (Chem.RWMol(features.mol)),
       NOT the input features.mol;
-  (c) the recursive name_fragment_recursively runs in an isolated
+  (c) the recursive name_fragment_recursively() runs in an isolated
       pool scope; no cross-handler shared state leaks.
-- side_effect_inventory remains  per hard invariant (recursion
+- side_effect_inventory remains () per hard invariant (recursion
   is not a side effect on the outer features / outer pool).
 
 Predicate strategy (per internal notes):
@@ -27,7 +27,7 @@ Predicate strategy (per internal notes):
   non-N-oxide molecules at the predicate layer so dispatch_inner can
   proceed to the next priority entry. The handler body still calls
   ``_try_name_n_oxide(features)`` which re-runs the SMARTS pattern AND
-  applies the is_top_level_naming guard + reduced-molecule recursion;
+  applies the is_top_level_naming() guard + reduced-molecule recursion;
   the handler returns None if those guards fail (e.g., during fragment
   naming recursion), in which case the dispatch loop's caller (composer.py)
   falls through to the inline cascade.
@@ -94,11 +94,11 @@ def name_n_oxide(
         or features.atom_to_locant
     )
 
-    # a phase: direct_return handler routes through pool.add
+    # a phase: direct_return handler routes through pool.add()
     # (composer.py:818-819 inline equivalent).
     pool = get_current_pool()
     cand = pool.add(n_oxide_name, "n_oxide", features)
-    #: use the candidate returned by pool.add instead of pool.best
+    #: use the candidate returned by pool.add() instead of pool.best()
     # to prevent silently returning a DIFFERENT handler's name when this
     # handler's candidate is rejected by the gate. Matches sibling pattern
     # in oxime.py. Per internal notes: handlers own the name string they

@@ -2,40 +2,40 @@
 
 The rule
 --------
- Omission of locants (the Blue Book). (:44180): "In preferred IUPAC names,
+Omission of locants (the Blue Book).: "In preferred IUPAC names,
 locants are omitted if no locants are necessary in unmodified names. However, if isotopic
 modification requires a locant to specify its position, then all locants must be specified and none
-are omitted." (:44196): "Locants are omitted in compounds or substituent groups in which
+are omitted.": "Locants are omitted in compounds or substituent groups in which
 all positions are completely isotopically substituted or modified in the same way." ('(2H3)acetonitrile
-(PIN) (as in trichloroacetonitrile)',:44182.) (:44202): "Locants are not omitted when there
+(PIN) (as in trichloroacetonitrile)',.): "Locants are not omitted when there
 is a possibility of isomers".
 
- (heading NAMES,:43716; the rule:43800): the descriptor of a name of two words stands
+(heading NAMES; the rule): the descriptor of a name of two words stands
 "before the appropriate word or part of the word that includes the nuclide(s)"; printed
-'(2-2H1)acetic acid (PIN)' (:43804) next to '(O-2H)acetic acid (PIN)' (:43806): the O-H of acetic acid
+'(2-2H1)acetic acid (PIN)' next to '(O-2H)acetic acid (PIN)': the O-H of acetic acid
 is a position of the word 'acetic acid', so a descriptor before the word that cites only a count has an
-isomer. (:43824): "In a name consisting of one word, the isotopic descriptor is placed before
+isomer.: "In a name consisting of one word, the isotopic descriptor is placed before
 the name, with an appropriate locant. This method is preferred to that of placing the descriptor before
-the implied name of the characteristic group." ('(N-2H1)acetamide (PIN)',:43828.)
+the implied name of the characteristic group." ('(N-2H1)acetamide (PIN)',.)
 
 So when the characteristic group of a retained name is IMPLIED in the name ('acetic acid', 'acetamide',
-'acetamido': no suffix of its own to carry a slot, unlike 'ethan(2H)ol',:44184), its O-H or N-H is in the
+'acetamido': no suffix of its own to carry a slot, unlike 'ethan(2H)ol'), its O-H or N-H is in the
 scope of the front descriptor. '(2H3)acetic acid' is CD3-COOH and also CD2H-COOD, a possibility of
-isomers: the locants are cited, '(2,2,2-2H3)acetic acid', and with them, by, the locants of
+isomers: the locants are cited, '(2,2,2-2H3)acetic acid', and with them, by the locants of
 the unmodified name ('2-hydroxy(2,2-2H2)acetic acid').
 
-The locants of the parent: (heading Letter and/or numeral locants,:44208) "When locants are
+The locants of the parent: (heading Letter and/or numeral locants) "When locants are
 needed for defining the structure of the parent structure or of a unit of structure as defined by its
 appropriate enclosing marks, then all locants must be cited for the parent structure or that structural
 unit". The retained 'acetic acid', 'acetonitrile' and 'acetaldehyde' omit the locants of their substituents
-,:3031, 'difluoroacetic acid (PIN) (not 2,2-difluoroacetic acid)',:3037); a descriptor that
+('difluoroacetic acid (PIN) (not 2,2-difluoroacetic acid)'); a descriptor that
 needs a locant withdraws that licence for the parent that holds the label, '2,2-dichloro(2-2H)acetic acid',
 and not for a parent whose label sits in a substituent unit of its own,
 '[3,4-dihydro(7-2H)-2H-1-benzopyran-2-yl]acetic acid'. A stereogenic C-2 keeps its bare descriptor on the
 omitted form ('(R)-chloro(hydroxy)(2-2H)acetic acid'); not read here.
 
 Controls: a unit with no heteroatom hydrogen ('(2H3)acetonitrile', 'methyl (2H3)acetate'), a descriptor
-that stands before a prefix and covers that prefix only ('(2H3)methoxybenzene',:43730,
+that stands before a prefix and covers that prefix only ('(2H3)methoxybenzene',
 '4-[(2H3)methylamino]benzoic acid'), a group that a written-out suffix names ('(2H3)methanol',
 'phenyl(2H2)methanol', '(2H3)methanethiol') and a unit completely labelled keep
 their names. Not in this topic: a count-only descriptor on a unit whose unmodified name cites locants
@@ -85,8 +85,8 @@ RELATED_ROWS = [
 
 # descriptors of several nuclide groups, each with its locants ('(1-13C,2,2-2H2)', '(2-13C,O-18O)'): the spelling
 # checks read them as isotope descriptors (``validation.spelling.lexer._ISOTOPE``), so the locants cited on the
-# parent are not read as a error; (:43834), '(2,4-2H2,15N)pyridine (PIN)' (:44194),
-# '(O-2H,18O)acetic acid (PIN)' (:43808); the locants of the parent follow (:44180)
+# parent are not read as a error;, '(2,4-2H2,15N)pyridine (PIN)',
+# '(O-2H,18O)acetic acid (PIN)'; the locants of the parent follow
 MULTI_GROUP_ROWS = [
     ("[2H]C([2H])(Cl)[13C](=O)O", "2-chloro(1-13C,2,2-2H2)acetic acid"),
     ("[2H]C([2H])(Br)[13C](=O)O", "2-bromo(1-13C,2,2-2H2)acetic acid"),
@@ -164,15 +164,15 @@ def test_controls_keep_their_names(smiles, name):
 
 # PS lane 1 a performance pass change-asserted-value (user decision 2026-10-20): the two completely labelled glycine
 # names left CONTROLS. They keep their NAMES (the strict path builds them, best-effort ships them, OPSIN
-# reads both back), but 'glycine' is a retained name of Table 10.4, the Blue Book
-# 'glycine / aminoacetic acid', no (PIN) tag; (:1978):2052 "Preferred IUPAC names (PINs) for the
+# reads both back), but 'glycine' is a retained name of Table 10.4 (the Blue Book
+# 'glycine / aminoacetic acid', no (PIN) tag; "Preferred IUPAC names (PINs) for the
 # natural products in Chapter are not identified."), so a name built on it is no PIN: the default
 # tier declines it and best-effort labels it systematic_verified.
 @pytest.mark.parametrize("smiles,name", [
     ("[2H]C([2H])(N([2H])[2H])C(=O)O[2H]", "(2H5)glycine"),
 ])
 def test_labelled_glycine_keeps_its_name_below_pin(smiles, name):
-    # completely labelled: no position is named,:44196), the retained name stays below the PIN
+    # completely labelled: no position is named, the retained name stays below the PIN
     from tests.support.default_tier import declined_at_default
     declined_at_default(smiles, name)
 
@@ -180,7 +180,7 @@ def test_labelled_glycine_keeps_its_name_below_pin(smiles, name):
 def test_a_partly_labelled_glycine_takes_the_systematic_pin():
     # (inserted 1 December 2021, IUPAC Blue Book corrections): "When the nuclide is located at a position in a
     # retained name that is not numbered, a systematic name that identifies separately the relevant atom is used for the
-    # IUPAC preferred name"; 'glycine' has no PIN:50943), its systematic name is 'aminoacetic acid' (Table 10.4)
+    # IUPAC preferred name"; 'glycine' has no PIN, its systematic name is 'aminoacetic acid' (Table 10.4)
     assert_pin_at_both_tiers("[2H]C([2H])(N)C(=O)O", "2-amino(2,2-2H2)acetic acid")
 
 
@@ -195,20 +195,20 @@ def test_a_partly_labelled_chiral_amino_acid_takes_the_systematic_pin_with_its_d
     ("N[13CH2][13C](=O)O", "(13C2)glycine"),
 ])
 def test_a_label_on_every_atom_of_one_element_keeps_the_retained_name_below_pin(smiles, name):
-    # every atom of the labelled element carries the nuclide, so no position is named,:44196) and the
-    # 2021 rule (a nuclide 'at a position... that is not numbered') does not apply: the retained name stays
+    # every atom of the labelled element carries the nuclide, so no position is named and the
+    # 2021 rule (a nuclide 'at a position ... that is not numbered') does not apply: the retained name stays
     from tests.support.default_tier import declined_at_default
     declined_at_default(smiles, name)
 
 
 def test_the_ester_of_a_labelled_acid_keeps_its_omission_where_no_locant_is_needed():
-    # no heteroatom hydrogen and a count that fills C-2: (:44196) omits the locants of the
-    # descriptor and, by, those of the unmodified name
+    # no heteroatom hydrogen and a count that fills C-2: omits the locants of the
+    # descriptor and, by those of the unmodified name
     assert_pin_at_both_tiers("[2H]C([2H])(Cl)C(=O)OC", "methyl chloro(2H2)acetate")
 
 
 def test_a_stereogenic_alpha_carbon_keeps_its_omitted_form():
-    # the producers cite its descriptor bare on the locant-free spelling,:44643); not changed here
+    # the producers cite its descriptor bare on the locant-free spelling; not changed here
     from tests.support.pin_tiers import name_default
     assert name_default("[2H][C@](Cl)(O)C(=O)O")["name"] == "(R)-chloro(hydroxy)(2-2H)acetic acid"
 
@@ -222,13 +222,13 @@ def _heavy_with_hydrogens(smiles):
 
 
 @pytest.mark.parametrize("smiles,skel,off,count", [
-    ("CC(=O)O", "acetic acid", 0, 1),                    # the O-H of the retained name (:43806)
-    ("CC(=O)N", "acetamide", 0, 1),                      # the N-H (:43828)
+    ("CC(=O)O", "acetic acid", 0, 1),                    # the O-H of the retained name
+    ("CC(=O)N", "acetamide", 0, 1),                      # the N-H
     ("CC(=O)NCC(=O)O", "acetamidoacetic acid", 0, 1),    # the N-H of the acetamido prefix
     ("CC(=O)NC(=O)C", "N-acetylacetamide", 2, 0),        # a descriptor before 'acetyl' labels the prefix
     ("CC(=O)OC", "methyl acetate", 7, 0),                # no hydrogen on the ester oxygen
     ("CC(=O)N(C)C", "N,N-dimethylacetamide", 10, 0),     # no hydrogen on the nitrogen
-    ("CC(=O)O", "ethanoic acid", 0, 0),                  # 'oic acid' is a suffix with its own slot (:43812)
+    ("CC(=O)O", "ethanoic acid", 0, 0),                  # 'oic acid' is a suffix with its own slot
     ("CC(=O)S", "ethanethioic S-acid", 0, 0),            # the slot of the systematic suffix
     ("CO", "methanol", 0, 0),                            # an '-ol' on the labelled carbon itself: its own slot
 ])

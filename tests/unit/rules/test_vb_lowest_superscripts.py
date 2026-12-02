@@ -1,11 +1,11 @@
 """Von Baeyer superscripts as low as possible on substituted and hetero cages.
 
- (the Blue Book): "The superscript locants for the secondary bridges must be as low
-as possible when considered as a set in ascending numerical order"; (:9699): "... as low
+(the Blue Book): "The superscript locants for the secondary bridges must be as low
+as possible when considered as a set in ascending numerical order";: "... as low
 as possible when considered in the sequence of their order of citation in the name". The von Baeyer
 numbering is the fixed numbering of the ring system, so it comes before heteroatoms, suffixes and
-prefixes: (:9765) "Numbering is determined first by the fixed numbering of the hydrocarbon
-system", (:16623). Only the pure-cage path chose the lowest superscripts; a substituted or
+prefixes: "Numbering is determined first by the fixed numbering of the hydrocarbon
+system",. Only the pure-cage path chose the lowest superscripts; a substituted or
 hetero cage kept the superscripts its atom order gave ('tricyclo[2.2.1.0^3,5]heptane' at pin_verified,
 'tricyclo[4.4.0.0^5,10]', '2-oxatricyclo[9.4.0.0^4,9]'). Every name below reads back to the input's
 full InChIKey with OPSIN 2.9.0.
@@ -57,7 +57,7 @@ def test_shape_and_rank():
     shape, rank = _superscript_shape_and_rank("tricyclo[2.2.1.0^3,5]")
     assert shape == ("tricyclo", ("2", "2", "1", "0"), "")
     assert rank == ((3, 5), (3, 5))
-    # example (:9705): '2,6,8,12' is lower than '8,12,2,6' in citation order
+    # example: '2,6,8,12' is lower than '8,12,2,6' in citation order
     a = _superscript_shape_and_rank("pentacyclo[13.7.4.3^3,8.0^18,20.1^13,28]")[1]
     assert a[0] == tuple(sorted(a[1]))
     # a different main ring or bridge length is a different shape, never a renumbering
@@ -71,8 +71,8 @@ def test_shape_and_rank():
                    "gets a bare '(R)' (the cage numbering is not threaded into the substituent stereo "
                    "step), which reads back to the other bridgehead under the lowest superscripts")
 def test_nested_cage_stereocentre_cites_its_locant():
-    """ (the Blue Book): "In preferred IUPAC names, stereodescriptors, preceded by a
-    locant, must be cited"; (:44643) cites a substituent's descriptor at the front of its prefix
+    """(the Blue Book): "In preferred IUPAC names, stereodescriptors, preceded by a
+    locant, must be cited"; cites a substituent's descriptor at the front of its prefix
     with the locant. The bare '[(R)-...]' form read back right under the old superscripts (the
     stereocentre was C3) only because the unlocanted descriptor landed on it; under '0^1,6' the
     stereocentre is C6 and the bare form reads back to C1, so the alcohol parent is lost to a

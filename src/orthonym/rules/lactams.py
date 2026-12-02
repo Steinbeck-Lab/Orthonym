@@ -12,16 +12,16 @@ Naming algorithm:
    vs 2 ring C=O (imide like succinimide).
 3. Determine ring size.
 4. For ring size 3-10: Get HW heterocyclic parent name (azetidine, pyrrolidine,
-   piperidine, azepane, etc.) from build_hw_name.
+   piperidine, azepane, etc.) from build_hw_name().
 5. Apply vowel elision if needed and append '-2-one'.
 
 Reference: IUPAC 2013 Blue Book, (Lactams), (Replacement)
 
 Examples:
-    C1CC(=O)N1 (beta-lactam) -> azetidin-2-one
-    C1CCC(=O)N1 (gamma-lactam) -> pyrrolidin-2-one
-    C1CCCC(=O)N1 (delta-lactam) -> piperidin-2-one
-    C1CCCCC(=O)N1 (epsilon-lactam) -> azepan-2-one
+    C1CC(=O)N1     (beta-lactam)       -> azetidin-2-one
+    C1CCC(=O)N1    (gamma-lactam)      -> pyrrolidin-2-one
+    C1CCCC(=O)N1   (delta-lactam)      -> piperidin-2-one
+    C1CCCCC(=O)N1  (epsilon-lactam)    -> azepan-2-one
 """
 
 from typing import Dict, Optional
@@ -361,12 +361,12 @@ def name_monocyclic_lactam(mol) -> Optional[str]:
     from ..assembly.naming_utils import alpha_sort_key_rs, format_substituent_prefix
 
     # ------------------------------------------------------------------ #
-    # A lactam's ring nitrogen is NUMBERED, so its substituent takes the #
-    # arabic ring locant -- not an italic 'N'. /.) #
+    # A lactam's ring nitrogen is NUMBERED, so its substituent takes the  #
+    # arabic ring locant -- not an italic 'N'. (/.) #
     # ------------------------------------------------------------------ #
     # "Lactams, lactims, sultams, and sultims" -> "Lactams and
-    # lactims" (the Blue Book,:33224): "Lactams are named in two ways: (1) as
-    # heterocyclic pseudoketones; (2)...". The decisive sentence is the LAST one
+    # lactims" (the Blue Book): "Lactams are named in two ways: (1) as
+    # heterocyclic pseudoketones; (2) ...". The decisive sentence is the LAST one
     # (the Blue Book): "Method (1) generates preferred IUPAC names." The PIN parent is
     # therefore a HETEROCYCLE carrying ring numbering, not an amide -- and the
     # rule's own examples number the lactam nitrogen '1': the Blue Book
@@ -376,7 +376,7 @@ def name_monocyclic_lactam(mol) -> Optional[str]:
     # "'Hidden' amides" (the Blue Book) settles the N/C crux head-on: naming a
     # substituent on "a nitrogen atom of a heterocyclic system" as an N-substituted
     # amide "is allowed but only in general nomenclature. Such compounds are now
-    # considered as pseudoketones (see and preferred IUPAC names are
+    # considered as pseudoketones and preferred IUPAC names are
     # constructed accordingly" -- the Blue Book `1-(piperidin-1-yl)ethan-1-one (PIN)`
     # `1-acetylpiperidine`, i.e. the ring nitrogen is cited `-1-`, and the italic-N
     # reading is explicitly DEMOTED out of PIN territory.
@@ -384,12 +384,12 @@ def name_monocyclic_lactam(mol) -> Optional[str]:
     # The Blue Book prints the numeral for a substituted ring amide nitrogen and
     # marks the italic form "not":
     # the Blue Book `pyrrolidine-1,2-diol (PIN) 1-hydroxypyrrolidin-2-ol
-    # N-hydroxypyrrolidin-2-ol` <- the italic form is the GENERAL name
+    #              N-hydroxypyrrolidin-2-ol`   <- the italic form is the GENERAL name
     # the Blue Book `2,5-dioxopyrrolidin-1-yl (PIN) succinimidyl` (N = locant 1)
     # the Blue Book `3-[(2S)-1-methylpyrrolidin-2-yl]pyridine` (nicotine; no `(PIN)`
-    # marker on that line -- it is an example in the salts list)
+    #              marker on that line -- it is an example in the salts list)
     # the Blue Book `1-bromopyrrolidine-2,5-dione (PIN) (not N-bromosuccinimide;
-    # substitution is not allowed on succinimide)`
+    #              substitution is not allowed on succinimide)`
     # ⚠ Read that last one whole. Its parenthetical was once quoted here truncated at
     # `(not N-bromosuccinimide)`, which reads as the Blue Book rejecting the italic
     # form -- but the reason it actually gives is the RETAINED-NAME restriction on
@@ -399,7 +399,7 @@ def name_monocyclic_lactam(mol) -> Optional[str]:
     # ⚠ Do NOT re-derive this from anywhere in ("di-, tri-, tetra-, and
     # polycarbonic acids"). (the Blue Book) governs SUPERSCRIPTED locants
     # (N^2, N^3) in polycarbonic-acid chains, and reads "nitrogen atoms that are not
-    # AMIDE LINKAGES that are part of the chain..." -- a sibling fix quoted it with
+    # AMIDE LINKAGES that are part of the chain ..." -- a sibling fix quoted it with
     # "amide linkages" elided, which inverts it (corrected 2026-08-02). Its neighbour
     # (the Blue Book) does state the italic-N convention cleanly -- "italic
     # letter locants N, N', etc. are used to designate substitution on nitrogen atoms
@@ -430,8 +430,8 @@ def name_monocyclic_lactam(mol) -> Optional[str]:
     # HAS a numeral. A locant-less ring N keeps the italic-'N' spelling byte for
     # byte -- routing it into `format_substituent_prefix` would render its missing
     # locant, so this fallback is load-bearing, not decorative.
-    groups = defaultdict(list)    # sub_name -> [numeric locants] (N and C alike)
-    n_groups = defaultdict(list)  # sub_name -> [locants] italic-'N' fallback only
+    groups = defaultdict(list)    # sub_name -> [numeric locants]  (N and C alike)
+    n_groups = defaultdict(list)  # sub_name -> [locants]  italic-'N' fallback only
 
     for sub_info in subs:
         attach_idx = _find_attach_idx_in_frag(mol, sub_info, effective_parent)
@@ -474,7 +474,7 @@ def name_monocyclic_lactam(mol) -> Optional[str]:
     prefix_parts = [
         prefix_str
         for _sub_name, prefix_str in sorted(
-            formatted, key=lambda x: alpha_sort_key_rs(x[0])  # R before S whatever the locants::22603,:45465
+            formatted, key=lambda x: alpha_sort_key_rs(x[0])  # R before S whatever the locants:
         )
     ]
 

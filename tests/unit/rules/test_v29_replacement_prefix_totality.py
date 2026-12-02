@@ -4,7 +4,7 @@ The defect this suite locks down
 -------------------------------
 ``rules/polycyclic_bridged.get_heteroatom_prefix`` ended in::
 
-    return prefixes.get(symbol, symbol.lower + 'a')
+    return prefixes.get(symbol, symbol.lower() + 'a')
 
 a *generator* for a table the Blue Book makes CLOSED. Off-table skeletal
 elements got an invented morpheme that looks like nomenclature but is not:
@@ -35,10 +35,10 @@ interception is not a fix, and it is not stable under refactoring.
 
 The two tables are deliberately DIFFERENT -- do not unify them
 -------------------------------------------------------------
-* **Table 1.5**, 25 elements) governs GENERAL skeletal replacement:
+* **Table 1.5** (25 elements) governs GENERAL skeletal replacement:
   heteroacyclic chains, von Baeyer, spiro, rings > 10.
   Aluminium is ``alumina``; indium is ``inda``.
-* **Table 2.4**, 22 elements) governs Hantzsch-Widman monocycles
+* **Table 2.4** (22 elements) governs Hantzsch-Widman monocycles
   (3-10 members) ONLY. Aluminium is ``aluma``; indium is ``indiga``.
   [BBv2:8245] prints ``aluminium | 3 | aluma`` with the parenthetical
   ``(not alumina)``, and [BBv2:8250] footnote 1 says "Compare with Table 1.5".
@@ -54,7 +54,7 @@ table really does answer ``aluma``/``indiga`` where the Table-1.5 source answers
 
 Mercury is not merely absent, it is DELETED
 -------------------------------------------
-[BBv2:8218] ****: "The elements aluminium, gallium, indium, and thallium
+[BBv2:8218] "The elements aluminium, gallium, indium, and thallium
 are now included in the recommended Hantzsch-Widman system and mercury has been
 deleted." Zn/Cd/Hg appear in NEITHER Table 1.5 nor Table 2.4 (only in the
 Appendix 1 *seniority* list), so ``mercura`` must not be offered by a
@@ -95,7 +95,7 @@ TABLE_2_4_ONLY = {'Al': 'aluma', 'In': 'indiga'}
 LEGAL_A_MORPHEMES = set(TABLE_1_5.values()) | set(TABLE_2_4_ONLY.values())
 
 # Elements confirmed to have been given an invented morpheme by the retired
-# ``symbol.lower + 'a'`` fallback, with the Blue-Book-correct Table 1.5 form.
+# ``symbol.lower() + 'a'`` fallback, with the Blue-Book-correct Table 1.5 form.
 CONFIRMED_FABRICATIONS = {
     'Al': ('ala', 'alumina'),
     'Zn': ('zna', None),          # in NO replacement table
@@ -116,7 +116,7 @@ CONFIRMED_FABRICATIONS = {
 def namer(monkeypatch):
     """A namer with the OPSIN jar made UNAVAILABLE.
 
-     (name -> structure round trip) fails OPEN with no jar -- a supported
+    (name -> structure round trip) fails OPEN with no jar -- a supported
     mode -- and that is exactly the mode in which these wrong names shipped. A
     fix verified only with the jar present is not verified.
     """
@@ -231,9 +231,9 @@ def test_root_fabricator_returns_none_off_table(symbol):
 
 
 # Elements ``get_heteroatom_prefix`` must refuse, for TWO different reasons:
-# * Fe/U/Xx/Zn/Cd/Hg -- in NO replacement table at all.
+#   * Fe/U/Xx/Zn/Cd/Hg -- in NO replacement table at all.
 # * At/Po/C/F/Cl/Br -- Table 1.5 rows that and/or do not
-# rank, so there is no sanctioned von Baeyer citation position or numbering
+#     rank, so there is no sanctioned von Baeyer citation position or numbering
 # rank for them (-T2b; see ``ring_replacement.VB_INADMISSIBLE``).
 # ``Al`` was in this list until T2b: it is now spelled (``alumina``), because
 # AND both rank it. ``I`` was in it until lane L3 admitted ring
@@ -251,8 +251,8 @@ def test_root_fabricator_fails_closed_for_everything_off_table(symbol):
 def test_root_fabricator_spells_the_group_13_rows_t2b_added(symbol, expected):
     """The four Table 1.5 rows made emittable, in their TABLE 1.5 spelling.
 
-     [BBv2:8218] added Al/Ga/In/Tl to Hantzsch-Widman in the same
-    sentence that deleted mercury, and / both rank all four, so
+    [BBv2:8218] added Al/Ga/In/Tl to Hantzsch-Widman in the same
+    sentence that deleted mercury, and /both rank all four, so
     they have a citation position AND a numbering rank -- unlike the halogens.
     ``alumina``/``inda`` here and NOT ``aluma``/``indiga``: this accessor serves
     the Table-1.5 (von Baeyer / spiro) context.
@@ -404,7 +404,7 @@ def test_spiro_prefix_builder_refuses_unlocated_heteroatom():
 def test_spiro_vonbaeyer_a_prefix_fails_closed_off_table():
     """``spiro.py::_spiro_vb_a_prefix`` is a THIRD spiro-context speller.
 
-    , so a Table 1.5 context. It carried the same
+    so a Table 1.5 context. It carried the same
     ``get_hw_prefix(...) or get_heteroatom_prefix(...)`` line and no totality
     guard. Its fabrication was latent (the surrounding path refuses these cages
     for other reasons today), which is precisely why it needs a test: latent is
@@ -428,9 +428,9 @@ def test_spiro_vonbaeyer_a_prefix_fails_closed_off_table():
 # 5. Hantzsch-Widman: mercury is DELETED (Table 2.4 context).
 # ---------------------------------------------------------------------------
 def test_hw_does_not_offer_mercura():
-    """: "mercury has been deleted" [BBv2:8218].
+    """"mercury has been deleted" [BBv2:8218].
 
-    Hg is in neither Table 1.5 nor Table 2.4. Organomercury routes via,
+    Hg is in neither Table 1.5 nor Table 2.4. Organomercury routes via
     whose own ``METALLACYCLE_A_PREFIX`` still carries ``mercura`` -- that path is
     untouched, so nothing legitimate is lost by removing it here.
     """
@@ -584,7 +584,7 @@ def test_both_universal_analyzers_honour_the_unexpressed_contract():
     )
     cage = Chem.MolFromSmiles('C1CC2CC[Hg]C2C1')
     assert analyze_cage_universal(cage) is None
-    # Was ``[AlH]`` (emittable since -T2b); ``[PoH]`` is the inadmissible
+    # Was ``[AlH]`` (emittable since -T2b)``[PoH]`` is the inadmissible
     # Table 1.5 row, so the pair still covers both siblings AND both refusal
     # reasons -- no morpheme at all (Hg) vs no von Baeyer rank (Po).
     spiro = Chem.MolFromSmiles('C1C[PoH]CC2(C1)CCCCC2')
@@ -666,13 +666,13 @@ def test_skeletal_totality_predicate_is_element_keyed_not_terminal_keyed():
 # ---------------------------------------------------------------------------
 SRC_ROOT = Path(__file__).resolve().parents[3] / 'src' / 'orthonym'
 
-# ``symbol.lower + 'a'`` and its spelling variants, in code (not comments).
+# ``symbol.lower() + 'a'`` and its spelling variants, in code (not comments).
 FABRICATION_PATTERNS = [
-    #.lower + 'a' /.lower+"a"
+    # .lower() + 'a'   /   .lower()+"a"
     re.compile(r"\.lower\(\)\s*\+\s*['\"]a['\"]"),
-    # f"{sym.lower}a"
+    # f"{sym.lower()}a"
     re.compile(r"\{[^{}]*\.lower\(\)\}a['\"]"),
-    # '%sa' % symbol.lower
+    # '%sa' % symbol.lower()
     re.compile(r"['\"]%sa['\"]\s*%"),
 ]
 
@@ -689,7 +689,7 @@ def _code_lines(path: Path):
     Only COMMENT tokens and TRIPLE-QUOTED strings are masked -- deliberately NOT
     every ``STRING`` token. Masking all strings by line is what the first version
     of this helper did, and it made the tripwire incapable of ever firing: the
-    fabrication being hunted is ``symbol.lower + 'a'``, whose own ``'a'``
+    fabrication being hunted is ``symbol.lower() + 'a'``, whose own ``'a'``
     literal is a STRING token on that very line, so every offending line masked
     itself. The mutation test (plant a fabrication, expect a failure) is what
     exposed that; without it this tripwire would have been decorative.
@@ -720,7 +720,7 @@ def test_the_tripwire_scanner_can_actually_see_code():
     """Meta-test: the scanner must NOT mask a line just because it has a string.
 
     Guards the exact defect described in ``_code_lines``. A tripwire that cannot
-    see ``x.lower + 'a'`` is worse than no tripwire, because it reports safety.
+    see ``x.lower() + 'a'`` is worse than no tripwire, because it reports safety.
     """
     import tempfile
     src = (

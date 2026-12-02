@@ -7,7 +7,7 @@ Tests cover four validation domains:
 3. Stereo locant validation (filtering invalid stereodescriptor locants)
 4. Multiplier-locant count consistency
 
-Reference: IUPAC 2013 Blue Book,,
+Reference: IUPAC 2013 Blue Book
 """
 
 

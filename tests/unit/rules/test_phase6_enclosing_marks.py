@@ -25,16 +25,16 @@ def _rt(smi, name):
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smi,expected", [
     # The two biphenyl rows are the ring assembly now: (the Blue Book:
-    # 15560), '(4'-cyano[1,1'-biphenyl]-4-yl)oxy... (PIN)' (:7455); the square
+    # 15560), '(4'-cyano[1,1'-biphenyl]-4-yl)oxy ... (PIN)'; the square
     # brackets of '[1,1'-biphenyl]' are part of the parent name and do not count
-    # in the nesting order,:7446), so one '(' and one '[' remain. The
+    # in the nesting order, so one '(' and one '[' remain. The
     # old '{[4-(4-chlorophenyl)phenyl]methyl}' was the phenyl-on-phenyl spelling
     # (TRIAGE g5 C14, suite fix j5). OPSIN 2.9.0 full-InChIKey EXACT.
     ("CC(=O)NCc1ccc(-c2ccc(Cl)cc2)cc1",
      "N-[(4'-chloro[1,1'-biphenyl]-4-yl)methyl]acetamide"),
     ("CC(=O)N(Cc1ccc(-c2ccc(Cl)cc2)cc1)C",
      "N-[(4'-chloro[1,1'-biphenyl]-4-yl)methyl]-N-methylacetamide"),
-    # Keeps the three-level (-> [ -> { escalation covered (OPSIN exact).
+    # Keeps the three-level ( -> [ -> { escalation covered (OPSIN exact).
     ("CC(=O)NCc1ccc(Oc2ccc(Cl)cc2)cc1", "N-{[4-(4-chlorophenoxy)phenyl]methyl}acetamide"),
 ])
 def test_n_substituent_brace_escalation(namer, smi, expected):

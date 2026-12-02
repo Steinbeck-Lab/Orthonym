@@ -1,4 +1,4 @@
-""" (BB 33172): "CH3-CS-NH-CS-CH3
+"""(the Blue Book): "CH3-CS-NH-CS-CH3
 N-(ethanethioyl)ethanethioamide (PIN)" — BB verbatim example.
 
 BUILT (W2E-D3): a dedicated fail-closed thioimide subsystem
@@ -49,5 +49,5 @@ class TestThioacylThioamide:
         assert name_compound("CC(=S)NC", style="pin") == "N-methylethanethioamide"
 
     def test_o_acyl_protect(self):
-        # (the Blue Book,:33111) with (b) (:20923).
+        # (the Blue Book) with.
         assert name_compound("CCC(=O)NC=O", style="pin") == "N-formylpropanamide"

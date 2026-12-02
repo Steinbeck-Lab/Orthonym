@@ -1,14 +1,14 @@
 """
 Integration tests for iterative mixed-type decomposition (a phase, Plan 01).
 
-Tests the new _try_iterative_mixed_decompose function and related
+Tests the new _try_iterative_mixed_decompose() function and related
 enhancements: retained-name coverage bonus, mixed-bond threshold
 relaxation, amino acid fragment matching, and CIP stereo on fragments.
 
 Coverage:
 - Iterative decomposition of molecules with mixed bond types
 - MAX_DECOMP_LEVELS cap enforcement
-- Retained-name coverage bonus in _coverage_is_adequate
+- Retained-name coverage bonus in _coverage_is_adequate()
 - Mixed bond threshold relaxation for 2-ester + glycosidic
 - Quality gate comparison at each decomposition level
 - Non-zwitterion amino acid fragment matching
@@ -186,7 +186,7 @@ class TestIterativeMixedDecomposition:
 
     @pytest.mark.integration
     def test_cip_stereo_on_fragments(self):
-        """CIP stereo labels assigned on fragment mols before naming .
+        """CIP stereo labels assigned on fragment mols before naming.
 
         Fragment mols parsed from SMILES should have CIP labels assigned
         so stereo descriptors are preserved through decomposition.
@@ -204,7 +204,7 @@ class TestIterativeMixedDecomposition:
 
 @pytest.mark.integration
 class TestMixedAssemblyBondType:
-    """Test bond-type-aware iterative mixed assembly ."""
+    """Test bond-type-aware iterative mixed assembly."""
 
     def test_mixed_assembly_uses_bond_type(self):
         """Verify that a molecule with both ester and amide bonds produces

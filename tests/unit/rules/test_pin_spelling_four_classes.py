@@ -8,26 +8,26 @@ by an independent OPSIN 2.9.0 call to the input's full InChIKey
 (``tests/support/rt_assert``), and the old spelling is the mutation each test
 rejects (``scripts/mutation_check.py``).
 
-  1 a basic multiplier joined to an italicized structural prefix keeps the hyphen
-      (d), the Blue Book, "to separate italic letters from Roman
-     letters", example 'di-*tert*-butyl':6964; (b):7067-7070), and an
+  1  a basic multiplier joined to an italicized structural prefix keeps the hyphen
+     (the Blue Book, "to separate italic letters from Roman
+     letters", example 'di-*tert*-butyl'), and an
      ester's multiplied organyl group is formed like any multiplied component
-      (a):7085 'di(propan-2-yl)'; 'di(propan-2-yl) disulfite (PIN)'
-     :36921).
-  2 identical prefixes are one multiplied group whatever atom bears them: an
+     ('di(propan-2-yl)'; 'di(propan-2-yl) disulfite (PIN)'
+     ).
+  2  identical prefixes are one multiplied group whatever atom bears them: an
      amine N-substituent and a ring prefix of the same name are cited once,
-     'N,2-dimethyl' (b), the Blue Book; (a):7104;
-     '*N*,4-dimethyl-*N*-(3-methylphenyl)benzamide (PIN)':32879, '*N*,1,4-
-     triphenyl-1*H*-1,2,4-triazol-4-ium-3-aminide (PIN)':42460), the locants in
-     the order (:3195, italic letters before numerals). Here the fused
+     'N,2-dimethyl' (the Blue Book;
+     '*N*,4-dimethyl-*N*-(3-methylphenyl)benzamide (PIN)', '*N*,1,4-
+     triphenyl-1*H*-1,2,4-triazol-4-ium-3-aminide (PIN)'), the locants in
+     the order (italic letters before numerals). Here the fused
      heteroring and fused hydrocarbon amines; the chain and ring-parent producers
      wait for the lane merge (TRIAGE.md).
-  3 a descriptor for the atoms of a substituent prefix follows that prefix's
-     attachment locant,:43718; '4-(2-14C)ethylbenzoic acid (PIN)'
-     :43818, '2-(13C)methyl-3-methylpyridine (PIN)':43764).
-  4 a parent with one amide / amine nitrogen cites it 'N' ('(N-2H1)acetamide
-     (PIN)',:43824/:43828); numbered N locants are for the nitrogens of
-     di- and polyamines, -imines and -amides,:7739); a ring nitrogen
+  3  a descriptor for the atoms of a substituent prefix follows that prefix's
+     attachment locant ('4-(2-14C)ethylbenzoic acid (PIN)'
+     , '2-(13C)methyl-3-methylpyridine (PIN)').
+  4  a parent with one amide / amine nitrogen cites it 'N' ('(N-2H1)acetamide
+     (PIN)'); numbered N locants are for the nitrogens of
+     di- and polyamines, -imines and -amides; a ring nitrogen
      is located by its ring numeral.
 """
 import pytest
@@ -38,7 +38,7 @@ pytestmark = pytest.mark.opsin_gate
 
 
 # --------------------------------------------------------------------------
-# 1 multiplied italicized prefixes: 'di-tert-butyl', never 'ditert-butyl'
+# 1  multiplied italicized prefixes: 'di-tert-butyl', never 'ditert-butyl'
 # --------------------------------------------------------------------------
 
 ITALIC_ROWS = [
@@ -72,8 +72,8 @@ def test_general_engine_n_substituents_keep_the_hyphen():
 
 
 # --------------------------------------------------------------------------
-# 2 identical prefixes on a ring carbon and on the amine nitrogen are one
-# multiplied group: 'N,2-dimethyl', never 'N-methyl-2-methyl'
+# 2  identical prefixes on a ring carbon and on the amine nitrogen are one
+#    multiplied group: 'N,2-dimethyl', never 'N-methyl-2-methyl'
 # --------------------------------------------------------------------------
 
 IDENTICAL_PREFIX_ROWS = [
@@ -98,8 +98,8 @@ def test_identical_prefixes_on_ring_and_nitrogen_are_one_group(smiles, expected)
 
 
 def test_prefix_locant_order_and_grouping():
-    """ (the Blue Book): italic letter locants before numerals; a
-    primed or letter-suffixed numeral right after its numeral (:3193)."""
+    """(the Blue Book): italic letter locants before numerals; a
+    primed or letter-suffixed numeral right after its numeral."""
     from orthonym.assembly.composition_primitives import (
         combine_identical_prefix_groups,
         prefix_locant_order_key,
@@ -113,15 +113,15 @@ def test_prefix_locant_order_and_grouping():
 
 
 # --------------------------------------------------------------------------
-# 3 a descriptor for a substituent prefix's own atoms follows that prefix's
-# attachment locant: '2-(2H5)phenyl', never '(2H5)-2-phenyl'
+# 3  a descriptor for a substituent prefix's own atoms follows that prefix's
+#    attachment locant: '2-(2H5)phenyl', never '(2H5)-2-phenyl'
 # --------------------------------------------------------------------------
 
 DESCRIPTOR_SLOT_ROWS = [
     ("[2H]c1c([2H])c([2H])c(-c2cc3ccccc3o2)c([2H])c1[2H]",
-     "2-(2H5)phenyl-1-benzofuran"),  #:44196, a complete phenyl
+     "2-(2H5)phenyl-1-benzofuran"),  # a complete phenyl
     ("[2H]c1c([2H])c([2H])c(CCC(=O)O)c([2H])c1[2H]",
-     "3-(2H5)phenylpropanoic acid"),  #:44196
+     "3-(2H5)phenylpropanoic acid"),  #
 ]
 
 
@@ -162,9 +162,9 @@ def test_slot_before_a_substituent_locant_is_recognised():
 
 
 # --------------------------------------------------------------------------
-# 4 the amide / amine nitrogen of a parent with ONE such nitrogen is 'N', not
-# 'N1', whatever other nitrogens the molecule has; a ring nitrogen takes its
-# ring numeral
+# 4  the amide / amine nitrogen of a parent with ONE such nitrogen is 'N', not
+#    'N1', whatever other nitrogens the molecule has; a ring nitrogen takes its
+#    ring numeral
 # --------------------------------------------------------------------------
 
 N_LOCANT_ROWS = [
@@ -187,7 +187,7 @@ def test_single_suffix_nitrogen_is_bare_n(smiles, part):
 
 
 def test_several_suffix_nitrogens_keep_numbered_locants():
-    """ (the Blue Book): the nitrogens of a diamine are told apart by
+    """(the Blue Book): the nitrogens of a diamine are told apart by
     numbered locants; the skeleton decides, not the molecule's nitrogen count."""
     from orthonym.rules.isotopes import _parent_numbers_its_nitrogens as numbers
     assert numbers("propane-1,2-diamine")

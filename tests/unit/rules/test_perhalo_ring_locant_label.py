@@ -1,5 +1,5 @@
-"""A completely and uniformly halogenated ring parent omits all its locants, the Blue Book; the engine
-writes 'hexafluorobenzene', 'pentachlorophenyl'; '1-chloro-2-(pentafluoroethyl)benzene (PIN)':3023). A name that cites
+"""A completely and uniformly halogenated ring parent omits all its locants (the Blue Book; the engine
+writes 'hexafluorobenzene', 'pentachlorophenyl'; '1-chloro-2-(pentafluoroethyl)benzene (PIN)'). A name that cites
 them keeps it below the PIN label (validation/spelling/checks_perhalo_ring_locant.py)."""
 import pytest
 

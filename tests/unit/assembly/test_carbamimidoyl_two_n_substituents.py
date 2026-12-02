@@ -1,6 +1,6 @@
 """An amidine group with two substituents on its amino nitrogen is 'N,N-...carbamimidoyl'.
 
-; the Blue Book '4-[methyl(N-methyl-N-phenylcarbamimidoyl)amino]benzoic acid (PIN)', not
+the Blue Book '4-[methyl(N-methyl-N-phenylcarbamimidoyl)amino]benzoic acid (PIN)', not
 '4-({imino[methyl(phenyl)amino]methyl}methylamino)benzoic acid'. assembly.amidine_prefix.carbamimidoyl_on_n names none,
 one or two substituents (the branch fell to '[(dimethylamino)(imino)methyl]', labelled pin_unverified, with two).
 """

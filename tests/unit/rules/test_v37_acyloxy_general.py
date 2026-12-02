@@ -1,6 +1,6 @@
 """: general acyloxy-ester substituent naming (generalize the SP2.1' fix).
 
- trace (a project rule) findings that scope these tests:
+trace (a project rule) findings that scope these tests:
   * The oxa-replacement chain form ('...-2-oxo-1-oxabutyl') is OPSIN-VALID and
     round-trips EXACT -- the SP2.1' 'OPSIN-grammar-invalid' premise is refuted.
   * On the BEST-EFFORT tier a systematic acyloxy substituent already emits that
@@ -56,7 +56,7 @@ def _name_besteffort(smi: str) -> str:
 # so it abstained on HEAD; my fix supplies the '<acyl>oxy' PIN prefix.)
 # --------------------------------------------------------------------------- #
 # (smiles, acyl-oxy substring that MUST appear in the preferred name)
-# 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value: (a compound organyl is cited inside its own marks, the composing suffix outside: "4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl" the Blue Book, "4-[(4-carboxycyclohexyl)oxy]":23198): the substituted acyl sits inside its own
+# 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value: (a compound organyl is cited inside its own marks, the composing suffix outside: "4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl" the Blue Book, "4-[(4-carboxycyclohexyl)oxy]"): the substituted acyl sits inside its own
 # marks, so the marker is '(3-hydroxy-3-methylbutanoyl)oxy'. OPSIN RT exact.
 DEFAULT_WITNESSES = [
     # a benzene-ring parent with a systematic acyloxy on the ring
@@ -103,8 +103,8 @@ def test_besteffort_systematic_acyloxy_prefers_acyloxy_form(smi, frag):
 
 
 def test_besteffort_chloroacetyl_acyloxy_is_enclosed():
-    # (the Blue Book) '(1) (chloroacetyl)oxyl (PIN)'; (:7232)
-    # "Parentheses are used around compound... and complex... prefixes"
+    # (the Blue Book) '(1) (chloroacetyl)oxyl (PIN)'
+    # "Parentheses are used around compound ... and complex ... prefixes"
     smi = "OC(=O)CCCCOC(=O)CCl"
     name = _name_besteffort(smi)
     assert name == "5-[(chloroacetyl)oxy]pentanoic acid"
@@ -127,7 +127,7 @@ def test_never_wrong_default_and_besteffort(smi):
 # --------------------------------------------------------------------------- #
 BYTE_IDENTICAL = [
     # fix a performance pass (was 2,5,8-trioxanonane): (the Blue Book), three O
-    # heterounits -> substitutive PIN, "1-methoxy-2-(2-methoxyethoxy)ethane (PIN)" (:27756).
+    # heterounits -> substitutive PIN, "1-methoxy-2-(2-methoxyethoxy)ethane (PIN)".
     ("COCCOCCOC", "1-methoxy-2-(2-methoxyethoxy)ethane"),  # pure ether (no carbonyl)
     ("CC(=O)OCC", "ethyl acetate"),                      # retained acyl, functional class
     ("CC(=O)Oc1ccccc1", "phenyl acetate"),

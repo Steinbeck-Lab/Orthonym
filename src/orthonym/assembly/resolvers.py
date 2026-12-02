@@ -44,9 +44,9 @@ class ParentInfo:
     Attributes:
         parent_label: Classification tag (e.g., "cyclohexane", "indole", "propane").
                       Used to select the naming handler. NOT the final IUPAC name.
-        parent_type: One of "chain", "ring", "benzene", "fused_heterocycle",
+        parent_type:  One of "chain", "ring", "benzene", "fused_heterocycle",
                       "polycyclic", "complex_ring", "polycyclic_aromatic".
-        atom_count: Number of atoms in parent (chain length or ring size).
+        atom_count:   Number of atoms in parent (chain length or ring size).
         atom_to_locant: Atom index -> IUPAC locant mapping.
         is_named_ring: True for benzene, naphthalene, indole (fixed numbering).
     """
@@ -62,9 +62,9 @@ class SuffixInfo:
     """Describes the resolved suffix for the principal functional group.
 
     Attributes:
-        text: Suffix text (e.g., "ol", "one", "oic acid", "").
-        locants: Locant positions (e.g., [1,3] for diol, [2] for ketone).
-        count: Number of suffix instances (e.g., 2 for diol).
+        text:        Suffix text (e.g., "ol", "one", "oic acid", "").
+        locants:     Locant positions (e.g., [1,3] for diol, [2] for ketone).
+        count:       Number of suffix instances (e.g., 2 for diol).
         is_terminal: True if suffix group is always terminal (e.g., -oic acid, -al).
     """
     text: str = ""
@@ -211,7 +211,7 @@ def resolve_suffix(features: Any, parent_info: ParentInfo) -> SuffixInfo:
 
     Args:
         features: MolecularFeatures object.
-        parent_info: ParentInfo from resolve_parent.
+        parent_info: ParentInfo from resolve_parent().
 
     Returns:
         SuffixInfo with text, locants, count, and is_terminal flag.
@@ -290,7 +290,7 @@ _ANION_SUFFIX_MAP = {
     "sulfinic acid": "sulfinate",
     "phosphonic acid": "phosphonate",
     "phosphinic acid": "phosphinate",
-    #: the arsenic and antimony analogues of phosphonic/phosphinic acid
+    # the arsenic and antimony analogues of phosphonic/phosphinic acid
     "arsonic acid": "arsonate",
     "arsinic acid": "arsinate",
     "stibonic acid": "stibonate",
@@ -301,7 +301,7 @@ _ANION_SUFFIX_MAP = {
     # not 'phosphonate'/'phosphate'), so no neutral name ending in "phosphoric
     # acid" currently reaches _ionize_acid_name. Kept for completeness/future use.
     "phosphoric acid": "phosphate",  # /
-    # (169.6-02): "the 'ic acid' or 'ous acid' ending... by
+    # (169.6-02): "the 'ic acid' or 'ous acid' ending ... by
     # 'ate' or 'ite', respectively" — the -ous-acid anion takes -ite, parallel
     # to the -ic-acid -> -ate transforms above.
     "ous acid": "ite",
@@ -321,9 +321,9 @@ _ANION_SUFFIX_MAP = {
 
 _CATION_SUFFIX_MAP = {
     "amine": "aminium",  # WAY1 / Table 7.4 (protonated amine, the PIN)
-    # Table 7.4 / 169.6-02 ADD): cationic characteristic-group
+    # Table 7.4 (/ 169.6-02 ADD): cationic characteristic-group
     # suffixes formed by adding 'ium' to the neutral nitrogen-bearing suffix
-    # ("the largest neutral parent possible is used",.
+    # ("the largest neutral parent possible is used").
     "amide": "amidium",
     "carboxamide": "carboxamidium",
     "imide": "imidium",
@@ -349,7 +349,7 @@ def apply_ion_suffix_modification(suffix_info: SuffixInfo, features: Any) -> Suf
     Salts, zwitterions, and neutral species are returned unchanged.
 
     Args:
-        suffix_info: SuffixInfo from resolve_suffix.
+        suffix_info: SuffixInfo from resolve_suffix().
         features: MolecularFeatures with species_type and total_charge.
 
     Returns:
@@ -508,7 +508,7 @@ def _get_ring_atom_count(features: Any, mol: Any) -> int:
 def _get_polycyclic_atom_count(mol: Any) -> int:
     """Heavy-atom count for a polycyclic aromatic parent (capacity check input).
 
-     (code review 2026-06-02): returns the molecule's heavy-atom count. This
+    (code review 2026-06-02): returns the molecule's heavy-atom count. This
     is exact for an unsubstituted PAH (the parent IS the whole molecule) but
     OVER-counts when the PAH carries substituents/side-chains (it counts those
     too). The previously-declared ``polycyclic_name`` parameter was never used and

@@ -9,8 +9,8 @@
   named a different molecule ('...cyclopentyl]heptanoate' for '...-5-oxocyclopentyl]heptanoate'; ``rules.esters``).
 * The alkyl of an ester is numbered on the chain of its prefix: its stereodescriptors were read off a
   longest path through a ring of a substituent of it ('(7R,8S)-...' for '(1R,2S)-...undecyl').
-* An unsaturated von Baeyer ring-yl gives the free valence lower locants than the 'ene' endings,
-   (c) before (e)): 'bicyclo[3.1.1]hept-3-en-2-yl', not 'hept-2-en-4-yl'.
+* An unsaturated von Baeyer ring-yl gives the free valence lower locants than the 'ene' endings (
+  before (e)): 'bicyclo[3.1.1]hept-3-en-2-yl', not 'hept-2-en-4-yl'.
 """
 import pytest
 

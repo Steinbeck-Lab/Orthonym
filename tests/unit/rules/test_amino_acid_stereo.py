@@ -16,13 +16,13 @@ class TestAminoAcidSystematicStereo:
     # systematic '(2S)-2-aminopropanoic acid'. a6cadc255 ("a free amino acid keeps its
     # L") then made the L explicit too: "The stereodescriptors 'D' and 'L'"
     # (the Blue Book) designates the configuration at the alpha-carbon by 'D' or 'L';
-    # the omission of 'L' is licensed only for peptides, (:54717). A bare
+    # the omission of 'L' is licensed only for peptides,. A bare
     # `alanine` for L-alanine is also the same string as the configuration-free name.
     # Both retained forms are OPSIN-round-trip-verified.
     def test_alanine_enantiomers_resolve_to_retained_pin(self):
         """The two alanine enantiomers resolve to 'L-alanine' and 'D-alanine'."""
         # CIP-based: [C@@H](N)(C)C(=O)O is the R (D) enantiomer; [C@H](...) is S (L).
-        # E-AA: the retained names are no PINs; INTRODUCTION (the Blue Book), 'Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter'; 'Systematic substitutive names' (:54247) and Table 10.4 (:54186) give the systematic name, which the engine builds first since E-AA (2026-10-31).
+        # E-AA: the retained names are no PINs; INTRODUCTION (the Blue Book), 'Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter'; 'Systematic substitutive names' and Table 10.4 give the systematic name, which the engine builds first since E-AA (2026-10-31).
         assert name_compound("[C@@H](N)(C)C(=O)O") == "(2R)-2-aminopropanoic acid"
         assert name_compound("[C@H](N)(C)C(=O)O") == "(2S)-2-aminopropanoic acid"
 
@@ -59,7 +59,7 @@ class TestAminoAcidTrivialStereo:
         """A genuinely stereo-UNDEFINED alpha-carbon must NOT get the bare
         (implicit-L) trivial name -- it defers to the systematic name.
 
-         a phase (change-asserted-value, was
+        a phase (change-asserted-value, was
         ``result == "alanine" or "alanine" in result``): this test's own name
         and original intent ("no stereo in input means no stereo in output")
         already correctly predicted a stereo-free OUTPUT for this stereo-free
@@ -101,12 +101,12 @@ class TestWSD07RetainedStereo:
     DEFERS to the systematic namer."""
 
     def test_d_alanine(self):
-        # E-AA: INTRODUCTION (the Blue Book), 'Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter'; 'Systematic substitutive names' (:54247) and Table 10.4 (:54186) give the systematic name, which the engine builds first since E-AA (2026-10-31).
+        # E-AA: INTRODUCTION (the Blue Book), 'Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter'; 'Systematic substitutive names' and Table 10.4 give the systematic name, which the engine builds first since E-AA (2026-10-31).
         assert name_compound("C[C@@H](N)C(=O)O") == "(2R)-2-aminopropanoic acid"
 
     def test_l_alanine_implicit(self):
-        # a6cadc255: the L is no longer implicit for a free amino acid,
-        # the Blue Book; the omission is licensed for peptides only,.
+        # a6cadc255: the L is no longer implicit for a free amino acid (
+        # the Blue Book; the omission is licensed for peptides only).
         assert name_compound("C[C@H](N)C(=O)O") == "(2S)-2-aminopropanoic acid"
 
     def test_allo_isoleucine_named(self):
@@ -117,7 +117,7 @@ class TestWSD07RetainedStereo:
         # bcd75afe2: 'allo' is FUSED into the name, 'D-alloisoleucine' -- "Use of
         # the prefix 'allo'" (the Blue Book, 'L-alloisoleucine (symbol 'aIle')
         # (2S,3R)-2-amino-3-methylpentanoic acid'), not hyphenated onto the stem.
-        # E-AA: the systematic name of the same section, INTRODUCTION (the Blue Book), 'Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter'; 'Systematic substitutive names' (:54247) and Table 10.4 (:54186) give the systematic name, which the engine builds first since E-AA (2026-10-31).
+        # E-AA: the systematic name of the same section, INTRODUCTION (the Blue Book), 'Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter'; 'Systematic substitutive names' and Table 10.4 give the systematic name, which the engine builds first since E-AA (2026-10-31).
         assert name_compound("CC[C@H](C)[C@@H](N)C(=O)O") == "(2R,3S)-2-amino-3-methylpentanoic acid"
 
     def test_nonstandard_aa_keeps_systematic(self):

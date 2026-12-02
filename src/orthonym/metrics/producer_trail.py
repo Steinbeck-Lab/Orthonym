@@ -6,7 +6,7 @@ rewrite a string pass the label on (``carried``); the row reads the entry of the
 name that ships (``lookup``). The record is bound to the string, so a candidate that
 is rejected leaves an entry for a string that never ships and nothing needs rolling
 back. It is not a provenance variable: it never calls ``_touch``, is not a key of
-``get_provenance`` and is not restored by ``restore_provenance``, so the replay
+``get_provenance()`` and is not restored by ``restore_provenance``, so the replay
 memo, the substituent-fragment memo and the hang budgets cannot see it.
 
 Every function here returns at once when no record is open (``name_compound`` and
@@ -31,7 +31,7 @@ class _Trail:
 
 
 def open_trail(smiles) -> contextvars.Token:
-    """Open the record of one ``name_tiered`` call; pair with:func:`close_trail`."""
+    """Open the record of one ``name_tiered`` call; pair with :func:`close_trail`."""
     n_heavy = -1
     try:
         from rdkit import Chem
@@ -43,7 +43,7 @@ def open_trail(smiles) -> contextvars.Token:
 
 
 def close_trail(token: contextvars.Token) -> None:
-    """Close the record that:func:`open_trail` opened; the record that was open before
+    """Close the record that :func:`open_trail` opened; the record that was open before
     it, if any, is current again."""
     try:
         _TRAIL.reset(token)
@@ -92,7 +92,7 @@ def noted(producer: str, value, mol=None):
     if _TRAIL.get() is not None:
         try:
             note(producer, _name_of(value), mol)
-        except Exception:  # noqa: BLE001 - a value whose.name raises is not recorded
+        except Exception:  # noqa: BLE001 - a value whose .name raises is not recorded
             pass
     return value
 

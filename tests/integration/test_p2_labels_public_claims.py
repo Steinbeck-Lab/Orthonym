@@ -7,11 +7,11 @@ InChIKey (``verified`` 'identity'). The names are ChEBI names of coordination en
 not Preferred IUPAC Names:
 
 * INTRODUCTION (the Blue Book): "Although coordination nomenclature is not
-  discussed in these recommendations,..." and PINs are recommended "when there is a
-  choice within the limits of the nomenclature of organic compounds,... but not between
+  discussed in these recommendations, ..." and PINs are recommended "when there is a
+  choice within the limits of the nomenclature of organic compounds, ... but not between
   a coordination or binary name and an organic name".
 * INTRODUCTION (the Blue Book): "However, neither preferred IUPAC names or
-  preselected names (see for organometallic compounds involving the transition
+  preselected names for organometallic compounds involving the transition
   elements (including the Group 3 elements) and Groups 1 and 2 elements, except for
   'ocene' compounds, are noted."
 

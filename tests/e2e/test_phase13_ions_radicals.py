@@ -2,11 +2,11 @@
 End-to-end tests for a phase: Radicals, Ions, Salts.
 
 Tests verify all a phase requirements:
--: Anion naming (carboxylate, alkoxide, phenolate, aminide, carbanion)
--: Cation naming (aminium, ylium, diazonium, quaternary ammonium)
--: Radical naming (monovalent -yl, divalent -ylidene, trivalent -ylidyne)
--: Zwitterion naming (amino acid zwitterionic forms)
--: Salt naming (compositional nomenclature)
+- Anion naming (carboxylate, alkoxide, phenolate, aminide, carbanion)
+- Cation naming (aminium, ylium, diazonium, quaternary ammonium)
+- Radical naming (monovalent -yl, divalent -ylidene, trivalent -ylidyne)
+- Zwitterion naming (amino acid zwitterionic forms)
+- Salt naming (compositional nomenclature)
 """
 import pytest
 from orthonym.namer import name_compound
@@ -30,14 +30,14 @@ class TestION01CarboxylateAnions:
 
     def test_dicarboxylate_malonate(self):
         """Malonate (3-carbon dicarboxylate). PIN is the systematic
-        'propanedioate' (P-65.6.1.1; 'malonate' is retained for general
+        'propanedioate' ('malonate' is retained for general
         nomenclature only) — W3-P09 made the retained lookup PIN-aware."""
         result = name_compound('O=C([O-])CC(=O)[O-]')
         assert result == 'propanedioate', f'Got: {result}'
 
     def test_dicarboxylate_succinate(self):
         """Succinate (4-carbon dicarboxylate). PIN is the systematic
-        'butanedioate' (P-65.6.2.1 'potassium sodium butanedioate (PIN)';
+        'butanedioate' ('potassium sodium butanedioate (PIN)';
         'succinate' is general nomenclature only) — W3-P09 PIN-aware lookup."""
         result = name_compound('O=C([O-])CCC(=O)[O-]')
         assert result == 'butanedioate', f'Got: {result}'
@@ -63,7 +63,7 @@ class TestION01PhenolateAnions:
 
     def test_substituted_phenolate(self):
         """4-Methylphenoxide (para-cresol anion): phenoxide is the retained PIN, substituted as phenol is
-        , the Blue Book)."""
+        (the Blue Book)."""
         assert name_compound('[O-]c1ccc(C)cc1') == '4-methylphenoxide'
 
 
@@ -417,11 +417,11 @@ class TestRequirementsVerification:
     Explicit verification that each a phase requirement is met.
 
     Requirements:
-    -: Anion naming for carboxylate, alkoxide, phenolate, carbanion
-    -: Cation naming for aminium, ylium types
-    -: Radical naming for monovalent, divalent, trivalent
-    -: Zwitterion naming for amino acid zwitterions
-    -: Compositional nomenclature for salts
+    - Anion naming for carboxylate, alkoxide, phenolate, carbanion
+    - Cation naming for aminium, ylium types
+    - Radical naming for monovalent, divalent, trivalent
+    - Zwitterion naming for amino acid zwitterions
+    - Compositional nomenclature for salts
     """
 
     def test_ion01_phenolate(self):

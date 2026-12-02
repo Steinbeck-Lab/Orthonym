@@ -1,5 +1,5 @@
 """A multiplied fused-ring prefix is named the same whatever order the input SMILES lists
-its atoms in. The record that a prefix is substituted (so it takes 'bis', (c)) is
+its atoms in. The record that a prefix is substituted (so it takes 'bis') is
 written from the atoms of the prefix (``prefix_derivation``), not keyed by the name text (a side
 record keyed by the name text made di/bis depend on input order and was taken out of lane L2);
 these rows pin the single, order-independent spelling. Each molecule: 8 fixed re-spellings, one

@@ -2,7 +2,7 @@
 dianions + the charge-first PCG PROTECT (a phase.3 /.3-dianion).
 
 Written BEFORE the implementation (the Nyquist gate). Inorganic oxoacid dianions
-are named as the anion of the preselected functional-parent acid : the
+are named as the anion of the preselected functional-parent acid: the
 bare fully-deprotonated dianion -> the anion word (``sulfate``/``phosphate``/
 ``carbonate``), not ``unknown organic compound``. The ``sulfate`` assertion
 FAILS on HEAD (``[O-]S(=O)(=O)[O-]`` -> ``unknown organic compound``) and flips
@@ -20,10 +20,10 @@ but in any case MUST stay distinct from the dianion).
 
 Every assertion docstring cites the verbatim Blue Book P-number.
 
-Blue Book sources (the Blue Book Blue Book):
+Blue Book sources (the Blue Book):
   - / line 35449: ``sulfuric acid`` is a preselected name -> ``sulfate``.
   - line 2076: ``(HO)3PO phosphoric acid (preselected name)`` -> ``phosphate``.
-  -: inorganic functional parents.
+  - inorganic functional parents.
   - / (a phase): charge-first PCG ordering (the PROTECT row).
 """
 
@@ -39,22 +39,22 @@ from orthonym.perception.ions import get_ion_sites
 @pytest.mark.unit
 class TestInorganicDianion:
     """.3-dianion: a bare inorganic oxoacid dianion -> its preselected
-    functional-parent anion word . ``sulfate`` is RED on HEAD;
+    functional-parent anion word. ``sulfate`` is RED on HEAD;
     ``phosphate``/``carbonate`` already PASS (correctness guards)."""
 
     def test_sulfate(self):
-        """ / (the Blue Book): the fully-deprotonated
+        """/ (the Blue Book): the fully-deprotonated
         dianion of the preselected ``sulfuric acid`` -> ``sulfate``. RED on HEAD
         (``unknown organic compound``)."""
         assert Orthonym().name("[O-]S(=O)(=O)[O-]") == "sulfate"
 
     def test_phosphate(self):
-        """ (the Blue Book): the trianion of the preselected
+        """(the Blue Book): the trianion of the preselected
         ``phosphoric acid`` -> ``phosphate``."""
         assert Orthonym().name("[O-]P(=O)([O-])[O-]") == "phosphate"
 
     def test_carbonate(self):
-        """ /: the dianion of carbonic acid -> ``carbonate``."""
+        """/ the dianion of carbonic acid -> ``carbonate``."""
         assert Orthonym().name("[O-]C(=O)[O-]") == "carbonate"
 
     def test_monoanion_distinct_from_sulfate(self):
@@ -72,7 +72,7 @@ class TestChargeFirstPcgProtect:
     remain GREEN through.3 classifier generalization."""
 
     def test_carboxyethanesulfonate_unchanged(self):
-        """ /: the sulfonate (ionized) is the senior PCG; the neutral
+        """/ the sulfonate (ionized) is the senior PCG; the neutral
         COOH -> ``carboxy`` prefix -> ``2-carboxyethanesulfonate``. Generalizing
         the ``_ANION_PRINCIPAL_FG`` classifier must keep this byte-identical
         (the sulfonate/sulfinate/phosphonate entries stay verbatim)."""
@@ -89,14 +89,14 @@ class TestChargeFirstPcgSeniority:
     _ANION_PCG_SENIORITY order. Deterministic (no OPSIN RT needed)."""
 
     def test_carbanion_returns_none(self):
-        """: a carbanion has no neutral FG anchor (neutralizes to a
+        """a carbanion has no neutral FG anchor (neutralizes to a
         bare hydride) -> classify_charged_pcg returns None; the.2 suffix
         primitive owns it, not the _principal_group_override seam."""
         m = Chem.MolFromSmiles("CCC[CH-]CC")
         assert classify_charged_pcg(m, get_ion_sites(m)) is None
 
     def test_sulfonate_over_sulfinate(self):
-        """: with both an ionized sulfonate and an ionized sulfinate on the
+        """with both an ionized sulfonate and an ionized sulfinate on the
         same skeleton, the senior class (sulfonate) anchors the name ->
         classify_charged_pcg returns 'sulfonic_acid' (the senior acid-FG key)."""
         m = Chem.MolFromSmiles("[O-]S(=O)(=O)CCS(=O)[O-]")
@@ -107,7 +107,7 @@ class TestChargeFirstPcgSeniority:
         assert classify_charged_pcg(m, get_ion_sites(m)) == "sulfonic_acid"
 
     def test_single_sulfonate_byte_identical(self):
-        """ (173.6 byte-identity): the sulfonate-coexisting-with-neutral-
+        """(173.6 byte-identity): the sulfonate-coexisting-with-neutral-
         COOH case still returns 'sulfonic_acid' (identical to the old
         _ANION_PRINCIPAL_FG.get('sulfonate')) -> 2-carboxyethanesulfonate path."""
         m = Chem.MolFromSmiles("O=C(O)CCS(=O)(=O)[O-]")

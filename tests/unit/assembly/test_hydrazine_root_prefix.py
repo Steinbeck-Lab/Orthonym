@@ -1,6 +1,6 @@
 """A branch rooted at a hydrazine nitrogen is named on 'hydrazinyl' at the wider tiers too.
 
- (the Blue Book): '2-[(propan-2-ylidene)hydrazinyl]benzoic acid (PIN)'. The functional-group namer of
+(the Blue Book): '2-[(propan-2-ylidene)hydrazinyl]benzoic acid (PIN)'. The functional-group namer of
 the wider tiers wrote the branch as amino on amino ('2-{[(propan-2-ylidene)amino]amino}benzoic acid', labelled
 pin_unverified; '4-(aminoamino)benzoic acid'). assembly.n_branch_prefixes._hydrazine_root_prefix names it by the PIN
 tier's route; where that route gives no name, the amino form stands below the PIN.

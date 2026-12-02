@@ -1,4 +1,4 @@
-"""The stereodescriptors of a ring ion named on its bare parent ring names, ``rules.ions``).
+"""The stereodescriptors of a ring ion named on its bare parent ring (names``rules.ions``).
 
 ``ions._p74_bare_ring_stem`` names the parent ring with every exocyclic substituent deleted. The deleted atoms leave the
 ring atoms' chiral tags in place, so the stem can come back with its own block: '(1R,5S)-8-azabicyclo[3.2.1]octane'.
@@ -6,7 +6,7 @@ That block is wrong twice over for the ion. It was computed on the bare ring, no
 substituent was deleted loses its centre: C3 of tropan-3-ol), and the ion's prefixes are then joined in front of it:
 '3-hydroxy-8,8-dimethyl(1R,5S)-8-azabicyclo[3.2.1]octan-8-ium', a name no parser reads.
 
- "NAMING OF STEREOISOMERS" (the Blue Book): stereodescriptors "are placed at the front of the complete name
+"NAMING OF STEREOISOMERS" (the Blue Book): stereodescriptors "are placed at the front of the complete name
 when related to the parent structure", with the locants of the name's own numbering. So the stem is used without its
 block, and the block of the ring atoms is computed on the ion, in the ion's numbering, and cited at the front."""
 import re

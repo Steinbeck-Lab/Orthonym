@@ -1,8 +1,8 @@
-"""The stereocentres a nuclide makes: their descriptors for any name of the decorator (IUPAC 2013,,.
+"""The stereocentres a nuclide makes: their descriptors for any name of the decorator (IUPAC 2013).
 
- STEREOISOMERIC ISOTOPICALLY SUBSTITUTED COMPOUNDS: "Two types of stereoisomeric isotopically
+STEREOISOMERIC ISOTOPICALLY SUBSTITUTED COMPOUNDS: "Two types of stereoisomeric isotopically
 substituted compounds are possible: (1) those in which the stereoisomerism results from isotopic
-modification; (2) those whose analogous unmodified compounds are themselves stereoisomers."... "When they
+modification; (2) those whose analogous unmodified compounds are themselves stereoisomers." ... "When they
 must be inserted into the name at the same place as isotopic descriptors, the stereodescriptors are cited
 first." ('(1R)-(1-2H1)ethan-1-ol (PIN)',.) NAMING OF STEREOISOMERS: "In preferred IUPAC names,
 stereodescriptors are placed immediately at the front of the part of the name to which they relate. They are
@@ -21,9 +21,9 @@ Where a descriptor stands: at the front of the part of the name its centre belon
 of a substituent that is the front of the innermost group that holds the isotope descriptor; for a centre of
 the acid of an ester, of an anhydride or of a salt it is the front of the word that holds the isotope
 descriptor, not the front of the complete name, which is the front of the first word and the part of the alkyl
-group: 'ethyl (R)-4-nitrobenzene-1-sulfinate (PIN)' The chirality symbols 'R/S',
-the Blue Book), 'methyl (S)-[methyl(phenyl)phosphinate] (PIN)' Phosphates, phosphonates, and
-related compounds,:46022). The first spelling of the descriptor that reads back wins, innermost first. A
+group: 'ethyl (R)-4-nitrobenzene-1-sulfinate (PIN)' (The chirality symbols 'R/S',
+the Blue Book), 'methyl (S)-[methyl(phenyl)phosphinate] (PIN)' (Phosphates, phosphonates, and
+related compounds). The first spelling of the descriptor that reads back wins, innermost first. A
 descriptor left at the front of a name whose centre is in a later word, or inside marks, is below the PIN: the
 validity check of the placement (``validation/spelling/checks_placement.py``) declines it only when its locant
 is higher than the positions of the first word, so it would pass 'ethyl' and 'butyl' and refuse 'methyl'.
@@ -100,7 +100,7 @@ _STEREO_TOKEN_RE = re.compile(r"(\d*)([a-z]?)('{0,2})([RSrsEZez])$")
 
 
 def _stereo_token_key(tok: str):
-    """Total order over stereodescriptor tokens by ASCENDING locant
+    """Total order over stereodescriptor tokens by ASCENDING locant (
     'cited according to the ascending order of their corresponding locants').
     Key: (int locant, letter suffix e.g. 'a' in 7a, prime count, descriptor)."""
     m = _STEREO_TOKEN_RE.match(tok)
@@ -111,7 +111,7 @@ def _stereo_token_key(tok: str):
 
 
 def _merge_leading_stereo(induced, base: str) -> str:
-    """: merge the isotope-INDUCED stereodescriptors with any genuine
+    """merge the isotope-INDUCED stereodescriptors with any genuine
     stereodescriptor group already leading ``base`` into ONE parenthesised group,
     cited in ascending locant order — ``(1S)-`` + ``(2R)-…`` -> ``(1S,2R)-…``.
     ``induced`` is a list of ``(int_locant, 'R'|'S')``. When ``base`` carries no
@@ -132,7 +132,7 @@ def _merge_leading_stereo(induced, base: str) -> str:
 
 def decorate_isotope_stereo(skeleton, keys, original, stripped, n_pos,
                             extra_locants) -> Optional[str]:
-    """: an isotope-INDUCED stereocentre -- a centre that is a stereocentre
+    """an isotope-INDUCED stereocentre -- a centre that is a stereocentre
     only because a nuclide breaks a local symmetry (``(1R)-(1-2H1)ethan-1-ol``,
     achiral once the D is collapsed). The skeleton is named from the STRIPPED mol
     and carries no such descriptor, and the isotope descriptor alone reproduces
@@ -148,7 +148,7 @@ def decorate_isotope_stereo(skeleton, keys, original, stripped, n_pos,
       3. accept the first (lowest-locant, deterministic) prefixed candidate whose
          FULL InChIKey (stereo + isotope) reproduces the original.
 
-    : "the stereodescriptors are cited first" -- the prefix leads the part of the name its centre
+    "the stereodescriptors are cited first" -- the prefix leads the part of the name its centre
     belongs to: the winner, found at the front of the complete name, is moved to the front of the word or
     group that holds the isotope descriptor when that reads back too (``cite_where_it_belongs``).
     Every emission is FULL-oracle gated, so a wrong config/locant fails closed;
@@ -187,7 +187,7 @@ def decorate_isotope_stereo(skeleton, keys, original, stripped, n_pos,
     winners = []
     for locs in combinations(range(1, n_pos + 1), k):
         for cfg in product("RS", repeat=k):
-            #: merge the induced descriptors with any genuine
+            # merge the induced descriptors with any genuine
             # stereo group `base` already carries into ONE ascending-locant
             # group (`(1S,2R)-`), not two adjacent `(1S)-(2R)-` groups.
             cand = _merge_leading_stereo(list(zip(locs, cfg)), base)
@@ -268,7 +268,7 @@ def _word_start(name: str, pos: int) -> int:
 
 
 def _scopes(name: str) -> List[int]:
-    """The offsets of ``name`` a stereodescriptor of an induced centre can stand at: the front of the
+    """The offsets of ``name`` a stereodescriptor of an induced centre can stand at (the front of the
     part its centre belongs to): right inside the opening mark of every group that holds an isotope
     descriptor and the front of the word that holds it ('ethyl (2S)-2-phenyl(2-2H1)acetate'), the innermost
     first, then the front of the complete name."""
@@ -294,7 +294,7 @@ def _front_is_misplaced(name: str) -> bool:
 def _cited(name: str, placed: Dict[int, List[Tuple[object, str]]]) -> str:
     """``name`` with the stereodescriptors ``placed`` (scope offset -> ``[(locant, 'R'|'S')]``) cited at the
     front of their scopes, merged into the group of stereodescriptors a scope already opens with, in
-    ascending locant order: ``(2R,3R)-`` and ``5S`` give ``(2R,3R,5S)-``), the enclosing marks
+    ascending locant order (``(2R,3R)-`` and ``5S`` give ``(2R,3R,5S)-``), the enclosing marks
     of a scope that gained a group stepped up."""
     for off in sorted(placed, reverse=True):
         name = name[:off] + _merge_leading_stereo(placed[off], name[off:])
@@ -362,8 +362,8 @@ def _one_carbon_root(name: str, off: int) -> bool:
     """True when the group or the word whose front ``off`` is has a one-carbon root ('methyl' of a group, a
     methane / methanol parent): its only locant is 1. "Sphere I." (the Blue Book), Example 3:
     '[(R)-germyl(methoxy)(methylsulfanyl)methyl]silane (PIN) (the locant '1' is related to the digraph; it is
-    not required in the name)'; '(R)-bromo(chloro)fluoromethane (PIN)' (:45012), '(S)-cyclobutyl(cyclopropyl)
-    methanol (PIN)' (:45247)."""
+    not required in the name)'; '(R)-bromo(chloro)fluoromethane (PIN)', '(S)-cyclobutyl(cyclopropyl)
+    methanol (PIN)'."""
     if off and name[off - 1] in "([{":
         return any(o == off - 1 and name[off:c].endswith("methyl") for o, c in _iso._enclosing_pairs(name))
     word, depth = name[off:], 0

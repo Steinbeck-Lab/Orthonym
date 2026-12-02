@@ -1,13 +1,13 @@
-""" (g) in the numbering of the general engine's all-carbon monocycle (LO7c).
+"""in the numbering of the general engine's all-carbon monocycle (LO7c).
 
-``### **** NUMBERING`` (the Blue Book): "When several structural features appear in
+``### NUMBERING`` (the Blue Book): "When several structural features appear in
 cyclic and acyclic compounds, low locants are assigned to them in the following decreasing order of
-seniority" (:3221), and criterion "(g) lowest locants for the substituent cited first as a prefix in
-the name" (:3307); '1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene)' (:3318),
-'1-ethyl-4-methylcyclohexane (PIN) [for numbering, see (g)]' (``### ****
-ALPHANUMERICAL ORDER``, ``****``,:3457). The prefix that is cited first is the first one in
-alphanumerical order: ``****`` "The name of a prefix for a substituent is considered to begin
-with the first letter of its complete name" (:3477).
+seniority", and criterion "(g) lowest locants for the substituent cited first as a prefix in
+the name"; '1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene)',
+'1-ethyl-4-methylcyclohexane (PIN) [for numbering, see ]' (``###
+ALPHANUMERICAL ORDER``, ````). The prefix that is cited first is the first one in
+alphanumerical order: ```` "The name of a prefix for a substituent is considered to begin
+with the first letter of its complete name".
 
 ``general_engine._orient_carbocycle`` ranked the orientations of the ring by the principal group, the
 ring unsaturation and the substituent locants, then by the canonical ranks, so a tie went to the SMILES
@@ -85,7 +85,7 @@ def test_the_prefix_cited_first_takes_locant_1_of_a_large_cycloalkane(smiles, ex
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # decided before (g): the principal characteristic group (c)), then the ring double bonds
+    # decided before (g): the principal characteristic group, then the ring double bonds
     ("O=C1C=CC(=O)C=C1", "cyclohexa-2,5-diene-1,4-dione"),
     ("O=C1CCC(=O)CC1", "cyclohexane-1,4-dione"),
 ])

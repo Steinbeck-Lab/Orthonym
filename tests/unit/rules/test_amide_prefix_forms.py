@@ -10,7 +10,7 @@ sec/tert would cause double-naming (e.g., "ethanoylamino" + "carbamoyl").
 Only primary_amide gets the carbamoyl prefix entry.
 
 Covers:
-- Unit tests for get_prefix returning carbamoyl for primary_amide
+- Unit tests for get_prefix() returning carbamoyl for primary_amide
 - Unit tests confirming secondary/tertiary amide prefixes remain None
 - E2E regression tests for compounds with primary amide as non-principal FG
 - OPSIN round-trip validation for carbamoyl-containing names
@@ -43,17 +43,17 @@ class TestCarbamoylPrefixE2E:
     """End-to-end tests: primary amide as non-principal FG produces carbamoyl."""
 
     def test_3_carbamoylpropanoic_acid(self):
-        """NC(=O)CC(=O)O -> 3-amino-3-oxopropanoic acid amino-oxo PIN)."""
+        """NC(=O)CC(=O)O -> 3-amino-3-oxopropanoic acid (amino-oxo PIN)."""
         result = name_compound("NC(=O)CC(=O)O")
         assert result == "3-amino-3-oxopropanoic acid"
 
     def test_5_carbamoylpentanoic_acid(self):
-        """NC(=O)CCCC(=O)O -> 5-amino-5-oxopentanoic acid amino-oxo PIN)."""
+        """NC(=O)CCCC(=O)O -> 5-amino-5-oxopentanoic acid (amino-oxo PIN)."""
         result = name_compound("NC(=O)CCCC(=O)O")
         assert result == "5-amino-5-oxopentanoic acid"
 
     def test_6_carbamoylhexanoic_acid(self):
-        """NC(=O)CCCCC(=O)O -> 6-amino-6-oxohexanoic acid amino-oxo PIN)."""
+        """NC(=O)CCCCC(=O)O -> 6-amino-6-oxohexanoic acid (amino-oxo PIN)."""
         result = name_compound("NC(=O)CCCCC(=O)O")
         assert result == "6-amino-6-oxohexanoic acid"
 
@@ -100,10 +100,10 @@ class TestCarbamoylPrefixE2E:
 
     def test_carbamoylpentanedioic_acid(self):
         """NC(=O)CC(C(=O)O)CC(=O)O: the principal chain holds both COOH (butanedioic acid), and the
-        -CH2-CO-NH2 group ends its own chain, so it is cited as amino + oxo, the Blue Book
-        :30369 "The combination of the prefixes 'amino' and 'oxo' is used for describing the -CO-NH2 at
+        -CH2-CO-NH2 group ends its own chain, so it is cited as amino + oxo (the Blue Book
+        "The combination of the prefixes 'amino' and 'oxo' is used for describing the -CO-NH2 at
         the end of an acyclic chain in preferred IUPAC names"); one substituent on butanedioic acid takes
-        no locant ('chlorobutanedioic acid (PIN)',:2883). PB lane S; OPSIN reads it back to the input."""
+        no locant ('chlorobutanedioic acid (PIN)'). PB lane S; OPSIN reads it back to the input."""
         result = name_compound("NC(=O)CC(C(=O)O)CC(=O)O")
         assert result == "(2-amino-2-oxoethyl)butanedioic acid"
 

@@ -39,7 +39,7 @@ RECLAIM_CASES = [
     # Suite fix j6 (TRIAGE g7 C15): the salt abstained -- the ring -ium emitter
     # crashed sorting a fused numbering with int and '9a' locants (TypeError in
     # ions._lowest_cation_locant_renumbering). The substituent is spelled
-    # without locants: '(C6H5)2C2* diphenylmethylidene (PIN)',
+    # without locants: '(C6H5)2C2* diphenylmethylidene (PIN)' (
     # the Blue Book). OPSIN 2.9.0: full InChIKey and canonical SMILES
     # exact. LO3: the ring is 'octahydro-2H-quinolizine' (the PIN builder's name, offered in place
     # of the catalogue name 'quinolizidine', which has no Blue Book standing:
@@ -49,9 +49,9 @@ RECLAIM_CASES = [
      "(5R,9aR)-3-(diphenylmethylidene)-5-methyloctahydro-2H-quinolizin-5-ium bromide"),
     ("[B-](/C/1=C/C=C\\C/C=C\\C1)(C2=CC=CC=C2)(C3=CC=CC=C3)C4=CC=CC=C4",
      # was '...triphenylboranuide'. change-asserted-value: primary source the Blue Book ("The
-     # second and further substituents are each enclosed with parentheses even for simple substituents... the
+     # second and further substituents are each enclosed with parentheses even for simple substituents ... the
      # multiplicative prefixes are not included in the parentheses"), 'tert-butyldi(methyl)phosphane (PIN)'
-     #:16286, 'ethyldi(methyl)phosphane (PIN)':7290; independent check: the test reads the name back with
+     #, 'ethyldi(methyl)phosphane (PIN)'; independent check: the test reads the name back with
      # OPSIN (below), which the cited rule does not affect; mutation: HEAD spells 'triphenyl', so the new
      # value fails at HEAD.
      # was '(1Z,3Z,6Z)-(cycloocta-...)...boranuide': the parent boranuide has no locant 1, 3 or 6, so the front
@@ -62,16 +62,16 @@ RECLAIM_CASES = [
      # gives the old value.
      "[(1Z,3Z,6Z)-cycloocta-1,3,6-trien-1-yl]tri(phenyl)boranuide"),
     # D3: the plain C1 methyl is spelled 'methyl' (not 'methan-1-yl');
-    # with its inner parens gone the enclosure de-escalates one level ({} ->
-    # ), and 'methyl' vs 'methan' flips the alphanumerical order
+    # with its inner parens gone the enclosure de-escalates one level ({[ ]} ->
+    # [( )]), and 'methyl' vs 'methan' flips the alphanumerical order
     # so '6-methyl' now precedes the methyl-bearing complex prefix.
     # RT-verified identical InChIKey (checked below by _validity_gate_name_to_smiles).
     # roadmap N5c/N5d (name-quality lane L2): the amino N roots '[methyl(...)amino]'
-    #, the Blue Book) and the ring is 'piperidin-4-yl',
-    #:8482). The oxime is '(hydroxyimino)' Oximes, the Blue Book; item 12a).
+    # (the Blue Book) and the ring is 'piperidin-4-yl' (
+    #). The oxime is '(hydroxyimino)' (Oximes, the Blue Book; item 12a).
     ("CC1=NC(=C(C=C1)/C(=N/O)/N(C)C2CCN(CC2)C)OC3=CC=CC(=C3)C(C)C",
      # was '(1Z)-3-{(hydroxyimino)...methyl}...pyridine': N-1 of the parent pyridine has no stereo double bond; the C=N
-     # belongs to the methyl prefix, the Blue Book; (1)(a):48276 within that prefix).
+     # belongs to the methyl prefix (the Blue Book; (a) within that prefix).
      # Independent check: the old block is impossible on the parent; OPSIN reads the new name back exactly (below).
      "3-{(1Z)-(hydroxyimino)[methyl(1-methylpiperidin-4-yl)amino]methyl}-6-methyl-"
      "2-[3-(propan-2-yl)phenoxy]pyridine"),

@@ -1,9 +1,9 @@
 """Sulfur acid groups on a polycyclic hydrocarbon parent (rules.pah_sulfur_groups).
 
- 'Substitutive nomenclature, suffix mode, for sulfonic, sulfinic, etc., acids' (the Blue Book) and
- sulfonamides (:32744) give the suffixes; under a senior group the prefixes 'sulfamoyl*' (Appendix 2,
-:55489) and 'chlorosulfonyl (preselected prefix)',:36472) are used, and amides rank "in the order of
-the corresponding acids",:18184). The polycyclic producer knew only '-sulfonic acid', so
+'Substitutive nomenclature, suffix mode, for sulfonic, sulfinic, etc., acids' (the Blue Book) and
+sulfonamides give the suffixes; under a senior group the prefixes 'sulfamoyl*' (Appendix 2,
+) and 'chlorosulfonyl (preselected prefix)' are used, and amides rank "in the order of
+the corresponding acids". The polycyclic producer knew only '-sulfonic acid', so
 'naphthalene-2-sulfonamide' fell to a von Baeyer name.
 """
 import pytest

@@ -1,6 +1,6 @@
-""": one citation of the substituents of a mononuclear hydride, for the parent and for its groups.
+"""one citation of the substituents of a mononuclear hydride, for the parent and for its groups.
 
- (the Blue Book, under: "For mononuclear parent hydrides with two or more
+(the Blue Book, under): "For mononuclear parent hydrides with two or more
 substituents the first cited substituent never has enclosing marks unless it includes a locant. The second and
 further substituents are each enclosed with parentheses even for simple substituents. When the simple
 substituent groups are accompanied by multiplicative prefixes such as 'di' and 'tri', the multiplicative
@@ -10,21 +10,21 @@ The silyl and germyl prefix groups used to cite their substituents without the m
 benzoic acid', '2-(chlorodimethylsilyl)benzoic acid') while the phosphanyl group and every parent hydride
 (silane, phosphane, borane) cited them with the marks. All of them now take
 ``prefix_marks.mononuclear_substituent_block``. The Blue Book spells the group the way it spells the parent:
-'4-[ethyl(methyl)phosphanyl]-1H-imidazole (PIN)' (:39228), '3-[amino(methyl)silyl]-3-[(aminomethyl)silyl]
-cyclopentan-1-ol (PIN)' (:3545), 'dihydroxy(sulfanyl)silyl (preselected prefix)' (:36393) and, with a multiplied
-second group, 'tert-butoxytri(phenyl)-lambda5-phosphanyl (PIN)' (:40442); the parent names it takes the same
-block from are 'ethyldi(methyl)phosphane (PIN)' (:7290), 'tert-butyldi(methyl)phosphane (PIN)' (:16286),
-'chlorodi(methyl)borane (PIN)' (:25866), 'trichloro(methyl)silane' (:35754) and '(difluoroboranyl)tri(methyl)
-silane (PIN)' (:37520).
+'4-[ethyl(methyl)phosphanyl]-1H-imidazole (PIN)', '3-[amino(methyl)silyl]-3-[(aminomethyl)silyl]
+cyclopentan-1-ol (PIN)', 'dihydroxy(sulfanyl)silyl (preselected prefix)' and, with a multiplied
+second group, 'tert-butoxytri(phenyl)-lambda5-phosphanyl (PIN)'; the parent names it takes the same
+block from are 'ethyldi(methyl)phosphane (PIN)', 'tert-butyldi(methyl)phosphane (PIN)',
+'chlorodi(methyl)borane (PIN)', 'trichloro(methyl)silane' and '(difluoroboranyl)tri(methyl)
+silane (PIN)'.
 
 RULING (coordinator, 2026-10-24; ASSUMED-book-inconsistency): for a multiplied later group of a silyl or germyl
 group the book contradicts itself. Three places cite it bare:
   (tert-butylperoxy)dimethylsilyl propanoate (PIN) the Blue Book
   aminodichlorosilyl (preselected prefix) the Blue Book
-  N1-{2-[(acetyldimethylsilyl)methoxy]ethyl}-... (an alternative name under, not its PIN) the Blue Book
-while the rule text (:7272, maintained with an erratum in the online edition), its parents
-('ethyldi(methyl)phosphane (PIN)':7290, 'tert-butyldi(methyl)phosphane (PIN)':16286) and the groups
-'tert-butoxytri(phenyl)-lambda5-phosphanyl (PIN)' (:40442), 'methyldi(phenyl)phosphaniumyl' (:42468) enclose it. The
+  N1-{2-[(acetyldimethylsilyl)methoxy]ethyl}-... (an alternative name under not its PIN) the Blue Book
+while the rule text (maintained with an erratum in the online edition), its parents
+('ethyldi(methyl)phosphane (PIN)', 'tert-butyldi(methyl)phosphane (PIN)') and the groups
+'tert-butoxytri(phenyl)-lambda5-phosphanyl (PIN)', 'methyldi(phenyl)phosphaniumyl' enclose it. The
 rule text is followed. The one BB row of the three that is a whole molecule, 51.4.1.2, is not a MATCH before or
 after this change.
 """
@@ -54,7 +54,7 @@ BLOCK_ROWS = [
     (["methyl", "methyl", "methyl"], "trimethyl", "1-(trimethylsilyl)ethan-1-one (PIN), :29380"),
     (["methoxy", "methoxy", "methoxy"], "trimethoxy", "trimethoxysilyl (preferred prefix), :36389"),
     (["methyl", "methyl", "methyl", "methyl"], "tetramethyl", "tetramethylsilane"),
-    # alphanumerical order ignores the multiplier and the italic prefix,
+    # alphanumerical order ignores the multiplier and the italic prefix
     (["methyl", "propyl", "methyl"], "dimethyl(propyl)", "dimethyl before propyl: P-14.5.1, :3448"),
     (["methyl", "tert-butyl"], "tert-butyl(methyl)", "tert-butyl cited at 'butyl': P-14.5.2, :3477"),
     # a compound group takes the marks of its own name wherever it stands
@@ -130,7 +130,7 @@ def test_the_group_token_is_the_decision_of_one_group():
 
 
 def test_a_silyl_group_with_substituents_is_a_substituted_group():
-    """ (c) (the Blue Book) "any component which is substituted automatically requires use of the
+    """(the Blue Book) "any component which is substituted automatically requires use of the
     multiplicative forms 'bis', 'tris', etc.": the group says so itself, so the enclosed second group
     ('dimethyl(propyl)silyl') that the text of the name does not show as substituted still takes 'bis'."""
     from orthonym.assembly.naming_utils import get_multiplier_prefix, multiplied_component
@@ -146,26 +146,26 @@ def test_a_silyl_group_with_substituents_is_a_substituted_group():
 # The molecule is named at both tiers; the name must be the PIN and must read back to the molecule (OPSIN, a fresh
 # call outside the engine: tests.support.rt_assert).
 GROUP_ROWS = [
-    # the second group of a silyl / germyl is enclosed;:3545 'amino(methyl)silyl')
+    # the second group of a silyl / germyl is enclosed ('amino(methyl)silyl')
     ("CCC[Si](C)(C)c1ccc(cc1)C(=O)O", "4-[dimethyl(propyl)silyl]benzoic acid"),
     ("CCC[Ge](C)(C)c1ccc(cc1)C(=O)O", "4-[dimethyl(propyl)germyl]benzoic acid"),
     ("CC[SiH](C)c1ccc(cc1)C(=O)O", "4-[ethyl(methyl)silyl]benzoic acid"),
     ("CCC[SiH](c1ccccc1)c1ccc(cc1)C(=O)O", "4-[phenyl(propyl)silyl]benzoic acid"),
-    # a multiplied second group keeps its multiplier outside the marks (:7290,:40442)
+    # a multiplied second group keeps its multiplier outside the marks
     ("CC[Si](C)(C)CCc1ccc(cc1)C(=O)O", "4-{2-[ethyldi(methyl)silyl]ethyl}benzoic acid"),
     ("C[Si](C)(Cl)c1ccccc1C(=O)O", "2-[chlorodi(methyl)silyl]benzoic acid"),
     ("O=C(O)c1ccc(cc1)[Si](C)(C)N", "4-[aminodi(methyl)silyl]benzoic acid"),
-    # the book's own group name (:36393)
+    # the book's own group name
     ("O=C(O)c1ccc(cc1)[Si](O)(O)S", "4-[dihydroxy(sulfanyl)silyl]benzoic acid"),
-    # the group multiplied: a substituted group takes 'bis' (c),:7035), the second group of each is enclosed
+    # the group multiplied: a substituted group takes 'bis', the second group of each is enclosed
     ("CC(C)(C)[Si](C)(C)C1=C(C(C1=O)(Cl)Cl)[Si](C)(C)C(C)(C)C",
      "2,3-bis[tert-butyldi(methyl)silyl]-4,4-dichlorocyclobut-2-en-1-one"),
     ("CCC[Si](C)(C)C1=C(C(C1=O)(Cl)Cl)[Si](C)(C)CCC",
      "4,4-dichloro-2,3-bis[dimethyl(propyl)silyl]cyclobut-2-en-1-one"),
-    # a first group stands bare, whatever its multiplier (:29380,:36389)
+    # a first group stands bare, whatever its multiplier
     ("C[Si](C)(C)c1ccc(cc1)C(=O)O", "4-(trimethylsilyl)benzoic acid"),
     ("O=C(O)c1ccc(cc1)[Si](OC)(OC)OC", "4-(trimethoxysilyl)benzoic acid"),
-    # the groups that already followed the rule are unchanged (:39228)
+    # the groups that already followed the rule are unchanged
     ("CC[P](C)c1c[nH]cn1", "4-[ethyl(methyl)phosphanyl]-1H-imidazole"),
 ]
 
@@ -181,7 +181,7 @@ PARENT_ROWS = [
     ("CCP(C)C", "ethyldi(methyl)phosphane"),
     ("CC[Si](C)(C)C", "ethyltri(methyl)silane"),
     # puts a compound FIRST group in its own marks and encloses the second: the multiplier of
-    # 'methyl' stays outside, as in '(difluoroboranyl)tri(methyl)silane (PIN)' (:37520)
+    # 'methyl' stays outside, as in '(difluoroboranyl)tri(methyl)silane (PIN)'
     ("C[Si](C)(C)CI", "(iodomethyl)tri(methyl)silane"),
 ]
 

@@ -1,11 +1,11 @@
-"""The ester of a sulfonic or sulfinic acid cited as a prefix "Esters cited as prefixes").
+"""The ester of a sulfonic or sulfinic acid cited as a prefix ("Esters cited as prefixes").
 
 the Blue Book: "When, in an ester with the general structure R-CO-O-R′ or R-S(O)x-O-R′, another group is present
-that has priority for citation as the principal group... an ester group is indicated by prefixes as 'acyloxy' for the
-group R-CO-O–, and 'alkoxy...oxo', '(alkyloxy)...oxo'...". The acyl group of a sulfonic acid is its acid-stem prefix,
-'benzenesulfonyl (preferred prefix)',:31266), enclosed in parentheses,:1754): R-SO2-O- on a
+that has priority for citation as the principal group ... an ester group is indicated by prefixes as 'acyloxy' for the
+group R-CO-O–, and 'alkoxy...oxo', '(alkyloxy)...oxo' ...". The acyl group of a sulfonic acid is its acid-stem prefix,
+'benzenesulfonyl (preferred prefix)', enclosed in parentheses: R-SO2-O- on a
 parent is '(methanesulfonyl)oxy', R-O-SO2- is '(methoxysulfonyl)' ('[2-(methoxysulfonyl)phenyl]phosphonic acid (PIN)',
-:36540). One home for the group, read by the FG prefix dispatcher (``substituent_prefix_forms``), the branch namers
+). One home for the group, read by the FG prefix dispatcher (``substituent_prefix_forms``), the branch namers
 (``substituent_enumerator``), the fragment walk (``substituent_naming``) and the benzene handler (``rules.benzene``).
 Kept out of those files so they stay within their size budget."""
 from typing import Dict, Optional, Set
@@ -26,16 +26,16 @@ def get_sulfur_acid_ester_prefix(
     principal_chain=None,
     oxide_kind: str = "sulfonyl",
 ) -> Optional[str]:
-    """The prefix of an ester of a sulfonic or sulfinic acid that is not the principal group "Esters
+    """The prefix of an ester of a sulfonic or sulfinic acid that is not the principal group ("Esters
     cited as prefixes", the Blue Book: "an ester group is indicated by prefixes as 'acyloxy' for the group
-    R-CO-O–, and 'alkoxy...oxo', '(alkyloxy)...oxo'... ", for R-CO-O-R′ and R-S(O)x-O-R′ alike).
+    R-CO-O–, and 'alkoxy...oxo', '(alkyloxy)...oxo' ... ", for R-CO-O-R′ and R-S(O)x-O-R′ alike).
 
     ``atoms`` is the match ``(S, O, [O,] O_ester, C)`` of ``sulfonic_ester`` / ``sulfinic_ester``. When the carbon
     on the ester oxygen is on the parent, the prefix is the acyloxy form, the acyl group of the acid in parentheses
-    , ':31266 C6H5-SO2– benzenesulfonyl (preferred prefix)';,:1754 "Names such as
+    (':31266 C6H5-SO2– benzenesulfonyl (preferred prefix)'; "Names such as
     cyclohexanecarbonyl and benzenesulfonyl are enclosed in parentheses"): '(methanesulfonyl)oxy',
     '(4-methylbenzene-1-sulfonyl)oxy'. When the carbon on the sulfur is on the parent, it is the
-    '(alkyloxy)sulfonyl' form, as 'methyl 4-(phenoxysulfinothioyl)naphthalene-1-carboxylate (PIN)' (:31719):
+    '(alkyloxy)sulfonyl' form, as 'methyl 4-(phenoxysulfinothioyl)naphthalene-1-carboxylate (PIN)':
     'methoxysulfonyl'. None when neither side, or both, is on ``principal_chain`` or a side cannot be named."""
     chain_set: Set[int] = set(principal_chain) if principal_chain else set()
     forms = _forms()
@@ -132,9 +132,9 @@ def sulfur_acid_oxy_prefix(mol, o_idx: int, parent_idx: int, frag_atoms) -> Opti
 
 
 def consume_sulfur_acid_oxy(mol, sub_set, consumed, add_prefix) -> bool:
-    """The interior sibling of:func:`sulfur_acid_oxy_prefix` in a substituent fragment: an ester oxygen between a
+    """The interior sibling of :func:`sulfur_acid_oxy_prefix` in a substituent fragment: an ester oxygen between a
     carbon of the fragment's skeleton and the sulfur of R-S(=O)x- is the prefix '(methanesulfonyl)oxy' on that carbon
-    ('{[(methanesulfonyl)oxy]methyl}',,:31696). Adds each prefix with ``add_prefix(host, token)`` and
+    ('{[(methanesulfonyl)oxy]methyl}'). Adds each prefix with ``add_prefix(host, token)`` and
     marks the ester O and the whole acid side ``consumed``. False when one token would repeat (the caller cannot spell
     'bis'), so the fragment declines."""
     seen: Dict[str, int] = {}
@@ -165,7 +165,7 @@ def consume_sulfur_acid_oxy(mol, sub_set, consumed, add_prefix) -> bool:
 def sulfur_acid_branch_prefix(mol, frag_atoms, attach_idx: int) -> Optional[str]:
     """The prefix of the branch ``frag_atoms`` joined to its parent by ``attach_idx`` when it is the ester of a sulfonic
     or sulfinic acid: the ester O ('(methanesulfonyl)oxy') or the S ('(methoxysulfonyl)') bonded to one parent atom; and
-    of nitric or nitrous acid ('nitrooxy', 'nitrosooxy'::func:`nitrogen_acid_oxy_prefix`)."""
+    of nitric or nitrous acid ('nitrooxy', 'nitrosooxy': :func:`nitrogen_acid_oxy_prefix`)."""
     nitrogen_ester = nitrogen_acid_oxy_prefix(mol, frag_atoms, attach_idx)
     if nitrogen_ester is not None:
         return nitrogen_ester
@@ -213,7 +213,7 @@ def nitrogen_acid_oxy_prefix(mol, frag_atoms, attach_idx: int) -> Optional[str]:
     """'nitrooxy' for a branch that is exactly -O-NO2 (drawn N+(=O)O-), 'nitrosooxy' for exactly -O-N=O, joined to one
     parent atom by its O; None for any other shape. Substituent groups derived from esters of nitric acid and
     nitrous acid (the Blue Book): they "are named by concatenation by adding the acyl groups 'nitro' for -NO2 and
-    'nitroso' for -NO to the prefix 'oxy'"; '-O-NO2 nitrooxy (preselected prefix)' (:36405)."""
+    'nitroso' for -NO to the prefix 'oxy'"; '-O-NO2 nitrooxy (preselected prefix)'."""
     frag = set(frag_atoms)
     if attach_idx is None or attach_idx not in frag:
         return None

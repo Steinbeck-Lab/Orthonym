@@ -1,18 +1,18 @@
-"""HP lane, a performance pass: the diazene as the senior parent hydride of an azo compound,.
+"""HP lane, a performance pass: the diazene as the senior parent hydride of an azo compound.
 
- (the Blue Book) puts the nitrogen above carbon and oxygen as the senior atom of a parent
-"whether cyclic or acyclic... to choose between rings and chains", and class 21 (:18197)
-holds "diazenes" with the hydrazines. "Azo compounds, R-N=N-R'" (:38746): "(1) substitutively
-using the parent 'diazene', HN=NH; (2) by using the prefix 'azo'... Method (1) leads to preferred IUPAC
-names" (:38755). "Symmetrical monoazo compounds" (:38759) are named "(1) by substituting the
-parent diazene, HN=NH, by the appropriate substituent groups" (:38761), '(3-chlorophenyl)(4-chlorophenyl)
-diazene (PIN)' (:38774), '(naphthalen-1-yl)(naphthalen-2-yl)diazene (PIN)' (:38776);
-"Unsymmetrical monoazo compounds" (:38778) "(1) substitutively, by prefixing the names of the appropriate
-substituent groups, in alphabetical order, before the parent hydride name diazene" (:38780),
-'ethenyl(methyl)diazene (PIN)' (:38787), '(naphthalen-2-yl)(phenyl)diazene (PIN)' (:38789). "Monoazo
-compounds... in which R is substituted by a principal characteristic group are named on the basis of the
-parent hydride, RH, substituted by an organyl diazenyl group" (:38791): '4-(phenyldiazenyl)benzene-1-sulfonic
-acid (PIN)' (:38798). The producer is
+(the Blue Book) puts the nitrogen above carbon and oxygen as the senior atom of a parent
+"whether cyclic or acyclic ... to choose between rings and chains", and class 21
+holds "diazenes" with the hydrazines. "Azo compounds, R-N=N-R'": "(1) substitutively
+using the parent 'diazene', HN=NH; (2) by using the prefix 'azo' ... Method (1) leads to preferred IUPAC
+names". "Symmetrical monoazo compounds" are named "(1) by substituting the
+parent diazene, HN=NH, by the appropriate substituent groups", '(3-chlorophenyl)(4-chlorophenyl)
+diazene (PIN)', '(naphthalen-1-yl)(naphthalen-2-yl)diazene (PIN)'
+"Unsymmetrical monoazo compounds" "(1) substitutively, by prefixing the names of the appropriate
+substituent groups, in alphabetical order, before the parent hydride name diazene",
+'ethenyl(methyl)diazene (PIN)', '(naphthalen-2-yl)(phenyl)diazene (PIN)'. "Monoazo
+compounds ... in which R is substituted by a principal characteristic group are named on the basis of the
+parent hydride, RH, substituted by an organyl diazenyl group": '4-(phenyldiazenyl)benzene-1-sulfonic
+acid (PIN)'. The producer is
 ``rules.polyazane.name_polyazane``; the question "is the diazene the parent" is asked by
 ``validation.spelling.polyazane_parent.diazene_is_senior_parent`` and by the spelling check of the 'diazenyl' prefix
 alike, so the producer names exactly the molecules for which that check calls the prefix name wrong.
@@ -27,7 +27,7 @@ from tests.support.pin_tiers import assert_pin_at_both_tiers, name_breadth, name
 
 # (smiles, the PIN both tiers ship at pin_verified; OPSIN 2.9.0 reads it back to the full key)
 PIN_ROWS = [
-    #:38774 and:38776 verbatim
+    # and verbatim
     ("Clc1cccc(N=Nc2ccc(Cl)cc2)c1", "(3-chlorophenyl)(4-chlorophenyl)diazene"),
     ("c1ccc2ccccc2c1N=Nc1ccc2ccccc2c1", "(naphthalen-1-yl)(naphthalen-2-yl)diazene"),
     # a halogen on the ring: the first cited prefix is the first in the alphanumerical order (c before p),
@@ -43,13 +43,13 @@ PIN_ROWS = [
     ("COCCN=NC", "(2-methoxyethyl)(methyl)diazene"),
     ("O=[N+]([O-])c1ccc(N=Nc2ccccc2)cc1", "(4-nitrophenyl)(phenyl)diazene"),
     ("c1ccccc1N=NC1CCOC1", "(oxolan-3-yl)(phenyl)diazene"),
-    # a nitroso group on carbon,:25933), a peroxide (class 42,:18218): below the diazene
+    # a nitroso group on carbon, a peroxide (class 42): below the diazene
     ("O=Nc1ccc(N=Nc2ccccc2)cc1", "(4-nitrosophenyl)(phenyl)diazene"),
     ("CN=Nc1ccc(N=O)cc1", "methyl(4-nitrosophenyl)diazene"),
     ("CC(C)(C)OOc1ccc(N=Nc2ccccc2)cc1", "[4-(tert-butylperoxy)phenyl](phenyl)diazene"),
     # the mono-substituted diazene
     ("Clc1ccc(N=N)cc1", "(4-chlorophenyl)diazene"),
-    # the geometry of the N=N bond is kept,:44643: no locant on a parent that cites none), with the
+    # the geometry of the N=N bond is kept (: no locant on a parent that cites none), with the
     # configuration of a stereogenic group of a prefix
     ("Clc1ccc(/N=N/c2ccccc2)cc1", "(E)-(4-chlorophenyl)(phenyl)diazene"),
     ("Clc1ccc(/N=N\\c2ccccc2)cc1", "(Z)-(4-chlorophenyl)(phenyl)diazene"),
@@ -64,7 +64,7 @@ def test_the_diazene_is_the_parent_at_both_tiers(smiles, pin):
     assert_pin_at_both_tiers(smiles, pin)
 
 
-# the names that were right and stay: the book's own examples (:38768-:38789) and the C/N-only azo compounds
+# the names that were right and stay: the book's own examples and the C/N-only azo compounds
 UNCHANGED = [
     ("c1ccccc1N=Nc1ccccc1", "diphenyldiazene"),
     ("CN=NC", "dimethyldiazene"),
@@ -81,8 +81,8 @@ def test_the_names_that_were_right_stay(smiles, pin):
 
 
 # The diazene is NOT the parent: a principal characteristic group is present (it is the suffix and the azo
-# group a 'diazenyl' prefix,:38798), a nitrogen ring is (a heterocycle precedes the diazenes in class 21),
-# or there are two azo groups (the bis(azo) case of,:38815, which the producer does not
+# group a 'diazenyl' prefix), a nitrogen ring is (a heterocycle precedes the diazenes in class 21),
+# or there are two azo groups (the bis(azo) case of, which the producer does not
 # decide). The names that were right stay.
 NOT_THE_PARENT = [
     ("OC(=O)c1ccc(N=Nc2ccccc2)cc1", "4-(phenyldiazenyl)benzoic acid"),
@@ -113,8 +113,8 @@ def test_the_names_where_the_diazene_is_not_the_parent_stay(smiles, name):
     ("O=[N+]([O-])c1ccc(N=Nc2ccccc2)cc1", True),
     ("C/N=N/C", True),
     ("Clc1ccc(N=N)cc1", True),                              # R-N=NH
-    ("O=Nc1ccc(N=Nc2ccccc2)cc1", True),                     # nitroso on carbon: a prefix only (:25933)
-    ("CC(C)(C)OOc1ccc(N=Nc2ccccc2)cc1", True),              # a peroxide: class 42 (:18218)
+    ("O=Nc1ccc(N=Nc2ccccc2)cc1", True),                     # nitroso on carbon: a prefix only
+    ("CC(C)(C)OOc1ccc(N=Nc2ccccc2)cc1", True),              # a peroxide: class 42
     ("CSSc1ccc(N=Nc2ccccc2)cc1", True),                     # a disulfide
     ("OOc1ccc(N=Nc2ccccc2)cc1", False),                     # a hydroperoxide: class 18
     ("OC(=O)c1ccc(N=Nc2ccccc2)cc1", False),                 # a carboxylic acid
@@ -135,12 +135,12 @@ def test_the_diazene_is_the_senior_parent(smiles, expected):
     assert not (diazene_is_senior_parent(mol) and hydrazine_is_senior_parent(mol))
 
 
-# the spelling check of: a 'diazenyl' prefix is no PIN where the diazene is the parent hydride
+# the spelling check of a 'diazenyl' prefix is no PIN where the diazene is the parent hydride
 @pytest.mark.parametrize("smiles,name,fails", [
     ("Clc1ccc(N=Nc2ccccc2)cc1", "1-chloro-4-(phenyldiazenyl)benzene", True),         # the name the producer replaced
     ("CN=Nc1ccc(OC)cc1", "1-methoxy-4-(methyldiazenyl)benzene", True),
     ("Clc1ccc(N=Nc2ccccc2)cc1", "(4-chlorophenyl)(phenyl)diazene", False),
-    ("OC(=O)c1ccc(N=Nc2ccccc2)cc1", "4-(phenyldiazenyl)benzoic acid", False),       #:38798 style: an acid is senior
+    ("OC(=O)c1ccc(N=Nc2ccccc2)cc1", "4-(phenyldiazenyl)benzoic acid", False),       # style: an acid is senior
     ("c1ccccc1N=Nc1ccccn1", "2-(phenyldiazenyl)pyridine", False),                    # a nitrogen ring
     ("c1ccccc1N=Nc1ccc(N=Nc2ccccc2)cc1", "1,4-bis(phenyldiazenyl)benzene", False),   # bis(azo): not decided here
     ("c1ccccc1N=Nc1ccc(O)cc1", "4-(phenyldiazenyl)phenol", False),

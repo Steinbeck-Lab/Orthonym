@@ -5,7 +5,7 @@ RATIO_REJECT_FLOOR (len(name) / heavy atoms / 1.5 < 0.10) threw away the only
 candidate for every unbranched alkane from C80 ('octacontane', ratio 0.092) and the
 engine abstained. Numerical-term names are short by design:
 (the Blue Book) names the unbranched alkanes by the numerical terms of Table
-1.4 (:2794) + 'ane'. general_acyclic now passes its measured complete atom
+1.4 + 'ane'. general_acyclic now passes its measured complete atom
 partition, which replaces the character-count floor; the OPSIN gate still verifies.
 
 Beyond ~1000 heavy atoms RDKit gives no standard InChIKey, so the gate's

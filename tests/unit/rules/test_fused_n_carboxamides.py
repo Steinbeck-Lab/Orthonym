@@ -1,6 +1,6 @@
 """N-substituted carboxamides on fused ring systems (2026-11-20).
 
- (the Blue Book) and (:32774, N-Substitution): the suffix 'carboxamide' on a ring, the nitrogen
+(the Blue Book) and (N-Substitution): the suffix 'carboxamide' on a ring, the nitrogen
 substituents cited as prefixes with the locant N ('N,N-dimethylbenzamide'). The fused producers (``rules.polycyclics``,
 ``rules.fused_rings``) matched only -CONH2, so these got no PIN and the default tier shipped a von Baeyer name
 ('N-methylbicyclo[4.4.0]deca-1(10),2,4,6,8-pentaene-3-carboxamide'). The new rule is ``rules.fused_amide_suffix``.
@@ -41,7 +41,7 @@ def test_fused_n_carboxamide_pins(smiles, name):
 
 
 def test_two_n_substituted_carboxamides_take_n_locants():
-    """Two N-substituted carboxamides on one core need N-locants, the Blue Book), never a bare
+    """Two N-substituted carboxamides on one core need N-locants (the Blue Book), never a bare
     'N' that does not say which nitrogen carries the group."""
     row = tier_row("O=C(NC)c1ccc2ccccc2c1C(=O)NC", "pin")
     assert (row["name"], row["tier"]) == ("N1,N2-dimethylnaphthalene-1,2-dicarboxamide", "pin_verified"), row
@@ -70,8 +70,8 @@ def test_the_amide_parent_guard_counts_only_a_second_amide(acid_smiles, second):
     ("CNC(=O)c1cnc2ccc(C(N)=O)cc2c1", "N3-methylquinoline-3,6-dicarboxamide"),
 ])
 def test_both_carboxamides_are_the_suffix(smiles, name):
-    """Two carboxamides on one ring parent are both the suffix;, the Blue Book, N locants
-    for diamides; 'benzene-1,4-dicarboxamide (PIN)':32718), never '6-(methylcarbamoyl)naphthalene-2-carboxamide' (a
+    """Two carboxamides on one ring parent are both the suffix (the Blue Book, N locants
+    for diamides; 'benzene-1,4-dicarboxamide (PIN)'), never '6-(methylcarbamoyl)naphthalene-2-carboxamide' (a
     correct structure, not the PIN spelling: rules.pin_vocabulary keeps it below the PIN, next test)."""
     row = tier_row(smiles, "pin")
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
@@ -81,7 +81,7 @@ def test_both_carboxamides_are_the_suffix(smiles, name):
     ("trifluoroacetic acid\u20146-(methylcarbamoyl)naphthalene-2-carboxamide (1/1)", True),   # each word on its own
     ("4'-carbamoyl[1,1'-biphenyl]-4-carboxamide", True),
     ("4-(methylcarbamoyl)benzamide", True),
-    # (:32774): superscript N locants for diamides, 'N1-methylbutanediamide (PIN)'
+    #: superscript N locants for diamides, 'N1-methylbutanediamide (PIN)'
     ("N-methylpyridine-2,4-dicarboxamide", True),
     ("N,N-dimethylbutanediamide", True),
     ("N1-methylbutanediamide", False),
@@ -113,7 +113,7 @@ def test_best_effort_takes_the_pin_when_the_n_group_is_left_to_the_amide_produce
 
 @pytest.mark.parametrize("smiles", ["CNC(=O)c1cccc2cccc(C(=O)NC)c12", "CNC(=O)c1ccc(C(=O)NC)cc1"])
 def test_a_second_amide_of_the_ring_is_no_prefix_of_a_pin(smiles):
-    """: two carboxamides of one ring system are both the suffix ('naphthalene-1,8-dicarboxamide'). The
+    """two carboxamides of one ring system are both the suffix ('naphthalene-1,8-dicarboxamide'). The
     decomposition named one as a prefix: 'N-methyl-8-(methylcarbamoyl)naphthalene-1-carboxamide' was pin_verified
     (decomposition.amide_parent_guard). No such name ships as a PIN."""
     for tier in ("pin", "best-effort"):
@@ -126,9 +126,9 @@ def test_a_ring_lactam_is_no_second_amide():
     row below lost its name when the guard counted the ring C=O). The row keeps its name at the wider tiers.
 
     Its name is built on an aniline parent ('N-[...-7-carbonyl]-2-(3-phenylpropoxy)aniline') although the molecule holds
-    an acyclic anilide C(=O)NH-aryl: amides class 11, the Blue Book) outrank amines (class 19,
-    :18192), the senior parent carries the principal characteristic group,:18875), and "names expressing
-    N-substitution by a phenyl group on an amide are preferred IUPAC names",:32849). So that name is no
+    an acyclic anilide C(=O)NH-aryl: amides (class 11, the Blue Book) outrank amines (class 19,
+    ), the senior parent carries the principal characteristic group, and "names expressing
+    N-substitution by a phenyl group on an amide are preferred IUPAC names". So that name is no
     PIN (this test asserted pin_verified until the spelling check, checks_amine_beside_amide.py)."""
     smiles = "CN1C[C@]23C=CC(O2)C(C3C1=O)C(=O)NC4=CC=CC=C4OCCCC5=CC=CC=C5"
     wide = tier_row(smiles, "best-effort")

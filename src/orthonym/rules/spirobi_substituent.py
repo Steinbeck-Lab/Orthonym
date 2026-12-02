@@ -1,12 +1,12 @@
 """A 'spirobi' ring system as a substituent prefix: ``9,9'-spirobi[fluoren]-2-yl``.
 
-``### **** MONOSPIRO RING SYSTEMS CONTAINING TWO IDENTICAL POLYCYCLIC COMPONENTS`` (the Blue Book)
-builds the ring system, (:10146): the prefix 'spirobi' before the component name in square
+``### MONOSPIRO RING SYSTEMS CONTAINING TWO IDENTICAL POLYCYCLIC COMPONENTS`` (the Blue Book)
+builds the ring system,: the prefix 'spirobi' before the component name in square
 brackets, the spiro locants unprimed first; the numbering of the component is kept. The free valence is a
-suffix ``yl`` of the parent hydride name (``****`` "General methodology for naming substituent groups",
-:15800) and takes the lowest locant its numbering allows: "lowest locants are assigned to all free
-valences as a set"; (c),:3244); the final 'e' of the component stem is elided where a suffix follows
-('2,2'-spirobi[bicyclo[2.2.1]heptan]-5-ene (PIN)',:16771). The naming of the ring system itself is the one of
+suffix ``yl`` of the parent hydride name (```` "General methodology for naming substituent groups",
+) and takes the lowest locant its numbering allows ("lowest locants are assigned to all free
+valences as a set"); the final 'e' of the component stem is elided where a suffix follows
+('2,2'-spirobi[bicyclo[2.2.1]heptan]-5-ene (PIN)'). The naming of the ring system itself is the one of
 the parent (``composer._assemble_complex_ring_name``); this module numbers its free valence over the symmetry
 of the ring system and writes the prefix. Declined (None, the caller keeps its path): a component with a
 heteroatom, indicated hydrogen, hydro prefixes or a bracket of its own, or any ring system not named

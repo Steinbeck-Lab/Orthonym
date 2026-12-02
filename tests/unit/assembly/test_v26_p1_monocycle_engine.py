@@ -4,12 +4,12 @@ Tests ``general_engine.name_general_monocycle`` and its wiring into the
 ``--emit-tier complete`` full namer (``Orthonym(general_fallback=True,
 allow_aromatic_general=True)``).
 
-Root cause fixed: a bare monocyclic ring (benzene, pyridine, thiophene,...)
+Root cause fixed: a bare monocyclic ring (benzene, pyridine, thiophene, ...)
 names fine, but the substituted form often abstains under the default composer
 because its per-class substituent identifier has a finite hand-built
 vocabulary. P1 routes the substituents through the never-None universal
 recursion (``substituent_enumerator.name_substituent``) instead. The
-demonstrated NEWCOV win is benzene aryl-ethers (``-OCF3`` / ``-OCH2CF3`` /...),
+demonstrated NEWCOV win is benzene aryl-ethers (``-OCF3`` / ``-OCH2CF3`` / ...),
 which the ``benzene.py`` vocab drops but the recursion + name faithfully.
 
 Reproduce-first (confirmed 2026-07-20, production OPSIN gate on): under the
@@ -53,14 +53,14 @@ NEWCOV_CASES = [
     # change-asserted-value: a fluoro-substituted alkoxy is a
     # COMPOUND substituent and takes enclosing marks (the Blue Book encloses
     # (trifluoromethyl)/(pentafluoroethyl) verbatim). The multiplied-fluoro
-    # locants are omitted when unambiguous, all positions substituted:
+    # locants are omitted when unambiguous (all positions substituted:
     # 'pentafluoroethoxy' not '1,1,2,2,2-pentafluoroethoxy'). All RT-exact.
     #
     # 2026-09-25 (pre-existing-failures plan, Task 5, R15) change-asserted-value:
     # the monosubstituted rows drop the '1-'. "The locant '1' is omitted:"
     # (the Blue Book) "(c) in monosubstituted homogeneous monocyclic rings"
-    # (:2913), e.g. "bromobenzene (PIN)" (:2919) and "(cyclohexyloxy)benzene (PIN)"
-    # (:27768). OPSIN RT exact (test_names_opsin_roundtrip below). The disubstituted
+    #, e.g. "bromobenzene (PIN)" and "(cyclohexyloxy)benzene (PIN)"
+    #. OPSIN RT exact (test_names_opsin_roundtrip below). The disubstituted
     # row keeps its locants.
     ("FC(F)(F)Oc1ccccc1", "(trifluoromethoxy)benzene"),
     ("FC(F)(F)COc1ccccc1", "(2,2,2-trifluoroethoxy)benzene"),
@@ -88,8 +88,8 @@ DIRECT_ENGINE_CASES = [
     ("Cc1cncnc1", "5-methylpyrimidine"),
     ("Cc1ccnnc1", "4-methylpyridazine"),
     ("Cc1cnccn1", "2-methylpyrazine"),
-    # R15 change-asserted-value (c),:2913): "cyclohexylbenzene (PIN)"
-    # (:17085); "cyclohexanone" (c) suffix case, the Blue Book). The first
+    # R15 change-asserted-value: "cyclohexylbenzene (PIN)"
+    #; "cyclohexanone" (suffix case, the Blue Book). The first
     # row is the engine's own substitutive form; the full namer's PIN for it is
     # the ring assembly '1,1'-bi(cyclohexane)'. OPSIN RT exact.
     ("C1CCCCC1C1CCCCC1", "cyclohexylcyclohexane"),
@@ -210,9 +210,9 @@ def test_names_opsin_roundtrip(smiles, expected, opsin_roundtrip):
 # collector now names an R-O- whose R carries a halogen with the shared substituent
 # namer, so the default pin path builds the PIN. "Retained names"
 # (the Blue Book): the alkoxy prefixes "are fully substitutable (with the
-# exception of tert-butoxy)" (:27667); '1-(chloromethoxy)-4-nitrobenzene (PIN; no
-# substitution on anisole for PINs)' (:27711). (:7232): "Parentheses are
-# used around compound (see and complex (see prefixes". Every
+# exception of tert-butoxy)"; '1-(chloromethoxy)-4-nitrobenzene (PIN; no
+# substitution on anisole for PINs)'.: "Parentheses are
+# used around compound and complex prefixes". Every
 # name reads back to the input (test_names_opsin_roundtrip); the old accepted value,
 # a failure name, was mutation-checked against this assertion.
 # --------------------------------------------------------------------------
@@ -251,19 +251,19 @@ def test_complete_tier_names_ring_assembly_substituent(production_gate):
     E1-clean, so complete NAMES it rather than abstaining -- mirroring
     test_complete_tier_names_spiro_acid, updated when gained spiro naming."""
     # 2026-09-25 change-asserted-value (preexisting-triage T6, ruling R16):
-    # * no '1-': "The locant '1' is omitted:... (c) in
+    # * no '1-': "The locant '1' is omitted: ... (c) in
     # monosubstituted homogeneous monocyclic rings" (the Blue Book,
-    #:2913).
-    # * '(' not '{': "the square brackets of... ring assembly...
-    # names are ignored" (:7469), and (heading:7444) "the presence
-    # of square brackets and/or parentheses that are an integral part of the
-    # name of a parent structure does not affect the nesting order" (:7446),
+    #).
+    # * '(' not '{': "the square brackets of ... ring assembly ...
+    # names are ignored", and (heading) "the presence
+    #    of square brackets and/or parentheses that are an integral part of the
+    # name of a parent structure does not affect the nesting order",
     # so the component parentheses of 'bi(cyclohexan)' do not count
-    # either. The Blue Book's own substitutive name encloses this substituent
-    # in parentheses: '4-[4-([1,1′-bi(cyclohexan)]-4-yl)phenyl]-4′-phenyl-
-    # 1,1′-bi(cyclohexane) (substitutive name)' (:17102).
+    #    either. The Blue Book's own substitutive name encloses this substituent
+    #    in parentheses: '4-[4-([1,1′-bi(cyclohexan)]-4-yl)phenyl]-4′-phenyl-
+    # 1,1′-bi(cyclohexane) (substitutive name)'.
     # This is the SUBSTITUTIVE name, not the PIN. The PIN is the hydro-polyphenyl
-    # assembly name of (a) (:17079; example:50157
+    # assembly name of (example
     # '...-1^1,1^2,...,2^6-dodecahydro-1^1,2^1:2^4,3^1-terphenyl (PIN)'), which
     # the engine does not build yet (open item, TRIAGE.md T6): the PIN tier
     # abstains on this molecule and the complete tier ships this correct

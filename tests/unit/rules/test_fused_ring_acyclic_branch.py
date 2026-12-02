@@ -4,7 +4,7 @@
 bearing branches to the ring delegate; any other branch returned None and its caller skipped it, so the name lost the
 branch and only the read-back stopped it. The branch is named by the shared substituent namer
 (``rules.fused_ring_branch``): 'methanesulfonyl' as in '2-(methanesulfonyl)ethan-1-ol (PIN)', the
-prefixes in alphanumerical order, the Blue Book). A name made through a promoted prefix ships below
+prefixes in alphanumerical order (the Blue Book). A name made through a promoted prefix ships below
 the PIN (``pin_vocabulary.promote_at_pin_tier``).
 """
 import pytest

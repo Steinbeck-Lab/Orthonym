@@ -1,4 +1,4 @@
-""" lambda-branch: -C#[N+][O-] as (oxo-λ5-azanylidyne)methyl
+"""lambda-branch: -C#[N+][O-] as (oxo-λ5-azanylidyne)methyl
 prefix in ANION context only; neutral (suffix-form) contexts fail closed.
 
 'sodium 4-[(oxo-λ5-azanylidyne)methyl]benzoate' is the BB PIN verbatim

@@ -3,8 +3,8 @@
 The jars are no longer in the repository; ``orthonym.jars.find_jar`` is the
 only way to locate them. Tests use one of two helpers:
 
-*:func:`jar_or_skip` -- inside a test: the jar path, or SKIP the test.
-*:func:`jar_or_none` -- for module-level constants and legacy
+* :func:`jar_or_skip` -- inside a test: the jar path, or SKIP the test.
+* :func:`jar_or_none` -- for module-level constants and legacy
   ``if jar is None: skip`` guards: the jar path, or None.
 
 Both refuse to hide a missing jar when ``ORTHONYM_REQUIRE_JARS=1``: the test

@@ -52,11 +52,11 @@ def name_oxime(
     Wave-1 strategy per internal notes: lazy-import the composer.py body
     (``_name_oxime_or_hydrazone``) and the enrichment helper
     (``_enrich_handler_name``); call them with the same arguments the
-    inline branch used; route through the same ``pool.add`` call so
+    inline branch used; route through the same ``pool.add()`` call so
     a phase byte-identical lock methodology is preserved.
 
     The ``mol`` parameter is accepted for API uniformity per internal notes
-     but not used here (composer.py:_name_oxime_or_hydrazone reads
+    but not used here (composer.py:_name_oxime_or_hydrazone reads
     features.mol directly). The ``style`` parameter is similarly unused
     for first-wave Tier-B handlers (style only affects Pass-2 assembly,
     not Tier-B handlers).
@@ -80,10 +80,10 @@ def name_oxime(
         _name_oxime_or_hydrazone,
     )
 
-    # Wave2 (f), BB VERBATIM): 'Oximes are named substitutively
+    # Wave2 (BB VERBATIM): 'Oximes are named substitutively
     # as N-hydroxy derivatives of imines and not by functional class
     # nomenclature as in previous recommendations' — 'CH3-CH2-CH=N-OH
-    # propanal oxime... N-hydroxypropan-1-imine (PIN)'. Try the substitutive
+    # propanal oxime ... N-hydroxypropan-1-imine (PIN)'. Try the substitutive
     # PIN first; the functional-class form remains the fallback (and the
     # --trivial rendering) when the bounded substitutive builder declines.
     if style == "pin":
@@ -107,7 +107,7 @@ def name_oxime(
 
     oxime_name = _enrich_handler_name(features, oxime_name, "oxime")
 
-    # a phase: route through pool.add — returns None on gate-fail.
+    # a phase: route through pool.add() — returns None on gate-fail.
     pool = get_current_pool()
     cand = pool.add(oxime_name, "oxime", features)
     if cand is None:
@@ -124,11 +124,11 @@ def name_oxime(
     )
     # 'Oximes' (the Blue Book, the paragraph after the hydroxylamine examples): "For
     # general nomenclature they are named according to the principles of functional class nomenclature by
-    # placing the class name 'oxime' as a separate word... Preferred IUPAC names are formed substitutively
-    # as N-hydroxy derivatives of imines";:38462 "In these recommendations preferred IUPAC names for oximes
+    # placing the class name 'oxime' as a separate word ... Preferred IUPAC names are formed substitutively
+    # as N-hydroxy derivatives of imines"; "In these recommendations preferred IUPAC names for oximes
     # are generated substitutively as N-hydroxy derivatives of imines rather than by functional class
-    # nomenclature as in previous recommendations" ('N-hydroxypentan-2-imine (PIN)... pentan-2-one oxime',
-    #:38468). The name built here is the functional class one, which the substitutive builder above leaves
+    # nomenclature as in previous recommendations" ('N-hydroxypentan-2-imine (PIN) ... pentan-2-one oxime',
+    #). The name built here is the functional class one, which the substitutive builder above leaves
     # to the bounded cases (no stereo, a plain parent): it is read back and kept for the wider tiers, and it
     # is not the PIN, so the default tier declines it.
     from ...metrics.provenance import record_non_pin_label
@@ -207,7 +207,7 @@ def _split_prefix_block(pre: str) -> Optional[list]:
 
 def _insert_n_hydroxy(sub: str, token: str = "N-hydroxy") -> Optional[str]:
     """Insert the italic-N prefix 'N-hydroxy' alphanumerically among the
-    detachable prefixes of a substituted alkane-imine name,:
+    detachable prefixes of a substituted alkane-imine name:
     '1-nitropropan-1-imine' -> 'N-hydroxy-1-nitropropan-1-imine';
     '5-(methylsulfanyl)pentan-1-imine' -> 'N-hydroxy-5-(methylsulfanyl)pentan-1-imine';
     '2-chloro-3-nitropropan-1-imine' -> '2-chloro-N-hydroxy-3-nitropropan-1-imine'.
@@ -260,10 +260,10 @@ def _insert_n_hydroxy(sub: str, token: str = "N-hydroxy") -> Optional[str]:
 
 
 def _insert_n_hydroxy_unlocanted(sub: str, token: str) -> Optional[str]:
-    """'N-hydroxy' among the locant-free prefixes of a one-carbon imine parent, in alphanumerical order;
-    the carbon of 'methanimine' holds no hydrogen, so its prefixes cite no locant,:
+    """'N-hydroxy' among the locant-free prefixes of a one-carbon imine parent, in alphanumerical order (
+    the carbon of 'methanimine' holds no hydrogen, so its prefixes cite no locant):
     '(4-chlorophenyl)(phenyl)methanimine' -> '(4-chlorophenyl)-N-hydroxy(phenyl)methanimine', as the imine
-    producer writes '(4-chlorophenyl)-N-methyl(phenyl)methanimine',:47666 cites this oxime). A
+    producer writes '(4-chlorophenyl)-N-methyl(phenyl)methanimine' (cites this oxime). A
     bare prefix that follows 'N-hydroxy' takes enclosing marks, so that it is not read as part of 'hydroxy'
     ('N-hydroxy(phenyl)(pyridin-2-yl)methanimine'). None for any other shape."""
     from ..naming_utils import alpha_sort_key
@@ -362,20 +362,20 @@ def _cn_configuration_labels(mol, pairs):
 def _substitutive_oxime_name(features: Any) -> Optional[str]:
     """Substitutive oxime builder: R2C=N-OH -> '<descriptors>N-hydroxy<imine PIN>'.
 
-     'Oximes' (the Blue Book,:38462): "preferred IUPAC names for oximes are generated
-    substitutively as N-hydroxy derivatives of imines" ('N-hydroxypentan-2-imine (PIN)',:38468;
-    'N2,N3-dihydroxybutane-2,3-diimine (PIN)',:38472; '(2E,3Z)-N2,N3-dihydroxypentane-2,3-diimine
-    (PIN)',:47668; '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)',:47666).
+    'Oximes' (the Blue Book): "preferred IUPAC names for oximes are generated
+    substitutively as N-hydroxy derivatives of imines" ('N-hydroxypentan-2-imine (PIN)';
+    'N2,N3-dihydroxybutane-2,3-diimine (PIN)'; '(2E,3Z)-N2,N3-dihydroxypentane-2,3-diimine
+    (PIN)'; '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)').
 
     Derives the imine parent by taking the oxime O off (RWMol surgery) and re-entering the full namer --
     the route_charged / acyl-amido re-entry pattern -- then cites 'N-hydroxy' among the prefixes. Where a
     C=N is configured the oxygen becomes the explicit hydrogen of the imine nitrogen, which keeps the
-    configuration: the descriptors of the imine are the oxime's: the hydroxy and the hydrogen
+    configuration: the descriptors of the imine are the oxime's (the hydroxy and the hydrogen
     both rank above the lone pair, so the CIP label of the bond is the same; it is compared before the
     name is used) and the namer places them with the rest of the stereodescriptors. A descriptor of the
-    C=N alone is cited without a locant when the name cites none for the carbon: (:44643)
-    "preceded by a numerical or letter locant... when such locants are present"
-    ('(E)-N-hydroxyethanimine'; '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine',:47666).
+    C=N alone is cited without a locant when the name cites none for the carbon:
+    "preceded by a numerical or letter locant ... when such locants are present"
+    ('(E)-N-hydroxyethanimine'; '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine').
 
     FAIL-CLOSED scope (returns None -> functional-class fallback, which is not the PIN): one oxime or
     two, all the imine groups of the parent being these; an imine parent that is a block of
@@ -404,7 +404,7 @@ def _substitutive_oxime_name(features: Any) -> Optional[str]:
     from ..locant_omission import suffix_nitrogen_hydrogens_are_caps
     try:
         # The imine's N-H is the cap of the oxime's N-OH: the oxime nitrogen holds
-        # no hydrogen, and the hydroxy could stand on the carbon instead,
+        # no hydrogen, and the hydroxy could stand on the carbon instead (
         # the Blue Book), so a one-carbon parent with a C-H cites '1-'
         # ('N-hydroxy-1-phenylmethanimine'); with no C-H nothing can move and the
         # locant is omitted ('(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine
@@ -434,7 +434,7 @@ def _n_hydroxy_imine(sub: str, groups: int) -> Optional[str]:
         # acids -> '1-nitropropan-1-imine' etc.) -- insert 'N-hydroxy' alphanumerically
         # among its prefixes. Fail-closed to the functional-class oxime otherwise.
         return _insert_n_hydroxy(sub)
-    # two oximes: the nitrogens carry the locants of the suffix; ':38472 N2,N3-dihydroxy')
+    # two oximes: the nitrogens carry the locants of the suffix (':38472 N2,N3-dihydroxy')
     found = _DIIMINE_SUFFIX_RE.search(sub)
     if not found:
         return None

@@ -1,10 +1,10 @@
 """A branched polyspiro numbering is chosen among the walks in both directions of every ring
 (``rules/spiro_walk_flips.py``).
 
- (the Blue Book): "If there is still a choice of numbering, the numbers of the von Baeyer descriptor
+(the Blue Book): "If there is still a choice of numbering, the numbers of the von Baeyer descriptor
 are considered in their order of citation. The correct name has the lower numbers at first point of difference";
 'pentaspiro[2.0.2^4.1.1.2^10.0.2^13.1^8.2^3]octadecane (PIN) correct', '...0.2^13.2^8.1^3]octadecane incorrect'
-(:10065-:10067). The walk used to go round every ring entered through a spiro atom in one direction only (the input's
+. The walk used to go round every ring entered through a spiro atom in one direction only (the input's
 atom order) and missed the PIN numbering.
 """
 import pytest
@@ -16,7 +16,7 @@ pytestmark = pytest.mark.opsin_gate
 
 @pytest.mark.parametrize("smiles,name", [
     ("C1CC2(CC2)C2(CC2)CC12CC1(CC1)C1(CC1)C2", "pentaspiro[2.0.2^4.1.1.2^10.0.2^13.1^8.2^3]octadecane"),
-    # the other examples of the same rules keep their names (:10037,:10044)
+    # the other examples of the same rules keep their names
     ("C1CC2(C1)CC1(CCC1)C1(CCC1)C2", "trispiro[3.0.3^5.1.3^10.1^4]tetradecane"),
     ("C1CC12CCC1(CC2)CCC2(CC2)CCC2(CC2)CC1", "tetraspiro[2.2.2.2^9.2.2^14.2^6.2^3]icosane"),
     ("C1CC12CCC1(CC1)CCC1(CC1)CC2", "trispiro[2.2.2^6.2.2^11.2^3]pentadecane"),
@@ -28,7 +28,7 @@ def test_polyspiro_numbering_from_all_walk_directions(smiles, name):
 
 @pytest.mark.parametrize("smiles,name", [
     # the numberings that tie on the descriptor go to the lowest-locant criteria, heteroatoms first ("low locants must
-    # be attributed to heteroatoms if there is a choice",, then suffixes and prefixes, as for dispiro
+    # be attributed to heteroatoms if there is a choice"), then suffixes and prefixes, as for dispiro
     ("C1OC2(C1)CC1(CCC1)C1(CCC1)C2", "11-oxatrispiro[3.0.3^5.1.3^10.1^4]tetradecane"),
     ("C1CC12CCC1(CC1)CCC1(CC1)CO2", "4-oxatrispiro[2.2.2^6.2.2^11.2^3]pentadecane"),
     ("CC1CC12CCC1(CC1)CCC1(CC1)CC2", "1-methyltrispiro[2.2.2^6.2.2^11.2^3]pentadecane"),

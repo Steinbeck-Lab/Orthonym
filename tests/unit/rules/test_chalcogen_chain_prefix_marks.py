@@ -2,7 +2,7 @@
 
 IUPAC 2013 (compound prefixes are enclosed); the book's own names:
 '(methyldiselanyl)(methylsulfanyl)methane (PIN)' (the Blue Book) and
-'1-(methyldiselanyl)-2-(methyldisulfanyl)ethane (PIN)' (:27880).
+'1-(methyldiselanyl)-2-(methyldisulfanyl)ethane (PIN)'.
 """
 
 import pytest

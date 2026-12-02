@@ -1,9 +1,9 @@
 """Esters of nitric and nitrous acid outrank a junior principal group.
 
-, Table 4.1 (the Blue Book): esters (class 9) rank above amides, nitriles, aldehydes,
-ketones, alcohols, phenols and amines. (:35916),:35918: "Esters of mononuclear noncarbon
+Table 4.1 (the Blue Book): esters (class 9) rank above amides, nitriles, aldehydes,
+ketones, alcohols, phenols and amines.,: "Esters of mononuclear noncarbon
 acids are named in the same way as esters of organic acids"; the book's own junior-group row is
-'CH3-CO-CH2-CH2-O-BrO2 3-oxobutyl bromate (PIN)' (:35974). The polyfunctional producer named these
+'CH3-CO-CH2-CH2-O-BrO2 3-oxobutyl bromate (PIN)'. The polyfunctional producer named these
 with the junior group as the parent ('2-(nitrooxy)ethan-1-ol', '4-(nitrooxy)butan-2-one') and the
 PIN tier declined. Every name below reads back to the input's full InChIKey with OPSIN 2.9.0.
 """
@@ -28,7 +28,7 @@ def test_noncarbon_ester_names_the_molecule(smiles, pin):
 
 @pytest.mark.parametrize("smiles,pin", [
     ("ClCCO[N+](=O)[O-]", "2-chloroethyl nitrate"),          # no principal group: unchanged
-    ("CCCCCON=O", "pentyl nitrite"),                         #:35922
+    ("CCCCCON=O", "pentyl nitrite"),                         #
     ("OC(=O)CCO[N+](=O)[O-]", "3-(nitrooxy)propanoic acid"),  # an acid outranks the ester
 ])
 def test_controls(smiles, pin):

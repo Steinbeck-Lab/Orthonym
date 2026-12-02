@@ -1,11 +1,11 @@
 """ (L3): malformed substituent-string bugs.
 
- (accuracy, whole-class): parent_to_prefix must FAIL CLOSED (return None) on a
+(accuracy, whole-class): parent_to_prefix must FAIL CLOSED (return None) on a
 functional-parent residue it cannot express as a '+yl' prefix, instead of
 fabricating 'isothiocyanic acidyl' / 'ethyl formatyl' / 'prop-2-enalyl'. BB
- (acid-as-substituent is 'carboxy', never '«acid»yl') + note (p).
+(acid-as-substituent is 'carboxy', never '«acid»yl') + note (p).
 
- (coverage): the terminal pseudohalides -N=C=O / -N=C=S / -N#C / -S-C#N are
+(coverage): the terminal pseudohalides -N=C=O / -N=C=S / -N#C / -S-C#N are
 always cited as prefixes (isocyanato / isothiocyanato / isocyano / thiocyanato) in
 PINs — BB (the Blue Book). name_substituent_fragment now detects
 them structurally and returns the authoritative prefix.
@@ -35,7 +35,7 @@ def test_bp2_coverage_wins(namer_pin, smiles, expected):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # target (BB:32041 verbatim, PIN): the CHAIN-borne
+    # target (the Blue Book verbatim, PIN): the CHAIN-borne
     # thiocyanate -S-C#N is the 'thiocyanato' prefix, PARENTHESIZED (BB
     # '3-(thiocyanato)propanethioate'). The chain substituent path went
     # through substituent_enumerator, which named -S-C#N 'cyanosulfanyl'
@@ -48,7 +48,7 @@ def test_thiocyanato_chain_prefix_is_pin(namer_pin, smiles, expected):
 
 
 def test_thiocyanato_takes_parens_isothiocyanato_does_not():
-    """: 'thiocyanato' is enclosed in PINs (BB:31013,:32041) but its
+    """'thiocyanato' is enclosed in PINs (the Blue Book) but its
     N-anchored sibling 'isothiocyanato' is not (isothiocyanatobenzene)."""
     from orthonym.assembly.naming_utils import needs_brackets
     assert needs_brackets("thiocyanato") is True
@@ -77,7 +77,7 @@ def test_rc1_parent_to_prefix_fail_closed():
     assert parent_to_prefix("isothiocyanic acid", chain_length=1, attach_locant=ATTACH_LOCANT_UNKNOWN) is None
     assert parent_to_prefix("ethyl formate", chain_length=1, attach_locant=ATTACH_LOCANT_UNKNOWN) is None
     assert parent_to_prefix("prop-2-enal", chain_length=3, attach_locant=ATTACH_LOCANT_UNKNOWN) is None
-    #...but never touches legitimate hydrocarbon / ring substituent parents:
+    # ...but never touches legitimate hydrocarbon / ring substituent parents:
     assert parent_to_prefix("propane", chain_length=3, attach_locant=ATTACH_LOCANT_UNKNOWN) == "propyl"
     assert parent_to_prefix("pyridine", chain_length=0, attach_locant=ATTACH_LOCANT_UNKNOWN) == "pyridinyl"
     assert parent_to_prefix("ethene", chain_length=2, attach_locant=ATTACH_LOCANT_UNKNOWN) == "ethenyl"

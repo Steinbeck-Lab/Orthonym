@@ -1,8 +1,8 @@
 """Fragment naming infrastructure with cycle-detection guard.
 
 Provides thread-safe cycle detection to prevent infinite loops when
-fragment naming calls name_compound recursively. Uses a visited-SMILES
-set (threading.local pattern) instead of an arbitrary depth counter.
+fragment naming calls name_compound() recursively. Uses a visited-SMILES
+set (threading.local() pattern) instead of an arbitrary depth counter.
 
 The visited set tracks which SMILES are currently being named up the call
 stack. If a SMILES is encountered that's already being processed, cycle
@@ -40,7 +40,7 @@ MAX_NAMING_DEPTH = 7
 # is different. Generous limit (20 vs old limit of 7) to allow deep
 # but finite naming chains.
 _MAX_VISITED_SIZE = 50  # a phase: raised from 30 for deeper decomposition; fallback at limit
-# NOTE : raising this to 200 was measured INERT for the acyl-CoA giant (its
+# NOTE: raising this to 200 was measured INERT for the acyl-CoA giant (its
 # pantetheine-thioester substituent fails for a different reason, not this net) and is a
 # global change with gate/perf risk, so it is NOT raised. Revisit as a measured breadth lever
 # once the per-top-level work budget is proven a sufficient anti-runaway guard corpus-wide.
@@ -60,7 +60,7 @@ _NEG_CACHE = object()
 
 def _refusal_vocabulary() -> tuple:
     """The naming vocabulary a refusal is made in: the run context of ``assembly.memo`` (the PIN promotion re-run, the
-    wider tier, the book forms...) and the renaming state of ``assembly.nested_memo`` (the four tier flags, the scope
+    wider tier, the book forms ...) and the renaming state of ``assembly.nested_memo`` (the four tier flags, the scope
     of the N-acyl float refusals, the peptide handler's attempt and its stand of a peptide name). A fragment the PIN
     vocabulary cannot name is named by the promoted producers of the re-run ('N-methyl-2-(4-methylpiperazin-1-yl)
     acetamide'), and one the first pass of the peptide handler refuses (the float withheld) is named in its second;
@@ -84,7 +84,7 @@ def _get_visited() -> set:
     return visited
 
 
-#: key prefix of a cache entry whose name was computed beside a cycle hit (see:func:`_cycle_hits_since`)
+#: key prefix of a cache entry whose name was computed beside a cycle hit (see :func:`_cycle_hits_since`)
 _CTX_KEY = "\x00ctx"
 
 
@@ -117,7 +117,7 @@ def _cycle_hits_since(mark: int, own: str) -> frozenset:
     A fragment's name is a function of its SMILES only as long as no sub-fragment met a SMILES that was on the visited
     set (the cycle answer is no name, so the name composed around it is a degraded one, a function of the visited set
     as well). The names cached under the bare SMILES are served to any later caller; one computed beside a cycle hit is
-    kept under:data:`_CTX_KEY` with these SMILES and served only while all of them are on the visited set again.
+    kept under :data:`_CTX_KEY` with these SMILES and served only while all of them are on the visited set again.
     ``own`` is on the visited set during its own naming, by definition, so a hit on it is no context."""
     log = getattr(_fragment_guard, 'cycle_hits', None) or ()
     met = set()
@@ -160,7 +160,7 @@ def named_up_the_stack(canonical: str) -> bool:
 
 
 def fragment_request_count(canonical: str) -> int:
-    """How many times the outermost ``name`` asked:func:`name_fragment_recursively` for ``canonical``: a naming that
+    """How many times the outermost ``name()`` asked :func:`name_fragment_recursively` for ``canonical``: a naming that
     did not move the count never asked for that fragment (``nested_memo.cached_nested_naming``)."""
     return (getattr(_fragment_guard, 'fragment_requests', None) or {}).get(canonical, 0)
 
@@ -176,14 +176,14 @@ def in_fragment_recursion() -> bool:
 # regardless of recursion state. Analogous to retained_names.py but for
 # fragments produced during recursive decomposition of complex molecules.
 #
-# Every entry was verified against name_compound at depth 0 (2026-02-25).
+# Every entry was verified against name_compound() at depth 0 (2026-02-25).
 # Only fragments with CORRECT verified names are included.
 # fix a performance pass (wp7, 2026-09-26): ten entries had drifted to non-PIN names the
 # top-level namer no longer gives ('2-hydroxyethanoic acid' made the carboxylate
 # namer ship 'sodium 2-hydroxyethanoate' / 'disodium 2-oxidoethanoate' at
-# pin_verified; 'cumene', 'glycerol', 'acetone',...). They now hold the PIN, each
+# pin_verified; 'cumene', 'glycerol', 'acetone', ...). They now hold the PIN, each
 # cited at its line; tests/unit/assembly/test_fragment_cache_pin_names.py keeps
-# every entry equal to name_compound except the amino acids, which rest on
+# every entry equal to name_compound() except the amino acids, which rest on
 # user decision D-a (semisystematic amino-acid names are kept at the PIN tier).
 FRAGMENT_NAME_CACHE: Dict[str, str] = {
     # --- Simple alkanes ---
@@ -236,13 +236,13 @@ FRAGMENT_NAME_CACHE: Dict[str, str] = {
     "Oc1ccccc1": "phenol",
     "Nc1ccccc1": "aniline",
     "O=Cc1ccccc1": "benzaldehyde",
-    "CC(=O)c1ccccc1": "1-phenylethan-1-one",  # wp7: '1-phenylethan-1-one (PIN) acetophenone':28369
+    "CC(=O)c1ccccc1": "1-phenylethan-1-one",  # wp7: '1-phenylethan-1-one (PIN) acetophenone'
     "c1ccc(-c2ccccc2)cc1": "1,1'-biphenyl",
     "c1ccc2ccccc2c1": "naphthalene",
     # --- Common heterocycles ---
     "c1ccncc1": "pyridine",
     "c1ccoc1": "furan",
-    "c1cc[nH]c1": "1H-pyrrole",  # wp7: '1H-pyrrole (PIN)':24645
+    "c1cc[nH]c1": "1H-pyrrole",  # wp7: '1H-pyrrole (PIN)'
     "c1ccsc1": "thiophene",
     # --- Amino acids (retained names, common in peptide fragments) ---
     "NCC(=O)O": "glycine",
@@ -260,7 +260,7 @@ FRAGMENT_NAME_CACHE: Dict[str, str] = {
     # --- Other common fragments ---
     "CCCCC(CC)CO": "2-ethylhexan-1-ol",
     "ClCCCl": "1,2-dichloroethane",
-    "ClC(Cl)Cl": "trichloromethane",  # wp7: 'chloroform' general only, PINs substitutive:25911
+    "ClC(Cl)Cl": "trichloromethane",  # wp7: 'chloroform' general only, PINs substitutive
     # --- Fatty acids (common in phospholipids/sphingolipids) ---
     "CCCCCC(=O)O": "hexanoic acid",
     "CCCCCCC(=O)O": "heptanoic acid",
@@ -273,9 +273,9 @@ FRAGMENT_NAME_CACHE: Dict[str, str] = {
     "CCCCCCCCCCCCCCCCCC(=O)O": "octadecanoic acid",
     "CCCCCCCCCCCCCCCCCCCC(=O)O": "icosanoic acid",
     # --- Common biological fragments ---
-    "OCC(O)CO": "propane-1,2,3-triol",  # wp7: 'glycerol propane-1,2,3-triol (PIN)':26776
-    "OCCO": "ethane-1,2-diol",  # wp7: 'ethylene glycol ethane-1,2-diol (PIN)':26774
-    "NCCO": "2-aminoethan-1-ol",  # wp7: '2-aminoethan-1-ol (PIN)':28156
+    "OCC(O)CO": "propane-1,2,3-triol",  # wp7: 'glycerol propane-1,2,3-triol (PIN)'
+    "OCCO": "ethane-1,2-diol",  # wp7: 'ethylene glycol ethane-1,2-diol (PIN)'
+    "NCCO": "2-aminoethan-1-ol",  # wp7: '2-aminoethan-1-ol (PIN)'
     "O=P(O)(O)O": "phosphoric acid",
     # --- Unsaturated fatty acids (benchmark-driven, verified 2026-03-09) ---
     "CC/C=C\\C/C=C\\C/C=C\\C/C=C\\C/C=C\\C/C=C\\CCC(=O)O": "(4Z,7Z,10Z,13Z,16Z,19Z)-docosa-4,7,10,13,16,19-hexaenoic acid",
@@ -315,7 +315,7 @@ FRAGMENT_NAME_CACHE: Dict[str, str] = {
     # --- Substituted aromatics (verified 2026-03-28, a phase-03) ---
     "Cc1ccccc1": "toluene",
     "CCc1ccccc1": "ethylbenzene",
-    "CC(C)c1ccccc1": "(propan-2-yl)benzene",  # wp7: 'cumene... not retained':8093
+    "CC(C)c1ccccc1": "(propan-2-yl)benzene",  # wp7: 'cumene ... not retained'
     "COc1ccccc1": "anisole",
     "Clc1ccccc1": "chlorobenzene",
     "Fc1ccccc1": "fluorobenzene",
@@ -333,10 +333,10 @@ FRAGMENT_NAME_CACHE: Dict[str, str] = {
     # sulfide"; this cache holds PIN names (see the comment at the FRAGMENT_NAME_CACHE
     # lookup site), so the sulfide is emitted by the substitutive path, not here.
     # --- Dicarboxylic acids (verified 2026-03-28, a phase-03) ---
-    "O=C(O)CO": "hydroxyacetic acid",  # wp7: 'hydroxyacetic acid (PIN)':29854
+    "O=C(O)CO": "hydroxyacetic acid",  # wp7: 'hydroxyacetic acid (PIN)'
     "O=C(O)CC(=O)O": "propanedioic acid",
     "O=C(O)CCC(=O)O": "butanedioic acid",
-    "O=C(O)C(=O)O": "oxalic acid",  # wp7: 'oxalic acid (PIN)':29723
+    "O=C(O)C(=O)O": "oxalic acid",  # wp7: 'oxalic acid (PIN)'
     "O=C(O)CCCC(=O)O": "pentanedioic acid",
 }
 
@@ -358,8 +358,8 @@ def start_naming_session():
     ⚠ **"Outermost" is an EXPLICIT COUNTER, not `len(visited) == 0`.** Inferring it
     from the visited set was a latent defect with five milestones of exposure: if an
     exception escaped a fragment naming without discarding its SMILES, `visited`
-    stayed non-empty for the rest of the thread, so `is_top_level_naming` never
-    returned True again and `namer.name` stopped publishing
+    stayed non-empty for the rest of the thread, so `is_top_level_naming()` never
+    returned True again and `namer.name()` stopped publishing
     ``general_fallback_ctx`` / ``best_effort_ctx`` — **best-effort silently reverted
     to the PIN substituent vocabulary, with no error anywhere.** It surfaced as a
     test that passed alone and failed in a 17-file run under load, i.e. it needs a
@@ -397,7 +397,7 @@ def end_naming_session():
         _fragment_guard.session_depth = 0
         _fragment_guard.visited = set()
         # giant-molecule hang fix: the fragment memo cache is owned by the
-        # NAME SCOPE (enter/exit_name_scope, keyed to the true outermost name),
+        # NAME SCOPE (enter/exit_name_scope, keyed to the true outermost name()),
         # NOT by the session. Inside an ``isolated_naming_session`` the session
         # depth is reset to 0, so the FIRST nested ``name_compound`` would drive
         # this branch (session_depth 1 -> 0) and, if it cleared the cache, WIPE the
@@ -414,7 +414,7 @@ def end_naming_session():
 # --- Per-top-level-call fragment work budget (giant-molecule hang fix) ---
 #
 # A hard ceiling on how many recursive fragment-naming ATTEMPTS one top-level
-# ``name`` call may make. It guarantees that EVERY molecule terminates (name or
+# ``name()`` call may make. It guarantees that EVERY molecule terminates (name or
 # abstain) instead of hanging when its decomposition re-explores fragments
 # combinatorially -- the >60-heavy-atom best-effort HANG (acyl-CoA, peptide-glycan
 # bioconjugates). Normal molecules make far fewer attempts than the budget, so
@@ -422,11 +422,11 @@ def end_naming_session():
 # abstains fast (0-wrong is unaffected -- the molecule was going to abstain
 # anyway, it just does so in bounded time).
 #
-# CRITICAL: the budget is armed at the TRUE outermost ``name`` entry and is NOT
+# CRITICAL: the budget is armed at the TRUE outermost ``name()`` entry and is NOT
 # touched by ``start_naming_session`` or ``isolated_naming_session``. A previous
 # attempt tied it to session state and ``isolated_naming_session`` (which resets
 # ``session_depth`` to 0) re-initialised it on every nested recovery entry, so it
-# never bounded anything. ``name_call_depth`` is a raw ``name`` call-stack
+# never bounded anything. ``name_call_depth`` is a raw ``name()`` call-stack
 # counter, independent of the session/isolation machinery.
 _WORK_BUDGET = 6000
 
@@ -437,15 +437,15 @@ _WORK_BUDGET = 6000
 # witnesses vs the nameable porphyrin/chlorophyll controls, M2-5-HANG-LIVESPY /
 # -TASK2A-REFUTED) found TWO ORTHOGONAL explosion modes, needing two budgets:
 #
-# 1. INNER-OP explosion (metallo-corrins): millions of iterations of the
-# ``polycyclic`` von-Baeyer main-ring path DFS + the ``_best_disjoint_pair``
-# O(paths^2) pairing loop, spread over only a MODEST number of analysis
-# CALLS (a call-count budget cannot see it). Bounded by ``_PERF_BUDGET``.
-# 2. CALL-COUNT explosion (cob(III)yrinate; vancomycin; the thiopeptide): the
-# substituent recursion re-invokes the expensive analyses THOUSANDS of times
-# (von-Baeyer ``analyze`` / the fused-heterocycle core matcher), each call
-# individually cheap so the inner-op budget barely moves. Bounded by
-# ``_ANALYSIS_CALL_BUDGET``.
+#   1. INNER-OP explosion (metallo-corrins): millions of iterations of the
+#      ``polycyclic`` von-Baeyer main-ring path DFS + the ``_best_disjoint_pair``
+#      O(paths^2) pairing loop, spread over only a MODEST number of analysis
+#      CALLS (a call-count budget cannot see it). Bounded by ``_PERF_BUDGET``.
+#   2. CALL-COUNT explosion (cob(III)yrinate; vancomycin; the thiopeptide): the
+#      substituent recursion re-invokes the expensive analyses THOUSANDS of times
+#      (von-Baeyer ``analyze`` / the fused-heterocycle core matcher), each call
+#      individually cheap so the inner-op budget barely moves. Bounded by
+#      ``_ANALYSIS_CALL_BUDGET``.
 #
 # No size / aromatic / path-count prefilter separates the hangs from the nameable
 # controls: the corrins are SMALLER and have FEWER paths per pair than the
@@ -473,13 +473,13 @@ _WORK_BUDGET = 6000
 # the substituent recursion's redundant re-analysis of the giant symmetric ring).
 #
 # DETERMINISTIC by construction (fixed operation/call counts, reset at the true
-# outermost ``name`` — never wall-clock; SIGALRM is swallowed under the live
+# outermost ``name()`` — never wall-clock; SIGALRM is swallowed under the live
 # OPSIN JVM). 0-wrong is unaffected: an exhausted budget raises
-# ``PerfBudgetExceeded`` which unwinds to the outermost ``name`` and converts
+# ``PerfBudgetExceeded`` which unwinds to the outermost ``name()`` and converts
 # to the SAME clean abstain the engine already emits for an unnameable input
 # (inv 9: a clean abstain, never a partial / atom-dropped / wrong name). A
 # molecule that never approaches either budget is byte-identical.
-import os as _os  # noqa: E402 (used for the budget-tuning env overrides below)
+import os as _os  # noqa: E402  (used for the budget-tuning env overrides below)
 
 # Constants are env-overridable (tuning / an OFF switch, mirroring
 # ORTHONYM_JVM_BUDGET): set to 0 to DISABLE that budget (never raises).
@@ -501,7 +501,7 @@ class PerfBudgetExceeded(BaseException):
     loops live many frames below dozens of broad ``except Exception:`` handlers
     on the recursive naming path, any one of which would otherwise swallow the
     signal and let the hang resume. As a ``BaseException`` it unwinds straight
-    to the ``_budget_scope`` wrapper around the true-outermost ``name``, which
+    to the ``_budget_scope`` wrapper around the true-outermost ``name()``, which
     is the ONLY site that catches it and turns it into a clean abstain. It must
     never escape that boundary. (No bare ``except:`` exists in the package, so
     nothing between the hot loop and that boundary intercepts it.)"""
@@ -524,7 +524,7 @@ def spend_perf_work(n: int = 1) -> None:
     per-candidate substructure attempt) against ``_PERF_BUDGET``.
 
     Raises ``PerfBudgetExceeded`` when exhausted. A no-op when no budget is armed
-    (a direct producer call outside any ``name`` scope keeps its exact prior
+    (a direct producer call outside any ``name()`` scope keeps its exact prior
     behaviour), and a pure counter when measurement mode is on.
     """
     if _PERF_MEASURE:
@@ -558,7 +558,7 @@ def spend_analysis_call(n: int = 1) -> None:
     one fused-heterocycle core-match) against ``_ANALYSIS_CALL_BUDGET``.
 
     Same contract as ``spend_perf_work`` — raises ``PerfBudgetExceeded`` when
-    exhausted, no-op outside a name scope, counter in measurement mode.
+    exhausted, no-op outside a name() scope, counter in measurement mode.
     """
     if _PERF_MEASURE:
         _ANALYSIS_SPENT_TOTAL[0] += n
@@ -578,8 +578,8 @@ def main_ring_trips() -> dict:
     """The main-ring searches of this naming that ran the perf budget out: ``{structure key: the units the search is
     known to charge at least}`` (``rules.polycyclic._find_main_ring``: the budget it ran out of, and one unit for each
     bridgehead pair still to come). A search of the same structure that starts with no more than that runs out too, at
-    the same units, so the rescues of the outermost ``name`` do not search again. Emptied when the outermost
-    ``name`` exits."""
+    the same units, so the rescues of the outermost ``name()`` do not search again. Emptied when the outermost
+    ``name()`` exits."""
     trips = getattr(_fragment_guard, 'main_ring_trips', None)
     if trips is None:
         trips = _fragment_guard.main_ring_trips = {}
@@ -587,7 +587,7 @@ def main_ring_trips() -> dict:
 
 
 def disarm_hang_budgets() -> None:
-    """Disable both macrocycle-hang budgets for the remainder of this name
+    """Disable both macrocycle-hang budgets for the remainder of this name()
     scope. Called at the outermost boundary ONCE the abstain decision is made,
     so the descriptive/coordination-fallback finishing work (which itself
     re-enters the fused matcher and von-Baeyer via ``_classify``) cannot
@@ -617,11 +617,11 @@ def rearm_hang_budgets() -> None:
 
 def enter_name_scope(smiles=None):
     """Arm the per-top-level fragment work budget AND memo cache at the outermost
-    ``name``.
+    ``name()``.
 
-    Increments a raw ``name`` call-stack counter; on the 0 -> 1 transition (the
+    Increments a raw ``name()`` call-stack counter; on the 0 -> 1 transition (the
     TRUE outermost call) it (re)initialises the work budget and allocates the
-    whole-molecule fragment memo cache. Nested ``name`` calls -- including the
+    whole-molecule fragment memo cache. Nested ``name()`` calls -- including the
     recursion re-entry through ``name_compound`` and the isolated producer --
     share both. Crucially, ``isolated_naming_session`` and the nested
     ``end_naming_session`` never reset these, so the memo survives the whole
@@ -630,7 +630,7 @@ def enter_name_scope(smiles=None):
     """
     d = getattr(_fragment_guard, 'name_call_depth', 0) + 1
     _fragment_guard.name_call_depth = d
-    # The input of each live name frame (innermost last), cut back to this depth first so a
+    # The input of each live name() frame (innermost last), cut back to this depth first so a
     # frame that left without its exit cannot leave a stale entry under a later call.
     _fragment_guard.name_inputs = list(getattr(_fragment_guard, 'name_inputs', ()))[:d - 1] + [smiles]
     if d == 1:
@@ -657,10 +657,10 @@ def enter_name_scope(smiles=None):
 
 def first_whole_molecule_offer(kind: str, smiles: str) -> bool:
     """True the first time an offer of ``kind`` is made for ``smiles`` during the current outermost
-    ``name``, when ``smiles`` is the input of that ``name``; False for any other input and for
+    ``name()``, when ``smiles`` is the input of that ``name()``; False for any other input and for
     every later offer. An offer that costs a hang budget of its own is made at most once per molecule,
     however many of the recoveries that run after one another ask for it. True outside any
-    ``name`` scope (a direct call of the producer)."""
+    ``name()`` scope (a direct call of the producer)."""
     if getattr(_fragment_guard, 'name_call_depth', 0) <= 0:
         return True
     inputs = getattr(_fragment_guard, 'name_inputs', None) or [None]
@@ -683,9 +683,9 @@ class OptionalNamingCapExceeded(BaseException):
 
 def count_naming_pass() -> None:
     """Count one naming pass (one ``Orthonym._name_impl`` call) of the current
-    outermost ``name`` (``enter_name_scope`` resets the count). Raises
+    outermost ``name()`` (``enter_name_scope`` resets the count). Raises
     ``OptionalNamingCapExceeded`` when a cap armed by ``naming_pass_cap`` is
-    passed. A no-op count outside any ``name`` scope."""
+    passed. A no-op count outside any ``name()`` scope."""
     if getattr(_fragment_guard, 'name_call_depth', 0) <= 0:
         return
     n = getattr(_fragment_guard, 'naming_passes', 0) + 1
@@ -696,8 +696,8 @@ def count_naming_pass() -> None:
 
 
 def naming_passes() -> int:
-    """The naming passes (``count_naming_pass``) the current outermost ``name``
-    has made so far; 0 outside any ``name`` scope."""
+    """The naming passes (``count_naming_pass``) the current outermost ``name()``
+    has made so far; 0 outside any ``name()`` scope."""
     return getattr(_fragment_guard, 'naming_passes', 0)
 
 
@@ -706,7 +706,7 @@ def naming_pass_cap(allowed: int):
     """Allow the body at most ``allowed`` more naming passes: the next pass past
     that raises ``OptionalNamingCapExceeded`` (caught by the caller). The count is
     deterministic -- the passes a naming makes depend on the molecule alone (the
-    fragment memo starts empty for every outermost ``name``) -- so a capped
+    fragment memo starts empty for every outermost ``name()``) -- so a capped
     body gives the same outcome in every process. Nested caps keep the tighter
     one; the previous cap is restored on exit."""
     prev = getattr(_fragment_guard, 'naming_pass_cap', None)
@@ -719,14 +719,14 @@ def naming_pass_cap(allowed: int):
 
 
 def name_scope_depth() -> int:
-    """The raw ``name`` call-stack depth (``enter_name_scope``): 1 inside the
-    body of the TRUE outermost ``name``, the only frame that owns the hang
-    budgets, 0 outside any ``name``."""
+    """The raw ``name()`` call-stack depth (``enter_name_scope``): 1 inside the
+    body of the TRUE outermost ``name()``, the only frame that owns the hang
+    budgets, 0 outside any ``name()``."""
     return getattr(_fragment_guard, 'name_call_depth', 0)
 
 
 def exit_name_scope():
-    """Close one ``name`` scope; the outermost one disarms the budget and frees
+    """Close one ``name()`` scope; the outermost one disarms the budget and frees
     the whole-molecule memo cache."""
     d = getattr(_fragment_guard, 'name_call_depth', 1) - 1
     _fragment_guard.name_inputs = list(getattr(_fragment_guard, 'name_inputs', ()))[:max(d, 0)]
@@ -745,16 +745,16 @@ def exit_name_scope():
 
 
 def innermost_name_input():
-    """The input (SMILES string) of the innermost live ``name`` frame of this thread, or None
-    outside any ``name`` call (``enter_name_scope`` / ``exit_name_scope`` keep it)."""
+    """The input (SMILES string) of the innermost live ``name()`` frame of this thread, or None
+    outside any ``name()`` call (``enter_name_scope`` / ``exit_name_scope`` keep it)."""
     inputs = getattr(_fragment_guard, 'name_inputs', None)
     return inputs[-1] if inputs else None
 
 
 def outermost_name_input():
-    """The input (SMILES string) of the OUTERMOST live ``name`` frame of this thread: the molecule
+    """The input (SMILES string) of the OUTERMOST live ``name()`` frame of this thread: the molecule
     the caller asked about, not any structure a nested frame derives from it. None outside any
-    ``name`` call."""
+    ``name()`` call."""
     inputs = getattr(_fragment_guard, 'name_inputs', None)
     return inputs[0] if inputs else None
 
@@ -764,7 +764,7 @@ def spend_fragment_work() -> bool:
 
     Returns True if work may proceed, False if the budget is exhausted (the
     caller must abstain). Returns True when no budget is armed -- e.g. a direct
-    producer call outside any ``name`` scope -- so non-``name`` entry points
+    producer call outside any ``name()`` scope -- so non-``name()`` entry points
     keep their exact prior behaviour.
     """
     wb = getattr(_fragment_guard, 'work_budget', None)
@@ -778,7 +778,7 @@ def spend_fragment_work() -> bool:
 
 
 def _thread_naming_state() -> list:
-    """Every thread-local slot a ``name`` call reads or writes for the naming it runs: the fragment guard (session,
+    """Every thread-local slot a ``name()`` call reads or writes for the naming it runs: the fragment guard (session,
     memo, inputs, budgets, trips), the caller's input string and its lone-pair spelling (``namer``), the relative
     stereo slot, the candidate ledger and the abstention records."""
     from .. import namer
@@ -789,8 +789,8 @@ def _thread_naming_state() -> list:
 
 
 def name_in_fresh_frame(fn):
-    """Run ``fn`` as a fresh outermost naming in this thread: every thread-local naming slot
-    (:func:`_thread_naming_state`) is saved and cleared, ``fn`` runs in an empty ``contextvars.Context``, and the
+    """Run ``fn()`` as a fresh outermost naming in this thread: every thread-local naming slot
+    (:func:`_thread_naming_state`) is saved and cleared, ``fn`` runs in an empty ``contextvars.Context()``, and the
     slots are restored on exit, as a naming in a new thread would leave them. The hang-budget trips counted inside
     are added to the outer count (:func:`hang_budget_trips` is never reset). What ``fn`` names arms the hang budgets
     of one compound, as a compound named alone does. Used for an adduct component that the nested naming refused only
@@ -842,16 +842,16 @@ def own_hang_budgets():
     (``perf_budget``, ``analysis_budget``, ``work_budget``) starts the body at its
     full ceiling, and the enclosing values are put back on exit, so the body
     neither spends nor sees the enclosing molecule's budgets. A disarmed budget
-    stays disarmed; a no-op outside any ``name`` scope.
+    stays disarmed; a no-op outside any ``name()`` scope.
 
     For the components of a adduct: each is a compound of its own
-    , the Blue Book, "Names are formed by citing the names of
-    individual compounds"), named by a nested ``name`` that otherwise shares the
+    (the Blue Book, "Names are formed by citing the names of
+    individual compounds"), named by a nested ``name()`` that otherwise shares the
     whole assembly's budgets, so a mixture of four drug-size macrocycles ran out
     of the 500 analysis calls one compound gets (PubChem 1M: 296, 102, 65 and a
     fourth component that tripped the budget, abstaining the whole drawing). Still
     bounded -- each component by the ceilings of one compound -- and a trip inside
-    the body raises ``PerfBudgetExceeded`` to the outermost ``name`` as before."""
+    the body raises ``PerfBudgetExceeded`` to the outermost ``name()`` as before."""
     if getattr(_fragment_guard, 'name_call_depth', 0) <= 0:
         yield
         return
@@ -884,7 +884,7 @@ def isolated_naming_session(reset_cache: bool = False):
     Saves the current session state (``session_depth`` + cache + visited),
     resets to a clean depth-0 session, and restores it on exit. Used by
     ``namer``'s recovery-lane producer: ``name_t4_complete`` is conceptually a
-    fresh whole-molecule naming, but the recovery lane invokes it mid-``name``
+    fresh whole-molecule naming, but the recovery lane invokes it mid-``name()``
     with ``session_depth >= 1``, so its recursion consumes the shared
     ``MAX_NAMING_DEPTH`` budget from an elevated floor and a deep substituent hits
     the cap prematurely -- it then DEGRADES to an abstention where a standalone
@@ -897,7 +897,7 @@ def isolated_naming_session(reset_cache: bool = False):
     ALSO save the whole-molecule fragment memo cache, install a fresh empty one for
     the isolated body, and restore the original on exit. The default keeps the
     cache LIVE (see the giant-hang note below); the opt-in is for the best-effort
-    clean fall-through, which simulates a fresh TOP-LEVEL ``name`` and so needs
+    clean fall-through, which simulates a fresh TOP-LEVEL ``name()`` and so needs
     the fresh cache a true top-level call gets from ``enter_name_scope``. WHY it
     matters: the memo caches ``(canonical SMILES -> name)``, and the comment below
     calls that "a context-free pure function" -- but a cached entry for a substituent
@@ -925,7 +925,7 @@ def isolated_naming_session(reset_cache: bool = False):
     # ``reset_cache`` opts INTO cache isolation too: it saves the live cache and
     # installs a fresh ``{}`` for the isolated body, restoring the original on exit.
     # ``start_naming_session`` sees a non-None cache and keeps this fresh one. This
-    # is bounded against the giant-hang by the per-``name`` work budget, which is
+    # is bounded against the giant-hang by the per-``name()`` work budget, which is
     # name-scope-owned and NOT reset here, so a giant's fall-through re-explore
     # shares the already-partly-spent budget and abstains fast rather than hanging.
     saved_cache = getattr(_fragment_guard, 'cache', None)
@@ -951,7 +951,7 @@ _UNSET = object()
 def speculative_fragment_naming():
     """Run a nested naming whose ONLY product is its return value.
 
-    For a caller that names a prefix merely to SORT by it (a (g) key built
+    For a caller that names a prefix merely to SORT by it (a key built
     before the real assembly runs): every piece of per-molecule fragment state the
     nested call could leave behind is put back on exit -- the fragment memo cache
     (the body works on a copy, so it still reads what is cached but its writes are
@@ -1008,7 +1008,7 @@ def is_top_level_naming() -> bool:
 def _remember_fragment_name(runtime_cache: dict, cache_key: str, value, met: frozenset, gated: bool = False,
                             shared_key: Optional[str] = None) -> None:
     """Keep ``value`` for ``cache_key``: under the bare key when the naming met no cycle, else with the SMILES it met
-    (:func:`_cycle_hits_since`) under:data:`_CTX_KEY`. A naming that reached the N-acyl float gate (``gated``) is
+    (:func:`_cycle_hits_since`) under :data:`_CTX_KEY`. A naming that reached the N-acyl float gate (``gated``) is
     marked (``memo._GATE_KEY``); one made inside the refusal scope that did not is kept for the scope outside it too
     (``shared_key``), where the same naming makes the same name."""
     from .memo import _GATE_KEY
@@ -1197,7 +1197,7 @@ def name_fragment_recursively(smiles: str, style: str = 'pin',
         # THE chokepoint where a WHOLE-MOLECULE naming becomes a NAME COMPONENT.
         # `name_compound` is always-emit: when it cannot name the input it returns
         # a refusal sentinel STRING ('zinc compound (not supported)',
-        # 'unknown organic compound',...), not None. Returning that string to a
+        # 'unknown organic compound', ...), not None. Returning that string to a
         # caller that only asks "is it non-empty?" is how a sentinel got welded
         # into a name -- CCS[Zn]SCC -> 'zinc compound (not supported)ylethane'.
         # Every one of this function's ~40 call sites consumes the result as a

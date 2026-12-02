@@ -1,11 +1,11 @@
 """A saturated chain branch of a ring that ends in an ester group: the 'alkoxy...oxo' prefix ('3-methoxy-3-oxopropyl').
 
- (the Blue Book): "When... another group is present that has priority for citation as the principal
-group... an ester group is indicated by prefixes as 'acyloxy' for the group R-CO-O-, and 'alkoxy...oxo',... 'alkoxycarbonyl'
+(the Blue Book): "When ... another group is present that has priority for citation as the principal
+group ... an ester group is indicated by prefixes as 'acyloxy' for the group R-CO-O-, and 'alkoxy...oxo', ... 'alkoxycarbonyl'
 ... for the group -CO-OR'"; the book prints the chain form in its PINs: '3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium bromide
-(PIN)', not '[2-(ethoxycarbonyl)ethyl]...' (:31709), '3-(methoxycarbonyl)phenyl 2-methoxy-2-oxoethyl butanedioate (PIN)'
-(:31886), 'potassium hydrogen 2-(2-ethoxy-2-oxoethyl)-2-hydroxybutanedioate (PIN)' (:31948), and for an S-ester whose R is an
-acyl group 'acetic 1-[3-(acetylsulfanyl)-3-oxopropyl]naphthalene-2-carboxylic anhydride (PIN)',:32461).
+(PIN)', not '[2-(ethoxycarbonyl)ethyl]...', '3-(methoxycarbonyl)phenyl 2-methoxy-2-oxoethyl butanedioate (PIN)'
+, 'potassium hydrogen 2-(2-ethoxy-2-oxoethyl)-2-hydroxybutanedioate (PIN)', and for an S-ester whose R is an
+acyl group 'acetic 1-[3-(acetylsulfanyl)-3-oxopropyl]naphthalene-2-carboxylic anhydride (PIN)'.
 
 The branch is taken on a ring only, as the 'alkoxycarbonyl' branch is (``acyl_prefix.is_alkoxycarbonyl_branch``): on a
 chain the decomposition and chain-end routes own the ester.
@@ -22,7 +22,7 @@ def _terminal_oxo(mol, atom):
 
 def acyl_oxo_on_link(mol, link, carbonyl_idx: int):
     """The =O index of an acyl group R'-CO- on the ester link atom ``link`` (the side away from ``carbonyl_idx``), else
-    None: '(acetylsulfanyl)carbonyl', the Blue Book)."""
+    None: '(acetylsulfanyl)carbonyl' (the Blue Book)."""
     other = [nb for nb in link.GetNeighbors() if nb.GetIdx() != carbonyl_idx]
     if len(other) != 1 or other[0].GetSymbol() != 'C' or other[0].IsInRing():
         return None

@@ -1,9 +1,9 @@
 """Polyazane and polyazene substituent prefixes carry their locants.
 
- Polyazanes (the Blue Book): 'triazan-1-yl (preselected prefix)' (:39029),
-'triaz-2-en-1-yl (preselected prefix) (not triaz-2-eno)' (:39031), '4-(triaz-2-en-1-yl)benzoic
-acid (PIN)' (:39035), 'ethyl (tetraazan-1-yl)acetate (PIN)' (:39037); the final 'a' of the
-multiplier is not elided before 'azane' (:39017). The default tier shipped '4-triazenylbenzoic
+Polyazanes (the Blue Book): 'triazan-1-yl (preselected prefix)',
+'triaz-2-en-1-yl (preselected prefix) (not triaz-2-eno)', '4-(triaz-2-en-1-yl)benzoic
+acid (PIN)', 'ethyl (tetraazan-1-yl)acetate (PIN)'; the final 'a' of the
+multiplier is not elided before 'azane'. The default tier shipped '4-triazenylbenzoic
 acid' (pin_verified), which OPSIN 2.9.0 reads as the other tautomer (-N=N-NH2: same standard
 InChIKey, different fixed-H InChI), and 'triazanyl' / 'tetraazanyl' without the free-valence
 locant; best-effort wrote '4-diazenylaminobenzoic acid' and 'aminoaminoamino...'. Every name

@@ -1,7 +1,7 @@
 """A prefix, an N-substituent or a retained name that OPSIN reads as more than one structure
-,.
+.
 
- Citation of locants (the Blue Book): "In preferred IUPAC names, if any locants
+Citation of locants (the Blue Book): "In preferred IUPAC names, if any locants
 are essential for defining the structure of the parent structure or of a unit of structure as
 defined by its appropriate enclosing marks, then all locants must be cited for the parent
 structure or that structural unit."
@@ -33,8 +33,8 @@ def test_anisaldehyde_is_not_a_retained_name(tier):
 def test_amide_n_substituents_are_each_cited_with_its_locant(smiles, expected):
     # Substitution of primary amides, (the Blue Book): the
     # substituents R' and R'' of R-CO-NR'R'' are cited "as prefixes preceded by the locant N";
-    # examples 'N,N-diethylfuran-2-carboxamide (PIN)' (:32797) and
-    # 'N-methyl-N-phenylbenzamide (PIN)' (:32871).
+    # examples 'N,N-diethylfuran-2-carboxamide (PIN)' and
+    # 'N-methyl-N-phenylbenzamide (PIN)'.
     row = assert_clean(smiles)
     assert row["name"] == expected
 
@@ -47,9 +47,9 @@ def test_amide_n_substituents_are_each_cited_with_its_locant(smiles, expected):
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 def test_haloethynyl_prefix_is_enclosed(smiles, expected, tier):
     # Parentheses (the Blue Book): "Parentheses are used around compound (see
-    # and complex (see prefixes", example '(chloromethyl)silane (PIN)'.
-    # Omission of locants, (:2953): the locant of the halogen is omitted,
-    # I-C#C- has one isomer ('oxoethenyl (preferred prefix)',:2983).
+    #) and complex prefixes", example '(chloromethyl)silane (PIN)'.
+    # Omission of locants,: the locant of the halogen is omitted,
+    # I-C#C- has one isomer ('oxoethenyl (preferred prefix)').
     row = assert_clean(smiles, tier=tier)
     assert row["name"] == expected
 
@@ -61,7 +61,7 @@ def test_haloethynyl_prefix_is_enclosed(smiles, expected, tier):
 ])
 def test_ethenyl_prefix_cites_its_locants(smiles, locanted):
     # Omission of locants, (the Blue Book), the examples that need
-    # locants (:3003): '2-chloroethen-1-yl (preferred prefix)'. CH2=C(X)- and XCH=CH- are two
+    # locants: '2-chloroethen-1-yl (preferred prefix)'. CH2=C(X)- and XCH=CH- are two
     # isomers, so the locants of the substituent and of the free valence are cited.
     for tier in ("pin", "best-effort"):
         row = name_row(smiles, tier=tier)
@@ -72,22 +72,22 @@ def test_ethenyl_prefix_cites_its_locants(smiles, locanted):
     assert_clean(smiles)
 
 
-# these two peptides now get their substitutive PIN (the Blue Book) gives the peptide name no PIN; the substitutive name is the PIN), which encloses its acylamino prefixes
+# these two peptides now get their substitutive PIN ((the Blue Book) gives the peptide name no PIN; the substitutive name is the PIN), which encloses its acylamino prefixes
 @pytest.mark.parametrize("smiles,expected", [
     ("NCC(=O)N[C@@H](CCC(=O)O)C(=O)NCC(=O)O", "(4S)-4-(2-aminoacetamido)-5-[(carboxymethyl)amino]-5-oxopentanoic acid"),
     ("NCC(=O)N[C@@H](CC(=O)O)C(=O)NCC(=O)O", "(3S)-3-(2-aminoacetamido)-4-[(carboxymethyl)amino]-4-oxobutanoic acid"),
 ])
 def test_peptide_acyl_group_is_enclosed(smiles, expected):
     # Definitions, (the Blue Book): 'glycylglutamyl' is a compound
-    # substituent group, a simple group (glutamyl, Acyl groups,:54570) with another
-    # attached; Parentheses (:7232) encloses it. Derivatives formed by
-    # substitution (:54478): the retained name 'glycine' takes the locant N.
+    # substituent group, a simple group (glutamyl, Acyl groups) with another
+    # attached; Parentheses encloses it. Derivatives formed by
+    # substitution: the retained name 'glycine' takes the locant N.
     row = assert_clean(smiles)
     assert row["name"] == expected
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # the first two now get their substitutive name (the Blue Book) gives the peptide name no PIN; the substitutive name is the PIN)
+    # the first two now get their substitutive name ((the Blue Book) gives the peptide name no PIN; the substitutive name is the PIN)
     ("CC(C)[C@H](NC(=O)[C@H](CC(=O)O)NC(=O)CN)C(=O)O",
      "(3S)-3-(2-aminoacetamido)-4-{[(1S)-1-carboxy-2-methylpropyl]amino}-4-oxobutanoic acid"),
     ("C[C@H](NC(=O)[C@H](CC(=O)O)NC(=O)CN)C(=O)O", "(3S)-3-(2-aminoacetamido)-4-{[(1S)-1-carboxyethyl]amino}-4-oxobutanoic acid"),
@@ -97,10 +97,10 @@ def test_peptide_acyl_group_is_enclosed(smiles, expected):
 def test_acyl_float_cites_no_n_on_a_systematic_amino_acid_name(smiles, expected):
     # Derivatives formed by substitution (the Blue Book): "Retained names are
     # used to indicate carbon, nitrogen, oxygen and sulfur substitution." The locant N cites the
-    # nitrogen of a retained name; Systematic substitutive names (:54247,:54251):
+    # nitrogen of a retained name; Systematic substitutive names:
     # "When not denoted by a retained name, amino acids receive systematic substitutive names",
     # which cite that nitrogen as 'amino' or by a ring locant. A peptide whose last residue is
-    # such a parent keeps its peptide name Names of peptides,:54696).
+    # such a parent keeps its peptide name (Names of peptides).
     row = assert_clean(smiles)
     assert row["name"] == expected
 
@@ -140,10 +140,10 @@ def test_retained_amino_acid_names():
 
 
 def test_amide_n_block_is_not_put_in_front_of_the_descriptors_of_an_amide_name():
-    # NAMING OF STEREOISOMERS (the Blue Book), second paragraph (:44643): "They are
+    # NAMING OF STEREOISOMERS (the Blue Book), second paragraph: "They are
     # placed at the front of the complete name when related to the parent structure". The amide
     # name '(2S,3R,...)-...-carboxamide' begins with its descriptors, so 'N,N-dimethyl' cannot be
-    # put in front of it; ALPHANUMERICAL ORDER (:3436),:3440: the prefixes are cited in
+    # put in front of it; ALPHANUMERICAL ORDER,: the prefixes are cited in
     # alphanumerical order. The name of the general engine stands.
     smiles = "COc1ccc([C@@]23Oc4cc(OC)cc(OC)c4[C@]2(O)[C@H](O)[C@H](C(=O)N(C)C)[C@H]3c2ccccc2)cc1"
     row = assert_clean(smiles)
@@ -159,8 +159,8 @@ def test_amide_n_block_is_not_put_in_front_of_the_descriptors_of_an_amide_name()
 ])
 def test_chain_prefix_cites_its_locant_when_the_chain_carries_other_prefixes(smiles, expected):
     # Citation of locants (the Blue Book): all locants of the unit are cited when
-    # any is essential. The locant 1 of a lone substituent on ethane is omitted (b),
-    #:2905 'ethanol'); a second prefix on the chain makes it essential.
+    # any is essential. The locant 1 of a lone substituent on ethane is omitted (
+    # 'ethanol'); a second prefix on the chain makes it essential.
     row = assert_clean(smiles)
     assert row["name"] == expected
 
@@ -171,7 +171,7 @@ def test_chain_prefix_cites_its_locant_when_the_chain_carries_other_prefixes(smi
 ])
 def test_compound_prefix_after_a_locant_is_enclosed(smiles, cited):
     # Parentheses (the Blue Book): "Parentheses are used around compound (see
-    # and complex (see prefixes". A prefix with its own locants and a locant
+    #) and complex prefixes". A prefix with its own locants and a locant
     # of its own parent in front of it is cited in marks.
     row = assert_clean(smiles)
     assert cited in row["name"], row
@@ -184,7 +184,7 @@ def test_compound_prefix_after_a_locant_is_enclosed(smiles, cited):
 def test_prefix_locant_is_cited_while_an_isotopic_modification_cites_one(smiles, expected):
     # Omission of locants (isotopes), (the Blue Book): "if isotopic
     # modification requires a locant to specify its position, then all locants must be specified
-    # and none are omitted"; example '(2-13C)ethan-1-ol [not (2-13C)ethanol]' (:44186).
+    # and none are omitted"; example '(2-13C)ethan-1-ol [not (2-13C)ethanol]'.
     row = assert_clean(smiles)
     assert row["name"] == expected
 
@@ -225,7 +225,7 @@ def test_organyl_groups_on_the_central_atom_of_an_amide_cite_the_locant_p(smiles
     # a nitrogen that could carry the groups, so each is cited with the locant of the central
     # atom, as Amides and hydrazides writes them: '*N*,*N*,*P*,*P*-tetramethylphosphinic
     # amide (PIN)' (the Blue Book), '*N*,*N*′-dimethyl-*P*-phenylphosphonic diamide (PIN)'
-    # (:35789). OPSIN reads 'diphenylphosphinic amide' as ambiguous (the phenyls on P or on N).
+    #. OPSIN reads 'diphenylphosphinic amide' as ambiguous (the phenyls on P or on N).
     row = assert_clean(smiles, tier=tier)
     assert row["name"] == expected
 
@@ -249,7 +249,7 @@ def test_locanted_prefixes_of_a_central_atom_are_cited_in_alphanumerical_order()
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 def test_pseudoester_of_a_peroxy_chain_is_named_as_the_book_prints_it(smiles, expected, tier):
     # Pseudoesters (the Blue Book): "When 'E' is an element belonging to Group
-    # 16, the pseudoester is named as a pseudoketone"; the example (:32078) is
+    # 16, the pseudoester is named as a pseudoketone"; the example is
     # '[1-(methylperoxy)sulfanyl]butan-1-one (PIN)', the locant inside the marks of the prefix.
     # OPSIN reads that spelling as ambiguous and gives the structure of the input, so the
     # validity gate licenses the class (tests/unit/opsin_ambiguity/test_amb7_ambiguity_gate.py).
@@ -265,9 +265,9 @@ def test_pseudoester_of_a_peroxy_chain_is_named_as_the_book_prints_it(smiles, ex
     ("CC(=O)SSOC", "1-(methoxydisulfanyl)ethan-1-one"),
 ])
 def test_pseudoketone_with_the_book_names(smiles, expected):
-    # (the Blue Book): '1-[(acetylperoxy)sulfanyl]ethan-1-one (PIN)' (:32368);
-    # (:39473): '1-{[(methylsulfanyl)oxy]selanyl}propan-1-one (PIN)' (:39497);
-    #: '1-(methoxydisulfanyl)ethan-1-one (PIN)' (:28277). Each cites the locant in front
+    # (the Blue Book): '1-[(acetylperoxy)sulfanyl]ethan-1-one (PIN)';
+    #: '1-{[(methylsulfanyl)oxy]selanyl}propan-1-one (PIN)';
+    # '1-(methoxydisulfanyl)ethan-1-one (PIN)'. Each cites the locant in front
     # of the marks of its prefix, and OPSIN reads each once.
     row = name_row(smiles, tier="pin")
     assert row["name"] == expected, row
@@ -276,9 +276,9 @@ def test_pseudoketone_with_the_book_names(smiles, expected):
 
 def test_pseudoketone_is_named_on_the_longer_acyl_chain():
     # (the Blue Book) names a diacyl chalcogen chain as a pseudoketone; each acyl group is a candidate
-    # parent and the senior chain is the parent, SENIORITY OF ACYCLIC CHAINS (:20916) "(b) has the greater number of
-    # skeletal atoms": '1-[(acetylsulfanyl)peroxy]propan-1-one (PIN)' (:39499, under. Both tiers give the book
-    # name as the PIN: the strict namer builds the 'acylsulfanyl' prefix, (:32007).
+    # parent and the senior chain is the parent, SENIORITY OF ACYCLIC CHAINS "(b) has the greater number of
+    # skeletal atoms": '1-[(acetylsulfanyl)peroxy]propan-1-one (PIN)' (under). Both tiers give the book
+    # name as the PIN: the strict namer builds the 'acylsulfanyl' prefix,.
     smiles, name = "CCC(=O)OOSC(C)=O", "1-[(acetylsulfanyl)peroxy]propan-1-one"
     for tier in ("pin", "best-effort"):
         row = name_row(smiles, tier=tier)
@@ -294,7 +294,7 @@ def test_pseudoketone_is_named_on_the_longer_acyl_chain():
 ])
 def test_components_of_an_amide_are_joined_with_a_hyphen_before_a_locant(left, right, joined):
     # Multiple types of enclosing marks (the Blue Book): "the nesting order is as
-    # follows: {[({})]}", so a term that ends in any of ')', ']' and '}' takes the hyphen
+    # follows: {[({[( )]})]}", so a term that ends in any of ')', ']' and '}' takes the hyphen
     # before a following locant alike.
     from orthonym.decomposition.fragment_assembly import _join_components
     assert _join_components(left, right) == joined

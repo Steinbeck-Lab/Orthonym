@@ -32,5 +32,5 @@ class TestPrefixEmissionE2E:
         # (the Blue Book): when a group with priority for citation as the
         # principal characteristic group is present, -CN is the prefix 'cyano', which "must
         # also be used when the -CN group is located at the end of a chain"; example
-        # '3-cyanopropanoic acid (PIN)' (:34742).
+        # '3-cyanopropanoic acid (PIN)'.
         assert name == "3-cyanopropanoic acid", f"Expected '3-cyanopropanoic acid', got '{name}'"

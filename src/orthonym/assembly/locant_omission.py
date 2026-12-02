@@ -1,23 +1,23 @@
-""" -- omission of locants. The ONE place the licences are decided.
+"""-- omission of locants. The ONE place the licences are decided.
 
- Phase C tranche B. Pure module: RDKit mols in, booleans out. No I/O, no naming.
+Phase C tranche B. Pure module: RDKit mols in, booleans out. No I/O, no naming.
 
-⚠ **DENY BY DEFAULT.** ```` "Citation of locants"
-(``the Blue Book Blue Book``) is the rule:
+⚠ **DENY BY DEFAULT.** "Citation of locants"
+(the Blue Book) is the rule:
 
     "In preferred IUPAC names, if any locants are essential for defining the structure
      of the parent structure or of a unit of structure as defined by its appropriate
      enclosing marks, then all locants must be cited for the parent structure or that
      structural unit."
 
-```` (``:2871``) then grants narrow *licences*, and its own preamble says
+then grants narrow *licences*, and its own preamble says
 *"for absolute clarity in preferred IUPAC names it is necessary to be prescriptive
 about when omission of locants is permissible."* So:
 
 * **never** write a locant-stripping pass -- every omission is a positively-licensed
   structural predicate;
 * **fail toward retaining the locant** -- anything this module cannot positively
-  establish returns ``False`` (or ``True`` from:func:`scope_forces_locants`, which is
+  establish returns ``False`` (or ``True`` from :func:`scope_forces_locants`, which is
   the same direction);
 * a licence is evaluated **per enclosing-mark scope**. One essential locant anywhere in
   a scope restores *every* locant in that scope -- which is why
@@ -27,13 +27,13 @@ about when omission of locants is permissible."* So:
 ★ **THE SELF-VALIDATING BOUNDARY PAIR** -- the reason these predicates count
 HYDROGENS, never positions::
 
-    :7625 benzenehexol (PIN, (not benzenehexaol) -> OMITS
-    :54823 "Inositols, cyclohexane-1,2,3,4,5,6-hexols, are a specific
-              group of cyclitols." -> RETAINS
+    benzenehexol (PIN) (not benzenehexaol) -> OMITS
+    "Inositols, cyclohexane-1,2,3,4,5,6-hexols, are a specific
+              group of cyclitols."                                       -> RETAINS
 
 Same six OH, same ring size. A benzene ring carbon has ONE substitutable H, so six OH
-*completely* substitutes the ring and ```` fires. A cyclohexane ring carbon
-has TWO, so six OH is *partial* substitution and the ``:3009`` counter-clause restores
+*completely* substitutes the ring and fires. A cyclohexane ring carbon
+has TWO, so six OH is *partial* substitution and the counter-clause restores
 every locant. A predicate that counts positions gets this pair wrong.
 
 The class is **OPEN** (ring size, ring element and substituent identity are all
@@ -94,13 +94,13 @@ __all__ = [
     "retained_c2_unit_has_isotope_label",
 ]
 
-#: ``:3007`` -- "Except for hydrogen atoms attached to chalcogen atoms, such as in
-#: acids, alcohols,...". Group 16: O, S, Se, Te (Po is not a nomenclature case).
+#: -- "Except for hydrogen atoms attached to chalcogen atoms, such as in
+#: acids, alcohols, ...". Group 16: O, S, Se, Te (Po is not a nomenclature case).
 CHALCOGENS = frozenset({"O", "S", "Se", "Te"})
 
 
 def _is_aldehyde_formyl_carbon(atom) -> bool:
-    """``:3007`` -- "and to the carbon atoms of formyl groups (aldehydes)".
+    """:3007 -- "and to the carbon atoms of formyl groups (aldehydes)".
 
     Deliberately **NARROW** (derivation F1 finding 5 -- the earlier carve-out was too
     broad and swallowed acids/amides, whose C-H is a different case). All four must
@@ -124,14 +124,14 @@ def _is_aldehyde_formyl_carbon(atom) -> bool:
 
 
 def _hydron_on(atom) -> int:
-    """1 for the nitrogen the caller protonates inside a:func:`suffix_nitrogen_gains_hydron` scope
+    """1 for the nitrogen the caller protonates inside a :func:`suffix_nitrogen_gains_hydron` scope
     (the only acyclic nitrogen of the molecule, see ``rules.charged_router._hydron_scope``), else 0."""
     from .memo import suffix_nitrogen_hydron_var
     return int(bool(suffix_nitrogen_hydron_var.get()) and atom.GetSymbol() == "N" and not atom.IsInRing())
 
 
 def substitutable_h_count(mol, idx: int) -> int:
-    """How many hydrogens on atom ``idx`` are *substitutable* per ``:3007``.
+    """How many hydrogens on atom ``idx`` are *substitutable* per.
 
     Zero for a hydrogen on a chalcogen (acid/alcohol/thiol OH, SH, SeH, TeH) and zero
     for the H of an aldehyde formyl carbon; otherwise the atom's total H count.
@@ -156,7 +156,7 @@ def substitutable_h_count(mol, idx: int) -> int:
 
 
 def substitutable_positions(mol) -> FrozenSet[int]:
-    """``:3007``. Atom indices carrying at least one substitutable hydrogen."""
+    """:3007. Atom indices carrying at least one substitutable hydrogen."""
     if mol is None:
         return frozenset()
     return frozenset(
@@ -170,7 +170,7 @@ def l5_uniform_complete(
     decoration_of: Optional[Mapping[int, Optional[str]]],
     counts: Optional[Mapping[int, int]] = None,
 ) -> bool:
-    """```` (``:3007``) plus its counter-clause (``:3009``).
+    """() plus its counter-clause.
 
         "All locants are omitted in compounds or substituent groups in which all
          substitutable positions are completely substituted or modified, for example,
@@ -188,13 +188,13 @@ def l5_uniform_complete(
 
     ``counts`` is an optional per-atom decoration multiplicity, defaulting to 1. It
     exists because ``decoration_of`` maps one key per atom and cannot otherwise express
-    a doubly decorated position -- ``heptafluorobutanoic acid`` (``:3017``) puts two F
+    a doubly decorated position -- ``heptafluorobutanoic acid`` puts two F
     on each of two CH2 carbons. Omitting it means "one decoration per atom", so a
     position with two substitutable hydrogens is *partial* and the licence is denied:
-    that is exactly the ``cyclohexane-1,2,3,4,5,6-hexols`` boundary (``:54823``).
+    that is exactly the ``cyclohexane-1,2,3,4,5,6-hexols`` boundary.
 
     Decorations at NON-substitutable positions are permitted and still count toward the
-    "in the same way" test -- ``decahydronaphthalene`` (``:3013``) hydrogenates the two
+    "in the same way" test -- ``decahydronaphthalene`` hydrogenates the two
     bridgeheads, which carry no substitutable H of their own.
     """
     if mol is None or not decoration_of:
@@ -223,10 +223,10 @@ def l5_uniform_complete(
 
     for idx in positions:
         if idx not in decoration_of:
-            return False                       # partial ->:3009
+            return False                       # partial ->
         n_dec = 1 if counts is None else counts.get(idx, 1)
         if not isinstance(n_dec, int) or n_dec != substitutable_h_count(mol, idx):
-            return False                       # partial AT this position ->:3009
+            return False                       # partial AT this position ->
     return True
 
 
@@ -243,14 +243,14 @@ def _orbits(mol) -> Optional[list]:
 
 
 def l3_one_kind_of_substitutable_h(mol) -> bool:
-    """```` (``:2939``).
+    """().
 
         "The locant is omitted in monosubstituted symmetrical parent hydrides or parent
          compounds where there is only one kind of substitutable hydrogen."
 
     True iff every substitutable hydrogen of ``mol`` lies in ONE
     ``CanonicalRankAtoms(breakTies=False)`` orbit -- benzene, cyclohexane, urea
-    (``:2943`` ``methylurea``), pyrazine (``:2949`` ``pyrazinecarboxylic acid``).
+    ( ``methylurea``), pyrazine ( ``pyrazinecarboxylic acid``).
 
     This speaks only about the parent. The caller must separately establish that the
     substitution really is *mono* and that nothing else in the scope forces locants
@@ -286,7 +286,7 @@ def _l4_components(mol, parent_set: FrozenSet[int]
 
     A "decoration" is one connected component of the atoms OUTSIDE ``parent_set``
     -- which is what makes this predicate cover *"suffixes and/or prefixes"* alike
-    (``:2953``) without being told which is which: a ``-one`` oxygen and a
+    without being told which is which: a ``-one`` oxygen and a
     ``methyl`` carbon are both simply atoms outside the parent.
 
     ``anchor`` is the component atom bonded to the parent, ``position`` the parent
@@ -296,7 +296,7 @@ def _l4_components(mol, parent_set: FrozenSet[int]
 
     Returns None -- deny -- unless EVERY component attaches by exactly one bond to
     exactly one parent atom. A component joined twice is a bridge or a fused ring,
-    for which "moving it to another position" is not the operation ``:2953``
+    for which "moving it to another position" is not the operation
     describes, and the single-vertex relocation below would not be faithful to it.
     """
     n = mol.GetNumAtoms()
@@ -389,7 +389,7 @@ def l4_no_isomer_by_relocation(
     is_ring_assembly: bool = False,
     has_skeletal_replacement: bool = False,
 ) -> bool:
-    """§**** (``:2953``) -- the ISOMER-COUNT licence.
+    """ -- the ISOMER-COUNT licence.
 
         "Locants are omitted when no isomer can be generated by moving suffixes
          and/or prefixes (if any) from their position to another or by
@@ -406,65 +406,65 @@ def l4_no_isomer_by_relocation(
     every way the positions' hydrogen counts allow, and compare the resulting
     constitutions. One distinct constitution => no isomer can be generated => omit.
 
-    ⚠⚠ **``substitutable_positions`` IS DELIBERATELY NOT REUSED HERE**, and that
+    ⚠⚠ **``substitutable_positions()`` IS DELIBERATELY NOT REUSED HERE**, and that
     is the single most important line of this function. That helper implements
-    ``:3007``'s carve-out (*"Except for hydrogen atoms attached to chalcogen atoms,
+    's carve-out (*"Except for hydrogen atoms attached to chalcogen atoms,
     such as in acids, alcohols, and to the carbon atoms of formyl groups"*), which
-    is a sentence of **** and has no counterpart in -- this
+    is a sentence of and has no counterpart in -- this
     rule counts ISOMERS, and says nothing whatever about which hydrogens are
     "substitutable". Routing through it would make the whole polysulfane family
     deny by construction: trisulfane is ``HS-S-SH``, so EVERY hydrogen it has is on
     a chalcogen, ``substitutable_positions`` is **empty**, and
-    ``l3_one_kind_of_substitutable_h`` /:func:`l5_uniform_complete` /
+    ``l3_one_kind_of_substitutable_h`` / :func:`l5_uniform_complete` /
     :func:`l6_all_substitutable_h_share_one_locant` therefore all deny -- yet
-    ``:39335`` prints ``CH3-S-S-SH methyltrisulfane (PIN)`` under §****
+    prints ``CH3-S-S-SH methyltrisulfane (PIN)`` under
     *"Compounds with three or more contiguous identical chalcogen atoms are treated
     as parent hydrides in substitutive nomenclature"*. Positions here are those
     bearing a hydrogen in the ORDINARY sense, and the reason no isomer exists for
     methyltrisulfane is a hydrogen COUNT, not a carve-out: the middle sulfur bears
     **zero** hydrogens, so S1/S3 are the only placements and they are one orbit.
-    (⚠ And the ``:3007`` carve-out must NOT be loosened to make this work: it is
-    load-bearing for, where propanedioic acid's two acid O-H must not
-    count or ``chloropropanedioic acid`` (``:2951``) loses its licence.)
+    (⚠ And the carve-out must NOT be loosened to make this work: it is
+    load-bearing for where propanedioic acid's two acid O-H must not
+    count or ``chloropropanedioic acid`` loses its licence.)
 
     Derived against **every** example printed in the rule's own block, positives
     and negatives, which is what fixes the two design points a simpler reading
     misses:
 
-    ========================================== ====================================
-    ``:39335`` ``methyltrisulfane`` S2 has no H => S1/S3 only, one orbit
-    ``:39339`` ``dimethyltrisulfane`` both placements forced, one result
-    ``:39341`` ``methyl(phenyl)triselane`` ★ HETEROGENEOUS: interchange gives
+    ==========================================  ====================================
+    ``methyltrisulfane`` S2 has no H => S1/S3 only, one orbit
+    ``dimethyltrisulfane`` both placements forced, one result
+    ``methyl(phenyl)triselane`` ★ HETEROGENEOUS: interchange gives
                                                 the same molecule
-    ``:2979`` ``not 1-bromo-2-methyldisulfane`` heterogeneous disulfane, likewise
-    ``:2959`` ``ethylidenehydrazinyl`` ethylidene needs 2 H => only N2 can
+    ``not 1-bromo-2-methyldisulfane`` heterogeneous disulfane, likewise
+    ``ethylidenehydrazinyl`` ethylidene needs 2 H => only N2 can
                                                 host it: ONE placement
-    ``:2983`` ``oxoethenyl`` same, oxo needs 2 H
-    ``:2975`` ``chloro(silylidene)hydrazine`` 2+1 > N's 2 H, so no co-location;
+    ``oxoethenyl`` same, oxo needs 2 H
+    ``chloro(silylidene)hydrazine`` 2+1 > N's 2 H, so no co-location;
                                                 the two swaps agree
-    ``:2995`` ``1-ethylidene-2-propylidene- ★ interchange DOES give an isomer
-               disilan-1-yl`` (locants needed) -- a single-orbit test would have
+    ``1-ethylidene-2-propylidene- ★ interchange DOES give an isomer
+               disilan-1-yl`` (locants needed)   -- a single-orbit test would have
                                                 wrongly omitted here
-    ``:2999`` ``1-chloro-2-ethylidenedisilane`` ★ the BB's reason is *"moving the
-               (locants needed) Cl atom to the other Si atom"*, and
+    ``1-chloro-2-ethylidenedisilane`` ★ the BB's reason is *"moving the
+               (locants needed)                  Cl atom to the other Si atom"*, and
                                                 Si has 3 H, so CO-LOCATION on one
                                                 position is a legal placement and
                                                 must be enumerated
-    ``:3003`` ``2-chloroethen-1-yl`` C1 and C2 both have H and differ
-    ========================================== ====================================
+    ``2-chloroethen-1-yl`` C1 and C2 both have H and differ
+    ==========================================  ====================================
 
     So single-orbit equivalence is NOT the test on either flank: it is too weak for
-    a heterogeneous multiset (``:2995``) and too narrow to notice co-location
-    (``:2999``).
+    a heterogeneous multiset and too narrow to notice co-location
+    .
 
-    ⚠ The four spellings of ``:3005`` -- *"As an exception the locant is not omitted
+    ⚠ The four spellings of -- *"As an exception the locant is not omitted
     from propan-2-one, butan-2-one, prop-2-enoic acid and prop-2-ynoic acid although
     unambiguous without a locant"* -- are exceptions to THIS licence (that sentence
     closes 's block). They are NOT enumerated here, deliberately: the set
-    is demonstrably OPEN -- ``prop-2-enamide (PIN)`` (``:32724``),
-    ``...prop-2-enenitrile (PIN)`` (``:46790``) and ``prop-2-enoyl (preferred
-    prefix)`` (``:30570``) are all equally unambiguous without a locant and all
-    printed with one. (``prop-2-enal``'s locanted spelling appears at ``:35068``
+    is demonstrably OPEN -- ``prop-2-enamide (PIN)``,
+    ``...prop-2-enenitrile (PIN)`` and ``prop-2-enoyl (preferred
+    prefix)`` are all equally unambiguous without a locant and all
+    printed with one. (``prop-2-enal``'s locanted spelling appears at
     only inside a ``[not 2-butylprop-2-enal...]`` clause that rejects the name on a
     different ground -- parent selection -- so it evidences the SPELLING, not a PIN
     endorsement; the three above carry the tag themselves.) A four-row table would
@@ -474,14 +474,14 @@ def l4_no_isomer_by_relocation(
 
     **Deny-by-default**, per this module's docstring. It declines on all THREE of
     the things ``ARCH-a-licence-can-be-evaluated-on-the-wrong-molecule.md`` requires
-    of a licence::func:`locants_are_forced` and
+    of a licence: :func:`locants_are_forced` and
     :func:`scope_has_isotopic_modification` here, and the fragment-boundary
     observation at its call site (kept in ``handlers/_handler_shared.py`` so this
     module stays a pure leaf). It also denies on any defined stereochemistry, since
     relocating a bond cannot be shown to preserve a descriptor.
     """
     # ARCH-a, the two AMBIENT declarations. This licence empties its scope of ALL
-    # locants, which is precisely what (``:44180``) forbids while an
+    # locants, which is precisely what forbids while an
     # isotopic modification is being spliced in -- and the isotope path names an
     # isotope-STRIPPED skeleton, so no structural test here can see the label.
     if locants_are_forced():
@@ -556,7 +556,7 @@ def l4_no_isomer_by_relocation(
 
 def _scope_of_chain(mol, chain):
     """``(copy, chain)``: ``mol`` cut to the connected component that holds ``chain``, every stereo
-    mark removed reads a unit of structure, so a stereocentre or a double bond elsewhere in
+    mark removed (reads a unit of structure, so a stereocentre or a double bond elsewhere in
     the molecule must not change the spelling of this one). ``None`` when the chain's own bond has
     geometry (its descriptor cites a locant)."""
     chain = [int(i) for i in chain]
@@ -579,7 +579,7 @@ def _scope_of_chain(mol, chain):
 
 
 def two_carbon_chain_locants_omitted(mol, chain) -> bool:
-    """ (``:2953``) for an acyclic chain of TWO carbon atoms that holds one multiple
+    """() for an acyclic chain of TWO carbon atoms that holds one multiple
     bond, cited with every decoration it carries -- prefixes, and for a substituent group the
     free valence -- and no suffix:
 
@@ -587,13 +587,13 @@ def two_carbon_chain_locants_omitted(mol, chain) -> bool:
          prefixes (if any) from their position to another or by interchanging them between
          two different positions."
 
-    True => every locant of this chain is omitted: ``oxoethenyl (preferred prefix)`` (``:2983``,
-    the oxo group can only be on C2), ``chlorodiazenyl (preferred prefix)`` (``:2987``),
+    True => every locant of this chain is omitted: ``oxoethenyl (preferred prefix)`` (
+    the oxo group can only be on C2), ``chlorodiazenyl (preferred prefix)``,
     ``chloroethynyl``, ``dichloroethyne`` (the two H of ethyne are both replaced), ``hydroxyethyne``.
-    False => ``2-chloroethen-1-yl (preferred prefix)`` (``:3003``): ``1-chloroethen-1-yl`` is an
-    isomer, so (``:2869``) cites them.
+    False => ``2-chloroethen-1-yl (preferred prefix)``: ``1-chloroethen-1-yl`` is an
+    isomer, so cites them.
 
-    The decision is:func:`l4_no_isomer_by_relocation` run on the connected component that holds the
+    The decision is :func:`l4_no_isomer_by_relocation` run on the connected component that holds the
     chain, with the rest of a substituent's molecule as one more decoration at the attachment atom.
     Deny-by-default: anything it cannot establish (a geometry on the chain's own bond, an isotope, a
     ring through the chain, a decoration joined twice) keeps every locant.
@@ -620,14 +620,14 @@ def two_carbon_chain_locants_omitted(mol, chain) -> bool:
 def l6_all_substitutable_h_share_one_locant(
     mol, atom_to_locant: Optional[Mapping[int, object]]
 ) -> bool:
-    """```` (``:3031``).
+    """().
 
         "All locants are omitted for parent compounds when all substitutable hydrogen
          atoms have the same locant."
 
-    Example ``:3037`` ``difluoroacetic acid (PIN) (not 2,2-difluoroacetic acid)`` --
+    Example ``difluoroacetic acid (PIN) (not 2,2-difluoroacetic acid)`` --
     acetic acid's only substitutable hydrogens are the three on C-2, because the acid
-    OH is a chalcogen H excluded by ``:3007``.
+    OH is a chalcogen H excluded by.
 
     Fail-closed: a substitutable atom missing from ``atom_to_locant`` denies, because
     its locant cannot be shown to coincide.
@@ -654,9 +654,9 @@ def parent_compound_group_atoms(mol, chain_atoms: Iterable[int], group_atoms: It
     substituent of the group's nitrogen (the 'N-methyl' of ``[CX3](=O)[NX3]([#6])[#6]``), no atom of the parent
     compound, so it is left out and the nitrogen holds the hydrogen it replaced.
 
-     (the Blue Book) "All locants are omitted for parent compounds when all substitutable hydrogen atoms
+    (the Blue Book) "All locants are omitted for parent compounds when all substitutable hydrogen atoms
     have the same locant" reads the UNSUBSTITUTED parent compound, and 'acetamide' keeps '2-' because its N-H are
-    substitutable too ('N-carbamoyl-2-phenylacetamide (PIN)',:33364). Kept among the group atoms, the N-substituent
+    substitutable too ('N-carbamoyl-2-phenylacetamide (PIN)'). Kept among the group atoms, the N-substituent
     carbons of a secondary or tertiary amide made its nitrogen hold no hydrogen, the licence hold for the chain
     carbon alone, and the prefixes lose their locants ('[N-(2,3-dihydroxypropyl)](N-methyl)(phenyl)acetamide' for
     N-(2,3-dihydroxypropyl)-N-methyl-2-phenylacetamide). A group whose atoms are all the group's own (an acid,
@@ -674,23 +674,23 @@ def parent_compound_group_atoms(mol, chain_atoms: Iterable[int], group_atoms: It
 def l6_chain_parent_one_substitutable_atom(
     mol, chain_atoms: Iterable[int], group_atoms: Iterable[int] = ()
 ) -> bool:
-    """```` (``:3031``) for an ACYCLIC parent compound named by a producer
+    """() for an ACYCLIC parent compound named by a producer
     from its chain and the atoms of the characteristic groups its name expresses
     (the acid / acyl halide / thioacid / peroxoic acid group, the anhydride or ester
     oxygen): "All locants are omitted for parent compounds when all substitutable
-    hydrogen atoms have the same locant." -- 'cyanoacetyl chloride (PIN)' (:5112),
-    'amino(oxo)ethaneperoxoic acid (PIN)' (:30182), '*S*-methyl (ethylsulfanyl)
-    (sulfanylidene)ethanethioate (PIN)' (:32019); 'acetamide' keeps '2-' because its
-    N-H are substitutable too ('*N*-carbamoyl-2-phenylacetamide (PIN)',:33364).
+    hydrogen atoms have the same locant." -- 'cyanoacetyl chloride (PIN)',
+    'amino(oxo)ethaneperoxoic acid (PIN)', '*S*-methyl (ethylsulfanyl)
+    (sulfanylidene)ethanethioate (PIN)'; 'acetamide' keeps '2-' because its
+    N-H are substitutable too ('*N*-carbamoyl-2-phenylacetamide (PIN)').
 
     The UNSUBSTITUTED parent compound is rebuilt on the graph: an atom of the chain,
     a group atom bonded to the chain, or a non-carbon group atom joined to it through
     the group (the sulfonamide nitrogen), has as many substitutable hydrogens as it
     carries now plus the bonds it has to atoms outside the chain and the groups (its
     substituents); hydrogens on chalcogens and on an aldehyde formyl carbon are not
-    substitutable (``:3007``). True only when exactly one atom has any.
+    substitutable. True only when exactly one atom has any.
 
-    Deny-by-default, ``:2869``): False under:func:`locants_are_forced`, in
+    Deny-by-default: False under :func:`locants_are_forced`, in
     an isotopically modified scope, with an isotope or a stereodescriptor on the
     chain, for a ring atom on the chain, or on any error.
     """
@@ -772,7 +772,7 @@ def suffix_nitrogen_gains_hydron():
     makes by a hydron on the suffix nitrogen: the licence below reads that nitrogen as holding one
     hydrogen more. (the Blue Book): the hydrogen is a position a group of the carbon
     could move to, so '1-methoxy-N,N-dimethylmethanaminium' cites the locant where the neutral
-    'methoxy-N,N-dimethylmethanamine' (:36580 'cyano-N,N-dimethylmethanamine N-oxide (PIN)') omits it."""
+    'methoxy-N,N-dimethylmethanamine' ('cyano-N,N-dimethylmethanamine N-oxide (PIN)') omits it."""
     from .memo import suffix_nitrogen_hydron_var
     token = suffix_nitrogen_hydron_var.set(True)
     try:
@@ -787,7 +787,7 @@ def _movable_to_parent_carbon(mol, n_idx: int, sub_idx: int) -> bool:
     carbon would lengthen the chain -- methyl on C1 of methanamine makes ethanamine --
     so it changes the parent and generates no isomer of it: 'cyano-N,N-dimethyl-
     methanamine N-oxide (PIN)' (the Blue Book) cites no C locant. A ring atom or
-    a heteroatom can ('N,1-bis(4-chlorophenyl)methanimine (PIN)',:26524). A charged
+    a heteroatom can ('N,1-bis(4-chlorophenyl)methanimine (PIN)'). A charged
     atom (an N-oxide oxygen) is not a substituent prefix: False."""
     atom = mol.GetAtomWithIdx(sub_idx)
     if atom.GetFormalCharge() != 0 or atom.GetAtomicNum() == 1:
@@ -826,29 +826,29 @@ def _group_atoms_reached_from(mol, start_atoms, groups) -> set:
 def mononuclear_parent_locant_required(features) -> bool:
     """True when a substituent on a ONE-ATOM chain parent must cite its locant '1'.
 
-     (a) (the Blue Book) omits the locant '1' "in substituted
+    (the Blue Book) omits the locant '1' "in substituted
     mononuclear parent hydrides" ('chloromethane (PIN)') -- parent hydrides only;
     a parent with a suffix ('methanamine', a functionalized parent hydride,
-     :4770) is decided by (:2957): "Locants are omitted when
+    ) is decided by: "Locants are omitted when
     no isomer can be generated by moving suffixes and/or prefixes (if any) from
     their position to another or by interchanging them between two different
-    positions"; (:7304) "Locants are required for related compounds
+    positions"; "Locants are required for related compounds
     where additional substitutable positions are available, for example acetamide".
     The positions of the parent compound are the carbon and the suffix nitrogen(s) --
     those on the carbon and those the principal group joins to it, as the nitrogen of
     '-sulfonamide' on its sulfur (user ruling D3, 2026-10-02: '1-chloromethane-
-    sulfonamide';:32991, "Method (1) generates preferred IUPAC names"
-    :32998, prints '(1) (1-cyclohexylmethanesulfonamido)acetic acid':33024):
+    sulfonamide'; "Method (1) generates preferred IUPAC names"
+    , prints '(1) (1-cyclohexylmethanesulfonamido)acetic acid'):
 
     * a C-prefix could move to a suffix N that holds a hydrogen --
-      '1-hydrazinylmethanamine (PIN)' (:38535);
+      '1-hydrazinylmethanamine (PIN)';
     * an N-prefix could move to the carbon when the carbon holds a hydrogen and the
       prefix keeps the parent (``_movable_to_parent_carbon``) --
-      '(1E)-1-[...]-N-[...]methanimine (PIN)' (:50452), 'N,1-bis(4-chlorophenyl)-
-      methanimine (PIN)' (:26524); an acyclic-carbon N-substituent would change the
-      parent, so 'cyano-N,N-dimethylmethanamine N-oxide (PIN)' (:36580) omits;
-    * with every position substituted nothing can move, and (:3007)
-      omits ('(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)',:47666).
+      '(1E)-1-[...]-N-[...]methanimine (PIN)', 'N,1-bis(4-chlorophenyl)-
+      methanimine (PIN)'; an acyclic-carbon N-substituent would change the
+      parent, so 'cyano-N,N-dimethylmethanamine N-oxide (PIN)' omits;
+    * with every position substituted nothing can move, and
+      omits ('(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)').
 
     Hydrogens on a chalcogen are not substitutable, so 'chloromethanol'
     keeps its omission. Hydrogens are read with their graph neighbours, so an explicit
@@ -910,12 +910,12 @@ def mononuclear_parent_locant_required(features) -> bool:
 
 
 def l6_ring_parent_one_substitutable_atom(mol, ring_atoms: Iterable[int]) -> bool:
-    """```` (``:3031``) for a RING parent hydride named with its substituent
+    """() for a RING parent hydride named with its substituent
     prefixes only (no suffix): the unsubstituted ring's substitutable hydrogens all sit
     on one ring atom -- 'chlorotrioxetane (PIN) (not 4-chloro-1,2,3-trioxetane)'
-    (``:3187``), 'dichlorotrioxetane (PIN)' (``:3029``). A ring atom's substitutable
+    , 'dichlorotrioxetane (PIN)'. A ring atom's substitutable
     hydrogens are its hydrogens plus its bonds to atoms outside the ring; hydrogens on
-    chalcogens are not substitutable (``:3007``). Deny-by-default: forced locants, an
+    chalcogens are not substitutable. Deny-by-default: forced locants, an
     isotopic scope, an isotope or a stereo mark on the ring, a charge, or any error."""
     try:
         if mol is None or locants_are_forced() or scope_has_isotopic_modification():
@@ -945,7 +945,7 @@ def _has_letter_locant(locants: Iterable) -> bool:
     ``N,N'-dimethylurea`` and ``N-methylthiourea`` keep their italic-``N`` locants,
     and a primed locant belongs to a ring assembly or multiplicative name, both of
     which always cite. (The MONOsubstituted urea ``methylurea`` omits its locant, but
-    by the separate composer-level rule (``:2943``) that never lets a
+    by the separate composer-level rule that never lets a
     letter locant reach this scope, not by this predicate.)
     """
     for loc in locants:
@@ -967,17 +967,17 @@ def _has_letter_locant(locants: Iterable) -> bool:
 # them. The isotope path is the measured case: ``rules/isotopes.py`` strips every label,
 # names the isotope-FREE skeleton, then splices the descriptor into the finished string.
 # The licences run deep inside that skeleton naming and receive a molecule with
-# ``GetIsotope == 0`` everywhere, so every ``has_isotope`` argument they compute is
+# ``GetIsotope() == 0`` everywhere, so every ``has_isotope`` argument they compute is
 # structurally False. Measured with a trace validated on 2 known positives + 1 negative:
 # ``scope_forces_locants`` IS reached for a labelled benzene and receives
 # ``has_isotope=False``.
 #
 # So we shipped ``hexamethyl(13C1)benzene`` and ``(2-13C1)cyclohexanol`` against
-# **** (``:44180``): *"In preferred IUPAC names, locants are omitted if no
+#: *"In preferred IUPAC names, locants are omitted if no
 # locants are necessary in unmodified names. However, if isotopic modification requires a
 # locant to specify its position, then all locants must be specified and none are
 # omitted."* -- whose own example prints the elided form as the rejected one:
-# ``(2-13C)ethan-1-ol [not (2-13C)ethanol]`` (``:44186``).
+# ``(2-13C)ethan-1-ol [not (2-13C)ethanol]``.
 #
 # Patching each guard cannot work: by the time a licence runs, the isotope is gone. The
 # fact has to be carried DOWN from where it is known. A ContextVar is the mechanism --
@@ -988,7 +988,7 @@ def _has_letter_locant(locants: Iterable) -> bool:
 # ⚠ IT IS DELIBERATELY CONDITIONAL, NOT A BLANKET "isotope => cite". fires
 # only when the modification *requires a locant to specify its position*. When every
 # candidate position is equivalent, no locant is needed and the parent keeps its licensed
-# omission -- **** (``:44202``) prints ``(2H6)benzene (PIN)``, and
+# omission -- prints ``(2H6)benzene (PIN)``, and
 # ``(13C1)benzenehexol`` is correct today for exactly that reason (all six ring positions
 # are one orbit, so there is only one isotopomer). ``rules/isotopes.py`` therefore enters
 # this scope only after its own descriptor enumeration has *established* that a locant is
@@ -1000,9 +1000,9 @@ _FORCED_LOCANT_REASON: "contextvars.ContextVar[Optional[str]]" = contextvars.Con
 
 @contextlib.contextmanager
 def forced_locant_scope(reason: str):
-    """Declare that this naming scope contains an essential locant (````).
+    """Declare that this naming scope contains an essential locant.
 
-    Every licence must consult:func:`locants_are_forced` and decline while
+    Every licence must consult :func:`locants_are_forced` and decline while
     this is active. ``reason`` is free text for debugging (e.g. ``"isotope"``); it is
     never parsed.
     """
@@ -1014,7 +1014,7 @@ def forced_locant_scope(reason: str):
 
 
 def locants_are_forced() -> bool:
-    """True when an enclosing:func:`forced_locant_scope` is active.
+    """True when an enclosing :func:`forced_locant_scope` is active.
 
     A licence that does not consult this will silently elide a locant the Blue Book
     requires, and neither (``namer.py`` states verbatim that it *"ignores
@@ -1029,7 +1029,7 @@ def forced_locant_reason() -> "Optional[str]":
 
 
 # --------------------------------------------------------------------------------- #
-# "THIS NAMING SCOPE IS ISOTOPICALLY MODIFIED" -- weaker than forced_locant_scope #
+# "THIS NAMING SCOPE IS ISOTOPICALLY MODIFIED" -- weaker than forced_locant_scope     #
 # --------------------------------------------------------------------------------- #
 # ⚠ MEASURED 2026-07-29 (Phase C Task 5a). ``forced_locant_scope`` above is NOT
 # sufficient for every licence, because ``rules/isotopes.py`` enters it *conditionally*
@@ -1037,17 +1037,17 @@ def forced_locant_reason() -> "Optional[str]":
 # (``loc_rank >= 1``). A validated trace at the two live substituent sites recorded, for
 # ``FC(F)(F)[13C](F)(F)C1CCCCC1``:
 #
-# locants_are_forced == False and every GetIsotope in the scope == 0
+#     locants_are_forced() == False   and   every GetIsotope() in the scope == 0
 #
 # i.e. BOTH signals a licence could consult are negative, yet the finished name really
-# does carry ``(13C1)``. Wiring on ``locants_are_forced`` alone therefore
+# does carry ``(13C1)``. Wiring on ``locants_are_forced()`` alone therefore
 # turned ``(1,1,2,2,2-pentafluoro(13C1)ethyl)cyclohexane`` into
 # ``(pentafluoro(13C1)ethyl)cyclohexane`` -- stripping the only locants left in a scope
-# that carries an isotopic modification, which is what **** (``:44180``)
+# that carries an isotopic modification, which is what
 # forbids: *"if isotopic modification requires a locant to specify its position, then
 # all locants must be specified and none are omitted."* The ethyl group's two carbons
 # are NOT equivalent, so the position does have to be stated, and the Blue Book's own
-# locant-free precedent ``(2H6)benzene (PIN)`` (``:44202``) is licensed precisely
+# locant-free precedent ``(2H6)benzene (PIN)`` is licensed precisely
 # because all six positions ARE equivalent.
 #
 # Nothing could catch this: "ignores isotopes" (``namer.py`` verbatim), the
@@ -1060,7 +1060,7 @@ def forced_locant_reason() -> "Optional[str]":
 # folded into ``forced_locant_scope``, because that would also gag the licences whose
 # locant-free form is CORRECT under -- ``(13C1)benzenehexol`` and
 # ``(2H6)benzene`` -- which is why ``rules/benzene.py`` still consults only
-# ``locants_are_forced``.
+# ``locants_are_forced()``.
 _ISOTOPIC_NAMING_SCOPE: "contextvars.ContextVar[Optional[str]]" = contextvars.ContextVar(
     "orthonym_isotopic_naming_scope", default=None
 )
@@ -1095,7 +1095,7 @@ ISOTOPIC_STEREO_LOCANTS = "isotope+stereo-locants"
 def scope_cites_stereo_locants() -> bool:
     """True inside the isotopic scope the decorator re-runs a skeleton under (``ISOTOPIC_STEREO_LOCANTS``).
 
-     Locants, Omission of locants (see also, (the Blue Book):
+    Locants, Omission of locants (see also), (the Blue Book):
     "if isotopic modification requires a locant to specify its position, then all locants must be
     specified and none are omitted". A bare '(E)' of the one stereogenic bond of a chain prefix is read by
     OPSIN onto another double bond of the chain once the labels make that bond stereogenic ('(1,2-2H2)' on
@@ -1119,7 +1119,7 @@ ISOTOPIC_STEREO_HYDRO_LOCANTS = "isotope+stereo-locants+hydro-locants"
 def scope_cites_hydro_locants() -> bool:
     """True inside the isotopic scope the decorator re-runs a skeleton under (``ISOTOPIC_HYDRO_LOCANTS``).
 
-     Locants, Omission of locants, (the Blue Book): "if isotopic modification
+    Locants, Omission of locants, (the Blue Book): "if isotopic modification
     requires a locant to specify its position, then all locants must be specified and none are omitted". A label on
     a ring atom that the hydro prefix of a fully saturated ring system saturates needs the locant of that atom, so
     the hydro prefix of the skeleton cites its locants ('1,2,3,4,4a,5,6,7,8,8a-decahydro(5,5-2H2)naphthalene'),
@@ -1130,32 +1130,32 @@ def scope_cites_hydro_locants() -> bool:
 
 
 def scope_has_isotopic_modification() -> bool:
-    """True when an enclosing:func:`isotopic_naming_scope` is active.
+    """True when an enclosing :func:`isotopic_naming_scope` is active.
 
     A licence that would leave a scope with ZERO locants must decline on this
-    , ``:44180``). A licence whose locant-free form stays correct under
-     (all candidate positions in one orbit) must NOT -- see the comment
-    above for why this is separate from:func:`locants_are_forced`.
+    . A licence whose locant-free form stays correct under
+    (all candidate positions in one orbit) must NOT -- see the comment
+    above for why this is separate from :func:`locants_are_forced`.
     """
     return _ISOTOPIC_NAMING_SCOPE.get() is not None
 
 
 # --------------------------------------------------------------------------------- #
-# "THE PARENT HYDRIDE ITSELF CARRIES A POSITIONAL ISOTOPE" -- stronger than #
-# forced_locant_scope, for the licences that restore a PARENT's OWN omitted locant #
+# "THE PARENT HYDRIDE ITSELF CARRIES A POSITIONAL ISOTOPE" -- stronger than          #
+# forced_locant_scope, for the licences that restore a PARENT's OWN omitted locant   #
 # --------------------------------------------------------------------------------- #
-# ⚠ MEASURED 2026-09-22 (v52 a phase Task 4).:func:`locants_are_forced` above is
+# ⚠ MEASURED 2026-09-22 (v52 a phase Task 4). :func:`locants_are_forced` above is
 # TRUE whenever ANY locant in the whole naming is forced -- including a locant that a
 # label buried in a SUBSTITUENT needs (``(1,1,2,2,2-pentafluoro(1-13C)ethyl)benzene``:
 # the ¹³C sits on the ethyl's C1, so ``forced_locant_scope`` is entered, yet the
 # benzene ring is symmetric and its monosubstituted-prefix locant must stay omitted).
 # The licences that only ever restore a SUFFIX/ambient locant already in the parent's
 # own scope (L3, L4, ``handlers/_handler_shared.py:440``, ``should_omit_locant_one``
-# Rule 3b) may consult the weaker:func:`locants_are_forced`. But a licence that
+# Rule 3b) may consult the weaker :func:`locants_are_forced`. But a licence that
 # restores the PARENT's OWN substituent-position locant -- ``should_omit_locant_one``
 # Rule 4 (monosubstituted carbocyclic ring) and the ylidene-hydrazine handler -- must
 # fire ONLY when the isomerism is real, i.e. when the PARENT SKELETON ITSELF carries
-# the positional label, ``:44202`` "Locants are not omitted when there is a
+# the positional label ("Locants are not omitted when there is a
 # possibility of isomers"): ``1-(79Br)bromo(2-13C)benzene`` (ring carbon labelled) but
 # NOT ``(pentafluoro(1-13C)ethyl)benzene`` (substituent carbon labelled). This flag is
 # entered by ``rules/isotopes.py`` alongside ``forced_locant_scope``, but ONLY when a
@@ -1180,16 +1180,16 @@ def isotope_parent_positional_scope(reason: str = "isotope"):
 
 
 def parent_scope_has_positional_isotope() -> bool:
-    """True when an enclosing:func:`isotope_parent_positional_scope` is active."""
+    """True when an enclosing :func:`isotope_parent_positional_scope` is active."""
     return _ISOTOPE_PARENT_POSITIONAL.get() is not None
 
 
 @contextlib.contextmanager
 def parent_positional_scope(reason: str):
     """Declare that a suffix of the PARENT hydride being named cites a locant (an ionic centre,
-    ````, ``:2869``): every licence of ```` is off, the licences that restore
+    ): every licence of is off, the licences that restore
     the parent's own substituent-position locant included. Without a feature at a cited
-    position the parent has one kind of position and ```` (``:2939``) omits the
+    position the parent has one kind of position and omits the
     locant ('methylcyclohexane'); with it ('1-methylcyclohexan-1-ide') the positions differ."""
     with forced_locant_scope(reason), isotope_parent_positional_scope(reason):
         yield
@@ -1207,7 +1207,7 @@ _ISOTOPE_LABELLED_ORIGINAL: "contextvars.ContextVar[Optional[Chem.Mol]]" = (
 @contextlib.contextmanager
 def isotope_labelled_original_scope(original):
     """Declare the labelled molecule whose isotope-stripped skeleton is being named
-    (entered by ``rules/isotopes.py`` with:func:`isotope_parent_positional_scope`)."""
+    (entered by ``rules/isotopes.py`` with :func:`isotope_parent_positional_scope`)."""
     token = _ISOTOPE_LABELLED_ORIGINAL.set(original)
     try:
         yield
@@ -1254,7 +1254,7 @@ def isotope_label_on_atoms(mol, atoms, original=None, any_drawing: bool = False)
     substructure match (every match, so a symmetric parent is read the same either
     way). False when no labelled molecule is declared or ``mol`` does not map.
     ``original`` is the labelled molecule to read when the caller has it (the
-    ambient one is the forced re-render's,:func:`isotope_labelled_original_scope`).
+    ambient one is the forced re-render's, :func:`isotope_labelled_original_scope`).
     With ``any_drawing`` a ``mol`` that does not map as drawn (a producer that hands on a Kekule form of an
     aromatic ring) is mapped again on the graphs of both without bond orders."""
     original = original if original is not None else _ISOTOPE_LABELLED_ORIGINAL.get()
@@ -1277,13 +1277,13 @@ def isotope_label_on_atoms(mol, atoms, original=None, any_drawing: bool = False)
 
 
 # --------------------------------------------------------------------------------- #
-# "THE RETAINED TWO-CARBON PARENT ITSELF CARRIES AN ISOTOPE LABEL" #
+# "THE RETAINED TWO-CARBON PARENT ITSELF CARRIES AN ISOTOPE LABEL"                    #
 # --------------------------------------------------------------------------------- #
 # (the Blue Book) omits the substituent locants of the retained two-carbon
-# parents ('difluoroacetic acid (PIN) (not 2,2-difluoroacetic acid)',:3037): their one kind of
-# substitutable hydrogen is the one of C-2. (:44180) withdraws every omission once the
+# parents ('difluoroacetic acid (PIN) (not 2,2-difluoroacetic acid)'): their one kind of
+# substitutable hydrogen is the one of C-2. withdraws every omission once the
 # isotopic modification needs a locant -- "all locants must be specified and none are omitted"
-# -- and (:44208) scopes that to "the parent structure or... a unit of structure as
+# -- and scopes that to "the parent structure or ... a unit of structure as
 # defined by its appropriate enclosing marks": the locants of the parent are cited when the label
 # sits on the parent ('2-hydroxy(2,2-2H2)acetic acid'), not when it sits in a substituent unit
 # that has its own marks ('[3,4-dihydro(7-2H)-2H-1-benzopyran-2-yl]acetic acid'). Like the scope
@@ -1299,7 +1299,7 @@ _ISOTOPE_RETAINED_C2_LABEL: "contextvars.ContextVar[Optional[str]]" = (
 def isotope_retained_c2_unit_scope(reason: str = "isotope"):
     """Declare that an isotope label sits on a two-carbon unit that a retained parent names
     ('acetic acid', 'acetonitrile', 'acetaldehyde', 'acetate'), so its omitted substituent locants
-    are restored,. Entered by ``rules/isotopes.py`` with
+    are restored. Entered by ``rules/isotopes.py`` with
     :func:`forced_locant_scope`."""
     token = _ISOTOPE_RETAINED_C2_LABEL.set(reason)
     try:
@@ -1309,7 +1309,7 @@ def isotope_retained_c2_unit_scope(reason: str = "isotope"):
 
 
 def retained_c2_unit_has_isotope_label() -> bool:
-    """True when an enclosing:func:`isotope_retained_c2_unit_scope` is active."""
+    """True when an enclosing :func:`isotope_retained_c2_unit_scope` is active."""
     return _ISOTOPE_RETAINED_C2_LABEL.get() is not None
 
 
@@ -1324,17 +1324,17 @@ def scope_forces_locants(
     is_ring_assembly,
     has_skeletal_replacement,
 ) -> bool:
-    """```` (``:2869``) -- the deny-default itself.
+    """() -- the deny-default itself.
 
     True => cite EVERY locant in this scope, licence or not.
 
-    Plain numeric locants alone never force: those are exactly what a ````
+    Plain numeric locants alone never force: those are exactly what a
     licence is permitted to omit. What forces is anything *essential* in the same
     scope -- a letter or primed locant, a stereodescriptor that needs a locant, or one
     of the hard overrides of derivation Part C (indicated/added hydrogen; isotopic
-    labels -- ``:44180`` §"" *"if isotopic modification requires a locant to
+    labels -- *"if isotopic modification requires a locant to
     specify its position"*; multiplicative names; ring assemblies; skeletal
-    replacement -- ``:6446`` §"", whose sentence *"Once a structure modified
+    replacement --, whose sentence *"Once a structure modified
     by skeletal replacement ('a') prefixes has been named and numbered, it is
     considered to be a new parent hydride. As locants assigned to heteroatoms are
     essential, all locants must be cited as defined in "* is the override;
@@ -1374,13 +1374,13 @@ def l3_monosubstituted_locant_omitted(
     is_ring_assembly: bool = False,
     has_skeletal_replacement: bool = False,
 ) -> bool:
-    """§**** (``:2939``) -- the WHOLE licence, for ONE substitution.
+    """ -- the WHOLE licence, for ONE substitution.
 
         "The locant is omitted in monosubstituted symmetrical parent hydrides or
          parent compounds where there is only one kind of substitutable hydrogen."
 
     True => that single locant is omitted. The orbit test itself is NOT re-derived
-    here: it is:func:`l3_one_kind_of_substitutable_h`, the one place the licence
+    here: it is :func:`l3_one_kind_of_substitutable_h`, the one place the licence
     lives. This function adds the three things the orbit test deliberately leaves to
     its caller (its own docstring says so): that the substitution really is *mono*,
     that nothing else in the scope forces locants, and the two ambient
@@ -1389,30 +1389,30 @@ def l3_monosubstituted_locant_omitted(
     ``parent`` is the **parent hydride or parent compound** -- the molecule with the
     ONE substitution REMOVED -- because that is what the rule's own examples measure:
 
-    ========================== ================================== =============
-    printed PIN ``parent`` orbit test
-    ========================== ================================== =============
-    ``pyrazinecarboxylic acid`` pyrazine (parent **hydride**) 4 CH, 1 orbit
-    ``chloropropanedioic acid`` propanedioic acid (parent **cpd**) C2 only
-    ``chlorobutanedioic acid`` butanedioic acid C2/C3, 1 orbit
-    ``methylurea`` urea 2 NH2, 1 orbit
-    ========================== ================================== =============
+    ==========================  ==================================  =============
+    printed PIN                 ``parent``                          orbit test
+    ==========================  ==================================  =============
+    ``pyrazinecarboxylic acid`` pyrazine (parent **hydride**)       4 CH, 1 orbit
+    ``chloropropanedioic acid`` propanedioic acid (parent **cpd**)  C2 only
+    ``chlorobutanedioic acid``  butanedioic acid                    C2/C3, 1 orbit
+    ``methylurea``              urea                                2 NH2, 1 orbit
+    ==========================  ==================================  =============
 
-    ★ **The boundary the whole task turns on**, and it falls out of ``:3007`` with no
+    ★ **The boundary the whole task turns on**, and it falls out of with no
     special case: propanedioic acid's two acid O-H are on a chalcogen and are NOT
     substitutable, leaving C2 as the only kind, so the licence fires. Propane**diamide**
     has C2 *and* two amide N-H -- neither a chalcogen H nor a formyl H, so they count --
-    giving two kinds, so it is denied and ``2-methylpropanediamide`` (``:2887``) keeps
-    its locant. ``:2889`` ``N1,N3-dimethylpropanediamide (PIN)`` proves independently
+    giving two kinds, so it is denied and ``2-methylpropanediamide`` keeps
+    its locant. ``N1,N3-dimethylpropanediamide (PIN)`` proves independently
     that an amide N-H is substitutable. ⚠ Do NOT "fix" the chalcogen exclusion to make
     trisulfane work: it is load-bearing HERE, and ``methyltrisulfane`` is licensed by a
-    different sub-rule, unimplemented) -- see
+    different sub-rule (unimplemented) -- see
     `internal notes`.
 
-    ⚠ **This licence is orthogonal to (c)** (``_ring_suffix_locant_is_trivial``),
+    ⚠ **This licence is orthogonal to (``_ring_suffix_locant_is_trivial``),
     which is restricted to saturated all-carbon monocycles and therefore cannot reach a
     heteroarene. L3 is what licenses ``pyrazinecarboxylic acid`` while
-    ``piperidine-1-carbonitrile`` (``:34730``) correctly keeps its locant -- piperidine's
+    ``piperidine-1-carbonitrile`` correctly keeps its locant -- piperidine's
     N-H, C2/C6, C3/C5 and C4 are FOUR orbits. Neither rule may be widened into the
     other; the orbit predicate is the only thing separating those two rings.
 
@@ -1427,23 +1427,23 @@ def l3_monosubstituted_locant_omitted(
         suffix_locants: locants of suffixes in this scope.
         parent_cites_locants: True when the parent name itself already cites a
             locant -- a heteroatom locant set (``1,4-dioxane``), an added/indicated
-            hydrogen, or an unsaturation locant. ```` (``:2869``) then
+            hydrogen, or an unsaturation locant. then
             restores every locant in the scope, so the licence declines. Every one of
             the Blue Book's five printed L3 positives has a locant-free parent name
             (pyrazine, urea, disiloxane, coronene, propanedioic acid), so this is the
             deny-by-default side of a boundary the source does not print, and it is
             recorded as such rather than as a verified rule.
     """
-    # (``:2869``) as an AMBIENT scope -- ``rules/isotopes.py`` names an
+    # as an AMBIENT scope -- ``rules/isotopes.py`` names an
     # isotope-STRIPPED skeleton, so every structural isotope test further down reads
     # 0 even for a labelled input and cannot be the guard.
     if locants_are_forced():
         return False
     # ⚠ AND the weaker declaration. Measured 2026-07-29 (Task 5a): the isotope
     # decorator enters ``forced_locant_scope`` only CONDITIONALLY, so
-    # ``locants_are_forced`` alone is False for a labelled molecule whose finished
+    # ``locants_are_forced()`` alone is False for a labelled molecule whose finished
     # name still carries ``(13C1)``. This licence empties its scope of ALL locants,
-    # which is exactly what **** (``:44180``) forbids when an isotopic
+    # which is exactly what forbids when an isotopic
     # modification needs a locant, so it must decline on the weaker flag too.
     if scope_has_isotopic_modification():
         return False
@@ -1458,7 +1458,7 @@ def l3_monosubstituted_locant_omitted(
     prefix_locants = list(prefix_locants or [])
     suffix_locants = list(suffix_locants or [])
     # Exactly ONE cited locant in the scope -- the one this licence would omit.
-    # Emptying a scope that cites two locants is not what:2939 licenses.
+    # Emptying a scope that cites two locants is not what licenses.
     if len(prefix_locants) + len(suffix_locants) != 1:
         return False
 
@@ -1487,12 +1487,12 @@ def _is_mancude_heteromonocycle(parent) -> bool:
     """True when ``parent`` is exactly one mancude ring holding a heteroatom.
 
     A PREFIX on such a ring cites its locant even when the ring has one kind of
-    substitutable hydrogen: (``:27764``) "Method (1), (3), or (5) leads to
+    substitutable hydrogen: "Method (1), (3), or (5) leads to
     preferred IUPAC names" prints '(1) 2-[(pyridin-3-yl)oxy]pyrazine (PIN)'
-    (``:27772``). The ``:2939`` licence keeps the rows it prints: a suffix on the same
-    ring, 'pyrazinecarboxylic acid (PIN)' (``:2949``), and a prefix on a carbocycle,
-    'chlorocoronene (PIN)' (``:2947``); a saturated ring is not mancude, 'phenyloxirane
-    (PIN)' (``:2035``). User ruling D1 (2026-10-02): the printed PINs are followed.
+    . The licence keeps the rows it prints: a suffix on the same
+    ring, 'pyrazinecarboxylic acid (PIN)', and a prefix on a carbocycle,
+    'chlorocoronene (PIN)'; a saturated ring is not mancude, 'phenyloxirane
+    (PIN)'. User ruling D1 (2026-10-02): the printed PINs are followed.
     Mancude is read as every ring atom aromatic. Any failure answers True, which
     keeps the locant (deny-by-default)."""
     try:
@@ -1508,7 +1508,7 @@ def _is_mancude_heteromonocycle(parent) -> bool:
 
 
 def _one_substituent_removed(mol, parent_atoms: FrozenSet[int]) -> bool:
-    """Structural proof of *"monosubstituted"* for ````.
+    """Structural proof of *"monosubstituted"* for.
 
     True iff the atoms OUTSIDE ``parent_atoms`` form exactly **one** connected
     component joined to the parent by exactly **one** bond -- i.e. the parent bears
@@ -1518,7 +1518,7 @@ def _one_substituent_removed(mol, parent_atoms: FrozenSet[int]) -> bool:
     belief. It also rejects the two shapes that would otherwise read as "one":
     several separate decorations (``3,3,3-trifluoro...`` removes THREE fluorines =
     three components) and a group bonded twice (a fused/bridging ring, two
-    attachment bonds), neither of which ``:2939`` licenses.
+    attachment bonds), neither of which licenses.
     """
     if mol is None:
         return False
@@ -1539,7 +1539,7 @@ def _one_substituent_removed(mol, parent_atoms: FrozenSet[int]) -> bool:
     if attachments != 1:
         return False
 
-    #...and the outside atoms are ONE connected component.
+    # ...and the outside atoms are ONE connected component.
     seen = {outside[0]}
     stack = [outside[0]]
     while stack:
@@ -1564,14 +1564,14 @@ def l3_locant_omitted_for_parent_atoms(
     is_ring_assembly: bool = False,
     has_skeletal_replacement: bool = False,
 ) -> bool:
-    """§**** (``:2939``) where the parent is given as an ATOM SET.
+    """ where the parent is given as an ATOM SET.
 
     The one entry point both live call sites use. It performs the parent surgery --
     delete every atom outside ``parent_atoms``, letting RDKit restore the implicit
     hydrogens that the substituent had displaced -- and derives the two arguments a
     caller must not be trusted with:
 
-    * ``n_substitutions``, proven by:func:`_one_substituent_removed`;
+    * ``n_substitutions``, proven by :func:`_one_substituent_removed`;
     * ``has_isotope``, read off the real (undeleted) molecule, because the parent
       copy may not carry the label.
 
@@ -1650,13 +1650,13 @@ def isotopic_skeleton_scope(original):
 
 #: The names of the isotope-stripped skeleton inside the scope of that the decorator pass of the labelled
 #: molecule in hand has made, by (kind of namer, SMILES): a pass names it once, wherever it asks (``rules.
-#: isotope_unnumbered``). A dict per:func:`isotopic_skeleton_scope`, so a pass with another labelled molecule starts empty.
+#: isotope_unnumbered``). A dict per :func:`isotopic_skeleton_scope`, so a pass with another labelled molecule starts empty.
 _SCOPED_SKELETONS: "contextvars.ContextVar[Optional[dict]]" = contextvars.ContextVar(
     "orthonym_scoped_skeletons", default=None)
 
 
 def scoped_skeleton_memo() -> Optional[dict]:
-    """The memo of:data:`_SCOPED_SKELETONS`, None outside:func:`isotopic_skeleton_scope`."""
+    """The memo of :data:`_SCOPED_SKELETONS`, None outside :func:`isotopic_skeleton_scope`."""
     return _SCOPED_SKELETONS.get()
 
 
@@ -1672,7 +1672,7 @@ def skeleton_label_maps(mol, use_chirality: bool = False) -> Optional[List[Dict[
     """The isotopic modifications of the labelled molecule whose skeleton is being named
     (:func:`isotopic_skeleton_scope`), read onto the atoms of ``mol``: one map per way ``mol`` fits the
     labelled molecule (a symmetric skeleton fits it more than once), each ``{atom of mol: [(atomic number,
-    mass number),...]}`` with the labelled atom itself and each of its isotopic hydrogens. ``[{}]`` when no
+    mass number), ...]}`` with the labelled atom itself and each of its isotopic hydrogens. ``[{}]`` when no
     labelled molecule is declared; None when ``mol`` does not map onto it. With ``use_chirality`` a fit must
     keep the configurations of ``mol``: the label of a skeleton whose two ends differ only in configuration
     (an (R)- and an (S)-butan-2-yl on the two nitrogens of a symmetric diamine) is read at the one end."""
@@ -1696,16 +1696,16 @@ def skeleton_label_maps(mol, use_chirality: bool = False) -> Optional[List[Dict[
 
 
 # --------------------------------------------------------------------------------- #
-# "A RETAINED NAME THAT DOES NOT NUMBER THE POSITION A NUCLIDE SITS ON" #
+# "A RETAINED NAME THAT DOES NOT NUMBER THE POSITION A NUCLIDE SITS ON"                #
 # --------------------------------------------------------------------------------- #
 # "Location of nuclides on positions not normally denoted by locants" (the Blue Book),
-#: "When the nuclide is located at a position in a retained name that is not numbered a
+# "When the nuclide is located at a position in a retained name that is not numbered a
 # systematic name that identifies separately the relevant atom is used for the IUPAC preferred name."
 # ('benzene(13C)carbonitrile (PIN)', 'benzene(13C)carboxylic acid (PIN)'.) The isotope decorator names the
 # isotope-stripped molecule first, with the retained names; when no descriptor placement reads back on that
 # skeleton it names the molecule again inside this scope (``rules.isotopes.
 # _decorate_with_systematic_unnumbered_parents``), and a producer of a retained name that has an unnumbered
-# position asks:func:`label_on_unnumbered_position` whether a label sits on it, and spells the systematic
+# position asks :func:`label_on_unnumbered_position` whether a label sits on it, and spells the systematic
 # name then. Entered only after every strategy on the retained spelling has declined, so no name built on
 # it changes.
 _SYSTEMATIC_FOR_UNNUMBERED: "contextvars.ContextVar[bool]" = (
@@ -1724,33 +1724,33 @@ def systematic_names_for_unnumbered_labels():
 
 
 def unnumbered_label_scope_active() -> bool:
-    """True inside:func:`systematic_names_for_unnumbered_labels` (the memo keys its caches apart on it)."""
+    """True inside :func:`systematic_names_for_unnumbered_labels` (the memo keys its caches apart on it)."""
     return _SYSTEMATIC_FOR_UNNUMBERED.get()
 
 
 def label_on_unnumbered_position(mol, atoms) -> bool:
-    """True inside:func:`systematic_names_for_unnumbered_labels` when a label of the labelled molecule being
+    """True inside :func:`systematic_names_for_unnumbered_labels` when a label of the labelled molecule being
     named sits on one of ``atoms`` of ``mol``, the atoms of a retained name that its numbering does not
     reach (:func:`skeleton_label_on_atoms`). False outside the scope: the retained name stands."""
     return _SYSTEMATIC_FOR_UNNUMBERED.get() and skeleton_label_on_atoms(mol, atoms, any_drawing=True)
 
 
 def isotope_locant_key(mol, atom_to_locant) -> tuple:
-    """ (i) key of ONE numbering of the isotope-stripped skeleton ``mol`` being named
+    """key of ONE numbering of the isotope-stripped skeleton ``mol`` being named
     (:func:`isotopic_skeleton_scope`): "the starting point and the direction of numbering of the analogous
     isotopically substituted compound are chosen so as to give lowest locants to the modified atoms or groups
     considered together as a set in increasing numerical order. If a choice still remains, the lower locant
     is given to the nuclide of higher atomic number. In the case of different nuclides of the same element,
     the lower locant is assigned to the nuclide of higher mass number"
-    (``### **** NUMBERING``, ``the Blue Book``, criterion (i), ``:3336``). It stands before (j):
+    (``### NUMBERING``, the Blue Book, criterion (i)). It stands before (j):
     "isotopic modifications have seniority for low locants over stereodescriptors described in (j) below"
-    (``:3346``), so a numbering a stereodescriptor would choose is not chosen when a label says otherwise.
+    , so a numbering a stereodescriptor would choose is not chosen when a label says otherwise.
 
     ``atom_to_locant`` numbers the parent; a label on an atom of a branch is cited at the parent atom the
     branch hangs on (a modified group is cited with its attachment locant), as the polyamine numbering does
     (``composer._polyamine_label_keys``). The labelled molecule is read with the configurations kept, so a
     label on the (R) side of a skeleton whose two ends differ only in configuration is not read on the (S)
-    side; where the skeleton fits more than one way the lowest key of the fits stands. ```` when no
+    side; where the skeleton fits more than one way the lowest key of the fits stands. ``()`` when no
     labelled molecule is declared, a skeleton has no label, or the skeleton does not map onto it: such a
     numbering ties on (i). Lower sorts first."""
     maps = skeleton_label_maps(mol, use_chirality=True)

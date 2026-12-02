@@ -101,30 +101,30 @@ def test_fragments_are_distinct():
 # Three rows of the set name atom-complete now (TRIAGE g6 C15, 'Suite fix --
 # j5-pin-labels-b'); each is asserted on its spelling and its tier instead of on
 # the sentinel. The PIN spellings are OPSIN 2.9.0 full-InChIKey EXACT.
-# - N-acyl on an amine inside a sulfate/sulfonate ester: the amide is cited as
+#  - N-acyl on an amine inside a sulfate/sulfonate ester: the amide is cited as
 # the '-amido' prefix, (the Blue Book) "Method (1)
-# generates preferred IUPAC names." (:32998), '2-(N-methylpropanamido)benzene-
-# 1-sulfonic acid (PIN)'. Task A9 of lane/l15 builds the prefix of a TERTIARY
-# acyl nitrogen on any parent (``assembly.n_acyl_amido``): the methacrylamido
-# sulfonate is named at the PIN tier (change-asserted-value: it was in
-# _PIN_NOT_BUILT and declined at the default tier, an N-acyl float below
-# pin_verified; independent check: ``name_is_rt_exact`` below, OPSIN 2.9.0 to the
-# input's full InChIKey; mutation: the row fails at the lane start, which declines
-# it). A SECONDARY acyl nitrogen on a sulfate ester ('2-tetradecanamidoethyl
-# sulfate') is the method-(1) amido prefix of the chain substituent as well
-# (lane/l17 item 12, ``assembly.chain_amide_prefixes``; change-asserted-value: it
-# was in _PIN_NOT_BUILT, its shipped N-acyl float below pin_verified, decision A
-# part 1; quote:, the Blue Book, "Method (1) generates
-# preferred IUPAC names"; independent check: ``name_is_rt_exact`` below, OPSIN
-# 2.9.0 to the input's full InChIKey; mutation: the row fails at lane/l17 4cadfc641a,
-# which ships the float below pin_verified).
-# - the compound alkyloxy prefix inside 'methyl' takes its own marks,
-# (:7232), '(benzyloxy)carbonyl (preferred prefix)' (:18116).
+# generates preferred IUPAC names.", '2-(N-methylpropanamido)benzene-
+#    1-sulfonic acid (PIN)'. Task A9 of lane/l15 builds the prefix of a TERTIARY
+#    acyl nitrogen on any parent (``assembly.n_acyl_amido``): the methacrylamido
+#    sulfonate is named at the PIN tier (change-asserted-value: it was in
+#    _PIN_NOT_BUILT and declined at the default tier, an N-acyl float below
+#    pin_verified; independent check: ``name_is_rt_exact`` below, OPSIN 2.9.0 to the
+#    input's full InChIKey; mutation: the row fails at the lane start, which declines
+#    it). A SECONDARY acyl nitrogen on a sulfate ester ('2-tetradecanamidoethyl
+#    sulfate') is the method-(1) amido prefix of the chain substituent as well
+#    (lane/l17 item 12, ``assembly.chain_amide_prefixes``; change-asserted-value: it
+#    was in _PIN_NOT_BUILT, its shipped N-acyl float below pin_verified, decision A
+# part 1; quote: the Blue Book, "Method (1) generates
+#    preferred IUPAC names"; independent check: ``name_is_rt_exact`` below, OPSIN
+#    2.9.0 to the input's full InChIKey; mutation: the row fails at lane/l17 4cadfc641a,
+#    which ships the float below pin_verified).
+# - the compound alkyloxy prefix inside 'methyl' takes its own marks
+#, '(benzyloxy)carbonyl (preferred prefix)'.
 _PIN_BUILT = {
     "CCCCCCCCCCOC[N+](C)(C)CCOC(=O)CCCCCCCCC":
         "2-(decanoyloxy)-N-[(decyloxy)methyl]-N,N-dimethylethan-1-aminium",
     # 2026-09-30 (pre-existing 26): the acrylamido sulfonate is named at the PIN
-    # tier, the amide as the '-amido' prefix,:32998, "Method (1)
+    # tier, the amide as the '-amido' prefix ("Method (1)
     # generates preferred IUPAC names"); OPSIN 2.9.0 full InChIKey and FixedH exact.
     "CC(C(C)S(=O)(=O)[O-])NC(=O)C=C": "3-(prop-2-enamido)butane-2-sulfonate",
     # lane/l15 task A9: the tertiary acyl nitrogen is the N-substituted amido prefix

@@ -1,11 +1,11 @@
 """An acylated nitrogen on a benzene ring is the amido prefix (lane/l16 b2).
 
- Substituents of the types -NH-CO-R and -NH-SO2-R (the Blue Book): "When a group having preference for
-citation as a principal characteristic group is present, the group R-CO-NH-... of an N-substituted amide is named in two
+Substituents of the types -NH-CO-R and -NH-SO2-R (the Blue Book): "When a group having preference for
+citation as a principal characteristic group is present, the group R-CO-NH- ... of an N-substituted amide is named in two
 ways: (1) substitutively, by using a prefix formed by changing the final letter 'e' in the complete name of the amide to
-'o'... Method (1) generates preferred IUPAC names." The nitrogen of -N(C6H5)-CO-R is that group ('4-(N-phenylacetamido)
+'o' ... Method (1) generates preferred IUPAC names." The nitrogen of -N(C6H5)-CO-R is that group ('4-(N-phenylacetamido)
 benzoic acid'), not the anilino prefix of (the Blue Book), whose 'N-<R>anilino' takes an
-N-substituent that is no acyl ('3-(N-methylanilino)phenol (PIN)',:26308).
+N-substituent that is no acyl ('3-(N-methylanilino)phenol (PIN)').
 """
 
 import pytest
@@ -31,7 +31,7 @@ _N_ARYL_AMIDO = [
 @pytest.mark.parametrize("tier", _TIERS)
 @pytest.mark.parametrize("smiles,name", _N_ARYL_AMIDO)
 def test_an_acyl_nitrogen_that_carries_a_phenyl_is_the_amido_prefix_not_the_anilino(smiles, name, tier):
-    """ (the Blue Book), method (1) 'generates preferred IUPAC names': '4-(N-phenylacetamido)benzoic
+    """(the Blue Book), method (1) 'generates preferred IUPAC names': '4-(N-phenylacetamido)benzoic
     acid', not '4-(N-acetylanilino)benzoic acid' (the book gives no 'N-acylanilino' name)."""
     row = tier_row(smiles, tier)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row

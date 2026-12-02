@@ -10,7 +10,7 @@ time (seed=42), NOT re-sampled at test-run time.
 Source: 150-internal notes + Tier 2.
 Source: internal notes section 10.2.
 Source: internal notes "NEW test_opsin_retained_roundtrip.py".
-Source: https://iupac.qmul.ac.uk/BlueBook/P2.html retained-name PIN tier).
+Source: https://iupac.qmul.ac.uk/BlueBook/P2.html (retained-name PIN tier).
 """
 
 import random

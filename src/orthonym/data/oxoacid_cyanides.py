@@ -1,13 +1,13 @@
 """The acid-derived functional-class groups of the sulfonic, sulfinic, selenonic, seleninic, telluronic
 and tellurinic acids: their halides (sulfonyl, sulfinyl) and their cyanides.
 
- "Cyanides corresponding to the sulfur, selenium, and tellurium acids"
+"Cyanides corresponding to the sulfur, selenium, and tellurium acids"
 (the Blue Book): "Cyanides formally formed by replacing the -OH group of sulfonic acids,
 sulfinic acids, and similar Se and Te acids are named by functional class nomenclature." Its
-examples are ``methanesulfonyl cyanide (PIN)`` (:34811) and ``benzeneseleninyl cyanide (PIN)``
-(:34813). "Acyl pseudohalides from suffix acids" (:31460) gives the grammar: the name
+examples are ``methanesulfonyl cyanide (PIN)`` and ``benzeneseleninyl cyanide (PIN)``
+. "Acyl pseudohalides from suffix acids" gives the grammar: the name
 of the acyl group, then ``cyanide`` as a separate word, "preceded by a multiplicative prefix, as
-needed". (:31260) gives the acyl group: "by changing the 'ic acid' ending of the
+needed". gives the acyl group: "by changing the 'ic acid' ending of the
 suffix to 'yl'" (``benzeneseleninic acid`` -> ``benzeneseleninyl``).
 
 The one table of the ending of an acid name and the ending of its acyl name is

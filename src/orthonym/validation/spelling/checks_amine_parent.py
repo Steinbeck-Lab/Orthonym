@@ -6,7 +6,7 @@ back to the structure of the preferred 'N-[1-(phenylsulfanyl)butan-2-yl]aniline'
 
 * "Selection of the principal chain or senior ring system in secondary and tertiary
   amines" (the Blue Book): "When a choice for parent hydride is possible between a ring and
-  a chain, the ring is preferred." Its examples (:26288,:26292): 'N-cyclohexylaniline (PIN)',
+  a chain, the ring is preferred." Its examples: 'N-cyclohexylaniline (PIN)',
   'N-butylcyclopropanamine (PIN)' (not 'N-cyclopropylbutan-1-amine'). An amine whose nitrogen is
   bonded to a ring atom and to a chain carbon is named on the ring, the chain a prefix of the
   nitrogen; a name that takes the chain as the parent is the general spelling.
@@ -16,7 +16,7 @@ to carbon or hydrogen, no carbon of a carbonyl, thiocarbonyl or imine group next
 is another class), bonded to a ring atom and to an acyclic carbon. The name side is a word whose
 parent is an acyclic chain with the suffix 'amine' (a chain stem, with or without 'an'/'en'/'yn').
 A molecule with a second amine nitrogen is not judged: the suffix might be that nitrogen's, and
- (the maximum number of principal characteristic groups) decides before the ring does.
+(the maximum number of principal characteristic groups) decides before the ring does.
 """
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def _bridging_amine(mol) -> bool:
 
 @register("P-62.2.2.2")
 def amine_ring_parent_check(mol, name) -> Optional[SpellingFailure]:
-    """ (:26247): the ring is the parent of an amine whose nitrogen is bonded to a ring
+    """(): the ring is the parent of an amine whose nitrogen is bonded to a ring
     and to a chain ('N-[1-(phenylsulfanyl)butan-2-yl]aniline', not 'N-phenyl-1-(phenylsulfanyl)butan-2-amine')."""
     if not _bridging_amine(mol):
         return None

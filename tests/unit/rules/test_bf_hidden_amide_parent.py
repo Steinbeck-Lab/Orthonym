@@ -2,14 +2,14 @@
 nitrogen atoms (a 'hidden amide'): the ring system is the parent, its carbonyl the '-one' suffix, and the
 N-acyl group an acyl prefix (``rules/bridged_fused_pin._hidden_amide_beside_ring_carbonyl``).
 
- 'Hidden' amides (the Blue Book): an N-acyl group on a ring nitrogen "is now preferably named
-as a pseudoketone". (:29628): "There is no seniority order difference between ketones and
+'Hidden' amides (the Blue Book): an N-acyl group on a ring nitrogen "is now preferably named
+as a pseudoketone".: "There is no seniority order difference between ketones and
 pseudoketones. When necessary, the maximum number of carbonyl groups or doubly bonded oxygen atoms, the
 seniority order between chains and rings, and between rings and ring systems, are considered".
-(:24096): at the same number of principal groups "a ring is always selected as the parent hydride"
-('3-(2-oxopropyl)piperidin-2-one (PIN)',:29486). (2) (:29451): "carbonyl groups in position 1 of a
+: at the same number of principal groups "a ring is always selected as the parent hydride"
+('3-(2-oxopropyl)piperidin-2-one (PIN)').: "carbonyl groups in position 1 of a
 side chain, i.e., -CO-R, are described by the appropriate acyl group name".
-Without a ring carbonyl the chain ketone is the PIN ('1-(piperidin-1-yl)ethan-1-one (PIN)',:33127), and an
+Without a ring carbonyl the chain ketone is the PIN ('1-(piperidin-1-yl)ethan-1-one (PIN)'), and an
 acyl group with more carbonyls than the ring system makes its own ring or chain the parent: the builder
 declines both.
 """
@@ -62,7 +62,7 @@ def test_n_acetyl_cytisine_pin():
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles, name", [
     # an acyl group holding a ring: the strict fragment namer spells none, the acid-derived acyl prefix does
-    # (2), the Blue Book: -CO-R "described by the appropriate acyl group name")
+    # (the Blue Book: -CO-R "described by the appropriate acyl group name")
     ("O=C(c1ccccc1)N1C[C@@H]2C[C@H](C1)c1cccc(=O)n1C2",
      "(1R,5S)-3-benzoyl-1,2,3,4,5,6-hexahydro-8H-1,5-methanopyrido[1,2-a][1,5]diazocin-8-one"),
     ("O=C(c1ccc(F)cc1)N1C[C@@H]2C[C@H](C1)c1cccc(=O)n1C2",

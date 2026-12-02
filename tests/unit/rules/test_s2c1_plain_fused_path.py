@@ -1,41 +1,41 @@
 """Slice S2c-1 in the plain fused path: a two-ring fused system no catalogue entry holds is
 named on the certified parent source of the bridged fused builder.
 
- (the Blue Book, heading "General principles"): "'ortho-Fused' or 'ortho- and
+(the Blue Book, heading "General principles"): "'ortho-Fused' or 'ortho- and
 peri-fused' polycyclic ring systems with the maximum number of noncumulative double bonds
 (mancude) that have no accepted retained or systematic name described in sections and
- are named by prefixing to the name of a component ring or ring system (the parent
-component) designations of the other component(s) (attached components)." (:23710):
+are named by prefixing to the name of a component ring or ring system (the parent
+component) designations of the other component(s) (attached components).":
 "Fusion nomenclature gives preferred IUPAC names only to compounds having at least two rings of
-at least five or more members." (:11815): the benzo names, "for preferred IUPAC
-names locants must be cited". (:14607): "In preferred IUPAC names, all indicated
+at least five or more members.": the benzo names, "for preferred IUPAC
+names locants must be cited".: "In preferred IUPAC names, all indicated
 hydrogen atoms must be cited when the names are constructed in accordance with the principles
-of fusion nomenclature"; (:8320) the indicated hydrogen positions are the ring
+of fusion nomenclature"; the indicated hydrogen positions are the ring
 atoms of bonding number three or more left with single bonds only after the maximum number of
 noncumulative double bonds is placed (B, Si, Ge, Pb, P and Bi too: '1H-2,1,3-benzoxadisiline
-(PIN)':21209, '2,7-dihydroxy-2H-1,3,2-benzodioxabismole-5-carboxylic acid (PIN)':39298,
-'2-phenyl-2H,4H-[1,3,2]dioxaborolo[4,5-d]imidazole (PIN)':37248).
+(PIN)', '2,7-dihydroxy-2H-1,3,2-benzodioxabismole-5-carboxylic acid (PIN)',
+'2-phenyl-2H,4H-[1,3,2]dioxaborolo[4,5-d]imidazole (PIN)').
 
 BOOK_PARENTS: two-ring parents of ``parent_table.BB_PARENTS`` (OPSIN 2.9.0's structure of the
 printed name) that the plain path did not name as their PIN; RULE_BENZO_NAMES: benzo
 names of the same class the book does not print; each the pin_verified name at both tiers.
-ACCOMMODATING: a ketone on a position whose indicated hydrogen accommodates it,
-:24768), cited by the shared hydrogen rule (``ring_hydrogen``): the pin_verified name at both
+ACCOMMODATING: a ketone on a position whose indicated hydrogen accommodates it (
+), cited by the shared hydrogen rule (``ring_hydrogen``): the pin_verified name at both
 tiers.
 OLDER_PATH: systems the certified route leaves to the older path unchanged (hydro prefixes or
-added hydrogen, the lambda-convention of:12452, a ring acyl group the fused reader
+added hydrogen, the lambda-convention of a ring acyl group the fused reader
 would write as a prefix, a ring C=O beside a senior suffix group, which the shared hydrogen rule
-does not write and the older path cites as 'oxo',:24864).
+does not write and the older path cites as 'oxo').
 
 TARGET (spec item Q2): 'N=1N2C(C=CN1)=CC(C=C2)=O'. Components 1,2,3-triazine (Hantzsch-Widman,
- and pyridine; (d) (:12260) "A component containing the greater number of
-heteroatoms of any kind" makes the triazine the parent; 'pyrido':12047); side c
-(N3-C4) of [1,2,3]triazine with the pyridine locants 1,2 in its direction (:11911); numbering
+) and pyridine; "A component containing the greater number of
+heteroatoms of any kind" makes the triazine the parent; 'pyrido'; side c
+(N3-C4) of [1,2,3]triazine with the pyridine locants 1,2 in its direction; numbering
 N1, N2, C3, C4, C4a, C5, C6, C7, C8, N9 (OPSIN's reading of the name); the mancude parent takes
-one indicated hydrogen, placed at the position of the suffix: (:24768) "When there
-are an equal number of indicated hydrogen atoms and principal characteristic groups... the
+one indicated hydrogen, placed at the position of the suffix: "When there
+are an equal number of indicated hydrogen atoms and principal characteristic groups ... the
 indicated hydrogen atoms are placed at peripheral atoms that will accommodate these principal
-characteristic groups", '7H-1-benzopyran-7-one (PIN)' (:24776). OPSIN 2.9.0 reads
+characteristic groups", '7H-1-benzopyran-7-one (PIN)'. OPSIN 2.9.0 reads
 '6H-pyrido[1,2-c][1,2,3]triazin-6-one' back to the input's full InChIKey
 (an InChIKey). The indicated hydrogen of a suffix position comes from the
 hydrogen lane's shared rule (spec Q1, ``rules/ring_hydrogen.py``).
@@ -132,8 +132,8 @@ ACCOMMODATING = [
 OLDER_PATH = [
     ('c1cc2c[nH]cc2[nH]1', 'hydro: both N-H of pyrrolo[3,4-b]pyrrole'),
     # hydro on the retained quinoline skeleton: the older path names it, below the PIN,
-    # '5H,8H-cyclohexa[b]pyridine' (the PIN is '5,8-dihydroquinoline';,
-    # the Blue Book, and Table 2.8 (13),:11571)
+    # '5H,8H-cyclohexa[b]pyridine' (the PIN is '5,8-dihydroquinoline';
+    # the Blue Book, and Table 2.8 (13))
     ('C1=CCc2ncccc2C1', 'hydro: 5,8-dihydro on the retained quinoline skeleton'),
     ('S1C=NC2=C1CCCCC2', 'hydro: the tetrahydrocyclohepta[d][1,3]thiazole'),
     ('O=c1ccc2ccccc2[nH]1', 'added hydrogen: quinolin-2(1H)-one'),
@@ -142,7 +142,7 @@ OLDER_PATH = [
     ('S1S2C(=CC1)C=CS2', 'lambda-convention: the dithiolodithiole of :14545'),
     ('CC(=O)c1ccc2OCOc2c1', 'a ring ketone the fused reader writes as a prefix'),
     # a ring C=O beside a senior suffix group: the shared hydrogen rule does not write it; the
-    # older path cites 'oxo' after the indicated hydrogen of its position,
+    # older path cites 'oxo' after the indicated hydrogen of its position (
     # the Blue Book) and keeps 'pin_verified' ('4-oxo-4H-1-benzopyran-2-carboxylic acid',
     # tests/unit/rules/test_oxo_prefix_senior_suffix.py)
     ('OC(=O)c1cc(=O)c2ccccc2o1', 'a ring C=O beside a senior suffix: the oxo prefix of the older path'),
@@ -190,7 +190,7 @@ PUBLIC_TIERS = ["pin", "valid", "complete", "best-effort"]
 @pytest.mark.parametrize("tier", PUBLIC_TIERS)
 def test_no_tier_names_the_target_by_von_baeyer(tier):
     # (the Blue Book): the system has two rings of six members, so its
-    # fusion name is the PIN; (:23843) ranks fused ring systems above non-fused
+    # fusion name is the PIN; ranks fused ring systems above non-fused
     # bridged systems
     row = _row(TARGET, tier)
     name = row.get("name")
@@ -208,17 +208,17 @@ def test_the_target_gets_its_certified_fusion_pin(tier):
 
 
 @pytest.mark.parametrize("smiles,count", [
-    ("O1[BiH]OC2=C1C=CC=C2", 1),        #:39298 '2H-1,3,2-benzodioxabismole'
-    ("[SiH2]1O[SiH]=CC2=C1C=CC=C2", 1),  #:21209 '1H-2,1,3-benzoxadisiline (PIN)'
+    ("O1[BiH]OC2=C1C=CC=C2", 1),        # '2H-1,3,2-benzodioxabismole'
+    ("[SiH2]1O[SiH]=CC2=C1C=CC=C2", 1),  # '1H-2,1,3-benzoxadisiline (PIN)'
     ("O1[GeH2]OC2=C1C=CC=C2", 1),
-    ("O1BOC2=C1N=CN2", 2),               #:37248 '2H,4H-[1,3,2]dioxaborolo[4,5-d]imidazole'
+    ("O1BOC2=C1N=CN2", 2),               # '2H,4H-[1,3,2]dioxaborolo[4,5-d]imidazole'
     (TARGET, 1),
     ("c1ccc2[nH]ccc2c1", 1),             # 1H-indole
     ("Cn1ccc2ccccc21", 1),               # 1-methyl-1H-indole: the substituted N is the position
     ("c1ccn2cccc2c1", 0),                # indolizine
     ("c1ccc2ccccc2c1", 0),               # naphthalene
     ("O1COCC2=C1C=CC=C2", 2),            # 2H,4H-1,3-benzodioxine
-    ("O1CC=CC2=C1OC=CC2", 2),            # '2H,5H-pyrano[2,3-b]pyran (PIN)':24649
+    ("O1CC=CC2=C1OC=CC2", 2),            # '2H,5H-pyrano[2,3-b]pyran (PIN)'
 ])
 def test_the_indicated_hydrogen_of_the_mancude_parent(smiles, count):
     mol, ring = _system(smiles)
@@ -237,7 +237,7 @@ def test_the_suffix_position_is_the_accommodating_one():
 
 
 def test_the_certified_route_writes_an_n_substituted_ring_amide_as_the_suffix():
-    # (the Blue Book) and (:32774): the suffix 'carboxamide', the N groups as
+    # (the Blue Book) and: the suffix 'carboxamide', the N groups as
     # prefixes (rules.fused_amide_suffix); the row was on the older path while the fused reader wrote it as a prefix
     mol, ring = _system('CC(C)(C)N(C(C)(C)C)C(=O)c1ccc2OCOc2c1')
     assert fused_rings._certified_fusion_name(mol, ring, True) == 'N,N-di-tert-butyl-2H-1,3-benzodioxole-5-carboxamide'
@@ -258,7 +258,7 @@ def test_hydro_added_hydrogen_and_lambda_are_not_the_mancude_parent(smiles):
 
 @pytest.mark.opsin_gate
 def test_a_mancude_system_without_an_aromatic_ring_takes_no_hydro_prefix():
-    # (:14569): the extra hydrogen of a mancude system is indicated hydrogen; the
+    #: the extra hydrogen of a mancude system is indicated hydrogen; the
     # fusion N (three ring bonds) carries none, so never '4,5-dihydropyrido[1,2-a]pyrazine'
     row = _row("C1=C2N(CC=N1)C=CC=C2", "pin")
     assert (row.get("name"), row["tier"]) == ("4H-pyrido[1,2-a]pyrazine", "pin_verified")
@@ -270,7 +270,7 @@ def test_a_mancude_system_without_an_aromatic_ring_takes_no_hydro_prefix():
     ("C1SC=CC2=C1C=CC=C2", "1H-2-benzothiopyran"),
 ])
 def test_an_imported_trivial_name_yields_to_the_certified_benzo_name(smiles, name):
-    # 'selenochromene' / 'isothiochromene' have no PIN evidence (Table 2.8:11656,:11682 give
+    # 'selenochromene' / 'isothiochromene' have no PIN evidence (Table 2.8 give
     # the benzo names as the PINs of chromene and isochromene)
     for tier in ("pin", "best-effort"):
         row = _row(smiles, tier)
@@ -279,7 +279,7 @@ def test_an_imported_trivial_name_yields_to_the_certified_benzo_name(smiles, nam
 
 @pytest.mark.opsin_gate
 def test_a_substituted_system_cites_the_indicated_hydrogen_at_the_substituted_nitrogen():
-    # (:14607); '(1H-indol-1-yl)acetic acid (PIN)' (:2039) numbers the N-H
+    #; '(1H-indol-1-yl)acetic acid (PIN)' numbers the N-H
     # position as such; the certified parent pyrrolo[3,2-b]pyridine (BB_PARENTS)
     row = _row("Cn1ccc2ncccc21", "pin")
     assert (row.get("name"), row["tier"]) == ("1-methyl-1H-pyrrolo[3,2-b]pyridine", "pin_verified")

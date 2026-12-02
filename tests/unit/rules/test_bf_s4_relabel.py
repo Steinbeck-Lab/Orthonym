@@ -2,14 +2,14 @@
 does not complete is not the PIN; the wider tiers keep it labelled below the PIN and the
 default tier declines it.
 
- (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the
-compounds in this Chapter"; (:14241): "When a polycyclic ring system cannot be
+(the Blue Book): "Preferred IUPAC names (PINs) are not identified for the
+compounds in this Chapter";: "When a polycyclic ring system cannot be
 named completely as a fused ring system, possible ways for naming it as a bridged fused system
 are considered". The user's decision on natural-product names (PIN class program Task 32):
 "the default tier declines a natural-product name only where no systematic PIN is built".
 Here: the esters (diamorphine) and the
 morphinans without the 4,5-epoxy bridge, whose PIN needs the 'azanoethano' bridge prefix
-,:14155 "-NH-CH2-CH2- (azanoethano) (preferred prefix)"): OPSIN 2.9.0 reads the
+("-NH-CH2-CH2- (azanoethano) (preferred prefix)"): OPSIN 2.9.0 reads the
 general-nomenclature 'epiminoethano' spelling but not the preferred 'azanoethano', so these
 morphinans can get a verified bridged fused name below the PIN but never a PIN label. A natural
 product without a bridged fused reading (cholesterol) keeps its name and label
@@ -46,7 +46,7 @@ def test_the_molecule_has_a_bridged_fused_reading(smiles, name):
 
 
 def test_a_steroid_has_no_bridged_fused_reading():
-    # a fused ring system (cyclopenta[a]phenanthrene) is not bridged: (:14241)
+    # a fused ring system (cyclopenta[a]phenanthrene) is not bridged:
     # does not apply
     assert not has_bridged_fused_reading(Chem.MolFromSmiles(CHOLESTEROL))
 
@@ -82,9 +82,9 @@ def test_the_trivial_option_emits_a_retained_trivial_name_where_no_pin_is_built(
 
 @pytest.mark.opsin_gate
 def test_an_exact_match_list_parent_keeps_its_name_and_is_no_pin():
-    # 'hasubanan', the exact-match list) has a bridged fused reading the
+    # 'hasubanan' (the exact-match list) has a bridged fused reading the
     # builder does not complete; the list name is emitted (the default tier's exception for list
-    # names, namer.py _default_tier_emits) and is no PIN. INTRODUCTION (the Blue Book; the sentence at:50943): "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter." The label of a list name is systematic_verified (verified 'identity'), never pin_verified (lead decision 2026-10-17, delegated by the user to the Blue Book: it supersedes the decision of 2026-09-30 (c) for this class); the name and its emission are unchanged.
+    # names, namer.py _default_tier_emits) and is no PIN. INTRODUCTION (the Blue Book; the sentence at): "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter." The label of a list name is systematic_verified (verified 'identity'), never pin_verified (lead decision 2026-10-17, delegated by the user to the Blue Book: it supersedes the decision of 2026-09-30 (c) for this class); the name and its emission are unchanged.
     # Independent check: the name is the list entry of the exact structure; mutation: this test
     # fails on the commit before (it read pin_verified).
     # Since 2026-11-02 (user decision "decide what the Blue Book says") the PIN tier declines the list name (the

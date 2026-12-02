@@ -4,7 +4,7 @@ Asserts handlers/imidate.py:
 - _is_imidate predicate (predicate-pure per)
 - name_imidate branch coverage (linear alkyl, aromatic, acyclic-only)
 - INNER_DISPATCH registration at priority 2900
-- side_effect_inventory ==  invariant
+- side_effect_inventory == () invariant
 
 Test pyramid per internal notes + RESEARCH:
 - Section A: predicate purity tests (5)
@@ -88,7 +88,7 @@ class TestNameImidateBranchCoverage:
     """
 
     def _run(self, smiles, expected_pin):
-        """Helper: run Orthonym.name end-to-end + assert PIN."""
+        """Helper: run Orthonym().name() end-to-end + assert PIN."""
         from orthonym import name_compound
         actual = name_compound(smiles, style="pin")
         assert actual == expected_pin, (
@@ -100,7 +100,7 @@ class TestNameImidateBranchCoverage:
         self._run("CCC(=N)OC", "methyl propanimidate")
 
     def test_FRN_D_02_methyl_acetimidate(self):
-        """FRN-: CC(=N)OC -> methyl ethanimidate systematic PIN;
+        """FRN-: CC(=N)OC -> methyl ethanimidate (systematic PIN;
         acetimidate is general-only)."""
         self._run("CC(=N)OC", "methyl ethanimidate")
 
@@ -111,13 +111,13 @@ class TestNameImidateBranchCoverage:
     def test_FRN_D_04_methyl_benzenecarboximidate(self):
         """FRN-: C(=N)OC -> methyl benzenecarboximidate.
 
-         fix a performance pass (was 'methyl benzimidate'). Carboximidic
+        fix a performance pass (was 'methyl benzimidate'). Carboximidic
         acids (the Blue Book): "Preferred names of imidic acids are those
         derived from systematic substitutive preferred IUPAC names of carboxylic
-        acids.":29986 "The use of systematic substitutive names for imidic
+        acids." "The use of systematic substitutive names for imidic
         acids is a change for formic acid, acetic acid, benzoic acid, and oxalic
-        acid.":30000 "benzenecarboximidic acid (PIN) benzimidic acid".
-         (:31983) derives the ester from that acid name. OPSIN
+        acid." "benzenecarboximidic acid (PIN) benzimidic acid".
+        derives the ester from that acid name. OPSIN
         2.9.0 full-InChIKey round trip: exact."""
         self._run("C(=N)(c1ccccc1)OC", "methyl benzenecarboximidate")
 
@@ -126,7 +126,7 @@ class TestNameImidateBranchCoverage:
         self._run("CCCCC(=N)OC", "methyl pentanimidate")
 
     def test_FRN_D_06_ethyl_acetimidate(self):
-        """FRN-: CC(=N)OCC -> ethyl ethanimidate systematic PIN)."""
+        """FRN-: CC(=N)OCC -> ethyl ethanimidate (systematic PIN)."""
         self._run("CC(=N)OCC", "ethyl ethanimidate")
 
 
@@ -135,19 +135,19 @@ class TestImidateInnerDispatchIntegration:
     """INNER_DISPATCH registration verification (4 tests)."""
 
     def test_imidate_registered_in_INNER_DISPATCH_TABLE(self):
-        """AUDIT § 7 LOCK: imidate must be registered in INNER_DISPATCH_TABLE."""
+        """AUDIT LOCK: imidate must be registered in INNER_DISPATCH_TABLE."""
         from orthonym.assembly.inner_dispatch import INNER_DISPATCH_TABLE
         assert 'imidate' in INNER_DISPATCH_TABLE
 
     def test_imidate_priority_locked_to_2900(self):
-        """AUDIT § 7 LOCK: priority MUST be 2900 (specialty-intercept tier)."""
+        """AUDIT LOCK: priority MUST be 2900 (specialty-intercept tier)."""
         from orthonym.assembly.inner_dispatch import INNER_DISPATCH_TABLE
         assert INNER_DISPATCH_TABLE['imidate'].priority == 2900
 
     def test_imidate_side_effect_inventory_is_empty_tuple(self):
         """ hard invariant (a phase + 160 + 161 inheritance).
 
-        side_effect_inventory MUST be  — the empty tuple — so the
+        side_effect_inventory MUST be () — the empty tuple — so the
         inner-dispatch cascade can prove every handler is reentrant.
         """
         from orthonym.assembly.inner_dispatch import INNER_DISPATCH_TABLE
@@ -184,7 +184,7 @@ class TestCollectSubgraphHelper:
 
 @pytest.mark.unit
 class TestImidateEdgeCases:
-    """Edge cases per RESEARCH §5.4 (3 tests)."""
+    """Edge cases per RESEARCH (3 tests)."""
 
     def test_name_imidate_returns_none_when_no_iminoester_match(self):
         """No iminoester match -> None (gate-fail per -04 contract)."""
@@ -249,11 +249,11 @@ class TestImidateBranchedAndSubstituted:
 
     def test_isopropyl_acetimidate(self):
         """: branched alkyl side -> propan-2-yl (PIN) + ethanimidate stem
-         systematic + PIN alkyl)."""
+        (systematic + PIN alkyl)."""
         self._run("CC(=N)OC(C)C", "propan-2-yl ethanimidate")
 
     def test_alpha_methyl_propanimidate(self):
-        """CR-03: α-methyl-branched stem (propanimidate with 2-methyl)."""
+        """: α-methyl-branched stem (propanimidate with 2-methyl)."""
         self._run("CC(C)C(=N)OC", "methyl 2-methylpropanimidate")
 
     def test_pivalimidate_stem(self):
@@ -263,12 +263,12 @@ class TestImidateBranchedAndSubstituted:
         self._run("CC(C)(C)C(=N)OC", "methyl 2,2-dimethylpropanimidate")
 
     def test_alpha_chloro_propanimidate(self):
-        """CR-03: α-substituted stem (chloro at position 2)."""
+        """: α-substituted stem (chloro at position 2)."""
         self._run("CC(Cl)C(=N)OC", "methyl 2-chloropropanimidate")
 
     def test_benzyl_acetimidate(self):
         """: benzyl alkyl side (retained substituent) + ethanimidate stem
-         systematic PIN)."""
+        (systematic PIN)."""
         self._run("CC(=N)OCc1ccccc1", "benzyl ethanimidate")
 
 
@@ -327,10 +327,10 @@ class TestImidatePredicateDefersToHigherPG:
     def test_acid_with_imidate_substituent_names_methoxycarbonimidoyl(self):
         """ imidate producer: the imidate substituent is expressed as the
         IUPAC prefix ``C-methoxycarbonimidoyl`` on the senior benzoic-acid
-        parent. The italic ``C-`` locant is REQUIRED, BB 33425:
+        parent. The italic ``C-`` locant is REQUIRED (the Blue Book:
         "to prevent possible ambiguity with N-substitution"); the parent form
         ``4-(C-hydroxycarbonimidoyl)benzoic acid`` is a verbatim (PIN) example
-        at BB 30033. RT-verified.
+        at the Blue Book. RT-verified.
         """
         from orthonym import name_compound
         actual = name_compound("OC(=O)c1ccc(C(=N)OC)cc1", style="pin")
@@ -352,8 +352,8 @@ class TestImidatePredicateDefersToHigherPG:
 class TestChainImidateSplit:
     """ F-imidate-2: a CHAIN-parent imidate ``-C(=NH)-O-R`` (its carbon in the
     acid chain) is named with the SIMPLE prefixes ``imino`` + ``{alkoxy}``, NOT
-    the compound ``carbonimidoyl`` prefix — (2), whose verbatim (PIN)
-    hydroxy template is ``4-hydroxy-4-iminobutanoic acid`` (BB 30035). Previously
+    the compound ``carbonimidoyl`` prefix — whose verbatim (PIN)
+    hydroxy template is ``4-hydroxy-4-iminobutanoic acid`` (the Blue Book). Previously
     the imidate decorations were dropped (``butanoic acid``). Fixed by adding an
     ``iminoester -> imino + alkoxy`` row to the group-splitting table (gated by
     the per-split OPSIN-RT oracle, so 0-wrong).

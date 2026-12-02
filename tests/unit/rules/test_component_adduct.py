@@ -1,7 +1,7 @@
 """The last name of a mixture at the best-effort tier: every component named alone, cited in the order with the
 proportions, shipped only when OPSIN reads it back to exactly the drawn structure (``rules.adducts._component_adduct_name``).
 
-"Names are formed by citing the names of individual compounds" "Mixed organic – inorganic adducts",
+"Names are formed by citing the names of individual compounds" ("Mixed organic – inorganic adducts",
 the Blue Book), and "preferred IUPAC names cannot be assigned to mixed adducts": the name is never a PIN.
 """
 import pytest

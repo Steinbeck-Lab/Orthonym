@@ -4,15 +4,15 @@ Tests for stereo_mismatch benchmark compounds (through).
 a phase Plan 03 Task 1: Fix stereodescriptor accuracy for benchmark compounds.
 
 Root cause analysis of 5 stereo_mismatch compounds:
--: Generated name already correct (matches benchmark). RT fails due to
+- Generated name already correct (matches benchmark). RT fails due to
   steroid naming convention (OPSIN adds more stereo from steroid name).
--: No stereo in original SMILES (no @/@@ notation). Unfixable without
+- No stereo in original SMILES (no @/@@ notation). Unfixable without
   adding stereo that doesn't exist in input.
--: Missing substituent stereocenter (1R) in name. Requires substituent-level
+- Missing substituent stereocenter (1R) in name. Requires substituent-level
   stereo descriptor support (deferred to a phase).
--: Missing (E) descriptor for exocyclic C=C bond on substituent.
+- Missing (E) descriptor for exocyclic C=C bond on substituent.
   Fixable by enhancing collect_stereodescriptors to capture near-parent E/Z bonds.
--: No stereo in original SMILES. Unfixable.
+- No stereo in original SMILES. Unfixable.
 """
 
 import pytest
@@ -36,8 +36,8 @@ class TestSM40:
     """: a partially stereo-defined steroid acid.
 
     j7 (TRIAGE g7 C12): the input leaves C-10, 13, 17 and 20 undefined, and the
-    cholestane stereoparent implies their configuration, the Blue Book
-    :51047: "The name of a fundamental parent structure usually implies the
+    cholestane stereoparent implies their configuration (the Blue Book
+    : "The name of a fundamental parent structure usually implies the
     absolute configuration of all chirality centers"). The steroid producer now
     declines such an input; the raw benchmark name below (and the raw
     '(3S,7S,14R,15S)-3,7,15,26-tetrahydroxy-4,4,14-trimethylcholest-8-ene-11,23,
@@ -59,10 +59,10 @@ class TestSM40:
     def test_name_contains_stereodescriptor_block(self):
         """The best-effort production name carries a (xR,yS,...) block.
 
-        DT4 F2: the acid chain is the parent, the Blue Book) and its own stereocentres are
+        DT4 F2: the acid chain is the parent (the Blue Book) and its own stereocentres are
         undefined in the input, so the block of the ring centres sits in the ring substituent's brackets
         ('6-[(5S,9S,11R,12S)-...-14-yl]heptanoic acid'), no longer at the front of the name. DT4 F2b: that
-        ring substituent is the fusion '-yl' prefix, the Blue Book), '6-[(3S,7S,14R,15S)-...
+        ring substituent is the fusion '-yl' prefix (the Blue Book), '6-[(3S,7S,14R,15S)-...
         cyclopenta[a]phenanthren-17-yl]', the same four centres the input defines."""
         name = self._best_effort_name()
         assert "[(3S,7S,14R,15S)-" in name and "cyclopenta[a]phenanthren-17-yl]" in name, (
@@ -113,7 +113,7 @@ class TestSM41:
         """ has no stereo, so it gets the cyclopenta[a]phenanthrene fusion name, not the
         stigmastane stereoparent.
 
-         "Stereochemical configuration of parent structures" (the Blue Book):
+        "Stereochemical configuration of parent structures" (the Blue Book):
         'The name of a fundamental parent structure usually implies the absolute configuration
         of all chirality centers', so 'stigmastane' would assert configuration the input lacks;
         0c46e83ca declines the stereoparent when every scaffold centre is undefined. OPSIN
@@ -122,7 +122,7 @@ class TestSM41:
         assert "stigmast" not in name.lower(), f"stereoparent asserted without stereo: {name}"
         # Leads program L3 (N8f): '5-ethyl-6-methylheptan-2-yl' is the side chain with the greater
         # number of substituents, (the Blue Book; '6,7-dichloro-5-(2-chloropropyl)
-        # octan-2-yl (preferred prefix) [not 7-chloro-5-(1,2-dichloropropyl)octan-2-yl]',:22746);
+        # octan-2-yl (preferred prefix) [not 7-chloro-5-(1,2-dichloropropyl)octan-2-yl]');
         # the old '5-(propan-2-yl)heptan-2-yl' was the first of two tied arms. OPSIN 2.9.0 reads the
         # new name to the input's full InChIKey too.
         assert name == (
@@ -233,7 +233,7 @@ class TestSM44:
 
     def test_name_is_steroid(self):
         """ has no stereo, so it gets the cyclopenta[a]phenanthrene fusion name, not the
-        ergostane stereoparent, the Blue Book; 0c46e83ca). OPSIN 2.9.0 parses
+        ergostane stereoparent (the Blue Book; 0c46e83ca). OPSIN 2.9.0 parses
         the fusion name to the input's full InChIKey."""
         name = name_compound(SM_44_SMILES)
         assert "ergosta" not in name.lower(), f"stereoparent asserted without stereo: {name}"

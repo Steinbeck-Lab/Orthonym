@@ -8,28 +8,28 @@ scope, fail closed"); the molecule then went to a skeletal-replacement name ('3-
 for B-CH2-COOH) or to no name at all.
 
 Blue Book, Group 14 (Si, Ge, Sn, Pb): (the Blue Book), "A radical formally derived by the
-removal of one hydrogen atom from a mononuclear parent hydride of an element of Group 14... is named by
+removal of one hydrogen atom from a mononuclear parent hydride of an element of Group 14 ... is named by
 replacing the 'ane' ending of the systematic name of the parent hydride by 'yl'"; 'Specific method
-and retained names' (:40474) is the same with '-ylidene' and '-ylidyne' ('benzylsilylidene (PIN)',:40490).
-B, Al, Ga, P, As, Sb: 'Monovalent radicals' (:40426), "A radical formally derived by the removal of
+and retained names' is the same with '-ylidene' and '-ylidyne' ('benzylsilylidene (PIN)').
+B, Al, Ga, P, As, Sb: 'Monovalent radicals', "A radical formally derived by the removal of
 one hydrogen atom from any position of a parent hydride, or a modified parent hydride other than those
-described by... is named by adding the suffix 'yl' to the name of the parent hydride, eliding the
-final letter 'e'"; the example 'tert-butoxytri(phenyl)-lambda5-phosphanyl (PIN)' (:40442) is a substituted
-mononuclear parent hydride radical. 'General method' (:40498) is the same for 'ylidene' and
-'ylidyne'. 'SENIORITY ORDER FOR CLASSES', Table 4.1 (:18162): "1 Radicals", the most senior class, so a
+described by ... is named by adding the suffix 'yl' to the name of the parent hydride, eliding the
+final letter 'e'"; the example 'tert-butoxytri(phenyl)-lambda5-phosphanyl (PIN)' is a substituted
+mononuclear parent hydride radical. 'General method' is the same for 'ylidene' and
+'ylidyne'. 'SENIORITY ORDER FOR CLASSES', Table 4.1: "1 Radicals", the most senior class, so a
 group a suffix would otherwise express stays a prefix ('carboxymethyl', 'oxo', 'octanoyl').
-(:7272): "the first cited substituent never has enclosing marks unless it includes a locant. The second and
+: "the first cited substituent never has enclosing marks unless it includes a locant. The second and
 further substituents are each enclosed with parentheses even for simple substituents. When the simple
 substituent groups are accompanied by multiplicative prefixes such as 'di' and 'tri', the multiplicative
 prefixes are not included in the parentheses" ('ethyldi(methyl)phosphane (PIN)'). 'Standard bonding
-numbers' (:2744), Table 1.3: 3 for B, Al, Ga, 4 for Si, Ge, Sn, Pb, 3 for P, As, Sb.
+numbers', Table 1.3: 3 for B, Al, Ga, 4 for Si, Ge, Sn, Pb, 3 for P, As, Sb.
 
 A centre that is a skeletal atom of a longer parent hydride of its OWN element is left to the chain names:
- 'Heterogeneous parent hydrides composed of alternating heteroatoms' (:8014), "an unbranched chain of
-alternating atoms terminated by two identical atoms", 'disiloxane (preselected name, ' (:7631),
- 'Mononuclear and acyclic parent hydrides' (:38010), 'trisilan-2-yl (preselected prefix)' (:16005).
-A neighbour of another element makes no chain: 'Compounds with groups of higher seniority' (:37465),
-'(difluoroboranyl)tri(methyl)silane (PIN) (Si is senior to B)' (:37520).
+'Heterogeneous parent hydrides composed of alternating heteroatoms', "an unbranched chain of
+alternating atoms terminated by two identical atoms", 'disiloxane (preselected name)',
+'Mononuclear and acyclic parent hydrides', 'trisilan-2-yl (preselected prefix)'.
+A neighbour of another element makes no chain: 'Compounds with groups of higher seniority',
+'(difluoroboranyl)tri(methyl)silane (PIN) (Si is senior to B)'.
 
 Every expected name is read back by OPSIN to the input's full InChIKey and radical profile
 (``tests.support.rt_assert.name_is_rt_exact``).
@@ -67,7 +67,7 @@ PINS = [
     ("C[Sn](C)C1CCCO1", "dimethyl(oxolan-2-yl)stannyl"),
     ("C[Pb](C)C1CCCO1", "dimethyl(oxolan-2-yl)plumbyl"),
     ("C[Sn](C)CC(=O)O", "(carboxymethyl)di(methyl)stannyl"),
-    # a neighbour of ANOTHER element is no chain: the boron stays on the silicon,:37520)
+    # a neighbour of ANOTHER element is no chain: the boron stays on the silicon
     ("C[B][Si](C)(C)C", "methyl(trimethylsilyl)boranyl"),
     ("[B]O[Si](C)(C)C", "[(trimethylsilyl)oxy]boranylidene"),
     ("C[Si](C)(C)[B]F", "fluoro(trimethylsilyl)boranyl"),
@@ -109,9 +109,9 @@ def test_a_ligand_that_states_a_descriptor_is_named_but_not_labelled_a_pin(smile
 
 @pytest.mark.opsin_gate
 def test_the_trisilanyl_pin_is_kept():
-    """'trisilan-2-yl (preselected prefix)' (:16005): the mononuclear construction would say 'disilylsilyl'.
+    """'trisilan-2-yl (preselected prefix)': the mononuclear construction would say 'disilylsilyl'.
     Changed asserted label (2026-11-02, user decision "decide what the Blue Book says"; was pin_verified): a
-    carbon-free name is a preselected name, no PIN (``pin_tiers.CARBON_FREE_RULE``;:2056,:2058)."""
+    carbon-free name is a preselected name, no PIN (``pin_tiers.CARBON_FREE_RULE``)."""
     assert_preselected_at_both_tiers("[SiH3][SiH]([SiH3])", "trisilan-2-yl")
 
 
@@ -153,7 +153,7 @@ def test_the_construction_declines_what_is_not_a_substituted_mononuclear_centre(
 
 
 def test_standard_bonding_numbers_are_those_of_table_1_3():
-    """ "Standard bonding numbers" / Table 1.3 (the Blue Book-2752): 3 for B, Al, Ga, In, Tl and P, As,
+    """ "Standard bonding numbers" / Table 1.3 (the Blue Book): 3 for B, Al, Ga, In, Tl and P, As,
     Sb; 4 for Si, Ge, Sn, Pb."""
     assert rad._STANDARD_BONDING_NUMBER == {
         "B": 3, "Al": 3, "Ga": 3, "In": 3, "Tl": 3, "Si": 4, "Ge": 4, "Sn": 4, "Pb": 4, "P": 3, "As": 3, "Sb": 3}
@@ -219,7 +219,7 @@ def test_a_centre_whose_neutral_parent_is_the_centre_keeps_its_name(smiles, name
 
 
 # ---------------------------------------------------------------------------
-# Only the molecule the outermost name call was given (universal_halane.names_the_input)
+# Only the molecule the outermost name() call was given (universal_halane.names_the_input)
 # ---------------------------------------------------------------------------
 
 @pytest.mark.opsin_gate
@@ -242,8 +242,8 @@ def test_a_nested_frame_is_not_named_by_the_construction(monkeypatch):
     # BB 61.5.1: the book PIN is 'trimethyl(nitro)silane'; 68.1.5.2.3: '(difluoroboranyl)tri(methyl)silane'
     ("C[Si](C)(C)[N+](=O)[O-]", "[dimethyl(nitro)silyl]methane", "systematic_verified"),
     ("C[Si](C)(C)B(F)F", "[(difluoroboranyl)di(methyl)silyl]methane", "systematic_verified"),
-    # (the arsane row is the PIN now, BB 68.3.2.3.2.1: '(1-chloroethyl)(2-chloroethyl)arsane (PIN)',:39169; the senior
-    # atom decides the parent,,:18917, and the producer of the senior-atom parent names it)
+    # (the arsane row is the PIN now, BB 68.3.2.3.2.1: '(1-chloroethyl)(2-chloroethyl)arsane (PIN)'; the senior
+    # atom decides the parent, and the producer of the senior-atom parent names it)
     ("CC(Cl)[AsH]CCCl", "(1-chloroethyl)(2-chloroethyl)arsane", "pin_verified"),
     ("CCS(=O)(=O)[S][Ge]([CH3])([CH3])[CH3]",
      "1-(3,3-dimethyl-1,1-dioxo-1λ6,2-dithia-3-germabutyl)ethane", "systematic_verified"),
@@ -275,13 +275,13 @@ def test_a_closed_shell_name_built_from_radical_fragments_is_the_name_before_lan
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,pin", [
-    # "Primary amines" (the Blue Book): '2,6-dithia-4,8-disiladecan-10-amine (PIN)',:26205
+    # "Primary amines" (the Blue Book): '2,6-dithia-4,8-disiladecan-10-amine (PIN)'
     ("CSC[SiH2]CSC[SiH2]CCN", "2,6-dithia-4,8-disiladecan-10-amine"),
-    # "HALOGEN COMPOUNDS" (:25764): '10-chloro-2,4,6,8-tetrasiladecane (PIN)',:25840
+    # "HALOGEN COMPOUNDS": '10-chloro-2,4,6,8-tetrasiladecane (PIN)'
     ("C[SiH2]C[SiH2]C[SiH2]C[SiH2]CCCl", "10-chloro-2,4,6,8-tetrasiladecane"),
 ], ids=["sulfanyl-chain", "chloro-chain"])
 def test_a_chain_of_four_heterounits_is_named_by_skeletal_replacement(smiles, pin):
-    """ "Skeletal replacement ('a') nomenclature in acyclic chains" (:23348): the 'a' name "must be used
+    """ "Skeletal replacement ('a') nomenclature in acyclic chains": the 'a' name "must be used
     to generate preferred IUPAC names for acyclic structures when four or more heterounits are present in a
     unbranched chain containing at least one carbon atom and when none of the heteroatoms constitute all or part of
     the principal characteristic group". These two chains were named through capped silyl fragments (the
@@ -298,7 +298,7 @@ def test_a_chain_of_four_heterounits_is_named_by_skeletal_replacement(smiles, pi
     "COP(=O)(OC)OC[SiH2]C[SiH2]C[SiH2]C[SiH2]C",              # BB 51.4.1.2
 ], ids=["oxane", "phosphate"])
 def test_a_replacement_chain_of_the_book_is_not_renamed_by_its_radical_fragments(smiles):
-    """ replacement ('a') chains: the book names the silicon chain '2,4,6,8-tetrasilanonyl'; the
+    """replacement ('a') chains: the book names the silicon chain '2,4,6,8-tetrasilanonyl'; the
     construction named its radical fragments and the name became a chain of '(methylsilyl)methyl' groups."""
     res = name_breadth(smiles)
     assert "2,4,6,8-tetrasilanonyl" in res["name"], res
@@ -308,7 +308,7 @@ def test_a_replacement_chain_of_the_book_is_not_renamed_by_its_radical_fragments
 @pytest.mark.opsin_gate
 def test_the_silyl_radical_of_a_fused_core_is_named_below_the_pin():
     """The whole-molecule silyl radical that tests/unit/test_g0_fail_closed.py used as its 'unnameable branch'
-    witness. The construction names it on silyl, the Blue Book) with the fused ring as a
+    witness. The construction names it on silyl (the Blue Book) with the fused ring as a
     prefix, and the independent OPSIN -r read-back (full InChIKey and radical graph) accepts the name.
     UNVERIFIED: the spelling of the fused prefix and its enclosing marks (the ligand namer's; the book is not
     checked for this core), which is why the label stays below the PIN; the default tier does not name the row."""

@@ -30,7 +30,7 @@ from orthonym.validation.opsin_roundtrip import opsin_roundtrip_check
 
 # (smiles, expected PIN) — the ring-N carboxy / carboxamide targets.
 RING_N_TARGETS = [
-    # pyrrolidine-1-carboxylic acid (PIN) — verbatim, the Blue Book
+    # pyrrolidine-1-carboxylic acid (PIN) — verbatim the Blue Book
     ("OC(=O)N1CCCC1", "pyrrolidine-1-carboxylic acid"),
     # piperidine-1-carboxamide (PIN) — verbatim example, the Blue Book
     ("NC(=O)N1CCCCC1", "piperidine-1-carboxamide"),

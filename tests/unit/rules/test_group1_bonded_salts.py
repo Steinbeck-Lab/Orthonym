@@ -5,8 +5,8 @@ salt (program 22, 2026-11-09).
 bonded drawing 'C(=O)O[Li]' and the ionic drawing 'C(=O)[O-].[Li+]' have one standard InChIKey, so the name of the
 ionic drawing ships when the count of atoms and charges agrees (`perception/metals.py::atom_and_charge_ledger_ok`).
 The label is ``systematic_verified``: the drawing as written is not the drawing named (the contributor guide, scope). A salt is
-named cation then anion: Salts (the Blue Book), 'sodium acetate (PIN)' (:43611); 'ethoxide' and
-'tert-butoxide' are retained anion names,:28180).
+named cation then anion: Salts (the Blue Book), 'sodium acetate (PIN)'; 'ethoxide' and
+'tert-butoxide' are retained anion names.
 """
 import pytest
 

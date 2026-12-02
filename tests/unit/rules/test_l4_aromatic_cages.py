@@ -28,11 +28,11 @@ up where a name that reads back exists:
 * A fused aromatic macrocycle of 16 to 22 rings, or of more than 100 atoms, is above the best-effort
   ceilings: a late offer, after every producer found no name, lifts them (``lifted_ring_ceiling_scope``).
 
-The names are von Baeyer polyenes, "Five-membered ring requirement", the Blue Book: "When
+The names are von Baeyer polyenes ("Five-membered ring requirement", the Blue Book: "When
 fusion names are not allowed, unsaturated von Baeyer ring system names are preferred IUPAC names") or the
 component-name spiro names of "Monospiro ring systems with different ring components at least one of
-which is a polycyclic ring system",:10260) and "... with a nonstandard spiro atom"
-,:11226). None is claimed as a PIN: the fused or bridged-fused name is the PIN where there is one,
+which is a polycyclic ring system" and "... with a nonstandard spiro atom"
+. None is claimed as a PIN: the fused or bridged-fused name is the PIN where there is one,
 and this tier does not build it. Every expected name is read back by a fresh OPSIN call that does not go
 through the engine (``tests.support.rt_assert``), and the PIN tier is asserted to be unchanged.
 """
@@ -102,25 +102,25 @@ BEYOND_ATOMS = ("CCOC(=O)C1=CC2=C(C(=C1)C3=CC=C(C=C3)C#CC4=CC=C(C=C4)OCCCCCCCCCC
 BEYOND_ATOMS_NAME_START = "ethyl 102-methoxy-17,80-dioxaoctacyclo[85.2.2.2^7,10."
 
 #: a spiro cage with a quinazolinone substituent (a dev split): the producer writes the added hydrogen of the
-#: substituent, ``4-oxoquinazolin-3(4H)-yl`` "'Added indicated hydrogen'", the Blue Book), and the
+#: substituent``4-oxoquinazolin-3(4H)-yl`` ("'Added indicated hydrogen'", the Blue Book), and the
 #: engine's own speller does not, so the cluster-scoped spiro attempt declines it and names it as before
 QUINAZOLINONE_SPIRO = "CC(C)[C@H](O)c1nc2ccccc2c(=O)n1[C@H]1C[C@]2(OC1=O)c1ccccc1N1C(=O)C(C)(C)N(S(C)(=O)=O)[C@H]12"
 QUINAZOLINONE_SPIRO_NAME = (
     "(4'S,6S,7S)-4'-{2-[(1S)-1-hydroxy-2-methylpropyl]-4-oxoquinazolin-3(4H)-yl}-5-(methanesulfonyl)-4,4-dimethyl-"
     "3,5'-dioxospiro[2,5-diazatricyclo[6.4.0.0^2,6]dodeca-1(12),8,10-triene-7,2'-oxolane]")
 #: a spiro system with an aglycone (milestone1500): the descriptors and the oxo locants are cited in ascending
-#: order with the primed locant between the numbers "Lowest set of locants", the Blue Book: "Primed
+#: order with the primed locant between the numbers ("Lowest set of locants", the Blue Book: "Primed
 #: locants are placed immediately after the corresponding unprimed locants in a set arranged in ascending order"),
 #: and the skeletal replacement ('a') prefixes of the polycycle are cited before 'spiro' with the components in
-#: alphanumerical order of their carbon names, oxane before tetracyclo,
+#: alphanumerical order of their carbon names, oxane before tetracyclo
 GLYCOSIDE_SPIRO = "CC1OC(O[C@@H]2C(=O)C[C@@H](C)O[C@@]23O[C@@H]2CC(=O)O[C@@H]2C2=C3C(=O)c3c(O)cccc3C2=O)CCC1N(C)C"
 GLYCOSIDE_SPIRO_NAME = (
     "(2S,3R,6R,11'R,15'R)-3-{[5-(dimethylamino)-6-methyloxan-2-yl]oxy}-4'-hydroxy-6-methyl-2',4,9',13'-tetraoxo-"
     "12',16'-dioxaspiro[oxane-2,17'-tetracyclo[8.7.0.0^3,8.0^11,15]heptadeca-1(10),3,5,7-tetraene]")
 
-#: a spiro cluster beside a monocycle that holds a nitrogen atom: the senior ring is the monocycle
+#: a spiro cluster beside a monocycle that holds a nitrogen atom: the senior ring is the monocycle (
 #: "General criteria for determining ring seniority", the Blue Book, "(b) has at least one nitrogen atom",
-#::19412), so the monocycle is the parent and the spiro system a substituent, at the default and the valid tier
+#:), so the monocycle is the parent and the spiro system a substituent, at the default and the valid tier
 SENIOR_MONOCYCLE = [
     ("C1COCCN1CCC1CCC2(CC1)OCCO2", "4-[2-(1,4-dioxaspiro[4.5]decan-8-yl)ethyl]morpholine"),
     ("CN1CCN(CC1)CC1CCC2(CC1)OCCO2", "1-[(1,4-dioxaspiro[4.5]decan-8-yl)methyl]-4-methylpiperazine"),
@@ -128,13 +128,13 @@ SENIOR_MONOCYCLE = [
 ]
 #: a spiro system of a bicycle with three ring oxygens and an oxane (dev2000): the skeletal replacement ('a') prefix
 #: is cited before 'spiro' and the components are put in alphanumerical order of their carbon names, bicyclo
-#: before oxane, the Blue Book;,:10322), not ``spiro[oxane-2,8'-3,7,9-trioxabicyclo...]``
+#: before oxane (the Blue Book), not ``spiro[oxane-2,8'-3,7,9-trioxabicyclo...]``
 TRIOXABICYCLO_SPIRO = "NC1CC(N)C(O)C(OC2OC(CO)C(O)C3OC4(OC(C(N)CO)C(O)C(O)C4O)OC23)C1O"
 TRIOXABICYCLO_SPIRO_NAME = (
     "6'-(1-amino-2-hydroxyethyl)-2-[(3,5-diamino-2,6-dihydroxycyclohexyl)oxy]-3',4',5,5'-tetrahydroxy-4-"
     "(hydroxymethyl)-3,7,9-trioxaspiro[bicyclo[4.3.0]nonane-8,2'-oxane]")
 #: the stereodescriptors of a spiro name in ascending order of locants, primed ones after the unprimed of the same
-#: number, the Blue Book; the example of at:49838 is ``(1S,1'S,2S,4S,4'R)``)
+#: number (the Blue Book; the example of at is ``(1S,1'S,2S,4S,4'R)``)
 INTERLEAVED_BLOCK = "C[C@@H]1CC/C(=C2\\C(=O)C[C@@H]3O[C@@]4(C[C@H]23)C[C@H](O)[C@H](CC[C@@H](C)O)O4)O1"
 INTERLEAVED_BLOCK_NAME = (
     "(1S,3R,4'S,5R,5'S,6E)-4'-hydroxy-5'-[(3R)-3-hydroxybutyl]-6-[(5R)-5-methyloxolan-2-ylidene]-7-oxospiro"

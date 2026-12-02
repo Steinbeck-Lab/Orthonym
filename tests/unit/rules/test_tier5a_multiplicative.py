@@ -11,7 +11,7 @@ Blue Book rules exercised (all verbatim-verified against the Blue Book):
     (_ring_unit_direction_safe).
   * — units with mere suffix locants keep di/tri + parentheses
     ("2,2'-oxydi(ethan-1-ol)"); locant-free units stay bare ("oxydiacetic").
-  * (3) — both units' attachment locants must be identical: the
+  * — both units' attachment locants must be identical: the
     para/meta mixed diether declines structurally (jar-independent).
   * Composite bridge "[ethane-1,2-diylbis(oxy)]" (BB verbatim:
     "2,2'-[ethane-1,2-diylbis(oxy)]diacetic acid" (PIN)); square brackets per
@@ -23,7 +23,7 @@ Blue Book rules exercised (all verbatim-verified against the Blue Book):
     CHALCOGEN bridges only (BB "2,2'-oxydi(ethan-1-amine)" (PIN)) — never for
     N bridges, where the substitutive polyamine parent is the PIN.
   * Central-arene alcohol arms: "(benzene-1,3,5-triyl)trimethanol"
-    (mononuclear methanol units carry no locants per, cf. BB
+    (mononuclear methanol units carry no locants per cf. BB
     "[oxydi(pyridazine-4,3,5-triyl)]tetramethanol").
   * hyphenated italic prefixes under a multiplier:
     "1,2-di-tert-butylbenzene" (PIN) — never "ditert-butyl".
@@ -81,7 +81,7 @@ def test_tier5a_multiplicative_heals(smiles, expected):
 @pytest.mark.parametrize(
     "smiles,expected",
     [
-        #: multiplier joins an italicized prefix with a hyphen
+        # multiplier joins an italicized prefix with a hyphen
         ("CC(C)(C)c1ccccc1C(C)(C)C", "1,2-di-tert-butylbenzene"),
         ("CC(C)(C)c1cccc(C(C)(C)C)c1O", "2,6-di-tert-butylphenol"),
     ],
@@ -182,9 +182,9 @@ def test_tier5a_fail_closed(smiles, why):
 def test_tier5a_methylazanediyl_bridge(smiles, expected):
     # (the Blue Book): "Substitution, expressed by prefixes or implied, is
     # allowed on simple multiplicative groups", 'methylazanediyl (preferred prefix; a compound
-    # multiplicative group) (no longer methylimino)' (:5222); (:23178) prefers the
+    # multiplicative group) (no longer methylimino)'; prefers the
     # multiplicative name; a compound group is enclosed ('4,4'-(acetylazanediyl)dibenzoic acid',
-    #,:33062). The methyl is a prefix of the group, not an arm: the units are the two
+    #). The methyl is a prefix of the group, not an arm: the units are the two
     # acetic acids (two ethan-1-ols), identical.
     from tests.support.rt_assert import name_is_rt_exact
     assert name_multiplicative(Chem.MolFromSmiles(smiles)) == expected
@@ -194,8 +194,8 @@ def test_tier5a_methylazanediyl_bridge(smiles, expected):
 
 def test_tetraethylene_glycol_concatenated_bridge():
     # (the Blue Book): '2,2'-[oxybis(ethane-2,1-diyloxy)]diacetic acid
-    # (PIN, a multiplicative name)' (:23210); three heterounits, below the four of
-    # (:23348). PIN class program Task 10.
+    # (PIN, a multiplicative name)'; three heterounits, below the four of
+    #. PIN class program Task 10.
     mol = Chem.MolFromSmiles("OCCOCCOCCOCCO")
     assert name_multiplicative(mol) == "2,2'-[oxybis(ethane-2,1-diyloxy)]di(ethan-1-ol)"
 
@@ -226,7 +226,7 @@ def test_tier5a_select_multiplier(parent, count, expected):
 
 @pytest.mark.unit
 def test_tier5a_dec_stem_units_take_parens():
-    """(d): unit names beginning with 'dec' are enclosed so
+    """unit names beginning with 'dec' are enclosed so
     'di(decanoic acid)' cannot read as 'didecanoic acid'."""
     from orthonym.rules.multiplicative import _assemble_multiplicative_name
     name = _assemble_multiplicative_name(10, "oxy", "decanoic acid")

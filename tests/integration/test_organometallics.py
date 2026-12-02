@@ -2,8 +2,8 @@
 
 These tests verify that Orthonym names the most prominent organometallic
 compounds (ferrocene, ruthenocene, cobaltocene, etc.) correctly per IUPAC
- + Salzer 1999 +. Provides a quick smoke-test surface for the
- (sandwich complexes) + (seniority cascade) requirements.
++ Salzer 1999 +. Provides a quick smoke-test surface for the
+(sandwich complexes) + (seniority cascade) requirements.
 
 NEVER uses @pytest.mark.xfail (internal notes) — honest-fail-on-data.
 """
@@ -93,7 +93,7 @@ class TestRoadmapOrgm01:
 
 @pytest.mark.integration
 class TestOrgm03MetalCarbonyls:
-    """Tier-2 metal carbonyls per Salzer §6."""
+    """Tier-2 metal carbonyls per Salzer """
 
     def test_pentacarbonyliron(self):
         """Fe(CO)5."""
@@ -112,7 +112,7 @@ class TestOrgm03MetalCarbonyls:
 
 @pytest.mark.integration
 class TestOrgm04SigmaBonded:
-    """Tier-3 σ-bonded main-group organometallics per P-69.3 + P-69.2."""
+    """Tier-3 σ-bonded main-group organometallics per +."""
 
     def test_methyllithium(self):
         """CH3-Li."""

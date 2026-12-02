@@ -1,9 +1,9 @@
 """_ring_cation_hydron_site asks RDKit only when another ring heteroatom carries a hydrogen and the molecule is
 within the work bound; above the bound the site comes from a matching of the pi bonds.
 
- "General rule for systematically naming cationic centers in parent hydrides"
-(the Blue Book),:41368: "A cation derived formally by adding one or more hydrons
-to any position of a neutral parent hydride... is named by replacing the final letter
+"General rule for systematically naming cationic centers in parent hydrides"
+(the Blue Book),: "A cation derived formally by adding one or more hydrons
+to any position of a neutral parent hydride ... is named by replacing the final letter
 'e' of the parent hydride name, if any, by the suffix 'ium'": the added hydron sits on a
 ring heteroatom that has a hydrogen. A resonance structure at RDKit flags 0 moves bond
 orders and charges and keeps the hydrogen count of every atom, so a drawing with no such

@@ -6,11 +6,11 @@ not. The producer spells these names as the Blue Book does, and until this modul
 (``opsin_unparseable``): 24 rows of the BR study, acyclic cumulenes C53 to C113, perfluoro and perbromo alkanes with
 51 and more halogen atoms, polyynes, and a few with an alkyl branch.
 
- Basic multiplicative prefixes (the Blue Book, Table 1.4) lists the numerical terms, and
-Derivation of basic numerical terms (:2811) composes the others: "composite numerical terms are formed
+Basic multiplicative prefixes (the Blue Book, Table 1.4) lists the numerical terms, and
+Derivation of basic numerical terms composes the others: "composite numerical terms are formed
 systematically by citing the basic terms in the order opposite to that of the constituent digits in the arabic
-numbers... formed by direct joining of the basic terms, without hyphen(s). The letter 'i' in 'icosa' is elided
-after a vowel." (examples 52 dopentaconta, 111 undecahecta, 363 trihexacontatricta). Hydrocarbons (:7984)
+numbers ... formed by direct joining of the basic terms, without hyphen(s). The letter 'i' in 'icosa' is elided
+after a vowel." (examples 52 dopentaconta, 111 undecahecta, 363 trihexacontatricta). Hydrocarbons
 names the saturated unbranched ones the same way, 'heptacontane (PIN)'.
 
 The check reads the NAME TEXT and nothing else: the parent chain (its numerical term gives its length), the
@@ -30,15 +30,15 @@ enclosing marks, the choice of the parent): the producer owns those, as for the 
 
 The grammar (hydrocarbon chains, hydrogen replaced by halogen or alkyl prefixes):
 
-* the parent: ``<term>ane`` (the numerical term of the chain without its 'a',,
+* the parent: ``<term>ane`` (the numerical term of the chain without its 'a'),
   ``<term>a-<locants>-<multiplier>ene`` or ``yne`` for several multiple bonds, and ``<term>-<locant>-ene`` / ``yne``
   for one; the locant of a multiple bond is the lower of the two atoms it joins;
 * the prefixes: ``<locants>-<multiplier><name>`` blocks in any order, one locant for each multiplied name, a
   name between enclosing marks when it is compound (``(propan-2-yl)``), and no locants at all only for halogen
   prefixes that replace every hydrogen atom of the parent: Omission of locants, "All locants are
   omitted in compounds or substituent groups in which all substitutable positions are completely substituted or
-  modified... In case of partial substitution or modification, all numerical prefixes must be indicated."
-  (:3007).
+  modified ... In case of partial substitution or modification, all numerical prefixes must be indicated."
+  .
 """
 import functools
 import re
@@ -61,8 +61,8 @@ _HUNDREDS = {1: "hecta", 2: "dicta", 3: "tricta", 4: "tetracta", 5: "pentacta", 
 
 #: the prefixes of the substituents the reader knows, each the name of ``reconstruct._SUBSTITUENT_TABLE``;
 #: a halogen is replaced by a halogen atom, an alkyl is a carbon chain. Bare names and enclosed names are
-#: separate: 'propan-2-yl' states a locant and is cited between enclosing marks, Parentheses,
-#: (the Blue Book; '1-(butan-2-yl)-3-tert-butylbenzene (PIN)',:3507).
+#: separate: 'propan-2-yl' states a locant and is cited between enclosing marks, Parentheses
+#: (the Blue Book; '1-(butan-2-yl)-3-tert-butylbenzene (PIN)').
 _HALOGENS = ("fluoro", "chloro", "bromo", "iodo")
 _BARE = _HALOGENS + ("methyl", "ethyl", "propyl", "butyl")
 _ENCLOSED = ("propan-2-yl",)
@@ -73,7 +73,7 @@ _MAX_WORD = 48
 
 
 def _below_hundred(n: int) -> str:
-    """The term of 1..99 in association (units before tens,; 11 is 'undeca'."""
+    """The term of 1..99 in association (units before tens); 11 is 'undeca'."""
     if n == 11:
         return "undeca"
     tens, units = divmod(n, 10)
@@ -87,7 +87,7 @@ def _below_hundred(n: int) -> str:
 def _terms() -> Tuple[Dict[int, str], Dict[str, int]]:
     """The numerical terms of 2..999 by number, and the numbers of the words (a word names one number).
 
-    Alone, 2 is 'di'; in association it is 'do', "except in the cases of 'dicta' and 'dilia'")."""
+    Alone, 2 is 'di'; in association it is 'do' ("except in the cases of 'dicta' and 'dilia'")."""
     by_number: Dict[int, str] = {}
     for n in range(2, 1000):
         hundreds, low = divmod(n, 100)
@@ -111,8 +111,8 @@ def _count(word: str) -> Optional[int]:
 
 
 def _multiplier(word: str, enclosed: bool) -> Optional[int]:
-    """The number of a multiplying prefix before a name: 'di', 'tri',... and, before an enclosed name,
-    'bis', 'tris' and the term with 'kis' "formed by adding the ending 'kis' to the basic multiplicative
+    """The number of a multiplying prefix before a name: 'di', 'tri', ... and, before an enclosed name,
+    'bis', 'tris' and the term with 'kis' ("formed by adding the ending 'kis' to the basic multiplicative
     prefix ending in 'a'", 4 'tetrakis')."""
     if not enclosed:
         return _count(word)
@@ -185,7 +185,7 @@ _ORDER = {"ene": 2, "yne": 3}
 def _parent(text: str) -> Optional[Tuple[int, int, List[Tuple[int, int]]]]:
     """The parent chain a tail of the name reads as: (its length, the largest count it cites, its multiple bonds
     as (locant, order)), or None. A chain of five or more carbon atoms: its term is the numerical term with the
-    'a' elided before 'ane' and before one 'ene' / 'yne',, kept before a multiplied one."""
+    'a' elided before 'ane' and before one 'ene' / 'yne', kept before a multiplied one."""
     if text.endswith("ane"):
         n = _count(text[:-3] + "a")
         return (n, n, []) if n is not None and n >= 5 else None
@@ -225,7 +225,7 @@ def _facts_of(prefix: str, parent: Tuple[int, int, List[Tuple[int, int]]]) -> Op
     substituents: List[Tuple[str, int]] = []
     blocks = readings[0]
     if blocks and blocks[0].locants is None:
-        #: every substitutable position substituted by the same halogen, and the count says so
+        # every substitutable position substituted by the same halogen, and the count says so
         hydrogens = _free_hydrogens(length, multiple_bonds)
         if len(blocks) != 1 or blocks[0].name not in _HALOGENS or blocks[0].count != sum(hydrogens):
             return None

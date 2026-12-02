@@ -3,9 +3,9 @@ fallback (`_pure_linear_alkyl_len` -> `{stem}anoylamino`) had NO fragment-covera
 check, unlike its strict sibling `linear_acyl_amido_prefix`. So an N carrying a
 SECOND substituent besides the acyl had that substituent silently DROPPED:
 
-  -N(CH3)C(=O)CH3 -> 'ethanoylamino' (drops N-methyl -> denotes -NH-C(=O)CH3)
-  -N(CH3)CHO -> 'methanoylamino' (drops N-methyl)
-  -N(C(=O)CH3)2 -> 'ethanoylamino' (drops an ENTIRE acetyl group)
+  -N(CH3)C(=O)CH3 -> 'ethanoylamino'   (drops N-methyl -> denotes -NH-C(=O)CH3)
+  -N(CH3)CHO      -> 'methanoylamino'  (drops N-methyl)
+  -N(C(=O)CH3)2   -> 'ethanoylamino'   (drops an ENTIRE acetyl group)
 
 The N-rooted intercept routed these fragments to `_name_amino_branch`,
 making that wrong token the `name_substituent` output (previously they fell to the
@@ -17,7 +17,7 @@ name. (0-wrong is enforced by the producer being honest, not by alone.)
 
 ⚙ F-amido UPDATE: the mono-acyl N-substituted case (`-N(R')-C(=O)-R`) is no
 longer fail-closed -- `n_substituted_acyl_amido_prefix` now builds the CORRECT
- method-(1) prefix (`N-methylacetamido`, `N-methylformamido`), so the
+method-(1) prefix (`N-methylacetamido`, `N-methylformamido`), so the
 N-substituent is CITED, never dropped. The two single-acyl assertions below are
 flipped from `is None` to the built name (change-asserted-value; artifacts:
 (1) the Blue Book `2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)`; (2) OPSIN RT
@@ -41,11 +41,11 @@ def _amino(smi, frag, attach, parent):
 
 
 def test_n_methyl_acetamido_no_dropped_prefix():
-    # CN(C(C)=O)c1ccc(C(=O)O)cc1: C0-N1(-C2(=O3)-C4)-ring; frag {0,1,2,3,4}, attach N1.
+    # CN(C(C)=O)c1ccc(C(=O)O)cc1 : C0-N1(-C2(=O3)-C4)-ring ; frag {0,1,2,3,4}, attach N1.
     # F-amido: the N-methyl is now CITED (not dropped) -> the correct prefix.
     # lane/l17 fix a performance pass (change-asserted-value: the MOLECULE of the test changes, the expected value does not): the
-    # prefix is the amido prefix of a group that is not the principal group, the Blue Book; the amide
-    # is the suffix of the parent when it is the senior group,:32991), and since item 12 the helper declines
+    # prefix is the amido prefix of a group that is not the principal group (the Blue Book; the amide
+    # is the suffix of the parent when it is the senior group), and since item 12 the helper declines
     # the amide of a molecule whose principal group it is (``n_acyl_amido.group_is_principal``): the plain acetanilide
     # 'CN(C(C)=O)c1ccccc1' is 'N-methyl-N-phenylacetamide', its helper value is None; with a carboxylic acid (class 7a) the
     # amide is a prefix: '4-(N-methylacetamido)benzoic acid'. Mutation: with the old molecule the helper returns None.

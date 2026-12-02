@@ -1,10 +1,10 @@
 """Tests for functional group perception fixes and new FG patterns.
 
 a phase Plan 02: through
--: Aldehyde SMARTS fix (formaldehyde detection)
--: Amine SMARTS fix (sp2 carbon amines)
--: New FG patterns (hydroxamic acid, cyanate, thiocyanate, azo)
--: Seniority table entries for new FGs
+- Aldehyde SMARTS fix (formaldehyde detection)
+- Amine SMARTS fix (sp2 carbon amines)
+- New FG patterns (hydroxamic acid, cyanate, thiocyanate, azo)
+- Seniority table entries for new FGs
 """
 
 from rdkit import Chem
@@ -177,9 +177,9 @@ class TestSeniorityEntries:
         assert "hydroxamic_acid" in SENIORITY_ORDER
 
     def test_hydroxamic_acid_suffix_form(self):
-        # R8c /: hydroxamic acid is named via the
+        # R8c (/): hydroxamic acid is named via the
         # amide handler as 'N-hydroxy<stem>amide', NOT the retained 'hydroxamic
-        # acid' suffix. SUFFIX_FORMS entry is None (handler-emitted, no
+        # acid' suffix.  SUFFIX_FORMS entry is None (handler-emitted, no
         # substitutive suffix) — same contract as thioether, sulfoxide, etc.
         assert "hydroxamic_acid" in SUFFIX_FORMS
         assert SUFFIX_FORMS["hydroxamic_acid"] is None

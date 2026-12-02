@@ -42,7 +42,7 @@ DEFAULT_TIER_DECLINES = frozenset({
     "OCC(O[N+](=O)[O-])CO[N+](=O)[O-]",
     # Carbon-free (user decision 2026-11-02, "decide what the Blue Book says"): a preselected name at most, never a
     # PIN, so the default tier declines it. PREFERRED IUPAC NAMES (the Blue Book): the label 'PIN' goes to
-    # names of compounds "that also contain at least one carbon atom in their structure";:2058 "... the label
+    # names of compounds "that also contain at least one carbon atom in their structure"; "... the label
     # 'preselected name' is added to appropriate names". The strict path's name is asserted unchanged.
     "O=[N+]([O-])[O-]", "O=S([O-])[O-]", "[O-][Cl+][O-]", "[O-]N=O", "O=S([O-])O", "O=[PH]([O-])[O-]",
 })
@@ -65,7 +65,7 @@ def _dt_obj_name(namer_obj, smiles):
 # the retained lookup itself.
 @pytest.mark.parametrize("smi", [
     # "[S-2]" left this list in breadth job 3: the bare ion is 'sulfanediide' by the
-    # parent-hydride rule (the Blue Book-40902), asserted in
+    # parent-hydride rule (the Blue Book), asserted in
     # tests/unit/rules/test_breadth3_m15_small_ions.py; the salt word 'sulfide'
     # still names no bare ion
     "[H+]",              # bare proton
@@ -108,10 +108,10 @@ def test_inorganic_oxoanion_names(namer, smi, expected):
 @pytest.mark.parametrize("smi,expected", [
     ("C[N+](=O)[O-]", "nitromethane"),
     ("c1ccccc1[N+](=O)[O-]", "nitrobenzene"),
-    # alkyl nitrate ester: (the Blue Book-35918, 'Esters of
+    # alkyl nitrate ester: (the Blue Book, 'Esters of
     # mononuclear noncarbon oxoacids'), "Alkyl groups, aryl groups, etc. are cited
-    # as separate words... followed by the name of the appropriate anion";
-    # sibling 'pentyl nitrite (PIN)' (:35922)
+    # as separate words ... followed by the name of the appropriate anion";
+    # sibling 'pentyl nitrite (PIN)'
     ("CCO[N+](=O)[O-]", "ethyl nitrate"),
     ("OCC(O[N+](=O)[O-])CO[N+](=O)[O-]", "2,3-bis(nitrooxy)propan-1-ol"),
 ])

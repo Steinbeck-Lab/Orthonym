@@ -1,4 +1,4 @@
-""" numbering-feature ladder in compare_numbering (Wave-2 P0c
+"""numbering-feature ladder in compare_numbering (Wave-2 P0c
 Task 11). BB the Blue Book: (b) heteroatoms before (c) indicated
 hydrogen before (d) principal group suffix.
 """

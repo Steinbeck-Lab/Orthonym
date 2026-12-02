@@ -3,7 +3,7 @@
 These exercise ``name_t4_complete``'s control flow DIRECTLY, via monkeypatch
 on ``_best_effort_candidate`` -- no real ``GeneralEngineResult`` is needed
 yet (Task 3 builds the producer; Tasks 4-6 wire the cascade + namer.py). This
-module is NOT wired into ``Orthonym.name`` until Task 4, so a test that
+module is NOT wired into ``Orthonym.name()`` until Task 4, so a test that
 went through ``Orthonym(...).name(smi)`` here would exercise only the
 EXISTING namer and assert nothing about this skeleton.
 """
@@ -56,7 +56,7 @@ def _classified(smi):
     passes exactly this ``features`` shape, so the producer and its tests must
     use it too (``compute_features`` alone does NOT run ``_classify``, so it
     leaves ``principal_group`` unset -- see the Task-2 report). Perception and
-    classification are flag-independent, so a default ``Orthonym`` builds
+    classification are flag-independent, so a default ``Orthonym()`` builds
     the same object the dispatch would.
     """
     nm = Orthonym()
@@ -109,7 +109,7 @@ def test_universal_floor_names_former_unroutable_carbamate():
     ``CC(O)COC(=O)NN`` (cid 3017679) -- rungs 0-2 decline, and the candidate is the floor's
     (``final_floor``), coverage-complete and carrying no ``result_obj`` (verified downstream by
     ). Its name '1-[(hydrazinecarbonyl)oxy]-2-hydroxypropane' is OPSIN 2.9.0 round-trip exact
-    ('hydrazinecarbonyl (preferred prefix)',:33990).
+    ('hydrazinecarbonyl (preferred prefix)').
     """
     mol, feats = _classified("C1CCC(CC1)OC(=O)NP(=O)(Cl)Cl")
     name = t4_coverage.name_t4_complete(mol, feats)
@@ -162,7 +162,7 @@ def test_e1_pass_returns_name(monkeypatch):
     the spine's own proofs, which have their own dedicated tests."""
     mol = _mol()
     # In production the _Candidate.name and its result_obj.name are the SAME
-    # string (_run_general_e1 builds _Candidate(name=result.name,...)); the
+    # string (_run_general_e1 builds _Candidate(name=result.name, ...)); the
     # shared gate verifies result.name, so the sentinel carries it too.
     sentinel_result_obj = types.SimpleNamespace(bindings=(), name="good")
     monkeypatch.setattr(
@@ -407,7 +407,7 @@ def test_t4_polyfunctional_honest_abstain_no_partial(smi):
 # --- Task 4: the through-namer integration test (Tasks 2/3 deferred this) ---
 # The meaningful proof of the wiring: a molecule the PIN/default path abstains
 # on must EMIT a complete name once the best-effort/unverified tier is opted
-# in -- and it must round-trip OPSIN-exact , since the wiring routes
+# in -- and it must round-trip OPSIN-exact, since the wiring routes
 # the name through the same final round-trip ladder the engine's own name
 # gets. Kept in this file (not the isolation file) because it needs a live OPSIN
 # JVM; the isolation file stays JVM-cheap. The exact string is the producer's
@@ -489,7 +489,7 @@ def test_t4_wiring_does_not_fire_without_unverified_optin():
 @pytest.mark.opsin_gate
 def test_t4_unparseable_name_abstains_not_ships_unverified(monkeypatch):
     """FINAL-REVIEW FIX 1: a producer name OPSIN CANNOT PARSE must make the
-     recovery path ABSTAIN (None), never ship it with opsin_status='unverified'.
+    recovery path ABSTAIN (None), never ship it with opsin_status='unverified'.
 
     The shared emit ladder's ``elif not general_fallback_unverified: return None``
     is False for the opt-in, so BEFORE the fix an unparseable name shipped
@@ -499,7 +499,7 @@ def test_t4_unparseable_name_abstains_not_ships_unverified(monkeypatch):
     malformed and must not ship.
 
     Uses the CLASS-A abstainer, which the acceptance probe confirms enters the
-     branch of ``_try_general_engine_recovery`` (its own engine attempt
+    branch of ``_try_general_engine_recovery`` (its own engine attempt
     declines at allow_aromatic_general=False, so the producer is invoked).
     The first assertion proves the fix does NOT over-reject: the real producer's
     positively-round-tripping name still ships.

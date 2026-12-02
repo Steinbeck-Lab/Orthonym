@@ -1,8 +1,8 @@
-"""Nitrenes R-N:,.
+"""Nitrenes R-N:.
 
 '(CH3)2N-N: dimethylhydrazinylidene (PIN)' (the Blue Book) is built at the
-PIN tier. The '-aminylidene'/'-amidylidene' PINs ('benzenaminylidene (PIN)':40570,
-'acetamidylidene (PIN)':40649) are not OPSIN-parseable, so the PIN tier gives no
+PIN tier. The '-aminylidene'/'-amidylidene' PINs ('benzenaminylidene (PIN)',
+'acetamidylidene (PIN)') are not OPSIN-parseable, so the PIN tier gives no
 name and the best-effort tier ships '<R>azanylidene' with a non-PIN label. Every
 shipped name passes a strict OPSIN -r round trip.
 """

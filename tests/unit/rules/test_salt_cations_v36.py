@@ -1,6 +1,6 @@
 """ Milestone B1+B2 -- salt organic-cation producer + mixed/amine salts.
 
-Grounding spies: `internal notes`  and ``V36-a trace-B2.md``.
+Grounding spies: `internal notes` and ``V36-a trace-B2.md``.
 
 The 0-wrong core (Task 1) is an atom-coverage guard between ``route_charged``'s
 neutralize->re-enter step and the ionic-suffix step: the gate-DISABLED re-entry
@@ -36,7 +36,7 @@ def _rt_full(smi, name):
 @pytest.mark.parametrize("smi,expected", [
     # carbachol / bethanechol: acyclic QUATERNARY aminium -- already correct
     # wp7 change-asserted-value: (the Blue Book) keeps the locant '1' on a
-    # substituted ethane parent ('2-aminoethan-1-aminium chloride (PIN)':43572). Was
+    # substituted ethane parent ('2-aminoethan-1-aminium chloride (PIN)'). Was
     # '2-(carbamoyloxy)-N,N,N-trimethylethanaminium chloride'. OPSIN full-InChIKey exact.
     ("C[N+](C)(C)CCOC(N)=O.[Cl-]",
      "2-(carbamoyloxy)-N,N,N-trimethylethan-1-aminium chloride"),
@@ -163,8 +163,8 @@ def test_trometamol_cation_is_opsin_valid(namer):
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smi,expected", [
     # 2 ethylamine bases + malonate dianion + 2 [H+]; a cation with the cumulative
-    # suffix 'aminium' is multiplied by 'bis', the Blue Book,
-    # 'bis(methanaminium) sulfate (PIN)'; (1),:41431), not 'di'
+    # suffix 'aminium' is multiplied by 'bis' (the Blue Book,
+    # 'bis(methanaminium) sulfate (PIN)'), not 'di'
     ("CCN.CCN.O=C([O-])CC(=O)[O-].[H+].[H+]", "bis(ethanaminium) propanedioate"),
     # 2 ethylamine bases + oxalate dianion + 2 [H+]
     ("CCN.CCN.[O-]C(=O)C(=O)[O-].[H+].[H+]", "bis(ethanaminium) oxalate"),
@@ -180,7 +180,7 @@ def test_h_plus_base_hemisalt(namer, smi, expected):
 
 @pytest.mark.opsin_gate
 def test_h_plus_controls_unchanged(namer):
-    # halide hydroacid path still works (organic base. [H+]. [Cl-])
+    # halide hydroacid path still works (organic base . [H+] . [Cl-])
     assert namer.name("CCN.[H+].[Cl-]") == "ethanamine hydrochloride"
     # a bare proton + halide with NO base must still fail closed (0-wrong)
     assert is_failure_name(namer.name("[H+].[Cl-]"))
@@ -243,7 +243,7 @@ def test_h_plus_protonation_site_choice_is_spelling_deterministic(namer):
 def test_poly_anion_name_anion_fallback_rt_gate_regression(namer, smi, expected):
     # Carbon-free (user decision 2026-11-02, "decide what the Blue Book says"): a preselected name at most, never a
     # PIN, so the default tier declines it. PREFERRED IUPAC NAMES (the Blue Book): the label 'PIN' goes to
-    # names of compounds "that also contain at least one carbon atom in their structure";:2058 "... the label
+    # names of compounds "that also contain at least one carbon atom in their structure"; "... the label
     # 'preselected name' is added to appropriate names". The strict path's name is asserted unchanged.
     out = declined_pin_row(smi)["name"]
     assert out == expected, f"{smi} -> {out!r}"

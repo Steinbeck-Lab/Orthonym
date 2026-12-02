@@ -139,16 +139,16 @@ def test_multiplier_scope_is_never_confidently_wrong(token, truth):
     ("1,3-dioxa-6-aza-2-phosphaheptyl", 7),
     ("2,4-dioxabutyl", 4),
     ("2,4-dioxabut-3-en-1-yl", 4),
-    #... but a SUBST prefix (hydroxy/oxo/methyl) EARLIER in the SAME
+    # ... but a SUBST prefix (hydroxy/oxo/methyl) EARLIER in the SAME
     # composite token used to flip the multiplier into the "internal" branch
     # and multiply the replacement chain's atom count as if `di` were
     # multiplying a real substituent group -- the exact false ARITY_MISMATCH
     # that voided 3 correct, OPSIN-round-tripping a dev split rows (a phase
     # Task 2 measurement) via P6. The real correct counts, verified
     # atom-by-atom against the molecule graph in that measurement:
-    # O-P(=O)(OH)-O-C-C-N-C (7-atom "1,3-dioxa-6-aza-2-phosphaheptyl"
-    # skeleton + hydroxy-O + oxo-O = 9), and a 4-atom "2,4-dioxabutyl"
-    # skeleton + one methyl branch = 5.
+    #   O-P(=O)(OH)-O-C-C-N-C (7-atom "1,3-dioxa-6-aza-2-phosphaheptyl"
+    #   skeleton + hydroxy-O + oxo-O = 9), and a 4-atom "2,4-dioxabutyl"
+    #   skeleton + one methyl branch = 5.
     ("2-hydroxy-2-oxo-1,3-dioxa-6-aza-2-phosphaheptyl", 9),
     ("3-hydroxy-3-oxo-2,4-dioxa-3-phosphabutyl", 6),
     ("3-methyl-2,4-dioxabut-3-en-1-yl", 5),

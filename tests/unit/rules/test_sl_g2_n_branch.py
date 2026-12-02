@@ -1,6 +1,6 @@
 """SL lane G, G2: the group of a bridging amine follows the parent, and the chain on its nitrogen is one branch (pure).
 
- "Selection of the principal chain or senior ring system in secondary and tertiary amines"
+"Selection of the principal chain or senior ring system in secondary and tertiary amines"
 (the Blue Book): "When a choice for parent hydride is possible between a ring and a chain, the
 ring is preferred"; the nitrogen belongs to every parent it is bonded to. The perceived group keeps ONE
 bearing carbon of that nitrogen (the one with most heavy neighbours, a tie by atom index): the producers
@@ -93,7 +93,7 @@ def test_only_a_saturated_chain_carbon_starts_a_branch(smiles, is_chain):
     ("O=[N+]([O-])CCNc1ccccc1", False),              # a nitro group is a prefix only
 ])
 def test_a_branch_that_holds_an_amine_or_a_senior_group_is_no_prefix_of_an_amine_parent(smiles, held):
-    """ (the Blue Book) and (:26375): such a branch decides the parent itself."""
+    """(the Blue Book) and: such a branch decides the parent itself."""
     mol = Chem.MolFromSmiles(smiles)
     n = next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "N" and any(
         nb.GetIsAromatic() for nb in a.GetNeighbors()))

@@ -18,10 +18,10 @@ Naming algorithm:
 Reference: IUPAC 2013 Blue Book, (Lactones), (Replacement)
 
 Examples:
-    O=C1CCO1 (beta-propiolactone) -> oxetan-2-one
-    O=C1CCCO1 (gamma-butyrolactone) -> oxolan-2-one
-    O=C1CCCCO1 (delta-valerolactone) -> oxan-2-one
-    O=C1CCCCCO1 (epsilon-caprolactone) -> oxepan-2-one
+    O=C1CCO1      (beta-propiolactone)    -> oxetan-2-one
+    O=C1CCCO1     (gamma-butyrolactone)   -> oxolan-2-one
+    O=C1CCCCO1    (delta-valerolactone)   -> oxan-2-one
+    O=C1CCCCCO1   (epsilon-caprolactone)  -> oxepan-2-one
     O=C1CCCCCCCCCO1 (10-membered lactone) -> oxacycloundecan-2-one
 """
 
@@ -69,12 +69,12 @@ def is_monocyclic_lactone(mol) -> Optional[Dict]:
 
     # SMARTS: carbonyl(-like) carbon with a double-bonded chalcogen and a
     # single-bonded ester O. The double-bond partner may be O (ordinary
-    # lactone) or S/Se/Te (thiono / seleno / telluro lactone,;
+    # lactone) or S/Se/Te (thiono / seleno / telluro lactone);
     # the ester O stays O in every case (the ring oxygen).
-    # [CX3](=[O,S,#34,#52])[OX2]
-    # match[0] = carbonyl carbon
-    # match[1] = carbonyl chalcogen (=O/=S/=Se/=Te, exocyclic)
-    # match[2] = ester oxygen (-O-, must be in ring)
+    #   [CX3](=[O,S,#34,#52])[OX2]
+    #   match[0] = carbonyl carbon
+    #   match[1] = carbonyl chalcogen (=O/=S/=Se/=Te, exocyclic)
+    #   match[2] = ester oxygen (-O-, must be in ring)
     pattern = _compiled_smarts("[CX3](=[O,S,#34,#52])[OX2]")
     matches = mol.GetSubstructMatches(pattern)
 
@@ -112,7 +112,7 @@ def is_monocyclic_lactone(mol) -> Optional[Dict]:
                 if not is_monocyclic:
                     continue
 
-                # (a) cyclic carbonate: carbonyl bonded to TWO
+                # cyclic carbonate: carbonyl bonded to TWO
                 # ring oxygens -> 1,3-dioxan-2-one class. Detect a SECOND
                 # ring O bonded to the carbonyl C.
                 extra_o = None
@@ -241,7 +241,7 @@ def name_lactone_ring(ring_size: int, extra_o_locant: Optional[int] = None,
     Args:
         ring_size: Number of atoms in the lactone ring (3-50 supported).
         extra_o_locant: locant of a SECOND ring oxygen bonded to the
-            carbonyl carbon (cyclic carbonate, (a)). When set to
+            carbonyl carbon (cyclic carbonate). When set to
             3 (the only geometry this namer describes), builds the
             1,3-dioxa Hantzsch-Widman parent (1,3-dioxan-2-one). Any other
             value returns None (fail closed).
@@ -280,7 +280,7 @@ def name_lactone_ring(ring_size: int, extra_o_locant: Optional[int] = None,
     if suffix is None:
         return None
 
-    # (a) cyclic carbonate: two ring oxygens bonded to the
+    # cyclic carbonate: two ring oxygens bonded to the
     # carbonyl C. Only the 1,3 geometry (extra O at locant 3) is a valid
     # dioxanone/dioxolanone; anything else is out of this namer's scope.
     if extra_o_locant is not None:
@@ -360,12 +360,12 @@ def name_lactone_ring(ring_size: int, extra_o_locant: Optional[int] = None,
     # branch above; OPSIN parses both forms to the identical structure.
     #
     # (heading 'General methodology', the Blue Book),
-    #:16497: "For euphonic reasons, when the endings 'ene' and 'yne' are preceded
+    #: "For euphonic reasons, when the endings 'ene' and 'yne' are preceded
     # by a multiplying prefix and a locant the letter 'a' is inserted." The
     # chain prefix ends in a consonant ('tridec', 'tetracos'), so a multiplied
-    # ene takes the connecting 'a': '1-oxacyclotrideca-3,5-diene' (cf.,
-    #:8498, '1-oxacycloundeca-2,4,6,8,10-pentaene (PIN)'; with a suffix,
-    #:26555, '4-iminocyclohexa-2,5-dien-1-one (PIN)'). A single ene has no
+    # ene takes the connecting 'a': '1-oxacyclotrideca-3,5-diene' (cf.
+    #, '1-oxacycloundeca-2,4,6,8,10-pentaene (PIN)'; with a suffix
+    #, '4-iminocyclohexa-2,5-dien-1-one (PIN)'). A single ene has no
     # multiplying prefix and no 'a' ('1-oxacyclotridec-10-en-2-one').
     connecting_a = "a" if mult else ""
     ene_stem = f"1-oxacyclo{chain_prefix}{connecting_a}-{loc_str}-{mult}ene"
@@ -454,7 +454,7 @@ def name_monocyclic_lactone(mol) -> Optional[str]:
         if len(ene_locants) != len(_dbl):
             return None  # a double-bond atom fell outside the numbering -> fail closed
 
-    # (a) cyclic carbonate: the second ring O bonded to the
+    # cyclic carbonate: the second ring O bonded to the
     # carbonyl C sits at locant 3 by the O=1, carbonyl C=2 numbering.
     extra_o_locant = 3 if info.get("extra_ring_O_idx") is not None else None
     parent_name = name_lactone_ring(
@@ -529,7 +529,7 @@ def name_monocyclic_lactone(mol) -> Optional[str]:
     return name
 
 
-# (c) and (g) element orders (the Blue Book,:19418)
+# and (g) element orders (the Blue Book)
 _P44_2_1_C_ORDER = ('F', 'Cl', 'Br', 'I', 'O', 'S', 'Se', 'Te', 'P', 'As', 'Sb', 'Bi',
                     'Si', 'Ge', 'Sn', 'Pb', 'B', 'Al', 'Ga', 'In', 'Tl')
 _P44_2_1_G_ORDER = ('F', 'Cl', 'Br', 'I', 'O', 'S', 'Se', 'Te', 'N', 'P', 'As', 'Sb',
@@ -537,7 +537,7 @@ _P44_2_1_G_ORDER = ('F', 'Cl', 'Br', 'I', 'O', 'S', 'Se', 'Te', 'N', 'P', 'As', 
 
 
 def _ring_system_seniority_key(mol, system, rings):
-    """ (a)-(g) (the Blue Book-19418) as a key: larger is senior."""
+    """-(g) (the Blue Book) as a key: larger is senior."""
     syms = [mol.GetAtomWithIdx(a).GetSymbol() for a in system]
     hetero = [x for x in syms if x != 'C']
     c_rank = min((_P44_2_1_C_ORDER.index(x) for x in hetero if x in _P44_2_1_C_ORDER),
@@ -591,13 +591,13 @@ def another_ring_ketone_system_is_senior(mol, lactone_ring, only=None) -> bool:
     a pseudoketone: an exocyclic =O on a ring carbon) outranks the lactone's ring as
     the parent: more such carbonyl groups, or as many and senior by.
 
-     (the Blue Book): "There is no seniority order difference between
+    (the Blue Book): "There is no seniority order difference between
     ketones and pseudoketones. When necessary, the maximum number of carbonyl groups
     or doubly bonded oxygen atoms, the seniority order between chains and rings, and
     between rings and ring systems, are considered"; ':29648 4-(4-oxocyclohexyl)
     oxolan-2-one (PIN) [... a heterocyclic ring is senior to a carbocyclic ring, see
     ]'. So '5-(4-oxo-3,4-dihydro-2H-1-benzopyran-2-yl)oxolan-2-one' is not
-    the PIN: 1-benzopyran has more rings (d)) and one carbonyl, as the
+    the PIN: 1-benzopyran has more rings and one carbonyl, as the
     oxolane has."""
     try:
         ri = mol.GetRingInfo()
@@ -648,11 +648,11 @@ def another_ring_ketone_system_is_senior(mol, lactone_ring, only=None) -> bool:
 # ---------------------------------------------------------------------------
 
 def name_cyclic_polyester(mol) -> Optional[str]:
-    """: name a cyclic di-/polyester (lactide) as a Hantzsch-Widman
+    """name a cyclic di-/polyester (lactide) as a Hantzsch-Widman
     heterocycle whose acyl carbons are expressed with a ``-dione``/``-trione``
     suffix::
 
-        O=C1COC(=O)CO1 (glycolide) -> 1,4-dioxane-2,5-dione (PIN)
+        O=C1COC(=O)CO1   (glycolide)  -> 1,4-dioxane-2,5-dione (PIN)
 
     The single-carbonyl lactone namer (:func:`name_monocyclic_lactone`) fails
     closed on this class because a SECOND ring oxygen is itself an ester O
@@ -845,7 +845,7 @@ def lactone_outranked(features, ring_system, senior_system=None) -> bool:
     """True when the principal group of ``features`` is an ester whose every match is a lactone of ``ring_system``
     (ring carbon and ring oxygen) and another ring system with a ring carbonyl outranks it
     (:func:`another_ring_ketone_system_is_senior`): lactones are named as heterocycles, pseudoketones of class 16 like
-    ketones, the Blue Book;,:29628), so the ring choice is, not the ester class
+    ketones (the Blue Book), so the ring choice is not the ester class
     ('3-(2-oxomorpholin-3-yl)azepan-4-one', not '3-(4-oxoazepan-3-yl)morpholin-2-one'). ``senior_system`` is the one
     ring the caller would make the parent; None asks about any ring system."""
     if features.principal_group != 'ester' or not features.principal_group_atoms:
@@ -865,11 +865,11 @@ def lactone_outranked(features, ring_system, senior_system=None) -> bool:
 
 def lactone_parent_checked(features, name):
     """Return ``name``, recorded below the PIN when its parent ring (``features.principal_ring``) holds the lactone and
-    another ring system with a ring carbonyl outranks it, the Blue Book; (d),:19415).
-    The unsaturated lactone rings that:func:`is_monocyclic_lactone` leaves to the heterocycle producer come here:
+    another ring system with a ring carbonyl outranks it (the Blue Book).
+    The unsaturated lactone rings that :func:`is_monocyclic_lactone` leaves to the heterocycle producer come here:
     '6-(4-oxo-3,4-dihydro-2H-1-benzopyran-2-yl)-5,6-dihydro-2H-pyran-2-one' is not the PIN, the 1-benzopyran has more
-    rings; '6-(4-oxocyclohexyl)-5,6-dihydro-2H-pyran-2-one' keeps its label, a heterocycle outranks a carbocycle
-    (a),:19412)."""
+    rings; '6-(4-oxocyclohexyl)-5,6-dihydro-2H-pyran-2-one' keeps its label, a heterocycle outranks a carbocycle (
+    (a))."""
     if name and lactone_outranked(features, getattr(features, 'principal_ring', None) or ()):
         from ..metrics.provenance import record_non_pin_label
         record_non_pin_label(name)
@@ -879,8 +879,8 @@ def lactone_parent_checked(features, name):
 def ring_carbonyl_core_checked(mol, core_atoms, name):
     """Return ``name``, a fused-ring name built on ``core_atoms`` with a ketone or pseudoketone suffix ('-one'),
     recorded below the PIN when another ring system with a ring carbonyl outranks the core's system
-    (:func:`another_ring_ketone_system_is_senior`;, the Blue Book, "no seniority order difference
-    between ketones and pseudoketones"; (d) more rings,:19415). The fused-core match takes the first
+    (:func:`another_ring_ketone_system_is_senior`; the Blue Book, "no seniority order difference
+    between ketones and pseudoketones"; more rings). The fused-core match takes the first
     catalog core it finds: '3-(4-oxo-4H-naphtho[1,2-b]pyran-2-yl)-2H-1-benzopyran-2-one' is not the PIN, the
     naphthopyran has more rings than the 1-benzopyran."""
     core = {a for a in (core_atoms or ()) if mol.GetAtomWithIdx(a).IsInRing()}   # the map also holds the =O atoms

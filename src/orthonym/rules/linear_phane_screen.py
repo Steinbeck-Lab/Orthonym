@@ -1,33 +1,33 @@
-"""Can a linear phane name be the PIN of this molecule? (2); fail closed).
+"""Can a linear phane name be the PIN of this molecule? (fail closed).
 
-``### **** Preferred IUPAC names in phane nomenclature`` (the Blue Book),
- (2) (:23829): "linear phanes consist of four or more rings or ring systems, two of
+``### Preferred IUPAC names in phane nomenclature`` (the Blue Book),
+: "linear phanes consist of four or more rings or ring systems, two of
 which must be terminal, and together with acyclic atoms or chains must consist of at least
-seven nodes (components)"; (:23901): "Phane nomenclature is used to generate
+seven nodes (components)";: "Phane nomenclature is used to generate
 preferred IUPAC names for ring assemblies and linear acyclic/cyclic compounds that include a
 minimum of seven nodes including at least four rings or ring systems, two of which must be
 terminal, even though the compounds could also be named by substitutive or multiplicative
 nomenclature."
 
 The phane parent still has to win first: "These criteria must always be applied before
-those applicable to rings and ring systems (see and to chains (see ",
-:18873), and a linear phane is one of the ring-system types ("(f) linear phane system",
-:19541). A principal characteristic group whose carbonyl carbon and heteroatom are both skeletal
+those applicable to rings and ring systems and to chains " (
+), and a linear phane is one of the ring-system types ("(f) linear phane system",
+). A principal characteristic group whose carbonyl carbon and heteroatom are both skeletal
 nodes (an acyclic -CO-NH-, -CO-O-) or whose nitrogen is a node (an -NH- between two rings) is cited
 by a phane name as 'oxo' + 'aza'/'oxa' or as 'aza', never as the suffix: the phane parent cites
-fewer suffixes than the substitutive parent and is not the PIN,:18875). Nilotinib,
+fewer suffixes than the substitutive parent and is not the PIN. Nilotinib,
 whose every qualifying path runs through its amide carbon and nitrogen, keeps the benzamide PIN.
 A ketone or pseudoketone carbon on the skeleton is different: the phane name cites it as '-one'
 ("an acyclic compound having a carbonyl group linked to a heteroatom belonging to a ring or ring
-system",:1878;,:33127 "An N-acyl group attached to a nitrogen atom of a heterocyclic
+system"; "An N-acyl group attached to a nitrogen atom of a heterocyclic
 system is now preferably named as a pseudoketone"), so such a group never takes the phane out of
 the running (venadaparib, olaparib).
 
 This screen answers True (a phane name may be the PIN: a substitutive name is then a general
 name, never a certified PIN) unless it can show that no qualifying path exists, or that every
 qualifying path takes in a non-ring atom of every principal-group instance and cites none of
-them as '-one'. Simplified skeleton,:14857): each ring or ring system (fused, bridged,
-spiro) is one node, rings joined by a bond stay separate nodes,:14911), every
+them as '-one'. Simplified skeleton: each ring or ring system (fused, bridged,
+spiro) is one node, rings joined by a bond stay separate nodes, every
 acyclic heavy atom is one node; the condensed graph is a forest, so every path between two ring
 nodes is an unbranched skeleton with two terminal rings. Whether each ring system is an allowed
 amplificant is not checked: that only makes the screen answer True more often.
@@ -46,8 +46,8 @@ _MEMO_MOL = None
 _MEMO: Dict[str, bool] = {}
 
 #: an acyclic neighbour of these elements makes a skeletal carbonyl an amide, ester or acid
-#: halide carbon, cited by a phane name as 'oxo' + a replacement prefix (:1878 "other than esters
-#: or acid anhydrides... except for nitrogen and halogens")
+#: halide carbon, cited by a phane name as 'oxo' + a replacement prefix ("other than esters
+#: or acid anhydrides ... except for nitrogen and halogens")
 _ABSORBING = frozenset({7, 8, 16, 34, 52, 9, 17, 35, 53})
 
 
@@ -102,8 +102,8 @@ def _qualifying_paths(mol) -> List[List[Tuple[str, int]]]:
 
 def _cited_as_one(mol, idx: int) -> bool:
     """A skeletal carbon with a terminal =O, =S, =Se or =Te that a phane name cites as '-one'
-    ('-thione',...): a ketone, or a pseudoketone whose heteroatom is a ring atom (:1878,
-     :33127). A carbonyl with an acyclic N, O, S, Se, Te or halogen neighbour is an amide,
+    ('-thione', ...): a ketone, or a pseudoketone whose heteroatom is a ring atom (
+    ). A carbonyl with an acyclic N, O, S, Se, Te or halogen neighbour is an amide,
     ester or acid halide carbon and is not cited as '-one'."""
     atom = mol.GetAtomWithIdx(idx)
     if atom.GetAtomicNum() != 6:
@@ -150,7 +150,7 @@ def _compute(mol) -> bool:
 
 
 def phane_may_be_pin(mol) -> bool:
-    """True when a linear phane name may be the PIN (2)); fails closed (True) on
+    """True when a linear phane name may be the PIN; fails closed (True) on
     error. Memoised per molecule object."""
     global _MEMO_MOL, _MEMO
     if _MEMO_MOL is not mol:

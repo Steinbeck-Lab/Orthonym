@@ -5,10 +5,10 @@ decomposition engine named ``CONC(C)=O`` 'N-(O-methylhydroxyl)acetamide' and the
 amide 'N-(O-benzylhydroxyl)-2-[...]acetamide' (``O-methylhydroxyl`` is no prefix of the Blue Book),
 and declined the Weinreb amides (the default tier shipped nothing for ``CC(=O)N(C)OC``).
 
- "N-SUBSTITUTION OF AMINES AND IMINES BY HETEROATOMS" (the Blue Book): "Substitution of
-amines is permitted by -OR, -SR, -SeR, and -TeR groups" (:26596);
-"N,O-Disubstitution of hydroxylamine" (:38372), 'N-methoxymethanamine (PIN)' (:38380);
-"Hydroxamic acids" (:32821): "named as N-hydroxy amides", 'N-hydroxypropanamide (PIN)' (:32825).
+"N-SUBSTITUTION OF AMINES AND IMINES BY HETEROATOMS" (the Blue Book): "Substitution of
+amines is permitted by -OR, -SR, -SeR, and -TeR groups"
+"N,O-Disubstitution of hydroxylamine", 'N-methoxymethanamine (PIN)'
+"Hydroxamic acids": "named as N-hydroxy amides", 'N-hydroxypropanamide (PIN)'.
 INFERRED: the Blue Book gives no N-alkoxy amide PIN; each expected name follows from these rules.
 """
 import pytest
@@ -24,7 +24,7 @@ pytestmark = pytest.mark.opsin_gate
     ("CC(=O)N(C)OC", "N-methoxy-N-methylacetamide"),
     ("CON(C)C(=O)c1ccccc1", "N-methoxy-N-methylbenzamide"),
     ("CCN(C(=O)c1ccccc1)OC", "N-ethyl-N-methoxybenzamide"),
-    #, verbatim: unchanged by the N-alkoxy rule
+    # verbatim: unchanged by the N-alkoxy rule
     ("CC(=O)NO", "N-hydroxyacetamide"),
 ])
 def test_n_alkoxy_amide_pin(smiles, pin):
@@ -52,7 +52,7 @@ def test_n_alkoxy_sulfonamide_pin(smiles, pin):
 
 SULFONAMIDE_DEFAULT_TIER = [
     # a compound R-oxy N-substituent is enclosed: (the Blue Book) "Parentheses are
-    # used around compound... prefixes", (:7416) brackets where parentheses are used
+    # used around compound ... prefixes", brackets where parentheses are used
     ("CS(=O)(=O)NOCc1ccccc1", "N-(benzyloxy)methanesulfonamide"),
     ("CS(=O)(=O)NOCCCCC", "N-(pentyloxy)methanesulfonamide"),
     ("CS(=O)(=O)NOC(C)C", "N-[(propan-2-yl)oxy]methanesulfonamide"),

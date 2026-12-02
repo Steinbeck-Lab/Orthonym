@@ -1,18 +1,18 @@
-"""PIN class program, Task 20: anhydrides of noncarbon acids,,.
+"""PIN class program, Task 20: anhydrides of noncarbon acids.
 
- "Pseudoesters" (the Blue Book): when 'E', in R-CO-O-E, is B, Al, In, Ga, Tl, Si, Ge, Sn,
+"Pseudoesters" (the Blue Book): when 'E', in R-CO-O-E, is B, Al, In, Ga, Tl, Si, Ge, Sn,
 Pb, N (cyclic), P, As, Sb or Bi, "the pseudoester is named as a traditional ester, unless other names must be
 selected in accordance with the seniority order of classes, in decreasing order: salts > acids > anhydrides >
-esters. For anhydrides, see." The book's esters stay esters: 'trimethylsilyl acetate (PIN)' (:32053),
-'phosphinan-1-yl benzoate (PIN)' (:32064); its anhydride is 'acetic phosphinous anhydride (PIN)' (:32064 ff.).
- "Mixed anhydrides" (:32253): "Mixed anhydrides with carbonic acid, cyanic acid, and inorganic acids are
-named as anhydrides", 'benzoic phosphinous anhydride (PIN)' (:32280); "Anhydrides of mononuclear
-noncarbon oxoacids" (:35982): 'acetic dimethylarsinic anhydride (PIN)' (:35992), 'acetic dimethylborinic
-anhydride (PIN)' (:35990). The two acids are cited in alphabetical order, without 'acid', before 'anhydride'.
+esters. For anhydrides, see." The book's esters stay esters: 'trimethylsilyl acetate (PIN)',
+'phosphinan-1-yl benzoate (PIN)'; its anhydride is 'acetic phosphinous anhydride (PIN)'.
+"Mixed anhydrides": "Mixed anhydrides with carbonic acid, cyanic acid, and inorganic acids are
+named as anhydrides", 'benzoic phosphinous anhydride (PIN)'; "Anhydrides of mononuclear
+noncarbon oxoacids": 'acetic dimethylarsinic anhydride (PIN)', 'acetic dimethylborinic
+anhydride (PIN)'. The two acids are cited in alphabetical order, without 'acid', before 'anhydride'.
 
 Not built here (internal notes): 'dimethylborinic acid' has no name in the pipeline, so
 the borinic row stays an ester name; the polybasic acids (boric, phosphoric: the numerical prefix of the
-anhydride linkages,:32283) and the choice of the O-anhydride over an S-anhydride,:32451).
+anhydride linkages) and the choice of the O-anhydride over an S-anhydride.
 """
 import pytest
 
@@ -21,10 +21,10 @@ from tests.support.pin_tiers import assert_pin_at_both_tiers
 pytestmark = pytest.mark.opsin_gate
 
 PIN_ROWS = [
-    ("CC(=O)OP", "acetic phosphinous anhydride"),                      #:32064 ff.,
+    ("CC(=O)OP", "acetic phosphinous anhydride"),                      #
     ("CC(=O)OP(C)C", "acetic dimethylphosphinous anhydride"),
-    ("O=C(OP)c1ccccc1", "benzoic phosphinous anhydride"),              #,:32280
-    ("CC(=O)O[As](C)(C)=O", "acetic dimethylarsinic anhydride"),       #,:35992
+    ("O=C(OP)c1ccccc1", "benzoic phosphinous anhydride"),              #
+    ("CC(=O)O[As](C)(C)=O", "acetic dimethylarsinic anhydride"),       #
 ]
 
 # The same class, other members (each read back by assert_pin_at_both_tiers).
@@ -32,16 +32,16 @@ PIN_ROWS_MORE = [
     ("CC(=O)OP(C)c1ccccc1", "acetic methyl(phenyl)phosphinous anhydride"),
     ("CC(=O)OP(C)(C)=O", "acetic dimethylphosphinic anhydride"),
     ("CC(=O)O[Sb](C)C", "acetic dimethylstibinous anhydride"),
-    # (:32253) "citing in alphabetical order the names of the two acids": an acid name is a whole name,
-    # (:3477) "considered to begin with the first letter of its complete name": 'dimethylphosphinous' stands
+    # "citing in alphabetical order the names of the two acids": an acid name is a whole name,
+    # "considered to begin with the first letter of its complete name": 'dimethylphosphinous' stands
     # at 'd', before 'formic'
     ("O=COP(C)C", "dimethylphosphinous formic anhydride"),
 ]
 
 # The Blue Book's esters of pseudoesters, which stay esters, and the groups the rule does not take.
 CONTROL_ROWS = [
-    ("CC(=O)O[Si](C)(C)C", "trimethylsilyl acetate"),                  #:32053
-    ("O=C(OP1CCCCC1)c1ccccc1", "phosphinan-1-yl benzoate"),            #:32064, ring phosphorus
+    ("CC(=O)O[Si](C)(C)C", "trimethylsilyl acetate"),                  #
+    ("O=C(OP1CCCCC1)c1ccccc1", "phosphinan-1-yl benzoate"),            #, ring phosphorus
     ("CC(=O)O[P@](C)c1ccccc1", "(R)-methyl(phenyl)phosphanyl acetate"),  # a stereogenic E is not built
 ]
 

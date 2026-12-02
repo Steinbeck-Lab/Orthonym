@@ -1,7 +1,7 @@
 """A fused hydro ring system whose N=C-N unit is part of the ring is named by fusion nomenclature.
 
 The amidine group is the characteristic group "-C(=NH)-NH2" "attached to a cyclic parent hydride":
- "Suffixes for amidines" (the Blue Book),:34200 "All the other suffixes are used to
+"Suffixes for amidines" (the Blue Book), "All the other suffixes are used to
 name acyclic polyamidines and all amidines having the suffix attached to a cyclic parent hydride".
 A ring that holds the carbon and both nitrogens of the N=C-N unit has those three atoms as skeletal
 atoms of the heterocycle, so no '-imidamide' suffix stands on it and the ring system is the parent.
@@ -9,9 +9,9 @@ atoms of the heterocycle, so no '-imidamide' suffix stands on it and the ring sy
 and declined, so 1,8-diazabicyclo[5.4.0]undec-7-ene (DBU) and 1,5-diazabicyclo[4.3.0]non-5-ene (DBN)
 and their cations had no name at any tier; the same defect was fixed for the monocycles in
 ``ions._ring_bears_principal_group``. The names are the fusion names of with the hydro
-prefixes of (:16872) and the numbering of (:3219); the cations add the suffix 'ium'
-to the neutral parent "General rule for systematically naming cationic centers in
-parent hydrides",:41366,:41368), at the fixed fusion locant of the protonated nitrogen.
+prefixes of and the numbering of; the cations add the suffix 'ium'
+to the neutral parent ("General rule for systematically naming cationic centers in
+parent hydrides"), at the fixed fusion locant of the protonated nitrogen.
 """
 import pytest
 from rdkit import Chem
@@ -51,7 +51,7 @@ def _mol_groups(smiles):
 @pytest.mark.parametrize("smiles", ["C1CCC2=NCCCN2CC1", "C1CC2=NCCCN2C1", "C1CCN2CCN=C2C1"])
 def test_the_ring_amidine_is_set_aside_when_all_three_atoms_are_ring_atoms(smiles):
     """The red side: ``get_principal_group`` names the ring N=C-N unit 'amidine'; with the unit set
-    aside there is no principal group and the ring system is the parent:34200)."""
+    aside there is no principal group and the ring system is the parent."""
     mol, groups = _mol_groups(smiles)
     assert get_principal_group(mol, groups)[0] == "amidine"
     rest = without_ring_skeleton_amidine(groups, set(range(mol.GetNumAtoms())))
@@ -61,7 +61,7 @@ def test_the_ring_amidine_is_set_aside_when_all_three_atoms_are_ring_atoms(smile
 
 def test_an_amidine_with_an_atom_outside_the_ring_system_is_kept():
     """A '-carboximidamide' on a ring (benzamidine) and an amidine whose =NH is exocyclic are
-    groups of the molecule, not the ring:34200 'attached to a cyclic parent
+    groups of the molecule, not the ring ('attached to a cyclic parent
     hydride'); the dict is returned unchanged."""
     for smiles, ring in (("NC(=N)c1ccccc1", set(range(2, 8))), ("N=C1CCCC2CCCN12", set(range(1, 10)))):
         mol, groups = _mol_groups(smiles)

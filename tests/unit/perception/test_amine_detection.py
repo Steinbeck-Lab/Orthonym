@@ -1,8 +1,8 @@
 """
-Unit tests for vinyl amine detection .
+Unit tests for vinyl amine detection.
 
 Ensures secondary and tertiary amine SMARTS patterns detect amines bonded
-to sp2 (vinyl) carbons, not just sp3 and aromatic carbons. Also verifies
+to sp2 (vinyl) carbons, not just sp3 and aromatic carbons.  Also verifies
 that amide and guanidine exclusions are preserved (no false positives).
 """
 

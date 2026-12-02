@@ -1,17 +1,17 @@
-""" NUMBERING, criterion (i): the direction of numbering of an isotopically modified compound.
+"""NUMBERING, criterion (i): the direction of numbering of an isotopically modified compound.
 
 Cited rules (the Blue Book, with their section headings):
 
-* NUMBERING (:3219), criterion (i) (:3336): "When there is a choice between equivalent numberings in an
+* NUMBERING, criterion (i): "When there is a choice between equivalent numberings in an
   isotopically unmodified compound, the starting point and the direction of numbering of the analogous
   isotopically substituted compound are chosen so as to give lowest locants to the modified atoms or groups
   considered together as a set in increasing numerical order. If a choice still remains, the lower locant is
   given to the nuclide of higher atomic number. In the case of different nuclides of the same element, the
-  lower locant is assigned to the nuclide of higher mass number". Its example (:3344): '(2S,4R)-(4-2H1,2-3H1)
+  lower locant is assigned to the nuclide of higher mass number". Its example: '(2S,4R)-(4-2H1,2-3H1)
   pentane (PIN) [not (2R,4S)-(2-2H1,4-3H1)pentane; isotopic modifications have seniority for low locants over
   stereodescriptors described in (j) below]'.
-* Priority between isotopically substituted and unmodified atoms or groups (:44170): the same rule.
-* (:21516),.6: the same order for the senior parent structure.
+* Priority between isotopically substituted and unmodified atoms or groups: the same rule.
+*,.6: the same order for the senior parent structure.
 
 The names are checked against the rule independently of the decorator: every assignment of the cited locants to
 the same descriptor that OPSIN reads as the same molecule is an equivalent numbering, and the name's own

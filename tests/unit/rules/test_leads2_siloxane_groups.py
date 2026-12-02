@@ -1,26 +1,26 @@
 """LEADS2 topic 3 (SILOX): organyl groups on the hub atoms of an a(ba)n chain ('hexamethyldisiloxane').
 
-Blue Book, all in ``the Blue Book``:
+Blue Book, all in the Blue Book:
 
-* ``****`` under ```` Heterogeneous acyclic parent hydrides (:8014): the unbranched chain of
+* ```` under Heterogeneous acyclic parent hydrides: the unbranched chain of
   alternating atoms is named by "a multiplying prefix denoting the number of atoms of the terminal element followed
   by the 'a' term for that element, then the 'a' term of the other element in the chain and the ending 'ane'", and
-  (:8016) "These parent hydrides are preselected parent hydrides (see and have priority to receive preferred
+  "These parent hydrides are preselected parent hydrides and have priority to receive preferred
   IUPAC names, as long as they are used to name compounds containing carbon."
 * A group on such a parent is a prefix of the name: 'Cl-SiH2-O-SiH3 chlorodisiloxane (from disiloxane, a preselected
-  name)' (:2945, ``****``); 'H3Si-O-SiH2-COOH disiloxanecarboxylic acid (PIN)' (:29896);
-  ``****`` (:23535) 'SnH3-O-SnH2-O-SnH3 tristannoxane (preselected name) [not bis(stannyloxy)stannane]'.
-* The chain is one heterounit, so skeletal replacement is not asked for: ``****`` (:23348) "Skeletal
+  name)' (````); 'H3Si-O-SiH2-COOH disiloxanecarboxylic acid (PIN)';
+  ```` 'SnH3-O-SnH2-O-SnH3 tristannoxane (preselected name) [not bis(stannyloxy)stannane]'.
+* The chain is one heterounit, so skeletal replacement is not asked for: ```` "Skeletal
   replacement ('a') nomenclature rather than substitutive or multiplicative names must be used to generate preferred
   IUPAC names for acyclic structures when four or more heterounits are present in an unbranched chain containing at
-  least one carbon atom", and (:23350) "A heterounit is a set of heteroatoms having a name of its own such as...
+  least one carbon atom", and "A heterounit is a set of heteroatoms having a name of its own such as ...
   -SiH2-O-SiH2-, disiloxane-1,3-diyl".
-* Locants: ``****`` (:3007) "All locants are omitted in compounds or substituent groups in which all
-  substitutable positions are completely substituted or modified... in the same way"; ``****`` (:2938)
+* Locants: ```` "All locants are omitted in compounds or substituent groups in which all
+  substitutable positions are completely substituted or modified ... in the same way"````
   "The locant is omitted in monosubstituted symmetrical parent hydrides or parent compounds where there is only one
-  kind of substitutable hydrogen"; ``### **** NUMBERING`` (:3219) (f) "detachable alphabetized prefixes, all
+  kind of substitutable hydrogen"``### NUMBERING`` (f) "detachable alphabetized prefixes, all
   considered together in a series of increasing numerical order" and (g) "lowest locants for the substituent cited
-  first as a prefix in the name"; ```` (:2869) cites every locant otherwise.
+  first as a prefix in the name"; cites every locant otherwise.
 
 Every expected name is read back by a fresh OPSIN call (``assert_pin_at_both_tiers``). The book prints no
 'hexamethyldisiloxane': the names are the rules above applied (reasoning-backed, not a worked example).
@@ -91,6 +91,6 @@ def test_the_bare_names_do_not_move():
         row = name_default(smiles)
         assert (row["name"], row["tier"]) == (name, "pin_verified"), row
     # the carbon-free siloxanes keep their names below the PIN: changed asserted labels 2026-11-02 (user decision
-    # "decide what the Blue Book says"; were pin_verified), ``pin_tiers.CARBON_FREE_RULE``,:2056,:2058)
+    # "decide what the Blue Book says"; were pin_verified)``pin_tiers.CARBON_FREE_RULE``
     for smiles, name in (("[SiH3]O[SiH3]", "disiloxane"), ("[SiH3]O[SiH2]O[SiH3]", "trisiloxane")):
         assert_preselected_at_both_tiers(smiles, name)

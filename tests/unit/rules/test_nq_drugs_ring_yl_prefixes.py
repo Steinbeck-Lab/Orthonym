@@ -1,22 +1,22 @@
 """Ring-yl prefixes of the drug lane (``rules.ring_substituents``).
 
 - A fragment of two or more ring systems joined by bonds: the ring system that holds the free
-  valence is the stem, the others are its ring-yl prefixes, the Blue Book;
-  '4-(pyridin-4-yl)benzamide (PIN)',:32893); identical rings joined by a bond are a ring
-  assembly ('[1,1'-biphenyl]-4-yl',,:15560).
-- A ring system joined to the parent through one -NH-, -O- or -S-: 'anilino',
-  :26139), '(R)amino' ('N-phenylpyridin-3-amine (PIN)',:26245), 'phenoxy', '(R)oxy'
-  ('2-[(pyridin-3-yl)oxy]pyrazine (PIN)',:27772), '(R)sulfanyl' ('3-chloro-7-[(4-chloro-3-
-  nitroquinolin-7-yl)sulfanyl]-4-nitroquinoline (PIN)',:22088).
+  valence is the stem, the others are its ring-yl prefixes (the Blue Book;
+  '4-(pyridin-4-yl)benzamide (PIN)'); identical rings joined by a bond are a ring
+  assembly ('[1,1'-biphenyl]-4-yl').
+- A ring system joined to the parent through one -NH-, -O- or -S-: 'anilino' (
+  ), '(R)amino' ('N-phenylpyridin-3-amine (PIN)'), 'phenoxy', '(R)oxy'
+  ('2-[(pyridin-3-yl)oxy]pyrazine (PIN)'), '(R)sulfanyl' ('3-chloro-7-[(4-chloro-3-
+  nitroquinolin-7-yl)sulfanyl]-4-nitroquinoline (PIN)').
 - "When they relate to substituent groups, they are cited at the front of the corresponding
-  prefix",:44643): the multi-system producer and the connective cite no
+  prefix": the multi-system producer and the connective cite no
   stereodescriptor, so a fragment with a stereocentre is left to the producers that were there
   before them, at every tier.
-- (2) (:23829): where a linear phane name may be the PIN, the PIN tier builds no
+- where a linear phane name may be the PIN, the PIN tier builds no
   substitutive name through these prefixes (``rules.linear_phane_screen``).
-- (:15542): a molecule that joins two identical ring systems by a bond is a ring assembly,
+- a molecule that joins two identical ring systems by a bond is a ring assembly,
   the parent of its PIN ('(1P)-2',5'-dimethoxy-6-nitro[1,1'-biphenyl]-2-carboxylic acid (PIN)',
-  :49805), mancude and saturated forms of one ring alike,:24153); these producers
+  ), mancude and saturated forms of one ring alike; these producers
   decline it at every tier (``rules.ring_assembly_screen``).
 """
 import pytest
@@ -107,9 +107,9 @@ def test_a_stereocentre_in_a_connective_ring_yl_declines(smiles, a, b, mancude):
 
 @pytest.mark.parametrize("smiles,misplaced,best_effort", [
     # the descriptor of the ring-yl stands at the front of its prefix, with the locant of the prefix
-    # NAMING OF STEREOISOMERS, the Blue Book,:44643: "When they relate to substituent
+    # (NAMING OF STEREOISOMERS, the Blue Book,: "When they relate to substituent
     # groups, they are cited at the front of the corresponding prefix. They are preceded by a
-    # numerical or letter locant..."; the example under,:7489,
+    # numerical or letter locant ..."; the example under,
     # '10-{[(3S)-1-phosphabicyclo[2.2.2]octan-3-yl]methyl}-10H-phenoxazine (PIN)'). OPSIN reads
     # each name without a warning and returns the input's InChIKey.
     ("OC(=O)c1ccc(N[C@@H]2CCCNC2)cc1", "(3R)-4-[(piperidin-3-yl)amino]benzoic acid",
@@ -135,8 +135,8 @@ RING_ASSEMBLY_FRAGMENTS = [
     # "4'-(1H-imidazol-1-yl)[1,1'-biphenyl]-4-carboxamide", not
     # '4-[4-(1H-imidazol-1-yl)phenyl]benzamide'
     ("NC(=O)c1ccc(cc1)-c1ccc(cc1)-n1ccnc1", 6, 9),
-    # a pyridine bonded to a piperidine is a ring assembly named with hydro prefixes,
-    #:24153; '1,2,3,4,5,6-hexahydro-2,2'-bipyridine (PIN)',:24159), so not
+    # a pyridine bonded to a piperidine is a ring assembly named with hydro prefixes (
+    #; '1,2,3,4,5,6-hexahydro-2,2'-bipyridine (PIN)'), so not
     # '4-{[5-(piperidin-4-yl)pyridin-2-yl]amino}benzoic acid' / '...oxy}benzoic acid' (with the
     # screen off the connective names '[5-(piperidin-4-yl)pyridin-2-yl]amino' / '...oxy')
     ("OC(=O)c1ccc(Nc2ccc(cn2)C2CCNCC2)cc1", 6, 7),

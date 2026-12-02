@@ -9,7 +9,7 @@ def ylium_as_ring_substituent(mol, center_idx: int) -> str:
     """A ring carbenium the in-place path cannot number, named through the ring's
     substituent group at the same atom: '<group>-<n>-yl' + 'ium'.
 
-    : a cation formed by loss of a hydride is named with the suffix 'ylium'
+    a cation formed by loss of a hydride is named with the suffix 'ylium'
     on the parent hydride, in the way the suffix 'yl' names the substituent group of the
     same atom ('9H-fluoren-9-yl', '9H-fluoren-9-ylium'). The in-place path has no
     numbering for a fused system outside its tables, or no neutral ring for a centre
@@ -37,7 +37,7 @@ def ylium_as_ring_substituent(mol, center_idx: int) -> str:
     if not prefix or from_general or not re.search(r'-\d+[a-z]?-yl$', prefix):
         return ''
     if 'hydro' in prefix:
-        #: the cation of a mancude ring at a fusion atom takes added hydrogen ('naphthalen-4a(8aH)-ylium'),
+        # the cation of a mancude ring at a fusion atom takes added hydrogen ('naphthalen-4a(8aH)-ylium'),
         # where the '-yl' group takes hydro prefixes ('4a,8a-dihydronaphthalen-4a-yl'): not the same parent
         return ''
     return prefix + 'ium'

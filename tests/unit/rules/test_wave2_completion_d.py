@@ -1,17 +1,17 @@
 """Wave-2 completion pass D — AM/PF amide/amidine/cyanamide investigation rows.
 
 All expected PINs OPSIN-RT verified. Covers:
-  *: R-SO2-NH- on a chain -> '(...sulfonamido)' prefix
+  * R-SO2-NH- on a chain -> '(...sulfonamido)' prefix
     (composer._check_for_acylamino sulfonyl recognizer + polyfunctional
     N-attach FG-prefix skip). S-attached 'sulfamoyl' orientation preserved.
-  *: a chain-terminal amidine carbon stays in the chain and
+  * a chain-terminal amidine carbon stays in the chain and
     is cited amino+imino, NOT 'carbamimidoyl' (ring/off-chain keeps carbamimidoyl).
-  *: NEW cyanamide retained-name subsystem (FG + collision
+  * NEW cyanamide retained-name subsystem (FG + collision
     suppression + composer._try_name_cyanamide + Tier-B handler).
-  *: conjoined diamidine -> N-imidoyl substituent on the other.
-  *: N-attached amidrazone -> 'hydrazonamido' prefix.
+  * conjoined diamidine -> N-imidoyl substituent on the other.
+  * N-attached amidrazone -> 'hydrazonamido' prefix.
 
- (2-amino-N-(2,3-dihydroxypropyl)-N-methylacetamide) is DEFERRED — two
+(2-amino-N-(2,3-dihydroxypropyl)-N-methylacetamide) is DEFERRED — two
 central root causes (amide off-chain acyl-substituent drop + a pool discard),
 documented in internal notes It stays fail-closed.
 """
@@ -43,7 +43,7 @@ class TestAM6Sulfonamido:
         """change-asserted-value (lane/l17, item 12 a performance pass, ``; it already failed at c302d83df4): the PIN tier failed
         closed ('unknown') for an N-alkylated sulfonamido group. "Substituents of the types -NH-CO-R and -NH-SO2-R"
         (the Blue Book): "Method (1) generates preferred IUPAC names", '(N-cyclopropylmethanesulfonamido)acetic acid'
-        (:33029): the group is the amido prefix on the acid parent. Independent check: a fresh OPSIN call reads the name to
+        : the group is the amido prefix on the acid parent. Independent check: a fresh OPSIN call reads the name to
         the input's full key. Mutation: at `` the name is 'unknown organic compound'."""
         from tests.support.rt_assert import assert_full_rt
         smiles = "CS(=O)(=O)N(C)CCC(=O)O"
@@ -66,7 +66,7 @@ class TestAM4AmidineOnChain:
         assert name_compound(smiles) == expected
 
     @pytest.mark.parametrize("smiles,expected", [
-        # RING amidine keeps 'carbamimidoyl' (PIN for ring/off-chain, BB 34332).
+        # RING amidine keeps 'carbamimidoyl' (PIN for ring/off-chain, the Blue Book).
         ("N=C(N)c1ccc(C(=O)O)cc1", "4-carbamimidoylbenzoic acid"),
         # amidine-as-principal suffix unchanged.
         ("CC(N)=N", "ethanimidamide"),
@@ -88,11 +88,11 @@ class TestAM1Cyanamide:
 
     @pytest.mark.parametrize("smiles,expected", [
         ("NC#N", "cyanamide"),  # bare retained name unchanged
-        # ring N-C#N stays a ring carbonitrile (SMARTS;!R guard).
+        # ring N-C#N stays a ring carbonitrile (SMARTS ;!R guard).
         ("N#CN1CCCCC1", "piperidine-1-carbonitrile"),
         # S-C#N (no N-C) untouched by the N-anchored cyanamide SMARTS. -3
         # made this the functional-class PIN 'methanesulfonyl cyanide'
-        #, the Blue Book); it is still NOT a cyanamide name, so this
+        # (the Blue Book); it is still NOT a cyanamide name, so this
         # protection still holds.
         ("CS(=O)(=O)C#N", "methanesulfonyl cyanide"),
     ])
@@ -148,9 +148,9 @@ class TestCyanoaminoPrefix:
 
     The former fail-closed row O=C(O)CNC#N now names atom-complete. The prefix is
     COMPOUND ('amino' substituted by 'cyano'), so it takes parentheses:
-    (the Blue Book) "Parentheses are used around compound... prefixes"; as a
-    FIRST cited prefix inside it, 'cyano' is bare, (:7272) -- cf.
-    '(methylamino)' (:21624), '(carbamoylamino)acetic acid' (:33382). The chain path
+    (the Blue Book) "Parentheses are used around compound ... prefixes"; as a
+    FIRST cited prefix inside it, 'cyano' is bare, -- cf.
+    '(methylamino)', '(carbamoylamino)acetic acid'. The chain path
     once shipped '[(cyano)amino]acetic acid' and the aryl path '4-cyanoaminobenzoic
     acid' (TRIAGE g8 C21). OPSIN 2.9.0 full-InChIKey exact for all four.
     """

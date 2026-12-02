@@ -1,7 +1,7 @@
 """A diacyl chalcogen chain is named on its longer acyl chain; an acyl on a chalcogen prefix is compound.
 
-IUPAC 2013 (the Blue Book) with (b): 'CH3-CH2-CO-OO-S-CO-CH3
-1-[(acetylsulfanyl)peroxy]propan-1-one (PIN)' (:39499); enclosing marks for a compound prefix.
+IUPAC 2013 (the Blue Book) with 'CH3-CH2-CO-OO-S-CO-CH3
+1-[(acetylsulfanyl)peroxy]propan-1-one (PIN)'; enclosing marks for a compound prefix.
 """
 
 import pytest

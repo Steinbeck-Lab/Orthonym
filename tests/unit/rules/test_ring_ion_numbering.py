@@ -4,8 +4,8 @@ The ring-locant supplier numbered a fused ring that its catalogue misses with th
 'C[n+]1cccn2ncnc21' was composed as '6-methyl[1,2,4]triazolo[1,5-a]pyrimidin-6-ium' (C-6 is a carbon), the round trip
 refused it and the PIN tier declined. "Numbering fused ring systems" (the Blue Book) numbers the fused
 parent; "General rule for systematically naming cationic centers in parent hydrides" (the Blue Book):
-"A cation derived formally by adding one or more hydrons to any position of a neutral parent hydride... is named by
-replacing the final letter 'e' of the parent hydride name... by the suffix 'ium'", the '-ium' at the substituted
+"A cation derived formally by adding one or more hydrons to any position of a neutral parent hydride ... is named by
+replacing the final letter 'e' of the parent hydride name ... by the suffix 'ium'", the '-ium' at the substituted
 nitrogen's own locant.
 """
 import pytest
@@ -51,11 +51,11 @@ def test_fused_ring_cations(smiles, pin):
 @pytest.mark.opsin_gate
 def test_an_aromatic_oxo_ring_cation_keeps_no_pin():
     # cut off, the '=O' of C-6 leaves a mancude bare purine whose name states none of the hydro prefixes the oxo
-    # needs, the Blue Book; '2,2-dimethyl-1,3-dioxo-2,3-dihydro-1H-isoindol-2-ium (PIN)',:41447):
+    # needs (the Blue Book; '2,2-dimethyl-1,3-dioxo-2,3-dihydro-1H-isoindol-2-ium (PIN)'):
     # '2-amino-7,9-dimethyl-6-oxo-1H-purin-7-ium' was labelled pin_verified; the PIN tier declines as before
     from tests.support.pin_tiers import tier_row
     assert tier_row("C[n+]1cn(C)c2nc(N)[nH]c(=O)c21", "pin")["tier"] == "abstain"
-    # the nucleoside keeps its retained name below the PIN, the Blue Book; gold P14C-)
+    # the nucleoside keeps its retained name below the PIN (the Blue Book; gold P14C-)
     row = tier_row("C[n+]1cn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c2nc(N)[nH]c(=O)c21", "valid")
     assert (row["name"], row["is_pin"]) == ("7-methylguanosine", False)
 

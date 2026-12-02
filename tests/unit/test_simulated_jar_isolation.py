@@ -2,7 +2,7 @@
 leave the rest of the process without OPSIN.
 
 The validity gate's oracle (`namer._VALIDITY_ORACLE`) is built at its first use for
-the jar `_find_opsin_jar` names at that moment and is not built again. A naming
+the jar `_find_opsin_jar()` names at that moment and is not built again. A naming
 without the jar that reaches it (an N-acyl ring amino acid, through
 `substituent_naming.fragment_acid_name_verified`) builds it with jar=None. Once the
 jar is back the gate runs again, that oracle answers 'unavailable' to every parse, and
@@ -11,7 +11,7 @@ unknown-organic-compound order leak').
 
 * In the test suite a jar-absent test did this and monkeypatch put the resolver back:
   every later name on that pytest worker was withheld (first test below).
-* Outside the tests, `orthonym.jars.fetch_all` in a process that started in reduced
+* Outside the tests, `orthonym.jars.fetch_all()` in a process that started in reduced
   mode did the same (second test): the validity gate's oracle
   (`namer._validity_oracle`), the split gate's oracle
   (`group_splitting._get_default_oracle`) and the centres jar lookup

@@ -13,28 +13,28 @@ OPSIN reads only the substituent names (``<prefix>silane``), the ester alkyl wor
 fullerene that is a substituent of a larger structure.
 
 * Systematic names (the Blue Book): '(C60-Ih)[5,6]fullerene (PIN)'; NUMBERING OF
-  FULLERENES (:15336), the locants of ``data.fullerene_c60``.
-* Fullerenes and modified fullerenes ortho fused to organic rings or ring systems (:15464-15480):
+  FULLERENES, the locants of ``data.fullerene_c60``.
+* Fullerenes and modified fullerenes ortho fused to organic rings or ring systems:
   "the pair of atoms shared by the fullerene or modified fullerene and the organic ring or ring system is
-  regarded as part of both components... each component retains its own bonding pattern and numbering.
+  regarded as part of both components ... each component retains its own bonding pattern and numbering.
   Because of the nature of bonding in fullerenes, the fusion bond is always a single bond and the fusion
   atoms cannot accept an 'exo' double bond. After fusion, nonfullerene components other than alicyclic
   bi- and polycyclic ring systems have the maximum number of noncumulative double bonds and indicated
-  hydrogen is cited as needed.... The fullerene or modified fullerene locants are always unprimed, and
-  primes are added to the fused organic ring... The fusion is described by citing the primed locants of the
-  organic ring or ring system component and the unprimed locants of the fullerene... in that order,
+  hydrogen is cited as needed. ... The fullerene or modified fullerene locants are always unprimed, and
+  primes are added to the fused organic ring ... The fusion is described by citing the primed locants of the
+  organic ring or ring system component and the unprimed locants of the fullerene ... in that order,
   enclosed in brackets and separated by a colon. Locants for monocyclic hydrocarbons are omitted in
   preferred IUPAC names." ('3'H-cyclopropa[1,9](C60-Ih)[5,6]fullerene', '[1,3]dioxolo[4',5':1,9]
   (C60-Ih)[5,6]fullerene'.) A monocyclic hydrocarbon's atoms take the locants 1' and 2' at the fusion bond:
   which cage atom is 1' is not stated, and it does not matter here: the two cage atoms of the fusion bond are
   equivalent in the cage with no other addend (a symmetry of the cage swaps them), so both readings give one
   molecule.
-*, and (hydro prefixes, indicated hydrogen, added hydrogen): the atoms
+* and (hydro prefixes, indicated hydrogen, added hydrogen): the atoms
   named by 'hydro', by indicated hydrogen ('3'H') and by added hydrogen ('1(9H)') are saturated; the other
   atoms that can carry a ring double bond have the maximum number of noncumulative double bonds, a perfect
-  matching, or the name is not read. (:26870) '(C60-Ih)[5,6]fulleren-1(9H)-ol', (:25834)
+  matching, or the name is not read. '(C60-Ih)[5,6]fulleren-1(9H)-ol'
   '1-(trifluoromethyl)-1,9-dihydro(C60-Ih)[5,6]fullerene'.
-* (c) (:7619): the final 'e' of 'fullerene' is elided before a suffix that begins with a vowel.
+* the final 'e' of 'fullerene' is elided before a suffix that begins with a vowel.
 
 The check proves the structure and never the spelling; a name this module cannot read (another component, an
 unlocanted prefix, a suffix outside the table, a structure of another class) is not read back.
@@ -47,11 +47,11 @@ from rdkit import Chem
 
 from ..data.fullerene_c60 import C60_CORE_TOKEN, C60_NEIGHBOURS
 
-#: standard bonding numbers, the Blue Book) of the ring atoms this reader builds
+#: standard bonding numbers (the Blue Book) of the ring atoms this reader builds
 _VALENCE = {"C": 4, "N": 3, "O": 2, "S": 2, "Si": 4, "B": 3}
 
-#: the attached monocycles: attached-prefix text -> the elements at the locants 1', 2',... of the component's
-#: own numbering, the Blue Book: the locant 1 on the senior heteroatom, then the lowest
+#: the attached monocycles: attached-prefix text -> the elements at the locants 1', 2', ... of the component's
+#: own numbering (the Blue Book: the locant 1 on the senior heteroatom, then the lowest
 #: locants to the heteroatoms), each read off the Hantzsch-Widman name ('[1,3]dioxole' O at 1 and 3, '1,2-oxazole'
 #: O1 N2, 'pyridazine' = 1,2-diazine N1 N2). ``tests/unit/validation/test_fullerene_read_back.py`` checks every
 #: row against OPSIN's own locants of the ring name.
@@ -94,7 +94,7 @@ _ELIDING = "aeiouy"
 
 _LOC = r"\d+'*"
 _LOCS = rf"{_LOC}(?:,{_LOC})*"
-#: locants of the prefixes: ring locants, or 'N' for the nitrogen atom of an amide or amine suffix...
+#: locants of the prefixes: ring locants, or 'N' for the nitrogen atom of an amide or amine suffix (...
 #: the locant 'N' of a substituent on the nitrogen atom of the suffix group)
 _PREFIX_LOCS = rf"(?:{_LOC}|N)(?:,(?:{_LOC}|N))*"
 _IH_RE = re.compile(rf"^(?:{_LOC}H)(?:,{_LOC}H)*$")
@@ -328,7 +328,7 @@ def _parse_unit(text: str) -> _Unit:
         raise _Unreadable("suffix count does not match its locants")
     begins_vowel = (found.group("mult") or suffix)[0] in _ELIDING
     if bool(found.group("e")) == begins_vowel:
-        raise _Unreadable("the final e of the stem is misspelled")           # (c)
+        raise _Unreadable("the final e of the stem is misspelled")           #
     if "N" in locs:
         raise _Unreadable("suffix locant")
     if suffix in _FREE_VALENCE:
@@ -611,7 +611,7 @@ def _outer_molecule(outer_name: str, marker) -> Tuple[Chem.Mol, int]:
 
 def _ester_word(before: str, unit: _Unit, marker) -> Tuple[Chem.Mol, int]:
     """(alkyl fragment, attaching atom) of the one ester word in front of a carboxylate unit; with several carboxylate
-    groups the word is multiplied ('dimethyl...-dicarboxylate', 'bis(2-ethylhexyl)...')."""
+    groups the word is multiplied ('dimethyl ...-dicarboxylate', 'bis(2-ethylhexyl) ...')."""
     words = before.split()
     if unit.suffix != "carboxylate" or not before.endswith(" ") or len(words) != 1:
         raise _Unreadable("words round a unit that is no ester")

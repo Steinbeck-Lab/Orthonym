@@ -1,28 +1,28 @@
-""": sulfur-oxoacid acyl-oxy / -amino substituent prefixes.
+"""sulfur-oxoacid acyl-oxy / -amino substituent prefixes.
 
 When a sulfur oxoacid group is attached BY OXYGEN (chalcogen) OR NITROGEN to a
 compound that also carries a characteristic group senior to the sulfur acid for
 citation as principal group (e.g. a carboxylic acid), the sulfur group is cited
 as a substituent PREFIX, not as the parent
-, ``the Blue Book Blue Book``):
+(the Blue Book):
 
-    3-(sulfooxy)propanoic acid (PIN):36488
-    3-[(methoxysulfinyl)oxy]propanoic acid (PIN):36490
-    3-[(chlorosulfonyl)oxy]propanoic acid (PIN):36492
-    3-(sulfamoyloxy)propanoic acid (PIN):36494
-    3-[(aminosulfinyl)oxy]propanoic acid (PIN):36500 (NOT sulfinamoyloxy)
-    3-[(methoxysulfonyl)amino]propanoic acid (PIN):36502
+    3-(sulfooxy)propanoic acid (PIN)
+    3-[(methoxysulfinyl)oxy]propanoic acid (PIN)
+    3-[(chlorosulfonyl)oxy]propanoic acid (PIN)
+    3-(sulfamoyloxy)propanoic acid (PIN)
+    3-[(aminosulfinyl)oxy]propanoic acid (PIN) (NOT sulfinamoyloxy)
+    3-[(methoxysulfonyl)amino]propanoic acid (PIN)
 
 The generic path names this tail by skeletal ("a") replacement
 (``…-1,3-dioxa-2λ6-thiapropyl``) — a valid, round-tripping, but NON-PIN form.
 
 The S-oxoacid acyl group is ``{X}sulfonyl`` (n S=O double bonds = 2) or
 ``{X}sulfinyl`` (n = 1), where X is the single S ligand that is neither the
-linking O/N nor an oxo. Three Blue Book contractions apply / the
-substituent-prefix tables at:56857,:56859;:17971):
+linking O/N nor an oxo. Three Blue Book contractions apply (/ the
+substituent-prefix tables at):
 ``hydroxysulfonyl`` -> ``sulfo``, ``hydroxysulfinyl`` -> ``sulfino`` and
 ``aminosulfonyl`` -> ``sulfamoyl``. ``aminosulfinyl`` is NOT contracted
-(explicitly ``[not …sulfinamoyloxy…]`` at:36500).
+(explicitly ``[not …sulfinamoyloxy…]`` at).
 
 Every function fails closed (returns ``None``) on any S outside the neutral
 mono/di-oxo acyl class (charged/radical S, ring S, an unexpected ligand set,
@@ -33,7 +33,7 @@ from typing import List, Optional
 
 from rdkit import Chem
 
-# X ligand -> substituent-prefix stem ligand set)
+# X ligand -> substituent-prefix stem (ligand set)
 _HALOGEN = {9: "fluoro", 17: "chloro", 35: "bromo", 53: "iodo"}
 
 
@@ -58,7 +58,7 @@ def _ligand_prefix(mol, x_idx: int, s_idx: int) -> Optional[str]:
     ``-OH`` -> ``hydroxy``, ``-Cl`` -> ``chloro``, ``-O-CH3`` -> ``methoxy``
     (alkoxy via the ordinary substituent cascade), ``-NH2`` -> ``amino``.
     Returns ``None`` (fail closed) for anything else (a carbon-R sulfonyl, a
-    substituted amino, a charged ligand,...).
+    substituted amino, a charged ligand, ...).
     """
     a = mol.GetAtomWithIdx(x_idx)
     if a.GetFormalCharge() != 0 or a.GetNumRadicalElectrons():
@@ -124,11 +124,11 @@ def _sulfur_oxoacid_acyl(mol, s_idx: int, link_idx: int) -> Optional[str]:
         return None
     acyl = xp + ("sulfonyl" if n_oxo == 2 else "sulfinyl")
     # The acyl prefix of an acid named by a suffix is that acid's own prefix:
-    # '-SO2-OH sulfo' and '-SO-OH sulfino (preselected prefix)',
-    # the Blue Book,:17971; 'HO-SO2-O- sulfooxy (preselected prefix)'
-    #:31342); 'sulfamoyl (preselected prefix) aminosulfonyl' is retained
-    #,:31330). The amide of the sulfinic acid has no retained
-    # name: 'aminosulfinyl' stays ('[not...sulfinamidoyloxy...]',:36500).
+    # '-SO2-OH sulfo' and '-SO-OH sulfino (preselected prefix)' (
+    # the Blue Book; 'HO-SO2-O- sulfooxy (preselected prefix)'
+    #); 'sulfamoyl (preselected prefix) aminosulfonyl' is retained
+    #. The amide of the sulfinic acid has no retained
+    # name: 'aminosulfinyl' stays ('[not ...sulfinamidoyloxy...]').
     if acyl == "hydroxysulfonyl":
         return "sulfo"
     if acyl == "hydroxysulfinyl":
@@ -144,7 +144,7 @@ def name_sulfur_oxoacid_oxy_substituent(
 
     ``o_idx`` is the ester/bridging oxygen (the fragment attach atom);
     ``from_idx`` is its parent-side neighbour. Returns ``sulfooxy`` /
-    ``sulfamoyloxy`` (single compound tokens, or ``(chlorosulfonyl)oxy``
+    ``sulfamoyloxy`` (single compound tokens) or ``(chlorosulfonyl)oxy``
     / ``(aminosulfinyl)oxy`` / ``(methoxysulfinyl)oxy`` (an internal paren the
     caller's enclosure escalates to brackets), or ``None`` (fail closed).
     """
@@ -202,18 +202,18 @@ def name_sulfate_ester(mol, sulfur_idx: int) -> Optional[str]:
     """Functional-class name for a neutral ester of sulfuric acid.
 
     Sulfuric acid H2SO4 is a dibasic mononuclear noncarbon oxoacid; its
-    esters are named like esters of organic acids,
-    ``the Blue Book Blue Book``): the organyl group(s) are cited as
+    esters are named like esters of organic acids (
+    the Blue Book): the organyl group(s) are cited as
     separate words, in alphanumerical order when more than one, followed by the
     anion name of the acid ('sulfate'); a partial (mono) ester of the dibasic acid
     inserts the word 'hydrogen' (or 'dihydrogen') for a remaining acidic -OH. The
-    governing PIN example is ``CH3-O-SO2-OH methyl hydrogen sulfate (PIN)``
-    (:35968).
+    governing PIN example is ``CH3-O-SO2-OH  methyl hydrogen sulfate (PIN)``
+    .
 
-        (RO)2SO2 -> 'dialkyl sulfate' (di-ester, 0 free -OH)
-        RO-SO2-OH -> 'alkyl hydrogen sulfate' (mono-ester, 1 free -OH)
+        (RO)2SO2   -> 'dialkyl sulfate'          (di-ester, 0 free -OH)
+        RO-SO2-OH  -> 'alkyl hydrogen sulfate'   (mono-ester, 1 free -OH)
 
-    This is the SULFUR analogue of:func:`rules.phosphorus.name_phosphate_ester`
+    This is the SULFUR analogue of :func:`rules.phosphorus.name_phosphate_ester`
     and reuses its owner/multiplier/hydrogen-word helpers. It is distinct from a
     sulfonate ester (R-SO2-O-R', an S-C bond, already handled by 'sulfonic_ester'
     -> ``rules.esters.name_noncarbon_ester``): a sulfate ester has NO S-C bond.
@@ -307,7 +307,7 @@ def sulfate_ester_offered(mol, matches) -> bool:
     """True when the functional-class name of the molecule's single acyclic sulfuric-acid ester can be built
     (:func:`name_sulfate_ester` returns a name): the offer behind the principal-group rank of
     ``rules.seniority.get_principal_group``, the sulfur analogue of ``rules.phosphorus.phosphate_ester_offered``
-     class 9, the Blue Book; "Esters of mononuclear noncarbon oxoacids",:35916). More
+    (class 9, the Blue Book; "Esters of mononuclear noncarbon oxoacids"). More
     than one ester match, a sulfur ring atom (a cyclic ester is named as a heterocycle) or a stereo layer is never
     offered, as for the phosphorus esters."""
     try:

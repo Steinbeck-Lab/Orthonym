@@ -28,7 +28,7 @@ P29_6_3_DEPRECATED = frozenset(
 
 
 class TestSeedTableShape:
-    """The seed table is non-empty, typed, and fully P-section cited ."""
+    """The seed table is non-empty, typed, and fully P-section cited."""
 
     @pytest.mark.unit
     def test_seed_table_non_empty(self):
@@ -64,7 +64,7 @@ class TestSubstitutionTypeCoverage:
 
 
 class TestType2aPrincipalGroupRequired:
-    """Every Type 2a entry carries a principal_group_required ."""
+    """Every Type 2a entry carries a principal_group_required."""
 
     @pytest.mark.unit
     def test_type_2a_entries_have_principal_group(self):
@@ -77,7 +77,7 @@ class TestType2aPrincipalGroupRequired:
 
 
 class TestType3LocantContext:
-    """Every xylene Type 3 entry carries a locant_context of length >= 2 ."""
+    """Every xylene Type 3 entry carries a locant_context of length >= 2."""
 
     @pytest.mark.unit
     def test_xylene_entries_have_locant_context(self):
@@ -111,7 +111,7 @@ class TestP29_6_3DeprecatedNotInSeed:
 
 
 class TestNoItalicLocants:
-    """No o-/m-/p- italic-letter locant in any retained_pin_name +."""
+    """No o-/m-/p- italic-letter locant in any retained_pin_name (+)."""
 
     @pytest.mark.unit
     def test_no_italic_locants(self):

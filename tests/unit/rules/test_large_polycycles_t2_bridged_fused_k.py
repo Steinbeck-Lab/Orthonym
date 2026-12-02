@@ -1,10 +1,10 @@
 """A mancude fused system with any number of identical bridges has a bridged fused PIN (Task 2).
 
- "Citation of bridges" (the Blue Book,:14173): "Two or more identical bridges are
-indicated by the numerical prefixes 'di', 'tri', etc.... The locant pairs of identical bridges are
-separated by colons."; "Choice of attachment locants" (:14221): (a) the lowest set of
-locants for all the bridge attachment points considered as a set (:14225); (:23710) and
- (:23843) put the bridged fused name above the von Baeyer name.
+"Citation of bridges" (the Blue Book): "Two or more identical bridges are
+indicated by the numerical prefixes 'di', 'tri', etc. ... The locant pairs of identical bridges are
+separated by colons."; "Choice of attachment locants": (a) the lowest set of
+locants for all the bridge attachment points considered as a set; and
+put the bridged fused name above the von Baeyer name.
 
 The bridged fused PIN builder (``rules/bridged_fused_pin``) names these at main; this file pins the
 class so that a later change to the von Baeyer path, which reaches the same molecules first, cannot
@@ -22,8 +22,8 @@ L = ladder()
 
 @pytest.mark.unit
 @pytest.mark.parametrize("label,expected", [
-    ("B01_trimethanoanthracene", "1,4:5,8:9,10-trimethanoanthracene"),   #:14173
-    ("B02_1458dimethanoanthracene", "1,4:5,8-dimethanoanthracene"),      # (a):14225
+    ("B01_trimethanoanthracene", "1,4:5,8:9,10-trimethanoanthracene"),   #
+    ("B02_1458dimethanoanthracene", "1,4:5,8-dimethanoanthracene"),      #
 ])
 def test_k_bridge_mancude_pin(label, expected):
     r = pin(L[label])

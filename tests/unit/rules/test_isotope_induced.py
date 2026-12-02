@@ -1,26 +1,26 @@
-""": the stereodescriptors of the centres a nuclide makes, for any name of the isotope decorator.
+"""the stereodescriptors of the centres a nuclide makes, for any name of the isotope decorator.
 
 Cited rules (the Blue Book, with their section headings):
 
 * STEREOISOMERIC ISOTOPICALLY SUBSTITUTED COMPOUNDS: "Two types of stereoisomeric isotopically
   substituted compounds are possible: (1) those in which the stereoisomerism results from isotopic
-  modification; (2) those whose analogous unmodified compounds are themselves stereoisomers."... "When they
+  modification; (2) those whose analogous unmodified compounds are themselves stereoisomers." ... "When they
   must be inserted into the name at the same place as isotopic descriptors, the stereodescriptors are cited
   first." Its example '(1R)-(1-2H1)ethan-1-ol (PIN)'.
-* NAMING OF STEREOISOMERS (:44643): "In preferred IUPAC names, stereodescriptors are placed
+* NAMING OF STEREOISOMERS: "In preferred IUPAC names, stereodescriptors are placed
   immediately at the front of the part of the name to which they relate. They are placed at the front of the
-  complete name when related to the parent structure... When they relate to substituent groups, they are
+  complete name when related to the parent structure ... When they relate to substituent groups, they are
   cited at the front of the corresponding prefix."
   Examples that put a descriptor of the acid part of an ester after the alkyl word: 'ethyl (R)-4-nitrobenzene-
-  1-sulfinate (PIN)' The chirality symbols 'R/S',:46268) and 'methyl (S)-[methyl(phenyl)
-  phosphinate] (PIN)' Phosphates, phosphonates, and related compounds,:46022).
-* Sphere I. (:45002), Example 3: '[(R)-germyl(methoxy)(methylsulfanyl)methyl]silane (PIN) (the locant
+  1-sulfinate (PIN)' (The chirality symbols 'R/S') and 'methyl (S)-[methyl(phenyl)
+  phosphinate] (PIN)' (Phosphates, phosphonates, and related compounds).
+* Sphere I., Example 3: '[(R)-germyl(methoxy)(methylsulfanyl)methyl]silane (PIN) (the locant
   '1' is related to the digraph; it is not required in the name)'; '(R)-bromo(chloro)fluoromethane (PIN)'
-  (:45012): the descriptor of a one-carbon root (a 'methyl' group, a methane or methanol parent) is cited
+  : the descriptor of a one-carbon root (a 'methyl' group, a methane or methanol parent) is cited
   without the locant 1: '4-[(R)-fluoro(2H1)methyl]benzoic acid', '(R)-fluoro(2H1)methanol'.
-*: the descriptors of one group are cited in ascending order of their locants
+* the descriptors of one group are cited in ascending order of their locants
   ('(2R,3R)-' and a centre at 5 give '(2R,3R,5S)-').
-* Multiple types of enclosing marks,: the parentheses of a descriptor count in the
+* Multiple types of enclosing marks, the parentheses of a descriptor count in the
   nesting order.
 
 The expected names are what OPSIN reads back to the input (each is checked again here by an independent
@@ -53,7 +53,7 @@ def test_isotope_descriptors_are_told_from_stereodescriptors(name, found):
 @pytest.mark.parametrize("smiles,count", [
     ("[H][C@]1([C@@](C(=O)N1c1ccccc1)(C)C=C)[2H]", 1),        # a CHD of a ring
     ("[2H]C[C@@H](C)OS(=O)(=O)c1ccc(Br)cc1", 1),              # a carbon beside a CH2D
-    ("C[C@H](O)[2H]", 1),                                     #: (1R)-(1-2H1)ethan-1-ol
+    ("C[C@H](O)[2H]", 1),                                     # (1R)-(1-2H1)ethan-1-ol
     ("[2H]O[C@@H](C)C(=O)O", 0),                              # a centre of the molecule itself
     ("[2H]C([2H])([2H])[C@H](N)C(=O)O", 0),
 ])
@@ -125,7 +125,7 @@ def test_the_marks_of_a_prefix_that_gains_a_group_step_up():
 
 # -- names (OPSIN) -----------------------------------------------------------------------------------------
 
-#: (smiles, name, rule); the production gate  is on, as ``name`` reads in a run
+#: (smiles, name, rule); the production gate is on, as ``name`` reads in a run
 CASES = [
     ("[H][C@]1([C@@](C(=O)N1C2=CC=CC=C2)(C)C=C)[2H]",
      "(3R,4R)-3-ethenyl-3-methyl-2-oxo-1-phenyl(4-2H1)azetidine",
@@ -165,7 +165,7 @@ def test_the_stereodescriptors_of_the_induced_centres_are_cited(smiles, expected
     assert name_is_rt_exact(res["name"], smiles)
 
 
-#: (:45002): the one-carbon root cites its descriptor without the locant; pin_verified at both tiers
+#:: the one-carbon root cites its descriptor without the locant; pin_verified at both tiers
 ONE_CARBON = [
     ("OC(=O)c1ccc(cc1)[C@H](F)[2H]", "4-[(R)-fluoro(2H1)methyl]benzoic acid"),
     ("OC(=O)c1ccc(cc1)[C@@H](F)[2H]", "4-[(S)-fluoro(2H1)methyl]benzoic acid"),
@@ -192,7 +192,7 @@ def test_a_one_carbon_root_cites_its_descriptor_without_the_locant(smiles, expec
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", ESTERS, ids=[e[1][:40] for e in ESTERS])
 def test_the_descriptor_of_the_acid_of_an_ester_stands_in_the_acid_word_at_both_tiers(smiles, expected):
-    """: 'stereodescriptors are placed immediately at the front of the part of the name to which they
+    """'stereodescriptors are placed immediately at the front of the part of the name to which they
     relate'. The check of the placement (``validation/spelling/checks_placement.py``) declines a front
     descriptor only when its locant is higher than the positions of the first word, so a name with the
     descriptor in front of 'ethyl' or 'butyl' passed and the same in front of 'methyl' did not: the

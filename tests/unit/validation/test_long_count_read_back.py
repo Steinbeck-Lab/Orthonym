@@ -6,14 +6,14 @@ and a cumulene of 55 carbon atoms have no OPSIN reading. The reader takes the fa
 the reconstructor builds the structure from them: nothing here needs a JVM.
 
 * Basic multiplicative prefixes (the Blue Book, Table 1.4) and Derivation of basic
-  numerical terms (:2811): the terms are cited "in the order opposite to that of the constituent digits in the
+  numerical terms: the terms are cited "in the order opposite to that of the constituent digits in the
   arabic numbers", joined directly, and "The letter 'i' in 'icosa' is elided after a vowel" (52 dopentaconta,
   111 undecahecta, 363 trihexacontatricta, 486 hexaoctacontatetracta).
-* Hydrocarbons (:7984): 'heptacontane (PIN)'.
-* Omission of locants (:3007): all locants are omitted when every substitutable position is
+* Hydrocarbons: 'heptacontane (PIN)'.
+* Omission of locants: all locants are omitted when every substitutable position is
   substituted in the same way; "In case of partial substitution or modification, all numerical prefixes must be
   indicated."
-* Elision of vowels (:7593) (c): the terminal 'a' of a numerical term is elided before a suffix that
+* Elision of vowels (c): the terminal 'a' of a numerical term is elided before a suffix that
   begins with 'a' or 'o', and so 'tetrapentacontaene' keeps it.
 """
 import pytest
@@ -23,7 +23,7 @@ from orthonym.data.chain_names import multiplying_prefix
 from orthonym.validation.long_count_read_back import (
     LONG_COUNT_RULE, long_count_round_trip, name_facts_from_text, numerical_term)
 
-# Table 1.4 and the worked examples of (the Blue Book-2822), then the terms the 24 rows cite
+# Table 1.4 and the worked examples of (the Blue Book), then the terms the 24 rows cite
 BLUE_BOOK_TERMS = {
     11: "undeca", 14: "tetradeca", 20: "icosa", 21: "henicosa", 22: "docosa", 23: "tricosa", 24: "tetracosa",
     30: "triaconta", 40: "tetraconta", 41: "hentetraconta", 50: "pentaconta", 52: "dopentaconta", 60: "hexaconta",
@@ -55,7 +55,7 @@ def _locants(first, last, step=1):
 
 
 def _chain(length, substituents):
-    """The SMILES of an unbranched chain with ``substituents`` ({position: [SMILES,...]}) and the locants of
+    """The SMILES of an unbranched chain with ``substituents`` ({position: [SMILES, ...]}) and the locants of
     each kind of substituent, position by position, as the name cites them ({SMILES: '1,1,1,2,2,...'})."""
     smiles, cited = "", {}
     for position in range(1, length + 1):
@@ -88,7 +88,7 @@ REAL = [
     # the cumulene of the BR study with two alkyl branches: 79-methyl-78-(propan-2-yl)octaconta-1,...,77-ene
     ("79-methyl-78-(propan-2-yl)octaconta-" + _locants(1, 77) + "-heptaheptacontaene",
      "=".join(["C"] * 77) + "=C(C(C)C)C(C)C"),
-    # the polyyne of the BR study: C124, 61 triple bonds at 2, 4,..., 122
+    # the polyyne of the BR study: C124, 61 triple bonds at 2, 4, ..., 122
     ("tetracosahecta-" + _locants(2, 122, 2) + "-henhexacontayne", "C" + "C#C" * 61 + "C"),
 ]
 
@@ -288,7 +288,7 @@ def test_every_prefix_the_reader_knows_is_in_the_substituent_table_of_the_recons
     "1-chloro-fluorohenpentacontane",    # a hyphen not followed by locants
 ])
 def test_a_badly_formed_spelling_is_not_read(name):
-    """ Hyphens, (a) (the Blue Book): in substitutive names hyphens separate locants from
+    """Hyphens, (the Blue Book): in substitutive names hyphens separate locants from
     words, as in '2-chloro-2-methylpropane (PIN)'; a hyphen that precedes no locant, or a locant with a leading
     zero, is a spelling the producer never writes, so it is not read and cannot ship as a verified name."""
     assert name_facts_from_text(name) is None

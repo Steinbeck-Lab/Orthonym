@@ -1,16 +1,16 @@
 """A suffix name of the principal characteristic group is not replaced by a prefix-only name at the wider tiers (lane/l17
 item 15, the class drops of the end check).
 
- "SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1, and "The senior parent structure has the maximum
-number of substituents corresponding to the principal characteristic group (suffix)" (:18875): the principal group is the
+"SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1, and "The senior parent structure has the maximum
+number of substituents corresponding to the principal characteristic group (suffix)": the principal group is the
 suffix of the parent, so a name that cites every acid, amide or ring ketone as a prefix ('3,4,5-tricarboxy-...octane') drops
 the class of the molecule.
 
 Cause of the zaragozic acid rows: the chain producer of 'a chain prefix with an exo-methylene' (a436fc3dbe, item 3) names the
 substituent '4-hydroxy-5-methyl-3-methylidene-6-phenylhexyl' by delegating a chain that no longest chain's C=C reaches to the
 saturated branched producer, which did not hand on the numbering of its chain (``pos_out``). The two stereocentres of the
-substituent then had no locant to be cited at "NAMING OF STEREOISOMERS": "They are preceded by a numerical or letter
-locant... when such locants are present"), the stereo layer of the whole name was stripped, the engine's own name was refused by
+substituent then had no locant to be cited at ("NAMING OF STEREOISOMERS": "They are preceded by a numerical or letter
+locant ... when such locants are present"), the stereo layer of the whole name was stripped, the engine's own name was refused by
 the certificate and the suffix-free name of the last-resort rung won. The numbering is handed on.
 """
 import pytest

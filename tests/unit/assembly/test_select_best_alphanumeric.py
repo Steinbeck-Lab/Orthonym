@@ -1,4 +1,4 @@
-""" wiring: select_best_candidate resolves full ties alphanumerically.
+"""wiring: select_best_candidate resolves full ties alphanumerically.
 
 BB (the Blue Book): the PIN is the name earlier in
 alphanumerical order — replaces the first-wins list-order fallback.

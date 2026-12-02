@@ -6,9 +6,9 @@ from typing import Optional
 from rdkit import Chem
 from rdkit.Chem import RWMol
 
-#: on a carbon or on a ring nitrogen: (the Blue Book) "phosphonic... acid... can only be used
-#: when P... is attached to atoms of hydrogen, carbon or another atom of a parent hydride such as N" ('(piperidin-1-yl)
-#: phosphonochloridic acid'); on an acyclic amine N the acid is a phosphoramidic acid,:35608,
+#: on a carbon or on a ring nitrogen: (the Blue Book) "phosphonic ... acid ... can only be used
+#: when P ... is attached to atoms of hydrogen, carbon or another atom of a parent hydride such as N" ('(piperidin-1-yl)
+#: phosphonochloridic acid'); on an acyclic amine N the acid is a phosphoramidic acid (
 #: 'N,N-dimethylphosphoramidic acid (PIN)'), not matched
 PHOSPHONIC_ACID_SMARTS = Chem.MolFromSmarts('[#6,$([#7;R;+0;D3])][PX4;+0](=[OX1])([OX2H1])[OX2H1]')
 
@@ -19,7 +19,7 @@ _SULFONIC_SUFFIX_RE = re.compile(
 
 def _principal_group_is_sulfonic(surrogate) -> bool:
     """ "SENIORITY ORDER FOR CLASSES", Table 4.1 (the Blue Book): "7a 'Suffix' acids in the order
-    carboxylic (not including carbonic or polycarbonic acids...), sulfonic, sulfinic,...". The surrogate is named
+    carboxylic (not including carbonic or polycarbonic acids ...), sulfonic, sulfinic, ...". The surrogate is named
     '...sulfonic acid' only when its principal group is the sulfonic acid; with a carboxylic acid (or any senior
     group) elsewhere its name ends otherwise. A surrogate whose principal group cannot be read is not decided
     (True)."""
@@ -45,10 +45,10 @@ def name_sulfonic_surrogate(surrogate) -> Optional[str]:
 def _carboxylic_surrogate_name(mol, matches) -> Optional[str]:
     """The name of ``mol`` with every phosphonic acid group drawn as a carboxylic acid group (-P(=O)(OH)2 ->
     -C(=O)OH), when every group sits on a ring carbon; None otherwise. On a ring both acids are suffixes that do
-    not take part in the ring ('-carboxylic acid', '-sulfonic acid',, so the suffix locants -- the
+    not take part in the ring ('-carboxylic acid', '-sulfonic acid'), so the suffix locants -- the
     free valences of the linking group -- are the same; the carboxylic surrogate is named where the sulfonic
     one is not ('bicyclo[2.2.1]heptane-2,7-dicarboxylic acid'). The caller has checked that a sulfonic acid
-    would be the principal group, so a carboxylic acid is too, 7a)."""
+    would be the principal group, so a carboxylic acid is too (7a)."""
     if not all(mol.GetAtomWithIdx(m[0]).IsInRing() for m in matches):
         return None
     rw = RWMol(mol)
@@ -106,7 +106,7 @@ def linked_phosphonic_acids_name(mol, matches) -> Optional[str]:
     mult = COMPLEX_MULTIPLIERS.get(n)
     if not mult:
         return None
-    #: a linker that already holds parentheses (a stereo block) is enclosed in square brackets
+    # a linker that already holds parentheses (a stereo block) is enclosed in square brackets
     opening, closing = ("[", "]") if "(" in linker else ("(", ")")
     name = f"{opening}{linker}{closing}{mult}(phosphonic acid)" if enclose else f"{linker}{mult}(phosphonic acid)"
     return name if _linked_name_rt_ok(name, mol) else None

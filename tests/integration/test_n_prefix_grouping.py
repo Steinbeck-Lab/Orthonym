@@ -1,7 +1,7 @@
 """
-Integration tests for N-substituent grouping in decomposition .
+Integration tests for N-substituent grouping in decomposition.
 
-Tests that the _group_n_substituents function correctly collapses
+Tests that the _group_n_substituents() function correctly collapses
 repeated N-prefix patterns using IUPAC multiplicative prefixes:
   - N-acetyl-N-acetyl -> N,N-diacetyl
   - N-formyl-N-acetyl-N-acetyl -> N,N-diacetyl-N-formyl (alphabetical)
@@ -18,7 +18,7 @@ from orthonym.decomposition.fragment_assembly import _group_n_substituents
 
 
 class TestGroupNSubstituentsDirect:
-    """Unit tests of _group_n_substituents function directly."""
+    """Unit tests of _group_n_substituents() function directly."""
 
     @pytest.mark.integration
     def test_two_identical_n_prefixes_grouped(self):

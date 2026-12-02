@@ -154,7 +154,7 @@ def _net_charge(smiles: str) -> Optional[int]:
 
 def strict_match(input_smiles: str, opsin_smiles: str) -> bool:
     """True iff InChIKey skeleton block AND net formal charge agree (the
-     constitutional key). False if either side cannot be hashed."""
+    constitutional key). False if either side cannot be hashed."""
     sa, sb = _skeleton(input_smiles), _skeleton(opsin_smiles)
     if sa is None or sb is None or sa != sb:
         return False

@@ -1,7 +1,7 @@
 """A mixture with a radical component is named by its components when the OPSIN in use reads adducts with a radical
 component (``opsin_capabilities.radical_adduct_enabled``; OPSIN 2.9.0 reads none, so its names stay as before).
 
- "Organic adducts" (the Blue Book): "Names are formed by citing the names of individual compounds". A
+"Organic adducts" (the Blue Book): "Names are formed by citing the names of individual compounds". A
 tin or lead radical piece takes its radical name ('tribenzylstannyl', 'plumbylidene') only in the last
 producer of a mixture name (``rules.adducts.in_component_adduct_scope``), so a mixture named today through the
 lambda-convention name of its piece keeps that name.
@@ -45,7 +45,7 @@ def test_radical_component_named_when_opsin_reads_it(smiles, expected, verified)
 
 
 #: without the capability, a one-atom radical component takes its λ-convention name, which OPSIN 2.9.0 reads as an
-#: ordinary component "The λ-convention", the Blue Book, ``rules.lambda_component``); a monovalent
+#: ordinary component ("The λ-convention", the Blue Book``rules.lambda_component``); a monovalent
 #: radical (iodanyl, tribenzylstannyl) and a bare atom radical have none, and the mixture stays unnamed
 _LAMBDA_WITHOUT_CAPABILITY = {
     "CCCC=CC(=O)O.[PbH2]": "hex-2-enoic acid—λ2-plumbane (1/1)",

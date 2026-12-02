@@ -1,4 +1,4 @@
-""" a phase  — constitutional self-consistency gate unit tests.
+""" a phase — constitutional self-consistency gate unit tests.
 
 The gate suppresses an emitted name ONLY when OPSIN re-perceives it as a
 CONSTITUTIONALLY DIFFERENT molecule than the input (and, on the stereo-strict primary
@@ -81,10 +81,10 @@ class TestVerdict:
         # P0 charge-form names: a neutral input has no protonation exemption.
         # OPSIN 2.9.0 reads 'methyl phosphate' as the dianion (full InChIKey
         # an InChIKey); the neutral ester COP(=O)(O)O is -N and is
-        # 'methyl dihydrogen phosphate' "Esters of mononuclear
+        # 'methyl dihydrogen phosphate' ("Esters of mononuclear
         # noncarbon oxoacids", the Blue Book "Partial acid esters of
-        # polybasic acids are named by citing alkyl groups... followed by the word
-        # 'hydrogen'... and the name of the appropriate anion";:35940
+        # polybasic acids are named by citing alkyl groups ... followed by the word
+        # 'hydrogen' ... and the name of the appropriate anion"
         # "P(O)(O-CH3)(OH)2 methyl dihydrogen phosphate (PIN)"). A different
         # protonation state is a different species.
         assert nm._self_consistency_verdict(

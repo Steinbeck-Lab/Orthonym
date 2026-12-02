@@ -1,8 +1,8 @@
 """An acyl halide or pseudohalide group on a ring or a heteroatom as a prefix: 'carbonochloridoyl'.
 
- 'Acyl halides and pseudohalides as substituent groups' (the Blue Book): "(1) by a prefix formed from
-the name of the acid, for example, 'carbonochloridoyl';... (3) at the end of an acyclic carbon chain by a prefix
-denoting the halide or pseudohalide group and the prefix 'oxo'... Method (1) leads to preferred IUPAC names when the
+'Acyl halides and pseudohalides as substituent groups' (the Blue Book): "(1) by a prefix formed from
+the name of the acid, for example, 'carbonochloridoyl'; ... (3) at the end of an acyclic carbon chain by a prefix
+denoting the halide or pseudohalide group and the prefix 'oxo' ... Method (1) leads to preferred IUPAC names when the
 suffix '-carboxylic acid' is used to name the corresponding acid; method (3) generates preferred IUPAC names for
 acyclic carbon chains." The general substituent writer spelled the group 'chloro(oxo)methyl', which has no PIN
 (``assembly.acyl_halide_prefix``).
@@ -30,7 +30,7 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
     ("OC(=O)c1ccc(C(Cl)=O)cn1", "5-carbonochloridoylpyridine-2-carboxylic acid"),
     ("OC(=O)CCOC(Cl)=O", "3-(carbonochloridoyloxy)propanoic acid"),
     # on a ring nitrogen under a ring acid: the acid 'piperidine-1-carboxylic acid' takes the suffix
-    # '-carboxylic acid', the Blue Book), so method (1) applies
+    # '-carboxylic acid' (the Blue Book), so method (1) applies
     ("O=C(O)C1CCN(C(=O)Cl)CC1", "1-carbonochloridoylpiperidine-4-carboxylic acid"),
     ("O=C(O)C1CCCN1C(=O)Br", "1-carbonobromidoylpyrrolidine-2-carboxylic acid"),
     ("O=C(O)C1CCN(C(=O)C#N)CC1", "1-carbonocyanidoylpiperidine-4-carboxylic acid"),

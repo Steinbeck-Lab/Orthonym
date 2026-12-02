@@ -1,19 +1,19 @@
 """Which ester of a polyester is the parent of its functional-class name: the senior ring by (lane/l17 item 8).
 
- "Polyester names formed by using substitutive nomenclature, and/or multiplicative nomenclature, and
+"Polyester names formed by using substitutive nomenclature, and/or multiplicative nomenclature, and
 functional class nomenclature" (the Blue Book): "When required, seniority of rings, ring systems, and chains; number
 and location of substituents; and alphanumerical order is applied in forming the alcoholic component of a functional
-class ester name (see through ". The book's own rows decide the first criteria ('6-[4-(acetyloxy)phenyl]pyridin-3-yl
+class ester name (see through)". The book's own rows decide the first criteria ('6-[4-(acetyloxy)phenyl]pyridin-3-yl
 acetate (PIN) (not 4-[5-(acetyloxy)pyridin-2-yl]phenyl acetate; the nitrogenous ring is senior to the carbocyclic ring)',
-:31895; 'phenyl 3-(benzoyloxy)benzoate (PIN) [not 3-(phenoxycarbonyl)phenyl benzoate; the substituted benzoic acid is senior
-to the unsubstituted one; see ]',:31880). The book gives no row of two different ring acids, so the rest is read off
-the criteria of " SENIORITY ORDER ONLY FOR RINGS AND RING SYSTEMS" (:19402), (:19408) "The senior ring or ring
+; 'phenyl 3-(benzoyloxy)benzoate (PIN) [not 3-(phenoxycarbonyl)phenyl benzoate; the substituted benzoic acid is senior
+to the unsubstituted one; see ]'). The book gives no row of two different ring acids, so the rest is read off
+the criteria of "SENIORITY ORDER ONLY FOR RINGS AND RING SYSTEMS", "The senior ring or ring
 system: (a) is a heterocycle; (b) has at least one nitrogen atom; (c) has at least one heteroatom (in the absence of nitrogen)
-that occurs earlier in the following sequence: F > Cl > Br > I > O > S > Se > Te > P >...; (d) has the greater number of rings;
+that occurs earlier in the following sequence: F > Cl > Br > I > O > S > Se > Te > P > ...; (d) has the greater number of rings;
 (e) has the greater number of skeletal atoms; (f) has the greater number of heteroatoms of any kind; (g) has the greater number
-of heteroatoms occurring earlier in the following sequence: F > Cl > Br > I > O > S > Se > Te > N > P >...", which come
-before the criteria of ((a) "the greater number of multiple bonds",:21016) and before "the senior parent
-structure that has the maximum number of substituents cited as prefixes" (:21604). The acid component is a ring ranked as the
+of heteroatoms occurring earlier in the following sequence: F > Cl > Br > I > O > S > Se > Te > N > P > ...", which come
+before the criteria of ((a) "the greater number of multiple bonds") and before "the senior parent
+structure that has the maximum number of substituents cited as prefixes". The acid component is a ring ranked as the
 ring system (``rules.ring_selection.ring_system_score``); the key used to hold only the ring kind (N, other hetero, carbon), so
 that two rings of one kind were left to the number of substituents (the benzoate over a naphthalene-2-carboxylate or a
 spiro[4.5]decane-2-carboxylate) and to the canonical order of the atoms (furan against thiophene).
@@ -47,18 +47,18 @@ def _acid_ring_atom(mol, match):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# the Blue Book's rows of and: the parent they name, at both tiers
+# the Blue Book's rows of and the parent they name, at both tiers
 # ---------------------------------------------------------------------------------------------------------------------
 _BOOK = [
-    #:31880 the substituted benzoic acid is senior to the unsubstituted one
+    # the substituted benzoic acid is senior to the unsubstituted one
     ("O=C(c1ccccc1)Oc1cccc(c1)C(=O)Oc1ccccc1", "phenyl 3-(benzoyloxy)benzoate"),
-    #:31895 the nitrogenous ring is senior to the carbocyclic ring (a), (b))
+    # the nitrogenous ring is senior to the carbocyclic ring ((b))
     ("CC(=O)Oc1ccc(cc1)-c1ccc(OC(C)=O)cn1", "6-[4-(acetyloxy)phenyl]pyridin-3-yl acetate"),
-    #:31813 the parent structure of the PIN has more substituents
+    # the parent structure of the PIN has more substituents
     ("COC(=O)c1cc(Oc2cccc(c2)C(=O)OCC)ccc1Cl", "methyl 2-chloro-5-[3-(ethoxycarbonyl)phenoxy]benzoate"),
-    #:31897 the ring is senior to the chain
+    # the ring is senior to the chain
     ("CC(=O)OCCc1ccccc1OC(C)=O", "2-[2-(acetyloxy)ethyl]phenyl acetate"),
-    #:31899 the ethyl chain is senior to the methyl chain
+    # the ethyl chain is senior to the methyl chain
     ("CC(=O)OCc1ccccc1CCOC(C)=O", "2-{2-[(acetyloxy)methyl]phenyl}ethyl acetate"),
 ]
 
@@ -73,7 +73,7 @@ def test_the_book_rows_keep_their_parent(smiles, name, tier):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# (a) to (g), and between the two rings: (SMILES, the name with the senior ring as the parent,
+# to (g), and between the two rings: (SMILES, the name with the senior ring as the parent,
 # the criterion). The acid rings are compared in the first block, the alcohol rings in the second.
 # ---------------------------------------------------------------------------------------------------------------------
 _ACID_RINGS = [
@@ -146,7 +146,7 @@ _SENIOR_ACID_RING = [(s, hetero) for s, hetero in [
     ("O=C(c1ccc2ccccc2n1)Oc1ccc(C(=O)OC)nc1", ["N"]),                    # (d): quinoline has two rings
     ("O=C(c1cccnc1)Oc1ccc(C(=O)OC)[nH]1", ["N"]),                        # (e): pyridine has six atoms
     ("O=C(c1ccccc1)Oc1ccc(C(=O)OC)o1", ["O"]),                           # (a)
-    ("O=C(c1ccccc1)OCC1CC(C)CC(C)C1C(=O)OC", []),                        #: the benzene, not the cyclohexane
+    ("O=C(c1ccccc1)OCC1CC(C)CC(C)C1C(=O)OC", []),                        # the benzene, not the cyclohexane
     ("O=C(C1CCC2(C1)CCCCC2)Oc1ccc(C(=O)OC)cc1", []),                     # (d): the spiro system, not the benzene
 ]]
 
@@ -158,7 +158,7 @@ def test_the_senior_ester_has_the_senior_acid_ring(smiles, hetero):
     assert _ring_hetero(mol, ring) == hetero, (smiles, match)
     if not hetero:
         from orthonym.rules.ester_seniority import _ring_system
-        # the carbocycle of the senior ester is the benzene or the spiro system (d))
+        # the carbocycle of the senior ester is the benzene or the spiro system
         system = _ring_system(mol, ring)
         assert (len(system) == 6 and mol.GetAtomWithIdx(ring).GetIsAromatic()) or len(system) == 10, (smiles, match)
 
@@ -172,6 +172,6 @@ def test_ring_kind_alone_no_longer_decides_between_two_hetero_rings():
 
 
 def test_a_chain_acid_stays_below_every_ring_acid():
-    """ (1), the Blue Book: a ring has seniority over a chain, in the key as before."""
+    """the Blue Book: a ring has seniority over a chain, in the key as before."""
     mol, match = _senior("O=C(C1CCCCC1)OCC(=O)OC")
     assert mol.GetAtomWithIdx(_acid_ring_atom(mol, match)).IsInRing()

@@ -45,7 +45,7 @@ def test_a_compare_that_raised_is_not_memoised_and_is_recomputed(monkeypatch):
 
     monkeypatch.setattr(pi, "protonation_site_verdict", boom)
     assert namer._full_inchikey_offer_match(*SAME, NAME) is True       # fail-open, as before
-    assert _key(SAME) not in memo._process_cache                        #... and not stored
+    assert _key(SAME) not in memo._process_cache                        # ... and not stored
     assert namer._full_inchikey_offer_match(*SAME, NAME) is True
     assert len(calls) == 2                                              # recomputed, not replayed
     monkeypatch.undo()

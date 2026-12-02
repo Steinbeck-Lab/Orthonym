@@ -1,8 +1,8 @@
 """An N-substituent with locants keeps its own enclosing marks inside the '(...amino)'
 unit of a secondary amide cited as 'oxo' + 'amino' (fix a performance pass, wp7).
 
- / (the Blue Book,:7446): '2-[di(butan-2-yl)amino]butan-2-ol
-(PIN)' (:28170) encloses the located substituent inside the amino prefix. The
+/ (the Blue Book): '2-[di(butan-2-yl)amino]butan-2-ol
+(PIN)' encloses the located substituent inside the amino prefix. The
 polyfunctional producer glued the name on bare and shipped, at pin_verified,
 '3-(propan-2-ylamino)-...', '3-(2-methyldecan-2-ylamino)-...',
 '2-amino-5-(2-hydroxyethylamino)-...'. Every expected name is OPSIN 2.9.0 full-InChIKey

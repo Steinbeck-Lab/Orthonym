@@ -1,7 +1,7 @@
 """An isotope descriptor cites its locant when more than one atom could carry the label
-,.
+.
 
- Omission of locants (the Blue Book), (:44180): "In preferred IUPAC
+Omission of locants (the Blue Book),: "In preferred IUPAC
 names, locants are omitted if no locants are necessary in unmodified names. However, if isotopic
 modification requires a locant to specify its position, then all locants must be specified and
 none are omitted."
@@ -24,7 +24,7 @@ def test_isotope_in_a_ring_with_several_atoms_of_the_element_cites_its_locant(sm
                                                                               locant_descriptor):
     # (the Blue Book): "Locants are omitted when there is only one atom of a
     # given element." The ring holds several atoms of the labelled element, so the locant is
-    # cited,:44202: "Locants are not omitted when there is a possibility of isomers").
+    # cited (: "Locants are not omitted when there is a possibility of isomers").
     for tier in ("best-effort", "pin"):
         row = name_row(smiles, tier)
         if tier == "best-effort" or row["tier"] not in (None, "abstain"):
@@ -43,9 +43,9 @@ def test_isotope_names_are_clean(smiles):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("[2H]c1c([2H])c([2H])c([2H])c([2H])c1[2H]", "(2H6)benzene"),   #,:44196
-    ("[2H]C([2H])([2H])C#N", "(2H3)acetonitrile"),                  # example,:44182
-    ("[15n]1ccccc1", "(15N)pyridine"),                              # example,:44194
+    ("[2H]c1c([2H])c([2H])c([2H])c([2H])c1[2H]", "(2H6)benzene"),   #
+    ("[2H]C([2H])([2H])C#N", "(2H3)acetonitrile"),                  # example
+    ("[15n]1ccccc1", "(15N)pyridine"),                              # example
 ])
 def test_book_omissions_stay(smiles, name):
     assert name_row(smiles, tier="pin")["name"] == name
@@ -53,7 +53,7 @@ def test_book_omissions_stay(smiles, name):
 
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 def test_labelled_ring_prefix_cites_the_isotope_locant(tier):
-    # Letter and/or numeral locants (the Blue Book),:44210: "When locants are
+    # Letter and/or numeral locants (the Blue Book),: "When locants are
     # needed for defining the structure of the parent structure or of a unit of structure as
     # defined by its appropriate enclosing marks, then all locants must be cited for the
     # parent structure or that structural unit." The unit '[(...)aziridin-1-yl]' cites the
@@ -82,7 +82,7 @@ def test_hydrogen_isotope_on_a_ring_nitrogen_cites_the_ring_locant(smiles, name)
 def test_label_on_the_benzylic_carbon_is_cited_on_phenylmethyl(smiles, name):
     # (the Blue Book): "When the nuclide is located at a position in a retained
     # name that is not numbered a systematic name that identifies separately the relevant atom is
-    # used for the IUPAC preferred name"; '[phenyl(13C)methyl]hydrazine (PIN)' (:44259). A
+    # used for the IUPAC preferred name"; '[phenyl(13C)methyl]hydrazine (PIN)'. A
     # deuterium or a tritium is such a nuclide as a 13C is
     assert name_row(smiles, tier="pin")["name"] == name
 

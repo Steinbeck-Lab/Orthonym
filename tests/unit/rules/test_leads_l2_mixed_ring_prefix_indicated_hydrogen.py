@@ -1,14 +1,14 @@
 """Leads L2 (E), item N8a (fix round): a compound substituent prefix is spelled in full, indicated
 hydrogen and hyphen included.
 
-Indicated hydrogen: ``**** Indicated hydrogen`` (the Blue Book) and the paragraph after its
-pyrrole examples (:3721): "In general nomenclature, indicated hydrogen may be omitted... However, in a
+Indicated hydrogen: ``Indicated hydrogen`` (the Blue Book) and the paragraph after its
+pyrrole examples: "In general nomenclature, indicated hydrogen may be omitted ... However, in a
 preferred IUPAC name a locant and the symbol 'H' must be cited". A substituent group keeps it:
-'(1H-indol-1-yl)acetic acid (PIN)' table,:2039). So the N-attached azole that carries a ring
+'(1H-indol-1-yl)acetic acid (PIN)' (table). So the N-attached azole that carries a ring
 substituent is '4-phenyl-1H-1,2,3-triazol-1-yl', '5-phenyl-1H-tetrazol-1-yl', '4-phenyl-1H-imidazol-1-yl'.
 
-Hyphen: ``**** Hyphens are used in substitutive names: (a) to separate locants from words or
-word fragments`` (the Blue Book,:6938). A stem that begins with a locant is set off from the prefix:
+Hyphen: ``Hyphens are used in substitutive names: (a) to separate locants from words or
+word fragments`` (the Blue Book). A stem that begins with a locant is set off from the prefix:
 '4-phenyl-1,3,5-triazin-2-yl', never '4-phenyl1,3,5-triazin-2-yl'.
 
 ``name_mixed_ring_prefix`` wrote its parent as a bare stem, with no hyphen: '4-phenyl1,2,3-triazol-1-yl'
@@ -116,7 +116,7 @@ def test_a_mancude_parent_with_a_pyrrole_type_atom_is_left_to_the_ring_by_ring_p
     ("OCC[c:1]1ccc(-c2ccccc2)o1", "(5-phenylfuran-2-yl)"),
     ("OCC[N:1]1CCC(CC1)c1ccccc1", "(4-phenylpiperidin-1-yl)"),
     ("OCC[N:1]1CCN(CC1)c1ccccc1", "(4-phenylpiperazin-1-yl)"),
-    # a stem that begins with a locant is set off from the prefix by a hyphen (a))
+    # a stem that begins with a locant is set off from the prefix by a hyphen
     ("OCC[c:1]1ncnc(n1)-c1ccccc1", "(4-phenyl-1,3,5-triazin-2-yl)"),
     ("OCC[c:1]1nnc(cn1)-c1ccccc1", "(6-phenyl-1,2,4-triazin-3-yl)"),
 ])

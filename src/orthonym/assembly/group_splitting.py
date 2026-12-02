@@ -3,11 +3,11 @@
 When a non-principal **composite** functional group (today only the
 empirically-firing ``ester`` / ``thioester`` — see ``data/group_split_rules``)
 has no clean strict-IUPAC prefix and would otherwise be **dropped** at the
-``polyfunctional.py:get_fg_prefix_form`` / ``substituent_no_prefix_form`` site (internal notes /F2),
+``polyfunctional.py:get_fg_prefix_form()`` / ``substituent_no_prefix_form`` site (internal notes /F2),
 ``split_composite_fg`` decomposes it into its ordered sub-group prefix
 **components** instead of dropping it:
 
-* ``ester`` ``-C(=O)-O-R`` → ``oxo`` (the ``=O`` chalcogen) + ``R-oxy`` (the
+* ``ester``  ``-C(=O)-O-R``  →  ``oxo`` (the ``=O`` chalcogen) + ``R-oxy`` (the
   ``-O-R`` linker, e.g. ``ethoxy``)
 * ``thioester`` ``-C(=O)-S-R`` → ``oxo`` + ``R-sulfanyl`` (e.g. ``ethylsulfanyl``)
 
@@ -64,15 +64,15 @@ _IN_SPLIT_PROBE = threading.local()
 # (polyfunctional.py). The per-instance features._split_oracle exists only when
 # the legacy flag is ON; the default-ON class must still be RT-gated. Jar
 # resolution mirrors namer.py; a missing jar leaves OpsinOracle(_jar=None)
-# whose rt_safe is False -> every split is rejected (FAIL-CLOSED,).
+# whose rt_safe is False -> every split is rejected (FAIL-CLOSED).
 _DEFAULT_ORACLE = None
-_DEFAULT_ORACLE_BUILT = None  # the oracle _get_default_oracle built last
+_DEFAULT_ORACLE_BUILT = None  # the oracle _get_default_oracle() built last
 _DEFAULT_ORACLE_LOCK = threading.Lock()
 
 
 def _get_default_oracle():
     """Singleton OpsinOracle for default-ON per-split RT gating (fail-closed), for the
-    jar ``_find_opsin_jar`` names now: built again when the jar resolution has
+    jar ``_find_opsin_jar()`` names now: built again when the jar resolution has
     changed since it was built (as ``namer._validity_oracle``), so an oracle built
     without a jar does not reject every split for the rest of the process. An oracle
     put in ``_DEFAULT_ORACLE`` from outside is used as it is."""
@@ -162,7 +162,7 @@ def _decompose_carbonyl_ester(
     if not linker_prefix:
         return None
 
-    # W2F-P2 v1 conservatism /: a linker prefix that carries
+    # W2F-P2 v1 conservatism (/): a linker prefix that carries
     # INNER enclosing marks without being fully wrapped (a substituted-aryl-
     # methoxy such as '(4-hydroxyphenyl)methoxy') needs NESTED brackets '[...]'
     # that the split emit path (format_fg_prefix, single-level parens) cannot
@@ -171,7 +171,7 @@ def _decompose_carbonyl_ester(
     # name. Substituted benzyl is out of v1. A FULLY-wrapped
     # compound prefix '(3-hydroxypropoxy)' (single level) and the bare
     # benzyloxy/methoxy/acyl-sulfanyl prefixes are unaffected.
-    # Any matched outer pair counts escalates by nesting depth, so a
+    # Any matched outer pair counts (escalates by nesting depth, so a
     # compound linker can arrive as '{2-[(prop-2-enoyl)oxy]ethoxy}').
     from ..assembly.naming_utils import _is_fully_enclosed
     _fully_wrapped = _is_fully_enclosed(linker_prefix)
@@ -196,11 +196,11 @@ def _decompose_iminoester(
 ) -> Optional[List[SplitComponent]]:
     """Decompose a chain-end imidate ``-C(=NH)-O-R`` into imino + alkoxy.
 
-    (2): at the end of a carbon chain the SIMPLE prefixes ``imino``
+    at the end of a carbon chain the SIMPLE prefixes ``imino``
     (=NH) + the alkoxy are preferred over the compound ``C-...carbonimidoyl``
     prefix (that compound form is the RING-parent PIN, built separately by
     ``get_alkoxycarbonimidoyl_prefix``). The BB (PIN) hydroxy template is
-    ``4-hydroxy-4-iminobutanoic acid`` (BB 30035).
+    ``4-hydroxy-4-iminobutanoic acid`` (the Blue Book).
 
     SMARTS match order (iminoester ``[CX3](=[NX2H1])[OX2][#6]``):
     ``(carbonyl_C, imino_N, ester_O, alkyl_C)`` — the same positional shape the
@@ -229,7 +229,7 @@ def _decompose_iminoester(
     # Same v1 conservatism as the ester split: a not-fully-wrapped compound
     # alkoxy needs nested brackets the single-level emit path cannot render ->
     # fail closed (the molecule then stays 'unknown' via the validity gate).
-    # Any matched outer pair counts escalates by nesting depth, so a
+    # Any matched outer pair counts (escalates by nesting depth, so a
     # compound linker can arrive as '{2-[(prop-2-enoyl)oxy]ethoxy}').
     from ..assembly.naming_utils import _is_fully_enclosed
     _fully_wrapped = _is_fully_enclosed(linker_prefix)
@@ -286,7 +286,7 @@ def split_composite_fg(
       * the per-split OPSIN-RT gate rejects the assembled split name
         (FAIL-CLOSED, internal notes — never a worse name).
 
-    Otherwise returns the ordered ``[SplitComponent,...]`` list (e.g.
+    Otherwise returns the ordered ``[SplitComponent, ...]`` list (e.g.
     ``[oxo, ethoxy]``) the caller appends to ``all_prefixes`` (native).
     """
     # Deny-path first (short-circuits before touching mol — so a functional-class

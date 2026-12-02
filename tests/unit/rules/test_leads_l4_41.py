@@ -1,29 +1,29 @@
 """Leads program L4, item 41: a multiplicative PIN is never labelled on a substitutive name.
 
- "Preferred IUPAC multiplicative names" (the Blue Book): "Multiplicative
+"Preferred IUPAC multiplicative names" (the Blue Book): "Multiplicative
 nomenclature is preferred to substitutive nomenclature for generating preferred IUPAC
 names to express multiple occurrences of identical parent structures" when the linking
 bonds are identical, the multiplicative groups other than the central one are
 symmetrically substituted and the locants of all substituent groups, including suffix
-groups, are identical (:23180-23184). (:23174) names skeletal replacement ('a')
+groups, are identical. names skeletal replacement ('a')
 and phane names ahead of a multiplicative name when their conditions are met.
 
 ``multiplicative_pin_expected`` claimed only ring units that own a principal group. Two
 classes slipped through and shipped a substitutive name at ``pin_verified``:
 
 (a) chain units joined through a ring or a heteroatom: '3,3'-(1,4-phenylene)di(propan-1-ol)
-    (PIN)' "Selection of parent compounds",:25171), '1,1'-(ferrocene-1,1'-diyl)
-    di(ethan-1-one) (PIN)' "Ocenes",:40133); '3,6,9,12-tetraoxatetradecane-1,14-
-    dioic acid [PIN, a skeletal replacement ('a') name]' (:23212);
+    (PIN)' ("Selection of parent compounds"), '1,1'-(ferrocene-1,1'-diyl)
+    di(ethan-1-one) (PIN)' ("Ocenes"); '3,6,9,12-tetraoxatetradecane-1,14-
+    dioic acid [PIN, a skeletal replacement ('a') name]';
 (b) ring units with no principal group joined by a symmetrical central group
-    ,:23172: "identical parent structures do not have to have a principal
+    (: "identical parent structures do not have to have a principal
     characteristic group in order to construct a multiplicative name").
 
 The label is withdrawn (the PIN tier declines, the wider tiers keep the correct
 substitutive name); the multiplicative producer for these classes is a separate item.
 
 The one row whose preferred name is a skeletal replacement ('a') name, the hexaoxa diol, is no longer
-declined: "Skeletal replacement ('a') nomenclature in acyclic chains" (:23348) "must be used to
+declined: "Skeletal replacement ('a') nomenclature in acyclic chains" "must be used to
 generate preferred IUPAC names for acyclic structures when four or more heterounits are present in a
 unbranched chain containing at least one carbon atom and when none of the heteroatoms constitute all or part of
 the principal characteristic group", and the chain builder (``rules/skeletal_chain.py``) now produces that name.
@@ -36,7 +36,7 @@ from rdkit import Chem
 
 from orthonym.rules.pin_vocabulary import multiplicative_pin_expected
 from tests.support.pin_tiers import assert_declined_at_default, name_default
-from tests.support.rt_assert import name_is_rt_exact  # noqa: F401 (also used below)
+from tests.support.rt_assert import name_is_rt_exact  # noqa: F401  (also used below)
 
 pytestmark = pytest.mark.opsin_gate
 
@@ -54,12 +54,12 @@ CHAIN_UNIT_ROWS = [
 
 # The molecules whose substitutive name is not the PIN: the label predicate is True.
 EXPECTED_TRUE = [s for s, _ in CHAIN_UNIT_ROWS] + [
-    "OC(=O)COCC(O)=O",                      # 2,2'-oxydiacetic acid (BB BB row, 2,2'-sulfanediyl analogue:23192)
-    "N#CCCNCCC#N",                          # 3,3'-azanediyldipropanenitrile (PIN),:34831
-    "NCCOCCN",                              # 2,2'-oxydi(ethan-1-amine) (PIN),:6124
-    "OCCSCCO",                              # 2,2'-sulfanediyldi(ethan-1-ol) (PIN),:5813
+    "OC(=O)COCC(O)=O",                      # 2,2'-oxydiacetic acid (BB BB row, 2,2'-sulfanediyl analogue)
+    "N#CCCNCCC#N",                          # 3,3'-azanediyldipropanenitrile (PIN)
+    "NCCOCCN",                              # 2,2'-oxydi(ethan-1-amine) (PIN)
+    "OCCSCCO",                              # 2,2'-sulfanediyldi(ethan-1-ol) (PIN)
     "OC(=O)CCc1ccc(CCC(O)=O)cc1",           # 3,3'-(1,4-phenylene)dipropanoic acid
-    "OCCCc1ccc(CCCO)cc1",                   # 3,3'-(1,4-phenylene)di(propan-1-ol) (PIN):25171
+    "OCCCc1ccc(CCCO)cc1",                   # 3,3'-(1,4-phenylene)di(propan-1-ol) (PIN)
     "OC(=O)CN(CCN(CC(O)=O)CC(O)=O)CC(O)=O",  # a nitrilo linker under four acid groups
     "c1cc(OCCOCCOCCOCCOCCOc2cocc2OCCOCCOCCOCCOCCOc2ccoc2)co1",  # BB furan row
     "c1ccc(Oc2ccccc2)cc1",                  # 1,1'-oxydibenzene (PIN), no principal group
@@ -105,11 +105,11 @@ def test_expected_pin_reads_back(smiles, pin):
     assert name_is_rt_exact(pin, smiles), pin
 
 
-# The chain-unit rows whose preferred name is the 'a' name the chain builder produces,:23348).
+# The chain-unit rows whose preferred name is the 'a' name the chain builder produces.
 A_CHAIN_PIN_ROWS = {"OCCOCCOCCOCCOCCOCCOCCO"}
 # The chain-unit rows whose multiplicative PIN the general detector builds: a ring assembly in the
-# linker is the central multiplicative group,:5238), the book's own
-# '10,10'-[[1,1'-biphenyl]-4,4'-diylbis(oxy)]di(decanoic acid) (PIN)' (:6126).
+# linker is the central multiplicative group, the book's own
+# '10,10'-[[1,1'-biphenyl]-4,4'-diylbis(oxy)]di(decanoic acid) (PIN)'.
 BUILT_PIN_ROWS = {"O=C(O)CCCCCCCCCOc1ccc(-c2ccc(OCCCCCCCCCC(=O)O)cc2)cc1"}
 
 
@@ -146,14 +146,14 @@ NEEDS_NAMER_SKIP = pytest.mark.xfail(
     reason="needs the dispatch-class skip of namer.py (patch L4-41-namer-dispatch-skip)")
 
 # E-AA (2026-10-31): 'homocystine' and 'L-cystine' left this list. They are Chapter names, and
-# INTRODUCTION (the Blue Book) identifies no PIN for them; their PIN is multiplicative,:23178),
+# INTRODUCTION (the Blue Book) identifies no PIN for them; their PIN is multiplicative,
 # which is not built yet, so both ship below the PIN at best-effort
 # (tests/unit/rules/test_amino_acid_systematic_pin.py).
 KEEP_PIN_ROWS = [
-    pytest.param("O=C(O)CSCCSCCCSCCSCC(=O)O", "3,6,10,13-tetrathiapentadecane-1,15-dioic acid",  #:29874
+    pytest.param("O=C(O)CSCCSCCCSCCSCC(=O)O", "3,6,10,13-tetrathiapentadecane-1,15-dioic acid",  #
                  marks=NEEDS_NAMER_SKIP, id="tetrathia-diacid-skeletal-replacement"),
-    # (:23348): six ether oxygens in an unbranched chain, none in the principal group (-ol);
-    # (:23405): the two -ol groups are suffixes of the 'a' name, as the diacid of:23212
+    #: six ether oxygens in an unbranched chain, none in the principal group (-ol);
+    #: the two -ol groups are suffixes of the 'a' name, as the diacid of
     pytest.param("OCCOCCOCCOCCOCCOCCOCCO", "3,6,9,12,15,18-hexaoxaicosane-1,20-diol",
                  marks=NEEDS_NAMER_SKIP, id="hexaoxa-diol-skeletal-replacement"),
     pytest.param("O=C(O)OC(=O)O", "dicarbonic acid", id="dicarbonic-acid"),

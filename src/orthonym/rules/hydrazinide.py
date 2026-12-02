@@ -1,11 +1,11 @@
 """The anion R2N-[NH-] of a hydrazine: '2,2-dimethylhydrazin-1-ide'.
 
- "Anions derived from parent hydrides and their derivatives" (the Blue Book): the suffix 'ide' on
+"Anions derived from parent hydrides and their derivatives" (the Blue Book): the suffix 'ide' on
 the name of the parent hydride describes the anion formed by the loss of a hydron. The parent hydride of the N-N
-group is 'hydrazine', "a preselected name",:38509), so H2N-NH(-) is 'hydrazin-1-ide' and the groups
+group is 'hydrazine', "a preselected name", so H2N-NH(-) is 'hydrazin-1-ide' and the groups
 on its other nitrogen atom are prefixes at locant 2; the locant of the anionic centre is cited and so is the locant
-of the groups,:2869). The alternative is the azanide with an 'amino' group, 'amino(R)azanide'
-,:41069), which the amine anions of ``charged_router`` name; the Blue Book gives no example of the
+of the groups. The alternative is the azanide with an 'amino' group, 'amino(R)azanide'
+, which the amine anions of ``charged_router`` name; the Blue Book gives no example of the
 anion of a substituted hydrazine, so the name is recorded as not the PIN. It is read back to the full InChIKey by the
 caller's gate before it is returned.
 """

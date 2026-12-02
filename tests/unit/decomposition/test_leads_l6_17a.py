@@ -1,4 +1,4 @@
-"""Leads program L6, item 17a: the charged route is asked once per ion per outermost name.
+"""Leads program L6, item 17a: the charged route is asked once per ion per outermost name().
 
 Several naming paths ask ``route_charged`` for the same ion of one molecule
 (``salts.name_salt``, ``ions.name_anion``, ``dispatch_table._handle_anion_small``,
@@ -7,7 +7,7 @@ costs the whole re-entry each time. The 108-heavy-atom sulfate anion of the ChEB
 below was routed eight times at 48-107 analysis calls each: 483 of the 500 the molecule gets,
 so the hang budget ran out and the molecule, which was named at 8a27e3df2, was not named.
 ``charged_router._memoised_route`` keeps the value of the first ask (a refusal included) for
-the outermost ``name``; an exception keeps nothing.
+the outermost ``name()``; an exception keeps nothing.
 
 No naming rule changes: every name is still OPSIN-gated and read back below. The route
 serves (the Blue Book) and (the Blue Book).
@@ -103,9 +103,9 @@ def test_an_exception_is_never_kept(scope, exc):
     ask = cr._memoised_route(body)
     with pytest.raises(exc):
         ask(_mol(), "pin")
-    # the ask that raised kept nothing: the next ask runs the route again...
+    # the ask that raised kept nothing: the next ask runs the route again ...
     assert ask(_mol(), "pin") == "acetate"
-    #... and only a returned value is kept
+    # ... and only a returned value is kept
     assert ask(_mol(), "pin") == "acetate"
     assert len(calls) == 2
 
@@ -140,7 +140,7 @@ def test_the_key_separates_what_the_re_entry_reads(scope):
 
 
 def test_no_scope_no_memo():
-    """Outside a name scope every ask runs the route (fail-open, as before)."""
+    """Outside a name() scope every ask runs the route (fail-open, as before)."""
     calls = []
 
     def body(mol, style="pin"):

@@ -5,21 +5,21 @@ the spiro systems read the whole molecule, a ring substituent added a ring to th
 ring-ring bond to their ring graph, and the parent was taken for pyrene (a 16-atom fused system
 against the two fluorenes the spiro system was split into). The Blue Book:
 
-* ``### **** MONOSPIRO RING SYSTEMS CONTAINING TWO IDENTICAL POLYCYCLIC COMPONENTS`` (the Blue Book),
-   (:10146): 'spirobi' before the component name in square brackets, the locants of the
+* ``### MONOSPIRO RING SYSTEMS CONTAINING TWO IDENTICAL POLYCYCLIC COMPONENTS`` (the Blue Book),
+  : 'spirobi' before the component name in square brackets, the locants of the
   spiro atom unprimed first: ``9,9'-spirobi[fluorene]``;
-* ``**** The senior ring or ring system has the greater number of rings`` (:19461): the
+* ``The senior ring or ring system has the greater number of rings``: the
   six rings of the spiro system against the four of pyrene;
-* ``**** Polycyclic systems`` (:19532) "(a) spiro ring system" (:19536) before "(c) fused ring
-  system": ``(1) 8-azaspiro[4.5]decane (PIN) > quinoline (PIN)`` (:19550);
-  ``5-phenyl-1-oxa-6-thia-5λ5-phosphaspiro[4.4]nonane (PIN)`` (:46328), the spiro parent with a
+* ``Polycyclic systems`` "(a) spiro ring system" before "(c) fused ring
+  system": ``(1) 8-azaspiro[4.5]decane (PIN) > quinoline (PIN)``;
+  ``5-phenyl-1-oxa-6-thia-5λ5-phosphaspiro[4.4]nonane (PIN)``, the spiro parent with a
   phenyl prefix;
-* ``**** Parentheses`` (a) simple substituent prefixes having locants: ``tetra(naphthalen-2-yl)
-  (preferred prefix)`` (:7085,:7090);
-* ``****`` / ``### **** NUMBERING`` (:3219): the principal characteristic group first
-  (c), then (f) "detachable alphabetized prefixes, all considered together" (:3301), then (g)
-  "lowest locants for the substituent cited first as a prefix in the name" (:3307),
-  ``1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene)`` (:3318).
+* ``Parentheses`` (a) simple substituent prefixes having locants: ``tetra(naphthalen-2-yl)
+  (preferred prefix)``;
+* ```` / ``### NUMBERING``: the principal characteristic group first
+  (c), then (f) "detachable alphabetized prefixes, all considered together", then (g)
+  "lowest locants for the substituent cited first as a prefix in the name",
+  ``1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene)``.
 """
 import itertools
 import random
@@ -76,15 +76,15 @@ def test_only_identical_groups_joined_directly_are_merged(smiles, sizes):
     "c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)C1CC2(C1)CCC2",   # terphenyl: 3 rings
 ])
 def test_a_ring_assembly_senior_to_the_spiro_system_leaves_it_no_core(smiles):
-    # (d) "the greater number of rings" and (e) "the greater number of skeletal atoms" come
+    # "the greater number of rings" and (e) "the greater number of skeletal atoms" come
     # before the type list of (the book's 'bicyclo[6.2.1]undecane (PIN) > naphthalene (PIN)
-    # [11 skeletal atoms > 10 skeletal atoms]' under,:19469,:19475): the assembly is the parent
+    # [11 skeletal atoms > 10 skeletal atoms]' under): the assembly is the parent
     assert G.senior_spiro_core(Chem.MolFromSmiles(smiles)) is None
 
 
 @pytest.mark.parametrize("smiles", [
-    "c1ccc(cc1)-C1CC2(C1)CCC2",                  # 1 ring against 2 rings,:19461)
-    "c1ccc2ccccc2c1C1CCC2(CC1)CCCC2",            # 2 rings, 10 atoms each: (a) spiro first
+    "c1ccc(cc1)-C1CC2(C1)CCC2",                  # 1 ring against 2 rings
+    "c1ccc2ccccc2c1C1CCC2(CC1)CCCC2",            # 2 rings, 10 atoms each: spiro first
 ])
 def test_a_single_ring_system_does_not_take_the_spiro_core_away(smiles):
     assert G.senior_spiro_core(Chem.MolFromSmiles(smiles)) is not None
@@ -109,7 +109,7 @@ def test_no_core_where_the_spiro_system_is_not_the_one_senior_ring_system(smiles
 
 
 def test_a_principal_characteristic_group_on_another_ring_system_outranks_the_ring_seniority():
-    # before: benzoic acid is the parent although the spiro system is senior as a ring
+    # before benzoic acid is the parent although the spiro system is senior as a ring
     smiles = "OC(=O)c1ccc(cc1)C1CCC2(CC1)CCCC2"
     mol = Chem.MolFromSmiles(smiles)
     namer = Orthonym()
@@ -171,7 +171,7 @@ def test_the_spiro_system_is_the_parent_of_its_ring_substituent(namer, smiles, p
     ("c1ccc(cc1)-c1ccc(cc1)C1CC2(C1)CCC2", "4-(spiro[3.3]heptan-2-yl)-1,1'-biphenyl"),
 ])
 def test_a_ring_assembly_beside_a_spiro_system_is_never_named_as_a_substituent_of_it(namer, smiles, pin):
-    # the PIN is the assembly with the spiro group as a prefix:20571, (e)); no
+    # the PIN is the assembly with the spiro group as a prefix; no
     # name is built for it yet, and the wrong one ('8-([1,1'-biphenyl]-4-yl)spiro[4.5]decane') is not
     # given: the row declines or carries the PIN
     row = namer.name_tiered(smiles)
@@ -185,7 +185,7 @@ def test_a_ring_assembly_beside_a_spiro_system_is_never_named_as_a_substituent_o
     ("C1(=CC=C2C=CC3=CC=CC4=CC=C1C2=C34)C12CC3CC(CC(C3)C1)C2", "1-(adamantan-1-yl)pyrene"),
 ])
 def test_the_parent_stays_the_other_ring_where_the_rules_make_it_the_parent(namer, smiles, pin):
-    # (the acid), (a) (a heterocycle), (four rings against two)
+    # (the acid), (a heterocycle), (four rings against two)
     row = namer.name_tiered(smiles)
     assert (row["name"], row["tier"]) == (pin, "pin_verified"), row
 

@@ -1,11 +1,11 @@
 """An amide or an ester is named by its class, not on a parent hydride that cites it in a prefix (lane/l17 item 10).
 
- "N-Substitution" (the Blue Book): R-CO-NHR' is named "by citing the substituents R' and R'' as
-prefixes preceded by the locant N". SENIORITY ORDER FOR CLASSES, Table 4.1 (:18158): the amide (class 11) and the
+"N-Substitution" (the Blue Book): R-CO-NHR' is named "by citing the substituents R' and R'' as
+prefixes preceded by the locant N". SENIORITY ORDER FOR CLASSES, Table 4.1: the amide (class 11) and the
 ester (class 9) are principal characteristic groups of these molecules, so a name that holds them only in an 'acetamido'
-or an 'acetyloxy' prefix is a name of a lower class. (:31663): "All preferred IUPAC names for esters are
+or an 'acetyloxy' prefix is a name of a lower class.: "All preferred IUPAC names for esters are
 named by functional class nomenclature", the alcoholic component by "seniority of rings, ring systems, and chains"
-,:31858), a ring before a chain.
+, a ring before a chain.
 
 The decomposition engine splits a molecule only when the name the pipeline gives it without the split (the probe) is
 poor, and it judges the probe by a character count. At a wider tier the probe held a name of another molecule that the
@@ -24,18 +24,18 @@ back through OPSIN:
   the free valence. A name that does not state the oxygen as '-ol' is not trusted: the group built from the structure
   is the first candidate and is read back (``_alcohol_group_candidates``).
 
-The N-substituent of an amide built from an amine name keeps the free valence as the alcohol rule does,
-the Blue Book; '2-methylcyclopentyl (preferred prefix)',:16204): '2-methylcyclohexyl', not '2-methylcyclohexan-1-yl'.
+The N-substituent of an amide built from an amine name keeps the free valence as the alcohol rule does (
+the Blue Book; '2-methylcyclopentyl (preferred prefix)'): '2-methylcyclohexyl', not '2-methylcyclohexan-1-yl'.
 
 Two amides of one molecule that tie as parent structures (the same number of prefixes at the same locants) are told apart by
 the names of their prefixes: "the lower locant set for substituent groups in order of citation in the name"
-(:21791) and "the name that is earlier in alphanumerical order" (:22234; ``rules.amide_tie_names``,
+and "the name that is earlier in alphanumerical order" (``rules.amide_tie_names``,
 ``decomposition.amide_ties``). The split names the molecule on the amide those criteria choose where it has a name for it,
 and labels the name of the other amide below the PIN where it has not.
 
 The N-acyl float of the amide assembler is not built on a name that the best-effort rescue gave to the amine fragment (the
 rescue names an ester as an oxo-alkane and cites the nitrogen inside a substituent): its locant N would designate no
-nitrogen of the parent "Position of locants",:2857).
+nitrogen of the parent ("Position of locants").
 """
 from types import SimpleNamespace
 
@@ -58,10 +58,10 @@ _ESTER_NAME = "4-[7-(acetyloxy)-3-oxooctyl]-7a-methyl-5-oxooctahydro-1H-inden-1-
 
 @pytest.mark.parametrize("tier", _WIDER)
 def test_the_amide_is_the_suffix(tier):
-    """The amide is the parent, the other amide a prefix of the acid side. The two amides tie as parents,:
-    each cites two prefixes, 'N,2'), and the lower locant set in the order of citation decides, the Blue Book,
-    " CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS"): the amide that has the N-methyl group cites
-    'methyl' before 'methylcyclohexyl...' at 'N,2', the other cites its other amide first, at '2,N',:3189: 'N' is
+    """The amide is the parent, the other amide a prefix of the acid side. The two amides tie as parents (
+    each cites two prefixes, 'N,2'), and the lower locant set in the order of citation decides (the Blue Book,
+    "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS"): the amide that has the N-methyl group cites
+    'methyl' before 'methylcyclohexyl...' at 'N,2', the other cites its other amide first, at '2,N' (: 'N' is
     lower than a numeral). The name is the first of them, with its N-block first as the order of citation puts it. It is
     not labelled the PIN (the nested prefix of the acid side is not certified), and the PIN tier gives no name."""
     row = tier_row(_AMIDE, tier)
@@ -100,9 +100,9 @@ def test_two_amides_with_an_azanediyl_group_are_named_on_the_amide_at_every_tier
 def test_the_amide_that_has_the_n_methyl_group_is_the_pin_where_its_locants_are_lower(smiles, name, tier):
     """The N-propyl amide would cite its other amide first ('methylamino...' before 'propyl'), at '2,N'; the N-methyl amide
     cites 'methyl' before 'oxo...propylamino...', at 'N,2', which is the lower locant set in the order of citation
-    , the Blue Book, " CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS"), so the N-methyl
+    (the Blue Book, "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS"), so the N-methyl
     amide is the parent of the PIN; the split of the other amide ('N-propyl-2-{...}acetamide', its N-block out of the order of
-     is no longer the name of the molecule."""
+    ) is no longer the name of the molecule."""
     row = tier_row(smiles, tier)
     assert row["name"] == name, row
     assert row["tier"] == "pin_verified" and row["is_pin"], row
@@ -113,7 +113,7 @@ def test_the_amide_that_has_the_n_methyl_group_is_the_pin_where_its_locants_are_
     # 'anilino...' sorts before 'methyl', so the PIN cites it first ('2-[...]-N-methylacetamide'); the name built
     # puts the N-block first, which the assembly records, so it is labelled below the PIN
     ("CNC(=O)CNCC(=O)Nc1ccccc1", "N-methyl-2-[(2-anilino-2-oxoethyl)amino]acetamide"),
-    # 'benzyl' is the preferred prefix, the Blue Book) and the amine prefix is spelled 'phenylmethyl'
+    # 'benzyl' is the preferred prefix (the Blue Book) and the amine prefix is spelled 'phenylmethyl'
     ("CNC(=O)CNCC(=O)NCc1ccccc1", "N-(phenylmethyl)-2-{[2-(methylamino)-2-oxoethyl]amino}acetamide"),
 ])
 @pytest.mark.parametrize("tier", _WIDER)
@@ -125,7 +125,7 @@ def test_the_siblings_whose_name_is_spelled_below_the_pin_are_named_and_labelled
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # the two parents tie on and (each cites 'N,2'), and on ('N,2' both); (:22234) puts the
+    # the two parents tie on and (each cites 'N,2'), and on ('N,2' both); puts the
     # name that is earlier in alphanumerical order first: 'ethylaminooxoethylmethylamino' before 'ethylmethylaminoacetamido',
     # so the PIN is 'N-[2-(ethylamino)-2-oxoethyl]-2-(methylamino)acetamide', which no split of the engine names; the
     # name that is built cannot be shown to be the preferred one and is labelled below the PIN
@@ -147,9 +147,9 @@ def test_the_pin_tier_gives_no_name_for_amides_that_tie_on_every_locant(smiles):
 
 @pytest.mark.parametrize("tier", _WIDER)
 def test_the_ester_of_the_ring_is_the_parent_and_the_ring_is_fused(tier):
-    """Two acetates, a ring alcohol and a chain alcohol: the ring is the senior alcoholic component,
+    """Two acetates, a ring alcohol and a chain alcohol: the ring is the senior alcoholic component (
     the Blue Book), the other acetate a prefix. The ring is the fused hydrindane, as the strict ring namer names it
-    : a fused name is senior to a von Baeyer name for an ortho-fused bicycle), not 'bicyclo[4.3.0]nonane'."""
+    (a fused name is senior to a von Baeyer name for an ortho-fused bicycle), not 'bicyclo[4.3.0]nonane'."""
     row = tier_row(_ESTER, tier)
     assert row["name"] == _ESTER_NAME, row
     assert not row["is_pin"], row
@@ -227,7 +227,7 @@ def test_principal_amides_off_chain(pg, matches, chain, expected):
 
 
 @pytest.mark.parametrize("pg,matches,chain,expected", [
-    ("ester", [(0, 1, 2)], [0, 1], True),                                      #: named by functional class
+    ("ester", [(0, 1, 2)], [0, 1], True),                                      # named by functional class
     ("secondary_amide", [(3, 4, 2, 1), (8, 9, 10, 11)], [8, 7], True),         # the amides off the chain
     ("secondary_amide", [(8, 9, 10, 11)], [8, 7], False),                      # one amide on the chain: named as before
     ("carboxylic_acid", [(3, 4, 2), (8, 9, 10)], [8, 7], False),
@@ -322,10 +322,10 @@ def test_two_amides_tie_as_parents_unless_the_keys_differ_or_the_molecule_maps_o
 
 
 @pytest.mark.parametrize("smiles,chosen_is_first", [
-    #: the lower locant set in the order of citation
+    # the lower locant set in the order of citation
     ("CNC(=O)CNCC(=O)NCC", False),       # 'ethyl' before 'methylamino...' at N,2: the amide of the ethyl group has it
     ("CNC(=O)CNCC(=O)NCCC", True),       # 'methyl' before 'oxo...propylamino...' at N,2, where the other cites 2,N
-    #: the same locants, the name that is earlier in alphanumerical order
+    # the same locants, the name that is earlier in alphanumerical order
     ("CCNC(=O)CNC(=O)CNC", False),       # 'ethylaminooxoethylmethylamino' is before 'ethylmethylaminoacetamido'
 ])
 def test_the_names_of_the_prefixes_choose_the_parent(smiles, chosen_is_first):
@@ -358,7 +358,7 @@ def test_the_n_acyl_float_is_not_built_on_the_rescue_name_of_an_amine_fragment()
     """The amine fragment of the N-acyl serine phospholipid is named by the best-effort rescue as an oxo-alkane that cites its
     amino group inside a substituent ('(9Z)-1-{[...2-amino-...propoxy]...}-1-oxooctadec-9-ene'); '(9Z)-N-hexadecanoyl-1-{...}-1-
     oxooctadec-9-ene' put a locant N in front of a parent that has no nitrogen. The molecule keeps the name with the amide
-    cited as the prefix 'hexadecanamido', the Blue Book)."""
+    cited as the prefix 'hexadecanamido' (the Blue Book)."""
     row = tier_row(_LIPID, "best-effort")
     assert "N-hexadecanoyl" not in row["name"], row
     assert "2-hexadecanamido-3-oxido-3-oxopropoxy" in row["name"], row

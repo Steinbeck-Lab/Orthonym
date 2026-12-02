@@ -10,17 +10,17 @@ its prefix; what was missing was the proof that it did so for EVERY unit, so the
 reads its own name back through OPSIN (full InChI, same canonical SMILES) and declines when the
 name is not the molecule.
 
-Blue Book (VERIFIED, ``the Blue Book Blue Book``):
+Blue Book (VERIFIED, the Blue Book):
 
-* NAMING OF STEREOISOMERS (:44639),:44643: "In preferred IUPAC names, stereodescriptors
+* NAMING OF STEREOISOMERS,: "In preferred IUPAC names, stereodescriptors
   are placed immediately at the front of the part of the name to which they relate. They are
-  placed at the front of the complete name when related to the parent structure... When they
+  placed at the front of the complete name when related to the parent structure ... When they
   relate to substituent groups, they are cited at the front of the corresponding prefix"
-  ('[(1R)-1-chloropropyl]benzene (PIN)');:44674 "Multiple stereodescriptors are cited in the
+  ('[(1R)-1-chloropropyl]benzene (PIN)'); "Multiple stereodescriptors are cited in the
   increasing order of their respective locants".
-* INTRODUCTION (:50943): "Preferred IUPAC names (PINs) are not identified for the compounds
+* INTRODUCTION: "Preferred IUPAC names (PINs) are not identified for the compounds
   in this Chapter [natural products]", so a steroid or a pterin is named by the systematic rules
-  of to, here the fusion name with hydro prefixes and added hydrogen.
+  of to here the fusion name with hydro prefixes and added hydrogen.
 """
 import pytest
 from rdkit import Chem
@@ -83,7 +83,7 @@ def test_item_rows_producer_and_tiers():
 def test_natural_product_route_names_the_steroid_skeleton_systematically():
     # NPL 2026-11-01 (was: 'cholestane', pin_verified): INTRODUCTION (the Blue Book) "Preferred IUPAC names
     # (PINs) are not identified for the compounds in this Chapter", so the natural-product route offers the systematic
-    # name of Chapters to (:50943); both tiers ship it as the PIN, OPSIN 2.9.0 reads it back to the full InChIKey.
+    # name of Chapters to; both tiers ship it as the PIN, OPSIN 2.9.0 reads it back to the full InChIKey.
     assert_pin_at_both_tiers(
         CONTROL_ROWS[0][0],
         "(8R,9S,10S,13R,14S,17R)-10,13-dimethyl-17-[(2R)-6-methylheptan-2-yl]hexadecahydro-1H-cyclopenta[a]phenanthrene")

@@ -1,11 +1,11 @@
 """
- a phase Task 2.1 (breadth): capped-termini peptides.
+a phase Task 2.1 (breadth): capped-termini peptides.
 
 `rules/peptides.py`'s ordinary flat acylamino-chain convention assumes a
 FREE N-terminal amine and a FREE C-terminal carboxylic acid. Phase-0's a trace
 (internal notes sec.3) measured that a
 capped terminus is the DOMINANT decline site over the true-peptide backlog
-(153/215 = 71.2% of all `name_peptide` declines are `_is_valid_peptide`
+(153/215 = 71.2% of all `name_peptide()` declines are `_is_valid_peptide`
 False; the largest single sub-shape, 85/215 = 40%, is BOTH termini capped
 -- almost always an N-methylated backbone plus a C-terminal PRIMARY AMIDE).
 
@@ -14,7 +14,7 @@ ADDITIVE fallback, tried only when the ordinary convention declines, that
 accepts:
   - a C-terminal PRIMARY CARBOXAMIDE (``-C(=O)NH2``) instead of the free
     acid, rendered with the standard amino-acid-amide suffix
-    (``glycinamide``, ``phenylalaninamide``,...).
+    (``glycinamide``, ``phenylalaninamide``, ...).
   - a mono-N-METHYLATED (free, non-acylated) N-terminus, rendered as an
     "N-methyl" prefix on the whole assembled name (the ``N-methyl-D-
     aspartic acid`` convention).
@@ -117,10 +117,10 @@ class TestCTerminalAmide:
         # change-asserted-value (lane/l17 item 6): was ``result.endswith("-4-methylpentanamide")`` (lane/l15 task A4), the
         # substitutive amido name. Primary source: "SENIORITY ORDER FOR PARENT STRUCTURES", (the Blue Book)
         # "The senior parent structure has the maximum number of substituents corresponding to the principal characteristic
-        # group (suffix)...": the amido name takes the 4-methylpentanamide chain (one amide group) as its parent, and the
+        # group (suffix) ...": the amido name takes the 4-methylpentanamide chain (one amide group) as its parent, and the
         # asparagine residue is a chain with two (a butanediamide: ``NC(=O)CC(N-)C(=O)N-``), so that name is not the PIN
         # spelling. The handler prefers a substitutive name because it is the PIN (decision A, method (1),
-        #:32998); one that breaks a rule of the PIN spelling is offered after the peptide name,:54158), exactly as
+        #); one that breaks a rule of the PIN spelling is offered after the peptide name, exactly as
         # the Phe witness above, whose general path builds no substitutive name at all. Independent check: the structure
         # carries the two amide groups on one chain (RDKit, below) and ``same_key`` reads the name back with OPSIN to the
         # input's full InChIKey. Mutation: the test fails at the lane start, which names the amido name.
@@ -138,10 +138,10 @@ class TestCTerminalAmide:
         # Decision A part 2 (2026-09-27): was 'alanylglycinamide' (labelled below the
         # PIN tier). Peptides are not PINs; the PIN is the substitutive name
         # (V38-PEPTIDE-PIN-VERDICT.md; controller ruling, CHEBI:141425): the Ala acyl
-        # is the method (1) amido prefix, the Blue Book).
+        # is the method (1) amido prefix (the Blue Book).
         # change-asserted-value (lane/l17 item 7): was '2-[(2S)-2-aminopropanamido]acetamide', the amide of the CONH2 end
         # as the parent. Primary source: "SENIORITY OF ACYCLIC CHAINS (THE PRINCIPAL CHAIN)" (the Blue Book):
-        # "When there is a choice for the principal chain, the following criteria are applied, in the order listed... The
+        # "When there is a choice for the principal chain, the following criteria are applied, in the order listed ... The
         # principal chain: (a) contains the greater number of heteroatoms of any kind; (b) has the greater number of skeletal
         # atoms"; the amides are one class, so both amide chains are candidates, and the alanine chain
         # (CH3-CH(NH2)-CO, three atoms) has more skeletal atoms than the glycine chain (CH2-CO, two). cites the
@@ -150,7 +150,7 @@ class TestCTerminalAmide:
         # and the same rule gives the mirrored 2-(2-chloro-N-methylacetamido)propanamide of lane/l15 A9 its longer chain.
         # Mutation: the assertion fails at the lane start, which names the old string.
         # What would make it wrong: a book rule that ranks a primary amide above a secondary one inside the one class (none
-        # found; example (5),:21730, takes the N-methylpropanamide as the parent beside a primary amide).
+        # found; example (5), takes the N-methylpropanamide as the parent beside a primary amide).
         assert result == "(2S)-2-amino-N-(2-amino-2-oxoethyl)propanamide", result
         assert same_key(smi, result), result
 
@@ -233,11 +233,11 @@ class TestNMethylNTerminus:
         assert not is_failure_name(result), result
         # change-asserted-value (lane/l17 item 7): was '(2S)-N-methylisoleucyl...valinamide'; the orphan leading '(2S)', the
         # descriptor of the C-terminal valine hoisted to the front by the parent that was the CONH2 end, is gone now that the
-        # parent amide is chosen by / (rules.amide_parent). MACHINE-CONFIRMED: ``same_key`` below reads the new name
+        # parent amide is chosen by /(rules.amide_parent). MACHINE-CONFIRMED: ``same_key`` below reads the new name
         # back to the input's full InChIKey (every residue is L, which OPSIN reads from the retained names), and the old
         # name read back alike, so neither spelling lost a stereocentre. UNVERIFIED: that the book prefers the name without
         # the leading descriptor (the book gives no peptide name of this kind); it rests on the retained residue names
-        # carrying the configuration, and the open item is a Blue Book / peptide example with a C-terminal amide.
+        # carrying the configuration, and the open item is a Blue Book /peptide example with a C-terminal amide.
         assert result == (
             "N-methylisoleucylserylprolylalanylleucylleucylalanyl"
             "serylleucylvalinamide"

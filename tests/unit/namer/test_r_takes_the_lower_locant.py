@@ -1,14 +1,14 @@
 """When the numbering is a choice, the R prefix takes the lower locant, as (j) says and after (i).
 
-``### **** NUMBERING`` (``the Blue Book``). Criterion (g) (``:3307``), "lowest locants for the substituent
+``### NUMBERING`` (the Blue Book). Criterion (g), "lowest locants for the substituent
 cited first as a prefix in the name", is decided by alphanumerical order, which leaves the stereodescriptors out
-(``:3446``), so two prefixes that differ only in R and S TIE under (g). The choice between them is (j) (``:3346``):
-"the lower locant is assigned to CIP stereodescriptors Z, R, M, and r... preferred to E, S, P, and s". Its own row is
-``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)`` (``:3399``); the next, ``(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol
-(PIN)`` (``:3403``), shows that the descriptors of the parent and those of the prefixes are compared TOGETHER, in order
+, so two prefixes that differ only in R and S TIE under (g). The choice between them is (j):
+"the lower locant is assigned to CIP stereodescriptors Z, R, M, and r ... preferred to E, S, P, and s". Its own row is
+``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)``; the next, ``(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol
+(PIN)``, shows that the descriptors of the parent and those of the prefixes are compared TOGETHER, in order
 of locant, at the first point of difference ("the choice is between 'E' and 'Z' for position '2', not between 'R' and
-'S' for position '4'", ``:3405``). (j) comes after (h) (``:3320``) and (i) (``:3336``): "isotopic modifications have
-seniority for low locants over stereodescriptors described in (j) below" (``:3346``), so the lowest locant of a label
+'S' for position '4'"). (j) comes after (h) and (i): "isotopic modifications have
+seniority for low locants over stereodescriptors described in (j) below", so the lowest locant of a label
 is not given up for the R prefix.
 
 The numbering keys compared the NAMES of the prefixes with ``alpha_sort_key``, which leaves R/S out, so the twins tied
@@ -17,7 +17,7 @@ The spelling check of the best-effort tier saw it on a ring only, so the chain, 
 ``pin_verified`` and false. Every row reads back with OPSIN to the input structure.
 
 Where the numbering is NOT a choice (a suffix, a heteroatom, the drawn NH of a pyrazole fixes it) R stays where the
-numbering puts it, at the higher locant if need be (``:45465``): those rows are the last table. A row and its mirror
+numbering puts it, at the higher locant if need be: those rows are the last table. A row and its mirror
 (the label on the other twin) are both in the tables, so the numbering is not right by the order of the atoms.
 """
 import pytest
@@ -147,7 +147,7 @@ def test_r_takes_the_lower_locant_when_the_numbering_is_a_choice(site, smiles, e
     assert name_is_rt_exact(expected, smiles)
 
 
-#: (i) (:3336) before (j) (:3346): the lowest locant of a label is not given up for the R prefix. Each label is
+#: before (j): the lowest locant of a label is not given up for the R prefix. Each label is
 #: on one twin, and its mirror on the other; the R prefix is cited first and stands at the lower locant only where
 #: the label leaves the choice.
 ISOTOPES_BEFORE_TWINS = [
@@ -226,16 +226,16 @@ ISOTOPES_BEFORE_TWINS = [
 
 @pytest.mark.parametrize("why, smiles, expected", ISOTOPES_BEFORE_TWINS, ids=[r[0] for r in ISOTOPES_BEFORE_TWINS])
 def test_the_lowest_locant_of_a_label_comes_before_the_choice_of_the_twins(why, smiles, expected):
-    """ (i) (:3336) "the lowest locants to the modified atoms or groups"; "isotopic modifications have seniority
-    for low locants over stereodescriptors described in (j) below" (:3346); (g) leaves R and S out (:3446)."""
+    """() "the lowest locants to the modified atoms or groups"; "isotopic modifications have seniority
+    for low locants over stereodescriptors described in (j) below"; (g) leaves R and S out."""
     jar_or_skip("opsin")
     assert name_compound(smiles) == expected
     assert name_is_rt_exact(expected, smiles)
 
 
-#: (j) (:3346): the descriptors of the parent and of the prefixes are compared together, in order of locant,
-#: at the first point of difference: ``(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol (PIN)`` (:3403), "the choice is between
-#: 'E' and 'Z' for position '2', not between 'R' and 'S' for position '4'" (:3405).
+#:: the descriptors of the parent and of the prefixes are compared together, in order of locant,
+#: at the first point of difference: ``(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol (PIN)``, "the choice is between
+#: 'E' and 'Z' for position '2', not between 'R' and 'S' for position '4'".
 TWINS_WITH_PARENT_DESCRIPTORS = [
     ("heptane-2,6-diol (2R,6S): the parent's R at 2 decides", "C[C@@H](O)C([C@H](C)Cl)CC([C@@H](C)Cl)[C@H](C)O",
      "(2R,6S)-5-[(1R)-1-chloroethyl]-3-[(1S)-1-chloroethyl]heptane-2,6-diol"),
@@ -268,21 +268,21 @@ def test_the_parents_descriptors_and_the_twins_are_compared_together(why, smiles
 
 #: Rows the rule does NOT move: a higher criterion fixes the numbering, or the name is already right.
 UNMOVED = [
-    # the descriptors are those of the parent: (j) at its own locants (:3383,:3354)
+    # the descriptors are those of the parent: (j) at its own locants
     ("parent descriptors: pentane", "C[C@H](F)C[C@@H](C)F", "(2R,4S)-2,4-difluoropentane"),
     ("parent descriptors: pentane-2,4-diol", "C[C@H](O)C[C@@H](C)O", "(2R,4S)-pentane-2,4-diol"),
     ("parent descriptors: cyclohexane", "Cl[C@H]1CCC[C@@H](Cl)C1", "(1R,3S)-1,3-dichlorocyclohexane"),
     ("parent descriptors: Z before E", "OC(=O)/C=C\\C/C=C/C(=O)O", "(2Z,5E)-hepta-2,5-dienedioic acid"),
-    # one descriptor per prefix on a ring: the book's own row (:3399)
+    # one descriptor per prefix on a ring: the book's own row
     ("benzene 1,3 (:3399)", "CC[C@@H](C)c1cccc([C@@H](C)CC)c1", "1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene"),
     ("benzene 1,4", "CC[C@@H](C)c1ccc([C@@H](C)CC)cc1", "1-[(2R)-butan-2-yl]-4-[(2S)-butan-2-yl]benzene"),
     ("cyclohexane 1,4", "CC[C@@H](C)C1CCC([C@@H](C)CC)CC1", "1-[(2R)-butan-2-yl]-4-[(2S)-butan-2-yl]cyclohexane"),
-    # the suffix fixes the numbering: R is cited first at the higher locant (:45465)
+    # the suffix fixes the numbering: R is cited first at the higher locant
     ("cyclohexan-1-one, the suffix at 1", "CC[C@@H](C)C1CCC(=O)C([C@@H](C)CC)C1",
      "4-[(2R)-butan-2-yl]-2-[(2S)-butan-2-yl]cyclohexan-1-one"),
     # the NH the structure is drawn with fixes the numbering of a 1H-pyrazole: the other numbering is the other
-    # tautomer, which the standard InChIKey does not tell apart (``### **** NUMBERING`` criterion (b),
-    # indicated hydrogen, ``:3246``, comes before (g))
+    # tautomer, which the standard InChIKey does not tell apart (``### NUMBERING`` criterion (b),
+    # indicated hydrogen, comes before (g))
     ("1H-pyrazole, butan-2-yl", "CC[C@@H](C)c1cc([C@@H](C)CC)n[nH]1",
      "5-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]-1H-pyrazole"),
     ("1H-pyrazole, 1-chloroethyl", "C[C@H](Cl)c1cc([C@@H](C)Cl)[nH]n1",

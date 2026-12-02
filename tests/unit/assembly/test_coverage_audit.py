@@ -2,11 +2,11 @@
 """ a phase Task L0.1/L0.2: producer-agnostic coverage AUDIT (SHADOW).
 
 Two carrier-specific proofs feed ONE CoverageVerdict:
-  * GeneralEngineResult (has.bindings) -> certify_general_result (E1 + spine).
+  * GeneralEngineResult (has .bindings) -> certify_general_result (E1 + spine).
   * bare str (PIN handlers) -> the verdict already computed at
     `_final_opsin_validity_gate` (CARRIED RULING, see task-L0-brief.md), falling
     back to a fresh OPSIN re-anchor (validate_atom_coverage) only when no
-     result is available for this name.
+    result is available for this name.
 """
 import pytest
 from rdkit import Chem

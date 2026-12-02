@@ -1,4 +1,4 @@
-""": recursive phosphoanhydride (P-O-P) substituent nomenclature.
+""" recursive phosphoanhydride (P-O-P) substituent nomenclature.
 
 The namer emits the Blue Book's method-(1) systematic form (recursive phosphoryl
 nesting) for a diphosphate/triphosphate ester bridge cited as a substituent — the
@@ -33,7 +33,7 @@ def test_terminal_monophosphate_contracts_to_phosphonooxy():
 
 
 def test_diphosphate_bridge_recursive_phosphoryl():
-    # -O-P(=O)(OH)-O-P(=O)(OH)2 -> [hydroxy(phosphonooxy)phosphoryl]oxy
+    # -O-P(=O)(OH)-O-P(=O)(OH)2  -> [hydroxy(phosphonooxy)phosphoryl]oxy
     # (alphanumerical order: hydroxy before phosphonooxy, per / BB method 1).
     m, o, c = _o_and_parent('OCCOP(=O)(O)OP(=O)(O)O')
     assert name_pa(m, o, c) == '[hydroxy(phosphonooxy)phosphoryl]oxy'
@@ -43,7 +43,7 @@ def test_triphosphate_bridge_nests():
     m, o, c = _o_and_parent('OCCOP(=O)(O)OP(=O)(O)OP(=O)(O)O')
     out = name_pa(m, o, c)
     # two levels of nesting, terminal contracts to phosphonooxy.
-    # 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value: nesting order "{[({})]}" (the Blue Book): the inner composed prefix is enclosed as a
+    # 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value: nesting order "{[({[( )]})]}" (the Blue Book): the inner composed prefix is enclosed as a
     # unit '{[...]oxy}', so the outer pair is the fourth level, '(' --
     # '(hydroxy{[hydroxy(phosphonooxy)phosphoryl]oxy}phosphoryl)oxy'.
     assert out.endswith('phosphoryl)oxy')
@@ -53,7 +53,7 @@ def test_triphosphate_bridge_nests():
 
 def test_declines_phosphonate_p_c_bond():
     # A P-C bond (phosphonate) is a different nomenclature -> fail closed (None).
-    m, o, c = _o_and_parent('OCCOP(=O)(O)C')   #...O-P(=O)(OH)-CH3: P has a C ligand
+    m, o, c = _o_and_parent('OCCOP(=O)(O)C')   # ...O-P(=O)(OH)-CH3 : P has a C ligand
     assert name_pa(m, o, c) is None
 
 
@@ -79,7 +79,7 @@ def test_phosphoxane_declines_single_p():
 
 
 def test_phosphoxane_compound_ester_branch_is_enclosed():
-    #: a COMPOUND ester branch (its own leading locant, e.g. the
+    # a COMPOUND ester branch (its own leading locant, e.g. the
     # contracted '2-methylpropoxy') must be enclosed before the diphosphoxane
     # locant is prepended, or the two locants collide into an unparseable
     # '3-2-methylpropoxy'. Defect A,.
@@ -100,7 +100,7 @@ def test_phosphoxane_compound_bracketed_ester_branch_is_enclosed():
         'OCCOP(=O)(O)OP(=O)(O)OCC(C)(C)C(O)C(=O)NCCC(=O)NCCSC(=O)C')
     out = name_px(m, o, c)
     assert '3-4-[' not in out
-    # 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value: nesting order "{[({})]}" (the Blue Book): the old '(3-(4-[...' put '(' directly around '('.
+    # 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value: nesting order "{[({[( )]})]}" (the Blue Book): the old '(3-(4-[...' put '(' directly around '('.
     assert out.startswith(
         '(3-{4-[(3-{[2-(acetylsulfanyl)ethyl]amino}-3-oxopropyl)amino]'
         '-3-hydroxy-2,2-dimethyl-4-oxobutoxy}-1,3-dihydroxy')

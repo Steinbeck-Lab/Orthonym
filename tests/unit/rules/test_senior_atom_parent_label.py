@@ -1,7 +1,7 @@
 """The senior parent has the senior atom: 'N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O > S > Se >
-Te > C. This criterion is applied... to choose between rings and chains' (the Blue Book; '1-(trimethylsilyl)-1H-
-imidazole (PIN) (N is senior to Si)',:18940); 'When a ring and a chain contain the same senior element, the ring is
-chosen as parent' (:19340). A name on an acyclic heteroatom parent hydride beside such a ring is no PIN
+Te > C. This criterion is applied ... to choose between rings and chains' (the Blue Book; '1-(trimethylsilyl)-1H-
+imidazole (PIN) (N is senior to Si)'); 'When a ring and a chain contain the same senior element, the ring is
+chosen as parent'. A name on an acyclic heteroatom parent hydride beside such a ring is no PIN
 (validation/spelling/checks_senior_atom_parent.py).
 """
 import pytest
@@ -20,7 +20,7 @@ pytestmark = pytest.mark.unit
     ("C[Si](C)(C)Oc1ccc([N+](=O)[O-])cn1", "trimethyl[(5-nitropyridin-2-yl)oxy]silane"),      # nitro allowed
     ("C[Si](C)(C1CCCCC1)c1ccccn1", "cyclohexyldimethyl(pyridin-2-yl)silane"),               # a cyclo prefix
     ("CCCC[Sn](CCCC)(c1ccccn1)O[Sn](CCCC)(CCCC)c1ccccn1", "1,1,3,3-tetrabutyl-1,3-di(pyridin-2-yl)distannoxane"),
-    ("C[Si](C)(C)C1=CC=C[Si](C)(C)C1", "trimethyl(1,1-dimethyl-1,2-dihydrosilin-3-yl)silane"),   # ring Si = chain Si (:19340)
+    ("C[Si](C)(C)C1=CC=C[Si](C)(C)C1", "trimethyl(1,1-dimethyl-1,2-dihydrosilin-3-yl)silane"),   # ring Si = chain Si
 ])
 def test_a_chain_parent_beside_a_senior_ring_is_flagged(smiles, name):
     failure = senior_atom_parent_check(Chem.MolFromSmiles(smiles), name)
@@ -28,10 +28,10 @@ def test_a_chain_parent_beside_a_senior_ring_is_flagged(smiles, name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("CC(C)(C)[Si](C)(C)OCC1CO1", "tert-butyldi(methyl)(oxiranylmethoxy)silane"),          # Si > O (:18930)
+    ("CC(C)(C)[Si](C)(C)OCC1CO1", "tert-butyldi(methyl)(oxiranylmethoxy)silane"),          # Si > O
     ("C[Si](C)(C)c1ccccc1", "trimethyl(phenyl)silane"),                                     # Si > C
     ("CCCCB(CCCC)c1cccs1", "dibutyl(thiophen-2-yl)borane"),                                 # B > S
-    ("Pc1cc2ccccc2o1", "(1-benzofuran-2-yl)phosphane"),                                     # P > O (:18934)
+    ("Pc1cc2ccccc2o1", "(1-benzofuran-2-yl)phosphane"),                                     # P > O
     ("C[Si](C)(C)n1ccnc1", "1-(trimethylsilyl)-1H-imidazole"),                              # the PIN itself
     ("C[Si](C)(N)c1ccccn1", "1,1-dimethyl-1-(pyridin-2-yl)silanamine"),                     # a suffix
     ("CN(C)[Si](C)(C)c1ccccn1", "(dimethylamino)dimethyl(pyridin-2-yl)silane"),             # an amine: not judged

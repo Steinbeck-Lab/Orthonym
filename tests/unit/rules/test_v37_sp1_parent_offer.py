@@ -4,7 +4,7 @@ VERIFIED on HEAD 030cc1dd (fresh process, trace re-confirm 2026-08-25):
 `p44_scorer.select_parent_unified` builds a real >=2 parent pool for these
 molecules (`[('ring',6),('chain',4)]`, size 2) but historically hard-committed
 `ranked[0]` and discarded `ranked[1:]` (p44_scorer.py:543-545); the gate-reject
-retry (`namer._retry_cascade_on_gate_rejection`,:2740) only swaps the DISPATCH
+retry (`namer._retry_cascade_on_gate_rejection`) only swaps the DISPATCH
 CLASS, so it re-picks the SAME parent every pass. When the senior parent
 (`ranked[0]`, the benzene ring) leads to an un-nameable remainder, the molecule
 abstained even though the junior parent (`ranked[1]`, the chloro-butynyl chain)

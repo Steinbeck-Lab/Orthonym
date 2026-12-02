@@ -6,16 +6,16 @@ the fragment name is cited first of the complete name, ``split_front_stereo``, a
 on the name without it). Otherwise the name still ships at the wider tiers but is labelled below the
 PIN, and the default tier declines it.
 
- (the Blue Book) "Stereodescriptors placed at the front of the complete name
-or name fragment to which they apply"; (:3448) "Simple prefixes... are arranged
-alphabetically; multiplicative prefixes, if necessary, are then inserted"; (:3477)
+(the Blue Book) "Stereodescriptors placed at the front of the complete name
+or name fragment to which they apply"; "Simple prefixes ... are arranged
+alphabetically; multiplicative prefixes, if necessary, are then inserted"
 "The name of a prefix for a substituent is considered to begin with the first letter of its
 complete name", so of two prefixes one of which begins with the other the shorter is cited
-first (:21663 '4-methyl-3-methylidenehexanoic acid (PIN)'); (:3517) "priority for
+first ('4-methyl-3-methylidenehexanoic acid (PIN)'); "priority for
 order of citation is given to the group that contains the lowest locant(s) at the first point
-of difference" ('4-(2-methylbutyl)-N-(3-methylbutyl)aniline (PIN)',:3523); (:3495)
+of difference" ('4-(2-methylbutyl)-N-(3-methylbutyl)aniline (PIN)')
 italic letters only where the Roman letters tie ('1-(butan-2-yl)-3-tert-butylbenzene (PIN)',
-:3507); (:3440) hydro and dehydro are not part of the alphanumerical order.
+); hydro and dehydro are not part of the alphanumerical order.
 
 The measured positives: four morphinan rows that the bridged fused slice S4 makes nameable
 (its rule-derived parent names the acid fragment), and one milestone1500 row the base
@@ -32,11 +32,11 @@ _P = "4,12-methano[1]benzofuro[3,2-e]isoquinoline"
 
 #: (N-prefixes, the name they are put in front of, breaks the order)
 ORDER_CASES = [
-    #: the N-prefix would stand in front of the stereodescriptors
+    # the N-prefix would stand in front of the stereodescriptors
     (["prop-2-en-1-yl"], "(4R,4aS,6S,7S,7aR,12bS)-9-(benzyloxy)-3-(cyclopropylmethyl)-4a,7-"
      f"dihydroxy-2,3,4,4a,5,6,7,7a-octahydro-1H-{_P}-6-carboxamide", True),
     (["methyl"], "(2R)-2-hydroxypropanamide", True),
-    # /: a prefix of the name sorts before the N-prefix
+    # / a prefix of the name sorts before the N-prefix
     (["phenyl"], "3-(cyclopropylmethyl)-7-hydroxy-9-methoxy-1,2,3,4,5,6,7,7a-octahydro-"
      f"4a,7-(epoxymethano)-{_P}-14-carboxamide", True),
     (["cyclohexyl"], "3-acetamido-9-azabicyclo[3.3.1]nonane-9-carboxamide", True),
@@ -50,12 +50,12 @@ ORDER_CASES = [
     (["methyl"], "2-methylpentanamide", True),
     (["methyl"], f"3-methyl-2,3,4,4a,5,6,7,7a-octahydro-1H-{_P}-7-carboxamide", True),
     (["cyclopropyl"], "1-cyclopropylmethanamine", True),
-    #: an N-prefix that begins with the name's first prefix sorts after it
+    # an N-prefix that begins with the name's first prefix sorts after it
     (["ethylidene"], "2-ethylpentanamide", True),
     (["2-(hydroxymethyl)propanoyl"], "3-hydroxypiperidin-2-one", True),
-    #: identical letters, the lower locant first ('4-(2-methylbutyl)-N-(3-methylbutyl)')
+    # identical letters, the lower locant first ('4-(2-methylbutyl)-N-(3-methylbutyl)')
     (["3-methylbutyl"], "4-(2-methylbutyl)benzamide", True),
-    #: 'tert-butyl' is ordered at 'b'
+    # 'tert-butyl' is ordered at 'b'
     (["methyl"], "4-tert-butylbenzamide", True),
     # in order
     (["ethyl"], f"3-methyl-2,3,4,4a,5,6,7,7a-octahydro-1H-{_P}-7-carboxamide", False),
@@ -65,7 +65,7 @@ ORDER_CASES = [
     (["methyl"], "3-oxobutanamide", False),
     (["acetyl"], "N-methylcyclohexanamine", False),
     (["ethyl"], "furan-2-carboxamide", False),
-    #: a prefix of the name that begins with the N-prefix's letters sorts after it
+    # a prefix of the name that begins with the N-prefix's letters sorts after it
     (["cyclopropyl"], f"3-(cyclopropylmethyl)-2,3,4,4a,5,6,7,7a-octahydro-1H-{_P}-7-carboxamide",
      False),
     (["phenyl"], "4-(phenylsulfanyl)benzamide", False),
@@ -73,14 +73,14 @@ ORDER_CASES = [
     (["methyl"], "2-methylidenebutanamide", False),
     (["propyl"], "2-propylidenepentanamide", False),
     (["nitro"], "4-nitrosobenzamide", False),
-    #: identical letters, the N-prefix has the lower locant
+    # identical letters, the N-prefix has the lower locant
     (["2-methylbutyl"], "4-(3-methylbutyl)benzamide", False),
-    #: the multiplying prefix of a compound prefix does not alter its order
+    # the multiplying prefix of a compound prefix does not alter its order
     (["butyl"], "2,2-bis(2-chloroethyl)acetamide", False),
-    #: 'tert-butyl' at 'b', after 'acetyl'
+    # 'tert-butyl' at 'b', after 'acetyl'
     (["acetyl"], "4-tert-butylcyclohexan-1-amine", False),
     (["methyl"], "1H-indole-3-carboxamide", False),
-    # no alphanumerically ordered prefix: hydro,:3440), bridges, skeletal
+    # no alphanumerically ordered prefix: hydro, bridges, skeletal
     # replacement, and parent names that begin with heteroatom locants
     (["phenyl"], "1,2,3,4-tetrahydronaphthalene-1-carboxamide", False),
     (["phenyl"], "2,3-dihydro-1,4-benzodioxine-2-carboxamide", False),
@@ -110,7 +110,7 @@ BELOW_PIN = [
     # 'N-(propan-2-yl)(4R,...)-3-...'): the descriptor block of the parent goes in front of the complete
     # name, "NAMING OF STEREOISOMERS" (the Blue Book) "They are placed at the front of the
     # complete name when related to the parent structure" ('(1S,3R)-3-amino-N-(3-amino-3-iminopropyl)
-    # cyclopentane-1-carboxamide (PIN)',:48077). The N-prefix still stands before 'benzyloxy' and
+    # cyclopentane-1-carboxamide (PIN)'). The N-prefix still stands before 'benzyloxy' and
     # 'cyclopropylmethyl', out of the alphanumerical order, so the label stays below the PIN. OPSIN
     # 2.9.0 reads both back to the input (``name_is_rt_exact`` below); the old values pass on the tree
     # before the change and these fail on it.
@@ -128,8 +128,8 @@ BELOW_PIN = [
     # name of the N-prefix, the Blue Book). The name has no part the label
     # guard records as not the PIN, so it is labelled pin_unverified (``BEST_EFFORT_TIER``),
     # is_pin False. It is not in PIN form: amides rank "in the order of the corresponding
-    # acids" class 11,:18184;:33559), carboxylic before sulfonic
-    #:18304,:18307), so the PIN is named on the ring carboxamide, a parent choice
+    # acids" (class 11,), carboxylic before sulfonic
+    #, so the PIN is named on the ring carboxamide, a parent choice
     # this producer does not make. The default tier still declines it. Was
     # 'N-[(4R,4aS,7aR,12bS)-...-6-carbonyl]-2-chlorobenzene-1-sulfonamide—methane (1/1)'.
     ("C.C1CC1CN2CC[C@]34[C@@H]5C(=C(C[C@]3([C@H]2CC6=C4C(=C(C=C6)O)O5)O)C(=O)NS(=O)(=O)C7=CC=CC=C7Cl)O",
@@ -141,13 +141,13 @@ BELOW_PIN = [
 #: the best-effort label of a row whose name is in citation order (systematic_verified for
 #: the others)
 # changed asserted value 2026-11-30, was "pin_unverified": the amide component alone is systematic_verified (a
-# spelling failure), and an adduct cites the names of its components, the Blue Book), so the methane
+# spelling failure), and an adduct cites the names of its components (the Blue Book), so the methane
 # adduct takes the same tier (rules/adduct_component_pin.py)
 BEST_EFFORT_TIER = {BELOW_PIN[3][0]: "systematic_verified"}
 #: shipped pin_verified at the base (milestone1500); best-effort names it otherwise
 BASE_ROW = "CC(=O)NC1CC2CCCC(C1)N2C(=O)NC3CCCCC3"
 #: assembled names in citation order keep the PIN label (the second: 'cyclopropyl' before
-#: 'cyclopropylmethyl',
+#: 'cyclopropylmethyl')
 IN_ORDER = [
     ("CN1CCC23c4c5cccc4OC2C(C(=O)NCC)CCC3C1C5",
      f"N-ethyl-3-methyl-2,3,4,4a,5,6,7,7a-octahydro-1H-{_P}-7-carboxamide"),

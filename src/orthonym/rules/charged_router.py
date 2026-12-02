@@ -22,28 +22,28 @@ A correct parent auto-corrects the locants (95% co-occurrence) on the same
 molecule — this is the multi-defect-collapsing fix, not a per-class patch.
 
 The four IUPAC-2013 guards (SYNTHESIS-authoritative-cascade.md; /
- /, applied IN ORDER:
+/), applied IN ORDER:
 
-  GUARD 1 FG-class-before-suffix (the ``heptanolate`` fix). A ``-S(=O)2-O-`` is
+  GUARD 1  FG-class-before-suffix (the ``heptanolate`` fix). A ``-S(=O)2-O-`` is
            an acid anion -> ``-sulfonate``, NOT a hydroxy anion
            -> ``-olate``. ``classify_anion`` picks the FG class;
            the per-class ``allowed_suffixes`` subset gates the textual seam so a
            sulfonate stem can NEVER mis-fire to ``-olate``.
-  GUARD 2 ionic-center-count-first a-c / a-b). On a multi-center
+  GUARD 2 ionic-center-count-first (a-c / a-b). On a multi-center
            ion the parent maximizes anionic / ``ide`` / ``uide`` center count
            BEFORE length is considered (dicarboxylate dianions). Realized
            by neutralizing ALL same-sign centers and letting the re-entered
            pipeline name the multi-suffix parent (``butanedioate``), exactly as
            the proven anion seam already does.
-  GUARD 3 skeletal-charge element seniority d / c):
+  GUARD 3 skeletal-charge element seniority (d / c):
            N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O
            > S > Se > Te > C. When the charge sits on a skeletal heteroatom the
            senior element bearing it is the parent, not the longest carbon chain.
   GUARD 4 zwitterion anion-is-parent override. The anion is FORCED as
-           the parent; a separable cation, the betaine quaternary
+           the parent; a separable cation (the betaine quaternary
            ammonium) is demoted to a structured ``(…azaniumyl)`` substituent
            prefix (``substituent_naming.cation_to_prefix``); a skeletal cation
-           , a ring N+ of pyridinium-2-carboxylate) is deferred to the
+           (a ring N+ of pyridinium-2-carboxylate) is deferred to the
            legacy path (the cumulative ium+ate suffix is out of scope this
            plan). 169.6-04 (was a Plan-03 detect-and-defer seam).
 
@@ -78,8 +78,8 @@ from ..data.locant_text import render_locants
 
 # =============================================================================
 # The charged route sets no size limit. Its re-entry of the full naming pipeline
-# (``_reenter*`` -> ``Orthonym.name(neutral_smi)``) is a nested ``name``
-# call, so it spends the budgets armed once at the outermost ``name``
+# (``_reenter*`` -> ``Orthonym().name(neutral_smi)``) is a nested ``name()``
+# call, so it spends the budgets armed once at the outermost ``name()``
 # (``assembly.fragment_naming.enter_name_scope``): the fragment-attempt budget
 # ``_WORK_BUDGET`` (once spent, every further fragment attempt abstains), and the
 # inner-operation budget ``_PERF_BUDGET`` and analysis-call budget
@@ -95,20 +95,20 @@ from ..data.locant_text import render_locants
 # the 108-heavy-atom sulfate anion of a ChEBI glycolipid was routed 8 times at 48-107
 # analysis calls each, 483 of the 500 the molecule gets, so the budget ran out and the
 # molecule was not named (measured, fresh process, best-effort tier). ``route_charged`` is
-# memoised for the outermost ``name`` by ``_memoised_route`` below, a refusal included.
+# memoised for the outermost ``name()`` by ``_memoised_route`` below, a refusal included.
 # =============================================================================
 
 # charged-species fix, 169.6 caveats (a phase): canonical SMILES of retained charged species
 # that LACK a valid systematic PIN — their neutralize->re-name chokepoint path yields
 # an OPSIN-unparseable form (the 169.6 'unknown'/wrong-retained regression). These use
-# their sanctioned retained name //. NARROW by design: alkoxides and
+# their sanctioned retained name (//). NARROW by design: alkoxides and
 # carboxylate (poly)anions have valid systematic PINs (-olate / deferred -ate)
 # and are NOT here, so GUARD 1/2 routing is preserved. Add a species here ONLY if its
 # chokepoint systematic form is genuinely OPSIN-unparseable (verify before adding).
 _RETAINED_FIRST_CHARGED = frozenset({
     '[SH3+]',                                     # sulfonium
     'N[O-]',                                      # aminoxide
-    '[NH-]O',                                     # hydroxyazanide, the Blue Book preselected)
+    '[NH-]O',                                     # hydroxyazanide (the Blue Book preselected)
     'O=S(=O)([N-]S(=O)(=O)C(F)(F)F)C(F)(F)F',     # bistriflimide
     # Wave2: the retained alkoxide names ARE the PINs
     # ("sodium methoxide (PIN) sodium methanolate" — BB verbatim), so the
@@ -128,7 +128,7 @@ _RETAINED_FIRST_CHARGED = frozenset({
 
 # =============================================================================
 # GUARD 3 — element seniority for a skeletal (non-O, on-the-atom) charge.
-# (d) / (c) (SYNTHESIS §"TIER -1", verbatim order). Lower index =
+# / (SYNTHESIS §"TIER -1", verbatim order). Lower index =
 # more senior. Carbon is LAST: a charge on any heteroatom outranks a carbanion /
 # carbenium for the parent-bearing-atom choice.
 # =============================================================================
@@ -147,22 +147,22 @@ _ELEMENT_SENIORITY = {
 # may take. The seam (apply_ion_suffix_to_name) is restricted to this subset so a
 # sulfonate stem (allowed={'sulfonic acid'}) can never match the bare 'ol' key.
 #
-# anion 'sulfonate'/'sulfinate'/'phosphonate' -> the matching oxoacid suffix
-#: acid anions -> -ate/-ite).
+#   anion 'sulfonate'/'sulfinate'/'phosphonate' -> the matching oxoacid suffix
+# (acid anions -> -ate/-ite).
 # anion 'carboxylate' -> {'oic acid','carboxylic acid'}
-# anion 'alkoxide'/'phenolate' -> {'ol'}: hydroxy anions -> -olate)
+# anion 'alkoxide'/'phenolate' -> {'ol'} (hydroxy anions -> -olate)
 # anion 'thiolate' -> {'thiol'}
 # anion 'carbanion' -> None -> bare -> -ide
 # anion 'aminide' -> {'amine'}
-# anion 'iminide' -> {'imine'}, the =N- imine anion)
+# anion 'iminide' -> {'imine'} (the =N- imine anion)
 # =============================================================================
 _ANION_ALLOWED_SUFFIXES = {
     'sulfonate': frozenset({'sulfonic acid'}),
     'sulfinate': frozenset({'sulfinic acid'}),
     'phosphonate': frozenset({'phosphonic acid', 'phosphinic acid',
-                              'phosphoric acid', 'ous acid'}),   #: -ous acid -> -ite
+                              'phosphoric acid', 'ous acid'}),   # -ous acid -> -ite
     'carboxylate': frozenset({'oic acid', 'carboxylic acid'}),
-    #: the carbo(di)thioate acid anion (R-C(=S)-S- / R-C(=O)-S-). Its
+    # the carbo(di)thioate acid anion (R-C(=S)-S- / R-C(=O)-S-). Its
     # neutral form is a (di)thioic acid ending '-oic acid' (propanedithioic acid),
     # so it takes the -oate seam -> propanedithioate. Restricting to {'oic acid'}
     # keeps GUARD-1 tight (a stem must genuinely end in the acid suffix).
@@ -171,17 +171,17 @@ _ANION_ALLOWED_SUFFIXES = {
     'phenolate': frozenset({'ol'}),
     'thiolate': frozenset({'thiol'}),
     'aminide': frozenset({'amine'}),
-    #: the imine anion (=N-) -> {'imine'} -> -iminide.
+    # the imine anion (=N-) -> {'imine'} -> -iminide.
     'iminide': frozenset({'imine'}),
     # 'carbanion' -> None (bare -> -ide via the resolvers empty-suffix path).
 }
 
 # (a phase): anion class -> the FG name forced as principal when a SENIOR
 # neutral acid (carboxylic) would otherwise hijack the re-entry's principal slot.
-# Per / the CHARGED group is the principal characteristic group of an
+# Per /the CHARGED group is the principal characteristic group of an
 # anion: O=C(O)CCS(=O)(=O)[O-] -> 2-carboxyethanesulfonate (carboxy PREFIX,
 # sulfonate suffix), not the carboxylic-principal 'propanoate' the neutral
-# seniority carboxylic > sulfonic) yields for the di-acid skeleton.
+# seniority (carboxylic > sulfonic) yields for the di-acid skeleton.
 _ANION_PRINCIPAL_FG = {
     'carboxylate': 'carboxylic_acid',   #.3: carboxylate is the senior anion acid class
     'sulfonate': 'sulfonic_acid',       # 173.6 - byte-identical, do not change
@@ -206,9 +206,9 @@ def classify_charged_pcg(mol, sites) -> Optional[str]:
     suffix primitive / the existing suffix seam, NOT this override) or when a
     different route owns the molecule.
 
-    Ordering (; anions / cations / zwitterion / radical):
-      1. radical present -> None radical>anion>cation; the -yl primitive owns it)
-      2. mixed-sign (zwitterion) -> None _route_zwitterion owns it)
+    Ordering (anions / cations / zwitterion / radical):
+      1. radical present -> None (radical>anion>cation; the -yl primitive owns it)
+      2. mixed-sign (zwitterion) -> None (_route_zwitterion owns it)
       3. anion(s): senior ionized acid class per -> its acid-FG key
       4. cation(s) only -> None (the aminium / class-keyed cation transforms own it)
     The forced FG MUST be a features.functional_groups key (namer.py:1821) or it
@@ -253,13 +253,13 @@ def olate_with_senior_neutral_group(mol, sites, neutral_smi: str, style: str) ->
     """The name of a mono-anion whose centre is the oxygen or sulfur of a hydroxy or thiol group
     and whose neutral form has a group of a class senior to the hydroxy compounds, or ''.
 
-     "SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1: class 4 'Anions' is
+    "SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1: class 4 'Anions' is
     senior to class 7 'Acids' and to every class below it, so the anion is the parent and its
-    group is the principal characteristic group, as for '5-carboxypentanoate (PIN)' (:40997),
+    group is the principal characteristic group, as for '5-carboxypentanoate (PIN)',
     whose acid group is cited as a prefix. "Anions derived from hydroxy compounds"
-    (:41011): the centre is named by the suffix 'olate' or 'thiolate', and "Partial
+    : the centre is named by the suffix 'olate' or 'thiolate', and "Partial
     salts of polyols and their chalcogen analogues are named substitutively on the basis of the
-    corresponding anion" (:28203): 'sodium 3-hydroxypropan-1-olate (PIN)'.
+    corresponding anion": 'sodium 3-hydroxypropan-1-olate (PIN)'.
 
     ``route_charged`` names the neutral form and gives its suffix the ending of the anion; that
     fails where the neutral name does not end in the hydroxy suffix, because a senior neutral
@@ -275,9 +275,9 @@ def olate_with_senior_neutral_group(mol, sites, neutral_smi: str, style: str) ->
     Built, for a benzene ring, a chain, an aliphatic ring, a heteroaromatic ring and an amino
     acid: the carboxylic, sulfonic, phosphonic, arsonic and stibonic acid groups, an amide, a
     nitrile, an aldehyde, a ketone and an acid halide, and on a benzene ring an ester
-    ('4-(methoxycarbonyl)phenolate',,:31696). Declined, because the producer that
+    ('4-(methoxycarbonyl)phenolate'). Declined, because the producer that
     names the neutral form decides the principal group of its own: an ester on a chain
-    ('3-methoxy-3-oxopropan-1-olate' is the PIN shape,:31709, and no producer cites an ester
+    ('3-methoxy-3-oxopropan-1-olate' is the PIN shape, and no producer cites an ester
     as 'alkoxy...oxo' on a chain whose principal group is a sulfonic acid, an aminium or an olate:
     the neutral 'methyl 3-sulfopropanoate' is declined too), a lactone, a fused or
     polycyclic ring system, and a selenium or tellurium centre (``classify_anion`` does not know
@@ -319,11 +319,11 @@ def olate_with_senior_neutral_group(mol, sites, neutral_smi: str, style: str) ->
 # CATION class -> (cation_class arg for apply_ion_suffix_to_name, allowed_suffixes).
 # The class-keyed cation transforms (ylium/acylium/diazonium) are NOT plain suffix
 # swaps (Plan-02 _CLASS_KEYED_CATION_TRANSFORMS); they are passed via cation_class.
-# 'aminium' is a plain map swap (amine->aminium, gated to {'amine'}.
+# 'aminium' is a plain map swap (amine->aminium) gated to {'amine'}.
 _CATION_SPEC = {
-    'ylium': ('ylium', None),       #: ane->ylium (methane->methylium)
-    'diazonium': ('diazonium', None),  #: append diazonium to the hydride
-    'aminium': (None, frozenset({'amine'})),  #: amine->aminium (map swap)
+    'ylium': ('ylium', None),       # ane->ylium (methane->methylium)
+    'diazonium': ('diazonium', None),  # append diazonium to the hydride
+    'aminium': (None, frozenset({'amine'})),  # amine->aminium (map swap)
     # 'onium' (oxonium/sulfonium/phosphonium on a heteroatom hydride) -> handled
     # via the generic map empty->'ium' default (no class key, no allowed subset).
 }
@@ -332,7 +332,7 @@ _CATION_SPEC = {
 # / 169.5 (reused verbatim): a re-entered parent that lost its
 # chain/ring stem (the deferred fused-ring limitation) leaves a bare
 # unsaturation marker glued onto a suffix stem or a locant ('anesulfonic acid',
-# 'ene-1-...'). A descriptive fallback ('unknown...', 'not supported') is
+# 'ene-1-...'). A descriptive fallback ('unknown ...', 'not supported') is
 # likewise not a valid parent. Refuse to propagate either; fall through instead.
 import re as _re
 
@@ -360,15 +360,15 @@ def _is_zwitterion(sites) -> bool:
 
 
 def _cation_is_skeletal_to_anion_parent(mol, cation_idx: int, anion_idx: int) -> bool:
-    """ vs discriminator.
+    """vs discriminator.
 
-    : the cationic atom is INSIDE the parent hydride that bears the
+    the cationic atom is INSIDE the parent hydride that bears the
     anionic characteristic group — i.e. it is a ring atom of the SAME ring
     system the anion is attached to (the ring N+ of a pyridinium-2-carboxylate).
     Such a cation is kept on the parent as an ``-ium`` suffix, NOT demoted to a
     prefix.
 
-    : the cationic atom sits on a DIFFERENT parent (a quaternary
+    the cationic atom sits on a DIFFERENT parent (a quaternary
     ammonium hanging off the anion chain) -> the cation becomes a substituent
     prefix.
 
@@ -379,7 +379,7 @@ def _cation_is_skeletal_to_anion_parent(mol, cation_idx: int, anion_idx: int) ->
     """
     cat = mol.GetAtomWithIdx(cation_idx)
     if not cat.IsInRing():
-        return False  # acyclic cation -> separate parent betaine)
+        return False  # acyclic cation -> separate parent (betaine)
     ri = mol.GetRingInfo()
     # The anion's parent-attachment atom = the heavy neighbour of the anion atom
     # (e.g. the carboxylate carbon). If that atom shares a ring with the cation,
@@ -470,7 +470,7 @@ def _ring_attachment_locant_on_anion_parent(mol, anion_idx: int, cation_idx: int
     (``phenolate``, ``cyclohexanolate``, ``benzoate``, ``cycloheptane-1-carboxylate``), or
     None when the anion parent is not exactly such a ring.
 
-    The ring atom that carries the anionic group is numbered 1 (the suffix of (c),
+    The ring atom that carries the anionic group is numbered 1 (the suffix of
     the Blue Book: "principal characteristic groups and free valences (suffixes)"), and
     the one substituent takes the lower of the two directions round the ring. The cation is
     SEVERED before the parent is named, so the parent is bare: every heavy atom outside the
@@ -548,7 +548,7 @@ def _amine_on_unbranched_chain(parent_smi: str) -> bool:
     """True if the neutral anion parent is a primary amine on the end of an unbranched, saturated, acyclic chain of
     two or more carbons and nothing else (``CCN``, ``CCCN``). The amine carbon is C1 of such a chain whatever it is
     called, so the bond distance from it is the locant of a group on the chain, and the amine cites its own locant
-    once a group stands on the chain, the Blue Book: 'ethan-1-amine'). Read from the structure of the
+    once a group stands on the chain (the Blue Book: 'ethan-1-amine'). Read from the structure of the
     parent, not from its name."""
     parent = Chem.MolFromSmiles(parent_smi) if parent_smi else None
     if parent is None or len(Chem.GetMolFrags(parent)) != 1 or parent.GetRingInfo().NumRings():
@@ -584,7 +584,7 @@ def _zwitterion_locant_prefix(mol, anion_idx: int, parent_attach_idx: int, paren
 
 def _record_ring_suffix_without_locant(composed: str, parent_anion_name: str, acls: str,
                                        ring_attach_locant) -> None:
-    """ (the Blue Book): with the locant of the substituent cited, the suffix of a
+    """(the Blue Book): with the locant of the substituent cited, the suffix of a
     cycloalkane parent cites its own ('1-(...)cycloheptane-1-carboxylate'); the neutral ring name
     that is re-entered leaves it out, so the name is valid, OPSIN reads it once, and it is not the
     preferred spelling."""
@@ -596,16 +596,16 @@ def _record_ring_suffix_without_locant(composed: str, parent_anion_name: str, ac
 
 def _cite_cation_prefix(cat_unit: str, parent_anion_name: str) -> str:
     """The name of the anion parent with ``cat_unit``, the locanted cation prefix ('4-(trimethylazaniumyl)'),
-    cited in it, the Blue Book). A parent without prefixes of its own takes it in front of its
+    cited in it (the Blue Book). A parent without prefixes of its own takes it in front of its
     name ('3-(trimethylazaniumyl)propanoate'). A parent that cites prefixes takes it among them in the order of
-    , with a hyphen after its closing mark (b),:6936): '3-(acetyloxy)-4-(trimethylazaniumyl)
+    with a hyphen after its closing mark: '3-(acetyloxy)-4-(trimethylazaniumyl)
     butanoate', never '4-(trimethylazaniumyl)3-(acetyloxy)butanoate'. '' when that cannot be written with certainty
     (a prefix without its locant, a parent whose numbering a new prefix may move); the neutral-form path then names
     the molecule. The parent's stereodescriptors describe the parent without the cation: a block of R/S descriptors is
     left out (the CIP ranks differ: '(3S)' in the parent of L-carnitine, which is (3R)) and the molecule's are cited
-    afterwards; a block with an E/Z descriptor stays in front,:44643), because the descriptors cited
+    afterwards; a block with an E/Z descriptor stays in front, because the descriptors cited
     afterwards give an exocyclic '-ylidene' bond the substituent's own locant ('(1Z)-2-ethylidene...', not '(2Z)',
-     :48276). A descriptor the cation would change does not read back and the name is not used."""
+    ). A descriptor the cation would change does not read back and the name is not used."""
     from ..assembly.identical_prefixes import merge_prefix_into_chain_carboxylate
     from .stereochemistry import _STEREO_PREFIX_RE
     m = _STEREO_PREFIX_RE.match(parent_anion_name)
@@ -634,7 +634,7 @@ def _attachment_locant_on_polyacid_parent(mol, anion_idxs, parent_attach_idx):
     The cation was SEVERED before the parent was re-entered/renamed
     (``_sever_cation_build_anion_parent``), so the bare polyacid (e.g.
     pentanedioic acid) carries no other substituent and its two ends are
-    numbering-equivalent — / lowest-locants then picks
+    numbering-equivalent — /lowest-locants then picks
     whichever end gives the SMALLER locant for the one substituent that will
     be cited (the azaniumyl prefix). Compute the candidate distance+1 from
     EVERY carboxyl-carbon anchor (every anion site) to ``parent_attach_idx``
@@ -660,16 +660,16 @@ def _attachment_locant_on_polyacid_parent(mol, anion_idxs, parent_attach_idx):
 def _name_ester_anion_zwitterion(mol, cation_idx: int, anion_idx: int) -> str:
     """Name a choline-family acid-ester-anion ZWITTERION (a phase B1).
 
-     forces the anion (a P/S oxoacid mono-ester anion,
+    forces the anion (a P/S oxoacid mono-ester anion)
     as the parent -- but here, unlike the betaine path in `_route_zwitterion`
-    below, cation on a DIFFERENT parent, severed and re-attached as
+    below (cation on a DIFFERENT parent, severed and re-attached as
     a `(...azaniumyl)` prefix), the cation sits INSIDE the ester-owner arm R
     itself (``R-O-SO3[-]``, ``R`` = ``2-(trimethylazaniumyl)ethyl``). So the
     owner substituent is named WITH the cation in place (the shipped
-    cation-bearing-substituent capability,) via the same recursive
+    cation-bearing-substituent capability) via the same recursive
     ``_p_ester_owner_group`` helper the neutral/pure-anion acid-ester
     producers use (`phosphorus.py`, `acid_ester_anion.py`), and the acid word
-    (``sulfate`` / ``hydrogen phosphate`` /...) is derived IN PLACE from the
+    (``sulfate`` / ``hydrogen phosphate`` / ...) is derived IN PLACE from the
     surviving free ``-OH`` count via ``conjugate_controller`` (— never
     neutralize-then-rename): ``'{owner} {word}'``
     (``2-(trimethylazaniumyl)ethyl sulfate``).
@@ -794,7 +794,7 @@ def _atom_coverage_ok_for_polyacid_zwitterion(mol, cation_idx: int,
     catch the resulting wrong molecule).
 
     Mirror ``_name_ester_anion_zwitterion``'s ``accounted`` discipline
-    (:518-519 above): split the molecule at the SAME bond
+    (-519 above): split the molecule at the SAME bond
     ``_sever_cation_build_anion_parent`` is about to cut and require every
     anion atom to land in the fragment that does NOT contain the cation --
     the severed-parent fragment atoms union the cation-side fragment atoms is
@@ -839,7 +839,7 @@ def _dicarboxylate_parent_chain(mol, anion_idxs):
     acyclic carbons joined by an acyclic path.
 
     For an acyclic dicarboxylic acid the principal chain is this path
-    : the chain carries both suffix groups; ``-dioic acid``
+    (the chain carries both suffix groups``-dioic acid``
     counts the two carboxyl carbons as chain atoms), so an atom off this path
     is an atom of a SUBSTITUENT of the parent chain, not a parent atom.
     """
@@ -874,7 +874,7 @@ def _severed_side(mol, keep_idx: int, cut_idx: int):
 
 
 def _name_polyacid_zwitterion(mol, cations: list, anions: list, style: str) -> str:
-    """ generalized to a MULTI-carboxylate anion parent (a phase).
+    """generalized to a MULTI-carboxylate anion parent (a phase).
 
     A single cation (protonated amine or quaternary onium) riding on a
     POLY-carboxylate parent -- >= 2 ``-C(=O)[O-]`` groups on one acyclic
@@ -888,9 +888,9 @@ def _name_polyacid_zwitterion(mol, cations: list, anions: list, style: str) -> s
     exactly-one to >= 2 carboxylate anions.
 
     Deliberately WITHOUT the single-anion branch's protonated-amine defer
-    (, ``_route_zwitterion`` below): that defer exists because a
+    (``_route_zwitterion`` below): that defer exists because a
     MONO-carboxylate protonated-amine zwitterion has an established
-    retained/neutral-form name (glycine, GABA,...) reachable via the legacy
+    retained/neutral-form name (glycine, GABA, ...) reachable via the legacy
     amino-acid-zwitterion path. A >= 2-carboxylate one does not --
     ``_name_amino_acid_zwitterion``'s neutral-form dispensation is licensed
     only for the monoamino MONOcarboxylic Table-10.4 amino acids,
@@ -903,7 +903,7 @@ def _name_polyacid_zwitterion(mol, cations: list, anions: list, style: str) -> s
     SCOPE (fail-closed on anything else, per invariant "0-wrong ABSOLUTE"):
     exactly 1 cation, >= 2 anions, EVERY anion classified 'carboxylate' (a
     mixed carboxylate + sulfonate/alkoxide/etc. zwitterion declines), the
-    cation NOT a ring atom (a ring-skeletal cation is, out of scope
+    cation NOT a ring atom (a ring-skeletal cation is out of scope
     here), and a real severable cation-attach bond. Returns '' on any decline
     -- the caller falls through to the existing exactly-one-anion scope check
     and the legacy amino-acid-zwitterion path, unchanged. 0 behaviour change
@@ -940,16 +940,16 @@ def _name_polyacid_zwitterion(mol, cations: list, anions: list, style: str) -> s
     # '3-azaniumylmethylbutanedioate' -- a compound prefix without its
     # enclosing marks and with the locant of the wrong atom. The arm is then
     # severed as a whole at the chain atom and named as one compound prefix
-    # /: '[(trimethylazaniumyl)methyl]'). A PRIMARY -NH3+ on
+    # (/ '[(trimethylazaniumyl)methyl]'). A PRIMARY -NH3+ on
     # an arm is left to the builder below
     # (``_name_primary_amine_azaniumyl_zwitterion``), which names it from the
     # neutral amine name ('2-(aminomethyl)butanedioic acid' ->
     # '2-(azaniumylmethyl)butanedioate', the 'azaniumylmethyl' spelling).
     # The arm is named by the substituent namer. A carbon-substituted N+ is
     # labelled below the PIN there (``record_amine_cation_prefix``: its PIN form
-    # is the '-aminiumyl' one,:42296/:42299), which also covers the
+    # is the '-aminiumyl' one), which also covers the
     # amidinium arm, whose onium composer writes the compound N-substituent
-    # without marks ('diaminomethylideneazaniumyl';:7283
+    # without marks ('diaminomethylideneazaniumyl'
     # "(chloromethyl)(methyl)silane (PIN)"), recorded in TRIAGE.
     chain = _dicarboxylate_parent_chain(mol, anion_atom_idxs)
     sever_from, sever_at = cation_idx, parent_attach_idx
@@ -982,7 +982,7 @@ def _name_polyacid_zwitterion(mol, cations: list, anions: list, style: str) -> s
         # that stays on the parent side is a chain atom or an oxygen of one of
         # the two carboxyl carbons. Otherwise the parent name carries a prefix
         # of its own and the cation prefix cannot simply be put in front of it
-        # alphanumerical order, locants).
+        # (alphanumerical order, locants).
         cation_side = _severed_side(mol, sever_at, sever_from)
         if cation_side is None:
             return ''
@@ -1041,12 +1041,12 @@ def _name_polyacid_zwitterion(mol, cations: list, anions: list, style: str) -> s
             # which matches none of anoate/enoate/ynoate/dioate). A required
             # locant (>= 2, so omitting it is NOT one of the
             # licences) would then silently stay uncited, letting OPSIN default
-            # the azaniumyl onto the wrong ring/chain position is
+            # the azaniumyl onto the wrong ring/chain position (is
             # deny-by-default). Fail closed rather than ship an unlocanted
             # prefix on a parent form this producer cannot locant correctly.
             return ''
 
-    #: a SIMPLE (unsubstituted) prefix like a bare protonated-amine
+    # a SIMPLE (unsubstituted) prefix like a bare protonated-amine
     # 'azaniumyl' is cited WITHOUT enclosing marks (BB '2-aminopentanedioic
     # acid (PIN)' pattern -- no parens around 'amino'); a COMPOUND/substituted
     # one (a quaternary 'trimethylazaniumyl') still takes them, matching the
@@ -1073,7 +1073,7 @@ def _name_polyacid_zwitterion(mol, cations: list, anions: list, style: str) -> s
 # in ONE parent is NOT named as a neutral suffix-bearing compound; its PIN is the
 # IONIC form -- the ANION is the parent (keeps its -oate/... suffix) and each
 # protonated-amine CATION becomes an ``azaniumyl`` substituent prefix (two or
-# more of the same kind -> ``bis(azaniumyl)`` / ``tris(azaniumyl)``,.
+# more of the same kind -> ``bis(azaniumyl)`` / ``tris(azaniumyl)``).
 #
 # The betaine SEVER path below cannot serve a PRIMARY amino-acid
 # zwitterion: severing the -NH3+ and capping its carbon with H DESTROYS the alpha
@@ -1093,7 +1093,7 @@ def _name_polyacid_zwitterion(mol, cations: list, anions: list, style: str) -> s
 
 # Simple multiplying prefix (di/tri/...) that the neutral namer uses to group
 # identical detachable ``amino`` prefixes, and the multiplicative prefix
-# (bis/tris/...) that the azaniumyl ionic prefix takes instead:
+# (bis/tris/...) that the azaniumyl ionic prefix takes instead (
 # ``bis``/``tris`` are used before a substituted/parenthesised substituent group
 # name; ``2,5-bis(azaniumyl)pentanoate`` is OPSIN-RT verified).
 _SIMPLE_MULTIPLIER = multiplier_table(6, one='')
@@ -1137,11 +1137,11 @@ def _full_inchikey_rt_ok(mol, name: str) -> bool:
 
 
 def _iminide_omit_locants(name: str, mol) -> str:
-    """ locant omission for an ``-iminide`` anion name -- RE-ANCHORED and
+    """locant omission for an ``-iminide`` anion name -- RE-ANCHORED and
     full-InChIKey RT-AUDITED, so it can never change the structure (0-wrong).
 
     The ``=N-`` anion nitrogen carries NO substitutable hydrogen, which unlocks two
-     licences the NEUTRAL imine name cannot claim (its ``=NH`` is a second
+    licences the NEUTRAL imine name cannot claim (its ``=NH`` is a second
     kind of substitutable H):
 
       * the imine-position suffix locant drops -- ``butan-1-iminide`` ->
@@ -1153,7 +1153,7 @@ def _iminide_omit_locants(name: str, mol) -> str:
         (the Blue Book), which KEEPS them because its ``N-H`` is a second kind of H.
 
     Only these two structurally-licensed patterns are stripped (never an arbitrary
-    locant), and EVERY candidate is verified with:func:`_full_inchikey_rt_ok`, so a
+    locant), and EVERY candidate is verified with :func:`_full_inchikey_rt_ok`, so a
     strip that would change the molecule -- an internal ``butan-2-iminide`` collapsing
     to the position-1 default ``butaniminide`` -- is REJECTED and the locanted form is
     kept. Returns the maximally-omitted RT-verified name, or ``name`` unchanged (which
@@ -1168,9 +1168,9 @@ def _iminide_omit_locants(name: str, mol) -> str:
     if a != name:
         candidates.append(a)
     # (b) drop a leading run of identical element locants on the parent centre
-    # ('P,P,P-'/'As,As,As-'): a capitalised element token repeated and joined
-    # by commas. Substituent prefixes are lowercase and descriptors start with
-    # '(', so a leading capitalised token is an element locant.
+    #     ('P,P,P-'/'As,As,As-'): a capitalised element token repeated and joined
+    #     by commas. Substituent prefixes are lowercase and descriptors start with
+    #     '(', so a leading capitalised token is an element locant.
     for base in list(candidates):
         b = re.sub(r'^([A-Z][a-z]?)(?:,\1)*-', '', base)
         if b != base and b not in candidates:
@@ -1222,7 +1222,7 @@ def _amino_prefix_to_azaniumyl(anion_name: str, n: int) -> str:
 
 
 def _name_primary_amine_azaniumyl_zwitterion(mol, cations, anions, style) -> str:
-    """ azaniumyl PIN for a PRIMARY protonated-amine zwitterion
+    """azaniumyl PIN for a PRIMARY protonated-amine zwitterion
     (net-zero amino-acid-shaped OR net-charged mixed-sign, e.g. a protonated
     diamino-acid). The anion is the parent, each -NH3+ an ``azaniumyl`` prefix.
 
@@ -1294,7 +1294,7 @@ def _name_primary_amine_azaniumyl_zwitterion(mol, cations, anions, style) -> str
 
 
 def _zwitterion_name(mol, sites, style: str) -> str:
-    """The name of a zwitterion: the route's (anion as the parent, the cation a prefix, while it reads back,
+    """The name of a zwitterion: the route's (anion as the parent, the cation a prefix) while it reads back,
     else the azanide parent's where the anion is a nitrogen centre (``_zwitterion_azanide_parent``), else the route's
     name, which the gate then judges as it always did. The route spells the composed name of a chain amine anion that
     already carries prefixes ('N-methylethan-1-aminide') without the merged citation of both prefix lists, and the
@@ -1307,11 +1307,11 @@ def _zwitterion_name(mol, sites, style: str) -> str:
 
 
 def _zwitterion_azanide_parent(mol, sites, style: str) -> str:
-    """ INTRODUCTION (the Blue Book): "in zwitterionic compounds anionic centers... become the
+    """INTRODUCTION (the Blue Book): "in zwitterionic compounds anionic centers ... become the
     parent structure, into which the cationic part is substituted". A zwitterion whose ONE anion is a nitrogen
     centre of an amide, sulfonamide or amine (``-[N-]-``, ``=[N-]``) is the azanide / aminide of its groups, and
     every cation sits in one of them as an 'azaniumyl' / '-ium-yl' prefix (``cation_to_prefix``, CATIONIC
-    PREFIX NAMES,:42290): the sulfonamide anion with an ammonium on its other arm is
+    PREFIX NAMES): the sulfonamide anion with an ammonium on its other arm is
     ``[2-(azaniumyl)ethyl](methanesulfonyl)azanide``. The azanide of the groups is what builds the single amine
     anion (``_aminide_alternative``); GUARD 4 declines every anion that is no carboxylate, so this builds only
     what was a decline, and its name is read back to the full InChIKey, charges included. '' on any decline."""
@@ -1332,7 +1332,7 @@ def _zwitterion_azanide_parent(mol, sites, style: str) -> str:
 def _route_zwitterion(mol, sites, style: str) -> str:
     """GUARD 4: zwitterion anion-is-parent override.
 
-     (verbatim): "anionic centers... become the parent structure, into
+    (verbatim): "anionic centers ... become the parent structure, into
     which the cationic part is substituted." So: FORCE the anion as the parent.
 
     - (cation on a DIFFERENT parent, e.g. the betaine quaternary
@@ -1345,7 +1345,7 @@ def _route_zwitterion(mol, sites, style: str) -> str:
       existing pipeline names it; route_charged does not own the skeletal-ium
       cumulative-suffix construction this plan — honest scope boundary).
 
-    Sequencing : amino-acid zwitterions + betaines first. Ylides /
+    Sequencing: amino-acid zwitterions + betaines first. Ylides /
     amine-oxides / 1,n-dipolar are out of scope -> '' (honest-fail).
 
     Returns the IUPAC name, or '' to fall through to the legacy path.
@@ -1355,7 +1355,7 @@ def _route_zwitterion(mol, sites, style: str) -> str:
     cations = sites['cations']
     anions = sites['anions']
 
-    # a phase B1 (choline-family acid-ester-anion zwitterion,:
+    # a phase B1 (choline-family acid-ester-anion zwitterion):
     # a cation sitting INSIDE the ester-owner arm R of a P/S oxoacid mono-ester
     # anion (e.g. R-O-SO3[-], R = 2-(trimethylazaniumyl)ethyl -> choline
     # sulfate). Tried FIRST, before the single-cation/single-anion scope check
@@ -1367,8 +1367,8 @@ def _route_zwitterion(mol, sites, style: str) -> str:
     # `_name_ester_anion_zwitterion`'s own shape + atom-coverage validation
     # declines ('') anything that is not a clean single-cation, single-P/S-
     # centre mono-ester, so this is a pure ADD: every existing zwitterion class
-    # (carboxylate betaine, amino-acid, ring carboxylate,...) has an anion
-    # whose sole neighbour is a carbon, so `central.GetSymbol not in ('P',
+    # (carboxylate betaine, amino-acid, ring carboxylate, ...) has an anion
+    # whose sole neighbour is a carbon, so `central.GetSymbol() not in ('P',
     # 'S')` declines INSTANTLY and falls through unchanged to the scope check
     # and legacy paths below -- 0 behaviour change for anything but the new
     # shape.
@@ -1378,7 +1378,7 @@ def _route_zwitterion(mol, sites, style: str) -> str:
         if est_name:
             return est_name
 
-    # a phase generalized to a MULTI-carboxylate anion parent):
+    # a phase (generalized to a MULTI-carboxylate anion parent):
     # a single non-ring cation (protonated amine or quaternary onium) riding
     # on a POLY-carboxylate anion parent -- e.g. the glutamate/aspartate
     # zwitterion anion [NH3+]C(CCC(=O)[O-])C(=O)[O-] -> 2-azaniumylpentane-
@@ -1407,7 +1407,7 @@ def _route_zwitterion(mol, sites, style: str) -> str:
     if azm:
         return azm
 
-    # Scope : exactly one cationic and one anionic center (the amino-acid /
+    # Scope: exactly one cationic and one anionic center (the amino-acid /
     # betaine majority). Multi-center dipolar zwitterions are deferred.
     if len(cations) != 1 or len(anions) != 1:
         return ''
@@ -1416,7 +1416,7 @@ def _route_zwitterion(mol, sites, style: str) -> str:
     anion_idx = anions[0]['atom_idx']
     cation_atom = mol.GetAtomWithIdx(cation_idx)
 
-    # F- (DD3,: the cationic centre is a RING atom skeletal to the
+    # F- (DD3): the cationic centre is a RING atom skeletal to the
     # anion's parent ring (the ring N+ of a pyridinium carboxylate). It is kept on
     # the parent as an -ium suffix and combined with the anion's -carboxylate into
     # the cumulative '<ring>-<N-locant>-ium-<carboxyl-locant>-carboxylate' (cation
@@ -1436,7 +1436,7 @@ def _route_zwitterion(mol, sites, style: str) -> str:
     if zwit:
         return zwit
 
-    # SCOPE : this single-cation SEVER path (below) builds GUARD 4's
+    # SCOPE: this single-cation SEVER path (below) builds GUARD 4's
     # (azaniumyl) prefix for a QUATERNARY ammonium (0 H) betaine, whose severed
     # cation carbon is not a stereocentre. A PROTONATED amine (NH3+/NH2+/NH+, >0
     # H) whose azaniumyl PIN was buildable has ALREADY been named by
@@ -1451,20 +1451,20 @@ def _route_zwitterion(mol, sites, style: str) -> str:
     if cation_atom.GetSymbol() == 'N' and cation_atom.GetTotalNumHs() > 0:
         return ''
 
-    #: cation skeletal to the anion's parent ring -> keep on parent as
+    # cation skeletal to the anion's parent ring -> keep on parent as
     # an -ium suffix. route_charged does NOT build the cumulative ium+ate suffix
     # here; defer to the legacy path (honest scope boundary).
     if _cation_is_skeletal_to_anion_parent(mol, cation_idx, anion_idx):
         return ''
 
-    #: separable cation -> substituent prefix on the anion parent.
+    # separable cation -> substituent prefix on the anion parent.
     # 1. The cation prefix (structured producer; '' on out-of-scope cation).
     path = rdmolops.GetShortestPath(mol, cation_idx, anion_idx)
     if len(path) < 2:
         return ''
     parent_attach_idx = path[1]  # the cation neighbour leading into the anion parent
 
-    # SCOPE : GUARD 4 confidently handles the amino-acid / betaine majority
+    # SCOPE: GUARD 4 confidently handles the amino-acid / betaine majority
     # (a carboxylate anion) and clean hydroxy/thio anion parents. A phosphate /
     # sulfate ESTER oxygen ([O-] bonded to P or to an S that bears =O) is
     # mis-classified 'alkoxide' by classify_anion but is NOT a real alkoxide — a
@@ -1485,7 +1485,7 @@ def _route_zwitterion(mol, sites, style: str) -> str:
     if not cat_prefix:
         return ''  # ylide / non-N onium / unnameable -> honest-fail
 
-    # 2. The anion parent name: the anion is the parent). The cationic
+    # 2. The anion parent name (the anion is the parent). The cationic
     # part is a SEPARATE parent: SEVER the cation substituent from the
     # anion parent (break the cation-atom <-> parent_attach bond, cap the parent
     # side with H), keep ONLY the anion fragment, neutralize the anion, re-enter,
@@ -1534,7 +1534,7 @@ def _route_zwitterion(mol, sites, style: str) -> str:
     locant_prefix = _zwitterion_locant_prefix(
         mol, anion_idx, parent_attach_idx, parent_anion_name, ring_attach_locant, parent_smi)
 
-    # 4. Compose: {locant}-(cation-prefix)anion-parent — prefix the
+    # 4. Compose: {locant}-(cation-prefix)anion-parent (— prefix the
     # cation to the anionic parent). Enclosing marks per (complex
     # prefix), in the nesting order when the prefix carries its own
     # marks: '[ethyldi(methyl)azaniumyl]acetate' (the Blue Book).
@@ -1589,7 +1589,7 @@ def _diazonium_sever_parts(mol, cation_idx: int):
 
 
 def _name_poly_diazonium(mol, cation_indices, style: str) -> str:
-    """ (the Blue Book): a poly-diazonium cation — >= 2 terminal -N#N+
+    """(the Blue Book): a poly-diazonium cation — >= 2 terminal -N#N+
     groups on ONE ring parent hydride — named ``<ring>-<locants>-bis(diazonium)``
     (``N#[N+]c1ccc([N+]#N)cc1`` -> ``benzene-1,4-bis(diazonium)``). Suffix
     multiplication with the COMPLEX multiplier (bis/tris), mirroring the single
@@ -1634,7 +1634,7 @@ def _name_poly_diazonium(mol, cation_indices, style: str) -> str:
     except Exception:
         return ''
     # 3. The parent fragment is the one carrying every attachment atom (and no
-    # diazo N). Build an original-index -> fragment-index map for numbering.
+    #    diazo N). Build an original-index -> fragment-index map for numbering.
     attach_set = set(attach_atoms)
     parent_mol = None
     orig_to_frag = None
@@ -1697,15 +1697,15 @@ def _name_poly_diazonium(mol, cation_indices, style: str) -> str:
         return ''
     name = f"{parent}-{render_locants(locs)}-{mult}(diazonium)"
     # 6. 0-wrong RT-gate (ring-numbering coupling can differ from the parent
-    # name's own numbering on an exotic heteroarene): ship only if it parses
-    # back to the input structure.
+    #    name's own numbering on an exotic heteroarene): ship only if it parses
+    #    back to the input structure.
     if not _cation_name_rt_ok(name, mol):
         return ''
     return name
 
 
 def _name_diazonium(mol, cation_idx: int, style: str) -> str:
-    """: name a diazonium cation R-N2+ as ``<parent-hydride>diazonium``.
+    """name a diazonium cation R-N2+ as ``<parent-hydride>diazonium``.
 
     The cationic N (``cation_idx``) sits somewhere in a terminal
     -N#N+/-N=N+ pair; WHICH of the two N atoms carries the formal charge is
@@ -1769,8 +1769,8 @@ def _name_diazonium_on_parent(mol, cation_idx: int, style: str, parts) -> str:
         return ''
     if not parent_smi:
         return ''
-    # The suffix decides chain choice and numbering (c)), and a cation
-    # outranks every neutral class, the Blue Book), so the parent's
+    # The suffix decides chain choice and numbering, and a cation
+    # outranks every neutral class (the Blue Book), so the parent's
     # own characteristic groups are prefixes: '2,4-dioxopentane-3-diazonium
     # (PIN)'. Appending 'diazonium' to the NEUTRAL parent's name cannot do that
     # ('pentane-2,4-dionediazonium'; 'prop-1-ene' numbered away from the
@@ -1780,7 +1780,7 @@ def _name_diazonium_on_parent(mol, cation_idx: int, style: str, parts) -> str:
     if forced and _full_inchikey_rt_ok(mol, forced):
         return forced
     # (the Blue Book): 'diazonium' appended to the name of the parent leaves out
-    # its locant only on a parent of one kind of position ('benzenediazonium'); (:2869)
+    # its locant only on a parent of one kind of position ('benzenediazonium')
     if not one_kind_of_substitutable_position(parent_mol):
         return ''
     try:
@@ -1795,7 +1795,7 @@ def _name_diazonium_on_parent(mol, cation_idx: int, style: str, parts) -> str:
 # A monovalent -XH suffix group standing in for -N2+ while the neutral parent is
 # named: the element must be absent from the molecule, so its suffix is the only
 # one of its kind in the name. All three suffixes start with a consonant, as
-# 'diazonium' does, so the parent keeps its final 'e' in both (a) and
+# 'diazonium' does, so the parent keeps its final 'e' in both (and
 # 'benzene-1,4-bis(diazonium)'): the stem transfers unchanged.
 _DIAZONIUM_STAND_INS = (('S', 16, 'thiol'), ('Se', 34, 'selenol'),
                         ('Te', 52, 'tellurol'))
@@ -1807,11 +1807,11 @@ _STAND_IN_SUFFIX_RE = {
 
 def _name_diazonium_as_forced_suffix(mol, proximal_n: int, terminal_n: int,
                                      style: str) -> str:
-    """ (the Blue Book-41615): "Cations containing an -N2+ group
-    attached to a parent hydride are... named... by using the suffix
+    """(the Blue Book): "Cations containing an -N2+ group
+    attached to a parent hydride are ... named ... by using the suffix
     'diazonium'", and a cation outranks every neutral characteristic group
     , so the parent's own groups become prefixes: '2,4-dioxopentane-3-
-    diazonium (PIN)' (:41615).
+    diazonium (PIN)'.
 
     The -N2+ is replaced by a one-atom -XH suffix group (a chalcogen the molecule
     does not contain), the neutral is named with that group FORCED as the
@@ -1854,12 +1854,12 @@ def _name_diazonium_as_forced_suffix(mol, proximal_n: int, terminal_n: int,
 
 def _bare_parent_ion_unit(mol, ion_idx: int, kind: str):
     """Free-ion UNIT name + its linker-attachment atom for a BARE parent-ion
-    centre / multiplicative-parent unit). A bare centre
+    centre (/ multiplicative-parent unit). A bare centre
     has EXACTLY ONE heavy neighbour — the atom of the shared linker it hangs off:
 
       ``kind='heteroatom_hydride_anion'`` -> ``<parent-hydride stem>ide``
           (P/As/Sb/Si/Ge/Sn/Pb: phosphanide, arsanide, silanide, …).
-      ``kind='onium'`` -> ``cation_to_prefix(as_free_ion=True)``
+      ``kind='onium'``                    -> ``cation_to_prefix(as_free_ion=True)``
           (the standalone onium-cation unit: phosphanium, sulfanium, oxidanium…).
 
     Returns ``(unit_name, attach_idx)`` or ``None`` (out of scope: a substituted
@@ -1890,11 +1890,11 @@ def _bare_parent_ion_unit(mol, ion_idx: int, kind: str):
 
 def _divalent_skeletal_linker(mol, ion_indices, attach_atoms):
     """Name the DIVALENT skeletal LINKER joining exactly two identical parent-ion
-    units that are bonded DIRECTLY to it /. Returns
+    units that are bonded DIRECTLY to it (/). Returns
     ``(linker_name, needs_enclosing_marks)`` or ``None`` (fail closed). Two shapes:
 
       - a single ISOLATED benzene ring -> ``'<l1>,<l2>-phenylene'`` (the retained
-        divalent arene,; the two ion carbons take the lowest ring
+        divalent arene, the two ion carbons take the lowest ring
         locants). Enclosing marks REQUIRED — the reference PIN is
         ``(1,4-phenylene)bis(phosphanide)``.
       - a linear, unbranched, saturated, acyclic all-carbon bridge whose two
@@ -1947,12 +1947,12 @@ def _divalent_skeletal_linker(mol, ion_indices, attach_atoms):
 
 
 def _name_bis_parent_ion_linker(mol, ion_indices, kind: str, style: str) -> str:
-    """ / Case B (multiplicative LINKER): >= 2 IDENTICAL bare
+    """/ Case B (multiplicative LINKER): >= 2 IDENTICAL bare
     parent-ion units hanging off ONE di/polyvalent skeletal linker ->
     ``(LINKER)bis(UNIT)``:
 
-        [PH-]c1ccc([PH-])cc1 -> (1,4-phenylene)bis(phosphanide) (anion)
-        [PH3+]c1ccc([PH3+])cc1 -> (1,4-phenylene)bis(phosphanium) (cation)
+        [PH-]c1ccc([PH-])cc1  -> (1,4-phenylene)bis(phosphanide)   (anion)
+        [PH3+]c1ccc([PH3+])cc1 -> (1,4-phenylene)bis(phosphanium)  (cation)
 
     Mirrors ``emit_bis_quaternary_ammonium`` (the two units must be BYTE-IDENTICAL
     free-ion strings, the linker is named as one divalent substituent group), but
@@ -1989,7 +1989,7 @@ def _name_bis_parent_ion_linker(mol, ion_indices, kind: str, style: str) -> str:
 
 
 def _name_bis_acyl_azanide(mol, anion_indices, style: str) -> str:
-    """ Case B (acyl LINKER): >= 2 identical acyl-azanide anions
+    """Case B (acyl LINKER): >= 2 identical acyl-azanide anions
     (R-CO-NH-) sharing ONE di/polyacyl linker -> ``<polyacyl>bis(azanide)``
     ([NH-]C(=O)CCC([NH-])=O -> ``butanedioylbis(azanide)``).
 
@@ -2053,7 +2053,7 @@ def _stereo_composed(name: str, mol) -> str:
 
 
 def emit_secondary_amine_azanide(mol, anion_idx: int, style: str) -> str:
-    """ (the Blue Book, ``acetylazanide (PIN)``): a
+    """(the Blue Book``acetylazanide (PIN)``): a
     DISUBSTITUTED azanide R-[N-]-R' — a deprotonated secondary amide /
     sulfonamide / secondary amine named as azanide (NH2-) carrying two
     N-substituent prefixes. point (3) disallows the ``...aminide``
@@ -2063,7 +2063,7 @@ def emit_secondary_amine_azanide(mol, anion_idx: int, style: str) -> str:
     best-effort — either way the emitted structure is exactly the input.
 
     Names each N-arm as a substituent prefix (the candidates of ``group_prefixes``),
-    alphabetises, escalates the enclosing marks via
+    alphabetises, escalates the enclosing marks (via
     ``apply_enclosing_marks``), and appends ``azanide``. RT-gated on the FULL
     InChIKey (``_cation_name_rt_ok``) — fail closed to '' (never a wrong or
     label-dropping name). Scoped to the ACYCLIC secondary-N-anion shape: a
@@ -2111,7 +2111,7 @@ def emit_secondary_amine_azanide(mol, anion_idx: int, style: str) -> str:
         name = f"{enclosed}azanide"
         if not _cation_name_rt_ok(name, mol):
             # an arm that cites no E/Z descriptor of its own double bond: the input's stereo is composed onto the
-            # name by the stereo-omission reclaim , which returns it only when it reads back to the full key
+            # name by the stereo-omission reclaim, which returns it only when it reads back to the full key
             composed = _stereo_composed(name, mol)
             if not (composed and _cation_name_rt_ok(composed, mol)):
                 continue
@@ -2144,17 +2144,17 @@ def _charge_sites_rt_ok(name: str, mol) -> bool:
 def emit_ring_cation_azanide(mol, cation_idx: int, anion_idx: int) -> str:
     """ "Anionic and cationic centers on different parent structures" (the Blue Book): the ANION is
     the parent and the cationic part is prefixed to it: a ring N+ with an exocyclic anionic nitrogen (the
-    N-imide ylides,:42499) is the azanide of its group, the ring cation a prefix:42290,
+    N-imide ylides) is the azanide of its group, the ring cation a prefix (
     'pyridin-1-ium-1-yl (preferred prefix)'), with the group the nitrogen carries cited beside it
-    ,:7272: the first cited prefix of a mononuclear parent has no enclosing marks)::
+    (: the first cited prefix of a mononuclear parent has no enclosing marks)::
 
-        C1=CC=[N+](C=C1)[NH-] -> (pyridin-1-ium-1-yl)azanide
-        C1(=CC=CC=C1)[N-][N+]1=CC=CC=C1 -> phenyl(pyridin-1-ium-1-yl)azanide
-        C1=CC=C[N+]1=[N-] -> (1H-pyrrol-1-ium-1-ylidene)azanide
+        C1=CC=[N+](C=C1)[NH-]                    -> (pyridin-1-ium-1-yl)azanide
+        C1(=CC=CC=C1)[N-][N+]1=CC=CC=C1          -> phenyl(pyridin-1-ium-1-yl)azanide
+        C1=CC=C[N+]1=[N-]                        -> (1H-pyrrol-1-ium-1-ylidene)azanide
 
     The ring cation's prefix is ``substituent_naming.cation_to_prefix`` (``ring_cation_hydro.ring_cation_prefix``:
     one numbering, free valence at the cation); the azanide of a primary amine anion is the book's alternative to
-    its 'aminide', see ``_azanide_of_substituent``), and the Blue Book gives no ring N-imide
+    its 'aminide' (see ``_azanide_of_substituent``), and the Blue Book gives no ring N-imide
     example, so the name is recorded as no PIN. Read back to the canonical SMILES of ``mol`` (charges on the same
     atoms, ``_charge_sites_rt_ok``); '' on any decline."""
     from ..assembly.substituent_naming import (
@@ -2206,11 +2206,11 @@ def emit_ring_cation_azanide(mol, cation_idx: int, anion_idx: int) -> str:
 
 
 def _azanide_of_substituent(mol, anion_idx: int) -> str:
-    """ Anionic centers on other characteristic groups (the Blue Book): "named
-    on the basis of the corresponding anionic parent hydrides" (``acetylazanide (PIN)``,:41079):
+    """Anionic centers on other characteristic groups (the Blue Book): "named
+    on the basis of the corresponding anionic parent hydrides" (``acetylazanide (PIN)``):
     a primary amine anion R-[NH-] named as the azanide of the substituent group R, which cites
-    the locant of its own free valence General methodology for naming substituent
-    groups,:15814: "the locant '1' must be cited"). The alternative to ``-aminide`` when the
+    the locant of its own free valence (General methodology for naming substituent
+    groups,: "the locant '1' must be cited"). The alternative to ``-aminide`` when the
     amine locant is needed and the parent name does not carry it. RT-gated on the full
     InChIKey: '' on any decline."""
     from ..assembly.substituent_naming import name_substituent_fragment
@@ -2228,18 +2228,18 @@ def _azanide_of_substituent(mol, anion_idx: int) -> str:
         from ..assembly.universal_substituent import name_universal_substituent_prefix
         prefix = name_universal_substituent_prefix(mol, sub_atoms, neighbours[0]) or ''
     from ..assembly.prefix_marks import mononuclear_substituent_block
-    block = mononuclear_substituent_block([prefix], max_count=8) if prefix else None   #,:7272
+    block = mononuclear_substituent_block([prefix], max_count=8) if prefix else None   #
     name = f"{block}azanide" if block else ''
     if not name or not _cation_name_rt_ok(name, mol):
         return ''
-    # valid, but the preferred name of a primary amine anion is the 'aminide',:41047)
+    # valid, but the preferred name of a primary amine anion is the 'aminide'
     from ..metrics.provenance import record_non_pin_fragment
     record_non_pin_fragment(name)
     return name
 
 
 def emit_primary_amine_anide(mol, anion_idx: int, style: str) -> str:
-    """ (the Blue Book, ``benzenaminide (PIN)``): a PRIMARY
+    """(the Blue Book``benzenaminide (PIN)``): a PRIMARY
     amine anion R-[NH-] named on the SYSTEMATIC amine parent, converting the
     ``-amine`` suffix to ``-aminide``.
 
@@ -2256,7 +2256,7 @@ def emit_primary_amine_anide(mol, anion_idx: int, style: str) -> str:
 
     A parent with more than one kind of substitutable position (``toluene``,
     ``pyridine``, any parent that carries other groups) cannot leave the amine locant
-    out,: it is named as the azanide of its substituent group
+    out: it is named as the azanide of its substituent group
     (``_azanide_of_substituent``). FULL-InChIKey RT-gated (0-wrong). Scope: a single
     ACYCLIC primary-amine N (charge -1, exactly one H, exactly one heavy
     neighbour, a carbon) whose parent fragment (N removed) is one connected
@@ -2280,7 +2280,7 @@ def emit_primary_amine_anide(mol, anion_idx: int, style: str) -> str:
     if len(Chem.GetMolFrags(frag)) != 1:
         return ''
     # (the Blue Book): the locant of 'amine' is left out on a parent of one kind
-    # of position ('benzenaminide (PIN)',:41057); any other parent cites it,:2869),
+    # of position ('benzenaminide (PIN)'); any other parent cites it,
     # and its own numbering is the one of its substituent group: '(R)azanide'
     if not one_kind_of_substitutable_position(frag):
         return _azanide_of_substituent(mol, anion_idx)
@@ -2302,7 +2302,7 @@ def emit_primary_amine_anide(mol, anion_idx: int, style: str) -> str:
 
 
 def emit_acylium(mol, cation_idx: int, style: str) -> str:
-    """ (BB 41623 PIN): name an acylium cation R-C(+)=O.
+    """(the Blue Book PIN): name an acylium cation R-C(+)=O.
 
     Reconstructs the ACID (adds an -OH back onto the C+, restoring R-COOH),
     names it, then applies the acid->acylium class-keyed transform
@@ -2353,18 +2353,18 @@ def _neutralize_fragment(mol, *, add_h_for_cation: bool = False):
     GUARD 2 is realized HERE: neutralizing ALL same-sign centers (not just one)
     lets the re-entered pipeline name the multi-center parent that bears every
     ionic suffix (e.g. butanedioic acid for a dicarboxylate dianion), which is
-    exactly (a) "maximum number of anionic centers". Mirrors the verified
+    exactly "maximum number of anionic centers". Mirrors the verified
     _name_oxoacid_anion neutralize loop (ions.py:929-939).
 
     Cation neutralization is class-dependent (internal notes — which neutral form):
       - PROTON-GAIN cations (protonated amine/onium): the cation has an EXTRA H,
         so removing |charge| H restores the neutral amine/hydride
-        (``[NH4+]``->``ammonia``, ``C[NH3+]``->``methylamine``). ``add_h_for_cation
+        (``[NH4+]``->``ammonia``, ``C[NH3+]``->``methylamine``).  ``add_h_for_cation
         = False``.
       - HYDRIDE-LOSS cations (carbenium ``ylium``, acylium): the cation is the
         parent hydride MINUS a hydride (H-), so ADDING |charge| H restores the
         parent hydride (``[CH3+]``->``methane``, then ``ane``->``ylium`` =
-        ``methylium``;. ``add_h_for_cation = True``.
+        ``methylium``). ``add_h_for_cation = True``.
     Internal (nitro/azide/N-oxide/diazo) charges are LEFT intact. Radical
     electrons are saturated with H (the suffix is re-applied by the caller).
     """
@@ -2404,7 +2404,7 @@ def _neutralize_fragment(mol, *, add_h_for_cation: bool = False):
 def _is_protonated_amine_cation(mol) -> bool:
     """True for a cation whose one charge is the +1 of an acyclic nitrogen that holds a hydrogen and
     is the only acyclic nitrogen of the molecule: the hydron the neutral amine lacks is on its suffix
-    nitrogen, the Blue Book)."""
+    nitrogen (the Blue Book)."""
     if mol is None:
         return False
     charged = [a for a in mol.GetAtoms() if a.GetFormalCharge() != 0]
@@ -2456,7 +2456,7 @@ def _hydron_scope(cation):
 def _reenter(neutral_smi: str, style: str) -> str:
     """Re-enter the FULL pipeline on the neutral skeleton (the chokepoint core).
 
-     (169.5): the neutral name is an INTERMEDIATE (ionized below), so the
+    (169.5): the neutral name is an INTERMEDIATE (ionized below), so the
     OPSIN validity gate is bypassed — a malformed intermediate must not be
     suppressed to a descriptive string before the ionize step. select_parent
     (cyclic) / find_principal_chain (acyclic) run INSIDE this call; this is why
@@ -2479,7 +2479,7 @@ def _reenter_for_cation(neutral_smi: str, style: str, cation) -> str:
         # A ring iodonium centre (or the radical this route makes of it) has no hydron to lose: this route
         # names the neutral skeleton and adds 'ium', the [IH2+] of one more hydrogen pair, which the InChI
         # key cannot tell from the [I+] (it drops them). The cation is the lambda3 hydride less a hydride
-        # ion, 'ylium', the Blue Book), which the general engine builds
+        # ion, 'ylium' (the Blue Book), which the general engine builds
         # (``lambda_convention.ring_halogen_ion``): decline here.
         return ''
     with _hydron_scope(cation):
@@ -2491,7 +2491,7 @@ def _best_effort_reenter_kwargs() -> dict:
     best-effort too, so a charged molecule whose neutral parent is nameable ONLY
     under the general/best-effort tier (a complex carboxylate/ammonium/phosphate,
     ~40% of the abstention census) converts instead of abstaining -- the charge is
-    incidental, not the blocker. Reads ``best_effort_ctx`` so the PIN/default tier
+    incidental, not the blocker.  Reads ``best_effort_ctx`` so the PIN/default tier
     (ctx False) re-enters PIN-only exactly as before (gate byte-identical); the
     best-effort name still faces the caller's E1/ certification, so 0-wrong
     holds by construction."""
@@ -2507,7 +2507,7 @@ def _best_effort_reenter_kwargs() -> dict:
 
 def _reenter_forced(neutral_smi: str, style: str, principal_fg: str) -> str:
     """ (a phase): re-enter the neutral skeleton with the anion's acid group
-    FORCED as the principal characteristic group /. Used only when the
+    FORCED as the principal characteristic group (/). Used only when the
     default re-entry let a senior neutral acid (carboxylic) take the principal slot,
     so the S/P-oxoacid suffix never appeared and the ionize step found no match."""
     from ..namer import Orthonym
@@ -2609,7 +2609,7 @@ def _reenter_atom_coverage(neutral_name: str, neutral_smi: str) -> Optional[bool
     neutral -- valid, unaffected by 's unparseable-INTERMEDIATE concern) and
     compare its heavy-atom multiset to ``neutral_smi``:
 
-      * True -- the name's heavy-atom composition EQUALS the fragment's (covered).
+      * True  -- the name's heavy-atom composition EQUALS the fragment's (covered).
       * False -- the name PARSES but its composition differs (the atom-DROP
                  signature: a parseable retained/NP name that silently omits
                  substituents, e.g. ``tropane`` for the benzatropine free base).
@@ -2672,8 +2672,8 @@ def _ring_aza_cation_name(neutral_name: str, mol) -> str:
     the wrong atom). The neutral name for such a nitrogen is a skeletal ``aza``
     replacement (``...8-azabicyclo[3.2.1]octane``); the cation at that same N is
     named by EITHER the parent-hydride ``-ium`` suffix cited at the aza locant
-    (``...octan-8-ium``, OR the ``azonia`` replacement (``...8-azonia-
-    bicyclo[3.2.1]octane``,. Both spellings are OPSIN-valid (a trace-B1
+    (``...octan-8-ium``) OR the ``azonia`` replacement (``...8-azonia-
+    bicyclo[3.2.1]octane``). Both spellings are OPSIN-valid (a trace-B1
     ). Build both candidates and RETURN THE FIRST that OPSIN round-trips against
     ``mol`` via ``_cation_name_rt_ok`` (the JPype ``opsin_parse`` path -- full-InChIKey
     identity, **fail-CLOSED** whether the jar is present OR absent; NOT the subprocess
@@ -2711,7 +2711,7 @@ def _ring_aza_cation_name(neutral_name: str, mol) -> str:
         if cand and _cation_name_rt_ok(cand, mol):
             if 'azonia' in cand:
                 # 'SKELETAL REPLACEMENT ('a') NOMENCLATURE FOR CATIONS' (the Blue Book): "Method (1)
-                # gives preferred IUPAC names" (:41769, '1-methyl-1-azabicyclo[2.2.1]heptan-1-ium chloride (PIN)');
+                # gives preferred IUPAC names" ('1-methyl-1-azabicyclo[2.2.1]heptan-1-ium chloride (PIN)');
                 # the cationic 'azonia' prefix (method 2) is valid, never the PIN
                 from ..metrics.provenance import record_non_pin_fragment
                 record_non_pin_fragment('azonia')
@@ -2740,7 +2740,7 @@ def _classify_single_anion(mol, sites):
 
 
 def _apply_guard3_reorder(mol, sites):
-    """GUARD 3 / sanity check for a skeletal heteroatom charge.
+    """GUARD 3 (/) sanity check for a skeletal heteroatom charge.
 
     The neutralize->re-enter step already runs the SOUND cascade, which
     applies senior-skeletal-atom (the SAME element order) inside the
@@ -2777,7 +2777,7 @@ _route_reentry = _threading.local()
 # form re-triggers charged/radical routing WITHOUT converging -- e.g. a radical
 # metal atom whose neutralization cannot remove the radical, so the re-entry is
 # still a radical: route_charged -> name_radical -> _reenter -> _handle_radical
-# -> name_radical -> route_charged ->... forever (the `[99Tc]` 14.5h hang).
+# -> name_radical -> route_charged -> ... forever (the `[99Tc]` 14.5h hang).
 # Bound it: beyond this depth route_charged bails to '' (legacy fallthrough)
 # instead of hanging. Thread-local so the benchmark's worker threads stay
 # independent.
@@ -2809,7 +2809,7 @@ def _declined_route_keeps_producer_record(fn):
     When the route then returns no name, the caller names the species another way
     (``rules.radicals.name_radical`` after ``_handle_radical``), and the record of the
     discarded re-entry would label that name: '1-[(propan-2-yl)diselanyl]propane'
-    , the Blue Book) read systematic_verified, source general_engine,
+    (the Blue Book) read systematic_verified, source general_engine,
     at the best-effort tier, and pin_verified at the PIN tier, where the re-entry of
     'CC(C)[Se][SeH]' records nothing. A route that returns a name keeps the record its
     re-entries made (the name is built on the neutral name). The name-scoped records
@@ -2833,8 +2833,8 @@ def _parent_hydride_cation_element(mol) -> Optional[str]:
     """The symbol of the one atom outside the organic allowlist (``ions._has_metal``) of ``mol`` when that atom is a
     singly charged cation of a metal that ``data/metal_scope.py`` admits to ``PARENT_HYDRIDE_IONS`` (tin, lead) and
     ``mol`` is one fragment with no other charge; None otherwise. Such a cation is named on the metal's parent hydride
-    by ``group14_centres.emit_group_ylium``, the Blue Book: "stannane, SnH4, and plumbane, PbH4
-    ... by replacing the 'ane' ending... by the suffix 'ylium'"), which keeps its own scope checks."""
+    by ``group14_centres.emit_group_ylium`` (the Blue Book: "stannane, SnH4, and plumbane, PbH4
+    ... by replacing the 'ane' ending ... by the suffix 'ylium'"), which keeps its own scope checks."""
     from ..data.metal_scope import PARENT_HYDRIDE_IONS, has_mechanism
     from .ions import _ORGANIC_NONMETALS
     outside = [a for a in mol.GetAtoms() if a.GetSymbol() not in _ORGANIC_NONMETALS]
@@ -2869,8 +2869,8 @@ def _parent_hydride_uide_name(mol) -> Optional[str]:
     """The '-uide' name of an anion of a metal that ``data/metal_scope.py`` admits to ``PARENT_HYDRIDE_IONS`` (aluminium,
     gallium, indium, thallium, tin, lead): the metal is the one atom of ``mol`` outside the organic allowlist, carries
     the only charge (-1) and one bond more than the standard bonding number of its parent hydride. "ANIONS FORMED
-    BY ADDITION OF HYDRIDE IONS" (the Blue Book-41097): "the suffix 'uide' describes an anion formally derived by
-    adding a hydride ion" ('lithium tert-butylbis(2-methylpropyl)alumanuide',:41118). The name of
+    BY ADDITION OF HYDRIDE IONS" (the Blue Book): "the suffix 'uide' describes an anion formally derived by
+    adding a hydride ion" ('lithium tert-butylbis(2-methylpropyl)alumanuide'). The name of
     ``ions._emit_group13_uide`` when it reads back, else '' (declined); None when ``mol`` is no such anion. The
     'aluminohydride' of the trivial table was the last resort for [AlH4-] before (user decision 2026-11-18: the -uide
     name)."""
@@ -2897,11 +2897,11 @@ def _group14_metal_radical_element(mol) -> Optional[str]:
     outside the organic allowlist (``ions._has_metal``) is a single tin or lead atom, and
     that atom carries the molecule's only radical electrons; None otherwise.
 
-     'Specific method and retained names' (the Blue Book): "A radical
+    'Specific method and retained names' (the Blue Book): "A radical
     formally derived by the removal of two hydrogen atom from one skeletal atom of a
-    mononuclear parent hydride of an element of Group 14... is named by replacing the 'ane'
-    ending of the systematic name of the parent hydride by the suffix '-ylidene'" (:40476;
-    'silylidene (preselected name)':40484, 'benzylsilylidene (PIN)':40490);
+    mononuclear parent hydride of an element of Group 14 ... is named by replacing the 'ane'
+    ending of the systematic name of the parent hydride by the suffix '-ylidene'" (
+    'silylidene (preselected name)', 'benzylsilylidene (PIN)')
     gives '-yl' for one hydrogen atom removed. The Group-14 radicals of silicon and
     germanium (in the allowlist) reach the radical path below; tin and lead (``stannane``,
     ``plumbane``, ``radicals._GROUP14_HYDRIDE_RADICAL``) are metals to ``_has_metal`` and
@@ -2910,8 +2910,8 @@ def _group14_metal_radical_element(mol) -> Optional[str]:
     atom with no radical electron (tetramethylstannane is no radical).
 
     Only for the molecule that IS the caller's input (``_is_the_callers_input``). A tin or
-    lead piece of a mixture is a COMPONENT of it, the Blue Book: "Names are
-    formed by citing the names of individual compounds..."), named by a nested ``name``
+    lead piece of a mixture is a COMPONENT of it (the Blue Book: "Names are
+    formed by citing the names of individual compounds ..."), named by a nested ``name()``
     (``rules.adducts._name_component``) or by the salt writer, and a radical word cannot
     stand in a multi-component name: OPSIN reads none of
     '3,5,5-trimethylhexanoic acid—dioctylstannylidene (2/1)', so the adduct would not be
@@ -2922,10 +2922,10 @@ def _group14_metal_radical_element(mol) -> Optional[str]:
 
     The Group 13 metals named on their parent hydrides (``data.metal_scope.GROUP_13_HYDRIDE_METALS``: 'alumane',
     'gallane', 'indigane', 'thallane', preselected names, "PRESELECTED NAMES", the Blue Book) take the
-    same path at the best-effort tier, for the caller's own input only: 'Monovalent radicals' (:40426),
+    same path at the best-effort tier, for the caller's own input only: 'Monovalent radicals',
     "named by adding the suffix 'yl' to the name of the parent hydride, eliding the final letter 'e'", and
-    'General method' (:40498) for '-ylidene'; (:37282) lists 'alumanyl'... 'thallanyl' as preselected
-    prefixes. '[(1E)-but-1-en-1-yl]alumanylidene' for ``CC/C=C/[Al]``. No such name is a PIN,:2056), so the
+    'General method' for '-ylidene'; lists 'alumanyl' ... 'thallanyl' as preselected
+    prefixes. '[(1E)-but-1-en-1-yl]alumanylidene' for ``CC/C=C/[Al]``. No such name is a PIN, so the
     other tiers keep their refusal and its reason."""
     try:
         from rdkit import Chem as _Chem
@@ -2966,14 +2966,14 @@ def _radical_component_of_last_resort() -> bool:
 
 
 def _is_the_callers_input(mol) -> bool:
-    """True when ``mol`` is the molecule the caller of the outermost ``name`` gave
-    (``namer._caller_input``: its string while that call runs), or when no ``name`` is
+    """True when ``mol`` is the molecule the caller of the outermost ``name()`` gave
+    (``namer._caller_input``: its string while that call runs), or when no ``name()`` is
     running (a direct call of a producer names the molecule it is given). False for a piece
     of it (a component of a mixture) and when either side cannot be read.
 
-    The depth of the ``name`` stack does not say it: the default tier runs the caller's
+    The depth of the ``name()`` stack does not say it: the default tier runs the caller's
     molecule a second time inside the first call (``Orthonym._name_with_pin_promotion``),
-    one level down, and a component of an adduct is named by a nested ``name`` too."""
+    one level down, and a component of an adduct is named by a nested ``name()`` too."""
     try:
         from ..namer import _caller_input
         given = _caller_input()
@@ -3032,7 +3032,7 @@ def _route_memo_key(mol, style: str):
 
 
 def _memoised_route(fn):
-    """Ask the route once per ion for the outermost ``name``: a repeat of the same ask
+    """Ask the route once per ion for the outermost ``name()``: a repeat of the same ask
     gets the value of the first, without running the re-entry again.
 
     The scope-bound replay memo of nested namings (``assembly.nested_memo``): the value
@@ -3078,16 +3078,16 @@ def _is_amidine_nitrogen(atom) -> bool:
 def _aminium_or_azaniumyl(neutral_name: str, sites, mol) -> str:
     """Protonated-amine cation: '-aminium' suffix vs 'azaniumyl' prefix.
 
-    : when the amine IS the principal characteristic group the parent
+    when the amine IS the principal characteristic group the parent
     name ends in '-amine' (or is a bare hydride / 'ammonia'); the cation is the
     '-aminium' suffix -- the proven ``name_aminium_cation`` transform
     (cysteamine -> cysteaminium).
 
-     /: when a SENIOR characteristic group owns the suffix
-    (-oic acid / -ol / -one / -amide...), the neutral pipeline already expresses
+    / when a SENIOR characteristic group owns the suffix
+    (-oic acid / -ol / -one / -amide ...), the neutral pipeline already expresses
     the amine as an 'amino' substituent PREFIX, with its locant, N-substituents
     and enclosing marks placed correctly. The protonated nitrogen is then the
-    cationic substituent prefix 'azaniumyl' (azanium = NH4+,;
+    cationic substituent prefix 'azaniumyl' (azanium = NH4+,
     'azaniumyl' = the N-attached cation, the OPSIN-parseable form of the
     -aminiumyl PIN). The correct cation name therefore UPGRADES that prefix in
     place, KEEPING the senior suffix: '2-aminooctanoic acid' ->
@@ -3104,13 +3104,13 @@ def _aminium_or_azaniumyl(neutral_name: str, sites, mol) -> str:
     """
     from .ions import name_aminium_cation
     n_cation_sites = len(sites['cations'])
-    # (the Blue Book) with (:2869): the hydron of a skeletal atom of a
+    # (the Blue Book) with: the hydron of a skeletal atom of a
     # ring is cited at that atom's locant, which the name of the neutral molecule does not give
     if any(mol.GetAtomWithIdx(site['atom_idx']).IsInRing() for site in sites['cations']):
         return ''
     low = neutral_name.strip().lower()
-    # (1) (the Blue Book): the hydron of an amidine group is expressed by the
-    # cationic suffix 'imidamidium' (Table 7.4,:41417: 'amide' -> 'amidium'), the neutral name's
+    # (the Blue Book): the hydron of an amidine group is expressed by the
+    # cationic suffix 'imidamidium' (Table 7.4,: 'amide' -> 'amidium'), the neutral name's
     # 'imidamide' with 'ium' added. The nitrogen is that of the principal group, not an 'amino'
     # prefix: swapping a free amino group of the neutral name to 'azaniumyl' would put the charge
     # on another atom.
@@ -3129,13 +3129,13 @@ def _aminium_or_azaniumyl(neutral_name: str, sites, mol) -> str:
         swapped = neutral_name.replace('amino', 'azaniumyl', 1)
         # Valid (the caller round-trips it) but never a PIN: a cation is senior
         # to every neutral class that can own the suffix here --
-        # lists '6 Cations' before '7 Acids' (the Blue Book-18170), and a
+        # lists '6 Cations' before '7 Acids' (the Blue Book), and a
         # carboxylic acid then becomes the 'carboxy' prefix "When another group
-        # is present that has priority for citation as suffix"
-        #:29910; '4-carboxy-1-methylpyridin-1-ium chloride (PIN)':29914). So
+        # is present that has priority for citation as suffix" (
+        #; '4-carboxy-1-methylpyridin-1-ium chloride (PIN)'). So
         # the PIN is aminium-principal ('2-carboxy-N-methylethan-1-aminium'),
         # not '3-(methylazaniumyl)propanoic acid'; a carbon-substituted
-        # azaniumyl prefix is not a PIN prefix either:42296/:42299).
+        # azaniumyl prefix is not a PIN prefix either.
         # Name-scoped label: a shipped name is demoted when it contains the
         # swapped prefix word ('methylazaniumyl', 'azaniumyl') -- also after a
         # later step rebuilds the parent around it (an amide made from the
@@ -3249,8 +3249,8 @@ def route_charged(mol, style: str = 'pin') -> str:
     legacy cascade — byte-identical contract).
 
     Pipeline (IMPLEMENTATION-MAP):
-      1. metal complex -> '' (salt composition is Plan 04)
-      2. multi-fragment (salt / arbitrary) -> '' (salt composition is Plan 04)
+      1. metal complex                       -> '' (salt composition is Plan 04)
+      2. multi-fragment (salt / arbitrary)   -> '' (salt composition is Plan 04)
       3. classify ionic centers + GUARDS 1-4
       4. neutralize the fragment (+ sanitize)
       5. re-enter Orthonym(style).name(neutral_smi)
@@ -3277,8 +3277,8 @@ def route_charged(mol, style: str = 'pin') -> str:
     # the CATEGORY of retained charged species that LACK a valid systematic PIN — i.e.
     # whose neutralize -> re-name -> re-apply-suffix path produces an OPSIN-unparseable
     # systematic form that the gate then suppresses to 'unknown' (the documented
-    # 169.6 regression, audit Dim-08 §B Cause 1; sulfonium, aminoxide/
-    # bistriflimide /. This is DELIBERATELY NARROW: species WITH a valid
+    # 169.6 regression, audit Dim-08 §B Cause 1; sulfonium aminoxide/
+    # bistriflimide /). This is DELIBERATELY NARROW: species WITH a valid
     # systematic PIN that the chokepoint already produces — alkoxides (-> -olate, the
     # systematic) and carboxylate (poly)anions (-> deferred -ate) — are NOT here
     # and keep their 169.6 chokepoint/defer routing (GUARD 1/2). RT-safe by construction.
@@ -3295,7 +3295,7 @@ def route_charged(mol, style: str = 'pin') -> str:
     n_cations = len(sites['cations'])
     from ..perception.ions import get_radical_sites
     radical_sites = get_radical_sites(mol)
-    #: a radical ion whose charge and radical sit on one atom of a
+    # a radical ion whose charge and radical sit on one atom of a
     # mononuclear ionic parent ('trimethylboranuidyl', 'propyloxidaniumyl').
     if n_anions or n_cations:
         from .radicals import _name_mononuclear_radical_ion
@@ -3332,7 +3332,7 @@ def route_charged(mol, style: str = 'pin') -> str:
 
     # W4-I3: R-S+ / R-Se+ sulfanylium/selanylium. RDKit assigns a
     # 1-coordinate chalcogen cation SPURIOUS radical electrons (a valence-model
-    # artifact — chemically it is a closed-shell cation, BB 41565 phenylsulfanylium
+    # artifact — chemically it is a closed-shell cation, the Blue Book phenylsulfanylium
     # PIN), so it would trip the radical-ion bail below. Intercept it here as the
     # genuine cation it is. emit_chalcogen_ylium is tightly gated (S/Se, +1, 0 H,
     # one carbon substituent), so a REAL radical / other onium never matches (-> '').
@@ -3354,8 +3354,8 @@ def route_charged(mol, style: str = 'pin') -> str:
     # ((C6H5)2I+ -> diphenyliodanium), the cation mirror of the diphenyliodanuide
     # -uide anion. classify_cation returns 'unknown' for a halogen centre and the generic neutralize path cannot
     # build it (drop-charge -> a neutral halogen radical; add-H -> the λ-parent): emit_halogen_onium owns it.
-    # RT-gated (0-wrong). Likewise a Si/Ge/B centre that lost a hydride ion, the Blue Book, emit_group_ylium)
-    # and a substituted As/Sb/Bi onium, emit_pnictogen_onium).
+    # RT-gated (0-wrong). Likewise a Si/Ge/B centre that lost a hydride ion (the Blue Book, emit_group_ylium)
+    # and a substituted As/Sb/Bi onium (emit_pnictogen_onium).
     if n_cations == 1 and not n_anions:
         from .group14_centres import emit_group_ylium
         from .ions import emit_halogen_onium
@@ -3366,7 +3366,7 @@ def route_charged(mol, style: str = 'pin') -> str:
         if ho and _cation_name_rt_ok(ho, mol):
             return ho
 
-    # Task 8B RC3, the Blue Book): a SUBSTITUTED uronium / thiouronium cation
+    # Task 8B RC3 (the Blue Book): a SUBSTITUTED uronium / thiouronium cation
     # (protonated iso/urea — a C bonded to two N + one O/S, net +1) is named on the
     # retained parent cation 'uronium'/'thiouronium' with N,N'/O/S substituent locants
     # -> N,N'-dimethyl-O-phenyluronium. The neutralize path cannot reach it (the neutral
@@ -3379,8 +3379,8 @@ def route_charged(mol, style: str = 'pin') -> str:
         if ur and _uronium_rt_ok(ur, mol):
             return ur
 
-    # (the Blue Book, "ethylideneoxidanium (PIN)":41463, "acetyloxidanium
-    # (PIN)":41474): a SUBSTITUTED mononuclear chalcogen cation R(n)X+ (X = O/S/Se/
+    # (the Blue Book, "ethylideneoxidanium (PIN)", "acetyloxidanium
+    # (PIN)"): a SUBSTITUTED mononuclear chalcogen cation R(n)X+ (X = O/S/Se/
     # Te, +1, not in a ring, not bonded to another chalcogen) is named on the parent
     # hydride oxidane/sulfane/selane/tellane + '-ium' with alkyl / acyl / alkylidene
     # substituent prefixes -- the systematic PIN, NOT the '-a'/'-onia'-replacement
@@ -3424,7 +3424,7 @@ def route_charged(mol, style: str = 'pin') -> str:
     # with 2 SPURIOUS radical electrons -- the canonical drawing's proximal
     # N+ (triple bond + single bond to the parent = valence 4, exact) gets 0.
     # Chemically both drawings are the SAME closed-shell diazonium cation
-    # (BB. Treat this one spurious site as not a radical at all,
+    # (BB). Treat this one spurious site as not a radical at all,
     # so the ordinary single-cation path below (unchanged; still runs
     # _apply_guard3_reorder and every other guard) handles both drawings
     # exactly alike via the existing 'diazonium' -> _name_diazonium branch.
@@ -3467,12 +3467,12 @@ def route_charged(mol, style: str = 'pin') -> str:
     add_h_for_cation = False
     radical_suffix = None
     anion_override_fg: Optional[str] = None  # T3: forced principal FG for the retry
-    anion_is_iminide = False  #: enables the RT-audited iminide locant omission
+    anion_is_iminide = False  # enables the RT-audited iminide locant omission
 
     if radical_sites:
-        # HETEROATOM-CENTRED radicals / parent-hydride
+        # HETEROATOM-CENTRED radicals (/ parent-hydride
         # radicals azanyl/sulfanyl/boranyl/azanylidene; amine/imine/amide
-        # compound suffixes methanaminyl/propan-1-iminyl/formamidyl;
+        # compound suffixes methanaminyl/propan-1-iminyl/formamidyl
         # multiplicative (ethane-1,2-diyl)bis(aminyl)) are named FIRST, with the
         # correct element-keyed contraction — the carbon chokepoint below drops the
         # whole 'ane' and would emit the wrong 'azyl'/'sulfyl'/'boryl'. The namer
@@ -3535,9 +3535,9 @@ def route_charged(mol, style: str = 'pin') -> str:
         # W4-I3: MULTI-cation handling. The ONLY in-scope multi-cation
         # construction here is a homogeneous poly-AMINIUM -> the bis/tris(aminium)
         # compound-suffix form (mirror of the W4-I2 poly-anion bis(aminide) path):
-        # [NH3+]CC[NH3+] -> ethane-1,2-bis(aminium) (BB 42340). Neutralize ALL
+        # [NH3+]CC[NH3+] -> ethane-1,2-bis(aminium) (the Blue Book). Neutralize ALL
         # centres -> re-enter -> map the neutral di/tri-amine suffix to
-        # 'bis(aminium)' (NOT 'diaminium',. EVERY other multi-cation
+        # 'bis(aminium)' (NOT 'diaminium'). EVERY other multi-cation
         # shape (poly-onium on a phenylene needs a MULTIPLICATIVE engine; poly-
         # quaternary; mixed) FAILS CLOSED here so the single-cation generic seam
         # below never emits a wrong '…diaminium' — the caller's neutralize-recurse
@@ -3547,7 +3547,7 @@ def route_charged(mol, style: str = 'pin') -> str:
             # (the Blue Book): two or more hydron-addition
             # centres that are skeletal atoms of ONE ring parent hydride -> the
             # ring parent + locants + 'diium'/'triium' ('1,4-dioxane-1,4-diium
-            # (PIN)',:41409). Strict round trip with the hydrons on the same
+            # (PIN)'). Strict round trip with the hydrons on the same
             # atoms. First, because the constructions below name centres that are
             # not ring atoms (an -amine suffix, a linker of bare onium units); on
             # a decline they run unchanged.
@@ -3568,7 +3568,7 @@ def route_charged(mol, style: str = 'pin') -> str:
                 bis = _poly_to_bis_cation_suffix(_nn) if _nn else ''
                 if bis:
                     return bis
-            # / the Blue Book): >= 2 carbenium -ylium centres
+            # (/ the Blue Book): >= 2 carbenium -ylium centres
             # on ONE acyclic all-carbon parent -> suffix multiplication
             # 'parent-<locs>-bis(ylium)' ([CH2+]C[CH2+] -> propane-1,3-bis(ylium),
             # [CH2+][CH2+] -> ethane-1,2-bis(ylium)). emit_poly_cation_ylium fails
@@ -3590,7 +3590,7 @@ def route_charged(mol, style: str = 'pin') -> str:
                     mol, [c['atom_idx'] for c in sites['cations']], style)
                 if pdz:
                     return pdz
-            # a phase /.2): a SYMMETRIC bis-quaternary-ammonium
+            # a phase: a SYMMETRIC bis-quaternary-ammonium
             # dication joined by a straight, saturated, unbranched all-carbon
             # bridge -> the multiplicative '{bridge-diyl}bis({onium unit})'
             # assembly, e.g. hexamethonium
@@ -3598,8 +3598,8 @@ def route_charged(mol, style: str = 'pin') -> str:
             # azanium). emit_bis_quaternary_ammonium fails closed ('') on
             # anything asymmetric / ring-borne / branched-bridge, falling
             # through unchanged to the legacy path below.
-            # The substitutive '-bis(aminium)' PIN comes first,
-            #; emit_bis_quaternary_aminium, full-InChIKey RT-gated); the
+            # The substitutive '-bis(aminium)' PIN comes first (
+            # emit_bis_quaternary_aminium, full-InChIKey RT-gated); the
             # multiplicative azanium name is its verified general-tier fallback
             # (cation_to_prefix labels it: record_amine_cation_prefix).
             if ccls == 'quaternary' and len(sites['cations']) == 2:
@@ -3610,7 +3610,7 @@ def route_charged(mol, style: str = 'pin') -> str:
                 biq = emit_bis_quaternary_ammonium(mol, sites['cations'])
                 if biq:
                     return biq
-            # Case B, the Blue Book): exactly 2 IDENTICAL bare
+            # (Case B, the Blue Book): exactly 2 IDENTICAL bare
             # ONIUM units (O/S/P/Se+) on ONE divalent skeletal linker ->
             # '(LINKER)bis(onium)' ([PH3+]c1ccc([PH3+])cc1 -> (1,4-phenylene)-
             # bis(phosphanium)). Mirrors the bis-quaternary linker assembly but
@@ -3645,7 +3645,7 @@ def route_charged(mol, style: str = 'pin') -> str:
         # cannot be neutralized (the neutral atom is over-valent, SanitizeMol
         # raises) so the generic neutralize -> re-enter seam below abstains. Name
         # it as the neutral heteroatom-spiro PARENT + '-ium' at the cation locant
-        # (...phosphaspiro...-ium /...thiaspiro...-ium, the PIN method (1); NOT
+        # (...phosphaspiro...-ium / ...thiaspiro...-ium, the PIN method (1); NOT
         # the 'onia' cationic-replacement form). name_charged_spiro_system is
         # scoped to a spiro-ATOM cation, so it cannot override a working
         # ring-member onium; RT-gate and ship only on a full-InChIKey match.
@@ -3657,9 +3657,9 @@ def route_charged(mol, style: str = 'pin') -> str:
                 if spiro_ium and _cation_name_rt_ok(spiro_ium, mol):
                     return spiro_ium
             # (the Blue Book "General rule for systematically naming cationic
-            # centers in parent hydrides";:41388 "1,2,3-trimethyltrisulfan-2-ium
-            # (PIN)",:41390 "2,2-dichloro-1,1,1-trimethyldiphosphan-1-ium (PIN)",
-            #:41429/:41474 dioxidane family): a CATENATED homonuclear chalcogen /
+            # centers in parent hydrides"; "1,2,3-trimethyltrisulfan-2-ium
+            # (PIN)", "2,2-dichloro-1,1,1-trimethyldiphosphan-1-ium (PIN)",
+            # dioxidane family): a CATENATED homonuclear chalcogen /
             # pnictogen cation (trisulfan-2-ium, diphosphan-1-ium, dioxidan-1-ium)
             # or a substituted MONONUCLEAR pnictogen cation (chlorotri(methyl)-
             # phosphanium) is named on the parent hydride + '-ium', NOT the
@@ -3673,16 +3673,16 @@ def route_charged(mol, style: str = 'pin') -> str:
                 return ph_ium
         # (R-S+/R-Se+ sulfanylium is intercepted earlier, before the radical-ion
         # bail, because RDKit flags the 1-coordinate chalcogen cation as a radical.)
-        #.1 + Table 7.4): a QUATERNARY ammonium N (0 H, degree
+        #.1 (+ Table 7.4): a QUATERNARY ammonium N (0 H, degree
         # >= 4) CANNOT take the _neutralize_fragment path — removing the lost
         # proton leaves an over-valent neutral N and SanitizeMol raises -> ''
-        # (RESEARCH Pitfall 2) — and it is NOT an azaniumyl-prefix case (;
-        # azaniumyl is zwitterion-only,. Name it directly via the
+        # (RESEARCH Pitfall 2) — and it is NOT an azaniumyl-prefix case (
+        # azaniumyl is zwitterion-only). Name it directly via the
         # demote-N -> find_principal_chain -> '-aminium' emitter on the ORIGINAL
         # mol. C[N+](C)(C)C -> N,N,N-trimethylmethanaminium.
         if ccls == 'quaternary' and len(sites['cations']) == 1:
             cat_idx = sites['cations'][0]['atom_idx']
-            # W4-I3 /: a quaternary RING N+ is named on the
+            # W4-I3 (/): a quaternary RING N+ is named on the
             # ring parent with the -ium suffix and the exocyclic substituents at
             # the ring-N locant (C[N+]1(C)CCCCC1 -> 1,1-dimethylpiperidin-1-ium,
             # C[N+]1(C)CCOCC1 -> 4,4-dimethylmorpholin-4-ium), NOT demoted to an
@@ -3701,7 +3701,7 @@ def route_charged(mol, style: str = 'pin') -> str:
                 # substituent for emit_parent_hydride's DEMOTE branch to sever, and
                 # it cannot be neutralized (the neutral 4-bonded N is over-valent).
                 # Name it as the neutral aza-spiro PARENT + '-ium' at the cation
-                # locant (...azaspiro...-ium, the PIN; NOT...azoniaspiro...), then
+                # locant (...azaspiro...-ium, the PIN; NOT ...azoniaspiro...), then
                 # RT-gate: ship only on a full-InChIKey match, else abstain.
                 from .spiro import name_charged_spiro_system
                 spiro_ium = name_charged_spiro_system(mol, cat_idx)
@@ -3728,7 +3728,7 @@ def route_charged(mol, style: str = 'pin') -> str:
             if not _quaternary_rt_ok(result, mol):
                 return ''
             return result
-        # F- (DD3,: a protonated / N-substituted RING-N cation is
+        # F- (DD3): a protonated / N-substituted RING-N cation is
         # named by the ring-aware cumulative-suffix emitter (ring numbering +
         # 'e' elision + cationic-centre locant), NOT the acyclic amine->aminium
         # textual transform (which produced 'pyridineium'/'morpholineium' and,
@@ -3745,9 +3745,9 @@ def route_charged(mol, style: str = 'pin') -> str:
                     mol, cat_idx, 'ium')
                 if ring_ium:
                     return ring_ium
-            # W4-I5 /: a mono-protonated di-/polyAMINE — the
+            # W4-I5 (/): a mono-protonated di-/polyAMINE — the
             # protonated N is the -aminium principal group, the OTHER neutral amine(s)
-            # become `amino` PREFIXES (BB 43568 `2-aminoethan-1-aminium`), NOT both as
+            # become `amino` PREFIXES (the Blue Book `2-aminoethan-1-aminium`), NOT both as
             # `diaminium`. The emitter self-declines ('') with no sibling amine (the
             # ordinary single-amine case) or an out-of-scope skeleton, preserving the
             # legacy `_aminium_or_azaniumyl` path below (including the senior-group
@@ -3777,7 +3777,7 @@ def route_charged(mol, style: str = 'pin') -> str:
                 if ring_ylium or not ring_ylium_may_be_locant_free(mol):
                     return ring_ylium
         cation_class, allowed_suffixes = _CATION_SPEC.get(ccls, (None, None))
-        # ylium / acylium are HYDRIDE-LOSS cations /:
+        # ylium / acylium are HYDRIDE-LOSS cations (/):
         # neutralize by ADDING the lost hydride so the parent hydride is named.
         add_h_for_cation = ccls in ('ylium', 'acylium')
         cation_kind = ccls
@@ -3794,7 +3794,7 @@ def route_charged(mol, style: str = 'pin') -> str:
         # thiolate/aminide) + the S/P oxoacid anions.
         if any(classify_anion(mol, a) == 'carboxylate' for a in sites['anions']):
             return ''
-        #.2 / Table 3.4): a CARBANION has no neutral FG anchor
+        #.2 (/ Table 3.4): a CARBANION has no neutral FG anchor
         # (it neutralizes to a bare hydride 'hexane' — apply_ion_suffix_to_name finds
         # no carbanion key and returns ''), so it cannot use the
         # _principal_group_override seam. Name it directly via the index-preserving
@@ -3811,7 +3811,7 @@ def route_charged(mol, style: str = 'pin') -> str:
             # ([CH-]1CCCCC1 -> cyclohexan-1-ide), so ring carbanions are named
             # here too instead of dropping their charge (DD3 Defect C).
             # A chain carbon's =O is an 'oxo' prefix of the '-ide' parent:
-            # 'acetyl anion 1-oxoethan-1-ide (PIN)', the Blue Book).
+            # 'acetyl anion 1-oxoethan-1-ide (PIN)' (the Blue Book).
             carbanion_name = emit_parent_hydride_cumulative_suffix(
                 mol, center_idx, 'ide', oxo_prefixes=True)
             # 0-wrong RT gate: the carbanion emitter names substituents on the
@@ -3823,7 +3823,7 @@ def route_charged(mol, style: str = 'pin') -> str:
                 return carbanion_name
             return ''   # declined / RT-rejected -> legacy fallthrough
         # W4-I2: a MULTI-carbanion on one acyclic all-carbon parent
-        # hydride -> the '-di/tri-ide' PIN ([C-]#[C-] -> ethynediide, BB 40918).
+        # hydride -> the '-di/tri-ide' PIN ([C-]#[C-] -> ethynediide, the Blue Book).
         # HEAD dropped the charge (-> the retained general 'acetylide'/'acetylene').
         if _acls == {'carbanion'} and len(sites['anions']) >= 2:
             from .ions import emit_poly_carbanion_ide
@@ -3832,7 +3832,7 @@ def route_charged(mol, style: str = 'pin') -> str:
             if poly:
                 return poly
             return ''   # emitter declined (out of scope) -> legacy fallthrough
-        # F- (DD3,: a skeletal Group-14/15 heteroatom anion
+        # F- (DD3): a skeletal Group-14/15 heteroatom anion
         # (P/As/Sb/Si/Ge) has no neutral FG anchor and no -ol/-thiol suffix the
         # generic seam could catch, so neutralize->re-enter->suffix-map currently
         # DROPS the charge (C[P-]C -> dimethylphosphane). Route it through the
@@ -3846,7 +3846,7 @@ def route_charged(mol, style: str = 'pin') -> str:
             if het_name:
                 return het_name
             return ''   # primitive declined (un-nameable heterane) -> legacy
-        # Case B, the Blue Book): exactly 2 IDENTICAL bare
+        # (Case B, the Blue Book): exactly 2 IDENTICAL bare
         # heteroatom-hydride -ide anions (P/As/Si/…) on ONE divalent skeletal
         # linker -> '(LINKER)bis(-ide)' ([PH-]c1ccc([PH-])cc1 -> (1,4-phenylene)-
         # bis(phosphanide)). Mirrors the onium/bis-quaternary linker assembly on
@@ -3858,7 +3858,7 @@ def route_charged(mol, style: str = 'pin') -> str:
                 'heteroatom_hydride_anion', style)
             if biq:
                 return biq
-        # Case B): >= 2 identical acyl-azanide anions
+        # (Case B): >= 2 identical acyl-azanide anions
         # (R-CO-NH-) on ONE di/polyacyl linker -> '<polyacyl>bis(azanide)'
         # ([NH-]C(=O)CCC([NH-])=O -> butanedioylbis(azanide)). The acyl linker
         # is named off the reconstructed neutral poly-acid (as the single
@@ -3868,15 +3868,15 @@ def route_charged(mol, style: str = 'pin') -> str:
                 mol, [a['atom_idx'] for a in sites['anions']], style)
             if biq:
                 return biq
-        # /: a -uide (hydride-addition) anion — the ate-complex
+        # / a -uide (hydride-addition) anion — the ate-complex
         # (B(CH3)4- / CH3-SiH4- / (CH3)4P- / (C6H5)2I-). Named by the
         # substituted-'-uide'-parent emitter (cannot neutralize: the hypervalent
         # neutral hydride is invalid). W4-I2: generalized beyond Group 13.
         if _acls == {'uide_anion'} and len(sites['anions']) == 1:
-            # (the Blue Book,:41129): a RING '-uide' centre is the
+            # (the Blue Book): a RING '-uide' centre is the
             # neutral ring parent hydride with the 'uide' suffix at the centre
             # locant, its ligands as ring prefixes ('1,1-dimethylborinan-1-uide
-            # (PIN)',:41120). Strict round trip; a declined or unverified ring
+            # (PIN)'). Strict round trip; a declined or unverified ring
             # name abstains (the mononuclear emitter below declines ring centres).
             _uide_idx = sites['anions'][0]['atom_idx']
             if mol.GetAtomWithIdx(_uide_idx).IsInRing():
@@ -3888,13 +3888,13 @@ def route_charged(mol, style: str = 'pin') -> str:
             if uide:
                 return uide
             return ''   # emitter declined -> legacy
-        # W4-I2 /: a HOMOGENEOUS poly compound-suffix
+        # W4-I2 (/): a HOMOGENEOUS poly compound-suffix
         # anion (a -1 on each of >=2 O/S/N atoms of the SAME class) uses the
         # olate/thiolate/aminide compound suffix multiplied by 'bis'/'tris' ('bis'
-        # NOT 'di',, "to avoid ambiguity"): [NH-]CC[NH-] -> ethane-1,2-
-        # bis(aminide) (BB 41059), [O-]CC[O-] -> ethane-1,2-bis(olate) (BB 41267),
+        # NOT 'di', "to avoid ambiguity"): [NH-]CC[NH-] -> ethane-1,2-
+        # bis(aminide) (the Blue Book), [O-]CC[O-] -> ethane-1,2-bis(olate) (the Blue Book),
         # [S-]CC[S-] -> ethane-1,2-bis(thiolate), catechol dianion -> benzene-1,2-
-        # bis(olate) (BB 28192). HEAD's generic seam produced the WRONG di- forms
+        # bis(olate) (the Blue Book). HEAD's generic seam produced the WRONG di- forms
         # (ethane-1,2-diaminide / -diolate / -dithiolate). Neutralize ALL centres ->
         # re-enter -> map the '<di/tri>{suffix}' poly name to bis(<suffix>ate/ide).
         # Fails through when the neutral is NOT a suffix-form poly name (a retained
@@ -3912,10 +3912,10 @@ def route_charged(mol, style: str = 'pin') -> str:
                 if bis:
                     return bis
             return ''   # not a clean suffix-form poly -> legacy fallthrough
-        # W4-I5 /: a SINGLE alkoxide/thiolate anion on a chain
+        # W4-I5 (/): a SINGLE alkoxide/thiolate anion on a chain
         # that ALSO carries neutral sibling -OH / -SH groups is a mono-deprotonated
         # POLYOL / polythiol: the -O(-)/-S(-) is the -olate/-thiolate principal group,
-        # the sibling(s) become hydroxy / sulfanyl PREFIXES (BB 43605
+        # the sibling(s) become hydroxy / sulfanyl PREFIXES (the Blue Book
         # `2-hydroxyethan-1-olate`). The emitter self-declines ('') when there is no
         # sibling (the ordinary single-alkoxide case) or the skeleton is out of scope,
         # so the byte-identical legacy path below is preserved.
@@ -3933,7 +3933,7 @@ def route_charged(mol, style: str = 'pin') -> str:
             if mono:
                 return mono
         cation_class, allowed_suffixes = _classify_single_anion(mol, sites)
-        #: a single =N- imine anion enables the RT-audited iminide
+        # a single =N- imine anion enables the RT-audited iminide
         # locant omission after the suffix seam (butan-1-iminide -> butaniminide).
         anion_is_iminide = (_single == {'iminide'} and len(sites['anions']) == 1)
         #.3 (/): charge-first PCG on the ORIGINAL (un-neutralized) mol.
@@ -3941,7 +3941,7 @@ def route_charged(mol, style: str = 'pin') -> str:
         # group of higher seniority is demoted to a prefix. Subsumes the old
         # per-site _ANION_PRINCIPAL_FG.get(...) lookup (same dict + seniority order).
         # The carbanion short-circuit above already returned; classify_charged_pcg
-        # returns None for carbanion/alkoxide-only anyway (== the old.get == None),
+        # returns None for carbanion/alkoxide-only anyway (== the old .get() == None),
         # so the 173.6 sulfonate/sulfinate/phosphonate behavior is byte-identical.
         anion_override_fg = classify_charged_pcg(mol, sites)
     else:
@@ -3959,7 +3959,7 @@ def route_charged(mol, style: str = 'pin') -> str:
         return ''
     if not neutral_name or _is_malformed_parent(neutral_name):
         return ''
-    #: the suffix replaces the 'ane' of the name of THE tin or lead parent
+    # the suffix replaces the 'ane' of the name of THE tin or lead parent
     # hydride. A neutral name that is not named on it (the tin atom is a substituent of a
     # phosphonate, a ring member, one of several skeletal atoms) is no radical of the
     # mononuclear hydride: the route declines and the other producers name it.
@@ -3969,7 +3969,7 @@ def route_charged(mol, style: str = 'pin') -> str:
             return ''
 
     # --- Step 5b (B1): ATOM-COVERAGE GUARD for the aminium re-entry.
-    # ``_reenter`` runs with the OPSIN validity gate DISABLED , which also
+    # ``_reenter`` runs with the OPSIN validity gate DISABLED, which also
     # lets an atom-DROPPING retained / natural-product name through unchecked
     # (benzatropine free base -> ``tropane``, dropping the C3 diphenylmethoxy;
     # idx10 -> ``1,2-bis(benzoyloxy)benzene``, dropping the whole amine side chain).
@@ -3986,7 +3986,7 @@ def route_charged(mol, style: str = 'pin') -> str:
     # --- Step 6: re-apply the class-correct ionic / radical suffix.
     if radical_suffix is not None:
         _radical_center_idx = radical_sites[0]['atom_idx']
-        #: an acyl radical (a radical centre with a double bond to a
+        # an acyl radical (a radical centre with a double bond to a
         # chalcogen or N, e.g. (CH3)2P(=O). 'dimethylphosphinoyl (PIN)',
         # the Blue Book) is named from its acid, not by a suffix on the
         # neutral name ('dimethyl-lambda5-phosphanonyl'). Strict round trip inside.
@@ -3994,7 +3994,7 @@ def route_charged(mol, style: str = 'pin') -> str:
         _acyl_name = _name_acyl_radical_from_acid(mol, _radical_center_idx)
         if _acyl_name:
             return _acyl_name
-        #: a monovalent carbon radical is named like its substituent
+        # a monovalent carbon radical is named like its substituent
         # group ('cyanomethyl', not 'cyanomethanyl'); strict round trip inside.
         if radical_suffix == 'yl':
             _c_name = _name_carbon_radical(mol, _radical_center_idx)
@@ -4016,8 +4016,8 @@ def route_charged(mol, style: str = 'pin') -> str:
             if simple and _full_inchikey_rt_ok(mol, simple):
                 return simple
         # NON-terminal / branched / unsaturated radical: the centre needs a
-        # first-class locant / (c) lowest-locant for the free
-        # valence, competing with unsaturation/substituents per / —
+        # first-class locant (/ lowest-locant for the free
+        # valence, competing with unsaturation/substituents per /) —
         # exactly like the.2 carbanion -ide centre (the Blue Book
         # 'ethan-2-id-1-yl (PIN)'). Route through the 184-01 primitive so
         # CC[CH]CC -> 'pentan-3-yl', not the locant-less 'pentyl'.
@@ -4040,7 +4040,7 @@ def route_charged(mol, style: str = 'pin') -> str:
     # (CARBOXYLATE anions are deferred to the proven path earlier; they never
     # reach this point — see the carboxylate guard in Step 3.)
 
-    # AMINIUM (protonated amine, reuses the PROVEN name_aminium_cation
+    # AMINIUM (protonated amine) reuses the PROVEN name_aminium_cation
     # transform on the re-entered amine name (amine->aminium, ammonia->ammonium).
     # This is the existing _name_aminium_systematic primary path, generalized into
     # the funnel — so deleting the stub's carbon-counting FALLBACK (Task 2) keeps
@@ -4059,7 +4059,7 @@ def route_charged(mol, style: str = 'pin') -> str:
                 if ring_cat:
                     return ring_cat
         # (a phase): a senior-group protonated amine becomes an 'azaniumyl'
-        # substituent prefix /, not 'ium' appended to the parent;
+        # substituent prefix (/), not 'ium' appended to the parent;
         # a principal amine keeps the proven '-aminium' suffix.
         naive = (_aminium_or_azaniumyl(neutral_name, sites, mol) if neutral_name else '') or ''
         # B2 (aminium-suffix correctness): the naive transform blindly appends
@@ -4078,7 +4078,7 @@ def route_charged(mol, style: str = 'pin') -> str:
         # wp7: also re-derive when the naive name is the 'amino' ->
         # 'azaniumyl' swap (a senior neutral group kept the suffix). That swap is a
         # valid name but never the PIN: the cation is senior to every neutral class
-        #, '6 Cations', the Blue Book), so the PIN is
+        # ('6 Cations', the Blue Book), so the PIN is
         # aminium-principal ('1,3-dihydroxy-2-(hydroxymethyl)propan-2-aminium',
         # '2-carboxyethan-1-aminium'). The retained neutral 'trometamol' used to
         # reach this re-derivation by failing as 'trometamolium'; with the trivial
@@ -4121,7 +4121,7 @@ def route_charged(mol, style: str = 'pin') -> str:
         cation_class=cation_class,
     )))  # (the Blue Book): '4-chlorophenoxide'
     if ionized:
-        #: an -iminide name inherits the neutral imine's locants
+        # an -iminide name inherits the neutral imine's locants
         # (butan-1-iminide, P,P,P-trimethyl-...); the =N- anion removes the N-H, so
         # licences the omission the neutral could not claim. RT-audited.
         if anion_is_iminide:
@@ -4148,7 +4148,7 @@ def route_charged(mol, style: str = 'pin') -> str:
                 and not _full_inchikey_rt_ok(mol, ionized)):
             # the suffix seam charged the nitrogen of the parent's own amine suffix; when the anion is
             # another nitrogen of the molecule that name is a different molecule, and the anion is named
-            # on its own parent or as the azanide of its substituent group,
+            # on its own parent or as the azanide of its substituent group
             ionized = _aminide_alternative(mol, sites, style, demote=True) or ionized
         return ionized
 
@@ -4164,8 +4164,8 @@ def route_charged(mol, style: str = 'pin') -> str:
             return alt
 
     # (a phase): the first re-entry let a SENIOR neutral acid (carboxylic,
-    # take the principal slot, so the anion's S/P-oxoacid suffix never appeared
-    # and the ionize match failed. Per / the CHARGED group IS the principal
+    #) take the principal slot, so the anion's S/P-oxoacid suffix never appeared
+    # and the ionize match failed. Per /the CHARGED group IS the principal
     # characteristic group of an anion -> re-enter with the anion's acid FG forced as
     # principal (carboxylic acid demoted to a 'carboxy' prefix) and ionize that:
     # O=C(O)CCS(=O)(=O)[O-] -> '2-carboxyethanesulfonic acid' -> '2-carboxyethanesulfonate'.
@@ -4186,9 +4186,9 @@ def route_charged(mol, style: str = 'pin') -> str:
 def _aminide_alternative(mol, sites, style: str, demote: bool = False) -> str:
     """The name of a single amine anion the suffix seam did not give (or gave for another nitrogen)::
 
-    * the aminide of a secondary amine anion on a ring (``ring_aminide``,;
-    * the disubstituted azanide ``(A)(B)azanide``, ``emit_secondary_amine_azanide``);
-    *: the PRIMARY aromatic/ring amine anion whose neutral is the RETAINED `aniline` (no
+    * the aminide of a secondary amine anion on a ring (``ring_aminide``);
+    * the disubstituted azanide ``(A)(B)azanide`` (``emit_secondary_amine_azanide``);
+    * the PRIMARY aromatic/ring amine anion whose neutral is the RETAINED `aniline` (no
       `-amine` suffix token to convert) on the systematic amine parent (`benzenamine` -> `benzenaminide`),
       or the azanide of its substituent group (``emit_primary_amine_anide``).
 
@@ -4217,8 +4217,8 @@ def emit_hetero_group_azanide(mol, anion_idx: int) -> str:
     """The azanide of a group on a heteroatom: a primary amine anion R-[NH-] whose R is no carbon group
     ('(methanesulfonyl)azanide', '(methylsulfanyl)azanide', '(dimethylphosphanyl)azanide').
 
-     "Anionic centers on other characteristic groups" (the Blue Book): "named on the basis of the
-    corresponding anionic parent hydrides" (:41079, 'acetylazanide (PIN)'). 'Amine' is the suffix of a carbon parent
+    "Anionic centers on other characteristic groups" (the Blue Book): "named on the basis of the
+    corresponding anionic parent hydrides" ('acetylazanide (PIN)'). 'Amine' is the suffix of a carbon parent
     and an NH- on a sulfur, a phosphorus or an oxygen has none, so the anion is the azanide of the group, which
     ``_azanide_of_substituent`` names and reads back to the full InChIKey ('' on any decline, and when R is a carbon
     group or a nitrogen: the hydrazine anion is ``emit_hydrazinide``'s). The Blue Book gives no example of such an anion
@@ -4234,7 +4234,7 @@ def emit_hetero_group_azanide(mol, anion_idx: int) -> str:
 
 
 def _is_simple_terminal_radical(mol, center_idx: int) -> bool:
-    """ /: TRUE iff the radical is a SIMPLE substituent-group shape
+    """/ TRUE iff the radical is a SIMPLE substituent-group shape
     whose PIN is the contracted, locant-less ``-yl``/``-ylidene``/``-ylidyne`` form
     (``methyl``/``ethyl``/``propyl``/``methylidene``), so it must keep the proven
     ``_apply_radical_suffix`` textual contraction rather than the locant primitive.
@@ -4256,9 +4256,9 @@ def _is_simple_terminal_radical(mol, center_idx: int) -> bool:
     if center.GetSymbol() != 'C':
         return False
     # Whole-molecule must be an unbranched acyclic SATURATED all-carbon chain:
-    # - no rings, no heteroatoms, no multiple bonds;
-    # - every carbon has at most 2 carbon neighbours (a straight chain);
-    # - the radical centre is a terminus (<= 1 carbon neighbour) or a lone C.
+    #   - no rings, no heteroatoms, no multiple bonds;
+    #   - every carbon has at most 2 carbon neighbours (a straight chain);
+    #   - the radical centre is a terminus (<= 1 carbon neighbour) or a lone C.
     if mol.GetRingInfo().NumRings() > 0:
         return False
     for atom in mol.GetAtoms():
@@ -4276,11 +4276,11 @@ def _is_simple_terminal_radical(mol, center_idx: int) -> bool:
 def _textual_radical_name(neutral_name: str, radical_suffix: str) -> str:
     """The radical suffix glued to a neutral name that cites no locant, '' for a name that does.
 
-     Monovalent radicals, (the Blue Book) licenses the contracted form
-    for "a terminal atom of an unbranched acyclic hydrocarbon, or... any position of a
-    monocyclic saturated hydrocarbon ring" and a mononuclear Group 14 hydride;
-    (:40426) adds the suffix to the name of the parent hydride for any other position, and
-     General methodology for naming substituent groups (:15814) cites the position of the
+    Monovalent radicals, (the Blue Book) licenses the contracted form
+    for "a terminal atom of an unbranched acyclic hydrocarbon, or ... any position of a
+    monocyclic saturated hydrocarbon ring" and a mononuclear Group 14 hydride
+    adds the suffix to the name of the parent hydride for any other position, and
+    General methodology for naming substituent groups cites the position of the
     free valence ("the locant '1' must be cited"). A neutral name that cites locants numbers the
     neutral molecule and does not number the free valence, so its ending cannot carry it: the
     route names nothing and the other producers name the radical."""
@@ -4293,7 +4293,7 @@ def _apply_radical_suffix(neutral_name: str, radical_suffix: str) -> str:
     """Apply the radical suffix to a re-entered neutral parent name.
 
     Replaces the deleted radicals.py carbon-counting. Structured, general:
-      - alkane 'ane' -> 'yl'/'ylidene'/'ylidyne' (methane->methyl;.
+      - alkane 'ane' -> 'yl'/'ylidene'/'ylidyne' (methane->methyl).
       - otherwise elide a single trailing 'e' before the consonant-initial
         suffix (no double 'e'); append directly if there is none.
     Returns '' if the parent name is empty (caller falls through).
@@ -4303,13 +4303,13 @@ def _apply_radical_suffix(neutral_name: str, radical_suffix: str) -> str:
     name = neutral_name
     # (the Blue Book): other parent hydrides take 'yl' "eliding
     # the final letter 'e'", so 'methylborane' -> 'methylboranylidene'
-    # ('boranylidene (preselected prefix) (not borylidene)',:15884). Only the
+    # ('boranylidene (preselected prefix) (not borylidene)'). Only the
     # Group-14 hydrides and alkanes drop the whole 'ane' (silyl, methyl).
     from .radicals import _ELIDE_E_HYDRIDE_RADICAL
     if any(name.endswith(h) for h in _ELIDE_E_HYDRIDE_RADICAL.values()):
         return name[:-1] + radical_suffix
     if name.endswith('ane'):
-        return name[:-3] + radical_suffix       #: methane->methyl
+        return name[:-3] + radical_suffix       # methane->methyl
     if name.endswith('e'):
         return name[:-1] + radical_suffix       # elide trailing e (benzene->benzyl-shape)
     return name + radical_suffix

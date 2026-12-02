@@ -86,7 +86,7 @@ NORBORNENE = "C1=CC2CCC1C2"       # bicyclo[2.2.1]hept-2-ene (unsaturated)
 # has to hold here too -- the field contract was previously stated twice and
 # drifted twice (see ``RingAnalysis``).
 OXA_SPIRO = "C1CCC2(C1)OCCCC2"    # 6-oxaspiro[4.5]decane
-DIOXA_SPIRO = "O1CCC2(C1)COCC2"   # 2,7-dioxaspiro[4.4]nonane (one morpheme x2)
+DIOXA_SPIRO = "O1CCC2(C1)COCC2"   # 2,7-dioxaspiro[4.4]nonane  (one morpheme x2)
 OXA_THIA_SPIRO = "O1CCC2(C1)CSCC2"  # 2-oxa-7-thiaspiro[4.4]nonane (two morphemes)
 SPIRO_CARBO = "C1CCC2(C1)CCCCC2"  # spiro[4.5]decane (carbocyclic control)
 # SUBSTITUTED hetero spiros. These are not decoration: the spiro analyzer works
@@ -475,7 +475,7 @@ def test_contrast_oxa_replacement_binding_omission_IS_visible_to_p5():
 #
 # ``RingAnalysis`` makes the field list impossible to diverge (both forms
 # inherit it and add nothing), but declaring a field is not populating one --
-# a third analysis form could inherit ``hetero_per_atom`` and still report .
+# a third analysis form could inherit ``hetero_per_atom`` and still report ().
 # These two tests are the other half of the guarantee and are what fails if
 # either happens again.
 # ==========================================================================
@@ -529,7 +529,7 @@ def test_every_ring_analysis_form_decomposes_its_replacement_prefix(
 
 # ==========================================================================
 # Defence-in-depth: ``_ring_parent_bindings`` reads ``hetero_per_atom`` via
-# ``getattr(cage, 'hetero_per_atom', )`` rather than a hard attribute
+# ``getattr(cage, 'hetero_per_atom', ())`` rather than a hard attribute
 # access. The review verdict: sufficient for present scope (``RingAnalysis``
 # makes the field un-omittable by either real form, and the failure mode
 # degrades to the pre-af0d7262 audit finding, never a wrong name), but a
@@ -543,7 +543,7 @@ def test_ring_parent_bindings_warns_when_hetero_prefix_outruns_hetero_per_atom(
     Neither ``UniversalCage`` nor ``SpiroSystem`` can produce this state (see
     ``test_every_ring_analysis_form_decomposes_its_replacement_prefix``
     above), so it is manufactured with ``dataclasses.replace`` on a REAL
-    ``SpiroSystem`` -- same type, ``hetero_per_atom`` forced back to ````
+    ``SpiroSystem`` -- same type, ``hetero_per_atom`` forced back to ``()``
     -- which is exactly "inherits the field, never fills it". ``name`` and
     ``parent_block`` are captured from the actual production call via a trace
     rather than reconstructed by hand, so this exercises the real argument

@@ -3,12 +3,12 @@
 The fused ring producer recognised four ring suffixes (-carboxylic acid, -carboxamide, -carbonitrile, -carbaldehyde);
 a sulfonic or sulfinic acid, a sulfonamide or a sulfonyl halide on a fused ring had no suffix, so these rings had no
 name at the PIN tier ('1,3-benzothiazole-2-sulfonamide'). Suffixes: 'Substitutive nomenclature, suffix
-mode, for sulfonic, sulfinic, etc., acids' (the Blue Book), sulfonamides (:32744), acyl
-halides from suffix acids (:31412). Order, (:18162): 7a acids "carboxylic..., sulfonic, sulfinic",
-10 acid halides "in the order of the corresponding acid... then... (-F > -Cl > -Br > -I)", 11 amides "in the
+mode, for sulfonic, sulfinic, etc., acids' (the Blue Book), sulfonamides, acyl
+halides from suffix acids. Order,: 7a acids "carboxylic ..., sulfonic, sulfinic",
+10 acid halides "in the order of the corresponding acid ... then ... (-F > -Cl > -Br > -I)", 11 amides "in the
 order of the corresponding acids", 14 nitriles, 15 aldehydes. Prefix forms when a senior group takes the suffix:
-'sulfo*', 'sulfino*', 'sulfamoyl*' (Appendix 2,:56837,:56832,:55489), 'chlorosulfonyl (preselected prefix)'
-,:36472).
+'sulfo*', 'sulfino*', 'sulfamoyl*' (Appendix 2), 'chlorosulfonyl (preselected prefix)'
+.
 """
 from typing import Any, Dict, Optional, Set
 
@@ -85,8 +85,8 @@ def fused_sulfur_suffix(mol, start_idx: int, excluded: Set[int]) -> Optional[Dic
 def amide_rival(mol, own: Set[int]) -> bool:
     """True when an acyclic -C(=O)-N or -C(=S)-N group (a carboxamide, a hydroxamic acid, an N-acyl group, a urea)
     lies outside the atoms ``own`` of the group claimed as suffix. Amides rank "in the order of the corresponding
-    acids", the Blue Book; carboxylic before sulfonic,:18172), and N-hydroxy amides are amides
-    (:17568), but the perception ranks a sulfonamide above a hydroxamic acid; a ring C(=O)-N is a lactam, a
+    acids" (the Blue Book; carboxylic before sulfonic), and N-hydroxy amides are amides
+    , but the perception ranks a sulfonamide above a hydroxamic acid; a ring C(=O)-N is a lactam, a
     pseudoketone (class 16), and does not count."""
     from rdkit import Chem
     for match in mol.GetSubstructMatches(Chem.MolFromSmarts("[CX3;!R](=[O,S])[NX3]")):
@@ -114,7 +114,7 @@ def _n_substituted_sulfonamide(mol, sulfur, nitrogen, excluded: Set[int]) -> Opt
     if nitrogen.IsInRing() or nitrogen.GetFormalCharge() or any(b.GetBondTypeAsDouble() != 1 for b in nitrogen.GetBonds()):
         return None
     if any(nb.GetIdx() != s_idx and nb.GetSymbol() in ("N", "O") for nb in nitrogen.GetNeighbors()):
-        return None                                  # N-N: a sulfonohydrazide,:33932); N-O: not this class
+        return None                                  # N-N: a sulfonohydrazide; N-O: not this class
     if len(mol.GetSubstructMatches(Chem.MolFromSmarts("[SX4](=O)(=O)[NX3]"))) != 1 or _oxo_or_amino_on(mol, excluded):
         return None
     if not holds_principal_group(mol, s_idx):

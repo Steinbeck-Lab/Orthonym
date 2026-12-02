@@ -1,9 +1,9 @@
 """The anion R-N=[N-] of a diazene: '2-phenyldiazen-1-ide'.
 
- "Anions derived from parent hydrides and their derivatives" (the Blue Book): the suffix 'ide' on
-the name of the parent hydride describes the anion formed by the loss of a hydron, here 'diazene', HN=NH
-"Diazene and related compounds",:38714), so HN=N- is 'diazen-1-ide' and the group R on its other nitrogen a prefix
-at locant 2. The locant of the anionic centre is cited and so is the locant of the group,:2869): the two
+"Anions derived from parent hydrides and their derivatives" (the Blue Book): the suffix 'ide' on
+the name of the parent hydride describes the anion formed by the loss of a hydron, here 'diazene', HN=NH (
+"Diazene and related compounds"), so HN=N- is 'diazen-1-ide' and the group R on its other nitrogen a prefix
+at locant 2. The locant of the anionic centre is cited and so is the locant of the group: the two
 nitrogen atoms of the anion are no longer equivalent. The group is the one the substitutive path names ('phenyl',
 '(2-aminoethyl)'), as for the ligands of a -uide centre (``centre_ligands``). The Blue Book gives no example of the
 anion of a substituted diazene, so the name is recorded as not the PIN. It is read back to the full InChIKey by the

@@ -1,11 +1,11 @@
 """Salts of the anions of the noncarbon oxoacids of / and of phosphinic, phosphorous and arsorous acid,
 and of the oxoanions of Mn, Cr and Re (program 22, 2026-11-10).
 
- 'CLASS 7e. OTHER MONOBASIC 'OXO' ACIDS USED AS FUNCTIONAL PARENTS': "All these names are preselected names"
-(the Blue Book), 'hypochlorous acid ClOH', 'bromous acid Br(O)OH' (:18460);: 'boric acid B(OH)3',
-'disulfurous acid (HO)S(O)-O-S(O)(OH)', 'dithionous acid (hypodisulfurous acid) (HO)(O)S-S(O)(OH)' (:18427-18439).
-The anion of an '-ous acid' ends in '-ite', of an '-ic acid' in '-ate' Anions derived from acids,
-:40953). A name without carbon is a preselected name at most, never a PIN (the contributor guide, scope); a metal-centred anion
+'CLASS 7e. OTHER MONOBASIC 'OXO' ACIDS USED AS FUNCTIONAL PARENTS': "All these names are preselected names"
+(the Blue Book), 'hypochlorous acid ClOH', 'bromous acid Br(O)OH'; 'boric acid B(OH)3',
+'disulfurous acid (HO)S(O)-O-S(O)(OH)', 'dithionous acid (hypodisulfurous acid) (HO)(O)S-S(O)(OH)'.
+The anion of an '-ous acid' ends in '-ite', of an '-ic acid' in '-ate' (Anions derived from acids,
+). A name without carbon is a preselected name at most, never a PIN (the contributor guide, scope); a metal-centred anion
 gives no PIN either.
 """
 import pytest

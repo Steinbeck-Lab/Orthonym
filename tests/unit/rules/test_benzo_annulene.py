@@ -1,9 +1,9 @@
-"""Aromatic [n]annulene benzo/dibenzo-fused parents, fusion nomenclature).
+"""Aromatic [n]annulene benzo/dibenzo-fused parents (fusion nomenclature).
 
 New FUSED_HETEROCYCLE_DATA entries for the mancude 7-/8-membered ortho-fused
 carbocyclic parents that were fail-closed ('unknown organic compound') at HEAD:
 
-  * benzo[8]annulene (6-8 fused, C12H10, no indicated H)
+  * benzo[8]annulene        (6-8 fused, C12H10, no indicated H)
   * 1H/5H/7H-benzo[7]annulene (6-7 fused, C11H10, one indicated H each)
   * 5H-dibenzo[a,d][7]annulene (6-7-6 fused, C15H12, indicated H at 5)
 

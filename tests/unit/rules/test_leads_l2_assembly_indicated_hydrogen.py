@@ -1,22 +1,22 @@
 """Leads L2 (B), item N9a: the indicated hydrogen of a ring assembly is cited in front of the assembly.
 
-``****`` (the Blue Book): "Indicated hydrogen of components in two-component ring
-assemblies is named and numbered according to, ignoring the indicated hydrogen atoms of the
+```` (the Blue Book): "Indicated hydrogen of components in two-component ring
+assemblies is named and numbered according to ignoring the indicated hydrogen atoms of the
 component rings or ring systems. The maximum number of noncumulative double bonds is then added taking
 into account the junction positions. Any remaining saturated ring positions are designated as
 indicated hydrogen, placed together with the appropriate locant(s) at the front of the name of the
-assembly.";:15595 "The citation of indicated hydrogen, if needed, at the front of the name of the ring
+assembly."; "The citation of indicated hydrogen, if needed, at the front of the name of the ring
 assembly is a change from its position in previous editions (refs. 1 and 2) where it was kept with the
-name of the individual ring, for example, 2,2'-bi-2H-pyran.";:15599 "6H,6'H-2,2'-bipyran (PIN) (not
-2,2'-bi-6H-pyran)";:15603 "1,1'-bipyrrole (PIN) (no indicated hydrogen needed) (not
+name of the individual ring, for example, 2,2'-bi-2H-pyran."; "6H,6'H-2,2'-bipyran (PIN) (not
+2,2'-bi-6H-pyran)"; "1,1'-bipyrrole (PIN) (no indicated hydrogen needed) (not
 1,1'-bi-1H-pyrrole)". A component name that starts with a locant follows the multiplier after a hyphen:
- (a),:6938 "to separate locants from words or word fragments", printed in the example of
- (:20912) "2,2'-bi-3,1,5-benzoxadiarsepine (PIN)".
+"to separate locants from words or word fragments", printed in the example of
+"2,2'-bi-3,1,5-benzoxadiarsepine (PIN)".
 
 The producer kept the component's own descriptor inside the parentheses ('2,4'-bi(4H-1,4-oxazine)') and,
 for a prefix, copied the first ring's descriptor onto every ring, even onto a junction atom
 ('[1H,1'H-1,1'-bipyrrol]-3-yl', which OPSIN rejects). OPSIN 2.9.0 reads the old and the new spellings of
-an assembly to the same structure, so only the spelling check ```` tells them apart.
+an assembly to the same structure, so only the spelling check tells them apart.
 """
 import pytest
 from rdkit import Chem, RDLogger
@@ -47,13 +47,13 @@ PARENT_IDS = ["oxazine-NH-and-N-junction", "oxaphosphinine-P-junction", "oxazine
 PREFIXES = [
     ("OCCc1ccn(c1)-n1cccc1", "2-([1,1'-bipyrrol]-3-yl)ethan-1-ol"),
     ("OCCC1=COC=CN1N1C=COC=C1", "2-([4,4'-bi-1,4-oxazin]-3-yl)ethan-1-ol"),
-    # the free valence takes the lowest locant,:16109 "Low locants are assigned to ring
+    # the free valence takes the lowest locant ("Low locants are assigned to ring
     # junctions, then to free valences"): the junction N is locant 4 in both walking directions, so
     # the carbon next to the ring oxygen is 2, never 6
     ("OCCC1=CN(C=CO1)N1C=COC=C1", "2-([4,4'-bi-1,4-oxazin]-2-yl)ethan-1-ol"),
 ]
 
-#: the previous editions' spellings (:15595,:15599 'not 2,2'-bi-6H-pyran')
+#: the previous editions' spellings ('not 2,2'-bi-6H-pyran')
 OLD_SPELLINGS = [
     "2,4'-bi(4H-1,4-oxazine)",
     "4,4'-bi(4H-1,4-oxaphosphinine)",
@@ -80,10 +80,10 @@ def test_the_previous_editions_spelling_fails(smiles, old, pin):
 
 
 @pytest.mark.parametrize("name", [
-    "6H,6'H-2,2'-bipyran",                  #:15599 (PIN)
-    "1,1'-bipyrrole",                        #:15603 (PIN)
-    "1H,1'H-1,1'-biindene",                  # the book's biindene PIN,:15605
-    "2,2'-bi-3,1,5-benzoxadiarsepine",       #:20912 (PIN)
+    "6H,6'H-2,2'-bipyran",                  # (PIN)
+    "1,1'-bipyrrole",                        # (PIN)
+    "1H,1'H-1,1'-biindene",                  # the book's biindene PIN
+    "2,2'-bi-3,1,5-benzoxadiarsepine",       # (PIN)
     "1,1'-bi(cyclohexane)",
     "[1,1'-biphenyl]-4-yl",
     "2,2'-bipyridine",

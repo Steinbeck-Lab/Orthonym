@@ -1,4 +1,4 @@
-"""Unit tests for AROMATIC bond detection in _find_scaffold_unsaturation.
+"""Unit tests for AROMATIC bond detection in _find_scaffold_unsaturation().
 
 a phase Task 2 / a phase Plan 02: The function detects DOUBLE, TRIPLE,
 and AROMATIC bond types. AROMATIC C-C bonds are treated as ene positions

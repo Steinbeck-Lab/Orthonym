@@ -225,7 +225,7 @@ def _build_acyl_names(all_amino_acids: Dict[str, str],
 # than left as a second reading of the same rule.
 #
 # TWO CORRECTIONS to this comment, -REGRESSION I12: (1) it said "PIN", but
-# `### ** INTRODUCTION**` (the Blue Book) states at:50943 that
+# `### INTRODUCTION**` (the Blue Book) states at that
 # "*Preferred IUPAC names (PINs) are not identified for the compounds in this
 # Chapter*" — these are prescribed retained names, not PINs; (2) the L was written
 # as implicit, which is the PEPTIDE rule applied out of scope.
@@ -235,14 +235,14 @@ _ALLO_AA_BASE: Dict[str, tuple] = {
 }
 _ALLO_AA_FORMS_CACHE: Optional[Dict[str, Dict[str, str]]] = None
 
-# -CLEANUP Item 1 +: the Table 10.5 "less common"
+# -CLEANUP Item 1 (+): the Table 10.5 "less common"
 # amino acids carry the SAME alpha-carbon D/L descriptor as the Table 10.4 ones.
-# `## **** The stereodescriptors 'D' and 'L'` (the Blue Book)
+# `## The stereodescriptors 'D' and 'L'` (the Blue Book)
 # scopes itself to "*the alpha-amino carboxylic acids*" -- NOT to Table 10.4 --
-# and at:54301 names cystine EXPLICITLY: "*The 'L' configuration corresponds to
+# and at names cystine EXPLICITLY: "*The 'L' configuration corresponds to
 # the 'S' configuration of the CIP system, except that cysteine has the 'R'
-# configuration (and also cystine, see *". Cystine is a Table 10.5
-# entry (` Retained names of 'less common' amino acids`,:54233/:54238,
+# configuration (and also cystine, see)*". Cystine is a Table 10.5
+# entry (`Retained names of 'less common' amino acids`,
 # systematic equivalent `3,3'-disulfanediyldialanine`). That is the SAME sentence
 # I12 quoted to license `cysteine -> L-cysteine`, so leaving cystine bare was an
 # inconsistency in the I12 class fix, not a separate policy.
@@ -253,10 +253,10 @@ _ALLO_AA_FORMS_CACHE: Optional[Dict[str, Dict[str, str]]] = None
 # side while the L side shipped bare.
 #
 # The MESO diastereomer (2R,2'S) is deliberately ABSENT from the map. It is a
-# single compound, not the equimolar D/L MIXTURE that (:54305)
+# single compound, not the equimolar D/L MIXTURE that
 # reserves 'DL' for ("*A mixture of equimolar amounts of 'D' and 'L' compounds is
 # termed a 'racemate' and is designated by the stereodescriptor 'DL'*"), so it has
-# no retained form here: `.get` returns None -> defer to the systematic namer
+# no retained form here: `.get()` returns None -> defer to the systematic namer
 # (fail closed), preserving the behaviour claimed at the NON_STANDARD entry above.
 _DIMERIC_AA_BASE: Dict[str, str] = {
     # retained name -> the L form; the D form is derived as its exact enantiomer,
@@ -280,12 +280,12 @@ _DIMERIC_AA_FORMS_CACHE: Optional[Dict[str, Dict[str, str]]] = None
 # which the validity gate would then suppress to `unknown organic compound`,
 # trading a spelling nit for a coverage loss (a project rule).
 #
-# cystine: Table 10.5 (:54238); named EXPLICITLY by at:54301.
-# Descriptor via `_dimeric_aa_forms` (two alpha-carbons).
-# dopa: Table 10.5 (:54241, systematic `3-hydroxytyrosine`). One
-# alpha-carbon, standard L=S rule, so `_get_stereo_prefix` judges it.
-# OPSIN-verified both ways: `L-dopa`/`D-dopa` parse back to the exact
-# (S)/(R) input structures.
+# cystine: Table 10.5; named EXPLICITLY by at.
+#             Descriptor via `_dimeric_aa_forms` (two alpha-carbons).
+# dopa: Table 10.5 (systematic `3-hydroxytyrosine`). One
+#             alpha-carbon, standard L=S rule, so `_get_stereo_prefix` judges it.
+#             OPSIN-verified both ways: `L-dopa`/`D-dopa` parse back to the exact
+#             (S)/(R) input structures.
 _DL_CAPABLE_NONSTANDARD = frozenset({"cystine", "dopa"})
 
 
@@ -295,26 +295,26 @@ def _allo_aa_forms() -> Dict[str, Dict[str, str]]:
     'L-allo', 'D-allo' (the last two carry NO trailing hyphen: the Blue Book fuses
     'allo' into the retained name, giving `L-allothreonine`).
 
-    THE 'allo' IS NOT HYPHENATED for an amino acid. `## **** Use of the
+    THE 'allo' IS NOT HYPHENATED for an amino acid. `## Use of the
     prefix 'allo'` (the Blue Book) writes `L-allothreonine`,
-    `L-alloisoleucine` (:54326-54330), and `allothreonine`/`alloisoleucine` at
-    :54226-54228 and inside a peptide at:54721 (`L-allothreonyl`) — 5 unhyphenated
+    `L-alloisoleucine`, and `allothreonine`/`alloisoleucine` at
+    and inside a peptide at (`L-allothreonyl`) — 5 unhyphenated
     occurrences and ZERO hyphenated ones (searched both the literal `allo-threonine`
     and the OCR form `alloGthreonine`, with a positive control proving the `G`=hyphen
     pattern finds matches in this file). The hyphenated, ITALIC `*allo*-` does occur
-    — but only as a CARBOHYDRATE/cyclitol configurational prefix (:53011,:53021,
-    :54890, e.g. `D-*allo*-non-3-ulose`, `*allo*-inositol`). -REGRESSION
+    — but only as a CARBOHYDRATE/cyclitol configurational prefix (
+    , e.g. `D-*allo*-non-3-ulose`, `*allo*-inositol`). -REGRESSION
     applied the sugar convention to amino acids; corrected here. This OVERTURNS the
-     W8 P3 spelling (recorded in baseline_targets `rebaselined_v28_aa_stereo_gold`),
+    W8 P3 spelling (recorded in baseline_targets `rebaselined_v28_aa_stereo_gold`),
     which cited — the section that spells it fused.
 
     -REGRESSION I12: the L forms used to map to ``''`` and ``'allo-'``, i.e.
     the L was DROPPED. The suppression cited ``, and that section
-    refutes it — `## **** Use of the prefix 'allo'`
-    (the Blue Book) writes all four out at:54324-54330 WITH the descriptor
+    refutes it — `## Use of the prefix 'allo'`
+    (the Blue Book) writes all four out at WITH the descriptor
     (`L-isoleucine`, `L-alloisoleucine`, `L-threonine`, `L-allothreonine`), each
     alongside a fully-configured systematic alternative. The omission licence is
-    `### **** Indication of configuration in peptides` (:54715) and is
+    `### Indication of configuration in peptides` and is
     scoped to peptides."""
     global _ALLO_AA_FORMS_CACHE
     if _ALLO_AA_FORMS_CACHE is None:
@@ -339,7 +339,7 @@ def _dimeric_aa_forms() -> Dict[str, Dict[str, str]]:
     Built lazily (RDKit at call time, not import time), mirroring
     ``_allo_aa_forms``. Values are ``'L-'`` / ``'D-'``; every other stereoisomer
     (for cystine, the meso form) is ABSENT by construction, so the caller's
-    ``.get`` yields None = "defer to the systematic namer". See the
+    ``.get()`` yields None = "defer to the systematic namer". See the
     ``_DIMERIC_AA_BASE`` comment for the Blue Book derivation."""
     global _DIMERIC_AA_FORMS_CACHE
     if _DIMERIC_AA_FORMS_CACHE is None:
@@ -386,24 +386,24 @@ def _aa_config_descriptor(mol, name: str) -> Optional[str]:
     to the L structure, so the round-trip compares EQUAL, and the gold rows pinned
     the bare names. Only Orthonym's own stereo backstop objected.
 
-    The suppression was `### **** Indication of configuration in peptides`
-    (the Blue Book) applied outside its scope; verbatim at:54717: "*The
+    The suppression was `### Indication of configuration in peptides`
+    (the Blue Book) applied outside its scope; verbatim at: "*The
     stereodescriptor 'L' is not indicated in the names nor in the symbolic
-    representation of peptides composed of amino acids listed in Table 10.4.*" A
+    representation of peptides composed of amino acids listed in Table 10.4.*"  A
     free amino acid is not a peptide — which `rules/peptides.py` already stated in
     its own docstring ("*the L-omission is a display rule applied here, so a
     standalone amino acid still shows L*"). This module violated that
     invariant; `rules/esters.py` never did, which is why `methyl L-alaninate`
-    (BB:54601) was always right.
+    (the Blue Book) was always right.
 
-    NOT a PIN claim: `### ** INTRODUCTION**` (:50939) at:50943 — "*Preferred
+    NOT a PIN claim: `### INTRODUCTION**` at — "*Preferred
     IUPAC names (PINs) are not identified for the compounds in this Chapter.*"
     `L-alanine` is the Blue Book's prescribed retained name, not a PIN.
     """
     from rdkit import Chem
     # Symmetric-dimer AAs (cystine): BOTH stereocentres are alpha-carbons, so the
     # single-alpha-carbon `_get_stereo_prefix` below cannot judge them. Explicit
-    # stereoisomer map; meso is absent -> None -> defer /,
+    # stereoisomer map; meso is absent -> None -> defer (/
     # see `_DIMERIC_AA_BASE`).
     dimeric_forms = _dimeric_aa_forms().get(name)
     if dimeric_forms is not None:
@@ -412,8 +412,8 @@ def _aa_config_descriptor(mol, name: str) -> Optional[str]:
     if allo_forms is not None:
         # Multi-stereocentre threonine/isoleucine: all four stereoisomers have a
         # retained name (L-, D-, L-allo- = C-3 epimer, D-allo-), per
-        # `## **** Use of the prefix 'allo'` (:54320), examples at
-        #:54324-54330. A SMILES matching none of the four (should not happen for
+        # `## Use of the prefix 'allo'`, examples at
+        #. A SMILES matching none of the four (should not happen for
         # these 2-stereocentre AAs) -> None (defer to systematic).
         input_canon = Chem.MolToSmiles(mol, canonical=True)  # isomeric (default)
         return allo_forms.get(input_canon)
@@ -426,7 +426,7 @@ def _aa_config_descriptor(mol, name: str) -> Optional[str]:
     # prefix` falls back to "" both for TRUE achirality (glycine -- excluded
     # above the allo/dimeric branches) and for a genuine alpha-carbon
     # stereocentre the INPUT never defines (no wedge/parity, CHI_UNSPECIFIED).
-    # `## **** The stereodescriptors 'D' and 'L'` (the Blue Book)
+    # `## The stereodescriptors 'D' and 'L'` (the Blue Book)
     # -- "The stereodescriptor 'xi' (Greek letter xi) indicates unknown
     # configuration" -- so an unresolved centre must DEFER (None) to the
     # systematic namer, never silently emit the bare retained name (which both
@@ -447,7 +447,7 @@ def get_amino_acid_name(
         mol: optional RDKit Mol (rebuilt from ``canonical_smiles`` if None) —
             needed for the stereo-strip fallback / descriptor recovery.
         with_descriptor: when True (free-amino-acid naming path, -07), also
-            recover and emit the L/D configurational descriptor; L
+            recover and emit the L/D configurational descriptor (L
             implicit, D explicit) and DEFER (return None) for a diastereomer the
             bare retained name cannot represent. Default False preserves the
             bare-name contract used by ``name_peptide`` (which adds its own stereo).
@@ -499,12 +499,12 @@ def get_amino_acid_name(
     # -CLEANUP Item 1: this used to be a blanket `if not is_standard`. The
     # docstring's justification for that gate is real but NARROWER than the gate --
     # a non-standard `D-<name>` invented for an OPSIN-vocabulary entry (D-butyrine,
-    # D-statine,...) is not OPSIN-parseable and would be SUPPRESSED to 'unknown',
+    # D-statine, ...) is not OPSIN-parseable and would be SUPPRESSED to 'unknown',
     # i.e. a coverage loss traded for a spelling (a project rule). That argument does
     # not reach a name the Blue Book itself prescribes the descriptor for and OPSIN
     # parses: `L-cystine` -> the exact input structure (RT-verified). Using
     # `is_standard` as the proxy therefore dropped the descriptor on the one
-    # non-standard AA the BB names EXPLICITLY at:54301, while the D side kept one
+    # non-standard AA the BB names EXPLICITLY at, while the D side kept one
     # because it had been hand-written into the table VALUE -- the asymmetry.
     #
     # The registry is keyed by RETAINED NAME and is deliberately tiny: membership
@@ -584,13 +584,13 @@ def get_amino_acid_acyl_name(trivial_name: str) -> Optional[str]:
     return AMINO_ACID_ACYL_NAMES.get(trivial_name)
 
 
-# W8 P3, BB 54595-54608): the ester 'ate' stem for the
+# W8 P3 (the Blue Book): the ester 'ate' stem for the
 # single-alpha-stereocentre monocarboxylic standard amino acids + glycine.
-# "Esters of amino acids... are formed... using the 'ate' ending obtained by
+# "Esters of amino acids ... are formed ... using the 'ate' ending obtained by
 # replacing the 'ic acid' ending or the final letter 'e' of the retained name
 # (or adding the ending 'ate' to the name tryptophan)". Diacid AAs (aspartic /
 # glutamic -- need positional ester locants, e.g. `1-methyl L-aspartate`,
-# BB 54606) and 2-stereocentre AAs (threonine / isoleucine -- allo descriptor
+# the Blue Book) and 2-stereocentre AAs (threonine / isoleucine -- allo descriptor
 # entanglement) are deliberately OMITTED so the ester namer falls through to
 # the pre-existing systematic path for them (no regression).
 AMINO_ACID_ATE_STEMS: Dict[str, str] = {
@@ -603,7 +603,7 @@ AMINO_ACID_ATE_STEMS: Dict[str, str] = {
     "methionine": "methioninate",
     "phenylalanine": "phenylalaninate",
     "tyrosine": "tyrosinate",
-    "tryptophan": "tryptophanate",  # BB 54597: 'ate' ADDED to 'tryptophan'
+    "tryptophan": "tryptophanate",  # the Blue Book: 'ate' ADDED to 'tryptophan'
     "proline": "prolinate",
     "arginine": "argininate",
     "lysine": "lysinate",
@@ -655,13 +655,13 @@ logger.debug(
 # on the DEFAULT --style pin path. `sarcosine` appears nowhere in the Blue Book
 # (0 hits; grep methodology validated against `glycine` = 26 hits), and
 # "Systematic substitutive names" (the Blue Book), sentence
-#:54251, directs exactly this case elsewhere: "When not denoted by a retained
+#, directs exactly this case elsewhere: "When not denoted by a retained
 # name, amino acids receive systematic substitutive names constructed by
 # applying the principles, rules and conventions of substitutive nomenclature."
-# The Blue Book states the precedent itself at:54253 -- norvaline and
+# The Blue Book states the precedent itself at -- norvaline and
 # norleucine are likewise non-retained and "are not recommended".
 #
-# Note the framing: "INTRODUCTION" (:50939), sentence:50943, says
+# Note the framing: "INTRODUCTION", sentence, says
 # "Preferred IUPAC names (PINs) are not identified for the compounds in this
 # Chapter", so NO Chapter-10 name is Blue-Book-designated (PIN) -- not
 # `sarcosine` and not `glycine`. The tables give prescribed RETAINED
@@ -676,7 +676,7 @@ logger.debug(
 # scripts/import_opsin_xml.py hard-codes `"is_pin": False` (lines 268/742/847),
 # so all 232 entries in amino_acids_opsin.py carry False; gating on it would
 # withdraw all 88 names this module integrates, `cystine` (Blue Book Table 10.5,
-# among them. Each deny is adjudicated per row, with a citation and
+#) among them. Each deny is adjudicated per row, with a citation and
 # a verified systematic replacement -- the granularity data/__init__.py:263
 # already identifies as the correct one.
 from .pin_policy import PIN_DENY as _PIN_DENY_ALL  # noqa: E402
@@ -706,7 +706,7 @@ if GENERAL_ONLY_AMINO_ACIDS:
 # User decision A (2026-09-26) and the rule of 09a07205d: a trivial name is a PIN-tier
 # name only with Blue Book evidence. 'carnitine' has 0 Blue Book hits (control
 # 'glycine' 30) and is in neither retained table (Table 10.4 / 10.5,
-# the Blue Book-:54245); (heading:54247),:54251: "When not
+# the Blue Book); (heading),: "When not
 # denoted by a retained name, amino acids receive systematic substitutive names".
 # Unlike the pin:false rows (GENERAL_ONLY_AMINO_ACIDS), these names are KEPT: the
 # PIN tier verifies no systematic name for the L and D zwitterions (the stereo-free one
@@ -746,10 +746,10 @@ def is_retained_amino_acid_name(name: Optional[str]) -> bool:
     """True when ``name`` is a retained amino-acid name ('glycine', 'L-proline',
     'D-allothreonine'): a name of this module's tables, with the descriptor that it carries.
 
-     Derivatives formed by substitution (the Blue Book): "Retained names are used
+    Derivatives formed by substitution (the Blue Book): "Retained names are used
     to indicate carbon, nitrogen, oxygen and sulfur substitution." The locant 'N' of such a
     derivative cites the nitrogen of a retained name. Systematic substitutive names
-    (:54247): "When not denoted by a retained name, amino acids receive systematic substitutive
+    : "When not denoted by a retained name, amino acids receive systematic substitutive
     names" ('2-amino-3-methylbutanoic acid'), which cite their nitrogen as the prefix 'amino' or
     by a numerical locant ('pyrrolidine-2-carboxylic acid', N = 1), never as 'N'."""
     global _RETAINED_AMINO_ACID_NAMES

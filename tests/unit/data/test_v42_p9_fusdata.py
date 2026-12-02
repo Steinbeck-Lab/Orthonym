@@ -8,15 +8,15 @@ fusion-path indicated hydrogen). They are named by an exact canonical-SMILES ent
 ``rules/fused_rings.py:1603``, ahead of the algorithmic fusion producer). The
 ``iupac_locants`` maps are OPSIN-authoritative (built via ``opsin_atom_locant_map``).
 
-Blue Book citations (``the Blue Book Blue Book``; the ``expected`` column of
+Blue Book citations (the Blue Book; the ``expected`` column of
 ``benchmarks/bb_conformance/bb_measure_rows.baseline.jsonl`` IS the verbatim PIN):
-  * 2H-furo[2,3-d][1,3]dioxole, the Blue Book (PIN)
-  * 5H-pyrido[2,3-d][1,2]oxazine, the Blue Book (PIN)
+  * 2H-furo[2,3-d][1,3]dioxole the Blue Book (PIN)
+  * 5H-pyrido[2,3-d][1,2]oxazine the Blue Book (PIN)
   * 2H,4H-[1,3]oxathiolo[5,4-b]pyrrole the Blue Book (PIN)
-  * imidazo[1,2-b][1,2,4]triazine (c), the Blue Book (PIN)
+  * imidazo[1,2-b][1,2,4]triazine the Blue Book (PIN)
   * 3H,5H-[1,3,2]oxathiazolo[4,5-d][1,2,3]oxathiazole the Blue Book (PIN)
-  * [1,3]selenazolo[5,4-d][1,3]thiazole (f), the Blue Book (PIN)
-  * 1H-thieno[2,3-d]imidazole, the Blue Book (PIN)
+  * [1,3]selenazolo[5,4-d][1,3]thiazole the Blue Book (PIN)
+  * 1H-thieno[2,3-d]imidazole the Blue Book (PIN)
 """
 import shutil
 
@@ -113,19 +113,19 @@ def test_pin_roundtrips_to_input(smiles, expected, taut, natoms):
 
 # --------------------------------------------------------------------------- #
 # — the catalog substructure matcher must not name the WRONG #
-# indicated-hydrogen tautomer. #
-# #
-# `match_fused_heterocycle_core` accepts a hit by heavy-atom skeleton and #
-# returns the reference tautomer's baked indicated-H locant. The 3H tautomer #
+# indicated-hydrogen tautomer.                                                 #
+#                                                                              #
+# `match_fused_heterocycle_core` accepts a hit by heavy-atom skeleton and      #
+# returns the reference tautomer's baked indicated-H locant. The 3H tautomer   #
 # of thieno[2,3-d]imidazole (NH on the fusion N adjacent to S) has a DIFFERENT #
-# canonical SMILES, so the exact-match entry misses it, but the substructure #
+# canonical SMILES, so the exact-match entry misses it, but the substructure   #
 # matcher used to accept it and emit `1H-thieno[2,3-d]imidazole` — a name that #
-# states an indicated H the molecule does not have (RT-MISMATCH on canonical #
+# states an indicated H the molecule does not have (RT-MISMATCH on canonical   #
 # SMILES; a wrong PIN). (the Blue Book): "In preferred IUPAC names, all #
-# indicated hydrogen atoms must be cited when the names are constructed in #
-# accordance with the principles of fusion nomenclature." The guard verifies #
-# the input's real indicated-H locant and re-anchors the descriptor #
-# (`1H-` -> `3H-`), which round-trips 0-wrong to the 3H input. #
+# indicated hydrogen atoms must be cited when the names are constructed in     #
+# accordance with the principles of fusion nomenclature." The guard verifies   #
+# the input's real indicated-H locant and re-anchors the descriptor            #
+# (`1H-` -> `3H-`), which round-trips 0-wrong to the 3H input.                 #
 # --------------------------------------------------------------------------- #
 class TestRisk5IndicatedHydrogenTautomerGuard:
     @pytest.mark.unit

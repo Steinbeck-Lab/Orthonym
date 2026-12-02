@@ -1,18 +1,18 @@
-""" stereoparent names: identical prefixes are multiplied, and a retained parent keeps its spelling.
+"""stereoparent names: identical prefixes are multiplied, and a retained parent keeps its spelling.
 
- (the Blue Book-2786): multiplicative prefixes "denote multiplicity of identical features";
- (b) (:7067): 'di', 'tri',... multiply simple substituent prefixes -- a C-methyl and an
-N-methyl are one prefix group ('7,17-dimethyl', not '7-methyl-17-methyl'). (:51007):
+(the Blue Book): multiplicative prefixes "denote multiplicity of identical features";
+: 'di', 'tri', ... multiply simple substituent prefixes -- a C-methyl and an
+N-methyl are one prefix group ('7,17-dimethyl', not '7-methyl-17-methyl').:
 "morphinan and ibogamine, are exceptions and treated as retained names"; the Blue Book writes
-'4,5alpha-epoxymorphinan' (:52332) and '...-17-methyl-7,8-didehydromorphinan-3,6alpha-diol'
-(:2680), never 'morphinane'. Slice S4: a morphinan without the 4,5-epoxy bridge has a bridged
-fused PIN that needs the 'azanoethano' bridge prefix,:14155 "-NH-CH2-CH2-
+'4,5alpha-epoxymorphinan' and '...-17-methyl-7,8-didehydromorphinan-3,6alpha-diol'
+, never 'morphinane'. Slice S4: a morphinan without the 4,5-epoxy bridge has a bridged
+fused PIN that needs the 'azanoethano' bridge prefix ("-NH-CH2-CH2-
 (azanoethano) (preferred prefix)"); OPSIN 2.9.0 reads the general-nomenclature 'epiminoethano'
 but not the preferred 'azanoethano', so no PIN is built; its
-name is labelled below the PIN,:50943; the user's decision on natural-product names,
+name is labelled below the PIN (the user's decision on natural-product names,
 "the default tier declines a natural-product name only where no systematic PIN is built"): the
 best-effort tier keeps it (systematic_verified), the default tier declines it. NPL 2026-11-01: the tropane
-name is below the PIN too INTRODUCTION, the Blue Book "Preferred IUPAC names (PINs) are not
+name is below the PIN too (INTRODUCTION, the Blue Book "Preferred IUPAC names (PINs) are not
 identified for the compounds in this Chapter"; user decision 2026-10-31), and the route offers the systematic name
 of the whole molecule first, so this file names with that offer off (``np_producer_only``): its subject is the
 producer's spelling.
@@ -26,7 +26,7 @@ from tests.support.rt_assert import name_is_rt_exact
 
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
-#: a 4,5-epoxymorphinan: the strict path builds its bridged fused PIN (slice S4;
+#: a 4,5-epoxymorphinan: the strict path builds its bridged fused PIN (slice S4
 #: the Blue Book), which replaces the name
 #: '(5R,6S,7R,9R,13S,14R)-4,5-epoxy-3,6-dimethoxy-7,17-dimethylmorphinan'
 PIN_ROWS = [
@@ -88,7 +88,7 @@ def test_saturated_parent_ending_follows_the_retained_name():
     assert _saturated_parent_e("trop", "tropane", "") == "e"
 
 
-BARE_PARENT_ROWS = [  # (a) spellings (the Blue Book,:51392,:51396)
+BARE_PARENT_ROWS = [  # (a) spellings (the Blue Book)
     ("C=C[C@H]1C[N@@]2CC[C@H]1C[C@@H]2Cc1ccnc2ccccc12", "cinchonan"),
     ("c1ccc2c(c1)CC1c3ccccc3CCN1C2", "berbine"),
     ("CC[C@@H]1CN2[C@H]3C[C@]45C[C@H]3[C@H]1C[C@H]2[C@@H]4N(C)c1ccccc15", "ajmalan"),
@@ -108,9 +108,9 @@ def test_bare_alkaloid_parent_is_spelled_as_the_parent_table(smiles, name):
 
 @pytest.mark.opsin_gate
 def test_name_exact_hetisan_is_spelled_as_the_parent_table():
-    """'hetisan' (:51392,:57087) is a name-exact list parent: OPSIN reads neither spelling, the
+    """'hetisan' is a name-exact list parent: OPSIN reads neither spelling, the
     name is shipped on the exact canonical SMILES. It is no PIN: INTRODUCTION (the Blue Book;
-    :50943) "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter." (lead
+    ) "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter." (lead
     decision 2026-10-17): label systematic_verified, verified 'identity'. The name is unchanged. Since 2026-11-02
     (user decision "decide what the Blue Book says") the PIN tier declines it; the strict path still builds it."""
     from tests.support.default_tier import strict_path_row

@@ -3,10 +3,10 @@
 One param per reachable handler_id (loaded from
 ``tests/fixtures/handler_tree_probes.json``). Three contract checks per handler:
 
-- ``test_tree_non_null`` — SCORE-01: ``name_with_tree(smi).tree is not None``
+- ``test_tree_non_null``   — SCORE-01: ``name_with_tree(smi).tree is not None``
 - ``test_tree_parity`` —: ``name_tree_to_string(tree) == name`` byte-identical
 - ``test_tree_well_formed``— SCORE-02: structured nodes carry their own fields;
-  coarse ``fragment_legacy`` nodes are recorded  and skipped, not failed.
+  coarse ``fragment_legacy`` nodes are recorded and skipped, not failed.
 
 At Plan-01 ship this suite is RED for every handler except ``simple_molecule``
 (the one already-tree-emitting reference handler). Each handler green-flips when
@@ -53,14 +53,14 @@ CONTRACT_IDS = [p["handler_id"] for p in CONTRACT_PROBES]
 STRUCTURED_PROBES = [p for p in CONTRACT_PROBES if p.get("structured")]
 STRUCTURED_IDS = [p["handler_id"] for p in STRUCTURED_PROBES]
 
-# Handlers whose tree is a counted coarse fragment_legacy node . Populated
+# Handlers whose tree is a counted coarse fragment_legacy node. Populated
 # by test_tree_well_formed as handlers ship; read by the Plan-04 bucket report.
 COARSE_HANDLERS: set = set()
 
 
 # A probe runs under the default PIN style unless the fixture gives it ``"style"``. The
 # functional-class handlers ('isocyanate', 'isothiocyanate') decline under PIN style for
-# every attachment since leads item 43c ISOCYANATES, the Blue Book,:26001:
+# every attachment since leads item 43c (ISOCYANATES, the Blue Book,:
 # "Preferred IUPAC names are generated substitutively using the prefix 'isocyanato' attached
 # directly to a parent hydride"), so they are reachable only under style="general", where the
 # 'R isocyanate' name is the output. The contract (tree present, byte-identical to the name,
@@ -181,7 +181,7 @@ def test_capture_slot_written_for_all_reachable(namer):
         else:
             # Capture slot is written for every reachable handler. The tree itself
             # may be coarse or structured, but it must round-trip byte-identically
-            # to the returned name . (``isinstance``/``result.name`` above
+            # to the returned name. (``isinstance``/``result.name`` above
             # already cover slot presence; the prior ``result is not None`` line
             # was vacuous filler and is removed per.)
             assert result.tree is None or name_tree_to_string(result.tree, "pin") == result.name

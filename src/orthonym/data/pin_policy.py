@@ -19,7 +19,7 @@ shipped, and Task E does not introduce a second, differently-behaving mechanism.
 hard-codes ``"is_pin": False`` (lines 268, 742, 847), so all 232 entries in
 ``amino_acids_opsin.py`` and all 423 in ``simple_groups.py`` carry False. The
 flag is a generator default with zero per-entry information; gating on it would
-withdraw ``cystine`` (Blue Book Table 10.5, along with the junk.
+withdraw ``cystine`` (Blue Book Table 10.5) along with the junk.
 Adjudication happens per row in the JSON, with a citation.
 """
 

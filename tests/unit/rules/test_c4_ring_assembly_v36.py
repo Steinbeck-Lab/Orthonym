@@ -20,7 +20,7 @@ child regardless of how many tests read it.
 ⚠ IMPORTANT FINDING (this harness is a baseline, NOT a red-then-green TDD gate
 for the plan's Task 2 as written). The C4 plan's dominant lever -- "give
 ``decomposition/weave.py`` a ring-hub mode" -- was measured OFF-PATH before any
-code was written (a project rule, ``feedback_choke_point_off_path``):
+code was written (a project rule``feedback_choke_point_off_path``):
 
   * ``weave.py`` is a carbon-only *core-and-arms* polyol composer
     (glycerophospholipid-shaped). With its ring guard (``weave.py:517-519``)
@@ -149,7 +149,7 @@ _IDS = [f"{wid}-{linker}" for wid, linker, _ in WITNESSES]
 # flips to RT-OK is promoted from the abstain baseline to a plain round-trip
 # assert. w21 (a substituted spiro-lactone ring assembly) was the last to abstain; it
 # flipped to RT-OK on 2026-10-19 with UN lane U2 (its cyclohexenone spiro component now
-# cites its double-bond locants, /, so the abstain set is empty.
+# cites its double-bond locants, /), so the abstain set is empty.
 _ABSTAIN_IDS: set = set()
 RT_OK_WITNESSES = [w for w in WITNESSES if w[0] not in _ABSTAIN_IDS]
 ABSTAIN_WITNESSES = [w for w in WITNESSES if w[0] in _ABSTAIN_IDS]

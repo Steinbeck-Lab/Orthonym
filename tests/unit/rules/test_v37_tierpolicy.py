@@ -29,7 +29,7 @@ not RT-verified is promoted; best-effort behaviour is unchanged; the default
 byte-identical.
 
 The np-systematic DOWNGRADE at `namer.py:3294` is DELIBERATELY NOT promoted: it
-replaces a retained natural-product-parent PIN (`ursane`, `hopane`,...) with a
+replaces a retained natural-product-parent PIN (`ursane`, `hopane`, ...) with a
 systematic von-Baeyer form, which would REGRESS the PIN at the complete tier
 (governing priority #1). It stays best-effort-only.
 
@@ -175,7 +175,7 @@ class TestUnverifiedRescueStillAbstains:
             general_engine, "name_general",
             lambda mol, feats, *a, **k: None)
         # The decomposition route cites the two N-substituents of an amide with the locant N
-        #, the Blue Book) and names the molecule RT-exact too; it is
+        # (the Blue Book) and names the molecule RT-exact too; it is
         # switched off for the same reason.
         import orthonym.decomposition as decomposition
         monkeypatch.setattr(

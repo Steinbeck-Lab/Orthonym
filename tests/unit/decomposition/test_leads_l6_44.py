@@ -6,7 +6,7 @@ budget (62 of 500 calls below where the first unproven split was begun). It used
 a side value of the naming scope (``assembly.memo``), in absolute budget units, while the
 budgets are armed afresh inside one scope: ``own_hang_budgets`` (the component of an adduct, a
 compound of its own, the Blue Book) and ``rearm_hang_budgets`` (the last-resort
- rescue and the exit re-arm of the outermost ``name``). A fresh budget of 500 then
+rescue and the exit re-arm of the outermost ``name()``). A fresh budget of 500 then
 inherited the old level (433) and read as spent after 70 calls of it, and a level noted inside
 the body reached the enclosing budget it was put back to. The level now lives on
 ``fragment_naming._fragment_guard`` beside ``analysis_budget``, is reset wherever the budget is
@@ -40,7 +40,7 @@ CEILING = 500
 
 @pytest.fixture
 def scope():
-    """An outermost name scope with its budgets armed (what ``Orthonym.name`` opens)."""
+    """An outermost name() scope with its budgets armed (what ``Orthonym.name`` opens)."""
     assert fn.name_scope_depth() == 0
     fn.enter_name_scope()
     try:
@@ -148,7 +148,7 @@ def test_the_outermost_scope_starts_and_ends_without_a_level():
         assert fn._fragment_guard.unproven_floor is None
         _first_unproven_split(5)
         assert fn._fragment_guard.unproven_floor is not None
-        fn.enter_name_scope()                             # a nested name shares the budget
+        fn.enter_name_scope()                             # a nested name() shares the budget
         try:
             assert fn._fragment_guard.unproven_floor is not None
         finally:

@@ -1,17 +1,17 @@
 """When an isotopic descriptor may cite a bare element letter ('O', 'N'), and when it cites 'O1', 'N1'.
 
- LOCANTS, Omission of locants, (the Blue Book): "In preferred IUPAC
+LOCANTS, Omission of locants, (the Blue Book): "In preferred IUPAC
 names, locants are omitted if no locants are necessary in unmodified names. However, if isotopic
 modification requires a locant to specify its position, then all locants must be specified and none
-are omitted." (:44190): "Locants are omitted when there is only one atom of a given
-element." (:44202): "Locants are not omitted when there is a possibility of isomers".
- Letter and/or numeral locants (:44208): "When locants are needed for defining the structure of
+are omitted.": "Locants are omitted when there is only one atom of a given
+element.": "Locants are not omitted when there is a possibility of isomers".
+Letter and/or numeral locants: "When locants are needed for defining the structure of
 the parent structure or of a unit of structure as defined by its appropriate enclosing marks, then all
 locants must be cited for the parent structure or that structural unit."
 
-The book prints the bare letter in '(O-2H, 18O)acetic acid (PIN)',:44294) and
-'(N-2H1)acetamide (PIN)',:43824), and, beside numerals, in '(O,2,2,2-2H4)ethan-1-ol' (the
-comparative table,:44506): one atom the letter can denote. The project's rule
+The book prints the bare letter in '(O-2H, 18O)acetic acid (PIN)' and
+'(N-2H1)acetamide (PIN)', and, beside numerals, in '(O,2,2,2-2H4)ethan-1-ol' (the
+comparative table): one atom the letter can denote. The project's rule
 (``rules/isotope_letters.py``): a bare letter only where it leaves no possibility of isomers, that is,
 every atom the letter could denote is one symmetry class of the structure (judged without the labels the
 letter itself denotes, with every other label kept); otherwise the letter with its number ('O1', 'O4',
@@ -50,7 +50,7 @@ pytestmark = pytest.mark.unit
     ("CC(=O)O", "O", 1),                           # the carbonyl oxygen is not a hydroxyl
     ("Cl[13CH2]C(=O)[18OH]", "O", 1),              # one acid group: a 13C elsewhere leaves one atom
     ("CC(=O)Nc1ccccc1", "N", 1),                   # one amide nitrogen
-    ("[2H]C([2H])C(=O)N([2H])c1ccccc1", "N", 1),   #... whatever else is labelled
+    ("[2H]C([2H])C(=O)N([2H])c1ccccc1", "N", 1),   # ... whatever else is labelled
     ("CC(=O)Nc1ccc(N)cc1", "N", 2),                # an amide and an amine nitrogen
     ("c1ccncc1CC(=O)N", "N", 1),                   # a ring nitrogen is numbered by its ring, not denoted
 ])
@@ -72,7 +72,7 @@ def test_a_bare_letter_needs_one_class():
 
 def assert_letter_below_the_pin(smiles, name):
     """The letter as the rule sets it, on a name that cites one label on one of two groups of a multiplied suffix:
-     (the Blue Book) "Such different groups are expressed separately", so the name ships below the
+    (the Blue Book) "Such different groups are expressed separately", so the name ships below the
     PIN (rules.isotope_suffix_split.mark_label_on_one_of_multiplied_groups)."""
     assert tier_row(smiles, "pin")["tier"] == "abstain"
     row = tier_row(smiles, "best-effort")

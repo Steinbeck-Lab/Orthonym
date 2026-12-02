@@ -32,12 +32,12 @@ from typing import Any, Dict, List, Optional
 # 'seniority' is a numeric value -- LOWER is MORE SENIOR (parent preference).
 #
 # Seniority tiers:
-# 40-49: 6-membered N-heterocycles (most senior among heterocycles)
-# 50-59: 5-membered N-heterocycles
-# 60-69: 5-membered N+O heterocycles
-# 70-79: O-heterocycles
-# 80-89: S-heterocycles / N+S heterocycles
-# 200: Carbocycles (least senior)
+#   40-49: 6-membered N-heterocycles (most senior among heterocycles)
+#   50-59: 5-membered N-heterocycles
+#   60-69: 5-membered N+O heterocycles
+#   70-79: O-heterocycles
+#   80-89: S-heterocycles / N+S heterocycles
+#   200:   Carbocycles (least senior)
 # ============================================================================
 
 MONOCYCLIC_COMPONENTS: Dict[str, Dict[str, Any]] = {
@@ -211,7 +211,7 @@ MONOCYCLIC_COMPONENTS: Dict[str, Dict[str, Any]] = {
         'aromatic': True,
     },
 
-    # ---- 5-membered Se analogues (Wave-2 completion, (g)) ----
+    # ---- 5-membered Se analogues (Wave-2 completion) ----
     # Seniority keys sit just after their S siblings (S band 80/81/85); this
     # last-resort tiebreaker is only consulted after.3 (a)-(f).
     'selenazole': {
@@ -367,7 +367,7 @@ def get_component_prefix(name: str) -> str:
     if name in MONOCYCLIC_COMPONENTS:
         return MONOCYCLIC_COMPONENTS[name]['prefix']
     # Fallback, (the Blue Book): "The names of attached
-    # components are formed by replacing the last letter 'e' by 'o'... (or by
+    # components are formed by replacing the last letter 'e' by 'o' ... (or by
     # ADDING the letter 'o' when no final letter 'e' is present, i.e., pyrano
     # from pyran)."
     if name.endswith('ene'):

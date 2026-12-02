@@ -1,13 +1,13 @@
 """Leads program item 28 (lane L5): a ring that carries ring C=O groups is the parent over a chain
 that carries a ketone.
 
- (the Blue Book): "There is no seniority order difference between ketones and
+(the Blue Book): "There is no seniority order difference between ketones and
 pseudoketones. When necessary, the maximum number of carbonyl groups or doubly bonded oxygen atoms,
 the seniority order between chains and rings, and between rings and ring systems, are considered".
- (:24092, 'Selection between a ring and a chain as parent hydride'; sentence:24096): "Within
+('Selection between a ring and a chain as parent hydride'; sentence): "Within
 the same heteroatom class and for the same number of characteristic groups cited as the principal
 characteristic group, a ring is always selected as the parent hydride to construct a preferred IUPAC
-name." (:19336) (1): "Within the same class, a ring or ring system has seniority over a
+name." (1): "Within the same class, a ring or ring system has seniority over a
 chain."
 
 ``perception.functional_groups`` registered a mancude-ring heterone (ring C=O beside a ring
@@ -18,12 +18,12 @@ SMARTS ketones and the heterones, each carbonyl carbon once.
 Two hazards that union unmasked are pinned here as well:
 
 * H1: the fusion producer ``fused_rings._apply_suffix_to_core`` writes a ring '-one' without its
-  added indicated hydrogen ('phthalazin-1-one'); (:24687, 'Added indicated hydrogen'),
-  (:24695) and 'quinolin-2(1H)-one (PIN)' (:28334) require 'phthalazin-1(2H)-one'. The name was labelled a
+  added indicated hydrogen ('phthalazin-1-one'); ('Added indicated hydrogen')
+  and 'quinolin-2(1H)-one (PIN)' require 'phthalazin-1(2H)-one'. The name was labelled a
   PIN; ``tier_a_ring`` now audits it against the shared hydrogen rule and the label is withdrawn.
 * H2: the fragment namer left the E/Z descriptor out of an oxo-bearing alkenyl substituent of a heterocycle
   and the stereo reclaim put it back at the FRONT of the name with the substituent's own locant
-  ('(1E)-...-6-(3-oxobut-1-en-1-yl)-2H-pyran-2-one'); 'NAMING OF STEREOISOMERS' (:44639; sentence:44643: "When they relate to substituent groups, they are
+  ('(1E)-...-6-(3-oxobut-1-en-1-yl)-2H-pyran-2-one'); 'NAMING OF STEREOISOMERS' (sentence: "When they relate to substituent groups, they are
   cited at the front of the corresponding prefix") cites it at the front of the prefix.
 """
 import pytest
@@ -193,7 +193,7 @@ def test_h1_producer_spells_the_added_hydrogen(smiles, expected):
 
 
 # The marker for hazard H2 (carbocycle half) is gone: L5-oxo-alkenyl-stereo.patch, applied at the
-# leads integration, cites the descriptor in the prefix, the Blue Book,:44643).
+# leads integration, cites the descriptor in the prefix (the Blue Book).
 def test_h2_carbocycle_the_descriptor_is_cited_in_its_prefix():
     smiles, expected = "CC(=O)/C=C/C1CCCCC1=O", "2-[(1E)-3-oxobut-1-en-1-yl]cyclohexan-1-one"
     row = PIN.name_tiered(smiles)

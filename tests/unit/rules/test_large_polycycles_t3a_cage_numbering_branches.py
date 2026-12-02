@@ -1,11 +1,11 @@
 """The numbering of a von Baeyer cage that the prefix locants and (j) leave tied: branch stereo, branches
 too large to name, and the order of the atoms (large-polycycle plan, Task 3a, fix a performance pass).
 
- NUMBERING (the Blue Book), (j) (:3346): "the lower locant is assigned to CIP stereodescriptors
+NUMBERING (the Blue Book), (j): "the lower locant is assigned to CIP stereodescriptors
 Z, R, M, and r (pseudoasymmetry) that are preferred to E, S, P, and s". The Blue Book's own examples apply
 it to the stereodescriptors of substituent groups: ``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)``
-(:3399) and ``1-[(1r,4r)-4-methylcyclohexyl]-2-[(1s,4s)-4-methylcyclohexyl]ethane-1,1,2,2-tetracarbonitrile
-(PIN)`` (:3409, "the substituent denoted by the 'r' stereodescriptor receives the lowest locant").
+and ``1-[(1r,4r)-4-methylcyclohexyl]-2-[(1s,4s)-4-methylcyclohexyl]ethane-1,1,2,2-tetracarbonitrile
+(PIN)`` ("the substituent denoted by the 'r' stereodescriptor receives the lowest locant").
 
 The criteria stopped at the stereodescriptors of the cage itself, so a cage with two branches that differ
 only by stereo took the numbering the input atom order produced: ``5-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]...``
@@ -41,7 +41,7 @@ def _canonical_ring(mol):
     (EZ, "3-[(1Z)-prop-1-en-1-yl]-5-[(1E)-prop-1-en-1-yl]tricyclo[2.2.1.0^2,6]heptane"),
 ])
 def test_the_descriptors_of_a_branch_take_the_preferred_one_to_the_lower_locant(smiles, expected):
-    """The R prefix takes 3 and the S one 5 (:3399), the Z propenyl 3 and the E one 5 (:3346): at both
+    """The R prefix takes 3 and the S one 5, the Z propenyl 3 and the E one 5: at both
     tiers, for every spelling, and the name reads back to the input (OPSIN)."""
     for spelling in [smiles] + spellings(smiles, SPELLINGS):
         row = strict_path_row(spelling)
@@ -81,7 +81,7 @@ def test_the_codes_of_a_prefix_are_read_in_the_order_the_name_cites_them():
 
 @pytest.mark.unit
 def test_prefixes_that_differ_only_by_stereo_are_cited_by_their_descriptors_whatever_the_atom_order():
-    """ and (j): ``(1Z)-prop-1-en-1-yl`` before ``(1E)-prop-1-en-1-yl``. The prefixes were
+    """and ``(1Z)-prop-1-en-1-yl`` before ``(1E)-prop-1-en-1-yl``. The prefixes were
     sorted on a key that ignores the descriptors, so the order was the order the cage's atoms were met in."""
     from orthonym.rules.polycyclic import _assemble_substituent_prefix
     z = {"locant": 3, "name": "(1Z)-prop-1-en-1-yl", "atom_indices": []}
@@ -112,7 +112,7 @@ def test_a_branch_too_large_to_name_leaves_the_name_without_the_pin_label():
 @pytest.mark.unit
 def test_branches_of_30_atoms_or_fewer_are_named_and_decide_the_numbering():
     """The cap is 30 atoms: branches of 29 and 30 atoms are named and (g) cites the one whose name is first
-    in alphanumerical order, ``nonacosyl`` (n) before ``triacontyl`` (t), so it takes the lower
+    in alphanumerical order``nonacosyl`` (n) before ``triacontyl`` (t), so it takes the lower
     locant, and the name keeps the PIN label."""
     smiles = "C" * 29 + "C1C2C3CC1C(" + "C" * 30 + ")C32"
     expected = "3-nonacosyl-5-triacontyltricyclo[2.2.1.0^2,6]heptane"
@@ -177,7 +177,7 @@ def test_the_canonical_copy_is_one_graph_for_every_spelling(smiles):
 def test_the_numberings_a_decomposition_does_not_reach_are_ranked_too(smiles):
     """The decompositions of a cube give 24 of the 48 numberings of ``pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]octane``;
     the other 24 are the same cage numbered through an automorphism of its skeleton, and the lowest prefix locants
-     (f), (g), the Blue Book,:3307) can be in them. The name is the lowest numbering over the
+    ((g), the Blue Book) can be in them. The name is the lowest numbering over the
     automorphisms (the oracle), the same for every spelling, and reads back. (These cages are not PINs: the
     retained name ``cubane`` is preferred, and the fourth has no PIN; the best-effort tier names them.)"""
     names = set()
@@ -198,9 +198,9 @@ _PORPHYRIN_TAIL = ("-21,22,23,24-tetraazapentacyclo[16.2.1.1^3,6.1^8,11.1^13,16]
 
 @pytest.mark.unit
 def test_a_prefix_cited_after_phenyl_takes_the_higher_locant_of_the_tied_numberings():
-    """ (the Blue Book, section `` ALPHANUMERICAL ORDER``): "The name of a prefix for a substituent is
+    """(the Blue Book, section ``ALPHANUMERICAL ORDER``): "The name of a prefix for a substituent is
     considered to begin with the first letter of its complete name", so ``[(trimethylsilyl)ethynyl]`` is cited under
-    ``t``, after ``phenyl``; (g) (:3307, section `` NUMBERING``): "lowest locants for the substituent cited first as
+    ``t``, after ``phenyl``; (section ``NUMBERING``): "lowest locants for the substituent cited first as
     a prefix in the name". The two numberings below carry the same descriptor, the same hetero locants, the same ``ene``
     locants and the same prefix locant set {2,7,12,17} (both read back to the input, OPSIN), so (c) to (f) tie and (g)
     decides: phenyl is cited first and ``2,7,17`` is lower than ``2,12,17`` at its second locant. The older name

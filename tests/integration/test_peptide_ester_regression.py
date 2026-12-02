@@ -96,9 +96,9 @@ class TestPeptideGuardInNaming:
 
         The input defines no alpha configuration, and a bare retained amino-acid name
         is read as the L enantiomer, so the stereo-free input takes the systematic
-        name of Table 10.4, the Blue Book: 'alanine...
+        name of Table 10.4 (the Blue Book: 'alanine ...
         2-aminopropanoic acid'); the retained name is emitted with a D/L descriptor
-         'The stereodescriptors D and L',:54291; 'C[C@H](N)C(=O)O' ->
+        ('The stereodescriptors D and L'; 'C[C@H](N)C(=O)O' ->
         'L-alanine'). Commit 9292c013d (2026-08-16) 'stop fabricating implicit-L on
         stereo-undefined AAs/esters'.
         """

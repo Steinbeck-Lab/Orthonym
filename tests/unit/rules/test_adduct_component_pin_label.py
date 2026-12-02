@@ -1,5 +1,5 @@
 """An adduct name is a PIN only when each organic component is named by its PIN: 'ethanol—pyridine (1/1) (PIN)'
-, the Blue Book). A component whose name the PIN spelling checks reject keeps the adduct below the
+(the Blue Book). A component whose name the PIN spelling checks reject keeps the adduct below the
 PIN label (rules/adduct_component_pin.py); the names do not change."""
 import pytest
 

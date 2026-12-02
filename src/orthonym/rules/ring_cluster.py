@@ -72,8 +72,8 @@ def is_carbon_von_baeyer_name(name: str) -> bool:
 
 def is_one_ring_cluster(mol, ring_atoms) -> bool:
     """True iff the rings of ``mol`` that lie inside ``ring_atoms`` are one cluster, each reached from the others through
-    shared atoms (fused, bridged or spiro: one polycyclic ring system, / /. False for rings that are only
-    joined by bonds: a ring assembly (``### **** DEFINITIONS``, the Blue Book,:15542: "directly joined to each
+    shared atoms (fused, bridged or spiro: one polycyclic ring system, / /). False for rings that are only
+    joined by bonds: a ring assembly (``### DEFINITIONS``, the Blue Book,: "directly joined to each
     other by single or double bonds"), N ring systems and not the one that the von Baeyer and spiro analyses of a ring
     system describe.
 

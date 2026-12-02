@@ -1,6 +1,6 @@
 """The parent component of a fusion name is the senior component, first by "(b) a component containing the greater
-number of rings" (the Blue Book; '6H-pyrazino[2,3-b]carbazole (PIN)',:12232); retained bicycles are parent
-components ('benzo[g]quinoline (PIN)',:13978; '...pyrimido[1,2,3-cd]purin-7-ylium (PIN)',:41706). A name on a
+number of rings" (the Blue Book; '6H-pyrazino[2,3-b]carbazole (PIN)'); retained bicycles are parent
+components ('benzo[g]quinoline (PIN)'; '...pyrimido[1,2,3-cd]purin-7-ylium (PIN)'). A name on a
 monocyclic parent that, with a component fused to it, forms indole, a naphthyridine or purine is no PIN
 (validation/spelling/checks_fusion_senior_parent.py).
 """
@@ -28,8 +28,8 @@ def test_a_monocyclic_parent_beside_a_retained_bicycle_is_flagged(name):
 
 
 @pytest.mark.parametrize("name", [
-    "benzo[1,2-c:4,5-c']dipyrrole",                      # a multiparent name (:13453)
-    "naphtho[2,3-d][1,2,3]triazole",                     #:13980
+    "benzo[1,2-c:4,5-c']dipyrrole",                      # a multiparent name
+    "naphtho[2,3-d][1,2,3]triazole",                     #
     "pyrido[2',3':4,5]thieno[2,3-b]pyridine",            # a higher-order component
     "1H-pyrrolo[2,3-b]pyridine",
     "imidazo[1,2-a]pyrimidine",

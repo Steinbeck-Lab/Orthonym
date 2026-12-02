@@ -2,13 +2,13 @@
 
 ``chains.p45_principal_chain`` takes the chain that makes senior (``principal_chain_with_ring_prefixes``)
 instead of the default chain only when it has the length of the default chain and holds the
-principal-group atoms the default chain holds: a chain that does not hold them is not
+principal-group atoms the default chain holds (a chain that does not hold them is not
 taken), and in the direction the default chain has. The comparison names the whole branch of every chain it ties, to put them in order of
-citation, the Blue Book "the lower locant or set of locants for substituents cited
-as prefixes... in their order of citation in the name"); for a fragment of a peptide with two
+citation (the Blue Book "the lower locant or set of locants for substituents cited
+as prefixes ... in their order of citation in the name"); for a fragment of a peptide with two
 glutamic acid residues the two chains through the two carboxyl groups tie and the comparison named
 an 87-atom branch (28 s), to discard the chain of the other carboxyl group: p45_principal_chain made
-731 comparisons and ``name`` 1,172 calls for one 12-residue peptide, 7 and 406 before the
+731 comparisons and ``name()`` 1,172 calls for one 12-residue peptide, 7 and 406 before the
 comparison was made for every fragment, and the name was the same
 (``chains._comparison_cannot_change_the_chain``).
 

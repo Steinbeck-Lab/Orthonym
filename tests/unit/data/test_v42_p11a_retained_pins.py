@@ -7,7 +7,7 @@ consumed on the PIN path at ``routing/dispatch_table.py:1488``
 (``_HAND_CURATED`` overrides ``_OPSIN_NAMES``), which supplies the As/P stems
 WITHOUT the terminal ``e``.
 
-Blue Book citations (``the Blue Book Blue Book``):
+Blue Book citations (the Blue Book):
 
 Group 1 — gold-defect (engine already emits the PIN; the bb gold dropped the
 indicated hydrogen, corrected in the report + baseline, ZERO engine change):
@@ -17,7 +17,7 @@ indicated hydrogen, corrected in the report + baseline, ZERO engine change):
 
 Group 2 — terminal-``e`` retained-name spelling, with the
 indicated hydrogen of the indole / isoindole analogue (Table 2.9 prints 'indole (PIN)',
-the Blue Book, where entry (19) says "the PIN is 1H-indole", the Blue Book;, the Blue Book "in a
+the Blue Book, where entry (19) says "the PIN is 1H-indole", the Blue Book "in a
 preferred IUPAC name a locant and the symbol 'H' must be cited"; the table spelling is a
 listing spelling by analogy with Note 1, the Blue Book, the note of the seniority
 lists: "Indicated hydrogen atoms are not shown in this kind of listing"):
@@ -27,16 +27,16 @@ lists: "Indicated hydrogen atoms are not shown in this kind of listing"):
   * 2H-isophosphindole the Blue Book "isophosphindole (PIN)"
 
 Group 3 — catalog adds for von-Baeyer-emitting retained parents:
-  * octalene the Blue Book "pentalene (PIN) octalene (PIN)" /
+  * octalene the Blue Book "pentalene (PIN) octalene (PIN)" (/)
   * arsindolizine the Blue Book "arsindolizine (PIN)"
   * phosphindolizine the Blue Book "phosphindolizine (PIN)"
   * 4H-phosphinolizine the Blue Book Table 2.9 shorthand "phosphinolizine (PIN)"; the
                        6+6 QUINOLIZINE analogue carries indicated H like its N
-                       parent (the Blue Book "the PIN is 4H-quinolizine";
-                       the Blue Book + the Blue Book). a review.
+                       parent (the Blue Book "the PIN is 4H-quinolizine"
+                       the Blue Book). a review.
 
 Group 4 — retained nitrile names:
-  * formonitrile the Blue Book "HCN formonitrile(PIN)... hydrogen cyanide"
+  * formonitrile the Blue Book "HCN formonitrile(PIN) ... hydrogen cyanide"
   * oxalonitrile the Blue Book "NC-CN oxalonitrile (PIN) ethanedinitrile"
 """
 import shutil
@@ -60,10 +60,10 @@ _GROUP1 = [
 
 # Groups 2, 3, 4 — engine-changed entries (hand-curated retained-name catalog).
 _ENGINE_CHANGED = [
-    ("C1=Cc2ccccc2[AsH]1", "1H-arsindole"),        # G2, the Blue Book, the Blue Book
-    ("C1=c2ccccc2=C[AsH]1", "2H-isoarsindole"),     # G2, the Blue Book, the Blue Book
-    ("c1ccc2[pH]ccc2c1", "1H-phosphindole"),        # G2, the Blue Book, the Blue Book
-    ("c1ccc2c[pH]cc2c1", "2H-isophosphindole"),     # G2, the Blue Book, the Blue Book
+    ("C1=Cc2ccccc2[AsH]1", "1H-arsindole"),        # G2, the Blue Book
+    ("C1=c2ccccc2=C[AsH]1", "2H-isoarsindole"),     # G2, the Blue Book
+    ("c1ccc2[pH]ccc2c1", "1H-phosphindole"),        # G2, the Blue Book
+    ("c1ccc2c[pH]cc2c1", "2H-isophosphindole"),     # G2, the Blue Book
     ("c1cccc2ccccccc-2cc1", "octalene"),         # G3, the Blue Book
     ("C1=CC2=CC=C[As]2C=C1", "arsindolizine"),   # G3, the Blue Book
     ("c1ccp2cccc2c1", "phosphindolizine"),       # G3, the Blue Book
@@ -104,7 +104,7 @@ def test_name_compound_emits_pin(smiles, expected):
 
 @pytest.mark.unit
 def test_neighbor_nitriles_unchanged():
-    """ substituted/dinitrile neighbors keep their systematic/retained names;
+    """substituted/dinitrile neighbors keep their systematic/retained names;
     the bare-parent ``C#N`` -> formonitrile fix must not touch composed forms."""
     assert name_compound("CC#N") == "acetonitrile"          # substituted
     assert name_compound("c1ccccc1C#N") == "benzonitrile"    # retained aromatic

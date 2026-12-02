@@ -1,4 +1,4 @@
-"""Tests for ester naming .
+"""Tests for ester naming.
 
 Tests two-component ester naming following IUPAC conventions:
 - Simple esters: "alkyl alkanoate" format
@@ -401,7 +401,7 @@ class TestEsterFindMatch:
 class TestAcyloxyPrefixTrivial:
     """Test acyloxy prefix generation from trivial acid names.
 
-    IUPAC: When the ester is named as a substituent prefix,
+    IUPAC When the ester is named as a substituent prefix,
     the R-CO-O- portion is named as an 'acyloxy' group.
     Conversion: acid name -> drop '-ic' -> add '-yloxy'
     """
@@ -642,20 +642,20 @@ class TestAcyloxyPrefixCarboxylic:
 class TestSaturatedFattyEstersUsePinAcylWord:
     """: the ester acyl word must come from the PIN acid stem.
 
-     "General methodology" (the Blue Book) -- "All preferred
+    "General methodology" (the Blue Book) -- "All preferred
     IUPAC names for esters are named by functional class nomenclature." Its own
     worked examples settle where the acyl word comes from: "CH3-CO-O-CH2-CH3
     ethyl acetate (PIN)" keeps the trivial word because acetic acid IS retained
-    as a PIN,:29715, "Only the following five carboxylic acids
+    as a PIN ("Only the following five carboxylic acids
     retained names and are also preferred IUPAC names"), whereas
     "CH3-O-CO-CH2-CH2-CO-O-CH2-CH3 ethyl methyl butanedioate (PIN)" uses the
     SYSTEMATIC word even though succinic acid is a retained name -- because it
-    is retained only for general nomenclature,:29745).
+    is retained only for general nomenclature.
 
-    No fatty acid is in the five. "Systematic names" (heading:29858)
-    disposes of the rest at:29860, and the book prints the marker on the
-    systematic side::29787 "palmitic acid hexadecanoic acid (PIN)",:29791
-    "stearic acid octadecanoic acid (PIN)".
+    No fatty acid is in the five. "Systematic names" (heading)
+    disposes of the rest at, and the book prints the marker on the
+    systematic side: "palmitic acid hexadecanoic acid (PIN)"
+    "stearic acid  octadecanoic acid (PIN)".
 
     These previously emitted 'ethyl palmitate' / 'ethyl laurate' etc. while the
     ACID path for the identical chain already emitted the PIN. That internal
@@ -718,22 +718,22 @@ class TestAcylPrefixUsesPinAcidStem:
     "an ester group is indicated by prefixes as 'acyloxy' for the group
     R-CO-O-". Its worked examples give both sides of the boundary:
 
-      :31711 3-(benzoyloxy)propanoic acid (PIN)
+      3-(benzoyloxy)propanoic acid (PIN)
               -- benzoic acid IS retained as a preferred IUPAC name
-                  :29715), so 'benzoyloxy' is PREFERRED and must
+                 , so 'benzoyloxy' is PREFERRED and must
                  survive.
-      :31723 3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)
+      3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)
                 3-(nicotinoyloxy)propanoic acid
               -- nicotinic acid is retained for GENERAL nomenclature only
-                  heading:29745; row:29773), so its
+                 (heading; row), so its
                  trivial-derived acyloxy prefix is the NON-preferred alternative.
 
-    palmitic/stearic/oleic sit in that same general-only list (:29787,:29791,
-    :29785), so their acyloxy prefixes are non-PIN for exactly the reason
-    'nicotinoyloxy' is. Appendix 2 confirms row by row -- its legend at:55416
+    palmitic/stearic/oleic sit in that same general-only list (
+    ), so their acyloxy prefixes are non-PIN for exactly the reason
+    'nicotinoyloxy' is. Appendix 2 confirms row by row -- its legend at
     reads "The symbol * designates the preferred prefix" -- printing
-    'hexadecanoyl* = palmitoyl' (:56482), 'octadecanoyl* = stearoyl' (:56441)
-    and '(9Z)-octadec-9-enoyl* = oleoyl' (:56443).
+    'hexadecanoyl* = palmitoyl', 'octadecanoyl* = stearoyl'
+    and '(9Z)-octadec-9-enoyl* = oleoyl'.
 
     ⚠ OPSIN cannot adjudicate any of this: it round-trips both spellings to the
     same structure, so a clean round-trip passes before AND after and has no
@@ -750,10 +750,10 @@ class TestAcylPrefixUsesPinAcidStem:
     ]
 
     # The unsaturated rows. J2 deferred these fearing the fall-through would hit
-    # the SATURATED get_acid_stem and yield a WRONG MOLECULE. Measured: the
+    # the SATURATED get_acid_stem() and yield a WRONG MOLECULE. Measured: the
     # unsaturation branch runs first and returns the full systematic stem, which
     # is verbatim the Blue Book PIN -- e.g. oleic acid is
-    # '(9Z)-octadec-9-enoic acid (PIN)' at:29785.
+    # '(9Z)-octadec-9-enoic acid (PIN)' at.
     UNSATURATED = [
         (r"CCCCCCCC/C=C\CCCCCCCC(=O)OCC(=O)O",
          "(9Z)-octadec-9-enoyloxy", "oleoyloxy"),
@@ -787,9 +787,9 @@ class TestAcylPrefixUsesPinAcidStem:
     def test_preferred_acyl_prefixes_survive(self):
         """Guard the over-correction -- the preferred prefixes.
 
-        acetyl (:30442), formyl (:30444), benzoyl (:30446) are preferred
+        acetyl, formyl, benzoyl are preferred
         prefixes and MUST NOT be systematised. Appendix 2: 'acetyloxy*'
-        (:55432), 'formyloxy*' (:56044), 'benzoyloxy*' (:55589,:56544).
+        , 'formyloxy*', 'benzoyloxy*'.
         """
         assert "acetyloxy" in name_compound("CC(=O)OCC(=O)O")
         assert "formyloxy" in name_compound("C(=O)OCC(=O)O")
@@ -842,20 +842,20 @@ class TestAcylPrefixUsesPinAcidStem:
 
 
 class TestBenzeneAcidEsterDemotion:
-    """ partial-ester acid demotion on a benzene parent.
+    """partial-ester acid demotion on a benzene parent.
 
     A benzene ring bearing a FREE carboxylic acid AND a co-present ester is
     named as the ACID (the acid is class 7 in the seniority order
-    :18170, the ester class 9:18182 -- "an acid is senior to an ester"
-    :36540), with every ester demoted to the alkoxycarbonyl prefix
-    (methoxycarbonyl / ethoxycarbonyl / phenoxycarbonyl;. Before
+    , the ester class 9 -- "an acid is senior to an ester"
+    ), with every ester demoted to the alkoxycarbonyl prefix
+    (methoxycarbonyl / ethoxycarbonyl / phenoxycarbonyl). Before
     the benzene collector learned this, the ester substituent hit the
     carbonyl-guarded universal fallback and became an 'unnameable' sentinel,
     so the whole molecule abstained.
     """
 
     def test_ortho_methoxycarbonyl_benzoic_acid(self):
-        # monomethyl phthalate -> the free acid is the parent:36540).
+        # monomethyl phthalate -> the free acid is the parent.
         assert name_compound("OC(=O)c1ccccc1C(=O)OC") == \
             "2-(methoxycarbonyl)benzoic acid"
 

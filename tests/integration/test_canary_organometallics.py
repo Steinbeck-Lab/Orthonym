@@ -1,20 +1,20 @@
 """a phase integration canary: ORGM 53-fixture per-tier validation.
 
- acceptance: 50/53 Tier-A on the in-Phase-161-scope subset
+acceptance: 50/53 Tier-A on the in-Phase-161-scope subset
 (53 total minus 3 Phase-161.1-deferred fixtures: T4-07, T4-15, T4-22).
- a phase resolved T4-12 (ethenyllithium); it is now in-scope/passing.
-Suite fix j4 (2026-09-27) resolved T4-22 (hexamethyldisilane,:
+a phase resolved T4-12 (ethenyllithium); it is now in-scope/passing.
+Suite fix j4 (2026-09-27) resolved T4-22 (hexamethyldisilane):
 51 in-scope, 2 deferred (T4-07, T4-15).
 
 Per internal notes + project memory rule #4 (no band-aids): the 3 deferred
 fixtures remain in the canary and produce HONEST FAILING tests per
 honest-fail-on-data. They are NOT @pytest.mark.xfail-masked — VERIFICATION.md
- documents each disposition.
+documents each disposition.
 
 Audit amendments applied at Plan-04 (documented in VERIFICATION.md):
 - T4-13: PIN updated to 'trimethylphenylsilane' (IUPAC alphabetic); the
-  second cited prefix enclosed, 'trimethyl(phenyl)silane',
-  the Blue Book; 'trichloro(iodomethyl)silane (PIN)':25870)
+  second cited prefix enclosed, 'trimethyl(phenyl)silane' (
+  the Blue Book; 'trichloro(iodomethyl)silane (PIN)')
 - T4-14: PIN/SYS updated to 'butyllithium' (SMILES is n-butyl, not sec-butyl)
 """
 import csv
@@ -51,14 +51,14 @@ _ORGM_IDS = [row['id'] for row in ORGM_CANARY]
 # a phase RESOLVED ORG-T4-12 ([Li]C=C): the σ-unsaturated ligand recogniser now
 # emits 'ethenyl' (root-cause fix in _ligand_name_from_atoms). Its CSV expected_name_pin
 # was also corrected from the mislabeled 'vinyllithium' to the true PIN 'ethenyllithium'
-# — vinyl is retained, general-nomenclature only).
+# (— vinyl is retained, general-nomenclature only).
 # 2026-09-27 (suite fix j4, TRIAGE g3 C10d) RESOLVED ORG-T4-22: the Group-14
 # hydride producer now applies (the Blue Book, "All locants are
 # omitted in compounds or substituent groups in which all substitutable positions
-# are completely substituted or modified... in the same way"), so the fully
+# are completely substituted or modified ... in the same way"), so the fully
 # methylated disilane is 'hexamethyldisilane', as the CSV always expected.
 # 2026-09-27 (suite fix j7, TRIAGE g3 C12) RESOLVED ORG-T4-15: the Group-1/2 ligand
-# recogniser names the tert-butyl ligand, the Blue Book
+# recogniser names the tert-butyl ligand (the Blue Book
 # '*tert*-butyldi(methyl)phosphane (PIN)'): 'tert-butyllithium', OPSIN
 # full-InChIKey exact. The remaining backlog row is a STRICT XFAIL now, not a
 # deliberate pytest.fail: ORG-T4-07's SMILES draws a sigma Pd-CH2 bond (Cl[Pd]CC=C)
@@ -168,9 +168,9 @@ def test_tier4_eta_bonded(row):
 def test_canary_in_scope_count():
     """Audit invariant: exactly 50 in-scope fixtures + 3 backlog rows = 53 total.
 
-     a phase moved ORG-T4-12 (ethenyllithium) from backlog → in-scope
+    a phase moved ORG-T4-12 (ethenyllithium) from backlog → in-scope
     (the σ-unsaturated ligand recogniser fix resolved it): 49→50 in-scope, 4→3 backlog.
-    Suite fix j4 moved ORG-T4-22 (hexamethyldisilane, likewise:
+    Suite fix j4 moved ORG-T4-22 (hexamethyldisilane) likewise:
     50→51 in-scope, 3→2 backlog.
     """
     in_scope = [r for r in ORGM_CANARY if r['id'] not in _PHASE_161_1_BACKLOG]

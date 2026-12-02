@@ -1,7 +1,7 @@
 """Integration tests for decomposition fragment fallback naming (a phase).
 
-Tests (fragments through name_pipeline_only) and
- (HA > 30 coverage >= 70%).
+Tests (fragments through name_pipeline_only()) and
+(HA > 30 coverage >= 70%).
 """
 import pytest
 from rdkit import Chem
@@ -56,7 +56,7 @@ FRAGMENT_LOSS_SMILES = [
 
 @pytest.mark.integration
 class TestNameFragmentWithFallback:
-    """Tests for _name_fragment_with_fallback helper function."""
+    """Tests for _name_fragment_with_fallback() helper function."""
 
     def test_fallback_returns_name_for_simple_smiles(self):
         """Recursive naming succeeds for simple molecules, no fallback needed."""
@@ -84,7 +84,7 @@ class TestNameFragmentWithFallback:
 
 @pytest.mark.integration
 class TestMaxDecompLevels:
-    """Tests for _get_max_decomp_levels function."""
+    """Tests for _get_max_decomp_levels() function."""
 
     def test_returns_4_for_large_molecule(self):
         """HA > 50 molecules get 4 decomposition levels."""
@@ -136,7 +136,7 @@ class TestDepthSafetyNetFallback:
 # has no Blue Book basis and would not tell a right name from a wrong one.
 _J6_PIN_NOT_BUILT = {
     # (the benzoxacyclododecine macrolide left this list: DT4-B builds fusion names with a ring of 8+ members,
-    #, the Blue Book;,:23831)
+    # the Blue Book)
     "CC1OC(Oc2c(C3OC(CO)C(O)C(O)C3O)c(O)c3c(=O)cc(-c4ccc(O)c(O)c4)oc3c2C2OC(CO)"
     "C(O)C(O)C2O)C(O)C(O)C1O": (
         "PIN tier abstains: needs the flavone (4H-1-benzopyran-4-one) PIN with "

@@ -1,9 +1,9 @@
 """ a phase — flavonoid parents de-headlined to their systematic PIN.
 
 flavone/flavanone/isoflavone are retained GENERAL-nomenclature trivial names, not
-PINs: (BB L53955) prints '…flavone' in the general column while the PIN
+PINs: (the Blue Book) prints '…flavone' in the general column while the PIN
 column is '…-4H-1-benzopyran-4-one' (1-benzopyran is the PIN ring parent per
-(d) L1736; the ketone substitutes the 4H >CH2 per L28410).
+L1736; the ketone substitutes the 4H >CH2 per L28410).
 
 Fix (established chromone/chromanone precedent): removed from
 NATURAL_PRODUCT_DERIVATIVES + added pin:false to iupac_2013_pin_list.json, so the

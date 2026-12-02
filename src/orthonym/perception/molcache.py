@@ -1,6 +1,6 @@
 """Per-naming-call cache of a molecule's atom and bond tuples (audit 2026-09-03, S2).
 
-Why: ``for a in mol.GetAtoms`` runs through RDKit's Python sequence wrapper
+Why: ``for a in mol.GetAtoms()`` runs through RDKit's Python sequence wrapper
 (``rdkit/Chem/__init__.py``: ``__iter__`` -> ``__getitem__`` -> ``_sizeCalc`` per
 step). A 58-atom walk costs about 88 us that way, 53 us through
 ``GetAtomWithIdx`` and 14 us over a materialised tuple. The engine walks the
@@ -9,11 +9,11 @@ scans the atoms once -- so on a dev split this wrapper was 24% of engine CPU.
 
 What ``atoms_of(mol)`` / ``bonds_of(mol)`` promise:
 
-* **Same atoms, same order** as ``mol.GetAtoms`` / ``mol.GetBonds``. The
+* **Same atoms, same order** as ``mol.GetAtoms()`` / ``mol.GetBonds()``. The
   tuple is built from ``GetAtomWithIdx(i)`` for ``i`` in index order, which is
   exactly the wrapper's iteration order.
 * **Scope = one top-level naming call.** The tuple lives in the memo scope that
-  ``assembly.memo`` opens around ``name``; with no open scope nothing is cached
+  ``assembly.memo`` opens around ``name()``; with no open scope nothing is cached
   and every call rebuilds. Cross-molecule staleness is structurally impossible.
 * **Never a stale tuple.** Only immutable-by-convention ``Chem.Mol`` objects are
   cached; a ``Chem.RWMol`` (the only type on which atoms can be removed,
@@ -27,7 +27,7 @@ What ``atoms_of(mol)`` / ``bonds_of(mol)`` promise:
 
 Atom and bond wrappers reference the live C++ objects, so property edits made
 in place on a ``Chem.Mol`` (aromaticity, charges, isotopes) are visible through
-the cached tuple exactly as through a fresh ``GetAtoms``.
+the cached tuple exactly as through a fresh ``GetAtoms()``.
 """
 from __future__ import annotations
 
@@ -93,12 +93,12 @@ def _cached(mol, ns, fresh, count, sig):
 
 
 def atoms_of(mol) -> Tuple[Chem.Atom, ...]:
-    """``tuple(mol.GetAtoms)`` in index order, cached per naming call."""
+    """``tuple(mol.GetAtoms())`` in index order, cached per naming call."""
     return _cached(mol, _NS_ATOMS, _fresh_atoms, Chem.Mol.GetNumAtoms, _atom_sig)
 
 
 def bonds_of(mol) -> Tuple[Chem.Bond, ...]:
-    """``tuple(mol.GetBonds)`` in index order, cached per naming call."""
+    """``tuple(mol.GetBonds())`` in index order, cached per naming call."""
     return _cached(mol, _NS_BONDS, _fresh_bonds, Chem.Mol.GetNumBonds, _bond_sig)
 
 
@@ -107,10 +107,10 @@ def _fresh_neighbors(mol) -> Tuple[Tuple[int, ...], ...]:
 
 
 def neighbors_of(mol) -> Tuple[Tuple[int, ...], ...]:
-    """``tuple(tuple(n.GetIdx for n in atom.GetNeighbors) for atom in mol.GetAtoms)``, cached per
-    naming call: the neighbour atom indices of every atom, in the order ``GetNeighbors`` gives them. A
+    """``tuple(tuple(n.GetIdx() for n in atom.GetNeighbors()) for atom in mol.GetAtoms())``, cached per
+    naming call: the neighbour atom indices of every atom, in the order ``GetNeighbors()`` gives them. A
     walk of a fragment through these tuples costs plain list steps, where the same walk through
-    ``GetAtomWithIdx(i).GetNeighbors`` costs two RDKit calls and a generator per atom. The bonds of a
+    ``GetAtomWithIdx(i).GetNeighbors()`` costs two RDKit calls and a generator per atom. The bonds of a
     ``Chem.Mol`` cannot change (an RWMol is never cached), so the tuple is exact for the scope."""
     return _cached(mol, _NS_NEIGHBORS, _fresh_neighbors, Chem.Mol.GetNumAtoms, lambda t: t)
 
@@ -155,15 +155,15 @@ def canon_smiles(smi: str) -> str:
 
 
 def caches(mol) -> bool:
-    """True when:func:`cached_by_key` would store a value for ``mol`` (a naming scope is open, the
+    """True when :func:`cached_by_key` would store a value for ``mol`` (a naming scope is open, the
     cache is on, and ``mol`` is not an RWMol): a caller skips building a costly key when it is False."""
     return _MODE != "off" and not isinstance(mol, Chem.RWMol) and _cache_var.get() is not None
 
 
 def cached_by_key(mol, ns: str, key, fresh):
-    """Memoise ``fresh`` under ``(ns, id(mol), key)`` for the naming scope (Lever E, 2026-09-12).
+    """Memoise ``fresh()`` under ``(ns, id(mol), key)`` for the naming scope (Lever E, 2026-09-12).
     The entry pins ``mol`` so its id cannot be recycled; RWMol is never cached; verify mode
-    recomputes on every hit and raises:class:`MolCacheMismatchError` on a difference. The caller
+    recomputes on every hit and raises :class:`MolCacheMismatchError` on a difference. The caller
     puts everything the value depends on into ``key`` (see ring_selection.ring_system_score)."""
     if _MODE == "off" or isinstance(mol, Chem.RWMol):
         return fresh()

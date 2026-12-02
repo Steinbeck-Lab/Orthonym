@@ -97,7 +97,7 @@ def test_integration_regressions_unchanged(namer, smi, expected):
 def test_integration_bile_acid_taurine_conjugate_now_named(namer):
     # A steroid/bile-acid taurine conjugate (cholan-24-amide of taurine,
     # anion form) used to fail closed: the steroid ring system with its own
-    # substituents had no '-yl' prefix. DT4 F2b builds it,;
+    # substituents had no '-yl' prefix. DT4 F2b builds it (
     # for the descriptor at the front of the prefix), and the chain
     # with the principal group is the parent. RT-verified:
     # an InChIKey on both sides.

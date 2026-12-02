@@ -1,26 +1,26 @@
-"""(c) outranks (f): the principal characteristic group takes the low locant.
+"""outranks the principal characteristic group takes the low locant.
 
-§** "NUMBERING"** (``the Blue Book Blue Book``) verbatim:
+(the Blue Book) verbatim:
 
     When several structural features appear in cyclic and acyclic compounds, low
     locants are assigned to them in the following decreasing order of seniority:
 
 and the ordered criteria, each on its own line:
 
-    :3227 (a) fixed numbering in chains, rings, or ring systems
-    :3246 (b) indicated hydrogen for unsubstituted compounds
-    :3256 (c) principal characteristic groups and free valences (suffixes);
-    :3270 (d) 'added indicated hydrogen'
-    :3288 (e) saturation/unsaturation
-    :3301 (f) detachable alphabetized prefixes, all considered together in a
+    (a) fixed numbering in chains, rings, or ring systems
+    (b) indicated hydrogen for unsubstituted compounds
+    (c) principal characteristic groups and free valences (suffixes);
+    (d) 'added indicated hydrogen'
+    (e) saturation/unsaturation
+    (f) detachable alphabetized prefixes, all considered together in a
            series of increasing numerical order;
-    :3307 (g) lowest locants for the substituent cited first as a prefix
-    :3320 (h) nonstandard valence state
+    (g) lowest locants for the substituent cited first as a prefix
+    (h) nonstandard valence state
 
 Benzene has no fixed numbering (a) and no indicated hydrogen (b), so **(c)
 decides**, four places above (f).
 
-The defect these tests pin: ``orient_benzene``'s (c) tier was reached but
+The defect these tests pin: ``orient_benzene``'s tier was reached but
 handed an EMPTY set, because the caller derived the principal-characteristic-group
 ring atoms from the ``is_suffix`` marker alone. A phenolic -OH is still spelled as
 the *prefix* ``hydroxy`` at orientation time and is promoted to the ``-ol`` suffix
@@ -30,7 +30,7 @@ only later, so criterion (c) never ran and the chloro prefix took locant 1.
 ``1-chloro-2,3,4,5,6-pentamethylbenzene``: the same six-substituent shape as the
 defect but with **no principal characteristic group at all**, so (c) is vacuous and
 (f)+(g) legitimately govern. A "fix" that also moved this row would have
-implemented "lowest locant to the ring's first substituent", not (c).
+implemented "lowest locant to the ring's first substituent", not.
 """
 
 import pytest
@@ -71,14 +71,14 @@ P14_4_C_TARGETS = [
     # substituent for position 1". Here 'hydroxy' < 'iodo', so the pre-fix numberer
     # already gave locant 1 to a hydroxy -- and was STILL wrong, because nothing
     # minimised the suffix SET: it emitted '2-iodobenzene-1,3,4,5,6-pentol', suffix
-    # {1,3,4,5,6}. (c) requires the whole set to be lowest, {1,2,3,4,5}.
+    # {1,3,4,5,6}. requires the whole set to be lowest, {1,2,3,4,5}.
     ("Oc1c(O)c(O)c(O)c(O)c1I", "6-iodobenzene-1,2,3,4,5-pentol"),
 ]
 
 
 @pytest.mark.parametrize("smiles,expected", P14_4_C_TARGETS)
 def test_pcg_takes_the_low_locant(smiles, expected):
-    """(c): the suffix locant set is minimised BEFORE the prefixes."""
+    """the suffix locant set is minimised BEFORE the prefixes."""
     assert name_compound(smiles) == expected
 
 
@@ -110,11 +110,11 @@ P14_4_NEGATIVES = [
     ("Oc1c(O)c(O)cc(Cl)c1", "5-chlorobenzene-1,2,3-triol"),
     ("Oc1cc(Cl)cc(O)c1O", "5-chlorobenzene-1,2,3-triol"),
     ("Oc1c(C)c(O)c(C)c(O)c1C", "2,4,6-trimethylbenzene-1,3,5-triol"),
-    #: -ol outranks -thiol, so the SH stays a sulfanyl prefix. The numbering
+    # -ol outranks -thiol, so the SH stays a sulfanyl prefix. The numbering
     # hint must agree with that (it did not before: the tier anchored the THIOL).
     ("Oc1ccccc1S", "2-sulfanylphenol"),
-    #: thiol outranks amine. The suffix locant is cited beside a prefix
-    #, the Blue Book; 'sodium 4-methylbenzene-1-thiolate (PIN)', the Blue Book).
+    # thiol outranks amine. The suffix locant is cited beside a prefix
+    # (the Blue Book; 'sodium 4-methylbenzene-1-thiolate (PIN)', the Blue Book).
     ("Nc1ccccc1S", "2-aminobenzene-1-thiol"),
     ("Sc1ccc(Cl)cc1", "4-chlorobenzene-1-thiol"),
     # A suffix SENIOR to -ol is present, so the OH stays a hydroxy prefix.
@@ -128,7 +128,7 @@ P14_4_NEGATIVES = [
 
 @pytest.mark.parametrize("smiles,expected", P14_4_NEGATIVES)
 def test_negatives_do_not_move(smiles, expected):
-    """Rows correct before the (c) fix and still correct after it."""
+    """Rows correct before the fix and still correct after it."""
     assert name_compound(smiles) == expected
 
 
@@ -158,9 +158,9 @@ GOLD_DERIVED = [
     ("CCc1ccc(cc1)S(=O)(=O)OC", "methyl 4-ethylbenzene-1-sulfonate"),
     ("Cc1ccc(cc1)S(=O)(=O)O", "4-methylbenzene-1-sulfonic acid"),
     # The gold PIN (was a KNOWN-DEFECT SNAPSHOT with a bare 'N-'). 2026-09-25
-    # (pre-existing-failures plan, Task 5) change-asserted-value: (the Blue Book): "Superscript arabic numbers, which are the locants of the parent structure, are used to differentiate the nitrogen atoms of di- and polyamines"; "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine (PIN)" (:26404). The
+    # (pre-existing-failures plan, Task 5) change-asserted-value: (the Blue Book): "Superscript arabic numbers, which are the locants of the parent structure, are used to differentiate the nitrogen atoms of di- and polyamines"; "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine (PIN)". The
     # ASSIGNMENT is what Task 9b is responsible for -- '(4-aminophenyl)' on the
-    # LOWER nitrogen, as (g) requires ('aminoanilino' is cited before
+    # LOWER nitrogen, as requires ('aminoanilino' is cited before
     # 'anilino') -- so this row still catches the assignment flipping. OPSIN RT exact.
     ("Nc1ccc(Nc2ccc(Nc3ccccc3)cc2)cc1",
      "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine"),
@@ -204,7 +204,7 @@ P41_REANCHOR_NAMES = [
 
 @pytest.mark.parametrize("smiles,expected", P41_REANCHOR_NAMES)
 def test_p41_reanchor_is_name_visible(smiles, expected):
-    """ seniority decides which group is the suffix -- asserted as a NAME."""
+    """seniority decides which group is the suffix -- asserted as a NAME."""
     assert name_compound(smiles) == expected
 
 
@@ -213,7 +213,7 @@ def test_p41_reanchor_is_name_visible(smiles, expected):
 # --------------------------------------------------------------------------
 
 def _pcg_atoms(smiles):
-    """The (c) ring-atom set the production wiring actually computes."""
+    """The ring-atom set the production wiring actually computes."""
     from rdkit import Chem
     from orthonym.perception.functional_groups import detect_functional_groups
     from orthonym.rules.seniority import get_principal_group
@@ -251,7 +251,7 @@ def test_discriminator_empty_when_no_suffix_and_no_promotable_group():
 
 
 def test_discriminator_picks_only_the_senior_group_p41():
-    """: with -ol and -thiol both present only the -ol is the PCG.
+    """with -ol and -thiol both present only the -ol is the PCG.
 
     Before this change the set was the THIOL's ring atom (the only ``is_suffix``
     one), i.e. the numbering hint contradicted the emitted ``2-sulfanylphenol``.
@@ -298,7 +298,7 @@ def test_discriminator_ignores_hydroxy_when_a_senior_suffix_is_present():
 
 
 def test_discriminator_excludes_a_co_occurring_junior_SUFFIX_p41():
-    """★: with -carboxylic acid AND -sulfonic acid both already ``is_suffix``,
+    """★ with -carboxylic acid AND -sulfonic acid both already ``is_suffix``,
     only the SENIOR one is the principal characteristic group.
 
     The pre-existing callers passed the UNION of every ``is_suffix`` ring atom, so
@@ -325,10 +325,10 @@ def test_discriminator_falls_back_to_legacy_without_a_principal_group():
     """Fail toward current behaviour: no principal group -> the legacy is_suffix set.
 
     ⚠ Task 9b repair: this used to run on the PENTOL, whose legacy answer is ALSO
-    ``set``, so ``== set`` was tautological -- it passed whether the fallback
+    ``set()``, so ``== set()`` was tautological -- it passed whether the fallback
     returned the legacy union or nothing at all. It now runs on a molecule whose
     legacy ``is_suffix`` union is NON-empty and asserts that exact set, so a
-    fallback that returned ``set`` instead would fail.
+    fallback that returned ``set()`` instead would fail.
     """
     from rdkit import Chem
     from orthonym.perception.functional_groups import detect_functional_groups
@@ -376,11 +376,11 @@ def test_discriminator_respects_the_functional_class_guard():
     because ``'azide'`` was a dead key the detector could never emit). It is now
     labelled for what it is: a snapshot of a KNOWN DEFECT.
 
-    Derived at source, not guessed: ``the Blue Book Blue Book`` item (p)
-    records that the -N=C=O group "and its chalcogen analogues... have been added
+    Derived at source, not guessed: the Blue Book item (p)
+    records that the -N=C=O group "and its chalcogen analogues ... have been added
     to the list of characteristic groups that are ALWAYS cited as prefixes in
-    substitutive nomenclature"; ``:26003`` repeats it for isocyanates; and
-    ``:26014`` gives ``4-isocyanatobenzene-1-sulfonyl chloride (PIN)`` --
+    substitutive nomenclature"; repeats it for isocyanates; and
+    gives ``4-isocyanatobenzene-1-sulfonyl chloride (PIN)`` --
     isocyanato as a detachable prefix WITH a suffix on the parent. A group that can
     never be a suffix cannot outrank -ol, so the PIN is
     ``6-isocyanatobenzene-1,2,3,4,5-pentol``. The PIN is pinned xfail-strict in
@@ -400,7 +400,7 @@ def _parent_selection_locant_hint(smiles):
 
     ⚠ Task 9b repair: this helper used to ASSIGN ``features.principal_group``
     itself, which concealed the fact that the whole anchor was a NO-OP for every
-    external caller -- ``compute_features`` runs ``_perceive`` only, so the
+    external caller -- ``compute_features()`` runs ``_perceive`` only, so the
     attribute is ``None`` there. Nothing is assigned now; the production fallback
     inside ``_build_ring_info_for_parent_selection`` has to do the work.
     """
@@ -431,7 +431,7 @@ def test_locant_hint_agrees_with_the_emitted_name():
     """The parent-selection locant HINT and the emitted NAME must agree.
 
     namer.py Branch 3 publishes an independent benzene numbering used for parent
-    selection and stereo locants. It derived its (c) anchor from ``is_suffix``
+    selection and stereo locants. It derived its anchor from ``is_suffix``
     too, so for a phenol it disagreed with the name the composer emitted. Both now
     consult ``principal_group_ring_atoms``. Without this the two could drift apart
     silently -- no name-level test can see it.

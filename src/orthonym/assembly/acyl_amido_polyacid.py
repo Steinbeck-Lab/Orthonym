@@ -1,13 +1,13 @@
 """The amido prefix of an acyl branch that carries a second carboxylic acid (Asp, Glu).
 
- method (1) (the Blue Book-32998) writes ``-NH-CO-R`` as the amide name with
+method (1) (the Blue Book) writes ``-NH-CO-R`` as the amide name with
 its final 'e' changed to 'o'. ``acyl_amido_prefix_from_branch`` gets there by naming the ACID
 ``HO-CO-R`` and turning '...oic acid' into '...amido'; for an acyl whose R holds another COOH
 that acid is a diacid ('2-aminobutanedioic acid'), one amido prefix cannot be read off it
 (``acid_name_to_amido_prefix`` declines on purpose), and the whole peptide was declined at the
 default tier. The Blue Book spells such an acyl with the second acid as 'carboxy' on the chain
 that ends at the amide carbon: "Substituent groups with the free valence on a
-nitrogen atom" (:54456), ``-HN-CO-[CH2]2-CH(NH2)-COOH`` is '4-amino-4-carboxybutanamido' (:54470).
+nitrogen atom"``-HN-CO-[CH2]2-CH(NH2)-COOH`` is '4-amino-4-carboxybutanamido'.
 
 The acyl namer already writes that form when the acyl hangs on a carbon: ``-CO-CH(NH2)-CH2-COOH``
 on a carbon is '(2S)-2-amino-3-carboxypropanoyl'. So the amide nitrogen is replaced by a carbon
@@ -101,14 +101,14 @@ def ordinary_amido_is_the_acyl(mol, n_idx: int, carbonyl_c: int, sub_atoms, amid
 
 
 def acyl_name_is_the_acyl(mol, n_idx: int, carbonyl_c: int, sub_atoms, acid_name: str, acyl_name: str) -> bool:
-    """False when ``acyl_name``, the acyl prefix of ``acid_name`` ('...oic acid' turned into '...oyl',
+    """False when ``acyl_name``, the acyl prefix of ``acid_name`` ('...oic acid' turned into '...oyl'
     "changing the ending 'oic acid' to 'oyl'", the Blue Book), is the acyl of another group than the one at
     ``carbonyl_c`` of the N-attached acyl ``sub_atoms``.
 
     An acyl that holds a second free COOH has an acid name whose '...oic acid' may be that other group: the acid
     '2-({[...]amino}oxy)-2-methylpropanoic acid' of 'C(=O)C(=NOC(C)(C)C(=O)O)Ar' cites the carboxyl of the acyl as
     'carboxy', and '...-2-methylpropanoyl' is the acyl of the other. The acyl chloride the name stands for
-    ('...oyl chloride', must read back from OPSIN as the acyl chloride of the acyl on the full InChIKey.
+    ('...oyl chloride') must read back from OPSIN as the acyl chloride of the acyl on the full InChIKey.
     Unchecked (True): an acyl with no second acid (the ordinary route's), and an acid name that is a poly-acid or a
     functional replacement acid (``acid_name_to_amido_prefix`` has no spelling for it: its '...oyl' is a divalent
     group, which this single-acyl read-back does not describe; the validity gate rejects such a name when it is wrong)."""

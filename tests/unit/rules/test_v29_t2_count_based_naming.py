@@ -5,10 +5,10 @@ acyclic, all-carbon chain attached at one of its two termini. ``(name, count)``
 is not injective, so any site that hands it a count it has not proved to
 describe that shape renames the molecule::
 
-    -CH2CH2CH3 -> 'propyl' (honest)
-    -CH2CH=CH2 -> 'propyl' (allyl spelled as the alkane)
-    -CH2C#CH -> 'propyl' (propargyl spelled as the alkane)
-    -CH2CH2SO3- -> 'ethyl' (the sulfonate dropped on the floor)
+    -CH2CH2CH3   -> 'propyl'   (honest)
+    -CH2CH=CH2   -> 'propyl'   (allyl spelled as the alkane)
+    -CH2C#CH     -> 'propyl'   (propargyl spelled as the alkane)
+    -CH2CH2SO3-  -> 'ethyl'    (the sulfonate dropped on the floor)
 
 Three demonstrated sites did exactly that, each in a different way:
 
@@ -127,13 +127,13 @@ def test_s4_butenyl_is_not_butyl(ungated_namer):
 # ---------------------------------------------------------------------------
 
 def test_multiplied_alkenyl_prefix_takes_di_and_parentheses():
-    """ 'Parentheses (round brackets)... are used to enclose multiplied
-    components that are:... (b) simple substituent prefixes modified by 'ene'
-    and 'yne' endings and that have locants' (the Blue Book,:7104; its own
+    """ 'Parentheses (round brackets) ... are used to enclose multiplied
+    components that are: ... (b) simple substituent prefixes modified by 'ene'
+    and 'yne' endings and that have locants' (the Blue Book; its own
     example is 'di(prop-1-en-2-yl)' (preferred prefix), and the Blue Book carries the
     PIN '1,1-dimethyl-3,4-di(prop-1-en-2-yl)germolane').
 
-    'di', NOT 'bis': every clause of (:7104) is gated on the component
+    'di', NOT 'bis': every clause of is gated on the component
     being SUBSTITUTED — '(a) compound or complex (i.e. substituted) prefixes' —
     and an unsubstituted alkenyl prefix is neither.
 
@@ -146,7 +146,7 @@ def test_multiplied_alkenyl_prefix_takes_di_and_parentheses():
         Chem.MolFromSmarts("[CX3](=O)[NX3]([#6])[#6]"))
     assert match, "the tertiary-amide SMARTS must match"
     out = get_n_n_dialkyl_carbamoyl_prefix(mol, match)
-    #: carbamoyl N-locant omitted; 'di' + enclosed alkenyl stem.
+    # carbamoyl N-locant omitted; 'di' + enclosed alkenyl stem.
     assert out == "di(prop-2-en-1-yl)carbamoyl", out
     assert "bis(" not in out
 
@@ -157,7 +157,7 @@ def test_saturated_dialkyl_carbamoyl_is_byte_identical():
     match = mol.GetSubstructMatch(
         Chem.MolFromSmarts("[CX3](=O)[NX3]([#6])[#6]"))
     assert get_n_n_dialkyl_carbamoyl_prefix(mol, match) == (
-        "dipropylcarbamoyl")  #: N-locant omitted
+        "dipropylcarbamoyl")  # N-locant omitted
 
 
 def test_mono_n_alkyl_carbamoyl_saturated_is_byte_identical():
@@ -169,11 +169,11 @@ def test_mono_n_alkyl_carbamoyl_saturated_is_byte_identical():
         Chem.MolFromSmarts("[CX3](=O)[NX3H1][#6]"))
     assert len(matches) == 1, matches
     out = get_n_alkyl_carbamoyl_prefix(mol, matches[0])
-    assert out == "propylcarbamoyl", out  #: N-locant omitted
+    assert out == "propylcarbamoyl", out  # N-locant omitted
 
 
 def test_mono_n_alkyl_carbamoyl_alkenyl_gains_its_marks():
-    """The other half of: once an 'ene'-ending prefix with locants can
+    """The other half of once an 'ene'-ending prefix with locants can
     reach the interpolation, it must be enclosed."""
     mol = Chem.MolFromSmiles("OC(=O)CCCC(=O)NCC=C")
     matches = mol.GetSubstructMatches(
@@ -256,7 +256,7 @@ def test_s2_taurine_amide_names_correctly_end_to_end(ungated_namer):
     N-acyl-substituent form built on top of that wrong-chain selection.
     a phase lead a fixed principal-chain selection for heteroatom-only-suffix
     acids (sulfonic/sulfinic/phosphonic/phosphinic now register their
-    S/P-bearing carbon so criterion 1,, picks the correct chain), so
+    S/P-bearing carbon so criterion 1, picks the correct chain), so
     this molecule now names via the same acylamido form as its siblings in
     test_acyl_taurine.py (2-acetamidoethane-1-sulfonate,
     2-formamidoethane-1-sulfonate, 2-propanamidoethane-1-sulfonate).
@@ -284,8 +284,8 @@ def test_s2_does_not_fabricate_a_c43_chain(ungated_namer):
     ("OC(=O)CCNC(=O)NC", "3-[(methylcarbamoyl)amino]propanoic acid"),
     # was '5-(dipropylamino)-5-(dipropylcarbamoyl)pentanoic acid', which cites the
     # amide twice (OPSIN: a different molecule, QGSHOJKPRHEBFA). The chain-end
-    # -CO-NR2 is 'oxo' + the amino side, the Blue Book;
-    # 'anilino(oxo)acetic acid (PIN)':30398); breadth job 3.
+    # -CO-NR2 is 'oxo' + the amino side (the Blue Book;
+    # 'anilino(oxo)acetic acid (PIN)'); breadth job 3.
     ("OC(=O)CCCC(=O)N(CCC)CCC", "5-(dipropylamino)-5-oxopentanoic acid"),
     ("OC(=O)CCSCCC", "3-(propylsulfanyl)propanoic acid"),
     ("OC(=O)CCSCC(C)C", "3-[(2-methylpropyl)sulfanyl]propanoic acid"),

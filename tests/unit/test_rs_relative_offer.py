@@ -21,7 +21,7 @@ pytestmark = pytest.mark.opsin_gate
 
 @pytest.mark.parametrize("smiles,name", [
     ("O[C@H]1CC[C@H](O)CC1", "trans-cyclohexane-1,4-diol"),                               # the Blue Book
-    ("O[C@H]1CC[C@@H](O)CC1", "cis-cyclohexane-1,4-diol"),                                #:48111
+    ("O[C@H]1CC[C@@H](O)CC1", "cis-cyclohexane-1,4-diol"),                                #
     ("N[C@H]1CC[C@H](C(=O)O)CC1", "trans-4-aminocyclohexane-1-carboxylic acid"),
     ("C[C@H]1CC[C@H](O)CC1", "trans-4-methylcyclohexan-1-ol"),
     ("C[C@H]1CC[C@H](OC(C)=O)CC1", "trans-4-methylcyclohexyl acetate"),
@@ -35,20 +35,20 @@ pytestmark = pytest.mark.opsin_gate
     ("COC(=O)[C@H]1CC[C@H](C)CC1", "methyl trans-4-methylcyclohexane-1-carboxylate"),
 ])
 def test_relative_name_replaces_the_floor_name(smiles, name):
-    # (:48155,:48163); (:48103)
+    #
     row = name_best_effort(smiles)
     assert row["name"] == name and row["is_pin"] is False, row
     assert_full_rt(row["name"], smiles)
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # with (the Blue Book,:7478): the stereo parentheses are gone,
+    # with (the Blue Book): the stereo parentheses are gone,
     # so the group that held the block and every group around it move down one level
     ("OC(=O)C[C@H]1CC[C@H](C)CC1", "(trans-4-methylcyclohexyl)acetic acid"),
     ("C[C@H]1CC[C@H](N2CCCCC2)CC1", "1-(trans-4-methylcyclohexyl)piperidine"),
     ("C[C@H]1CC[C@H](NC(N)=O)CC1", "(trans-4-methylcyclohexyl)urea"),
     ("C[C@H]1CC[C@H](CC(=O)OCC)CC1", "ethyl (trans-4-methylcyclohexyl)acetate"),
-    ("C[C@H]1CC[C@H](CN2CCCCC2)CC1", "1-[(trans-4-methylcyclohexyl)methyl]piperidine"),   # two levels: {} becomes
+    ("C[C@H]1CC[C@H](CN2CCCCC2)CC1", "1-[(trans-4-methylcyclohexyl)methyl]piperidine"),   # two levels: {[( )]} becomes [( )]
     ("C[C@H]1CC[C@@H](CN2CCCCC2)CC1", "1-[(cis-4-methylcyclohexyl)methyl]piperidine"),
     ("C[C@H]1CC[C@H](COCC(=O)O)CC1", "[(trans-4-methylcyclohexyl)methoxy]acetic acid"),
 ])
@@ -76,7 +76,7 @@ def _stripped_skeleton_is_the_inputs(name, smiles):
 # default tier gives, name and label (pin_unverified). Evidence: the Blue Book, ``### Achiral
 # cyclic compounds``, '(1r,4r)-4-chloro-4-methylcyclohexan-1-ol (PIN)' verbatim for the geminal pair; the Blue
 # Book is silent on the (1s,4s) pair and on 2,6-dimethyloxan-4-ol (UNVERIFIED by the source, the same rule
-# (a) with. Independent check (not the engine's CIP labeller): RDKit's rdCIPLabeler gives r,r /
+# with). Independent check (not the engine's CIP labeller): RDKit's rdCIPLabeler gives r,r /
 # s,s / (S, r, R) for the three inputs, and OPSIN reads the stereo-stripped names to each input's constitution.
 # Not independently checked: which of 2 and 6 takes R and which S in '(2R,4r,6S)'.
 def test_three_centres_get_the_default_tier_row_at_best_effort():
@@ -88,11 +88,11 @@ def test_three_centres_get_the_default_tier_row_at_best_effort():
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("C[C@]1(Cl)CC[C@H](O)CC1", "(1r,4r)-4-chloro-4-methylcyclohexan-1-ol"),    #:48115 (PIN), verbatim
+    ("C[C@]1(Cl)CC[C@H](O)CC1", "(1r,4r)-4-chloro-4-methylcyclohexan-1-ol"),    # (PIN), verbatim
     ("C[C@@]1(Cl)CC[C@H](O)CC1", "(1s,4s)-4-chloro-4-methylcyclohexan-1-ol"),
 ])
 def test_geminal_pair_ring_gets_the_default_tier_row_at_best_effort(smiles, name):
-    # the cis/trans name has no OPSIN reading ('trans-4-chloro-4-methylcyclohexan-1-ol',:48115)
+    # the cis/trans name has no OPSIN reading ('trans-4-chloro-4-methylcyclohexan-1-ol')
     row = name_best_effort(smiles)
     assert row["name"] == name == default_tier_row(smiles)["name"], row
     assert row["tier"] == "pin_unverified" and row["is_pin"] is False, row
@@ -117,7 +117,7 @@ def test_handoff_is_inert_without_rs():
 
 def test_two_ring_pairs_each_take_their_own_marks():
     # two blocks in one name: the enclosing marks of each block's chain are re-derived, rightmost
-    # block first, so the middle ring is written in  inside
+    # block first, so the middle ring is written in ( ) inside [ ]
     smiles = "O[C@H]1CC[C@H](CC[C@H]2CC[C@H](O)CC2)CC1"
     row = name_best_effort(smiles)
     assert row["name"] == "trans-4-[2-(trans-4-hydroxycyclohexyl)ethyl]cyclohexan-1-ol", row
@@ -142,7 +142,7 @@ def test_two_ring_pairs_of_one_molecule_in_either_sense_read_back():
 def test_labels_of_a_relative_name(smiles):
     # (the Blue Book, "Relative configuration: the stereodescriptors 'cis'
     # and 'trans'"): the general name is a correct systematic name that is not the preferred
-    # one (the PIN cites the lowercase r/s descriptors,, and OPSIN reads it in full
+    # one (the PIN cites the lowercase r/s descriptors), and OPSIN reads it in full
     row = name_best_effort(smiles)
     assert row["tier"] == "systematic_verified", row
     assert row["is_pin"] is False and row["verified"] == "opsin", row
@@ -157,7 +157,7 @@ def test_labels_of_a_relative_name(smiles):
 ])
 def test_a_relative_name_names_the_producer_of_the_name_it_was_made_from(smiles, name, producer):
     # (the Blue Book): the cis/trans name is the conversion of the name with lowercase
-    # r/s that a producer built for the whole molecule,:48103), so the row names that
+    # r/s that a producer built for the whole molecule, so the row names that
     # producer (the per-call record, metrics/producer_trail). The default tier's row for the same
     # molecule names the same producer: only the spelling of the stereodescriptor differs.
     row = name_best_effort(smiles)
@@ -216,7 +216,7 @@ def test_convert_pair_blocks_rederives_marks():
     assert "1-[(trans-4-methylcyclohexyl)methyl]piperidine" in out, out
     assert "1-[(cis-4-methylcyclohexyl)methyl]piperidine" in out, out
     for cand in out:
-        # a bracket that holds no parenthesis breaks the nesting order {[({})]}
+        # a bracket that holds no parenthesis breaks the nesting order {[({[( )]})]}
         assert not ("[" in cand and "(" not in cand[cand.index("["):]), cand
         assert "{" not in cand, cand
 
@@ -282,7 +282,7 @@ def test_the_gate_hands_over_a_withdrawn_lowercase_name_at_best_effort_only():
     smiles = "O[C@H]1CC[C@H](O)CC1"
     name = "(1r,4r)-cyclohexane-1,4-diol"
     rs.clear_withdrawn_names()
-    namer._CALLER_INPUT.smiles = smiles            # the outermost name sets this
+    namer._CALLER_INPUT.smiles = smiles            # the outermost name() sets this
     try:
         # default tier: the stereo-layer carve-out ships the name, nothing is handed over
         shipped = namer._final_opsin_validity_gate(name, smiles, None, general_fallback_tier=False)

@@ -1,6 +1,6 @@
 """A substituted metallocene drawn as a metal(2+) and two cyclopentadienide anions is named with its ocenyl prefix
 through its cyclopentyl drawing (``assembly.ocene_drawing``); OPSIN reads 'ferrocen-1-yl...' to the same drawing.
- (alphanumerical order) guards the rewrite; encloses the prefix, which has a locant."""
+(alphanumerical order) guards the rewrite; encloses the prefix, which has a locant."""
 import pytest
 
 from orthonym.assembly.ocene_drawing import rewrite_surrogate_prefix
@@ -32,7 +32,7 @@ def test_ocenyl_names(smiles, name):
     # a word that sorts between 'cyclopentyl' and 'ferrocenyl' (a compound prefix with its multiplier): at depth 0
     # the prefixes are cited again in order
     ("2-cyclopentyl-3-(2,6-dimethylanilino)pyridine", "3-(2,6-dimethylanilino)-2-(ferrocen-1-yl)pyridine"),
-    # inside a compound prefix: the marks around it step up, the Blue Book)
+    # inside a compound prefix: the marks around it step up (the Blue Book)
     ("(cyclopentylmethyl)benzene", "[(ferrocen-1-yl)methyl]benzene"),
     ("2-[4-(cyclopentylmethyl)piperazin-1-yl]pyrimidine", "2-{4-[(ferrocen-1-yl)methyl]piperazin-1-yl}pyrimidine"),
     ("1-bromo-4-(cyclopentylsulfanyl)benzene", "1-bromo-4-[(ferrocen-1-yl)sulfanyl]benzene"),
@@ -45,7 +45,7 @@ def test_the_rewrite_guards(name, expected):
 
 
 @pytest.mark.parametrize("surrogate_name, name", [
-    #: the ocenyl prefix takes its place among the depth-0 prefixes
+    # the ocenyl prefix takes its place among the depth-0 prefixes
     ("2-cyclopentyl-3-(2,6-dimethylanilino)-6-methylimidazo[1,2-a]pyridine",
      "3-(2,6-dimethylanilino)-2-(ferrocen-1-yl)-6-methylimidazo[1,2-a]pyridine"),
     ("1-cyclopentyl-4-(ethylamino)piperazine", "4-(ethylamino)-1-(ferrocen-1-yl)piperazine"),
@@ -53,11 +53,11 @@ def test_the_rewrite_guards(name, expected):
     ("6-cyclopentyl-4-phenyl-3,4-dihydropyrimidin-2(1H)-one", "6-(ferrocen-1-yl)-4-phenyl-3,4-dihydropyrimidin-2(1H)-one"),
     ("4-cyclopentylmorpholine", "4-(ferrocen-1-yl)morpholine"),
     ("(2E)-3-cyclopentyl-1-phenylprop-2-en-1-one", "(2E)-3-(ferrocen-1-yl)-1-phenylprop-2-en-1-one"),
-    # the cyclopentane parent is the ocene: (the Blue Book), 'ferrocenecarbaldehyde' (:3963)
+    # the cyclopentane parent is the ocene: (the Blue Book), 'ferrocenecarbaldehyde'
     ("cyclopentanecarboxylic acid", "ferrocenecarboxylic acid"),
     ("cyclopentanol", "ferrocenol"),
     # an unenclosed compound prefix is not rewritten; a locanted cyclopentane parent keeps its locants (the ocene
-    # ring is numbered as cyclopentane,
+    # ring is numbered as cyclopentane)
     ("1-cyclopentyloxybenzene", None),
     ("1,2-dimethylcyclopentane", "1,2-dimethylferrocene"),
     # a prefix already enclosed alone keeps its marks; a multiplied prefix after it is another prefix
@@ -71,8 +71,8 @@ def test_rewrite_cites_the_ocene_in_its_place(surrogate_name, name):
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles, name", [
-    # the amine is the suffix on the heterocycle, the Blue Book 'N-phenylpyridin-3-amine (PIN)
-    #... [not N-(pyridin-3-yl)aniline]'); was '3-(2,6-dimethylanilino)-...imidazo[1,2-a]pyridine' (lane/fa)
+    # the amine is the suffix on the heterocycle (the Blue Book 'N-phenylpyridin-3-amine (PIN)
+    # ... [not N-(pyridin-3-yl)aniline]'); was '3-(2,6-dimethylanilino)-...imidazo[1,2-a]pyridine' (lane/fa)
     ("[CH-]1C=CC=C1.Cc1ccc2nc(C3=CC=C[CH-]3)c(Nc3c(C)cccc3C)n2c1.[Fe+2]",
      "N-(2,6-dimethylphenyl)-2-(ferrocen-1-yl)-6-methylimidazo[1,2-a]pyridin-3-amine"),
     ("[CH-]1C=CC=C1.C1COCCN1C1=CC=C[CH-]1.[Fe+2]", "4-(ferrocen-1-yl)morpholine"),
@@ -96,12 +96,12 @@ def test_rewrite_of_a_ring_with_more_groups(name, groups, expected):
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,name", [
-    # (the Blue Book): the positions of the second ring are primed ('1'-methylruthenocene',:40139)
+    # (the Blue Book): the positions of the second ring are primed ('1'-methylruthenocene')
     ("C[C-]1C=CC=C1.C[C-]1C=CC=C1.[Fe+2]", "1,1'-dimethylferrocene"),
     ("CC(C)(C)[C-]1C=CC(C)=C1.C[C-]1C=CC=C1.[Fe+2]", "1-tert-butyl-1',3-dimethylferrocene"),
     ("OC(=O)[C-]1C=CC=C1.OC(=O)[C-]1C=CC=C1.[Fe+2]", "ferrocene-1,1'-dicarboxylic acid"),
     ("OC(=O)[C-]1C=CC=C1.C[C-]1C=CC=C1.[Fe+2]", "1'-methylferrocene-1-carboxylic acid"),
-    # the same group of another parent on both rings: the multiplicative name, the book's own PIN (:40133)
+    # the same group of another parent on both rings: the multiplicative name, the book's own PIN
     ("CC(=O)[C-]1C=CC=C1.CC(=O)[C-]1C=CC=C1.[Fe+2]", "1,1'-(ferrocene-1,1'-diyl)di(ethan-1-one)"),
     ("OC[C-]1C=CC=C1.OC[C-]1C=CC=C1.[Fe+2]", "(ferrocene-1,1'-diyl)dimethanol"),
     ("c1ccc(cc1)P(c1ccccc1)[C-]1C=CC=C1.c1ccc(cc1)P(c1ccccc1)[C-]1C=CC=C1.[Fe+2]",
@@ -167,7 +167,7 @@ def test_a_failing_ocene_drawing_does_not_abort_the_naming(monkeypatch):
 def test_the_default_tier_engine_does_not_open_the_drawing_again(monkeypatch):
     """With the default tier's rule off (the raw-output switch ORTHONYM_DISABLE_OPSIN_VALIDITY_GATE), each engine used
     to ask its own default-tier engine for the name of the ocene, which asked its own again: 190 engines deep, until a
-    RecursionError broke the outermost name exit and left its request tier behind. One drawing run per call now."""
+    RecursionError broke the outermost name() exit and left its request tier behind. One drawing run per call now."""
     from orthonym import name_compound, namer
     from orthonym.assembly import ocene_drawing
     from orthonym.wallclock import leaked_naming_state

@@ -6,7 +6,7 @@ at the front of the whole name with the substituent's locant ('(1E)-4-{...[(...-
 acid', C-1 of 'methyl'). OPSIN reads such a name back exactly, because a front descriptor that finds no bond in the
 parent is tried on every group of the name, so no read-back sees it.
 
- "Naming of stereoisomers" (the Blue Book,:44643): "When they relate to substituent groups, they are
+"Naming of stereoisomers" (the Blue Book): "When they relate to substituent groups, they are
 cited at the front of the corresponding prefix." "Specification by stereodescriptors 'E' and 'Z'"
 (the Blue Book), (1)(a): the double bond of an 'ylidene' group is "an integral part of the parent structure;
 the stereodescriptor is placed at the front of the substitutive name, preceded by the locant indicating its point of
@@ -46,7 +46,7 @@ SCOPE_CASES = [
     ("C=C\\1C(=CN/C1=C/C=C)CC(=O)O",
      "[(5E)-4-methylidene-5-(prop-2-en-1-ylidene)-1H-pyrrol-3-yl]acetic acid"),
     # the C=C joins the thiazolidine to 'methyl': front of the '[(...ylidene)methyl]' prefix, bare (C-1 of methyl
-    # is not cited, (was '(1Z)-N-[(4-{[3-(4-chlorophenyl)-...ylidene]methyl}-...)acetyl]pyrrolidine')
+    # is not cited) (was '(1Z)-N-[(4-{[3-(4-chlorophenyl)-...ylidene]methyl}-...)acetyl]pyrrolidine')
     ("ClC1=CC=C(C=C1)N1C(S\\C(\\C1=O)=C/C1=CC(=C(OCC(=O)N2CCCC2)C=C1)OC)=S",
      "N-[(4-{(Z)-[3-(4-chlorophenyl)-4-oxo-2-sulfanylidene-1,3-thiazolidin-5-ylidene]methyl}-2-methoxyphenoxy)"
      "acetyl]pyrrolidine"),
@@ -78,7 +78,7 @@ def test_descriptor_at_the_front_of_its_part(smiles, expected):
 
 def test_word_fronts_are_places_and_count_as_the_front():
     from orthonym.rules.prefix_stereo import _places, _without_word_front_blocks
-    # the acid word of an ester is a front of its own: the part the descriptor relates to), tried before 0
+    # the acid word of an ester is a front of its own (the part the descriptor relates to), tried before 0
     assert _places("methyl {3-[a]b}acetate")[-2:] == [7, 0]
     assert _without_word_front_blocks("methyl (2Z)-but-2-enoate") == "methyl but-2-enoate"
     assert _without_word_front_blocks("2-[(Z)-a]b") == "2-[(Z)-a]b"
@@ -87,7 +87,7 @@ def test_word_fronts_are_places_and_count_as_the_front():
 @pytest.mark.opsin_gate
 def test_a_double_bond_inside_an_ylidene_group_stays_in_that_group():
     # review 2026-11-12: C-2=C-3 of 'prop-2-en-1-ylidene' is not the bond that joins the group to its host (C-1=C-2
-    # of the dinitrile carries two CN and is not stereogenic), so (1)(a) does not move it to the front
+    # of the dinitrile carries two CN and is not stereogenic), so (a) does not move it to the front
     from orthonym.namer import _self_consistency_full_key, _try_compose_input_stereo
     smiles = "N#CC(C#N)=C/C=C/c1ccc([C@H](C)Cl)cc1"
     name = _try_compose_input_stereo("{3-[4-(1-chloroethyl)phenyl]prop-2-en-1-ylidene}propanedinitrile", smiles,

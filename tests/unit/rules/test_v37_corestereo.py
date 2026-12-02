@@ -105,8 +105,8 @@ _CANARIES = [
         # fused system (naphthalene + methano bridge) and ships that name, not the
         # von Baeyer '(1S,8R)-4-(2-methoxyethyl)-2,2,7,7-tetramethyltricyclo
         # [6.2.1.0^3,8]undec-3-ene' this canary used to pin. (the Blue Book
-        #:23831) with "fused ring systems > bridged fused systems > non-fused bridged
-        # systems" (:23843); example:23875/:23883, "the bridged fused ring name is
+        #) with "fused ring systems > bridged fused systems > non-fused bridged
+        # systems"; example, "the bridged fused ring name is
         # preferred to the von Baeyer name". OPSIN 2.9.0 reads this name back to the
         # input's FULL InChIKey (an InChIKey, stereo layer included:
         # the (2S,4aR) descriptors are the same stereoisomer as the old (1S,8R)).

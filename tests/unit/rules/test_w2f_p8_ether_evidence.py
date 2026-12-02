@@ -2,9 +2,9 @@
 
 Two constitutionally identical para-(1-chloroethyl)phenyl rings joined by O, one
 arm R and one S. Multiplicative is disallowed; the substitutive PIN is
-chosen with the R arm first-cited, 'R' precedes 'S'). The parent ring is
-the one bearing R, so its own 1-chloroethyl (cited before the...phenoxy complex
-prefix) carries (1R). the Blue Book (Example 2),:22603.
+chosen with the R arm first-cited ('R' precedes 'S'). The parent ring is
+the one bearing R, so its own 1-chloroethyl (cited before the ...phenoxy complex
+prefix) carries (1R). the Blue Book (Example 2),.
 
 Determinism: the parent choice is a name-string comparison, so 10 random SMILES
 respellings must all yield one identical name.

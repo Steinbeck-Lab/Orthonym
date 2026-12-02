@@ -15,12 +15,12 @@ is such a name; the standard InChIKey sees neither the radical nor the bond orde
 ``validation/radical_identity.py``), so only the reading of the name can refuse it.
 
 The rule applied here: a name is read back WITH ``-r`` only when the input structure has radical
-electrons (RDKit ``Atom.GetNumRadicalElectrons > 0`` on any atom), the only inputs whose names may
-cite a free valence. The input is the SMILES given to the INNERMOST live ``name`` frame of the
+electrons (RDKit ``Atom.GetNumRadicalElectrons() > 0`` on any atom), the only inputs whose names may
+cite a free valence. The input is the SMILES given to the INNERMOST live ``name()`` frame of the
 thread (``fragment_naming.innermost_name_input``): the engine names the radical fragments of a
-closed-shell input through nested ``name`` calls (the nitro group is named as ``O=[N+][O-]``), and
+closed-shell input through nested ``name()`` calls (the nitro group is named as ``O=[N+][O-]``), and
 those frames read for their own fragment. After the outermost frame has returned, the labels that
-``name_tiered`` sets read for its input (``reading_base_for``). Outside any ``name`` call and
+``name_tiered`` sets read for its input (``reading_base_for``). Outside any ``name()`` call and
 ``name_tiered`` there is none and the legacy reading (``-r``) stays, so a direct use of the oracle,
 a script or a test of it is unchanged.
 
@@ -36,10 +36,10 @@ import contextvars
 from functools import lru_cache
 
 # Set by ``reading_for``: the reading of one check whose molecule is known, in force over the
-# input of the thread's outermost ``name``.
+# input of the thread's outermost ``name()``.
 _FORCED = contextvars.ContextVar("orthonym_read_back_radicals", default=None)
-# Set by ``reading_base_for``: the input of a ``name_tiered`` call, read when no ``name`` frame is
-# live (the label logic that runs after ``name`` returned).
+# Set by ``reading_base_for``: the input of a ``name_tiered`` call, read when no ``name()`` frame is
+# live (the label logic that runs after ``name()`` returned).
 _BASE = contextvars.ContextVar("orthonym_read_back_base_input", default=None)
 
 
@@ -74,7 +74,7 @@ def cache_key(name: str):
 def reading_for(mol):
     """The read-back inside the block is made for ``mol`` (a check that knows its molecule, e.g.
     the radical fragment ``route_charged`` names for a closed-shell input), not for the input of
-    the outermost ``name``: ``-r`` iff ``mol`` has radical electrons."""
+    the outermost ``name()``: ``-r`` iff ``mol`` has radical electrons."""
     token = _FORCED.set(any(a.GetNumRadicalElectrons() > 0 for a in mol.GetAtoms()))
     try:
         yield
@@ -95,8 +95,8 @@ def legacy_reading():
 
 @contextlib.contextmanager
 def reading_base_for(smiles):
-    """``name_tiered`` of ``smiles``: the label logic that runs after ``name`` returned (the full
-    round trip that promotes a name, the stereo comparison) reads for this input. A live ``name``
+    """``name_tiered`` of ``smiles``: the label logic that runs after ``name()`` returned (the full
+    round trip that promotes a name, the stereo comparison) reads for this input. A live ``name()``
     frame still reads for its own input."""
     token = _BASE.set(smiles)
     try:
@@ -127,7 +127,7 @@ def radical_last_resort():
 
 
 def radical_last_resort_active() -> bool:
-    """True inside:func:`radical_last_resort`."""
+    """True inside :func:`radical_last_resort`."""
     return _RADICAL_LAST_RESORT.get()
 
 
@@ -150,5 +150,5 @@ def radical_floor_stereo():
 
 
 def radical_floor_stereo_active() -> bool:
-    """True inside:func:`radical_floor_stereo`."""
+    """True inside :func:`radical_floor_stereo`."""
     return _RADICAL_FLOOR_STEREO.get()

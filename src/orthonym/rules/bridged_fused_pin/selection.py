@@ -1,15 +1,15 @@
 """Which fused ring system of a bridged fused ring system is the one that is bridged.
 
- "Selection of bridges" (the Blue Book): "Bridges are selected so that a
+"Selection of bridges" (the Blue Book): "Bridges are selected so that a
 recommended fused ring system as described in through is the parent fused
-ring system that is bridged." (:14259) ranks the choices: (a) "contain the
-maximum number of rings" (:14261), (b) "include the maximum number of skeletal atoms"
-(:14271), (c) "have the fewer heteroatoms in the fused ring system before bridging"
-(:14279), (d) the most senior ring system (:14289), (e) "have the minimum number of
-polyvalent bridges",..., (h) "have the maximum number of divalent bridges". This module
+ring system that is bridged." ranks the choices: (a) "contain the
+maximum number of rings", (b) "include the maximum number of skeletal atoms"
+, (c) "have the fewer heteroatoms in the fused ring system before bridging"
+, (d) the most senior ring system, (e) "have the minimum number of
+polyvalent bridges", ..., (h) "have the maximum number of divalent bridges". This module
 applies (a)-(c) over every fused residual, (d) between different parents (``_senior``),
 and (e)-(h) as one count of bridges that are not divalent; ``build`` applies (i) and (j)
-(:14395), which need the numbering and the double bonds.
+, which need the numbering and the double bonds.
 
 A split whose best-ranked competitor is a residual this module cannot name, or a bridge
 that is not divalent (three attachments, or a double bond to the fused ring system, as in
@@ -43,7 +43,7 @@ class Split:
     ``bridges[i]`` lists the atoms of bridge i in chain order; its first atom is bonded
     to ``bridgeheads[i][0]`` and its last atom to ``bridgeheads[i][1]`` (a one-atom
     bridge is bonded to both). ``n_double`` is the number of noncumulative double bonds
-    the input has in the parent ring system (j)). ``unsaturated`` holds the
+    the input has in the parent ring system. ``unsaturated`` holds the
     ring-system atoms that carry a ring double bond in the input."""
     residual: FrozenSet[int]
     bridges: Tuple[Tuple[int, ...], ...]
@@ -118,12 +118,12 @@ def _skeleton(mol, atoms: Set[int]):
 
 def fused_rings(mol, atoms: Set[int]) -> Optional[List[FrozenSet[int]]]:
     """The rings of ``atoms`` when they form an ortho- or ortho- and peri-fused ring
-    system, the Blue Book: "Two rings that have only two atoms and
+    system (the Blue Book: "Two rings that have only two atoms and
     one bond in common are said to be ortho-fused"), else None: one connected graph,
     every atom in a ring, as many smallest rings as the cycle rank (a bridged graph has
     more), every pair of rings sharing at most one atom or exactly one bond, the rings
     connected through shared bonds, and no bond in three rings (a ring closed across a
-    bond common to two rings is a bridge, (d):14030)."""
+    bond common to two rings is a bridge)."""
     if not atoms:
         return None
     sk = _skeleton(mol, atoms)
@@ -197,16 +197,16 @@ def _parent_name(mol, residual: Set[int]) -> Optional[str]:
 
 
 def _five_membered_rule(rings: Sequence[FrozenSet[int]]) -> bool:
-    """ (the Blue Book): "Fusion nomenclature gives preferred IUPAC names
+    """(the Blue Book): "Fusion nomenclature gives preferred IUPAC names
     only to compounds having at least two rings of at least five or more members." A
-    fused parent with fewer is not a parent of a bridged fused PIN (von Baeyer,:23718,
-    :23725)."""
+    fused parent with fewer is not a parent of a bridged fused PIN (von Baeyer,
+    )."""
     return sum(1 for r in rings if len(r) >= 5) >= 2
 
 
 def ears(mol, system: Set[int]) -> List[FrozenSet[int]]:
     """Every maximal chain of ring-system atoms that have exactly two ring-system
-    neighbours, between two atoms with three or more,:14043: a divalent
+    neighbours, between two atoms with three or more (: a divalent
     bridge "is connected by single bonds to two different positions of a fused ring
     system"; its atoms have no other ring-system neighbour, so it is a whole such chain:
     a shorter piece would leave a residual atom outside every ring)."""
@@ -268,10 +268,10 @@ def _divalent_chain(mol, comp: FrozenSet[int], residual: Set[int]):
 def _candidate(mol, system: Set[int], unsat: FrozenSet[int], comps: Sequence[FrozenSet[int]]):
     """(key, Split) for one choice of bridge atom sets, or None when the residual is not a
     fused ring system with two rings of five or more members, or a set is not a bridge.
-    ``key`` ranks by (a), (b), (c); ``not_divalent`` counts the bridges that
+    ``key`` ranks by (b), (c)``not_divalent`` counts the bridges that
     are not divalent (three or more attachments, or attached through a double bond: the
     input's ring double bonds must lie inside the residual or inside one bridge,
-     for (e)-(h). A Split with no bridges stands for such a competitor;
+    ) for (e)-(h). A Split with no bridges stands for such a competitor;
     ``parent`` is filled in by ``best_splits`` for the best-ranked splits only."""
     residual = set(system) - set().union(*comps)
     for a in residual:
@@ -315,8 +315,8 @@ def _mancude_ring(mol, ring: Sequence[int], unsaturated: FrozenSet[int]) -> bool
     bond is attached" (the indicated hydrogen). A ring RDKit perceives as aromatic is one.
     Otherwise every atom of the ring that can carry a double bond (all but the divalent
     chalcogens) carries a ring double bond (``unsaturated``), except one when their number
-    is odd: the rings of heptalene,:11455) and the eight-membered ring of
-    'benzo[8]annulene (PIN)' (:2662), which RDKit does not call aromatic (4n pi electrons),
+    is odd: the rings of heptalene and the eight-membered ring of
+    'benzo[8]annulene (PIN)', which RDKit does not call aromatic (4n pi electrons),
     and the seven-membered ring of 5H-benzo[7]annulene or the azepine ring of
     1H-1-benzazepine, whose CH2 or NH is the indicated hydrogen. An even number of such
     atoms leaves none over: the six-membered ring of 1,4-dihydronaphthalene is not one."""
@@ -330,10 +330,10 @@ def _in_mancude_ring(mol, atom: int, unsaturated: FrozenSet[int]) -> bool:
     """True when ``atom`` is part of the double-bond system of a mancude ring of the input
     (``_mancude_ring``): it is aromatic, or it carries a ring double bond and lies in such a
     ring. An atom without one is at most that ring's indicated hydrogen: the methano carbon
-    of '4,7-methanocyclopenta[a]indene (PIN)' (:19829) is the only such atom of the two
+    of '4,7-methanocyclopenta[a]indene (PIN)' is the only such atom of the two
     five-membered rings its bridge closes, and it is a bridge, not a cut ring (so are the
-    methano carbons of '1,4-ethano-5,8-methanoanthracene (PIN)':14235 and of
-    '1,4-methano-10,13-pentanonaphtho[2,3-c][1]benzazocine (PIN)':19904)."""
+    methano carbons of '1,4-ethano-5,8-methanoanthracene (PIN)' and of
+    '1,4-methano-10,13-pentanonaphtho[2,3-c][1]benzazocine (PIN)')."""
     if mol.GetAtomWithIdx(atom).GetIsAromatic():
         return True
     return atom in unsaturated and any(atom in ring and _mancude_ring(mol, ring, unsaturated)
@@ -343,7 +343,7 @@ def _in_mancude_ring(mol, atom: int, unsaturated: FrozenSet[int]) -> bool:
 def _sp2_atom(atom) -> bool:
     """An atom of the double-bond system of a mancude parent: aromatic, or carrying a double
     bond in the ring or to an exocyclic =O, =S, =N- or =C< (a ketone or ylidene of a mancude
-    parent keeps its ring a ring of that parent:, the Blue Book)."""
+    parent keeps its ring a ring of that parent: the Blue Book)."""
     return atom.GetIsAromatic() or any(
         b.GetBondType() in (Chem.BondType.DOUBLE, Chem.BondType.AROMATIC) for b in atom.GetBonds())
 
@@ -352,11 +352,11 @@ def _cuts_a_crossed_mancude_system(mol, split: Split) -> bool:
     """True when a carbon bridge atom of ``split`` lies in a ring system of the input whose
     atoms are all ``_sp2_atom`` (fused rings sharing two or more atoms grouped) and a ring of
     the input outside that system shares three or more of its atoms: the system is linked to
-    a chain at nonadjacent positions, (1) (the Blue Book) "at least one ring
+    a chain at nonadjacent positions, (the Blue Book) "at least one ring
     or ring system of which must be a mancude system attached to adjacent atoms or chains at
     nonadjacent ring positions", and the reading cuts it into a bridge (a quinone ring of an
     ansa macrocycle cut into a methano bridge; a para-phenylene linked by -O- and -O-O-S- cut
-    into an etheno bridge). (:23843): "cyclic phane systems > fused ring systems >
+    into an etheno bridge).: "cyclic phane systems > fused ring systems >
     bridged fused systems"."""
     rings = [frozenset(r) for r in mol.GetRingInfo().AtomRings()]
     systems: List[Set[int]] = []
@@ -378,7 +378,7 @@ def _on_a_produced_parent(mol, split: Split) -> bool:
     S2c-1 (``hetero_fusion``, source 'hetero_fusion_name+opsin', and its first-order polycomponent
     extension ``poly_fusion``), a parent no Blue Book row
     reads as a bridged fused PIN. The boundary rows of ``phane_reading`` below are the book's
-    and hold for the table parents; on a produced parent the literal reading of (1)
+    and hold for the table parents; on a produced parent the literal reading of
     applies (``_cuts_a_crossed_mancude_system``) until a cyclophane namer decides the class."""
     from .parents import fused_parent
     try:
@@ -389,44 +389,44 @@ def _on_a_produced_parent(mol, split: Split) -> bool:
 
 
 def phane_reading(mol, split: Split) -> bool:
-    """ (the Blue Book-:23897): True when ``split`` reads a cyclophane as a
+    """(the Blue Book): True when ``split`` reads a cyclophane as a
     bridged fused system -- a carbon atom of a bridge belongs to a mancude ring of the input
     (``_in_mancude_ring``: the reading cuts a mancude ring into a bridge) while the ring
     system also holds atoms that lie in no mancude ring (the chains that link the mancude
     units; an indicated-hydrogen atom of a mancude ring is not one).
 
-     (1) (:23828): "cyclophanes are cyclic phane structures containing one or
+    : "cyclophanes are cyclic phane structures containing one or
     more rings or ring systems, at least one ring or ring system of which must be a mancude
-    system attached to adjacent atoms or chains at nonadjacent ring positions";
-    (:23843): "cyclic phane systems > fused ring systems > bridged fused systems > non-fused
+    system attached to adjacent atoms or chains at nonadjacent ring positions"
+    : "cyclic phane systems > fused ring systems > bridged fused systems > non-fused
     bridged systems". The book's rows fix where the test can apply:
-    -:23895-:23897 '(I) 3,7-dithia-1(1,7),5(7,1)-dinaphthalenacyclooctaphane (PIN; a phane
+    - '(I) 3,7-dithia-1(1,7),5(7,1)-dinaphthalenacyclooctaphane (PIN; a phane
       name) (II) 5,7,14,16-tetrahydro-1,17:8,10-diethenodibenzo[c,j][1,8]
       dithiacyclotetradecine (a bridged fused ring name)' "A phane name is senior to a
       bridged fused ring name." (II) cuts each naphthalene into a benzo ring of the parent
       and an etheno bridge, and its parent ring holds the -CH2-S-CH2- chains.
     - Bridged fused PINs whose saturated chain is the bridge and whose mancude system stays
-      whole in the parent: '1,4-ethanonaphthalene (PIN)' (:14407), '9,10-ethanoanthracene
-      (PIN)' (:14183), '1,4-methano-10,13-pentanonaphtho[2,3-c][1]benzazocine (PIN)'
-      (:19904). A literal reading of (1) would make these cyclophanes; the book does not.
+      whole in the parent: '1,4-ethanonaphthalene (PIN)', '9,10-ethanoanthracene
+      (PIN)', '1,4-methano-10,13-pentanonaphtho[2,3-c][1]benzazocine (PIN)'
+      . A literal reading of (1) would make these cyclophanes; the book does not.
     - Bridged fused PINs whose one-atom heteroatom bridge closes a furan of the formal
-      parent: '6,9-epoxy-1,4-methanobenzo[8]annulene (PIN)' (:14189), '1,4-epoxy-4a,8a-
-      ethanonaphthalene (PIN)' (:14587). The test looks at carbon bridge atoms only.
-    - A bridged fused PIN cut out of one mancude polycycle with no chain: (b)
-      (:14271) '6,7-(epiprop[1]en[1]yl[3]ylidene)benzo[a]cyclohepta[e][8]annulene (I)
-      (PIN) [not... 4,5-buta[1,3]dienodibenzo[a,d][8]annulene (III)' (:14277): the bridge
+      parent: '6,9-epoxy-1,4-methanobenzo[8]annulene (PIN)', '1,4-epoxy-4a,8a-
+      ethanonaphthalene (PIN)'. The test looks at carbon bridge atoms only.
+    - A bridged fused PIN cut out of one mancude polycycle with no chain:
+      '6,7-(epiprop[1]en[1]yl[3]ylidene)benzo[a]cyclohepta[e][8]annulene (I)
+      (PIN) [not ... 4,5-buta[1,3]dienodibenzo[a,d][8]annulene (III)': the bridge
       of (I) is three carbon atoms of a benzene ring, and every atom of the ring system
       carries a ring double bond. So does '5,10-ethenobenzo[8]annulene' (the gate's
       W2E-P5BR-2, the same (b) choice); neither is a phane case.
     - The mancude unit need not be aromatic, and it may carry an indicated hydrogen: a
       heptalene joined at its 1,4-positions by a saturated chain, or a 5H-benzo[7]annulene
-      joined at its 5,8-positions, is the same shape as the naphthalene of:23895 (II), and
-       (1) asks for "a mancude system", not an aromatic one. In the same way a
+      joined at its 5,8-positions, is the same shape as the naphthalene of (II), and
+      asks for "a mancude system", not an aromatic one. In the same way a
       polycycle whose only atom without a ring double bond is the indicated hydrogen of a
       mancude ring has no chain: it is the all-mancude case above with an odd atom count.
     - A reading on a parent of the S2c-1 producer (``_on_a_produced_parent``) that cuts a
       carbon bridge out of an sp2 ring system a chain-linked ring crosses
-      (``_cuts_a_crossed_mancude_system``) is a cyclophane by (1) read literally."""
+      (``_cuts_a_crossed_mancude_system``) is a cyclophane by read literally."""
     if _on_a_produced_parent(mol, split) and _cuts_a_crossed_mancude_system(mol, split):
         return True
     unsaturated = frozenset(split.unsaturated)
@@ -441,7 +441,7 @@ def phane_reading(mol, split: Split) -> bool:
     return not system <= in_mancude
 
 
-#: (c) (the Blue Book) and (g) (:19414): the heteroatom orders
+#: (the Blue Book) and (g): the heteroatom orders
 _ORDER_C = ("O", "S", "Se", "Te", "P", "As", "Sb", "Bi", "Si", "Ge", "Sn", "Pb", "B", "Al",
             "Ga", "In", "Tl")
 _ORDER_G = ("F", "Cl", "Br", "I", "O", "S", "Se", "Te", "N", "P", "As", "Sb", "Bi", "Si",
@@ -449,14 +449,14 @@ _ORDER_G = ("F", "Cl", "Br", "I", "O", "S", "Se", "Te", "N", "P", "As", "Sb", "B
 
 
 def p44_2_1_key(mol, atoms) -> Tuple:
-    """The key of a ring system (smaller = more senior), the Blue Book-:19418:
+    """The key of a ring system (smaller = more senior), the Blue Book:
     "(a) is a heterocycle; (b) has at least one nitrogen atom; (c) has at least one
     heteroatom (in the absence of nitrogen) that occurs earlier in the following sequence:
     F > Cl > Br > I > O > S > Se > Te > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga
     > In > Tl; (d) has the greater number of rings; (e) has the greater number of skeletal
     atoms; (f) has the greater number of heteroatoms of any kind; (g) has the greater
     number of heteroatoms occurring earlier in the sequence: F > Cl > Br > I > O > S > Se >
-    Te > N > P >..."."""
+    Te > N > P > ..."."""
     syms = [mol.GetAtomWithIdx(a).GetSymbol() for a in atoms]
     hetero = [s for s in syms if s != "C"]
     first = min((_ORDER_C.index(s) for s in hetero if s in _ORDER_C), default=len(_ORDER_C))
@@ -466,17 +466,17 @@ def p44_2_1_key(mol, atoms) -> Tuple:
 
 
 def _seniority_key(mol, split: Split):
-    """A key whose smaller value is the more senior parent ring system by (d)
-    (:14289, "see "): (a)-(g) (``p44_2_1_key``; rings, atoms and the
-    heteroatom count are equal after (a)-(c)); (a) (:19739) "has
+    """A key whose smaller value is the more senior parent ring system by
+    ("see "): -(g) (``p44_2_1_key``; rings, atoms and the
+    heteroatom count are equal after -(c)); "has
     the larger individual ring component at first point of difference when their ring sizes
     are compared in order of decreasing size"; then the lower heteroatom locant set. That
     last step is not a criterion: it is how the book's own (d) examples decide
-    (:14327-:14329 '1,7-ethano[4,1,2]benzoxadiazine (I) (PIN) [not 4,6-ethanopyrido[1,2-d]
+    ('1,7-ethano[4,1,2]benzoxadiazine (I) (PIN) [not 4,6-ethanopyrido[1,2-d]
     [1,3,4]oxadiazine (II); the locant set '1,2,4' for the heteroatoms in (I) is lower than
-    the locant set '1,3,9' in (II) (see ]', and:14253 '1,5-methanoindole (PIN)',
+    the locant set '1,3,9' in (II) ]', and '1,5-methanoindole (PIN)',
     whose indolizine reading has N4), both between two-ring parents. ``_senior`` uses it only
-    there: (b) (:19740) "has the greater number of rings in a horizontal row"
+    there: "has the greater number of rings in a horizontal row"
     comes first and is not computed, and it can only separate parents of three or more
     rings (two ortho-fused rings are always one row of two)."""
     from .parents import fused_parent
@@ -493,15 +493,15 @@ def _seniority_key(mol, split: Split):
 
 
 def _senior(mol, splits: List[Split]) -> Optional[List[Split]]:
-    """The splits whose parent is the most senior ring system (d)), or None.
+    """The splits whose parent is the most senior ring system, or None.
 
-     (:19737-:19743) after (a): "(b) has the greater number of rings in a
-    horizontal row; (c) has the lower letter(s) in the fusion descriptor...; (d) has the
-    lower number(s) in the fusion descriptor...; (e) has the senior ring system component
+    after (a): "(b) has the greater number of rings in a
+    horizontal row; (c) has the lower letter(s) in the fusion descriptor ...; (d) has the
+    lower number(s) in the fusion descriptor ...; (e) has the senior ring system component
     according to ". None of (b)-(e) is applied, so a tie they would break declines:
     two parents left after ``_seniority_key``; two parents of three or more rings that only
     the heteroatom locant step separates ((b) comes first, ``_seniority_key``); two
-    fusion-descriptor names that and (a), (b) leave tied ((c), (d))."""
+    fusion-descriptor names that and (b) leave tied ((c), (d))."""
     keyed = []
     for sp in splits:
         k = _seniority_key(mol, sp)
@@ -512,19 +512,19 @@ def _senior(mol, splits: List[Split]) -> Optional[List[Split]]:
     top = [sp for k, sp in keyed if k == best]
     if len({sp.parent for sp in top}) != 1:
         return None
-    # the parents that (a)-(g) and (a) leave tied with the best one
+    # the parents that -(g) and leave tied with the best one
     rivals = [sp for k, sp in keyed if k != best and k[:2] == best[:2]]
     if rivals and len(fused_rings(mol, set(top[0].residual)) or ()) != 2:
         # only the heteroatom locants separate them; for three or more rings
-        # (b) (:19740, rings in a horizontal row) decides first, which is not computed
+        # (b) (rings in a horizontal row) decides first, which is not computed
         return None
     if "[" in top[0].parent and any("[" in sp.parent for sp in rivals):
         # two fusion-descriptor names still tied after (a) and (b) (two ortho-fused rings
-        # are one row): (c), (d) (:19741-:19742, letters, numbers) decide
-        # between them (the book's examples:14207,:14211: furo[3,4-b]pyran over
+        # are one row): (d) (letters, numbers) decide
+        # between them (the book's examples: furo[3,4-b]pyran over
         # furo[2,3-c]pyran), which this package does not apply. A parent that (a)-(g) of
         # or (a) of already ranked below never reaches (c) or (d)
-        # (:19737 "applied successively until no alternatives remain").
+        # ("applied successively until no alternatives remain").
         return None
     return top
 
@@ -533,7 +533,7 @@ def _competitor_sets(system: Set[int], adj: Dict[int, Set[int]],
                      chains: Sequence[FrozenSet[int]]) -> List[Tuple[FrozenSet[int], int]]:
     """(set, rings it removes) for every bridge set that is not one of ``chains`` and can
     leave a residual ``_candidate`` accepts: polyvalent, dependent and ring bridges
-     :14045,:14055,:14075), of any atom count. The
+    , of any atom count. The
     package spells none of them; they are competitors in the ranking, so a reading that
     loses to one is declined.
 
@@ -588,15 +588,15 @@ def _rings_removed(removed: FrozenSet[int], adj: Dict[int, Set[int]]) -> int:
 
 
 #: Largest ring of a fused reading. The Blue Book sets no upper size: (the Blue Book)
-#: "Monocyclic hydrocarbon prefixes for attached components other than 'benzo'... There is no upper
-#: ring-size limit to this criterion"; (:11984) "Heteromonocycles having more than ten
-#: members... are used as parent components in preferred IUPAC fusion names"; (:23831)
-#: "Mancude systems attached to adjacent atoms of an alicyclic large ring... Fusion names... are
+#: "Monocyclic hydrocarbon prefixes for attached components other than 'benzo' ... There is no upper
+#: ring-size limit to this criterion"; "Heteromonocycles having more than ten
+#: members ... are used as parent components in preferred IUPAC fusion names"
+#: "Mancude systems attached to adjacent atoms of an alicyclic large ring ... Fusion names ... are
 #: preferred IUPAC names" ('5,6,...,16-dodecahydrobenzo[14]annulene (PIN)'). The component names of
-#: rings of 8 to 20 members (cycloocta... icosa, [n]annulene, oxocine... oxacycloicosine) and the
+#: rings of 8 to 20 members (cycloocta ... icosa, [n]annulene, oxocine ... oxacycloicosine) and the
 #: numbering OPSIN reads from them were certified against the book's own fused PINs and read back
 #: (tests/unit/rules/test_fused_large_ring_pin.py). 30 is this lane's limit, not the book's: a larger ring
-#: (a mancude 'benzo[31]annulene', or the 31-membered ring of:24837) declines until it is certified; the hydro
+#: (a mancude 'benzo[31]annulene', or the 31-membered ring of) declines until it is certified; the hydro
 #: multiplier table (hydro.py) limits the number of hydro prefixes, not the ring size, and declines on its own
 MAX_FUSED_RING_SIZE = 30
 
@@ -605,7 +605,7 @@ def _standard_bonding(mol, system: Set[int]) -> bool:
     """True when every ring heteroatom of ``system`` is neutral, has no unpaired electron and has
     its standard bonding number. (the Blue Book) "The bonding number of a skeletal
     atom is standard when it has the value given in Table 1.3" (3 for B, N, P, As, Sb, Bi; 2 for
-    O, S, Se, Te; 4 for Si, Ge, Sn, Pb); (:2756) "Nonstandard bonding numbers": a
+    O, S, Se, Te; 4 for Si, Ge, Sn, Pb); "Nonstandard bonding numbers": a
     neutral atom with another one is cited with the lambda convention ('1lambda4', 'lambda5'),
     which this builder does not spell, and a ring cation is named by its own rules. Both decline.
     The standard number is RDKit's default valence, which ``hydro.hydro_state`` also uses to find
@@ -628,11 +628,11 @@ def fused_split(mol, system: Set[int]) -> Optional[Split]:
     """The one-split reading of an ortho- or ortho- and peri-fused ring system, with or without
     ring heteroatoms, as its own fused parent with no bridges, or None.
 
-     (the Blue Book): "Fusion nomenclature gives preferred IUPAC names only to
+    (the Blue Book): "Fusion nomenclature gives preferred IUPAC names only to
     compounds having at least two rings of at least five or more members" (``_five_membered_
-    rule``); (:11865) "Two rings that have only two atoms and one bond in common
+    rule``); "Two rings that have only two atoms and one bond in common
     are said to be ortho-fused" (``fused_rings``). The parent is named by ``parents.fused_
-    parent``,:11903; hetero parents: the retained, Hantzsch-Widman and two-component
+    parent`` (hetero parents: the retained, Hantzsch-Widman and two-component
     fusion names the parent tables and ``hetero_fusion`` build), so a skeleton no table or fusion
     rule names (three or more components, a catalogue parent) declines. Rings of more than
     ``MAX_FUSED_RING_SIZE`` members, a ring heteroatom with a nonstandard bonding number or a
@@ -669,7 +669,7 @@ _DECLINED: Dict[Tuple[str, Tuple[int, ...]], bool] = {}
 
 
 def best_splits(mol, system: Set[int]) -> Optional[List[Split]]:
-    """The splits that tie on (a)-(h), all with one nameable parent and
+    """The splits that tie on -(h), all with one nameable parent and
     divalent bridges only, or None.
 
     (a) "contain the maximum number of rings": one divalent bridge leaves one ring fewer
@@ -677,7 +677,7 @@ def best_splits(mol, system: Set[int]) -> Optional[List[Split]]:
     three bridges three fewer, so the stages are tried in that order and the first stage
     with a fused residual decides. Within a stage every reading is ranked: (b) atoms, (c)
     heteroatoms, (d) the senior parent, (e)-(h) the bridges that are not divalent. None
-    when the system is itself a fused ring system:14241 applies "When a
+    when the system is itself a fused ring system (applies "When a
     polycyclic ring system cannot be named completely as a fused ring system"), when no
     split is found, or when a best-ranked split cannot be named or ranked."""
     system = set(system)

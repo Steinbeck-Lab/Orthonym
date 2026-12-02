@@ -5,10 +5,10 @@ suffix and the added hydrogen carry the locants of that parent; at both tiers.
 - (the Blue Book) "The locant '1' is given to a heteroatom that occurs
   first in the seniority sequence used for citation of the skeletal replacement ('a')
   prefixes. The numbering is then chosen to give lowest locants to heteroatoms considered as
-  a set": '1,2,5-oxadiazole' (:14717), not a numbering with a nitrogen at 1 and the lower
+  a set": '1,2,5-oxadiazole', not a numbering with a nitrogen at 1 and the lower
   set {1,2,3}.
-- (:24689) the ketone, thione or imine of a ring parent without indicated hydrogen
-  takes 'added indicated hydrogen'; (:25041,:25042) the suffix (d) before the
+- the ketone, thione or imine of a ring parent without indicated hydrogen
+  takes 'added indicated hydrogen'; the suffix (d) before the
   added hydrogen (e) for low locants: '1,3,4-oxadiazol-2(3H)-one', '1,2,5-oxadisilol-
   3(2H)-one'.
 The producer's lowest heteroatom SET alone put a nitrogen or silicon at 1 and wrote the

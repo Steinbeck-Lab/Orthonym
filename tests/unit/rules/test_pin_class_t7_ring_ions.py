@@ -1,30 +1,30 @@
 """PIN class program, Task 7: ring and one-carbon ions at the PIN tier.
 
- "ANIONS FORMED BY ADDITION OF HYDRIDE IONS" (the Blue Book): "(1) the suffix
+"ANIONS FORMED BY ADDITION OF HYDRIDE IONS" (the Blue Book): "(1) the suffix
 'uide' describes an anion formally derived by adding a hydride ion, H-, to a parent hydride
-name" (:41093); "Method (1) leads to preferred IUPAC names." (:41098); '1,1-dimethylborinan-
-1-uide (PIN) (not 1,1-dimethyl-1-boratacyclohexane)' (:41120). For anionic centres in rings:
+name"; "Method (1) leads to preferred IUPAC names."; '1,1-dimethylborinan-
+1-uide (PIN) (not 1,1-dimethyl-1-boratacyclohexane)'. For anionic centres in rings:
 "(1) by forming the name of the neutral compound according to skeletal replacement ('a')
 nomenclature and using the suffixes 'ide' and 'uide' to describe the anionic centers"
-(:41126), "Method (1) results in preferred IUPAC names." (:41129); '2,2-dimethyl-2-
-boraspiro[4.5]decan-2-uide (PIN)' (:41143), '1-phosphabicyclo[2.2.2]octan-1-uide (PIN)'
-(:41149).
+, "Method (1) results in preferred IUPAC names."; '2,2-dimethyl-2-
+boraspiro[4.5]decan-2-uide (PIN)', '1-phosphabicyclo[2.2.2]octan-1-uide (PIN)'
+.
 
- "Functional class nomenclature" (:40870): "Systematic names (see are
-preferred IUPAC names." (:40872); 'acetyl anion 1-oxoethan-1-ide (PIN)' (:40878). The =O of
-the chain is the 'oxo' prefix, (:28232) "the prefix 'oxo' is used when a characteristic
-group having seniority is present" (:28234). Between two prefix blocks the locant takes a
-hyphen, (a) "to separate locants from words or word fragments" (:6938).
+"Functional class nomenclature": "Systematic names are
+preferred IUPAC names."; 'acetyl anion 1-oxoethan-1-ide (PIN)'. The =O of
+the chain is the 'oxo' prefix, "the prefix 'oxo' is used when a characteristic
+group having seniority is present". Between two prefix blocks the locant takes a
+hyphen, "to separate locants from words or word fragments".
 
- "General rule for systematically naming cationic centers in parent hydrides"
-(:41366): "A cation derived formally by adding one or more hydrons to any position of a
-neutral parent hydride... is named by replacing the final letter 'e' of the parent hydride
+"General rule for systematically naming cationic centers in parent hydrides"
+: "A cation derived formally by adding one or more hydrons to any position of a
+neutral parent hydride ... is named by replacing the final letter 'e' of the parent hydride
 name, if any, by the suffix 'ium', preceded by multiplying prefixes 'di', 'tri', etc. to
-denote the multiplicity of identical cationic centers." (:41368); 'tetramethyldiazene-1,2-
-diium (PIN)' (:41407), '1,4-dioxane-1,4-diium (PIN)' (:41409). The 'e' stays before 'di'
- (a),:7595: elided only before a vowel). Numbering, (:3219): heteroatoms of
-the ring first, then (c) suffixes (:3256), then (f) prefixes (:3301); the centres compare as
-a set, (:3189,:3191).
+denote the multiplicity of identical cationic centers."; 'tetramethyldiazene-1,2-
+diium (PIN)', '1,4-dioxane-1,4-diium (PIN)'. The 'e' stays before 'di'
+(: elided only before a vowel). Numbering,: heteroatoms of
+the ring first, then (c) suffixes, then (f) prefixes; the centres compare as
+a set,.
 
 At the base the default tier declined all five rows: the mononuclear '-uide' emitter declines
 a ring centre (Task 1), the carbanion emitter declined the =O substituent, and the multi-cation
@@ -32,15 +32,15 @@ router had no ring parent construction; best-effort shipped the general engine's
 systematic_verified.
 
 Declined at the PIN tier (best-effort keeps its RT-exact name):
-- '1-methoxy-1,3-dimethyl-1H-1-benzoborol-1-uide (PIN)' (:41122): the ring prefix helper
+- '1-methoxy-1,3-dimethyl-1H-1-benzoborol-1-uide (PIN)': the ring prefix helper
   declines a heteroatom-rooted group of more than one atom (methoxy);
 - a ring holding an O+ and an N+ centre (two cation classes; the router keeps one class);
 - several cationic centres on a parent named with indicated hydrogen or hydro prefixes
-   criteria (b) and (e),:3246,:3288, are not modelled by that construction);
+  (criteria (b) and (e), are not modelled by that construction);
 - a carbanion with a chloro prefix (the chain-substituent classifier does not name it);
 - a ring '-uide' whose mancude parent the neutral namer spells without its indicated
   hydrogen ('1-methylphosphole'): a '-uide' adds a hydride, so the parent's indicated
-  hydrogen stays in the name ('1H-1-benzoborol-1-uide',:41122). The phosphindole
+  hydrogen stays in the name ('1H-1-benzoborol-1-uide'). The phosphindole
   centre is named since the neutral parent is '1H-phosphindole' (the name-quality
   program, lane L1a): '1H-phosphindol-1-uide', as '1H-phosphol-1-uide'.
 """
@@ -53,11 +53,11 @@ from tests.support.pin_tiers import assert_declined_at_default, assert_pin_at_bo
 pytestmark = pytest.mark.opsin_gate
 
 PIN_ROWS = [
-    ("C[B-]1(C)CCC2(CCCCC2)C1", "2,2-dimethyl-2-boraspiro[4.5]decan-2-uide"),   #:41143
-    ("C[C-]=O", "1-oxoethan-1-ide"),                                              #:40878
-    ("C1C[PH-]2CCC1CC2", "1-phosphabicyclo[2.2.2]octan-1-uide"),                  #:41149
-    ("C1C[OH+]CC[OH+]1", "1,4-dioxane-1,4-diium"),                                #:41409
-    ("C[B-]1(C)CCCCC1", "1,1-dimethylborinan-1-uide"),                            #:41120
+    ("C[B-]1(C)CCC2(CCCCC2)C1", "2,2-dimethyl-2-boraspiro[4.5]decan-2-uide"),   #
+    ("C[C-]=O", "1-oxoethan-1-ide"),                                              #
+    ("C1C[PH-]2CCC1CC2", "1-phosphabicyclo[2.2.2]octan-1-uide"),                  #
+    ("C1C[OH+]CC[OH+]1", "1,4-dioxane-1,4-diium"),                                #
+    ("C[B-]1(C)CCCCC1", "1,1-dimethylborinan-1-uide"),                            #
 ]
 
 # Class members (same producers, same rules); every name read back by OPSIN 2.9.0 to the
@@ -74,15 +74,15 @@ CLASS_ROWS = [
     ("C[P-]1(C)CCCCC1", "1,1-dimethylphosphinan-1-uide"),
     ("C1C[BH-]2CCC1CC2", "1-borabicyclo[2.2.2]octan-1-uide"),
     ("O[B-]1(O)OCCO1", "2,2-dihydroxy-1,3,2-dioxaborolan-2-uide"),
-    # the parent's indicated hydrogen stays (a '-uide' adds a hydride), as in:41122
-    ("C[B-]1(C)c2ccccc2-c2ccccc21", "5,5-dimethyl-5H-dibenzo[b,d]borol-5-uide"),  #:37250
+    # the parent's indicated hydrogen stays (a '-uide' adds a hydride), as in
+    ("C[B-]1(C)c2ccccc2-c2ccccc21", "5,5-dimethyl-5H-dibenzo[b,d]borol-5-uide"),  #
     ("C[B-]1(C)CC=CC1", "1,1-dimethyl-2,5-dihydro-1H-borol-1-uide"),
     ("[BH2-]1C=CC=C1", "1H-borol-1-uide"),
     ("C[BH-]1C=CC=C1", "1-methyl-1H-borol-1-uide"),
     ("[PH2-]1C=CC=C1", "1H-phosphol-1-uide"),
     # LEADS2 2026-11-01 (was declined: the parent name lacked its indicated hydrogen, because the methyl stands in the
     # place of it): (the Blue Book) substitution of the indicated hydrogen; the borole row above is
-    # the book's own pattern (:41122); read back by a fresh OPSIN call in ``assert_pin_at_both_tiers``
+    # the book's own pattern; read back by a fresh OPSIN call in ``assert_pin_at_both_tiers``
     ("C[PH-]1C=CC=C1", "1-methyl-1H-phosphol-1-uide"),
     ("C[P-]1(C)C=CC=C1", "1,1-dimethyl-1H-phosphol-1-uide"),
     ("[PH2-]1C=Cc2ccccc21", "1H-phosphindol-1-uide"),
@@ -110,8 +110,8 @@ CLASS_ROWS = [
     ("C1C[OH+]CC[OH+]C1", "1,4-dioxepane-1,4-diium"),
     ("c1c[nH+]cc[nH+]1", "pyrazine-1,4-diium"),
     ("c1c[nH+]c[nH+]c1", "pyrimidine-1,3-diium"),
-    ("C1C[NH2+]C[NH2+]C1", "1,3-diazinane-1,3-diium"),                           #:29344
-    ("C1[NH2+]C[NH2+]C[NH2+]1", "1,3,5-triazinane-1,3,5-triium"),                #:29360
+    ("C1C[NH2+]C[NH2+]C1", "1,3-diazinane-1,3-diium"),                           #
+    ("C1[NH2+]C[NH2+]C[NH2+]1", "1,3,5-triazinane-1,3,5-triium"),                #
     ("C1[NH2+]C[NH2+]CN1", "1,3,5-triazinane-1,3-diium"),
     ("C1C[NH+]2CC[NH+]1CC2", "1,4-diazabicyclo[2.2.2]octane-1,4-diium"),
     ("C1C[NH+]2CC[NH+]1C2", "1,4-diazabicyclo[2.2.1]heptane-1,4-diium"),
@@ -122,7 +122,7 @@ CLASS_ROWS = [
     ("C[N+]12CC[N+](C)(CC1)CC2", "1,4-dimethyl-1,4-diazabicyclo[2.2.2]octane-1,4-diium"),
     ("CC1C[NH2+]CC[NH2+]1", "2-methylpiperazine-1,4-diium"),
     ("Cc1c[nH+]cc[nH+]1", "2-methylpyrazine-1,4-diium"),
-    ("C[n+]1c[nH+]ccc1", "1-methylpyrimidine-1,3-diium"),       # not 3-methyl (f))
+    ("C[n+]1c[nH+]ccc1", "1-methylpyrimidine-1,3-diium"),       # not 3-methyl
     ("CN1C[NH2+]C[NH2+]C1", "5-methyl-1,3,5-triazinane-1,3-diium"),  # centres 1,3 before (f)
     # a ring P is the parent's own heteroatom, not a 'phosphine' group (the guard below)
     ("[PH2+]1CCCCC1", "phosphinan-1-ium"),
@@ -147,9 +147,9 @@ DECLINED_ROWS = [
     "C1=C[NH2+]C=C[NH2+]1",        # a dication on a hydro-prefixed parent
     "C1C[OH+]CC[NH2+]1",           # two cation classes
     "ClCC[C-]=O",                  # chloro prefix on the carbanion chain
-    # 'ethan-1-ide' is not the PIN: (b) omits the locant '1' on a two-atom chain
-    # with one feature ('ethanol (PIN)':2907), and the book writes "'ethanide' not 'ethyl
-    # anion' for CH3-CH2" (:40382); the spelling check of the label site lowers it, and the
+    # 'ethan-1-ide' is not the PIN: omits the locant '1' on a two-atom chain
+    # with one feature ('ethanol (PIN)'), and the book writes "'ethanide' not 'ethyl
+    # anion' for CH3-CH2"; the spelling check of the label site lowers it, and the
     # best-effort tier keeps 'ethan-1-ide' (systematic_verified, full read-back)
     "[CH2-]C",
 ]

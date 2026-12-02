@@ -9,22 +9,22 @@ atom, so the namer's gate refused it. The class (now ``ELEMENT_ATOM``) sits abov
 the atom, the ion and the isotope by the element name, the charge number and the nuclide symbol.
 
 Blue Book: Compounds with at least one metal-carbon single bond (the Blue Book)
-cites 'pentaammine(ethyl)osmium(1+)', the charge number of a cation after its element name;
-(:43718), "the nuclide symbol(s) enclosed in parentheses... before the part of the compound that is
-isotopically substituted"; PREFERRED IUPAC NAMES (:2056): the label "PIN" belongs to compounds
+cites 'pentaammine(ethyl)osmium(1+)', the charge number of a cation after its element name
+, "the nuclide symbol(s) enclosed in parentheses ... before the part of the compound that is
+isotopically substituted"; PREFERRED IUPAC NAMES: the label "PIN" belongs to compounds
 of the listed elements "that also contain at least one carbon atom in their structure", so the names
 of a zinc atom, ion or isotope are verified systematic names and no PIN. The hydride ion is cited as
-'hydride' in the salt of zinc,:43590, "binary names formed by citing the name of the cation
+'hydride' in the salt of zinc ("binary names formed by citing the name of the cation
 followed by that of the anion"). Since 2026-11-02 (user decision "decide what the Blue Book says", which
 replaces the path labels of 2026-09-30) every carbon-free name is a preselected name at most and no PIN
- :2056,:2058 "... the label 'preselected name' is added to appropriate names"): the salts, the
+("... the label 'preselected name' is added to appropriate names"): the salts, the
 retained ion names and the names on a parent hydride included; the PIN tier declines them.
 
 Lane LONE (2026-11-01) names the lone atom of every element: the bare atom of a mononuclear parent hydride is its
-radical, RADICALS DERIVED FROM PARENT HYDRIDES, (:40426) "named by adding the suffix 'yl' to the
+radical, RADICALS DERIVED FROM PARENT HYDRIDES, "named by adding the suffix 'yl' to the
 name of the parent hydride" ('chloranyl'); an isotopic halide anion takes the preselected anion name of its parent
-hydride, (2) (:40924) ('(36Cl)chloranide'); hydrogen takes Table 8.1 of NAMES FOR HYDROGEN ATOMS
-AND IONS (:43659) ('deuteride').
+hydride, ('(36Cl)chloranide'); hydrogen takes Table 8.1 of NAMES FOR HYDROGEN ATOMS
+AND IONS ('deuteride').
 
 Every name is read back by a fresh OPSIN call that does not go through the engine, to the full
 standard InChIKey of the input.
@@ -76,7 +76,7 @@ ATOMS = [
     ("[Zn++]", "zinc(2+)"),                      # another spelling of the same drawing
     ("[Zn+]", "zinc(1+)"),
     ("[Zn+4]", "zinc(4+)"),                      # named as drawn: the read-back, not a valence list, decides
-    ("[65Zn]", "(65Zn)zinc"),                    #: the nuclide symbol in front of the element name
+    ("[65Zn]", "(65Zn)zinc"),                    # the nuclide symbol in front of the element name
     ("[66Zn]", "(66Zn)zinc"),
     ("[66Zn+2]", "(66Zn)zinc(2+)"),
     ("[65Zn+2]", "(65Zn)zinc(2+)"),
@@ -161,7 +161,7 @@ def test_the_class_of_the_dispatch_table_names_a_lone_atom_before_the_radical_an
     ("[Kr+]", "krypton(1+)"),
     ("[222Rn]", "(222Rn)radon"),
     ("[At]", "astatine"),             # OPSIN reads no 'astanyl'
-    #: the bare atom of a mononuclear parent hydride is its radical
+    # the bare atom of a mononuclear parent hydride is its radical
     ("[Cl]", "chloranyl"),
     ("[36Cl]", "(36Cl)chloranyl"),
     ("[O]", "oxidanylidene"),
@@ -169,7 +169,7 @@ def test_the_class_of_the_dispatch_table_names_a_lone_atom_before_the_radical_an
     ("[B]", "boranylidyne"),
     ("[Bi]", "bismuthanylidyne"),
     ("[Po]", "polanylidene"),
-    ("[Cl+]", "chloraniumylidene"),   # +: a hydron added, every hydrogen atom taken away
+    ("[Cl+]", "chloraniumylidene"),   # + a hydron added, every hydrogen atom taken away
     ("[P-3]", None),                  # a closed-shell anion: the anion classes name it ('phosphanetriide')
     ("[N-]", "azanidylidene"),
     ("[O-]", "oxidanidyl"),
@@ -178,7 +178,7 @@ def test_the_class_of_the_dispatch_table_names_a_lone_atom_before_the_radical_an
     ("[Se+6]", "selenium(6+)"),     # no hydride form accounts for the charge: the element name
     ("[18O-2]", "(18O)oxidanediide"),
     ("[59Fe+3]", None),               # the isotope decorator gives "(59Fe)iron(III)"
-    # anions: the retained anion names stand; an isotope takes the parent-hydride anion of (2)
+    # anions: the retained anion names stand; an isotope takes the parent-hydride anion of
     ("[Cl-]", None),
     ("[S-2]", None),
     ("[36Cl-]", "(36Cl)chloranide"),
@@ -239,7 +239,7 @@ def test_the_label_predicate():
     assert f("[Zn]", "zinc") and f("[Zn+2]", "zinc(2+)") and f("[65Zn]", "(65Zn)zinc")
     assert f("[Ne]", "neon") and f("[Na+]", "sodium(1+)") and f("[Se+6]", "selenium(6+)") and f("[H-]", "hydride")
     # on a parent hydride: no PIN either, the drawing has no carbon (changed asserted value 2026-11-02, was False:
-    #:2056 "... and that also contain at least one carbon atom in their structure";:2058 preselected name)
+    # "... and that also contain at least one carbon atom in their structure"; preselected name)
     assert f("[N]", "azanylidyne") and f("[36Cl-]", "(36Cl)chloranide")
     assert not f("[Cu+2]", "copper(II)")                                   # the retained name keeps its label
     assert not f("[Cl-]", "chloride")
@@ -266,8 +266,8 @@ def test_the_predicate_is_what_lowers_the_label(monkeypatch):
 def test_zinc_dihydride_is_named_and_read_back():
     """``[H-].[H-].[Zn+2]``: the salt route cites 'hydride' for the ion beside zinc. Changed asserted labels
     (2026-11-02; was pin_verified at every tier): a carbon-free salt has a preselected name at most, never a PIN
-     PREFERRED IUPAC NAMES, the Blue Book, "... and that also contain at least one carbon atom in
-    their structure";:2058), so the PIN tier declines it, as 'zinc dichloride'."""
+    (PREFERRED IUPAC NAMES, the Blue Book, "... and that also contain at least one carbon atom in
+    their structure"), so the PIN tier declines it, as 'zinc dichloride'."""
     smiles = "[H-].[H-].[Zn+2]"
     _assert_named_without_a_pin(smiles, "zinc dihydride")
     assert tier_row("[Zn+2].[Cl-].[Cl-]", "pin")["limit_code"] == "NO_VERIFIED_PIN"   # as zinc dichloride
@@ -296,7 +296,7 @@ def test_the_hydride_word_is_for_the_metals_the_table_admits():
 
 def test_neutral_atom_with_neutral_components_is_unchanged():
     """Two neutral acids and a zinc atom: the adduct producer already names it (a component of a
-     adduct is cited by its element name), byte for byte."""
+    adduct is cited by its element name), byte for byte."""
     smiles = "CCCCCCCCCCCCCCCCCC(=O)O.CCCCCCCCCCCCCCCCCC(=O)O.[Zn]"
     row = tier_row(smiles, "best-effort")
     assert row["name"] == "octadecanoic acid—zinc (2/1)"
@@ -318,8 +318,8 @@ def test_a_neutral_atom_beside_anions_is_cited_with_zero():
 # ---- the other metals and the other assemblies are not moved (START literals, computed on the start tree)
 
 #: (default tier, best-effort tier) identity views at the start commit of the zinc work; the retained ion names are
-#: carbon-free, so no PIN since 2026-11-02 (changed asserted labels, were pin_verified at both tiers::2056
-#: "... and that also contain at least one carbon atom in their structure";:2058 preselected name)
+#: carbon-free, so no PIN since 2026-11-02 (changed asserted labels, were pin_verified at both tiers:
+#: "... and that also contain at least one carbon atom in their structure"; preselected name)
 START_ROWS = {
     "[Cu+2]": (
         ('unknown organic compound', 'abstain', False, 'NO_VERIFIED_PIN'),
@@ -374,7 +374,7 @@ def test_the_rows_that_lane_b2_moves(smiles):
 #: call is the descriptive fallback of the metal of lowest atomic number
 #: the hydride salts of Groups 1-2 and of zinc: User decision 2026-10-30 (breadth lane, levers B and C) admits Groups 1-2 to ``CARBANION_SALTS``,
 #: so these are binary salts; carbon-free, so no PIN (changed asserted labels 2026-11-02, were pin_verified at both
-#: tiers::2056 "... and that also contain at least one carbon atom in their structure";:2058 preselected name)
+#: tiers: "... and that also contain at least one carbon atom in their structure"; preselected name)
 ADMITTED_HYDRIDE_ROWS = {
     "[Na+].[H-]": "sodium hydride",
     "[Li+].[H-]": "lithium hydride",
@@ -408,7 +408,7 @@ def test_zinc_assemblies_no_producer_names_are_unnameable(smiles):
 
 #: the rows of the start commit that lane LONE (2026-11-01) moves: every metal is admitted to ``ELEMENT``, and a bare
 #: atom that RDKit gives radical electrons reaches the class ELEMENT_ATOM before RADICAL. The PIN tier declines
-#: each name (no PIN,: no carbon); the best-effort tier gives it, read back to the full key
+#: each name (no PIN, no carbon); the best-effort tier gives it, read back to the full key
 LONE_ROWS = {
     "[Cu]": "copper", "[Na+]": "sodium(1+)", "[Na]": "sodium", "[Li+]": "lithium(1+)", "[Mg+2]": "magnesium(2+)",
     "[Ca+2]": "calcium(2+)", "[Tc+2]": "technetium(2+)", "[Ag+]": "silver(1+)", "[Tl]": "thallium", "[Ne]": "neon",
@@ -421,13 +421,13 @@ LONE_ROWS = {
 @pytest.mark.parametrize("smiles", sorted(LONE_ROWS))
 def test_the_rows_that_lane_lone_moves(smiles):
     # the names built on a parent hydride ('chloranyl', '(36Cl)chloranide') are carbon-free too: no PIN since
-    # 2026-11-02 (user decision;:2056,:2058), so every row is asserted the same way
+    # 2026-11-02 (user decision), so every row is asserted the same way
     _assert_named_without_a_pin(smiles, LONE_ROWS[smiles], tiers=("best-effort",))
 
 
 def test_a_hydride_stays_out_of_an_assembly_of_a_metal_the_table_does_not_admit():
     """The hydride ion has a name of its own now; beside technetium (no CARBANION_SALTS) the assembly is still
-    organometallic for the metal INTRODUCTION) and gets no adduct name."""
+    organometallic for the metal (INTRODUCTION) and gets no adduct name."""
     assert tier_row("[Tc+2].[H-].[H-]", "best-effort")["name"] is None
 
 
@@ -437,7 +437,7 @@ def test_a_hydride_stays_out_of_an_assembly_of_a_metal_the_table_does_not_admit(
 ])
 def test_the_salt_route_does_not_cite_a_one_atom_non_metal_ion_by_its_free_ion_name(smiles, name):
     """``rules.salts._name_organic_ion_best_effort`` names organic ions; a one-atom ion of hydrogen, carbon or a
-    p-block element keeps the adduct name of its drawing (systematic_verified,."""
+    p-block element keeps the adduct name of its drawing (systematic_verified)."""
     row = tier_row(smiles, "best-effort")
     if smiles.startswith("[B+3]") and release_opsin_in_use():
         # OPSIN 2.9.0 reads no 'boron(3+)—hydride (1/3)' (OPSIN's main branch does): the row then has no name, and
@@ -457,8 +457,8 @@ def test_a_stray_hydrogen_atom_is_no_adduct_component(smiles):
     ("[C-4]", "methanetetraide"), ("[14C-4]", "(14C)methanetetraide"), ("[C+4]", "methane-1,1,1,1-tetrakis(ylium)"),
 ])
 def test_carbon_ions_keep_their_names_on_methane(smiles, name):
-    """'H3C– methanide (PIN)', the Blue Book): a carbon ion is named on methane and keeps the
-    PIN label of (it contains carbon); ``lone_atom_name`` leaves it to the ion classes."""
+    """'H3C– methanide (PIN)' (the Blue Book): a carbon ion is named on methane and keeps the
+    PIN label of (it contains carbon)``lone_atom_name`` leaves it to the ion classes."""
     assert lone_atom_name(Chem.MolFromSmiles(smiles)) is None
     row = tier_row(smiles, "best-effort")
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
@@ -470,7 +470,7 @@ def test_carbon_ions_keep_their_names_on_methane(smiles, name):
 def test_an_isotopologue_takes_the_label_of_its_parent(plain, labelled):
     """The label of a lone atom is a function of the structure: a carbon-free name has no PIN, an element
     name or a name on a parent hydride alike; the nuclide changes neither ('(13C)methane (PIN)' and 'methane (PIN)',
-    :7354)."""
+    )."""
     a, b = tier_row(plain, "best-effort"), tier_row(labelled, "best-effort")
     assert a["tier"] == b["tier"] and a["is_pin"] == b["is_pin"], (a, b)
 

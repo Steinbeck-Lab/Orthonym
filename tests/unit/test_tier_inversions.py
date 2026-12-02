@@ -8,27 +8,27 @@ both tiers (the invariant), and the name of the PIN-only tier (so that a change 
 
 A cause is one test case id:
 
-* ``lactone`` the alcohol component of an ester holds a lactone: the ring oxygen of a lactone is not "another
-                   ester of a different anion" "When anions are different, two methods are used",
+* ``lactone``      the alcohol component of an ester holds a lactone: the ring oxygen of a lactone is not "another
+                   ester of a different anion" ("When anions are different, two methods are used",
                    the Blue Book, method (2)), so the ester route of the default tier no longer labels the name
                    below the PIN (``rules.esters``);
-* ``declined`` a decomposition that names nothing leaves the provenance of the molecule as it found it, so the
+* ``declined``     a decomposition that names nothing leaves the provenance of the molecule as it found it, so the
                    rescue of a fragment it declined does not label the name of the route that ships
                    (``decomposition.engine.try_decompose``);
-* ``amido`` the located functional-group namer of the wider tier spelled an N-acyl group as the compound prefix
+* ``amido``        the located functional-group namer of the wider tier spelled an N-acyl group as the compound prefix
                    '(benzoylamino)', method (2) of "Substituents of the types -NH-CO-R and -NH-SO2-R"
                    (the Blue Book: "Method (1) generates preferred IUPAC names"), where the default tier's namer gives the amido prefix 'benzamido' (``assembly.
                    substituent_naming._located_fg_hetero_root``);
-* ``disulfanyl`` '-S-S-R' is the prefix 'R-disulfanyl' "Peroxides, disulfides, diselenides, and
-                   ditellurides", the Blue Book, '(methyldisulfanyl)methane (PIN)':27874), not the sulfanyl of a
+* ``disulfanyl`` '-S-S-R' is the prefix 'R-disulfanyl' ("Peroxides, disulfides, diselenides, and
+                   ditellurides", the Blue Book, '(methyldisulfanyl)methane (PIN)'), not the sulfanyl of a
                    sulfanyl the wider tier's ring-branch composer made of it (``assembly.substituent_enumerator._name_thio_ring_branch``);
-* ``ring-prefix`` a ring the default tier's cascade declines and its promotion re-run names with the strict producer
+* ``ring-prefix``  a ring the default tier's cascade declines and its promotion re-run names with the strict producer
                    ('adamantan-2-yl') is named with it at the wider tier too, so the name is not labelled as a ring prefix
                    only a general tier builds (``assembly.strict_ring_prefix.general_tier_ring_prefix``);
 * ``organometallic`` the first handler of the dispatch table is asked the default tier's way, and where it declines an
                    organyl ligand and the molecule has a principal characteristic group (a ketone, an acid, an ester) the
                    wider reading of the ligand is offered after the other routes (``assembly.default_tier_offer``): the
-                   classes expressed by suffixes are senior to a parent hydride SENIORITY ORDER FOR CLASSES: the
+                   classes expressed by suffixes are senior to a parent hydride (SENIORITY ORDER FOR CLASSES: the
                    classes 1 to 20 come before the classes based on the senior atom, 21 to 43), so a silyl ether of such
                    a molecule is named on its ring or chain.
 """

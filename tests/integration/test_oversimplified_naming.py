@@ -10,8 +10,8 @@ Three test groups:
   C. test_canary_compounds_stable -- sampling of golden canary compounds still correct
 
 Data source: benchmark_v5_results_p46.json (pre-Phase-47 baseline)
-  - Pop A: heavy > 15, len(name) < heavy // 2 (29 compounds)
-  - Pop B: heavy > 20, no digits/hyphens in name (25 compounds)
+  - Pop A: heavy > 15, len(name) < heavy // 2  (29 compounds)
+  - Pop B: heavy > 20, no digits/hyphens in name  (25 compounds)
   - Combined unique: 43 compounds (11 overlap)
   - a phase improved: 13 of 43
 """
@@ -211,14 +211,14 @@ def test_naming_rate_maintained(smiles, expected_name):
 CANARY_SAMPLE = [
     # (the Blue Book): a compound substituent prefix is alphanumerised at the first
     # letter of its complete name, so '(4-hydroxy-...)' (h) precedes '(2,4,6-trihydroxy-
-    #...)' (t); cf. '7-(1,2-difluorobutyl)-5-ethyltridecane (PIN)', the Blue Book.
+    # ...)' (t); cf. '7-(1,2-difluorobutyl)-5-ethyltridecane (PIN)', the Blue Book.
     pytest.param(
         "COc1cc(CC(=O)C(=O)c2c(O)cc(O)c(OC)c2O)cc(OC)c1O",
         "3-(4-hydroxy-3,5-dimethoxyphenyl)-1-(2,4,6-trihydroxy-3-methoxyphenyl)propane-1,2-dione",
         id="1-(246-trihydroxy-3-methoxyphenyl)-3-(4-hydroxy-",
     ),
     # lowest locants: the suffix (carboxylic acid) takes locant 2, so the
-    # methyl is at 5 criterion (c)).
+    # methyl is at 5 (criterion (c)).
     pytest.param(
         "Cc1ccc(C(=O)O)s1",
         "5-methylthiophene-2-carboxylic acid",
@@ -230,12 +230,12 @@ CANARY_SAMPLE = [
     pytest.param(
         "C[C@]12CC[C@@H](O)C[C@H]1CC[C@@H]1[C@@H]2CC[C@]2(C)[C@H](O)CC[C@@H]12",
         # NPL 2026-11-01: INTRODUCTION (the Blue Book) "PINs are not identified for the compounds in this
-        # Chapter": the systematic name of Chapters to (:50943), read back by OPSIN 2.9.0 to the full InChIKey.
+        # Chapter": the systematic name of Chapters to, read back by OPSIN 2.9.0 to the full InChIKey.
         "(3R,5R,8R,9S,10S,13S,14S,17R)-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthrene-3,17-diol",
         id="(3R5R8R9S10S13S14S17R)-androstan-317-diol",
     ),
     # Peptides: the PIN is the substitutive name, method (1) (the Blue Book);
-    # the Chapter peptide names are not PINs, the Blue Book); 4f2284331.
+    # the Chapter peptide names are not PINs (the Blue Book); 4f2284331.
     pytest.param(
         "CC(C)C[C@H](N)C(=O)N[C@@H](CO)C(=O)NCC(=O)O",
         "{(2S)-2-[(2S)-2-amino-4-methylpentanamido]-3-hydroxypropanamido}acetic acid",
@@ -272,10 +272,10 @@ CANARY_SAMPLE = [
     # subtypes from the prefix loop too, as at the top of name_polyfunctional.
     # (the Blue Book, heading 'SENIORITY ORDER FOR PARENT STRUCTURES'): the
     # parent has the maximum number of principal characteristic groups, so both OH are the
-    # suffix: '3-(4-chlorobutyl)pentane-1,4-diol (PIN)' (:18883). The name is OPSIN
-    # full-InChIKey exact but NOT the PIN: the ester is senior to the alcohol,:18158),
+    # suffix: '3-(4-chlorobutyl)pentane-1,4-diol (PIN)'. The name is OPSIN
+    # full-InChIKey exact but NOT the PIN: the ester is senior to the alcohol,
     # so the PIN is the functional-class '1,4-dihydroxyheptadec-16-yn-2-yl acetate'
-    # 'Esters cited as prefixes', heading:31696, sentence:31698: the 'acyloxy'
+    # ('Esters cited as prefixes', heading, sentence: the 'acyloxy'
     # prefix only when another group has priority as principal group or the ester cannot be
     # described by the ester methods); name_substituent cannot spell the unsaturated
     # hydroxylated alkyl, so rules/esters.py:name_polyfunctional_ester_via_acid declines.

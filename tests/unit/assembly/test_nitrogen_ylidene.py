@@ -1,8 +1,8 @@
-"""a phase B1: the / BB(:1703) nitrogen ylidene substituent form.
+"""a phase B1: the / BB() nitrogen ylidene substituent form.
 
 A nitrogen attached to its parent by a DOUBLE bond is an ``ylidene`` free
 valence, not a ``-yl``: ``=N-N<`` -> ``hydrazinylidene`` (the deprecated
-``hydrazono`` is never emitted, BB:1703), ``=N-R`` -> ``{R}imino``. Before this
+``hydrazono`` is never emitted, the Blue Book)``=N-R`` -> ``{R}imino``. Before this
 the cascade built ``...hydrazinyl`` and the guard refused it, so the
 whole branch abstained -- the measured decorated-steroid / hydrazone class.
 
@@ -43,7 +43,7 @@ def _frag_and_attach(smi):
 
 
 @pytest.mark.parametrize("smi,expected", [
-    # a phase / the Blue Book "(dimethylcarbamoyl)hydrazinylidene",
+    # a phase (/ the Blue Book "(dimethylcarbamoyl)hydrazinylidene",
     # the Blue Book): the hydrazinylidene free valence is at the valence-FULL N1, so
     # every substituent must sit on N2 -- the '1'/'2' locants are unambiguous and
     # are OMITTED.
@@ -59,7 +59,7 @@ def test_nitrogen_ylidene_prefix(smi, expected):
 
 
 def test_deprecated_hydrazono_never_emitted():
-    """BB:1703 discontinued 'hydrazono' even for general nomenclature; the
+    """the Blue Book discontinued 'hydrazono' even for general nomenclature; the
     systematic 'hydrazinylidene' is emitted instead."""
     mol, frag, na = _frag_and_attach("C1CCC(=NN)CC1")
     assert "hydrazono" not in name_substituent(mol, frag, na)

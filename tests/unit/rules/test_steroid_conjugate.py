@@ -70,7 +70,7 @@ def test_androstanone_hsulfate():
 
 def test_androstan_3β_sulfate():
     """CHEBI:136983 -> 3β-hydroxy-5α-androstan-17β-yl sulfate
-    (dissolves the 'androstan-3-olate' mis-assignment,)."""
+    (dissolves the 'androstan-3-olate' mis-assignment)."""
     from orthonym.rules.conjugate_controller import classify_conjugate  # noqa: F401
 
     smiles = (
@@ -78,9 +78,9 @@ def test_androstan_3β_sulfate():
         "[C@@H](OS(=O)(=O)[O-])CC[C@@H]12"
     )
     # lane DT5 (2026-11-01, change-asserted-value): a hydroxy group of the steroid is the prefix 'hydroxy' of its
-    # fused '-yl' prefix, the Blue Book: in a substituent the free valence is the 'suffix'), which the
+    # fused '-yl' prefix (the Blue Book: in a substituent the free valence is the 'suffix'), which the
     # fused builder (DT4 F2b) could not build for a bare -OH, so the name of the stereoparent route was shipped
-    # INTRODUCTION:50941 "PINs are not identified for the compounds in this Chapter"). The systematic name is
+    # (INTRODUCTION "PINs are not identified for the compounds in this Chapter"). The systematic name is
     # the name the best-effort tier shipped as pin_unverified; OPSIN 2.9.0 and main read it back to the full InChIKey
     # (the assertion below); mutation: ``bridged_fused_pin._assemble`` without ``bare_prefixes`` ships the old name.
     from tests.support.rt_assert import name_is_rt_exact
@@ -116,7 +116,7 @@ def test_ergostan_hsulfate():
     n = name_compound(smiles)
     # Conjugate kept (no silent drop) + correct neutral-form word + scaffold -yl anchor.
     assert n is not None and "hydrogen sulfate" in n and "ergostan" in n and "-yl " in n, n
-    # And the emitted name OPSIN-round-trips  — never a worse name than prior (dropped).
+    # And the emitted name OPSIN-round-trips — never a worse name than prior (dropped).
     canon = Chem.MolToSmiles(Chem.MolFromSmiles(smiles))
     assert opsin_roundtrip_check(canon, n).get("passed"), n
 
@@ -157,7 +157,7 @@ def test_disulfate_honest_fail():
     """CHEBI:137389 (disulfate) -> must NOT silently drop a fragment.
 
     Out-of-scope multi-conjugate (two equal-seniority sulfates). The completeness
-    invariant  makes it honest-fail (None / legacy / 'unknown organic
+    invariant makes it honest-fail (None / legacy / 'unknown organic
     compound') rather than emit a fragment-omitting name. It was an xfail marking
     the out-of-scope deferral and passes today — it is NOT an output band-aid. Full multi-conjugate
     prefix treatment is a phase/184.

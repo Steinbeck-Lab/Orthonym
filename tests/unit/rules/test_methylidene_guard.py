@@ -22,7 +22,7 @@ But the substring check ALSO fires on legitimate ylidene-owner names built by
 producers such as the oxime-ether / glucosinolate '(...ylidene)amino'
 substituent (e.g. 'sulfanylmethylideneamino sulfate') whenever the ylidene
 owner happens to be exactly one backbone carbon ('methylidene', as opposed to
-'ethylidene', 'propylidene',...). In every legitimate case 'methylidene' is
+'ethylidene', 'propylidene', ...). In every legitimate case 'methylidene' is
 followed by MORE text (an 'amino'/'hydrazin...' linker word) because it names
 a substituent attached to something else; in the leak case it is the bare
 TERMINAL token of the whole name, with nothing after it.
@@ -77,7 +77,7 @@ def test_one_carbon_ylidene_owner_anion_round_trips():
 
 @pytest.mark.opsin_gate
 def test_one_carbon_ylidene_owner_anion_integration(namer):
-    # A compound prefix is enclosed, the Blue Book), as the two-carbon
+    # A compound prefix is enclosed (the Blue Book), as the two-carbon
     # sibling below already is.
     assert _dt_obj_name(namer, "SC=NOS(=O)(=O)[O-]") == "[(sulfanylmethylidene)amino] sulfate"
 
@@ -110,9 +110,9 @@ def test_two_carbon_ylidene_owner_unchanged(namer):
 # ---------------------------------------------------------------------------
 
 def test_try_neutralize_and_name_can_produce_bare_methylidene_leak():
-    # [CH3+] (methylium) and [CH-] both neutralize down to a lone:CH2
+    # [CH3+] (methylium) and [CH-] both neutralize down to a lone :CH2
     # fragment, which the general engine names 'methylidene' with no ion
-    # suffix -- this is the real shape name_cation/name_anion would
+    # suffix -- this is the real shape name_cation()/name_anion() would
     # return to the validator if route_charged/retained-name lookup ever
     # declines a single-carbon ion of this shape.
     assert _try_neutralize_and_name(Chem.MolFromSmiles("[CH3+]")) == "methylidene"
@@ -152,7 +152,7 @@ def test_bare_substituted_methylidene_leak_rejected():
     ("CCCCCCCCCCCCOS(=O)(=O)[O-]", "dodecyl sulfate"),
     ("C[N+]1=CC=CC=C1", "1-methylpyridin-1-ium"),
     ("CC(S)=NOS(=O)(=O)[O-]", "[(1-sulfanylethylidene)amino] sulfate"),
-    # / substitutive '-bis(aminium)' PIN (the Blue Book,:42366)
+    # / substitutive '-bis(aminium)' PIN (the Blue Book)
     ("C[N+](C)(C)CCCCCC[N+](C)(C)C",
      "N1,N1,N1,N6,N6,N6-hexamethylhexane-1,6-bis(aminium)"),
     ("[O-]C(=O)CCC(=O)[O-]", "butanedioate"),

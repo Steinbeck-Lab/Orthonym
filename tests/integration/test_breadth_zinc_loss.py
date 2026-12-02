@@ -9,7 +9,7 @@ per-molecule analysis-call budget (``fragment_naming._ANALYSIS_CALL_BUDGET``, 50
 declines the oxolane ring it used to spell as cyclopentane (a 0-wrong decline that stays;
 with only that decline reverted in a scratch copy the count is 412) and the rescues do
 more work. The call that crosses 500
-sits inside the clean general fall-through, one of the optional rescues ``name`` runs
+sits inside the clean general fall-through, one of the optional rescues ``name()`` runs
 once its main path has produced a failure. ``PerfBudgetExceeded`` then unwound to the
 ``_budget_scope`` boundary, which abstains with the floor offer suppressed, so the floor
 name the main exit offers every other failure was never computed. With the budget
@@ -17,7 +17,7 @@ raised to 600 the same code names the molecule; with the PIN tier's re-run switc
 it still abstains (the re-run is not the cause).
 
 Now a rescue that exhausts the budget declines (``namer._FailureRescues``), the rescues
-after it are skipped, and ``name`` leaves through its main exit on a fresh budget,
+after it are skipped, and ``name()`` leaves through its main exit on a fresh budget,
 after the bounded rescue the boundary itself offers. A trip in the MAIN path (the
 hang class of ``tests/unit/rules/test_m25_workbudget.py``) still reaches the boundary.
 
@@ -38,12 +38,12 @@ pytestmark = [pytest.mark.integration, pytest.mark.opsin_gate]
 
 WITNESS = "COC(=O)c1ccc2[nH]c(=N[C@H]3C[C@@H](NC(=O)[C@H]4CCOC4)C3)sc2c1"
 # The floor name (best_effort, t4_floor); OPSIN full-InChIKey exact. Roadmap N5
-# (name-quality lane L2): the fusion name of the fused system,
-# the Blue Book; hydro prefixes:24221), the ester as
-# 'methoxycarbonyl',:31698), the rings by their book names,
-#:8482; 'cyclobutyl',:15813) and the chain cut at the amide N,
-#:6465), and item 12a the =N-R group as '(R)imino' Oximes, the Blue Book;
-# Changes from the 1979 edition 7(b),:1695), not '1-(R)-1-azamethan-1-ylidene'.
+# (name-quality lane L2): the fusion name of the fused system (
+# the Blue Book; hydro prefixes), the ester as
+# 'methoxycarbonyl', the rings by their book names (
+#; 'cyclobutyl') and the chain cut at the amide N (
+#), and item 12a the =N-R group as '(R)imino' (Oximes, the Blue Book;
+# Changes from the 1979 edition 7(b)), not '1-(R)-1-azamethan-1-ylidene'.
 # 171c54d5e shipped '8-[1-(cis-3-{2-[(1S)-3-oxacyclopentan-1-yl]-3-oxa-1-
 # azaprop-2-en-1-yl}cyclobutan-1-yl)-1-azamethan-1-ylidene]-4-(1-oxo-2-oxapropan-1-yl)-
 # 7-thia-9-azabicyclo[4.3.0]nona-1(6),2,4-triene'.
@@ -64,7 +64,7 @@ def test_zinc_witness_is_named_again_at_best_effort():
 
 
 # The class: ANY failure rescue of the outermost frame that runs out of the budget. Each
-# one is made to exhaust it where ``name`` calls it as a rescue, in the frame that owns
+# one is made to exhaust it where ``name()`` calls it as a rescue, in the frame that owns
 # the budget (a nested frame, and a call from the main path, run the real function), and
 # the molecule must still leave through the main exit.
 _RESCUES = [

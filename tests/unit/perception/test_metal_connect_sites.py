@@ -37,7 +37,7 @@ def _sites(smiles):
     ("C[Cd+].[Cl-]", [(1, 2)]),
     ("C[Ni+].[Cl-]", [(1, 2)]),
     ("C[Cu+].[Cl-]", [(1, 2)]),
-    # tin and lead are admitted to CONNECT_ANION (the bonded drawing is a substituted stannane or plumbane,
+    # tin and lead are admitted to CONNECT_ANION (the bonded drawing is a substituted stannane or plumbane)
     ("CCCC[Sn+](CCCC)CCCC.[Cl-]", [(4, 13)]),
     ("CC[Pb+](CC)CC.[Br-]", [(2, 7)]),
 ])

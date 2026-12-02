@@ -1,15 +1,15 @@
 """SL lane G, item G1: identical prefixes of one scope are one multiplied prefix.
 
- "MULTIPLICATIVE PREFIXES 'DI', 'TRI', ETC. vs. 'BIS', 'TRIS', ETC." (the Blue Book),
- (:7027): "Multiplicative prefixes... are the principal method for describing a
+"MULTIPLICATIVE PREFIXES 'DI', 'TRI', ETC. vs. 'BIS', 'TRIS', ETC." (the Blue Book),
+: "Multiplicative prefixes ... are the principal method for describing a
 multiplicity of identical features of a structure in chemical names." The group takes the
-locants of all its members, the italic N first: "Lowest set of locants" (:3189),
+locants of all its members, the italic N first: "Lowest set of locants",
 "Italic capital and lower-case letter locants are lower than Greek letter locants, which, in
-turn, are lower than numerals" (:3195). (:3448): "multiplicative prefixes, if
+turn, are lower than numerals".: "multiplicative prefixes, if
 necessary, are then inserted and do not alter the alphabetical order already established."
-Blue Book names: 'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)' (:32879),
-'N,N,2-trimethyl-3-{...}propanamide (PIN)' (:21624), 'N,N,N,1-tetramethylquinolin-1-ium-3-
-aminium (PIN)' (:42213).
+Blue Book names: 'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)',
+'N,N,2-trimethyl-3-{...}propanamide (PIN)', 'N,N,N,1-tetramethylquinolin-1-ium-3-
+aminium (PIN)'.
 
 The module reads a rendered prefix into its parts and uses it only when the engine's own writer
 of a multiplied component writes the same text from them; these tests pin that reading, the
@@ -59,7 +59,7 @@ def test_a_text_the_writer_would_not_write_is_not_read(text):
 # ------------------------------------------------------------------ grouping rendered prefixes
 
 @pytest.mark.parametrize("prefixes,expected", [
-    # 2-(4-methoxyphenyl)-2-methyl-N-methylpropanamide ->: methoxyphenyl before methyl
+    # 2-(4-methoxyphenyl)-2-methyl-N-methylpropanamide -> methoxyphenyl before methyl
     (["2-(4-methoxyphenyl)", "2-methyl", "N-methyl"], ["2-(4-methoxyphenyl)", "N,2-dimethyl"]),
     (["3-hydrazinyl", "2-methyl", "N,N-dimethyl"], ["3-hydrazinyl", "N,N,2-trimethyl"]),
     (["2-methyl", "3-hydroxy", "N,N-dimethyl", "3-(4-methylphenyl)"],
@@ -101,7 +101,7 @@ def test_a_group_keeps_the_pairs_of_its_members():
 
 
 def test_prefixes_cited_apart_stay_apart():
-    """ (the Blue Book): groups that differ in an isotopic modification are
+    """(the Blue Book): groups that differ in an isotopic modification are
     cited separately; ``identical_prefixes_cited_apart`` asks the producers not to combine."""
     with identical_prefixes_cited_apart():
         assert ip.group_identical_prefixes(["2-methyl", "N-methyl"], sort=False) == [
@@ -171,8 +171,8 @@ def test_no_merge_when_nothing_is_shared_or_the_name_is_not_read(block, name):
     assert ip.merge_n_block_into_name(block, name) is None
 
 
-# (the Blue Book), (:3477: a prefix begins with the first letter of its
-# complete name) and (b) (:6936: a hyphen after a closing parenthesis that a locant
+# (the Blue Book), (: a prefix begins with the first letter of its
+# complete name) and (: a hyphen after a closing parenthesis that a locant
 # follows): a locanted prefix is cited among the prefixes of a chain carboxylate, not in front.
 @pytest.mark.parametrize("prefix,name,merged", [
     ("4-(trimethylazaniumyl)", "3-(acetyloxy)butanoate", "3-(acetyloxy)-4-(trimethylazaniumyl)butanoate"),

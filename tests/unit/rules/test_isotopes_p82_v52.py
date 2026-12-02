@@ -1,30 +1,30 @@
-""" isotopically modified compounds — v52 BB-conformance a phase (Task 1).
+"""isotopically modified compounds — v52 BB-conformance a phase (Task 1).
 
 This is the FAILING-TEST suite for a phase (isotopes). It pins the representative
 target rows that Tasks 2-7 will flip to passing, plus a regression-guard block of
 rows that already pass and MUST stay unchanged (they exercise the same code and are
 the regression risk).
 
-Governing IUPAC 2013 rules (Blue Book, ``the Blue Book Blue Book``):
+Governing IUPAC 2013 rules (Blue Book, the Blue Book):
 
   * — NUMBERING / "Numbering in relation to the unmodified compound"
-                (``the Blue Book Blue Book``). The isotope descriptor's
+                (the Blue Book). The isotope descriptor's
                 locants follow the numbering fixed by the *unmodified* parent, not
                 a fresh numbering of the modified compound.
-  * -.4 — " Omission of locants" (``:44178``). When (and only
+  * -.4 — "Omission of locants". When (and only
                 when) a locant is unambiguous it may be omitted from the isotope
                 descriptor; otherwise it is cited. Deny-by-default, per class.
-  * — "Letter and/or numeral locants" (``:44208``). Italic-letter locants
+  * — "Letter and/or numeral locants". Italic-letter locants
                 (e.g. ``N``) and numeral locants inside the isotope descriptor.
   * — "Location of nuclides on positions not normally denoted by
-                locants" (``:44251``).
+                locants".
 
 Every row's expected string is the ASCII, superscript-folded form exactly as the
 a phase brief specifies (``eval/bb_conformance/bb_measure.py`` strips all
 whitespace and folds unicode superscripts before comparing; a plain ``==`` here is
 therefore the strict, byte-exact form of that comparison).
 
-Best-effort tier: assertions call ``_best_effort.name(smiles)`` using the exact
+Best-effort tier: assertions call ``_best_effort().name(smiles)`` using the exact
 FLAGS that ``eval/bb_conformance/bb_measure.py`` uses
 (``general_fallback=True, general_fallback_unverified=True,
 allow_aromatic_general=True``), because a couple of the target rows only emit at
@@ -41,7 +41,7 @@ RDLogger.DisableLog("rdApp.*")
 
 
 # One shared best-effort namer, memoised. The call-site form
-# ``_best_effort.name(smiles)`` is preserved exactly as the a phase brief
+# ``_best_effort().name(smiles)`` is preserved exactly as the a phase brief
 # specifies; memoisation mirrors bb_measure.py, which constructs a single
 # ``Orthonym(**FLAGS)`` and reuses it across the whole corpus, and avoids
 # spawning a fresh OPSIN JVM per parametrised row.
@@ -68,14 +68,14 @@ def _best_effort():
 # spurious failure) as each later task lands.
 # --------------------------------------------------------------------------- #
 P82_TARGETS = [
-    # Sub-pattern A — locant restoration /.
+    # Sub-pattern A — locant restoration (/).
     ("A", "[2H]CC(F)(F)F", "1,1,1-trifluoro(2-2H1)ethane"),
     ("A", "[3H]c1c([3H])c([3H])c(OC)c(O)c1[3H]", "2-methoxy(3,4,5,6-3H4)phenol"),
     # Sub-pattern B — retained PIN parent (acetic acid / acetonitrile).
     ("B", "[2H]CC(=O)O", "(2-2H1)acetic acid"),
     # Sub-pattern C — O-isotope on the suffix.
     ("C", "NCC1([18OH])CCCC1", "1-(aminomethyl)cyclopentan-1-(18O)ol"),
-    # Sub-pattern D — substituent locant / hyphen /.
+    # Sub-pattern D — substituent locant / hyphen (/).
     ("D", "[79Br]c1cccc[13cH]1", "1-(79Br)bromo(2-13C)benzene"),
     ("D", "[13CH3]c1cccc[13cH]1", "1-(13C)methyl(2-13C)benzene"),
     ("D", "CC(=O)Nc1ccc2c(c1)Cc1cc([131I])ccc1-2",
@@ -83,7 +83,7 @@ P82_TARGETS = [
     ("D", "CCC=[15N]N", "1-propylidene(1-15N)hydrazine"),
     ("E", "O=[13C](O)C1([14C](=O)O)CCCCC1",
      "1-(13C)carboxycyclohexane-1-(14C)carboxylic acid"),
-    # Sub-pattern F — mixed H + single-heteroatom on a ring /.
+    # Sub-pattern F — mixed H + single-heteroatom on a ring (/).
     ("F", "[2H]c1cc[15n]c([2H])c1", "(2,4-2H2,15N)pyridine"),
     ("F", "[2H]C1[15NH]c2ccccc2C1[2H]", "2,3-dihydro(2,3-2H2,15N)-1H-indole"),
 ]
@@ -125,7 +125,7 @@ _P82_STILL_XFAIL = {"O=[13C](O)C1([14C](=O)O)CCCCC1"}
     ids=[f"{pat}-{smi}" for pat, smi, _exp in P82_TARGETS],
 )
 def test_p82_targets(smiles, expected):
-    """ target rows; the rows that pass are plain asserts."""
+    """target rows; the rows that pass are plain asserts."""
     assert _best_effort().name(smiles) == expected
 
 
@@ -136,13 +136,13 @@ def test_p82_targets(smiles, expected):
     ids=[smi for smi, _exp in P82_GUARDS],
 )
 def test_p82_regression_guards(smiles, expected):
-    """ rows that already emit the correct PIN and MUST NOT regress."""
+    """rows that already emit the correct PIN and MUST NOT regress."""
     assert _best_effort().name(smiles) == expected
 
 
 # --------------------------------------------------------------------------- #
 # SPLIT-ISOMER LOCANT — "Locants are not omitted when there is a
-# possibility of isomers" ("", the Blue Book Blue Book).
+# possibility of isomers" ("", the Blue Book).
 #
 # When a count>=2 nuclide group sits ENTIRELY on ONE carrier atom whose symmetry
 # orbit has another host, moving the WHOLE group to the partner reproduces the
@@ -163,7 +163,7 @@ P82_SPLIT_ISOMER_LOCANT = [
      "4,4'-[(1,1-2H2)ethane-1,2-diylbis(oxy)]dibenzoic acid"),
     ("[2H]C([2H])(O)CO", "(1,1-2H2)ethane-1,2-diol"),
     ("BrC([2H])([2H])CBr", "1,2-dibromo(1,1-2H2)ethane"),
-    # OMIT the locant (no split partner -> /.
+    # OMIT the locant (no split partner -> /).
     ("[2H]C([2H])(Cl)Cl", "dichloro(2H2)methane"),      # sole C in scope
     ("[2H]C([2H])([2H])O", "(2H3)methanol"),            # sole C in scope
     ("[2H]C([2H])([2H])C#N", "(2H3)acetonitrile"),      # complete single-position CH3
@@ -178,7 +178,7 @@ P82_SPLIT_ISOMER_LOCANT = [
     ids=[smi for smi, _exp in P82_SPLIT_ISOMER_LOCANT],
 )
 def test_p82_6_1_4_split_isomer_locant(smiles, expected):
-    """ (the Blue Book): a count>=2 group on one carrier of a symmetric orbit
+    """(the Blue Book): a count>=2 group on one carrier of a symmetric orbit
     cites its locant iff a 1,1->1,2 split yields a distinct isotopomer."""
     assert _best_effort().name(smiles) == expected
 
@@ -189,7 +189,7 @@ def test_p82_6_1_4_split_isomer_locant(smiles, expected):
 # name that identifies separately the relevant atom is used for the IUPAC
 # preferred name." The retained benzonitrile / benzoic acid / benzyl do not
 # number their nitrile / carboxyl / benzylic carbon, so a label there switches
-# to the systematic ring-carbon parent (BB PINs:44253/:44255/:44259). These
+# to the systematic ring-carbon parent (BB PINs). These
 # four rows are RESOLVED by Task 6 and are pinned as plain asserts so a
 # regression is caught (they also appear, still xfail(strict=False), in the
 # shared ``P82_TARGETS`` block above). The di-labelled cyclohexane gem-diacid
@@ -212,7 +212,7 @@ P82_E_RESOLVED = [
     ids=[smi for smi, _exp in P82_E_RESOLVED],
 )
 def test_p82_6_3_2_ring_carbon_parent(smiles, expected):
-    """P-82.6.3.2 systematic ring-carbon parent for a label on an unnumbered
+    """systematic ring-carbon parent for a label on an unnumbered
     retained position — resolved by Task 6, must stay resolved."""
     assert _best_effort().name(smiles) == expected
 
@@ -221,16 +221,16 @@ def test_p82_6_3_2_ring_carbon_parent(smiles, expected):
 # Phase-07 NR1 LOCK — three PIN rows the Phase-07 fix-wave (Tasks 3 + 5)
 # regressed and the fast pre-gate caught. All are 0-wrong (OPSIN-RT valid) but
 # were spelled wrong vs the protected/gold baseline:
-# * CC[18OH]: the 18O on the oxygen of the ``-ol`` suffix needs no locant, so
+#   * CC[18OH]: the 18O on the oxygen of the ``-ol`` suffix needs no locant, so
 # (the Blue Book) keeps the locant-free ``ethanol`` spelling
-# and the nuclide goes before the suffix: 'ethan(2H)ol (PIN) (as in ethanol)'
-# (:44184), '1-(aminomethyl)cyclopentan-1-(18O)ol (PIN)' (:43744) -> gold
-# W2F-P5-P4 ``ethan(18O)ol``. (A carbon label still needs its locant:
-# ``(2-13C)ethan-1-ol [not (2-13C)ethanol]``,:44186.)
-# * C[13CH2][15NH2] / [13CH3]C[15NH2]: 5ed0197a9's ``-amine`` suffix-adjacent
-# slot let ``_decorate_multi_position`` SPLIT the combinable descriptor into
+#     and the nuclide goes before the suffix: 'ethan(2H)ol (PIN) (as in ethanol)'
+#, '1-(aminomethyl)cyclopentan-1-(18O)ol (PIN)' -> gold
+#     W2F-P5-P4 ``ethan(18O)ol``. (A carbon label still needs its locant:
+# ``(2-13C)ethan-1-ol [not (2-13C)ethanol]``,.)
+#   * C[13CH2][15NH2] / [13CH3]C[15NH2]: 5ed0197a9's ``-amine`` suffix-adjacent
+#     slot let ``_decorate_multi_position`` SPLIT the combinable descriptor into
 # ``(1-13C)ethan-1-(15N)amine``; (the Blue Book) + gold V47-/03
-# require the single combined front descriptor ``(1-13C,15N)ethan-1-amine``.
+#     require the single combined front descriptor ``(1-13C,15N)ethan-1-amine``.
 # Pinned in BOTH the default (name_compound) and inline best-effort styles.
 # --------------------------------------------------------------------------- #
 NR1_RESTORED = [
@@ -292,7 +292,7 @@ P82_CARBALDEHYDE_RESOLVED = [
     ids=[smi for smi, _exp in P82_CARBALDEHYDE_RESOLVED],
 )
 def test_p82_6_3_2_carbaldehyde_ring_carbon_parent(smiles, expected):
-    """P-82.6.3.2 (extended, Task N3): a nuclide on benzaldehyde's unnumbered
+    """(extended, Task N3): a nuclide on benzaldehyde's unnumbered
     -CHO carbon/oxygen/hydrogen switches to ``benzenecarbaldehyde``; the ¹³C
     carboxyl + ring-D combo takes the multi-part ring-carbon parent. Exact
     string — the ¹⁸O placement and the ²H subscript are round-trip-blind."""
@@ -337,7 +337,7 @@ P82_ITALIC_O_GUARDS = [
     ids=[smi for smi, _exp in P82_ITALIC_O_RESOLVED],
 )
 def test_p82_6_4_carboxyl_hydroxyl_o_italic_locant(smiles, expected):
-    """ (Task N5): an ¹⁸O on the hydroxyl oxygen of a carboxylic acid
+    """(Task N5): an ¹⁸O on the hydroxyl oxygen of a carboxylic acid
     takes the italic ``O`` locant (``(O-18O)``), round-trip-verified."""
     assert _best_effort().name(smiles) == expected
 
@@ -349,7 +349,7 @@ def test_p82_6_4_carboxyl_hydroxyl_o_italic_locant(smiles, expected):
     ids=[smi for smi, _exp in P82_ITALIC_O_GUARDS],
 )
 def test_p82_6_4_carbonyl_o_no_italic_locant(smiles, expected):
-    """ guard: an ¹⁸O on the CARBONYL oxygen keeps the bare front
+    """guard: an ¹⁸O on the CARBONYL oxygen keeps the bare front
     descriptor and must NOT acquire the italic ``O`` locant."""
     assert _best_effort().name(smiles) == expected
 
@@ -392,7 +392,7 @@ P82_LETTER_NUMERAL_GUARDS = [
     ids=[smi for smi, _exp in P82_LETTER_NUMERAL],
 )
 def test_p82_6_2_numbered_letter_locant_multi_heteroatom(smiles, expected):
-    """P-82.6.2 / P-82.6.1.4: a heteroatom letter locant on a parent with >1 atom
+    """/ a heteroatom letter locant on a parent with >1 atom
     of that element cites the SPECIFIC numeral (N1), not the bare letter. Exact
     string — the RT gate is blind to N-vs-N1, so this assert is the guard."""
     assert _best_effort().name(smiles) == expected
@@ -405,7 +405,7 @@ def test_p82_6_2_numbered_letter_locant_multi_heteroatom(smiles, expected):
     ids=[smi for smi, _exp in P82_LETTER_NUMERAL_GUARDS],
 )
 def test_p82_6_1_2_single_heteroatom_keeps_bare_letter(smiles, expected):
-    """: a SINGLE atom of the element keeps the bare italic letter
+    """a SINGLE atom of the element keeps the bare italic letter
     locant (``N``), no numeral. Exact-string regression guard for Task 7b."""
     assert _best_effort().name(smiles) == expected
 
@@ -438,7 +438,7 @@ P82_6_1_4_ISOMER_POSSIBILITY = [
     ids=[smi for smi, _exp in P82_6_1_4_ISOMER_POSSIBILITY],
 )
 def test_p82_6_1_4_isomer_possibility_cites_locant(smiles, expected):
-    """: a labelled element with a SECOND symmetry class in scope keeps
+    """a labelled element with a SECOND symmetry class in scope keeps
     its locant (naphthalene alpha vs beta). Exact string — the RT gate is blind to
     the alpha omission, so this assert is the guard."""
     assert _best_effort().name(smiles) == expected
@@ -457,7 +457,7 @@ def test_p82_6_1_4_isomer_possibility_cites_locant(smiles, expected):
 #
 # ⚠ SUBSCRIPT: a SINGLE D on a benzene RING carbon takes NO count subscript —
 # ``(2-2H)``, not ``(2-2H1)``. (the Blue Book): the count is shown "when
-# polysubstitution at a single position is possible... even in case of
+# polysubstitution at a single position is possible ... even in case of
 # monosubstitution"; an aromatic ring =CH- bears exactly ONE H, so polysubstitution
 # is NOT possible and the subscript is omitted (verbatim witness the Blue Book
 # ``[4-2H]benzoic``; the Blue Book ``[1-14C]benzene``). This matches the existing
@@ -484,7 +484,7 @@ P82_N2_NO_LEAK_GUARDS = [
     # restored (the over-cite trap this fix must avoid). The parent degrades from
     # retained ``toluene`` to systematic ``methylbenzene``: marks toluene
     # "no substitution" for PINs and (the Blue Book) requires the systematic
-    # parent once it is isotopically modified worked example, the Blue Book).
+    # parent once it is isotopically modified (worked example, the Blue Book).
     ("[2H]C([2H])([2H])c1ccccc1", "(2H3)methylbenzene"),
     # non-isotope monosubstituted parents keep their omitted locant.
     ("Brc1ccccc1", "bromobenzene"),
@@ -502,7 +502,7 @@ P82_N2_NO_LEAK_GUARDS = [
     ids=[smi for smi, _exp in P82_N2_PARENT_ISOTOPE_SUBSTITUENT_LOCANT],
 )
 def test_p82_6_1_4_parent_isotope_restores_substituent_locant(smiles, expected):
-    """P-82.6.1.4: a positional isotope on the parent restores an unlabelled
+    """a positional isotope on the parent restores an unlabelled
     substituent's omitted locant, and the detachable prefix takes the lowest
     locant (1). Exact string — the RT gate is blind to the locant priority."""
     assert _best_effort().name(smiles) == expected
@@ -516,7 +516,7 @@ def test_p82_6_1_4_parent_isotope_restores_substituent_locant(smiles, expected):
 )
 def test_p82_6_1_4_no_leak_to_symmetric_parents(smiles, expected):
     """A substituent-buried label, and every non-isotope parent, must KEEP the
-     licensed locant omission (no over-cite). Task N2 regression guard."""
+    licensed locant omission (no over-cite). Task N2 regression guard."""
     assert _best_effort().name(smiles) == expected
 
 
@@ -557,7 +557,7 @@ P82_N10_NO_REGRESSION_GUARDS = [
     ids=[smi for smi, _exp in P82_N10_CHALCOGEN_SUFFIX_ISOTOPE],
 )
 def test_p82_chalcogen_suffix_isotope_placement(smiles, expected):
-    """P-82.2.1: a locant-free nuclide on the S/Se/Te of a -thiol/-selenol/
+    """a locant-free nuclide on the S/Se/Te of a -thiol/-selenol/
     -tellurol suffix is spliced immediately before that suffix, not floated to
     the name front. Exact string — the RT gate is blind to the placement."""
     assert _best_effort().name(smiles) == expected
@@ -575,7 +575,7 @@ def test_p82_chalcogen_suffix_no_regression(smiles, expected):
     assert _best_effort().name(smiles) == expected
 
 
-# ── a phase Task N4: toluene isotope-degradation + ──────
+# ── a phase Task N4: toluene isotope-degradation (+) ──────
 # (the Blue Book) retains ``toluene`` as a PIN with "no substitution";
 # (the Blue Book) requires the systematic parent when a nuclide sits on a
 # position the retained name does not number (toluene numbers neither its α nor
@@ -605,7 +605,7 @@ P82_N4_TOLUENE_NON_ISOTOPE_GUARD = [
     ids=[smi for smi, _exp in P82_N4_TOLUENE_ISOTOPE_DEGRADE],
 )
 def test_p82_toluene_isotope_degrades_to_methylbenzene(smiles, expected):
-    """ +: an isotopically labelled toluene takes the
+    """+ an isotopically labelled toluene takes the
     systematic ``methylbenzene`` parent for the PIN, never the retained
     ``toluene`` (which cannot site the label on a numbered position)."""
     assert _best_effort().name(smiles) == expected
@@ -634,16 +634,16 @@ def test_p82_toluene_non_isotope_unchanged(smiles, expected):
 #
 # ⚠ NUMBERING — the labelled methyl takes the LOWEST locant, NOT the highest.
 # "Priority between isotopically substituted and unmodified atoms or
-# groups" (``the Blue Book Blue Book``): "the starting point and the
-# direction of numbering... are chosen so as to give lowest locants to the
+# groups" (the Blue Book): "the starting point and the
+# direction of numbering ... are chosen so as to give lowest locants to the
 # modified atoms or groups considered together in one series in increasing
 # numerical order." Verbatim BB example ``(2-14C)butane (PIN) [not (3-14C)butane]``
 # and the toluene worked example ``1-(13C)methyl(2-13C)benzene (PIN)`` (P82_N4
 # above, the Blue Book) — the labelled ``(13C)methyl`` sits at position 1. So the PIN is
 # ``1-(13C)methyl-3,5-dimethylbenzene`` (label at 1), NOT ``1,3-dimethyl-5-(13C)-
-# methylbenzene`` (label at 5). Citation order: (``:3446``) excludes the
+# methylbenzene`` (label at 5). Citation order: excludes the
 # isotope descriptor from alphanumerical order, so both segments alphabetise to the
-# identical word ``methyl``; (``:3442``) then cites the lower initial
+# identical word ``methyl``; then cites the lower initial
 # locant first -> the labelled segment (locant 1) precedes ``3,5-dimethyl``.
 #
 # ⚠ GATE-BLIND: all of ``1-(13C)methyl-3,5-dimethylbenzene``,
@@ -675,10 +675,10 @@ P82_N9_NO_LEAK_GUARDS = [
     ids=[smi for smi, _exp in P82_N9_REDUCED_MULTIPLIER],
 )
 def test_p82_reduced_multiplier_labelled_copy_lowest_locant(smiles, expected):
-    """P-82.2.2.1 + P-82.5.2: one labelled copy of a multiplied substituent splits
+    """+ one labelled copy of a multiplied substituent splits
     out while the >=2 bare copies regroup under a reduced multiplier; the labelled
     copy takes the LOWEST locant (BB ``(2-14C)butane [not (3-14C)butane]``). Exact
-    string — the RT gate is blind to the P-82.5.2 numbering choice."""
+    string — the RT gate is blind to the numbering choice."""
     assert _best_effort().name(smiles) == expected
 
 
@@ -695,12 +695,12 @@ def test_p82_reduced_multiplier_no_leak(smiles, expected):
 
 
 # --------------------------------------------------------------------------- #
-# Task N6 (sub-pattern C, hydroxyl O-H) — /: a deuterium on a
+# Task N6 (sub-pattern C, hydroxyl O-H) — / a deuterium on a
 # diol HYDROXYL oxygen (``O-H -> O-D``). OPSIN 2.9.0 does not parse the BB
 # suffix-insertion form ``(1-2H1)ethan-1-(2H)ol`` (verified), so the only
 # RT-valid citation is the italic ``O`` letter locant (the Blue Book "the O is a
 # locant"). SYMMETRIC diol (the two ``-OH`` are one orbit) -> bare ``O``
-# /.4, no isomer possibility); ASYMMETRIC diol (primary vs secondary
+# (no isomer possibility); ASYMMETRIC diol (primary vs secondary
 # ``-OH``) -> the numeral is required and is chosen BY CONSTRUCTION
 # (OPSIN resolves a bare ``O`` to the lowest-locant oxygen, so the RT gate cannot
 # pick it). Both strings are OPSIN-RT-proven to reproduce the input D-position.
@@ -724,7 +724,7 @@ P82_N6_NO_LEAK_GUARDS = [
     ids=[smi for smi, _exp in P82_N6_DIOL_OD],
 )
 def test_p82_6_4_diol_hydroxyl_od(smiles, expected):
-    """ italic-O locant for an O-D on a diol hydroxyl oxygen; bare ``O``
+    """italic-O locant for an O-D on a diol hydroxyl oxygen; bare ``O``
     for a symmetric diol, numbered ``O1`` for an asymmetric one. Exact string —
     every candidate is OPSIN-RT gated (0-wrong)."""
     assert _best_effort().name(smiles) == expected
@@ -743,11 +743,11 @@ def test_p82_6_4_diol_no_leak(smiles, expected):
 
 
 # --------------------------------------------------------------------------- #
-# Task N7, criterion (k)) — the senior-chain isotope tie-break.
-# " The senior ring, ring system, or principal chain that has one or
+# Task N7 (criterion (k)) — the senior-chain isotope tie-break.
+# "The senior ring, ring system, or principal chain that has one or
 # more isotopically modified atoms [criterion (k) in ]"
-# (``the Blue Book Blue Book``); decisive sentence
-# (``:21477``): "The senior parent structure contains the greater number of
+# (the Blue Book); decisive sentence
+#: "The senior parent structure contains the greater number of
 # isotopically modified atoms or groups."
 #
 # Isobutyraldehyde with one CD3 methyl is a SYMMETRIC-branch tie: the two methyls
@@ -789,7 +789,7 @@ P82_N7_NO_LEAK_GUARDS = [
     ids=[smi for smi, _exp in P82_N7_SENIOR_CHAIN_ISOTOPE],
 )
 def test_p82_44_4_1_11_senior_chain_carries_isotope(smiles, expected):
-    """ criterion (k): a symmetric alkyl branch carrying the isotope is
+    """criterion (k): a symmetric alkyl branch carrying the isotope is
     promoted into the principal chain (``2-(1,1,1-2H3)methylpropanal`` ->
     ``2-methyl(3,3,3-2H3)propanal``). Exact string — both forms RT to the same
     structure, so the RT gate cannot see the chain-selection choice."""
@@ -810,15 +810,15 @@ def test_p82_44_4_1_11_no_leak(smiles, expected):
 
 
 # --------------------------------------------------------------------------- #
-# Task N11 (this task) — +: a TWO-descriptor composition where
+# Task N11 (this task) — + a TWO-descriptor composition where
 # the two nuclides sit in DIFFERENT structural scopes and each needs a different
 # locant KIND. The 34S is inside a trisulfanyl substituent (positional locant,
-# marks step ```` -> ```` per; the 18O is on the parent
-# carboxyl -OH (italic-``O`` letter locant per. Each names correctly
+# marks step ``()`` -> ``[]`` per); the 18O is on the parent
+# carboxyl -OH (italic-``O`` letter locant per). Each names correctly
 # ALONE today; the multi-position composition path
 # (:func:`isotopes._decorate_multi_position`) placed the substituent group but
 # not the letter-locant group, because it did not offer per-group letter locants
-# to:func:`isotopes._find_best_placement` — so the row abstained. The fix scopes
+# to :func:`isotopes._find_best_placement` — so the row abstained. The fix scopes
 # the letter-locant candidates to each group's own atoms. Both forms
 # OPSIN-round-trip to the input (an InChIKey), so the RT
 # gate cannot see the composition — plain asserts.
@@ -841,7 +841,7 @@ P82_N11_TWO_DESCRIPTOR_MIXED_SCOPE = [
     ids=[smi for smi, _exp in P82_N11_TWO_DESCRIPTOR_MIXED_SCOPE],
 )
 def test_p82_two_descriptor_mixed_scope_composition(smiles, expected):
-    """/: two independent isotope descriptors — one positional
+    """/two independent isotope descriptors — one positional
     inside a substituent, one italic-``O`` letter locant on the parent carboxyl —
     compose into one name. Exact string; both forms RT to the same structure."""
     assert _best_effort().name(smiles) == expected

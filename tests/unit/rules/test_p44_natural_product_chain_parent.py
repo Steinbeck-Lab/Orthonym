@@ -1,14 +1,14 @@
 """DT4 F2: a chain that carries the principal characteristic group is the parent, also when the ring system is a
 steroid or alkaloid skeleton (`internal notes`).
 
-Governing text (the Blue Book): ``### **** SENIORITY ORDER FOR PARENT STRUCTURES``, ``****`` (:18875)
+Governing text (the Blue Book): ``### SENIORITY ORDER FOR PARENT STRUCTURES``````
 "The senior parent structure has the maximum number of substituents corresponding to the principal characteristic
-group (suffix)...". A stereoparent keeps a side-chain suffix only because the side chain is part of the
+group (suffix) ...". A stereoparent keeps a side-chain suffix only because the side chain is part of the
 stereoparent, and its names come from the natural-product producer; parent selection used to make every
 natural-product ring system the parent (a shortcut ahead of the pool), which overruled and left the
 systematic route with a ring parent it could not name.
 
-``### **** ALPHANUMERICAL ORDER`` (:3446) leaves Greek letters out of alphanumerical order: the 'α' of a
+``### ALPHANUMERICAL ORDER`` leaves Greek letters out of alphanumerical order: the 'α' of a
 steroid locant ('3α,7α-dihydroxy') is not a letter of the order.
 """
 import pytest
@@ -20,7 +20,7 @@ from orthonym.rules.p44_scorer import select_parent_unified
 from tests.support.rt_assert import name_is_rt_exact
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 
 pytestmark = [pytest.mark.unit, pytest.mark.usefixtures("np_producer_only")]
 
@@ -62,7 +62,7 @@ def test_a_failed_chain_assembly_leaves_no_locant_map_for_the_stereo_check(monke
     # '(4R)-' (the chain's C-4, which the stereoparent name implies) in front of it. The chain route fails only
     # without the decorated fused '-yl' prefix (DT4 F2b), so that prefix is withheld here. NPL 2026-11-01: the
     # substituent namer builds that prefix too (``fused_ring_system_prefix``, tier 4.4 of its cascade), so it is
-    # withheld there as well; and the natural-product route's systematic offer is off INTRODUCTION,
+    # withheld there as well; and the natural-product route's systematic offer is off (INTRODUCTION,
     # the Blue Book), the subject being the producer's ester name.
     from orthonym.assembly import composer, substituent_enumerator
     monkeypatch.setattr(composer, "_fused_decorated_prefix", lambda *a, **k: None)
@@ -74,7 +74,7 @@ def test_a_failed_chain_assembly_leaves_no_locant_map_for_the_stereo_check(monke
 
 def test_the_chain_route_names_the_ester_with_a_decorated_steroid_prefix():
     # DT4 F2b: the steroid ring system with its oxo groups is the '-yl' prefix of the ester chain, its
-    # descriptors cited at the front of the prefix, the Blue Book).
+    # descriptors cited at the front of the prefix (the Blue Book).
     row = _pin(_DIOXOCHOLANOATE)
     assert row["name"] == ("methyl (4R)-4-[(5R,8S,9S,10R,13R,14S,17R)-10,13-dimethyl-3,6-dioxohexadecahydro-"
                            "1H-cyclopenta[a]phenanthren-17-yl]pentanoate")

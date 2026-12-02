@@ -64,7 +64,7 @@ def test_isolated_atom_raises():
 # ---- the label path is byte-identical (no raise, legacy strings); the default is "" ----
 
 def test_default_path_no_raise_and_legacy_strings():
-    # name with on_failure="label": wildcard does NOT raise; returns the legacy label.
+    # name() with on_failure="label": wildcard does NOT raise; returns the legacy label.
     n = Orthonym()
     out = n.name("CC*", on_failure="label")  # must not raise
     assert isinstance(out, str)
@@ -214,7 +214,7 @@ def test_back_compat_metal_names_import():
 
 @pytest.mark.parametrize("smiles", ["[2H]", "[3H]", "[2H][2H]", "[2H+]"])
 def test_an_isotope_that_gets_no_name_raises_with_raise_on_limit(smiles):
-    """The isotope exit of ``name`` returns before the main exit's limit check: a failure string it hands back
+    """The isotope exit of ``name()`` returns before the main exit's limit check: a failure string it hands back
     raises there too, as for an unlabelled structure. Without the flag the name is empty, as before."""
     from orthonym import name_compound
     from orthonym.errors import OrthonymLimitError

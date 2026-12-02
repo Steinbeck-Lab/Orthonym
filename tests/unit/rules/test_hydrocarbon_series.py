@@ -1,32 +1,32 @@
-"""The open hydrocarbon series of: polyacenes, polyaphenes, polyalenes,
+"""The open hydrocarbon series of polyacenes, polyaphenes, polyalenes,
 polyphenylenes, polynaphthylenes and polyhelicenes (``rules/hydrocarbon_series.py``).
 
- "Systematically named hydrocarbon parent components" (the Blue Book) defines a
+"Systematically named hydrocarbon parent components" (the Blue Book) defines a
 CLASS of parent components for each series, one member for every count of rings, so these tests
 read members the tables never listed (octacene, a pentadecaphenylene) as well as the printed
 ones. Rule lines:
 
-- Polyacenes,:11438 -- "four or more ortho-fused benzene rings in a straight linear
-  arrangement... a numerical prefix ('tetra', 'penta', etc.)... followed by the ending 'acene'
-  ... with elision of a letter 'a'"; 'tetracene (PIN) pentacene (PIN)':11442;
-- Polyaphenes,:11444 -- "(n + 1)/2 rings (if n is odd) or n/2 and (n/2) + 1 rings (if
+- Polyacenes, -- "four or more ortho-fused benzene rings in a straight linear
+  arrangement ... a numerical prefix ('tetra', 'penta', etc.) ... followed by the ending 'acene'
+  ... with elision of a letter 'a'"; 'tetracene (PIN) pentacene (PIN)';
+- Polyaphenes, -- "(n + 1)/2 rings (if n is odd) or n/2 and (n/2) + 1 rings (if
   n is even) with a common benzene ring and that make a formal angle of 120 degrees";
-  'pentaphene (n = 5) (PIN)':11449, 'hexaphene (n = 6) (PIN)':11457;
-- Polyalenes,:11455 -- "two identical ortho-fused monocyclic hydrocarbon rings...
-  'penta', 'hepta', etc.... 'alene'... with elision of a letter 'a'. The name naphthalene is
-  retained"; 'pentalene (PIN) octalene (PIN)':11459;
-- Polyphenylenes,:11461 -- "a monocyclic hydrocarbon with an even number of carbon
-  atoms and benzene rings ortho-fused to alternate sides... 'phenylene'. The traditional name
-  biphenylene is retained"; 'biphenylene (PIN) (not diphenylene)':11465, 'triphenylene (PIN)'
-  :11467;
-- Polynaphthylenes,:11469 -- "ortho-fused on alternate sides to the 2,3-positions of
-  naphthalene rings... The series begins with three naphthalene rings, trinaphthylene";
-  'trinaphthylene (PIN)':11475;
-- Polyhelicenes,:11477 -- "of six or more rings... a benzene ring ortho-fused to the
+  'pentaphene (n = 5) (PIN)', 'hexaphene (n = 6) (PIN)';
+- Polyalenes, -- "two identical ortho-fused monocyclic hydrocarbon rings ...
+  'penta', 'hepta', etc. ... 'alene' ... with elision of a letter 'a'. The name naphthalene is
+  retained"; 'pentalene (PIN) octalene (PIN)';
+- Polyphenylenes, -- "a monocyclic hydrocarbon with an even number of carbon
+  atoms and benzene rings ortho-fused to alternate sides ... 'phenylene'. The traditional name
+  biphenylene is retained"; 'biphenylene (PIN) (not diphenylene)', 'triphenylene (PIN)'
+  ;
+- Polynaphthylenes, -- "ortho-fused on alternate sides to the 2,3-positions of
+  naphthalene rings ... The series begins with three naphthalene rings, trinaphthylene";
+  'trinaphthylene (PIN)';
+- Polyhelicenes, -- "of six or more rings ... a benzene ring ortho-fused to the
   3,4-position of phenanthrene and further benzene rings fused in a similar way";
-  'hexahelicene (PIN)':11483.
+  'hexahelicene (PIN)'.
 
-The numbering is (:12501); the locant vectors below are OPSIN 2.9.0's own
+The numbering is; the locant vectors below are OPSIN 2.9.0's own
 (``<name> -o extendedsmi``, the ``$_AV`` labels), the independent reading of the same name.
 """
 import pytest
@@ -98,18 +98,18 @@ def _same_numbering(opsin_smiles, opsin_labels, entry):
 ])
 def test_series_name_and_its_inverse(series, n, name):
     """The numerical prefix, the ending, and the elision of a letter 'a' of 'acene' and 'alene'
-     :11438,:11455); the prefix of biphenylene is 'bi' (:11465)."""
+    ; the prefix of biphenylene is 'bi'."""
     assert hs.series_name(series, n) == name
     assert hs.parse_series_name(name) == hs.SeriesSpec(series, n)
 
 
 @pytest.mark.parametrize('series,n', [
-    ('acene', 3),          # anthracene is retained, the series begins at tetra (:11438)
-    ('aphene', 3),         # phenanthrene; the rule says n > 3 (:11444)
-    ('alene', 6),          # six carbon atoms in each ring is naphthalene, retained (:11455)
+    ('acene', 3),          # anthracene is retained, the series begins at tetra
+    ('aphene', 3),         # phenanthrene; the rule says n > 3
+    ('alene', 6),          # six carbon atoms in each ring is naphthalene, retained
     ('phenylene', 1),
-    ('naphthylene', 2),    # 'dinaphthylene' is dibenzo[b,h]biphenylene, not a parent (:11469)
-    ('helicene', 5),       # the series begins with six rings (:11477 note)
+    ('naphthylene', 2),    # 'dinaphthylene' is dibenzo[b,h]biphenylene, not a parent
+    ('helicene', 5),       # the series begins with six rings (note)
 ])
 def test_not_a_member(series, n):
     assert hs.series_name(series, n) is None
@@ -126,7 +126,7 @@ def test_parse_rejects_other_names(name):
 
 @pytest.mark.parametrize('name', sorted(OPSIN_NUMBERING))
 def test_numbering_is_OPSINs(name):
-    """ (:12501): the entry's numbering is OPSIN 2.9.0's, on a member the tables
+    """(): the entry's numbering is OPSIN 2.9.0's, on a member the tables
     do not list (octacene, nonaphene, tetranaphthylene, nonahelicene) as on a printed one."""
     smiles, labels = OPSIN_NUMBERING[name]
     assert _same_numbering(smiles, labels, hs.series_entry(name)), name
@@ -253,13 +253,13 @@ def test_the_larger_ring_system_is_the_parent():
 
 
 def test_a_chain_with_its_turn_in_the_wrong_place_is_no_aphene():
-    """ (:11444): the two straight arms hold (n + 1)/2 rings, or n/2 and n/2 + 1; six
+    """(): the two straight arms hold (n + 1)/2 rings, or n/2 and n/2 + 1; six
     rings with the 120-degree turn after the second ring make arms of 2 and 5."""
     assert _hit('c1ccc2cc3cc4cc5c(ccc6ccccc65)cc4cc3cc2c1') is None
 
 
 def test_a_zigzag_chain_is_no_helicene():
-    """ (:11477): the rings are fused 'in a similar way', every turn the same way round;
+    """(): the rings are fused 'in a similar way', every turn the same way round;
     six rings whose turns alternate are not hexahelicene."""
     assert _hit('c1ccc2c(c1)ccc1c2ccc2c3ccc4ccccc4c3ccc12') is None
 
@@ -284,7 +284,7 @@ def test_the_numbering_does_not_depend_on_the_atom_order(name, seed):
 
 
 def test_the_parent_ring_system_of_two_series_members_is_the_one_of_more_rings():
-    """ (d) before (e) (the Blue Book): hexaphenylene has 36 atoms in 7 rings, octacene
+    """before (e) (the Blue Book): hexaphenylene has 36 atoms in 7 rings, octacene
     34 atoms in 8 rings; joined by a single bond, the octacene is the parent."""
     hexaphenylene = Chem.MolFromSmiles('C1=CC=CC=2' + 'C3=CC=CC=C3' * 5 + 'C12')
     octacene = Chem.MolFromSmiles('c1ccc2cc3cc4cc5cc6cc7cc8ccccc8cc7cc6cc5cc4cc3cc2c1')
@@ -308,7 +308,7 @@ def test_recognition_does_not_depend_on_the_atom_order(seed):
 
 
 def test_either_drawing_of_a_localized_system_is_the_same_member():
-    """ 'Localized double bonds' (:14595): octalene has two drawings; both are octalene."""
+    """ 'Localized double bonds': octalene has two drawings; both are octalene."""
     one = Chem.MolFromSmiles('C1=CC=CC=CC2=CC=CC=CC=C12')
     other = Chem.MolFromSmiles('c1cccc2ccccccc=2cc1')
     assert Chem.MolToInchiKey(one) == Chem.MolToInchiKey(other)
@@ -344,7 +344,7 @@ def wide_namer():
     (PENTADECAPHENYLENE, 'pentadecaphenylene'),
 ])
 def test_users_rows_are_named_at_both_tiers(namer, wide_namer, smiles, name):
-    """Each name is PIN-verified: the series names are the parent components of the
+    """Each name is PIN-verified (the series names are the parent components of the
     PINs) and OPSIN reads it back to the full InChIKey of the input."""
     from orthonym.validation.opsin_roundtrip import opsin_parse
     for who in (namer, wide_namer):
@@ -363,7 +363,7 @@ def test_users_rows_are_named_at_both_tiers(namer, wide_namer, smiles, name):
 def test_members_past_the_tables_are_named(namer, series, n):
     """A bare member is named by whatever its size: 'icosacene' (82 atoms) is shorter
     than the character-count floor of the candidate pool allows, and a macrocycle of five or more
-    benzene rings is a fusion system, not a cyclophane (1),:23828)."""
+    benzene rings is a fusion system, not a cyclophane."""
     from orthonym.validation.opsin_roundtrip import opsin_parse
     name = hs.series_name(series, n)
     smiles = opsin_parse(name)          # the structure by OPSIN's reading of the name, not ours
@@ -376,7 +376,7 @@ def test_members_past_the_tables_are_named(namer, series, n):
 @pytest.mark.parametrize('name', ['octacene', 'octaphene', 'tetraphenylene', 'tetranaphthylene',
                                   'nonahelicene'])
 def test_substituted_members_are_named(namer, name):
-    """2-methyl and the '-yl' prefix of the same ring system lowest free-valence locant)."""
+    """2-methyl and the '-yl' prefix of the same ring system (lowest free-valence locant)."""
     from orthonym.validation.opsin_roundtrip import opsin_parse
     # a ring CH on a terminal ring: the position of locant 2 (or 3 where the numbering starts higher)
     parent = Chem.MolFromSmiles(opsin_parse(name))
@@ -403,7 +403,7 @@ def test_substituted_members_are_named(namer, name):
 @pytest.mark.roundtrip
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize('smiles,expected', [
-    #: 'tetraphenylene' is one parent name, not a multiplied 'phenylene' prefix cited before 'carboxy'
+    # 'tetraphenylene' is one parent name, not a multiplied 'phenylene' prefix cited before 'carboxy'
     ('OC(=O)c1ccc2c(c1)c1ccccc1c1ccccc21', 'triphenylene-2-carboxylic acid'),
     ('O=C(O)c1ccc2c(c1)-c1ccccc1-c1ccccc1-c1ccccc1-2', 'tetraphenylene-2-carboxylic acid'),
 ])
@@ -413,8 +413,8 @@ def test_polyphenylene_parent_is_not_read_as_a_multiplied_prefix(namer, smiles, 
 
 
 def test_ortho_fused_macrocycle_is_not_a_cyclophane():
-    """ (1) (:23828): a cyclophane has a mancude ring attached at NONADJACENT positions;
-     (:23833): rings attached to adjacent atoms of a large ring form a fusion system,
+    """(): a cyclophane has a mancude ring attached at NONADJACENT positions;
+    : rings attached to adjacent atoms of a large ring form a fusion system,
     'A cyclophane name is not allowed'."""
     from orthonym.rules.phane import is_cyclophane
     assert not is_cyclophane(Chem.MolFromSmiles(PENTADECAPHENYLENE))
@@ -423,7 +423,7 @@ def test_ortho_fused_macrocycle_is_not_a_cyclophane():
 
 
 def test_a_substituted_polyalene_is_left_to_the_other_producers():
-    """ 'Localized double bonds' (:14595): the bond-shift drawings of a polyalene
+    """ 'Localized double bonds': the bond-shift drawings of a polyalene
     are told apart by a Delta descriptor, so a locant for a substituent depends on the drawing.
     The class names the bare ring system, in either drawing, and nothing that carries a substituent."""
     assert _hit('C1=CC=CC=CC2=CC=CC=CC=C12') == 'octalene'
@@ -434,16 +434,16 @@ def test_a_substituted_polyalene_is_left_to_the_other_producers():
 @pytest.mark.roundtrip
 @pytest.mark.opsin_gate
 def test_both_drawings_of_bare_octalene_get_one_name(namer):
-    """The bare name has no locant to depend on the drawing 'octalene (PIN)',:11459)."""
+    """The bare name has no locant to depend on the drawing ('octalene (PIN)')."""
     for drawing in ('C1=CC=CC=CC2=CC=CC=CC=C12', 'c1cccc2ccccccc=2cc1'):
         row = namer.name_tiered(drawing)
         assert (row['name'], row['tier']) == ('octalene', 'pin_verified'), row
 
 
-# --------------------------------------------------------------------------- (g)
+# ---------------------------------------------------------------------------
 
 # name -> the same structure under the other numbering, which ties on every locant set: the
-# prefix cited first ('chloro' before 'methyl', takes the lower locant, (g),
+# prefix cited first ('chloro' before 'methyl') takes the lower locant,
 # the Blue Book "lowest locants for the substituent cited first as a prefix in the name"
 G_CASES = [
     '1-chloro-9-methyltetraphenylene',
@@ -485,7 +485,7 @@ def test_the_prefix_cited_first_takes_the_lower_locant(namer, name):
 @pytest.mark.parametrize('name', ['tetraphenylene', 'octacene', 'hexaphene', 'coronene', 'anthracene'])
 def test_every_chloro_methyl_isomer_gets_the_lower_locant_to_chloro(name):
     """No fixed structure list: every Cl, CH3 pair of a ring system, against a brute-force best of
-    all numberings (lowest locant set first, then chloro lowest, (f) and (g))."""
+    all numberings (lowest locant set first, then chloro lowest, and (g))."""
     import itertools
     from orthonym.rules.polycyclics import _pah_entry, get_polycyclic_iupac_locants
     entry = _pah_entry(name)
@@ -531,7 +531,7 @@ def test_coronene_has_its_own_numbering():
 
 
 def test_the_parent_ring_system_is_chosen_by_rings_before_atoms(monkeypatch):
-    """ (d) 'has the greater number of rings' before (e) 'the greater number of
+    """ 'has the greater number of rings' before (e) 'the greater number of
     skeletal atoms' (the Blue Book): a series member with more rings but fewer atoms than
     the table's PAH is the parent."""
     from orthonym.data import polycyclic_data
@@ -589,8 +589,8 @@ def test_the_polycyclic_producer_measures_the_partition_of_a_bare_ring_system(mo
     'c1cc2ccc1CCc1ccc(cc1)CC2',                    # [2.2]paracyclophane
 ])
 def test_a_ring_system_joined_at_nonadjacent_positions_makes_a_cyclophane(smiles):
-    """ (1) (the Blue Book): 'at least one ring or ring system of which must be a
-    mancude system attached... at nonadjacent ring positions'. A naphthalene joined at 1 and 8
+    """(the Blue Book): 'at least one ring or ring system of which must be a
+    mancude system attached ... at nonadjacent ring positions'. A naphthalene joined at 1 and 8
     meets the macrocycle in two atoms of each ring, and three of the system."""
     from orthonym.rules.phane import is_cyclophane
     assert is_cyclophane(Chem.MolFromSmiles(smiles))
@@ -601,7 +601,7 @@ def test_a_ring_system_joined_at_nonadjacent_positions_makes_a_cyclophane(smiles
     'C1=CC=CC=2' + 'C3=CC=CC=C3' * 4 + 'C12',     # pentaphenylene
 ])
 def test_rings_joined_at_adjacent_atoms_are_a_fusion_system(smiles):
-    """ (:23833): 'A cyclophane name is not allowed'."""
+    """(): 'A cyclophane name is not allowed'."""
     from orthonym.rules.phane import is_cyclophane
     assert not is_cyclophane(Chem.MolFromSmiles(smiles))
 

@@ -5,7 +5,7 @@ gate withdrew each of these names (``opsin_unparseable``).
 The label is systematic_verified at best, ``verified`` is ``reconstructor``: the reconstructor proves the
 constitution of the name and never its spelling, and the default (PIN-only) tier declines the name as it declines
 every name that is not a verified PIN. Basic multiplicative prefixes (the Blue Book, Table 1.4),
- Derivation of basic numerical terms (:2811), Hydrocarbons (:7984, 'heptacontane (PIN)').
+Derivation of basic numerical terms, Hydrocarbons ('heptacontane (PIN)').
 """
 import pytest
 

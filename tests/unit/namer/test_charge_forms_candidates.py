@@ -3,8 +3,8 @@
 the contributor guide core principle 4 "Determinism": the same input always yields the same output. A cation whose +1
 sits on one of several nitrogen atoms is one species whatever SMILES draws it, and the name is built from
 the hydron site: "General rule for systematically naming cationic centers in parent hydrides"
-(the Blue Book),:41368: "A cation derived formally by adding one or more hydrons to any position
-of a neutral parent hydride... is named by replacing the final letter 'e' of the parent hydride name, if
+(the Blue Book),: "A cation derived formally by adding one or more hydrons to any position
+of a neutral parent hydride ... is named by replacing the final letter 'e' of the parent hydride name, if
 any, by the suffix 'ium'". ``_rdkit_charge_candidates`` is the one place RDKit enumerates the drawings;
 ``_accepted_charge_forms`` decides which drawings are forms of the species; ``_charge_forms`` keeps every
 bound. The form sets pinned here are the forms RDKit's enumeration yields for each constructed molecule.
@@ -44,7 +44,7 @@ NO_SECOND_FORM = [
     "[NH2+]=c1cc[nH]cc1",           # the iminium drawing of the same class
     # an azide on N: its internal +1 is no mobile charge (perception/charge_shift.py); the drawing
     # C[N+](C)=NN=[N-] places the charges on other atoms and is no form of this input. "AZIDES"
-    # (the Blue Book) names the group by the prefix 'azido', and (:43298) gives the
+    # (the Blue Book) names the group by the prefix 'azido', and gives the
     # zwitterion parent only as method (3), no PIN.
     "CN(C)N=[N+]=[N-]",
 ]

@@ -5,7 +5,7 @@ name is NOT a lesser name -- it is a WRONG name and must abstain (user-directed
 2026-08-30; a review precision-leak + the 1500-mol head-to-head).
 
 The PIN/default tier is UNCHANGED (its correct-by-construction OPSIN-unparseable
-carve-outs -- inositol / np-stereoparent / thioperoxol /... -- still ship), so
+carve-outs -- inositol / np-stereoparent / thioperoxol / ... -- still ship), so
 the 1656 PIN gold gate is byte-identical. These tests run the COMPLETE tier
 (``general_fallback_unverified=False``), which keeps this contract in full. The
 BEST-EFFORT tier keeps it too, with one exception since 2026-10-20 (user decision):
@@ -101,8 +101,8 @@ def test_pseudoasymmetric_ring_stereo_abstains():
 
 def test_organotin_best_effort_is_exact_or_abstains():
     # A tin compound is named by substitutive nomenclature, not as an organometallic:
-    # the Blue Book-1032 " Nomenclature for Compounds of Group 14 Elements",
-    # " Silicon, germanium, tin, and lead parent hydrides" is the
+    # the Blue Book "Nomenclature for Compounds of Group 14 Elements",
+    # "Silicon, germanium, tin, and lead parent hydrides" (is the
     # organometallic chapter). The PIN tier still declines this one ("tin compound
     # (not supported)"). Best-effort used to decline too, because its 'stanna' chain
     # name never read back; since the chain spelling ladder (lane U2) it reads back.

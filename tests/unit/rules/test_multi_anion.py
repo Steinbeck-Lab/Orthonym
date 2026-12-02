@@ -1,13 +1,13 @@
-""" mixed-type multi-anion naming (a phase).
+"""mixed-type multi-anion naming (a phase).
 
 A skeleton carrying TWO anionic centres of DIFFERENT acid classes (e.g. a
 carboxylate + a sulfonate) must name the SENIOR class as the parent anion
-suffix: carboxylic acid senior to sulfonic acid in the
+suffix (carboxylic acid senior to sulfonic acid in the
 class-seniority order — the same rule that gives the BB's own
 "3-oxidonaphthalene-2-carboxylate (PIN) (carboxylate senior to olate)") and
 cite every OTHER (junior) anionic centre by its anionic substituent prefix
-: 'sulfonato' for -SO2-O-, 'phosphonato' for -P(O)(O-)2 — BB
-:41211/:41213), never the neutral prefix ('sulfo'/'phosphono') — a neutral
+('sulfonato' for -SO2-O-, 'phosphonato' for -P(O)(O-)2 — BB
+), never the neutral prefix ('sulfo'/'phosphono') — a neutral
 prefix silently drops the charge and denotes a DIFFERENT (mono-anion)
 molecule, which the gate correctly rejects (measured: '4-sulfobenzoate'
 -> 'unknown organic compound' before this fix).
@@ -30,7 +30,7 @@ from orthonym import Orthonym
     # aliphatic carboxylate+sulfonate dianion (3-sulfopropanoic acid, fully
     # deprotonated). RT-verified round-trip-exact.
     ("[O-]C(=O)CCS(=O)(=O)[O-]", "3-sulfonatopropanoate"),
-    # 2-carbon case: locant omitted — unambiguous with only one
+    # 2-carbon case: locant omitted (— unambiguous with only one
     # non-C1 position). RT-verified round-trip-exact.
     ("[O-]C(=O)CS(=O)(=O)[O-]", "sulfonatoacetate"),
 ])
@@ -73,13 +73,13 @@ def test_integration_failclosed_never_wrong(namer):
 # "ANIONIC CENTERS IN BOTH PARENT COMPOUNDS AND SUBSTITUENT GROUPS"
 # (the Blue Book): "one anion must be chosen as the parent anion and the
 # other expressed as anionic substituent group(s)". "Prefixes for
-# anionic chalcogens": "–O– oxido (preselected prefix)" (:41223), "–S– sulfido
-# (preselected prefix)" (:41225). "CHOICE OF AN ANIONIC PARENT
-# STRUCTURE" (:41261): (a) "parent with the maximum number of anionic centers,
-# including anionic suffixes" (:41265); (d) "N > P >... > O > S" (:41281);
-# (e) the suffix seniority of (:41289), as in "3-oxidonaphthalene-2-
-# carboxylate (PIN) (carboxylate senior to olate)" (:41295). Salt words:
-# "Salts" (:31563) "Neutral salts of acids are named by citing the
+# anionic chalcogens": "–O– oxido (preselected prefix)", "–S– sulfido
+# (preselected prefix)". "CHOICE OF AN ANIONIC PARENT
+# STRUCTURE": (a) "parent with the maximum number of anionic centers,
+# including anionic suffixes"; (d) "N > P > ... > O > S";
+# (e) the suffix seniority of, as in "3-oxidonaphthalene-2-
+# carboxylate (PIN) (carboxylate senior to olate)". Salt words:
+# "Salts" "Neutral salts of acids are named by citing the
 # name of the cation(s) followed by the name of the anion".
 #
 # The first four rows shipped a WRONG molecule as pin_verified before this fix
@@ -172,7 +172,7 @@ def _best_effort():
 
 @pytest.mark.opsin_gate
 def test_p72_7a_boundary_is_not_pin_verified(namer):
-    # Two olate centres vs one sulfonate: (a) makes the bis(olate) the
+    # Two olate centres vs one sulfonate: makes the bis(olate) the
     # parent ('trisodium 3-sulfonatopropane-1,2-bis(olate)'); both that name and
     # 'trisodium 2,3-dioxidopropane-1-sulfonate' round-trip, so only the rule can
     # choose. The oxoacid-parent producer must decline (never pin_verified).
@@ -188,7 +188,7 @@ def test_chain_phosphonate_is_the_functional_parent_form(namer):
     # ('trisodium 2-oxidoethane-1-phosphonate', right molecule, not the PIN) and was demoted.
     # The polyfunctional suffix assembly now offers the namer first, so the PIN is
     # built: the Blue Book "Substitution of mononuclear noncarbon oxoacids with hydrogen
-    # atoms attached to the central atom (substitutable hydrogen)",:35461 "ethylphosphonic acid
+    # atoms attached to the central atom (substitutable hydrogen)", "ethylphosphonic acid
     # (PIN) (not ethanephosphonic acid)" -> 'trisodium (2-oxidoethyl)phosphonate' (OPSIN reads
     # it back to the full InChIKey, asserted below; the suffix form reads back too).
     smi = "[O-]CCP(=O)([O-])[O-].[Na+].[Na+].[Na+]"
@@ -200,10 +200,10 @@ def test_chain_phosphonate_is_the_functional_parent_form(namer):
     assert name_is_rt_exact("trisodium 2-oxidoethane-1-phosphonate", smi)
 
 
-# (the Blue Book) "Simple prefixes... are arranged
-# alphabetically"; (g) (:3306) "lowest locants for the substituent cited
+# (the Blue Book) "Simple prefixes ... are arranged
+# alphabetically"; "lowest locants for the substituent cited
 # first as a prefix in the name", e.g. "1-methyl-4-nitronaphthalene (PIN) (not
-# 4-methyl-1-nitronaphthalene)" (:3317). The 'hydroxy' -> 'oxido' swap moves
+# 4-methyl-1-nitronaphthalene)". The 'hydroxy' -> 'oxido' swap moves
 # the prefix past 'methyl' without re-ordering it, so these names are the right
 # molecule but NOT the PIN (PINs: disodium 3-methyl-5-oxidobenzoate, 3-methyl-
 # 5-oxidohexanoate, 5-methyl-2-oxidobenzoate, 2-methyl-3-oxidopropanoate; all

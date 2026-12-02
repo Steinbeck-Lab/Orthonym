@@ -1,9 +1,9 @@
 """An acyl branch on a ring acid keeps the acid suffix at every wider tier (lane/l15, item 11 lead 5).
 
- "Carboxylic acids... having a carboxy group attached to a ring" (the Blue Book): "Carboxy groups
-attached to cyclic parent hydrides... are always named by using the suffix 'carboxylic acid'". The acid outranks the
-ketone, Table 4.1,:18169) and the acyl group of a ring-bearing acid is a prefix of the acid:
-Definitions and name formation (:30424) names '1-oxo...' prefixes as general nomenclature only. A wider tier named the
+"Carboxylic acids ... having a carboxy group attached to a ring" (the Blue Book): "Carboxy groups
+attached to cyclic parent hydrides ... are always named by using the suffix 'carboxylic acid'". The acid outranks the
+ketone (Table 4.1) and the acyl group of a ring-bearing acid is a prefix of the acid:
+Definitions and name formation names '1-oxo...' prefixes as general nomenclature only. A wider tier named the
 molecule in one pass, the strict producer declined the ring-bearing acyl branch with the 'substituent' sentinel, and the
 acid fell to a 'carboxy' prefix on a benzene or cyclohexane parent ('[(2S)-1-(4-carboxycyclohexyl)-1-oxopropan-2-yl]
 benzene'). The substituent namer now asks the strict ring producer (``strict_ring_prefix``) at the wider tiers, so the
@@ -37,7 +37,7 @@ _RING_ACID_ACYL = [
 @pytest.mark.parametrize("tier", _WIDER)
 @pytest.mark.parametrize("smiles,name", _RING_ACID_ACYL)
 def test_ring_acid_acyl_branch_at_valid_and_complete(smiles, name, tier):
-    """ (:29886): the ring acid keeps 'carboxylic acid'; the branch is an acyl prefix, not 'carboxy' on a
+    """(): the ring acid keeps 'carboxylic acid'; the branch is an acyl prefix, not 'carboxy' on a
     benzene parent."""
     row = tier_row(smiles, tier)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
@@ -54,7 +54,7 @@ def test_the_pin_tier_rows_are_unchanged(smiles, name):
 
 @pytest.mark.parametrize("tier", ["pin"] + _WIDER)
 def test_a_chain_acid_with_a_ketone_keeps_its_name(tier):
-    """Control: (:18169) acids above ketones, the chain acid '4-oxo-6-phenylhexanoic acid' (no ring acid, no
+    """Control: acids above ketones, the chain acid '4-oxo-6-phenylhexanoic acid' (no ring acid, no
     ring-bearing acyl branch) is named as before."""
     row = tier_row("OC(=O)CCC(=O)CCc1ccccc1", tier)
     assert (row["name"], row["tier"]) == ("4-oxo-6-phenylhexanoic acid", "pin_verified"), row

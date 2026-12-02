@@ -1,13 +1,13 @@
 """ F-amido — an N-substituted acylamino branch `-N(R')-C(=O)-R` is the
- method (1) `{N-R'}{acyl}amido` PREFIX (N-methylacetamido /
+method (1) `{N-R'}{acyl}amido` PREFIX (N-methylacetamido /
 N-methylformamido / N-ethylpropanamido), NOT the ugly general-engine replacement
 name (`1,2-dimethyl-3-oxa-1-azaprop-2-en-1-yl`) nor a fail-closed abstention.
 
 PIN authority method (1), the Blue Book; verbatim
-`2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)`:33040. The amido-prefix
+`2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)`. The amido-prefix
 form is PIN ONLY as a PREFIX (a senior characteristic group present); when the
 amide is the PRINCIPAL group it is the SUFFIX (`N-methyl-N-(quinolin-4-yl)acetamide`,
-:33048, `4-(N-methylacetamido)quinoline` explicitly NOT PIN). `_name_amino_branch`
+, `4-(N-methylacetamido)quinoline` explicitly NOT PIN). `_name_amino_branch`
 is a substituent namer, only reached when parent selection already made the amide a
 prefix, so seniority is handled upstream (verified: OC(=O)CCN(C)C(C)=O routes here;
 CCN(C)C(C)=O names `N-ethyl-N-methylacetamide` at the suffix path, untouched).
@@ -35,21 +35,21 @@ def _frag(smiles):
 
 
 def test_helper_n_methylacetamido():
-    # OC(=O)CCN(C)C(C)=O: N=5, methyl=6, acyl C=7, acyl-methyl=8, acyl O=9
+    # OC(=O)CCN(C)C(C)=O : N=5, methyl=6, acyl C=7, acyl-methyl=8, acyl O=9
     m = _frag("OC(=O)CCN(C)C(C)=O")
     assert n_substituted_acyl_amido_prefix(m, 5, {5, 6, 7, 8, 9}, {0, 1, 2, 3, 4}) \
         == "N-methylacetamido"
 
 
 def test_helper_n_methylformamido():
-    # OC(=O)CCN(C)C=O: N=5, methyl=6, formyl C=7, formyl O=8
+    # OC(=O)CCN(C)C=O : N=5, methyl=6, formyl C=7, formyl O=8
     m = _frag("OC(=O)CCN(C)C=O")
     assert n_substituted_acyl_amido_prefix(m, 5, {5, 6, 7, 8}, {0, 1, 2, 3, 4}) \
         == "N-methylformamido"
 
 
 def test_helper_n_ethylacetamido():
-    # OC(=O)CCN(CC)C(C)=O: N=5, ethyl=6,7; acyl C=8, acyl-methyl=9, O=10
+    # OC(=O)CCN(CC)C(C)=O : N=5, ethyl=6,7 ; acyl C=8, acyl-methyl=9, O=10
     m = _frag("OC(=O)CCN(CC)C(C)=O")
     assert n_substituted_acyl_amido_prefix(m, 5, {5, 6, 7, 8, 9, 10}, {0, 1, 2, 3, 4}) \
         == "N-ethylacetamido"
@@ -62,7 +62,7 @@ def test_helper_n_ethylacetamido():
 # (`n_acyl_amido.decorated_n_acyl_amido_prefix`) and these are its prefixes. Artifacts: (1) "Substituents
 # of the types -NH-CO-R and -NH-SO2-R" (the Blue Book), "(1) substitutively, by using a prefix formed by changing
 # the final letter 'e' in the complete name of the amide to 'o'", and the book's own amide name
-# 'N-methylprop-2-enamide (PIN)' (:32726); (2) OPSIN reads '3-(N,2-dimethylpropanamido)propanoic acid' and
+# 'N-methylprop-2-enamide (PIN)'; (2) OPSIN reads '3-(N,2-dimethylpropanamido)propanoic acid' and
 # '3-(N-methylprop-2-enamido)propanoic acid' back to the input's full InChIKey (a fresh parse, tests/unit/
 # test_l15_a9_n_acyl_amido.py::assert_full_rt); (3) mutation: with the fall-through to the decorated builder removed
 # these two tests fail again. Wrong if: the amide name of the group were not the book's (it is the namer's own).
@@ -76,7 +76,7 @@ def test_helper_branched_acyl_is_the_n_substituted_amido():
 
 
 def test_helper_unsaturated_acyl_is_the_n_substituted_amido():
-    # acryloyl acyl (unsaturated): 'N-methylprop-2-enamide (PIN)' (:32726)
+    # acryloyl acyl (unsaturated): 'N-methylprop-2-enamide (PIN)'
     m = _frag("OC(=O)CCN(C)C(=O)C=C")
     n = next(a.GetIdx() for a in m.GetAtoms() if a.GetSymbol() == "N")
     frag = set(range(m.GetNumAtoms())) - {0, 1, 2, 3, 4}
@@ -117,15 +117,15 @@ def test_helper_2chlorophenyl_R_bracketed():
 
 def test_helper_stereo_R_bracket_escalated():
     # BLOCKER (b): a stereocentre R' -> the descriptor must be embedded and the mark
-    # escalated to , never spliced raw after `N-`.
+    # escalated to [], never spliced raw after `N-`.
     # Engine 4 change-asserted-value: `(S)-` -> `(1S)-`. The carrier chain
     # numbering `1-phenylethyl` cites was not reaching the substituent stereo
     # emitter, so the descriptor shipped unlocanted. VERIFIED rule,
-    # `the Blue Book`, heading `## **** NAMING OF STEREOISOMERS`:
+    # `the Blue Book`, heading `## NAMING OF STEREOISOMERS`:
     # a substituent-group stereodescriptor is "preceded by a numerical or letter
     # locant to describe the position of the stereogenic unit *when such locants
     # are present*" -- worked `(PIN)` example `[(1R)-1-chloropropyl]benzene`.
-    # The property under test (embedded descriptor + `` escalation) is
+    # The property under test (embedded descriptor + `[]` escalation) is
     # unchanged; only the descriptor gained its locant. Both spellings round-trip
     # through OPSIN 2.9.0 to the input's full InChIKey.
     m = _frag("OC(=O)CCN([C@@H](C)c1ccccc1)C(C)=O")
@@ -197,7 +197,7 @@ def test_helper_sentinel_R_fails_closed(monkeypatch):
 def test_helper_nitroso_R_is_named():
     # The former sentinel witness, R' = -N=O, is named by the helper:
     # 'N-nitrosoacetamido', the prefix form of 'N-acetylacetamido (preferred prefix)'
-    #, the Blue Book). Independent OPSIN parse of the amide against
+    # (the Blue Book). Independent OPSIN parse of the amide against
     # the N-capped fragment.
     from tests.support.rt_assert import _independent_parse
     m = _frag("OC(=O)CCN(N=O)C(C)=O")

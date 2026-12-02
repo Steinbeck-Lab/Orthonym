@@ -199,9 +199,9 @@ class TestSTEREO05_DescriptorPosition:
         # 3-methylbutan-2-ol with stereo
         result = name_compound("C[C@H](O)C(C)C")
         if "(" in result:
-            # The (should come before any prefix
+            # The ( should come before any prefix
             paren_pos = result.index("(")
-            # Any letter before (would be wrong
+            # Any letter before ( would be wrong
             prefix = result[:paren_pos]
             assert not any(c.isalpha() for c in prefix), \
                 f"Prefix before stereo: {result}"
@@ -209,7 +209,7 @@ class TestSTEREO05_DescriptorPosition:
     def test_descriptor_format_locant_cip_hyphen(self):
         """Format should be (locantCIP)- with trailing hyphen."""
         result = name_compound("C[C@H](O)CC")
-        # Check for (digit + R/S) followed by)-
+        # Check for (digit + R/S) followed by )-
         assert re.match(r"\(\d+[RS]\)-", result), f"Wrong format: {result}"
 
 

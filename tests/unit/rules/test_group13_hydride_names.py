@@ -1,8 +1,8 @@
 """Group 13 organyls on the preselected parent hydrides alumane, gallane, indigane and thallane.
 
- (the Blue Book): "Although systematic names alumane, gallane, indigane and thallane are preselected names,
+(the Blue Book): "Although systematic names alumane, gallane, indigane and thallane are preselected names,
 the names based on these parent hydrides currently do not have PIN status. However such names can be used in general
-nomenclature"; (:1671) "trimethylalumane for (CH3)3Al"; (:27236) '(CH3-CH2)2AlOH diethylalumanol'. A centre
+nomenclature"; "trimethylalumane for (CH3)3Al"; '(CH3-CH2)2AlOH diethylalumanol'. A centre
 that is no derivative of its hydride (a radical, an ion, a double bond) keeps the metal name."""
 import pytest
 
@@ -24,7 +24,7 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
     ("[Cl-].C[Al+]C", "chlorodi(methyl)alumane"),
     ("C[Al+]C", "dimethylaluminium(1+)"),          # an ion keeps the metal name
     ("CCO[Al+]C(=O)C", "acetyl(ethoxy)alumanylium"),  # where no metal name is built, the cation of alumane
-    # no derivative of the hydride: the metal name, the first simple ligand bare,:7272)
+    # no derivative of the hydride: the metal name, the first simple ligand bare
     ("C[Al]c1ccccc1", "methyl(phenyl)aluminium"),
     ("O=[AlH]", "hydrido(oxo)aluminium"),
     ("C[Al+2].[O-2]", "methylaluminium(2+) oxide"),

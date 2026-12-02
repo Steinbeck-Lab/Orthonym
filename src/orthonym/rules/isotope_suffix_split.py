@@ -1,10 +1,10 @@
 """The decorator on a molecule whose carboxy groups are labelled in different ways: one suffix, the rest prefixes.
 
- (heading 'Isotopically modified compounds', the Blue Book): "When two characteristic
+(heading 'Isotopically modified compounds', the Blue Book): "When two characteristic
 groups are isotopically modified in different ways so that they cannot be combined using multiplicative terms
 such as 'di-', 'bis-', etc., the isotopically modified characteristic group with the greater number of
 modifications is chosen as the principal characteristic group to be cited as a suffix; the other characteristic
-is then cited as a prefix" ('1-(13C)carboxycyclohexane-1-(14C)carboxylic acid (PIN)',:43778).
+is then cited as a prefix" ('1-(13C)carboxycyclohexane-1-(14C)carboxylic acid (PIN)').
 
 The decorator of ``rules.isotopes`` names the isotope-STRIPPED molecule, where the groups are alike and are cited
 as one multiplied suffix ('benzene-1,2-dicarboxylic acid'); a label on one of them has no place in that name. With
@@ -99,8 +99,8 @@ def decorate_with_one_suffix(namer, original: Chem.Mol, skeleton_name: str) -> O
     if any(not w.startswith(("carbamoyl", "carboxylic")) for w in _CARB_WORD.findall(skeleton)):
         return None
     skeleton = skeleton.replace("carbamoyl", "carboxy")
-    # (:44251): 'benzoic acid' numbers no position of its carboxy carbon, so the systematic spelling
-    # of the same parent is tried first ('benzene(13C)carboxylic acid (PIN)',:44255)
+    #: 'benzoic acid' numbers no position of its carboxy carbon, so the systematic spelling
+    # of the same parent is tried first ('benzene(13C)carboxylic acid (PIN)')
     spellings = [skeleton]
     if skeleton.endswith(_BENZOIC):
         spellings.insert(0, skeleton[:-len(_BENZOIC)] + "benzene-1-carboxylic acid")
@@ -160,9 +160,9 @@ def _suffix_group_atoms(mol: Chem.Mol, match, skip_first: bool) -> set:
 def mark_label_on_one_of_multiplied_groups(name: Optional[str], original: Chem.Mol, skeleton_name: Optional[str]) -> None:
     """Record ``name`` as no PIN (``record_non_pin_fragment``) when the unmodified name ``skeleton_name`` cites a
     group with a multiplied suffix ('benzene-1,4-dicarboxamide') and the groups of ``original`` carry different labels:
-     (heading 'Isotopically modified compounds', the Blue Book) makes the group with the
+    (heading 'Isotopically modified compounds', the Blue Book) makes the group with the
     greater number of modifications the suffix and the other a prefix ('1-carboxycyclohexane-1-(13C,2H)carboxylic acid
-    (PIN)',:43776), so '(15N)benzene-1,4-dicarboxamide' is a right structure but not the PIN spelling. The name still
+    (PIN)'), so '(15N)benzene-1,4-dicarboxamide' is a right structure but not the PIN spelling. The name still
     ships, below the PIN."""
     if not name:
         return

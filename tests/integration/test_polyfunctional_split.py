@@ -3,9 +3,9 @@
 Demonstrates the split mechanism end-to-end with the flag forced ON per-test
 (production default stays OFF — Stage A byte-identical preserved):
 
-*: a composite loser FG is SPLIT (its sub-group prefixes appear in the
+* a composite loser FG is SPLIT (its sub-group prefixes appear in the
   name) instead of dropped — with the thioester as the hard OPSIN-RT anchor.
-*: the split components share the central-carbon locant and are
+* the split components share the central-carbon locant and are
   alphabetized in place.
 * negative contract: genuine functional-class FGs are NOT force-split.
 
@@ -172,7 +172,7 @@ class TestFunctionalClassNotSplit:
 
 @pytest.mark.integration
 class TestNarrowDefaultOnP6563:
-    """W2F-P2 Task 3 method (1), BB 31958-31962): acid-principal
+    """W2F-P2 Task 3 (method (1), the Blue Book): acid-principal
     partial esters split by DEFAULT (no flag) — every split is per-candidate
     OPSIN-RT gated, so a wrong assembly can never be emitted."""
 
@@ -181,7 +181,7 @@ class TestNarrowDefaultOnP6563:
     @pytest.mark.parametrize("smiles,expected", [
         ("O=C(OC)CCCCCCCC(=O)O", "9-methoxy-9-oxononanoic acid"),
         # curated target, brief items 5+6 (benzyloxy IS the preferred prefix,
-        # /:18097; alphanumerical benzyloxy < oxo,
+        # /18097; alphanumerical benzyloxy < oxo)
         ("O=C(OCc1ccccc1)CCCCCCCC(=O)O", "9-(benzyloxy)-9-oxononanoic acid"),
         # GS-ON preview verified RT OK at HEAD 2026-07-11 (research item 1 F.3)
         ("O=C(O)CCCC(=O)OCCCO", "5-(3-hydroxypropoxy)-5-oxopentanoic acid"),
@@ -192,12 +192,12 @@ class TestNarrowDefaultOnP6563:
     @_opsin_rt
     @pytest.mark.roundtrip
     def test_substituted_benzyl_boundary_fail_closed(self, monkeypatch):
-        #: substituted benzyl is out of v1. The split declines the
+        # substituted benzyl is out of v1. The split declines the
         # nested-bracket linker prefix '(4-hydroxyphenyl)methoxy' (it would need
         # '[...]' escalation the single-level emit path cannot render as a PIN),
         # so the ester is dropped and the only remaining candidate is a
         # wrong-structure ester name that the PRODUCTION OPSIN validity gate
-        #  suppresses -> 'unknown'. The autouse test fixture disables
+        # suppresses -> 'unknown'. The autouse test fixture disables
         # that gate for speed, so re-enable it here to exercise the real
         # production fail-closed path.
         import orthonym.namer as _namer
@@ -208,8 +208,8 @@ class TestNarrowDefaultOnP6563:
 
 @pytest.mark.integration
 class TestAcylSulfanylWholeMolecule:
-    """W2F-P2 Task 4: P-35.5.1 whole-molecule anchors (all expected names
-    OPSIN-2.9-verified 2026-07-11, research P-35.5.1 §D)."""
+    """W2F-P2 Task 4: whole-molecule anchors (all expected names
+    OPSIN-2.9-verified 2026-07-11, research §D)."""
 
     @_opsin_rt
     @pytest.mark.roundtrip
@@ -217,7 +217,7 @@ class TestAcylSulfanylWholeMolecule:
         # thioether-prefix leg ALONE (thioester carbonyl off-chain, no split)
         ("CC(=O)SCCCCCCCC(=O)O", "8-(acetylsulfanyl)octanoic acid"),
         ("CCC(=O)SCCC(=O)O", "3-(propanoylsulfanyl)propanoic acid"),
-        # genuine-alkyl split sibling (BB 31946 parallel); GS-ON preview OK at HEAD
+        # genuine-alkyl split sibling (the Blue Book parallel); GS-ON preview OK at HEAD
         ("CCSC(=O)CCC(=O)O", "4-(ethylsulfanyl)-4-oxobutanoic acid"),
     ])
     def test_thioester_class(self, smiles, expected):
@@ -237,12 +237,12 @@ class TestAcylSulfanylWholeMolecule:
     @pytest.mark.parametrize("smiles,expected", [
         # change-asserted-value (leads program L6, item 43a, merged in 263d27eaa): these rows
         # sat in test_fail_closed_boundaries as 'substituted acyl -> v1 refuses (research
-        # §E Q4)'. 'acetyl' is substitutable, the Blue Book,:17764:
+        # §E Q4)'. 'acetyl' is substitutable (the Blue Book,:
         # "acetyl (preferred prefix) (full substitution allowed except that the carbon chain
-        # cannot be extended...)"), the acids are 'hydroxyacetic acid (PIN)' (:29854) and
-        # '2-methylpropanoic acid (PIN)' (:29846) under, and an acyl on a
-        # chalcogen is a compound prefix, '(chloroacetyl)oxyl (PIN)',:40694),
-        # enclosed by (:7232). The writer is
+        # cannot be extended ...)"), the acids are 'hydroxyacetic acid (PIN)' and
+        # '2-methylpropanoic acid (PIN)' under and an acyl on a
+        # chalcogen is a compound prefix, '(chloroacetyl)oxyl (PIN)',
+        # enclosed by. The writer is
         # substituent_prefix_forms.get_sulfanyl_prefix; with its 263d27eaa hunk reverted both
         # rows are 'unknown organic compound' again (the mutation check).
         ("OCC(=O)SCCC(=O)O", "3-[(hydroxyacetyl)sulfanyl]propanoic acid"),
@@ -290,10 +290,10 @@ class TestAcylSulfanylWholeMolecule:
         # is an anhydride, not a thioester, and the namer now builds its PIN.
         # "Thioanhydrides and other chalcogen analogues"
         # (the Blue Book): "Chalcogen analogues of anhydrides having the
-        # general structure -CO-X-CO-... where X is -S-, -Se-, or -Te-, are named
+        # general structure -CO-X-CO- ... where X is -S-, -Se-, or -Te-, are named
         # using the class names 'thioanhydride', 'selenoanhydride', or
         # 'telluroanhydride'"; "C6H5-CO-S-CO-C6H5 benzoic thioanhydride (PIN)"
-        # (:32292) and "CH3-CO-Se-CO-CH3 acetic selenoanhydride (PIN)" (:32302).
+        # and "CH3-CO-Se-CO-CH3 acetic selenoanhydride (PIN)".
         # OPSIN 2.9.0 RT exact (full InChIKey). The old fail-closed value was
         # mutation-checked (scripts/mutation_check.py exit 0). Runs with the
         # production OPSIN validity gate on (the opsin_gate marker).
@@ -303,7 +303,7 @@ class TestAcylSulfanylWholeMolecule:
 @pytest.mark.integration
 class TestW2FP2Determinism:
     """W2F-P2 Task 6: the default split + acyl branch are spelling-invariant
-    -adjacent determinism; seeded random spellings, reproducible)."""
+    (-adjacent determinism; seeded random spellings, reproducible)."""
 
     @_opsin_rt
     @pytest.mark.roundtrip

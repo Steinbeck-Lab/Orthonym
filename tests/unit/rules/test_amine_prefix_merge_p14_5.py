@@ -2,15 +2,15 @@
 substituted ethane parent keeps its locant '1' (fix a performance pass, wp7; verification panel
 RISK on test_n_cation_non_pin_labels' choline control).
 
-* (the Blue Book): "the omission of the locant '1' in 2-chloroethanol...
+* (the Blue Book): "the omission of the locant '1' in 2-chloroethanol ...
   is not allowed in preferred IUPAC names, thus the name 2-chloroethan-1-ol is the PIN";
-  '2-aminoethan-1-aminium chloride (PIN)' (:43572). The suffix-locant tightening was
+  '2-aminoethan-1-aminium chloride (PIN)'. The suffix-locant tightening was
   scoped to NEUTRAL parents, so a charged one shipped '2-hydroxy-N,N,N-trimethyl-
   ethanaminium' at pin_verified (handlers/_handler_shared).
-* (:3442; the N-substituent sorts among the C-prefixes in '4-(2-methylbutyl)-N-
-  (3-methylbutyl)aniline (PIN)',:3523): the amine assembler always cited the C block
+* (the N-substituent sorts among the C-prefixes in '4-(2-methylbutyl)-N-
+  (3-methylbutyl)aniline (PIN)'): the amine assembler always cited the C block
   first ('2-fluoro-N,N,N-triethylethan-1-aminium'). A locant-less C-prefix (a methanamine)
-  cited second takes parentheses:7304, 'bromo(chloro)acetic acid (PIN)').
+  cited second takes parentheses ('bromo(chloro)acetic acid (PIN)').
 
 Each witness is named in six SMILES spellings; each must give the one name, and each name
 was checked by an independent OPSIN 2.9.0 full-InChIKey round trip.

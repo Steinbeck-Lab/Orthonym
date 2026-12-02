@@ -1,13 +1,13 @@
 """An N-carbon-substituted hydroxylamine is named on the senior amine; the functional-class
 hydroxylamine name is not the PIN.
 
- (the Blue Book): "Substituted hydroxylamines of the type R-NH-OH or RR'N-OH
+(the Blue Book): "Substituted hydroxylamines of the type R-NH-OH or RR'N-OH
 are named as N-derivatives of the senior amine"; 'N-hydroxymethanamine (PIN) N-methylhydroxylamine'
-(:38314). When the amine form cannot be built yet (a base amine with a locant, the alphanumerical
+. When the amine form cannot be built yet (a base amine with a locant, the alphanumerical
 merge of 'N-hydroxy' into it), the producer falls back to 'N-(2-chloroethyl)hydroxylamine', which
 shipped pin_verified; it is now labelled below the PIN (best-effort keeps it, the default tier
-declines). O-substituted hydroxylamines keep the hydroxylamine parent,
-'O-methylhydroxylamine (PIN)',:38350).
+declines). O-substituted hydroxylamines keep the hydroxylamine parent (
+'O-methylhydroxylamine (PIN)').
 """
 import pytest
 

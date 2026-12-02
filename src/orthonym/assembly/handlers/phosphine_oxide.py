@@ -50,7 +50,7 @@ def name_phosphine_oxide(
 
     pool = get_current_pool()
     pool.add(name, "phosphine_oxide", features)
-    # composer.py:989 inline: _inject_stereo_if_missing(features, pool.best.name)
+    # composer.py:989 inline: _inject_stereo_if_missing(features, pool.best().name)
     final_name = _inject_stereo_if_missing(features, pool.best().name)
     return NamingResult(
         name=final_name,

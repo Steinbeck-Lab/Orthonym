@@ -18,12 +18,12 @@ a phase additions: 3 compounds from decomposition format fixes (ether/alkoxy)
 a phase additions: 19 compounds from v9.0 canary expansion (coverage-based + anchors)
 a phase additions: 2 compounds newly RT-matching in v10.0 (steroid + epoxycyclohexane)
 ANION 2026-11-01 (ruling R6, RULINGS-ANION.md): the amino-acid zwitterions beta-alanine, L-tyrosine and the threonine
-zwitterion take the name, the cationic prefix on the anionic parent "Zwitterionic amino acids
-are named in two ways", the Blue Book, example:54561 'azaniumylacetate'); the retained names name the neutral
-acids and:50943 gives them no PIN. Each new name read back by OPSIN to the input's full InChIKey.
+zwitterion take the name, the cationic prefix on the anionic parent ("Zwitterionic amino acids
+are named in two ways", the Blue Book, example 'azaniumylacetate'); the retained names name the neutral
+acids and gives them no PIN. Each new name read back by OPSIN to the input's full InChIKey.
 NPL 2026-11-01: 17 steroid rows (and the DK-P101CIP known-defect rows) take the systematic names of Chapters
- to: INTRODUCTION (the Blue Book) "Preferred IUPAC names (PINs) are not identified for the
-compounds in this Chapter",:50943 "a 'systematic name' may be generated in accordance with Rules described in
+to INTRODUCTION (the Blue Book) "Preferred IUPAC names (PINs) are not identified for the
+compounds in this Chapter", "a 'systematic name' may be generated in accordance with Rules described in
 Chapters through "; each new name read back by OPSIN 2.9.0 to the input's full InChIKey.
 """
 
@@ -54,136 +54,136 @@ from tests.support.jars import jar_or_none
 # (this module is a data module now: its test functions were removed). 317 of the 703 rows of that time (654 rows now) named differently
 # at the current engine (name_compound, gate off, fixture order). Evidence per row:
 # internal notes summary: TRIAGE.md ' outcome'.
-# - 97 rows are re-baselined here: a targeted edit of the expected name only, each line
+#  - 97 rows are re-baselined here: a targeted edit of the expected name only, each line
 # tagged '# <class> (<R-id / controller ruling / BB rule>); was <old>'. Each new name is OPSIN 2.9.0
-# full-InChIKey exact (batch OPSIN call outside the engine, scripts/triage_preexisting.py
-# helpers) and was checked first against the non-PIN classes (peptide names, method (2)
-# polyol esters, von Baeyer names of ortho-fused systems, adamantane as tricyclo...decane,
+#    full-InChIKey exact (batch OPSIN call outside the engine, scripts/triage_preexisting.py
+#    helpers) and was checked first against the non-PIN classes (peptide names, method (2)
+#    polyol esters, von Baeyer names of ortho-fused systems, adamantane as tricyclo...decane,
 # acids written as hydroxy + oxo, missing enclosing marks, ties, CIP descriptors on
-# stereoparents). Rows tagged 'RT-exact, no BB ruling' are reasoning-backed (93; 536 and 599
+#    stereoparents). Rows tagged 'RT-exact, no BB ruling' are reasoning-backed (93; 536 and 599
 # moved to the known-defect list in Task 12 fix a performance pass, see below).
-# - 220 rows are NOT re-baselined (31 not RT-exact, 189 RT-exact but not the PIN): they keep
-# their old value here and are listed, with the current name and the reason, in
-# CANARY_KNOWN_DEFECTS in the test module; they go to the Task 12 fix round.
+#  - 220 rows are NOT re-baselined (31 not RT-exact, 189 RT-exact but not the PIN): they keep
+#    their old value here and are listed, with the current name and the reason, in
+#    CANARY_KNOWN_DEFECTS in the test module; they go to the Task 12 fix round.
 # 2026-09-26 (Task 12 fix a performance pass) change-asserted-value: 3 more rows re-baselined, tagged
-# '# RB-P5141...; was <old>' (calls 47, 211, 586; evidence in CANARY.csv, summary in TRIAGE.md
+# '# RB-P5141 ...; was <old>' (calls 47, 211, 586; evidence in CANARY.csv, summary in TRIAGE.md
 # ' fix a performance pass'). Each new name is OPSIN 2.9.0 full-InChIKey exact (batch call outside the engine).
 # 2026-09-26 (Task 12 fix a performance pass, wp2-numbering) change-asserted-value: 3 rows re-baselined,
-# tagged '# RB-P14G / RB-P14C...; was <old>' (calls 113, 301 and the pyrazine row; the ring
+# tagged '# RB-P14G / RB-P14C ...; was <old>' (calls 113, 301 and the pyrazine row; the ring
 # numbering now finishes with (g) and a complete prefix naming). Each new name is OPSIN 2.9.0
 # full-InChIKey exact (fresh java run outside the engine); evidence in the wp2 report.
-# RB-P14G "### **** NUMBERING" (g) "lowest locants for the substituent cited first as a
-# prefix in the name" (:3307); "1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-
-# nitronaphthalene)" (:3318).
-# RB-P14C (c) "principal characteristic groups and free valences (suffixes)" (:3256)
-# take the lowest locants: -2,3,4,5-tetrol, not -3,4,5,6-tetrol.
+# RB-P14G "### NUMBERING" (g) "lowest locants for the substituent cited first as a
+# prefix in the name"; "1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-
+# nitronaphthalene)".
+# RB-P14C "principal characteristic groups and free valences (suffixes)"
+#              take the lowest locants: -2,3,4,5-tetrol, not -3,4,5,6-tetrol.
 # 2026-09-26 (Task 12 fix a performance pass, wp5-nonpin-classes) change-asserted-value: 2 rows re-baselined,
-# tagged '# RB-P66412 / RB-P2511...; was <old>' (call 493, the guanidine prefix fix; call 360,
+# tagged '# RB-P66412 / RB-P2511 ...; was <old>' (call 493, the guanidine prefix fix; call 360,
 # the bare fluorene row, which now cites its indicated hydrogen). The new name is
 # OPSIN 2.9.0 full-InChIKey exact (fresh java run outside the engine); evidence in CANARY.csv.
 # RB-P2511 retained fusion names, '(14) fluorene (9H-isomer shown; the PIN is
-# 9H-fluorene)' (:11398-11400); fixed with the same package (call 360).
-# RB-P66412 (:34266) "In the presence of a characteristic group having seniority
-# over guanidine [...], the following prefixes are used. The prefix guanidino may be
-# used in general nomenclature." 'carbamimidoylamino (preferred prefix)' (:34268).
+# 9H-fluorene)'; fixed with the same package (call 360).
+# RB-P66412 "In the presence of a characteristic group having seniority
+#              over guanidine [...], the following prefixes are used. The prefix guanidino may be
+# used in general nomenclature." 'carbamimidoylamino (preferred prefix)'.
 # 2026-09-26 (Task 12 fix a performance pass, wp6-tests) change-asserted-value: rows 536 and 599 were
 # 'RT-exact, no BB ruling' re-baselines, but their von Baeyer numbering breaks the Blue Book
 # (whole-branch review F5): 599's secondary-bridge superscripts are not the lowest
-# "### Selection of the main bridge and secondary bridges",
+# ("### Selection of the main bridge and secondary bridges",
 # the Blue Book "The superscript locants for the secondary bridges must be as low as
-# possible": {5,8} < {14,17}), and in 536 every ring criterion ties so (g) (:3307) gives
+# possible": {5,8} < {14,17}), and in 536 every ring criterion ties so gives
 # the first-cited prefix, ethyl, the lower locant (5, not 32). They now hold the BB-derived name
 # here (tagged '# DK-VBNUM target'; OPSIN 2.9.0 full-InChIKey exact, fresh java run outside
 # the engine) and their CURRENT name is recorded in CANARY_KNOWN_DEFECTS (class DK-VBNUM), so
 # the canary test flags them when the numbering is fixed. Producer:
 # rules/polycyclic.VonBaeyerAnalyzer._choose_lowest_locant_numbering (drops the
 # lower-superscript candidate by descriptor-string equality) and _locant_criteria_key (no (g)
-# tier). 599 may even be a phane (1):23828, ASSUMED), in which case the von Baeyer
+# tier). 599 may even be a phane (ASSUMED), in which case the von Baeyer
 # target is a correct spelling but not the PIN.
 # Citation corrections (whole-branch review nit 14): RB-ZWIT and RB-P1434 below now cite the
 # rules that apply; RB-Da says what D-a is (no PIN identified, a decision).
 # 2026-09-26 (Task 12 fix a performance pass, wp7-verify-fixes) change-asserted-value: call 296 (the DK-ALPHA
-# row) re-baselined, tagged '# RB-P145...; was <old>'. The shared key now compares the
+# row) re-baselined, tagged '# RB-P145 ...; was <old>'. The shared key now compares the
 # Roman letters first (naming_utils.AlphaKey), so a hyphen or a locant can no longer outrank a
 # letter. OPSIN 2.9.0 full-InChIKey exact (fresh java run outside the engine).
-# RB-P145 "### **** ALPHANUMERICAL ORDER": "Nonitalic Roman letters are considered
-# first" (:3442); "The name of a prefix for a substituent is considered to
-# begin with the first letter of its complete name" (:3477); '5-(butan-2-yl)-5-
-# butylhentriacontane (PIN)' (:3461). 'propanylidene' < 'propenyl'.
-# RB-P5141 "## Skeletal replacement ('a') nomenclature in acyclic chains",:
-# the 'a' name is the PIN only "when four or more heterounits are present in a
-# unbranched chain" (:23348); "(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)" (:27756).
+# RB-P145 "### ALPHANUMERICAL ORDER": "Nonitalic Roman letters are considered
+# first"; "The name of a prefix for a substituent is considered to
+# begin with the first letter of its complete name"; '5-(butan-2-yl)-5-
+# butylhentriacontane (PIN)'. 'propanylidene' < 'propenyl'.
+# RB-P5141 "## Skeletal replacement ('a') nomenclature in acyclic chains"
+#              the 'a' name is the PIN only "when four or more heterounits are present in a
+# unbranched chain"; "(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)".
 # 2026-09-27 (suite fix j6-breadth) change-asserted-value: two DK-NOTEXACT molecules are now
 # named RT-exact at the PIN tier and are re-baselined here (tags '# j6 RB-...; was <old>');
 # OPSIN 2.9.0 full InChIKey and canonical SMILES exact (fresh java run outside the engine).
-# RB-RINGBR (:15800) the chain substituent keeps the free valence and cites the
-# ring as a prefix; (:3477) order; (:7444) '{}'.
-# RB-HWSTEM (:8224) "Hantzsch-Widman names... are preferred IUPAC names for
-# both the unsaturated and saturated compounds"; heteroatoms lowest (1,3), then
-# the free valence (4); the -OH chain is the parent,:18875).
+# RB-RINGBR the chain substituent keeps the free valence and cites the
+# ring as a prefix; () order; () '{[( )]}'.
+# RB-HWSTEM "Hantzsch-Widman names ... are preferred IUPAC names for
+#              both the unsaturated and saturated compounds"; heteroatoms lowest (1,3), then
+# the free valence (4); the -OH chain is the parent.
 # 2026-09-29 (breadth job 3 review fixes) change-asserted-value: two known-defect molecules
 # (canary calls 155 and 684) are now named RT-exact at the PIN tier and are re-baselined here
 # (tags '# b3 RB-...; was <old>'); OPSIN 2.9.0 full InChIKey exact (fresh java run outside the
 # engine).
-# RB-P14C "### **** NUMBERING" (c) "principal characteristic groups and free valences
-# (suffixes)" (:3256): both ring -OH are the suffix, -1,3-diol ({1,3} before the
-# enes {4,8,13}; the other {1,3} numbering gives enes {4,9,13}); 'propan-2-yl'
-# (RB-P29 below).
-# RB-FUSEDKETONE the fused ring ketone keeps its hydro prefixes and added hydrogen as
-# '3,4-dihydronaphthalen-1(2H)-one (PIN)' (:3276); (:3193) sorts a
-# numeral-plus-letter locant immediately after its numeral ('4a' after 4).
-# Classes (Blue Book = the Blue Book Blue Book; R<n> = plan ruling table):
-# RB-R1..R24 the plan ruling R<n> (its heading, sentence and line are in the plan table).
-# RB-Da user decision D-a: semisystematic sugar names stay at the PIN tier. No PIN is
-# identified for them:50943 "Preferred IUPAC names (PINs) are not identified
-# for the compounds in this Chapter";:29836 keeps carbohydrate acids for
-# general nomenclature): no PIN identified, kept by decision D-a -- not a Blue Book
-# PIN ruling.
-# RB-PEP controller ruling (peptides are not PINs; the PIN is the substitutive name).
-# RB-P101 controller ruling stereoparent names kept when RT-exact); "###
-# Stereochemical configuration of parent structures": "The name of a fundamental
-# parent structure usually implies the absolute configuration of all chirality
-# centers" (:51047).
-# RB-P29 "### ": "The prefixes isopropyl, isopropylidene, and trityl are
-# retained for use in general nomenclature" (:16334); "## Retained
-# prefixes no longer recommended": "2-methylpropyl (preferred prefix) (not
-# isobutyl)" (:16412); "": "tert-butyl (preferred prefix)" (:24412).
-# RB-P16 "### ENCLOSING MARKS": "Parentheses are used around compound
-#... and complex... prefixes" (:7232);: "Parentheses are used around
-# simple substituent prefixes... to separate locants" (:7255).
+# RB-P14C "### NUMBERING" (c) "principal characteristic groups and free valences
+# (suffixes)": both ring -OH are the suffix, -1,3-diol ({1,3} before the
+#              enes {4,8,13}; the other {1,3} numbering gives enes {4,9,13}); 'propan-2-yl'
+#              (RB-P29 below).
+#  RB-FUSEDKETONE  the fused ring ketone keeps its hydro prefixes and added hydrogen as
+# '3,4-dihydronaphthalen-1(2H)-one (PIN)'; sorts a
+#              numeral-plus-letter locant immediately after its numeral ('4a' after 4).
+# Classes (Blue Book = the Blue Book; R<n> = plan ruling table):
+#  RB-R1..R24  the plan ruling R<n> (its heading, sentence and line are in the plan table).
+#  RB-Da       user decision D-a: semisystematic sugar names stay at the PIN tier. No PIN is
+# identified for them ("Preferred IUPAC names (PINs) are not identified
+# for the compounds in this Chapter"; keeps carbohydrate acids for
+#              general nomenclature): no PIN identified, kept by decision D-a -- not a Blue Book
+#              PIN ruling.
+#  RB-PEP      controller ruling (peptides are not PINs; the PIN is the substitutive name).
+# RB-P101 controller ruling (stereoparent names kept when RT-exact); "###
+#              Stereochemical configuration of parent structures": "The name of a fundamental
+#              parent structure usually implies the absolute configuration of all chirality
+# centers".
+# RB-P29 "### " "The prefixes isopropyl, isopropylidene, and trityl are
+# retained for use in general nomenclature"; "## Retained
+#              prefixes no longer recommended": "2-methylpropyl (preferred prefix) (not
+# isobutyl)"; "": "tert-butyl (preferred prefix)".
+# RB-P16 "### ENCLOSING MARKS" "Parentheses are used around compound
+# ... and complex ... prefixes"; "Parentheses are used around
+# simple substituent prefixes ... to separate locants".
 # RB-SFX "### Substitutive nomenclature, prefix mode": "Hydroxy groups are
-# indicated by the prefix 'hydroxy' when:" (:27257; neither case holds);
-# "maximum number of substituents corresponding to the principal characteristic
-# group (suffix)" (:18875); (:26298); aniline (:26139).
-# RB-P14 "### NUMBERING" (:3219): (c) suffixes (:3256), (f) prefixes together
-# (:3301), (g) "lowest locants for the substituent cited first as a prefix" (:3307).
+# indicated by the prefix 'hydroxy' when:" (neither case holds)
+#              "maximum number of substituents corresponding to the principal characteristic
+# group (suffix)";; aniline.
+# RB-P14 "### NUMBERING": (c) suffixes, (f) prefixes together
+#, (g) "lowest locants for the substituent cited first as a prefix".
 # RB-P1434 the substituent locant: "The locant is omitted in monosubstituted
-# symmetrical parent hydrides or parent compounds where there is only one kind of
-# substitutable hydrogen" (:2939), 'chloropropanedioic acid (PIN)' (:2951);
+#              symmetrical parent hydrides or parent compounds where there is only one kind of
+# substitutable hydrogen", 'chloropropanedioic acid (PIN)';
 # the diacid's own locants: "Terminal locants are not cited in names for
-# mono- and dicarboxylic acids" (:2877), 'chlorobutanedioic acid (PIN)' (:2883).
-# RB-AMIC "## Amic acids" (:30369): "The combination of the prefixes 'amino'
-# and 'oxo' is used for describing the -CO-NH2 at the end of an acyclic chain in
-# preferred IUPAC names" (:30373); "4-amino-4-oxobutanoic acid (PIN)" (:30384).
+# mono- and dicarboxylic acids", 'chlorobutanedioic acid (PIN)'.
+# RB-AMIC "## Amic acids": "The combination of the prefixes 'amino'
+#              and 'oxo' is used for describing the -CO-NH2 at the end of an acyclic chain in
+# preferred IUPAC names"; "4-amino-4-oxobutanoic acid (PIN)".
 # RB-TRIC "If an unbranched chain is linked to more than two carboxy groups,
-# all carboxy groups are named... 'carboxylic acid'" (:29878).
+# all carboxy groups are named ... 'carboxylic acid'".
 # RB-HW "Preferred IUPAC names for heteromonocyclic rings with no more than ten
-# ring members are Hantzsch-Widman names, including the locants '1,2' and '1,3'"
-# (:23682); "Lowest possible locants are assigned to heteroatoms" (:8265).
+#              ring members are Hantzsch-Widman names, including the locants '1,2' and '1,3'"
+#; "Lowest possible locants are assigned to heteroatoms".
 # RB-ZWIT "## INTRODUCTION": "an anionic center has priority over a cationic center
-# in zwitterions... anionic centers... become the parent structure, into which the
-# cationic part is substituted" (:42411); "zwitterionic compounds having
-# the ionic centers in the same parent structure are not considered as neutral
-# compounds" (:42419); 'azaniumylacetate glycine zwitterion' (:54561),
-# '(2S)-2-azaniumyl-3-(methylsulfanyl)propanoate' (:54569). is about centres
-# on DIFFERENT parent structures, and:54518 prefers the neutral form for
-# the conventional amino-acid name; neither was the right citation.)
+#              in zwitterions ... anionic centers ... become the parent structure, into which the
+# cationic part is substituted"; "zwitterionic compounds having
+#              the ionic centers in the same parent structure are not considered as neutral
+# compounds"; 'azaniumylacetate glycine zwitterion',
+# '(2S)-2-azaniumyl-3-(methylsulfanyl)propanoate'. (is about centres
+# on DIFFERENT parent structures, and prefers the neutral form for
+#              the conventional amino-acid name; neither was the right citation.)
 # RB-VB "### Five-membered ring requirement": "Fusion nomenclature gives
-# preferred IUPAC names only to compounds having at least two rings of at least
-# five or more members" (:23710) (epoxide on a cyclohexane: von Baeyer);
-# (c) 'tetrol' (:7619, "benzenehexol (PIN)":7625).
-# Spelling rules shared by several rows: (a) 'e' elided only before a vowel (:7595);
-# 'a' inserted before 'diene' etc. (:7703); (:16497).
+#              preferred IUPAC names only to compounds having at least two rings of at least
+# five or more members" (epoxide on a cyclohexane: von Baeyer);
+# 'tetrol' ("benzenehexol (PIN)").
+# Spelling rules shared by several rows: 'e' elided only before a vowel;
+# 'a' inserted before 'diene' etc.;.
 # ---------------------------------------------------------------------------
 CANARY_COMPOUNDS = [
     (
@@ -212,7 +212,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@@H](O)[C@H](NC(=O)[C@@H](N)CCCCN)C(=O)N[C@@H](CS)C(=O)O",
-        "(2R)-2-{(2S,3R)-2-[(2S)-2,6-diaminohexanamido]-3-hydroxybutanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-lysyl-L-threonyl-L-cysteine'
+        "(2R)-2-{(2S,3R)-2-[(2S)-2,6-diaminohexanamido]-3-hydroxybutanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-lysyl-L-threonyl-L-cysteine'
     ),
     (
         "SS",
@@ -224,11 +224,11 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)C[C@H](N)C(=O)N[C@@H](CO)C(=O)NCC(=O)O",
-        "{(2S)-2-[(2S)-2-amino-4-methylpentanamido]-3-hydroxypropanamido}acetic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-leucyl-L-serylglycine'
+        "{(2S)-2-[(2S)-2-amino-4-methylpentanamido]-3-hydroxypropanamido}acetic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-leucyl-L-serylglycine'
     ),
     (
         "N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](CO)C(=O)O",
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]-3-(4-hydroxyphenyl)propanamido}-3-hydroxypropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tryptophyl-L-tyrosyl-L-serine'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]-3-(4-hydroxyphenyl)propanamido}-3-hydroxypropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tryptophyl-L-tyrosyl-L-serine'
     ),
     (
         "CC1=CC[C@]23O[C@@]2(C)CC[C@@H]2[C@H](OC(=O)[C@H]2C)[C@@H]13",
@@ -244,7 +244,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@H](NC(=O)[C@@H](N)CO)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O",
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-hydroxypropanamido]propanamido}-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-seryl-L-alanyl-L-tyrosine'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-hydroxypropanamido]propanamido}-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-seryl-L-alanyl-L-tyrosine'
     ),
     (
         "CCCCCCCCCCC(C)C(=O)O",
@@ -288,7 +288,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         # formamide completely N-substituted in the same way cites no locant:
-        # 'dimethylformamide (PIN)', the Blue Book;
+        # 'dimethylformamide (PIN)' (the Blue Book)
         "CCCN(C=O)CCC",
         "dipropylformamide",
     ),
@@ -298,7 +298,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CCCc1nc(C)c(C)nc1C",
-        "2,3,5-trimethyl-6-propylpyrazine",  # RB-P14G (g):3307); was '2,3,6-trimethyl-5-propylpyrazine'
+        "2,3,5-trimethyl-6-propylpyrazine",  # RB-P14G; was '2,3,6-trimethyl-5-propylpyrazine'
     ),
     (
         "Cc1ccc(O)cc1C",
@@ -334,7 +334,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](CC(=O)O)C(=O)N[C@@H](CO)C(=O)N[C@@H](CO)C(=O)O",
-        "(3S)-3-amino-4-{[(2S)-1-{[(1S)-1-carboxy-2-hydroxyethyl]amino}-3-hydroxy-1-oxopropan-2-yl]amino}-4-oxobutanoic acid",  # L8 item 22 the Blue Book gives no PIN to the peptide name;:32920 amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-aspartyl-L-seryl-L-serine' (known-defect name 'aspartylserylserine')
+        "(3S)-3-amino-4-{[(2S)-1-{[(1S)-1-carboxy-2-hydroxyethyl]amino}-3-hydroxy-1-oxopropan-2-yl]amino}-4-oxobutanoic acid",  # L8 item 22 (the Blue Book gives no PIN to the peptide name; amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-aspartyl-L-seryl-L-serine' (known-defect name 'aspartylserylserine')
     ),
     (
         "N[C@@H](Cc1ccc(Br)cc1)C(=O)O",
@@ -354,7 +354,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](N)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](CC(=O)O)C(=O)O",
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-methylbutanamido]-3-(4-hydroxyphenyl)propanamido}butanedioic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-valyl-L-tyrosyl-L-aspartic acid'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-methylbutanamido]-3-(4-hydroxyphenyl)propanamido}butanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-valyl-L-tyrosyl-L-aspartic acid'
     ),
     (
         "C=C[C@@H](O)CCCCC",
@@ -366,7 +366,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NCCCC[C@H](NC(=O)[C@@H](N)CCC(N)=O)C(=O)N[C@@H](CS)C(=O)O",
-        "(2R)-2-{(2S)-6-amino-2-[(2S)-2,5-diamino-5-oxopentanamido]hexanamido}-3-sulfanylpropanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutaminyl-L-lysyl-L-cysteine' (known-defect name 'glutaminyllysylcysteine')
+        "(2R)-2-{(2S)-6-amino-2-[(2S)-2,5-diamino-5-oxopentanamido]hexanamido}-3-sulfanylpropanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutaminyl-L-lysyl-L-cysteine' (known-defect name 'glutaminyllysylcysteine')
     ),
     (
         "Oc1ccnc2ccccc12",
@@ -378,7 +378,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CCCCCCCCCCCCOCCO",
-        "2-(dodecyloxy)ethan-1-ol",  # RB-P5141:23348); was '3-oxapentadecan-1-ol'
+        "2-(dodecyloxy)ethan-1-ol",  # RB-P5141; was '3-oxapentadecan-1-ol'
     ),
     (
         "C[C@H]1C(=O)O[C@@H]2CCN3CC=C(COC(=O)[C@](C)(O)[C@]1(C)O)[C@H]23",
@@ -438,7 +438,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC[C@H](C)[C@H](NC(=O)[C@@H](N)C(C)C)C(=O)N[C@H](C(=O)O)[C@@H](C)O",
-        "(2S,3R)-2-{(2S,3S)-2-[(2S)-2-amino-3-methylbutanamido]-3-methylpentanamido}-3-hydroxybutanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-valyl-L-isoleucyl-L-threonine'
+        "(2S,3R)-2-{(2S,3S)-2-[(2S)-2-amino-3-methylbutanamido]-3-methylpentanamido}-3-hydroxybutanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-valyl-L-isoleucyl-L-threonine'
     ),
     (
         "COc1cccc(C(=O)O)c1O",
@@ -450,7 +450,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)C[C@H](N)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)N[C@@H](CC(N)=O)C(=O)O",
-        "(2S)-4-amino-2-{(2S)-2-[(2S)-2-amino-4-methylpentanamido]-3-(1H-imidazol-5-yl)propanamido}-4-oxobutanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-leucyl-L-histidyl-L-asparagine' (known-defect name 'leucylhistidylasparagine')
+        "(2S)-4-amino-2-{(2S)-2-[(2S)-2-amino-4-methylpentanamido]-3-(1H-imidazol-5-yl)propanamido}-4-oxobutanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-leucyl-L-histidyl-L-asparagine' (known-defect name 'leucylhistidylasparagine')
     ),
     (
         "C/C(C=O)=C\\CC/C(C)=C/C=O",
@@ -492,9 +492,9 @@ CANARY_COMPOUNDS = [
         "N[C@H](Cc1ccc(O)cc1)C(=O)O",
         # -07 (a phase) re-baseline: a top-level free amino acid now resolves
         # to its retained PIN with the configurational descriptor (D-tyrosine,
-        # instead of the systematic substitutive name. RT-verified
+        #) instead of the systematic substitutive name. RT-verified
         # (OPSIN parses 'D-tyrosine' to the input, InChI-L1 match).
-        # E-AA (2026-10-31): the user's approval of PIN-tier systematic names for amino acids (2026-10-31) replaces decision D-a; the retained name is no PIN INTRODUCTION, the Blue Book) and the systematic name comes first,:54247).
+        # E-AA (2026-10-31): the user's approval of PIN-tier systematic names for amino acids (2026-10-31) replaces decision D-a; the retained name is no PIN (INTRODUCTION, the Blue Book) and the systematic name comes first.
         "(2R)-2-amino-3-(4-hydroxyphenyl)propanoic acid",
     ),
     # --- a phase: Missing Compound Classes (to) ---
@@ -509,7 +509,7 @@ CANARY_COMPOUNDS = [
     ),
     #: Disulfides
     (
-        # DD2 (Phase D, (1)): dialkyl disulfide is a substitutive PIN,
+        # DD2 (Phase D): dialkyl disulfide is a substitutive PIN,
         # not the 'dithia' skeletal-replacement chain (the old '2,3-dithiabutane'
         # consumed the S-S as two skeletal thia atoms — the catalog C3 defect).
         "CSSC",
@@ -521,7 +521,7 @@ CANARY_COMPOUNDS = [
     ),
     #: Cyclic Imides
     (
-        #, the Blue Book): cyclic imide -> ring-dione pseudoketone
+        # (the Blue Book): cyclic imide -> ring-dione pseudoketone
         # PIN; succinimide demoted to general-only.
         "O=C1CCC(=O)N1",
         "pyrrolidine-2,5-dione",
@@ -578,9 +578,9 @@ CANARY_COMPOUNDS = [
         "(2E)-3-phenylprop-2-enoic acid",
     ),
     (
-        # oximes are named as N-hydroxy imines, the Blue Book, 'N-hydroxypropan-1-imine
-        # (PIN)',:23168); the hydroxy could stand on C1, so
-        # (:2957) cites '1-'
+        # oximes are named as N-hydroxy imines (the Blue Book, 'N-hydroxypropan-1-imine
+        # (PIN)'); the hydroxy could stand on C1, so
+        # cites '1-'
         r"C(=N\O)c1ccccc1",
         "N-hydroxy-1-phenylmethanimine",
     ),
@@ -635,12 +635,12 @@ CANARY_COMPOUNDS = [
     (
         "CCCCCCCCCCCCCCCCCCCC(=O)OC1CCCCC1",
         #: was "cyclohexyl arachidate". Per this file's own rule --
-        # "check whether the NEW name is also valid IUPAC nomenclature... only
+        # "check whether the NEW name is also valid IUPAC nomenclature ... only
         # revert if the new name is wrong" -- the new name is not merely valid,
         # it is the PIN and the old one is not. (the Blue Book)
-        # retains only formic/oxalic/acetic/benzoic/oxamic AS PINs;
-        # (:29860) makes systematic names preferred for every other acid. C20 is
-        # "icosane (PIN)" (:10043). Round-trip re-verified: OPSIN returns the
+        # retains only formic/oxalic/acetic/benzoic/oxamic AS PINs
+        # makes systematic names preferred for every other acid. C20 is
+        # "icosane (PIN)". Round-trip re-verified: OPSIN returns the
         # input structure.
         "cyclohexyl icosanoate",
     ),
@@ -678,7 +678,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC1OC(O)C(O)C(O)C1O",
-        "6-methyloxane-2,3,4,5-tetrol",  # RB-P14C (c):3256; was DK-OXANE, call 113); was 'rhamnopyranose'
+        "6-methyloxane-2,3,4,5-tetrol",  # RB-P14C (was DK-OXANE, call 113); was 'rhamnopyranose'
     ),
     (
         r"CCC/C=C\C/C=C\CCCCCCCC(=O)O",
@@ -722,7 +722,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)(C)c1ccc(CC(=O)O)cc1",
-        "(4-tert-butylphenyl)acetic acid",  # RB-R3 (R3); was '2-(4-tert-butylphenyl)ethanoic acid' | earlier note: (b)/(d) (a phase): tert-butyl is simple, no enclosing marks
+        "(4-tert-butylphenyl)acetic acid",  # RB-R3 (R3); was '2-(4-tert-butylphenyl)ethanoic acid' | earlier note: /(a phase): tert-butyl is simple, no enclosing marks
     ),
     (
         r"CCCCC/C=C\C/C=C\C/C=C\CCCCCCCC(=O)O",
@@ -759,7 +759,7 @@ CANARY_COMPOUNDS = [
     # --- a phase: Stereochemistry Accuracy RT Fixes (9 compounds) ---
     (
         "COc1c(O)c(O)cc2c1CO[C@@H](C)C2=O",
-        "(3S)-6,7-dihydroxy-8-methoxy-3-methyl-1H-2-benzopyran-4(3H)-one",  # LO3 (was DK-INDH '...-3,4-dihydro-1H-2-benzopyran-4-one'): (3) the Blue Book,:24689; OPSIN 2.9.0 exact; was '(3S)-6,7-dihydroxy-8-methoxy-3-methylisochroman-4-one'
+        "(3S)-6,7-dihydroxy-8-methoxy-3-methyl-1H-2-benzopyran-4(3H)-one",  # LO3 (was DK-INDH '...-3,4-dihydro-1H-2-benzopyran-4-one'): the Blue Book, OPSIN 2.9.0 exact; was '(3S)-6,7-dihydroxy-8-methoxy-3-methylisochroman-4-one'
     ),
     (
         "O=C([O-])[C@@H](O)[C@H](O)[C@H](O)[C@@H](O)C(=O)[O-]",
@@ -802,7 +802,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "O=C([O-])/C=C/C(=O)O.[Na+]",
-        "sodium (2E)-3-carboxyprop-2-enoate",  # j7 RB-P656231 method (1):31596,:46740); was 'sodium hydrogen (2E)-but-2-enedioate'
+        "sodium (2E)-3-carboxyprop-2-enoate",  # j7 RB-P656231 (method (1)); was 'sodium hydrogen (2E)-but-2-enedioate'
     ),
     (
         "CCCC=CCOC(=O)c1ccccc1",
@@ -821,8 +821,8 @@ CANARY_COMPOUNDS = [
         "N-benzyl-N-ethylethanamine",
     ),
     (
-        # (2) (the Blue Book): the remaining acid hydrogen is the
-        # word 'hydrogen'; the retained 'oxalic acid (PIN)' (:29723) gives 'oxalate'
+        # (the Blue Book): the remaining acid hydrogen is the
+        # word 'hydrogen'; the retained 'oxalic acid (PIN)' gives 'oxalate'
         # (the acid-salt method (2) of the protonation branch; re-baselined from
         # 'guanidinium hydrogen ethanedioate')
         "NC(N)=[NH2+].O=C([O-])C(=O)O",
@@ -927,7 +927,7 @@ CANARY_COMPOUNDS = [
     (
         "CC(C)=CCOc1ccc(C2=C(CC(C)C)C(=O)NC2=O)cc1",  # Sentinel: substituent_loss - phenoxy maleimide
         #.1 S2: the senior N-heterocycle (maleimide) is now the
-        # parent per (b) (old form named only the benzene side and
+        # parent per (old form named only the benzene side and
         # ignored the imide ring entirely). Both forms RT-False (multi-defect:
         # the prenyloxyphenyl decoration is still dropped) -- the sentinel
         # tracks the substituent_loss class either way.
@@ -952,7 +952,7 @@ CANARY_COMPOUNDS = [
     (
         "O=C(O)c1cc(O)c2c(n1)C(O)C(O)C=C2",
         # bf RB-HYDRO (bridged fused S0 follow-up, change-asserted-value): hydro prefixes on the
-        # mancude parent quinoline, the Blue Book; quinoline retained,:1996);
+        # mancude parent quinoline (the Blue Book; quinoline retained);
         # OPSIN 2.9.0 full key and FixedH exact. Was "4-hydroxypyridine-6-carboxylic acid" (a
         # different molecule; the row was a known defect, call 175).
         "4,7,8-trihydroxy-7,8-dihydroquinoline-2-carboxylic acid",
@@ -966,7 +966,7 @@ CANARY_COMPOUNDS = [
         # correctly fails closed (von Baeyer cannot represent aromaticity); the
         # correct fused-aromatic PIN is a Phase-G1 build. This canary guarded the
         # fail-closed refusal; since S2c-1 the bridged fused PIN on the benzo-name parent
-        # 2-benzoxocine is built, the Blue Book;:23883 "the
+        # 2-benzoxocine is built (the Blue Book; "the
         # bridged fused ring name is preferred to the von Baeyer name"), OPSIN 2.9.0
         # full-InChIKey exact.
         r"CC(C)=CCc1ccc(O)c2c1C=C[C@H]1O[C@@H]2O[C@H]1C",  # Sentinel: G0 fail-closed (was wrong von-Baeyer)
@@ -984,7 +984,7 @@ CANARY_COMPOUNDS = [
     (
         r"CCCCCCC(=O)NC1=CC(=O)[C@@H]2CCCN12",  # Sentinel: fragment_loss - heptanoyl pyrrolidinone
         # a phase-01: decomposition now produces more complete fragment name
-        # a phase : ring ketone -> -one suffix (this sentinel name
+        # a phase: ring ketone -> -one suffix (this sentinel name
         # is malformed both before & after — RT=False unchanged, no RT regression).
         "N-heptanoyl(2S)-5-aminoazol-3-one",
     ),
@@ -992,8 +992,8 @@ CANARY_COMPOUNDS = [
     (
         "C=C(C)C(C)CCC(C)C1CCC2C3=CCC4CC(O)CCC4(C)C3CCC21C",  # Sentinel: stereo_mismatch - ergostadienol
         # n5b RB-FUSION (change-asserted-value): "Five-membered ring requirement"
-        # (the Blue Book-23710), the fusion name, no stereoparent for a stereo-free input
-        #,:51047); OPSIN 2.9.0 full key exact. Was "ergosta-7,25-dien-3-ol".
+        # (the Blue Book), the fusion name, no stereoparent for a stereo-free input
+        #; OPSIN 2.9.0 full key exact. Was "ergosta-7,25-dien-3-ol".
         "17-(5,6-dimethylhept-6-en-2-yl)-10,13-dimethyl-2,3,4,5,6,9,10,11,12,13,14,15,16,17-tetradecahydro-1H-cyclopenta[a]phenanthren-3-ol",
     ),
     (
@@ -1004,7 +1004,7 @@ CANARY_COMPOUNDS = [
         # side chain through the isopropyl arm, '5-ethyl-6-methylheptan-2-yl' (two substituents),
         # not '5-(propan-2-yl)heptan-2-yl' (one; the first of two tied arms), as in '6,7-dichloro-5-
         # (2-chloropropyl)octan-2-yl (preferred prefix) [not 7-chloro-5-(1,2-dichloropropyl)octan-2-yl]'
-        # (:22746); OPSIN 2.9.0 reads the new name to the input's full InChIKey.
+        #; OPSIN 2.9.0 reads the new name to the input's full InChIKey.
         "17-(5-ethyl-6-methylheptan-2-yl)-10,13-dimethyl-2,3,4,7,8,9,10,11,12,13,14,15,16,17-tetradecahydro-1H-cyclopenta[a]phenanthrene-3,7-diol",
     ),
     # Failure taxonomy sentinels: opsin_vocab_limit (2 compounds)
@@ -1024,19 +1024,19 @@ CANARY_COMPOUNDS = [
     # 1 from a phase (multi-ring substituent expression)
     # 2 benchmark regression anchors (newly passing in v9.0 benchmark)
     # a phase: Fused heterocycle prefix generation
-    # a phase / (a) cascade unblock: chain has principal
+    # a phase / cascade unblock: chain has principal
     # characteristic group (carboxylic acid / ketone) — chain wins as parent
-    # per https://iupac.qmul.ac.uk/BlueBook/P4.html (a). Pre-148 the
+    # per https://iupac.qmul.ac.uk/BlueBook/P4.html. Pre-148 the
     # deleted `_should_bypass_fused_guard` short-circuited fused heterocycles
     # to ring-as-parent producing IUPAC-incorrect prefix names. Both new
     # names OPSIN-roundtrip-verified (commit 148-02-03).
     (
         "OC(=O)CCc1cccc2cccnc12",
-        "3-(quinolin-8-yl)propanoic acid",  # (a) chain wins (acid PG)
+        "3-(quinolin-8-yl)propanoic acid",  # chain wins (acid PG)
     ),
     (
         "CC(=O)c1ccc2[nH]ccc2c1",
-        "1-(1H-indol-5-yl)ethan-1-one",  # (a) chain wins (ketone PG)
+        "1-(1H-indol-5-yl)ethan-1-one",  # chain wins (ketone PG)
     ),
     (
         "OC(=O)c1cc2ccccc2[nH]1",
@@ -1119,7 +1119,7 @@ CANARY_COMPOUNDS = [
     (
         "O[C@H]1[C@H](O)[C@@H](O)[C@@H]2O[C@@H]2[C@@H]1O",
         # -01 (a phase) re-baseline: the four -OH are now the principal
-        # characteristic group expressed as the '-tetraol' SUFFIX c),
+        # characteristic group expressed as the '-tetraol' SUFFIX (c),
         # not a 'tetrahydroxy' prefix. RT-neutral (both forms OPSIN-L1-match).
         "(1R,2R,3S,4S,5R,6S)-7-oxabicyclo[4.1.0]heptane-2,3,4,5-tetrol",  # RB-VB (BB rule); was '(1R,2R,3S,4S,5R,6S)-7-oxa-bicyclo[4.1.0]heptane-2,3,4,5-tetraol'
     ),
@@ -1150,7 +1150,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CSCCSC",
-        "1,2-bis(methylsulfanyl)ethane",  # RB-P5141:23348); was '2,5-dithiahexane'
+        "1,2-bis(methylsulfanyl)ethane",  # RB-P5141; was '2,5-dithiahexane'
     ),
     (
         "CCCCCCCCCCCCCCCCCCCCCCC(=O)O",
@@ -1174,8 +1174,8 @@ CANARY_COMPOUNDS = [
         "CC(C)C[C@H](N)C(=O)N[C@@H](CS)C(=O)O",
         # Decision A part 2 (2026-09-27): was "L-leucyl-L-cysteine" (canary DK-PEP, call
         # 216). Peptides are not PINs; the PIN is the substitutive name (controller ruling,
-        # CHEBI:141425): the acyl is the method (1) amido prefix,:32995/
-        #:32998. OPSIN 2.9.0 full-InChIKey exact.
+        # CHEBI:141425): the acyl is the method (1) amido prefix, /
+        #. OPSIN 2.9.0 full-InChIKey exact.
         "(2R)-2-[(2S)-2-amino-4-methylpentanamido]-3-sulfanylpropanoic acid",
     ),
     (
@@ -1200,7 +1200,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NCCCC[C@H](N)C(=O)N[C@@H](CO)C(=O)NCC(=O)O",
-        "{(2S)-2-[(2S)-2,6-diaminohexanamido]-3-hydroxypropanamido}acetic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-lysyl-L-serylglycine'
+        "{(2S)-2-[(2S)-2,6-diaminohexanamido]-3-hydroxypropanamido}acetic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-lysyl-L-serylglycine'
     ),
     (
         "CCCCCC(C)CCCCCC(=O)O",
@@ -1232,15 +1232,15 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NC(=O)CC[C@H](NC(=O)CNC(=O)[C@@H](N)CO)C(=O)O",
-        "(2S)-5-amino-2-{2-[(2S)-2-amino-3-hydroxypropanamido]acetamido}-5-oxopentanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-serylglycyl-L-glutamine' (known-defect name 'serylglycylglutamine')
+        "(2S)-5-amino-2-{2-[(2S)-2-amino-3-hydroxypropanamido]acetamido}-5-oxopentanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-serylglycyl-L-glutamine' (known-defect name 'serylglycylglutamine')
     ),
     (
         "CC(C)C[C@H](N)C(=O)N[C@@H](C)C(=O)N[C@H](C(=O)O)C(C)C",
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-4-methylpentanamido]propanamido}-3-methylbutanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-leucyl-L-alanyl-L-valine'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-4-methylpentanamido]propanamido}-3-methylbutanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-leucyl-L-alanyl-L-valine'
     ),
     (
         "CC(C)[C@H](N)C(=O)N[C@@H](CCCCN)C(=O)N[C@@H](CS)C(=O)O",
-        "(2R)-2-{(2S)-6-amino-2-[(2S)-2-amino-3-methylbutanamido]hexanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-valyl-L-lysyl-L-cysteine'
+        "(2R)-2-{(2S)-6-amino-2-[(2S)-2-amino-3-methylbutanamido]hexanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-valyl-L-lysyl-L-cysteine'
     ),
     (
         "CCCCC/C=C/CCCOC(C)=O",
@@ -1248,7 +1248,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)C[C@H](NC(=O)[C@H](CCCCN)NC(=O)[C@@H](N)Cc1ccc(O)cc1)C(=O)O",
-        "(2S)-2-{(2S)-6-amino-2-[(2S)-2-amino-3-(4-hydroxyphenyl)propanamido]hexanamido}-4-methylpentanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tyrosyl-L-lysyl-L-leucine'
+        "(2S)-2-{(2S)-6-amino-2-[(2S)-2-amino-3-(4-hydroxyphenyl)propanamido]hexanamido}-4-methylpentanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tyrosyl-L-lysyl-L-leucine'
     ),
     (
         "C/C=C(/C)CCC(C)=O",
@@ -1264,7 +1264,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@H](N)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)NCC(=O)O",
-        "{(2S)-2-[(2S)-2-aminopropanamido]-3-(1H-indol-3-yl)propanamido}acetic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-alanyl-L-tryptophylglycine'
+        "{(2S)-2-[(2S)-2-aminopropanamido]-3-(1H-indol-3-yl)propanamido}acetic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-alanyl-L-tryptophylglycine'
     ),
     (
         "N[C@@H](CC(=O)O)C(=O)NCC(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O",
@@ -1272,31 +1272,31 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@H](NC(=O)[C@H](Cc1ccc(O)cc1)NC(=O)[C@@H](N)Cc1ccc(O)cc1)C(=O)O",
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-(4-hydroxyphenyl)propanamido]-3-(4-hydroxyphenyl)propanamido}propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tyrosyl-L-tyrosyl-L-alanine'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-(4-hydroxyphenyl)propanamido]-3-(4-hydroxyphenyl)propanamido}propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tyrosyl-L-tyrosyl-L-alanine'
     ),
     (
         "CC(=O)OCCCC(=O)CCOC(C)=O",
         # lane/l17 change-asserted-value (item 2; found by a bisect over the lane): was '1,6-bis(acetyloxy)hexan-3-one'.
-        # (the Blue Book) ranks "9 Esters" (:18182) above "16 Ketones" (:18189); the two acetates are the esters of one
-        # 'polyhydroxylic' component, so (:31815) and (:31819) name it by its multivalent organyl group
+        # (the Blue Book) ranks "9 Esters" above "16 Ketones"; the two acetates are the esters of one
+        # 'polyhydroxylic' component, so and name it by its multivalent organyl group
         # ('propane-1,2,3-triyl triacetate (PIN)'); OPSIN 2.9.0 reads the name to the input's full InChIKey (fresh run)
         "3-oxohexane-1,6-diyl diacetate",
     ),
     (
         "C[C@@H](O)[C@H](NC(=O)CN)C(=O)N[C@@H](CC(N)=O)C(=O)O",
-        "(2S)-4-amino-2-[(2S,3R)-2-(2-aminoacetamido)-3-hydroxybutanamido]-4-oxobutanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'glycyl-L-threonyl-L-asparagine' (known-defect name 'glycylthreonylasparagine')
+        "(2S)-4-amino-2-[(2S,3R)-2-(2-aminoacetamido)-3-hydroxybutanamido]-4-oxobutanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'glycyl-L-threonyl-L-asparagine' (known-defect name 'glycylthreonylasparagine')
     ),
     (
         "C[C@H](NC(=O)[C@H](CCCCN)NC(=O)[C@@H](N)Cc1c[nH]c2ccccc12)C(=O)O",
-        "(2S)-2-{(2S)-6-amino-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]hexanamido}propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tryptophyl-L-lysyl-L-alanine'
+        "(2S)-2-{(2S)-6-amino-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]hexanamido}propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tryptophyl-L-lysyl-L-alanine'
     ),
     (
         "C[C@@H](O)[C@H](NC(=O)CNC(=O)[C@@H](N)Cc1c[nH]c2ccccc12)C(=O)O",
-        "(2S,3R)-2-{2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]acetamido}-3-hydroxybutanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tryptophylglycyl-L-threonine'
+        "(2S,3R)-2-{2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]acetamido}-3-hydroxybutanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tryptophylglycyl-L-threonine'
     ),
     (
         "CC(C)[C@H](NC(=O)[C@@H](N)CCCCN)C(=O)N[C@@H](Cc1ccccc1)C(=O)O",
-        "(2S)-2-{(2S)-2-[(2S)-2,6-diaminohexanamido]-3-methylbutanamido}-3-phenylpropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-lysyl-L-valyl-L-phenylalanine'
+        "(2S)-2-{(2S)-2-[(2S)-2,6-diaminohexanamido]-3-methylbutanamido}-3-phenylpropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-lysyl-L-valyl-L-phenylalanine'
     ),
     (
         "NC(CCCO)C(=O)O",
@@ -1304,7 +1304,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@H](NC(=O)[C@@H](N)CS)C(=O)N[C@H](C(=O)O)[C@@H](C)O",
-        "(2S,3R)-2-{(2S)-2-[(2R)-2-amino-3-sulfanylpropanamido]propanamido}-3-hydroxybutanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-cysteinyl-L-alanyl-L-threonine' (known-defect name 'cysteinylalanylthreonine')
+        "(2S,3R)-2-{(2S)-2-[(2R)-2-amino-3-sulfanylpropanamido]propanamido}-3-hydroxybutanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-cysteinyl-L-alanyl-L-threonine' (known-defect name 'cysteinylalanylthreonine')
     ),
     (
         "CCCCCCCCCCCCC(C)CCCC(C)CCCC(C)CCCCCCCCCCCC",
@@ -1320,7 +1320,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@@H](O)[C@H](NC(=O)[C@@H](N)CCC(=O)O)C(=O)N[C@@H](CS)C(=O)O",
-        "(4S)-4-amino-5-{[(2S,3R)-1-{[(1R)-1-carboxy-2-sulfanylethyl]amino}-3-hydroxy-1-oxobutan-2-yl]amino}-5-oxopentanoic acid",  # L8 item 22 the Blue Book gives no PIN to the peptide name;:32920 amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutamyl-L-threonyl-L-cysteine' (known-defect name 'glutamylthreonylcysteine')
+        "(4S)-4-amino-5-{[(2S,3R)-1-{[(1R)-1-carboxy-2-sulfanylethyl]amino}-3-hydroxy-1-oxobutan-2-yl]amino}-5-oxopentanoic acid",  # L8 item 22 (the Blue Book gives no PIN to the peptide name; amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutamyl-L-threonyl-L-cysteine' (known-defect name 'glutamylthreonylcysteine')
     ),
     (
         "CC/C=C/CCCC(=O)CCCCCC(=O)O",
@@ -1332,7 +1332,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@H](N)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@H](C(=O)O)[C@@H](C)O",
-        "(2S,3R)-2-{(2S)-2-[(2S)-2-aminopropanamido]-3-(1H-indol-3-yl)propanamido}-3-hydroxybutanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-alanyl-L-tryptophyl-L-threonine'
+        "(2S,3R)-2-{(2S)-2-[(2S)-2-aminopropanamido]-3-(1H-indol-3-yl)propanamido}-3-hydroxybutanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-alanyl-L-tryptophyl-L-threonine'
     ),
     (
         "CC(C)[C@H](NC(=O)[C@@H](N)CC(=O)O)C(=O)N[C@@H](Cc1ccccc1)C(=O)O",
@@ -1344,7 +1344,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](Cc1cnc[nH]1)C(=O)N[C@@H](CO)C(=O)N[C@@H](CC(=O)O)C(=O)O",
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-3-hydroxypropanamido}butanedioic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-histidyl-L-seryl-L-aspartic acid'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-3-hydroxypropanamido}butanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-histidyl-L-seryl-L-aspartic acid'
     ),
     (
         "CC(C)[C@H](NC(=O)[C@@H](N)CCC(=O)O)C(=O)N[C@@H](Cc1ccccc1)C(=O)O",
@@ -1364,31 +1364,31 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NCCCC[C@H](NC(=O)[C@H](CS)NC(=O)[C@@H](N)Cc1ccccc1)C(=O)O",
-        "(2S)-6-amino-2-{(2R)-2-[(2S)-2-amino-3-phenylpropanamido]-3-sulfanylpropanamido}hexanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-phenylalanyl-L-cysteinyl-L-lysine'
+        "(2S)-6-amino-2-{(2R)-2-[(2S)-2-amino-3-phenylpropanamido]-3-sulfanylpropanamido}hexanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-phenylalanyl-L-cysteinyl-L-lysine'
     ),
     (
         "C[C@@H](O)[C@H](NC(=O)[C@@H](N)CCC(N)=O)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O",
-        "(2S)-2-{(2S,3R)-2-[(2S)-2,5-diamino-5-oxopentanamido]-3-hydroxybutanamido}-3-(1H-indol-3-yl)propanoic acid",  # l6 RB-ACYLAMINO method (1):32995; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact); was 'L-glutaminyl-L-threonyl-L-tryptophan'
+        "(2S)-2-{(2S,3R)-2-[(2S)-2,5-diamino-5-oxopentanamido]-3-hydroxybutanamido}-3-(1H-indol-3-yl)propanoic acid",  # l6 RB-ACYLAMINO (method (1); controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact); was 'L-glutaminyl-L-threonyl-L-tryptophan'
     ),
     (
         "C[C@@H](O)[C@H](NC(=O)[C@@H](N)Cc1c[nH]c2ccccc12)C(=O)N[C@@H](CC(N)=O)C(=O)O",
-        "(2S)-4-amino-2-{(2S,3R)-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]-3-hydroxybutanamido}-4-oxobutanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-tryptophyl-L-threonyl-L-asparagine' (known-defect name 'tryptophylthreonylasparagine')
+        "(2S)-4-amino-2-{(2S,3R)-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]-3-hydroxybutanamido}-4-oxobutanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-tryptophyl-L-threonyl-L-asparagine' (known-defect name 'tryptophylthreonylasparagine')
     ),
     (
         "CC[C@H](C)[C@H](NC(=O)[C@@H](NC(=O)[C@@H](N)CC(N)=O)[C@@H](C)O)C(=O)O",
-        "(2S,3S)-2-{(2S,3R)-2-[(2S)-2,4-diamino-4-oxobutanamido]-3-hydroxybutanamido}-3-methylpentanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-asparaginyl-L-threonyl-L-isoleucine' (known-defect name 'asparaginylthreonylisoleucine')
+        "(2S,3S)-2-{(2S,3R)-2-[(2S)-2,4-diamino-4-oxobutanamido]-3-hydroxybutanamido}-3-methylpentanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-asparaginyl-L-threonyl-L-isoleucine' (known-defect name 'asparaginylthreonylisoleucine')
     ),
     (
         "N[C@@H](Cc1ccccc1)C(=O)N[C@@H](CS)C(=O)N[C@@H](CS)C(=O)O",
-        "(2R)-2-{(2R)-2-[(2S)-2-amino-3-phenylpropanamido]-3-sulfanylpropanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-phenylalanyl-L-cysteinyl-L-cysteine'
+        "(2R)-2-{(2R)-2-[(2S)-2-amino-3-phenylpropanamido]-3-sulfanylpropanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-phenylalanyl-L-cysteinyl-L-cysteine'
     ),
     (
         "NC(=O)C[C@H](NC(=O)[C@@H](N)CO)C(=O)N[C@@H](Cc1ccccc1)C(=O)O",
-        "(2S)-2-{(2S)-4-amino-2-[(2S)-2-amino-3-hydroxypropanamido]-4-oxobutanamido}-3-phenylpropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-seryl-L-asparaginyl-L-phenylalanine'
+        "(2S)-2-{(2S)-4-amino-2-[(2S)-2-amino-3-hydroxypropanamido]-4-oxobutanamido}-3-phenylpropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-seryl-L-asparaginyl-L-phenylalanine'
     ),
     (
         "NC(=O)C[C@H](NC(=O)[C@@H](N)Cc1ccccc1)C(=O)N[C@@H](CO)C(=O)O",
-        "(2S)-2-{(2S)-4-amino-2-[(2S)-2-amino-3-phenylpropanamido]-4-oxobutanamido}-3-hydroxypropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-phenylalanyl-L-asparaginyl-L-serine'
+        "(2S)-2-{(2S)-4-amino-2-[(2S)-2-amino-3-phenylpropanamido]-4-oxobutanamido}-3-hydroxypropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-phenylalanyl-L-asparaginyl-L-serine'
     ),
     (
         "CC(C)=CCC(C)/C(C)=C/CO",
@@ -1396,7 +1396,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](CS)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)N[C@@H](CCC(=O)O)C(=O)O",
-        "(2S)-2-{(2S)-2-[(2R)-2-amino-3-sulfanylpropanamido]-3-(1H-imidazol-5-yl)propanamido}pentanedioic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-cysteinyl-L-histidyl-L-glutamic acid'
+        "(2S)-2-{(2S)-2-[(2R)-2-amino-3-sulfanylpropanamido]-3-(1H-imidazol-5-yl)propanamido}pentanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-cysteinyl-L-histidyl-L-glutamic acid'
     ),
     (
         "CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2C3=CCC4CCCC[C@]4(C)[C@H]3CC[C@]12C",
@@ -1408,7 +1408,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@@H](O)[C@H](N)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](CC(=O)O)C(=O)O",
-        "(2S)-2-{(2S)-5-amino-2-[(2S,3R)-2-amino-3-hydroxybutanamido]-5-oxopentanamido}butanedioic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-threonyl-L-glutaminyl-L-aspartic acid' (known-defect name 'threonylglutaminylaspartic acid')
+        "(2S)-2-{(2S)-5-amino-2-[(2S,3R)-2-amino-3-hydroxybutanamido]-5-oxopentanamido}butanedioic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-threonyl-L-glutaminyl-L-aspartic acid' (known-defect name 'threonylglutaminylaspartic acid')
     ),
     (
         "CCC/C=C/C/C=C/C/C=C/CCCCC(=O)O",
@@ -1416,7 +1416,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@@H]1CC(=O)CC(C)(C)C1=O",
-        # Re-baselined.1 S3 (c) suffix-locant priority):
+        # Re-baselined.1 S3 (suffix-locant priority):
         # dione anchors must take {1,4}, not {2,5}. Both forms OPSIN
         # RT-verify True; the new form is the PIN numbering.
         "(6R)-2,2,6-trimethylcyclohexane-1,4-dione",
@@ -1451,7 +1451,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "O=C(/C=C/c1ccc(Cl)cc1)c1ccccc1",
-        "4-chlorochalcone",  #:28297; was the systematic name before the chalcone producer
+        "4-chlorochalcone",  # was the systematic name before the chalcone producer
     ),
     (
         "CCCCCCCCCCCCCCCCCCCCCC(=O)OC[C@@H](O)COC(=O)CCCCCCCCC",
@@ -1501,11 +1501,11 @@ CANARY_COMPOUNDS = [
     # --- a phase v12.0 canary expansion (30 newly RT-matching compounds) ---
     (
         "C=C[C@]1(C)CCC(=C(C)C)C[C@H]1C(=C)C",
-        "(1S,2S)-1-ethenyl-1-methyl-4-(propan-2-ylidene)-2-(prop-1-en-2-yl)cyclohexane",  # RB-P145:3442/:3477; was DK-ALPHA, call 296); was '(1S,2S)-1-ethenyl-4-isopropylidene-1-methyl-2-(prop-1-en-2-yl)cyclohexane'
+        "(1S,2S)-1-ethenyl-1-methyl-4-(propan-2-ylidene)-2-(prop-1-en-2-yl)cyclohexane",  # RB-P145 (was DK-ALPHA, call 296); was '(1S,2S)-1-ethenyl-4-isopropylidene-1-methyl-2-(prop-1-en-2-yl)cyclohexane'
     ),
     (
         "C=C1C=C[C@H](C(C)C)CC1",
-        "(6S)-3-methylidene-6-(propan-2-yl)cyclohex-1-ene",  # RB-P14G (g):3307; was DK-P14G, call 301); was '(3S)-3-isopropyl-6-methylidenecyclohex-1-ene'
+        "(6S)-3-methylidene-6-(propan-2-yl)cyclohex-1-ene",  # RB-P14G (was DK-P14G, call 301); was '(3S)-3-isopropyl-6-methylidenecyclohex-1-ene'
     ),
     (
         "Cc1ccc(OC(=O)C(C)C)cc1",
@@ -1526,7 +1526,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)C[C@H](NC(=O)[C@H](Cc1ccc(O)cc1)NC(=O)[C@@H](N)CS)C(=O)O",  # aromatic,polyfunctional,medium
-        "(2S)-2-{(2S)-2-[(2R)-2-amino-3-sulfanylpropanamido]-3-(4-hydroxyphenyl)propanamido}-4-methylpentanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-cysteinyl-L-tyrosyl-L-leucine'
+        "(2S)-2-{(2S)-2-[(2R)-2-amino-3-sulfanylpropanamido]-3-(4-hydroxyphenyl)propanamido}-4-methylpentanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-cysteinyl-L-tyrosyl-L-leucine'
     ),
     (
         "C/C=C\\C#CC#C/C=C/C=C/CCC(=O)O",  # acyclic,medium
@@ -1550,7 +1550,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](NC(=O)CN)C(=O)N[C@@H](C)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-[(2S)-2-(2-aminoacetamido)-3-methylbutanamido]propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'glycyl-L-valyl-L-alanine'
+        "(2S)-2-[(2S)-2-(2-aminoacetamido)-3-methylbutanamido]propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'glycyl-L-valyl-L-alanine'
     ),
     (
         "O=C([O-])CCS",  # acyclic,charged,small
@@ -1558,15 +1558,15 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC1(C)CC[C@]2(C(=O)O)CC[C@]3(C)C(=CC[C@@H]4[C@@]5(C)CC[C@H](O)C(C)(C)[C@@H]5CC[C@]43C)[C@@H]2C1",  # fused-ring,large
-        # n5b RB-FUSION (change-asserted-value): (the Blue Book-23710), the
+        # n5b RB-FUSION (change-asserted-value): (the Blue Book), the
         # picene fusion name, not von Baeyer; OPSIN 2.9.0 full key exact. Was
         # "(1S,2R,5R,7S,10R,11R,15S,20S)-7-hydroxy-1,2,6,6,10,17,17-heptamethyl-pentacyclo[12.8.0.0(2,11).0(5,10).0(15,20)]docos-13-ene-20-carboxylic acid".
         "(4aS,6aS,6bR,8aR,10S,12aR,12bR,14bS)-10-hydroxy-2,2,6a,6b,9,9,12a-heptamethyl-1,3,4,5,6,6a,6b,7,8,8a,9,10,11,12,12a,12b,13,14b-octadecahydropicene-4a(2H)-carboxylic acid",
     ),
     (
         "CC(=O)OC1C(c2ccccc2)CCC(c2ccccc2)C1O",  # aromatic,medium
-        # lane/l17 change-asserted-value (item 2): was '2-(acetyloxy)-3-hydroxy-1,4-diphenylcyclohexane'.: "9 Esters"
-        # (:18182) above "17 Hydroxy compounds" (:18190), so the ester is the parent: (:31663) "All preferred IUPAC names for
+        # lane/l17 change-asserted-value (item 2): was '2-(acetyloxy)-3-hydroxy-1,4-diphenylcyclohexane'. "9 Esters"
+        # above "17 Hydroxy compounds", so the ester is the parent: "All preferred IUPAC names for
         # esters are named by functional class nomenclature", the organyl group numbered from its free valence, the hydroxy and
         # phenyl groups its prefixes at {2,3,6}, lower than {2,5,6}; OPSIN 2.9.0 reads the name to the input's full InChIKey (fresh run)
         "2-hydroxy-3,6-diphenylcyclohexyl acetate",
@@ -1581,7 +1581,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@H]1O[C@@H](O)[C@H](O)[C@H](O)[C@@H]1O",  # heterocycle,small,carbohydrate
-        # a phase : the 4 ring -OH are the principal group -> -tetraol
+        # a phase: the 4 ring -OH are the principal group -> -tetraol
         # SUFFIX, not hydroxy prefixes. OPSIN-RT verified.
         "6-deoxy-β-D-allopyranose",  # RB-Da (R25/D-a); was '(2R,3S,4R,5R,6R)-2-methyloxane-3,4,5,6-tetraol'
     ),
@@ -1591,11 +1591,11 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](CO)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)N[C@@H](CS)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "(2R)-2-{(2S)-2-[(2S)-2-amino-3-hydroxypropanamido]-3-(1H-imidazol-5-yl)propanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-seryl-L-histidyl-L-cysteine'
+        "(2R)-2-{(2S)-2-[(2S)-2-amino-3-hydroxypropanamido]-3-(1H-imidazol-5-yl)propanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-seryl-L-histidyl-L-cysteine'
     ),
     (
         "c1ccc2c(c1)Cc1ccccc1-2",  # aromatic,fused-ring,small
-        "9H-fluorene",  # RB-P2511:11400); was 'fluorene'
+        "9H-fluorene",  # RB-P2511; was 'fluorene'
     ),
     (
         "CC(=O)c1ccc(O)cc1O",  # aromatic,small
@@ -1619,32 +1619,32 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NCCCC[C@H](NC(=O)[C@@H](N)Cc1cnc[nH]1)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,large
-        "(2S)-2-{(2S)-6-amino-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]hexanamido}-3-(1H-indol-3-yl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-histidyl-L-lysyl-L-tryptophan'
+        "(2S)-2-{(2S)-6-amino-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]hexanamido}-3-(1H-indol-3-yl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-histidyl-L-lysyl-L-tryptophan'
     ),
     (
         "N[C@@H](CO)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,large
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-hydroxypropanamido]-3-(4-hydroxyphenyl)propanamido}-3-(1H-indol-3-yl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-seryl-L-tyrosyl-L-tryptophan'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-hydroxypropanamido]-3-(4-hydroxyphenyl)propanamido}-3-(1H-indol-3-yl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-seryl-L-tyrosyl-L-tryptophan'
     ),
     (
         "CC(C)C[C@H](NC(=O)[C@@H](N)CC(=O)O)C(=O)N[C@@H](CC(=O)O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-carboxypropanamido]-4-methylpentanamido}butanedioic acid",  # PB-S S3 method (1):32995 "Method (1) generates preferred IUPAC names":32998;:54470 carboxy form; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-aspartyl-L-leucyl-L-aspartic acid' (known-defect name 'aspartylleucylaspartic acid')
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-carboxypropanamido]-4-methylpentanamido}butanedioic acid",  # PB-S S3 (method (1) "Method (1) generates preferred IUPAC names"; carboxy form; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-aspartyl-L-leucyl-L-aspartic acid' (known-defect name 'aspartylleucylaspartic acid')
     ),
     (
         "CC(C)C[C@H](NC(=O)CNC(=O)[C@@H](N)Cc1c[nH]c2ccccc12)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,medium
-        "(2S)-2-{2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]acetamido}-4-methylpentanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tryptophylglycyl-L-leucine'
+        "(2S)-2-{2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]acetamido}-4-methylpentanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tryptophylglycyl-L-leucine'
     ),
     (
         "CC1=CC[C@@H]2C[C@H]1C2(C)C",  # fused-ring,small
         # (169.5): substituent prefix glues to the descriptor
         # (IUPAC-standard 'trimethylbicyclo', was the non-standard
         # 'trimethyl-bicyclo'); both OPSIN-RT, the no-hyphen form is correct.
-        # a phase : von Baeyer numbering gives the ene + gem-
+        # a phase: von Baeyer numbering gives the ene + gem-
         # dimethyl the lowest locants -> the actual alpha-pinene PIN. OPSIN-RT verified.
         "(1R,5R)-2,6,6-trimethylbicyclo[3.1.1]hept-2-ene",
     ),
     (
         "CC(C)[C@H](NC(=O)[C@H](C)NC(=O)[C@@H](N)Cc1cnc[nH]1)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]propanamido}-3-methylbutanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-histidyl-L-alanyl-L-valine'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]propanamido}-3-methylbutanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-histidyl-L-alanyl-L-valine'
     ),
     (
         "O=CC(=O)[C@@H](O)[C@H](O)[C@@H](O)CO",  # acyclic,polyfunctional,small
@@ -1656,7 +1656,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](NC(=O)[C@@H]1CCCN1)C(=O)N[C@@H](CCCCN)C(=O)O",  # heterocycle,polyfunctional,medium
-        "(2S)-6-amino-2-{(2S)-3-methyl-2-[(2S)-pyrrolidine-2-carboxamido]butanamido}hexanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-prolyl-L-valyl-L-lysine'
+        "(2S)-6-amino-2-{(2S)-3-methyl-2-[(2S)-pyrrolidine-2-carboxamido]butanamido}hexanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-prolyl-L-valyl-L-lysine'
     ),
     (
         "NCCCC[C@H](N)C(N)=O",  # acyclic,small
@@ -1680,7 +1680,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)C[C@H](NC(=O)[C@@H](N)[C@@H](C)O)C(=O)N[C@H](C(=O)O)C(C)C",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S)-2-[(2S,3R)-2-amino-3-hydroxybutanamido]-4-methylpentanamido}-3-methylbutanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-threonyl-L-leucyl-L-valine'
+        "(2S)-2-{(2S)-2-[(2S,3R)-2-amino-3-hydroxybutanamido]-4-methylpentanamido}-3-methylbutanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-threonyl-L-leucyl-L-valine'
     ),
     (
         "CCC(C=O)CC",  # acyclic,small
@@ -1688,11 +1688,11 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)C[C@H](NC(=O)[C@H](CC(N)=O)NC(=O)[C@@H](N)CCCCN)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S)-4-amino-2-[(2S)-2,6-diaminohexanamido]-4-oxobutanamido}-4-methylpentanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-lysyl-L-asparaginyl-L-leucine' (known-defect name 'lysylasparaginylleucine')
+        "(2S)-2-{(2S)-4-amino-2-[(2S)-2,6-diaminohexanamido]-4-oxobutanamido}-4-methylpentanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-lysyl-L-asparaginyl-L-leucine' (known-defect name 'lysylasparaginylleucine')
     ),
     (
         "CC(C)C[C@H](N)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)N[C@@H](CCC(N)=O)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "(2S)-5-amino-2-{(2S)-2-[(2S)-2-amino-4-methylpentanamido]-3-(1H-imidazol-5-yl)propanamido}-5-oxopentanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-leucyl-L-histidyl-L-glutamine' (known-defect name 'leucylhistidylglutamine')
+        "(2S)-5-amino-2-{(2S)-2-[(2S)-2-amino-4-methylpentanamido]-3-(1H-imidazol-5-yl)propanamido}-5-oxopentanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-leucyl-L-histidyl-L-glutamine' (known-defect name 'leucylhistidylglutamine')
     ),
     (
         "CC/C=C\\C/C=C\\C/C=C\\CCCCCCCCCCCC(=O)O",  # acyclic,medium
@@ -1720,7 +1720,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C=C[C@@]1(C)CCC(=O)C[C@H]1C(=C)C",  # small
-        # Re-baselined.1 S3 (c) suffix-locant priority):
+        # Re-baselined.1 S3 (suffix-locant priority):
         # the ketone suffix must take locant 1, not 4. Both forms OPSIN
         # RT-verify True; stereo descriptors track the renumbering.
         "(3S,4R)-4-ethenyl-4-methyl-3-(prop-1-en-2-yl)cyclohexan-1-one",
@@ -1751,7 +1751,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](NC(=O)[C@H](CC(N)=O)NC(=O)[C@@H](N)Cc1cnc[nH]1)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "(2S)-2-{(2S)-4-amino-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-4-oxobutanamido}-3-methylbutanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-histidyl-L-asparaginyl-L-valine'
+        "(2S)-2-{(2S)-4-amino-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-4-oxobutanamido}-3-methylbutanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-histidyl-L-asparaginyl-L-valine'
     ),
     (
         "CCCCCO",  # acyclic,small
@@ -1763,7 +1763,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NC(=O)CC[C@H](NC(=O)[C@H](Cc1ccccc1)NC(=O)[C@@H](N)CCC(N)=O)C(=O)O",  # aromatic,polyfunctional,medium
-        "(2S)-5-amino-2-{(2S)-2-[(2S)-2,5-diamino-5-oxopentanamido]-3-phenylpropanamido}-5-oxopentanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutaminyl-L-phenylalanyl-L-glutamine' (known-defect name 'glutaminylphenylalanylglutamine')
+        "(2S)-5-amino-2-{(2S)-2-[(2S)-2,5-diamino-5-oxopentanamido]-3-phenylpropanamido}-5-oxopentanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutaminyl-L-phenylalanyl-L-glutamine' (known-defect name 'glutaminylphenylalanylglutamine')
     ),
     (
         "O=C(CCc1cccc(O)c1)c1cc(O)ccc1O",  # aromatic,medium
@@ -1783,7 +1783,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC[C@H](C)[C@H](NC(=O)[C@H](Cc1cnc[nH]1)NC(=O)[C@@H](N)CCCCN)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "(2S,3S)-2-{(2S)-2-[(2S)-2,6-diaminohexanamido]-3-(1H-imidazol-5-yl)propanamido}-3-methylpentanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-lysyl-L-histidyl-L-isoleucine'
+        "(2S,3S)-2-{(2S)-2-[(2S)-2,6-diaminohexanamido]-3-(1H-imidazol-5-yl)propanamido}-3-methylpentanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-lysyl-L-histidyl-L-isoleucine'
     ),
     (
         "NC(=O)C[C@H](NC(=O)[C@@H](N)CCC(=O)O)C(=O)N[C@@H](Cc1ccccc1)C(=O)O",  # aromatic,polyfunctional,medium
@@ -1799,7 +1799,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](N)C(=O)N[C@@H](CO)C(=O)N[C@@H](CO)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-methylbutanamido]-3-hydroxypropanamido}-3-hydroxypropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-valyl-L-seryl-L-serine'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-methylbutanamido]-3-hydroxypropanamido}-3-hydroxypropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-valyl-L-seryl-L-serine'
     ),
     (
         "O=[N+]([O-])c1cccc([N+](=O)[O-])c1",  # aromatic,small
@@ -1851,13 +1851,13 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC1CC(S)C(C)O1",  # heterocycle,small
-        # a phase : ring -SH is the principal group -> -thiol SUFFIX
+        # a phase: ring -SH is the principal group -> -thiol SUFFIX
         #, not a sulfanyl prefix. OPSIN-RT verified.
         "2,5-dimethyloxolane-3-thiol",
     ),
     (
         "NC(=O)CC[C@H](NC(=O)[C@@H]1CCCN1)C(=O)N[C@@H](CS)C(=O)O",  # heterocycle,polyfunctional,medium
-        "(2R)-2-{(2S)-5-amino-5-oxo-2-[(2S)-pyrrolidine-2-carboxamido]pentanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'N-[(2S)-pyrrolidine-2-carbonyl]-L-glutaminyl-L-cysteine'
+        "(2R)-2-{(2S)-5-amino-5-oxo-2-[(2S)-pyrrolidine-2-carboxamido]pentanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'N-[(2S)-pyrrolidine-2-carbonyl]-L-glutaminyl-L-cysteine'
     ),
     (
         "CC(C)[C@@H](C)[C@@H]1O[C@H]1[C@@H](C)[C@H]1CC[C@@]2(O)C3=CC(=O)[C@@H]4C[C@@H](O)[C@@H](O)C[C@]4(C)[C@H]3CC[C@]12C",  # heterocycle,fused-ring,large,steroid
@@ -1865,7 +1865,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](CS)C(=O)O",  # aromatic,polyfunctional,large
-        "(2R)-2-{(2S)-2-[(2S)-2-amino-3-(4-hydroxyphenyl)propanamido]-3-(4-hydroxyphenyl)propanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tyrosyl-L-tyrosyl-L-cysteine'
+        "(2R)-2-{(2S)-2-[(2S)-2-amino-3-(4-hydroxyphenyl)propanamido]-3-(4-hydroxyphenyl)propanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tyrosyl-L-tyrosyl-L-cysteine'
     ),
     (
         "CC/C=C\\CC/C=C\\C/C=C\\CC/C=C\\CC/C=C\\CCC(=O)O",  # acyclic,medium
@@ -1877,7 +1877,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@H](NC(=O)[C@H](CC(=O)O)NC(=O)CN)C(=O)O",  # acyclic,polyfunctional,medium
-        "(3S)-3-(2-aminoacetamido)-4-{[(1S)-1-carboxyethyl]amino}-4-oxobutanoic acid",  # L8 item 22 the Blue Book gives no PIN to the peptide name;:32920 amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'glycyl-L-aspartyl-L-alanine' (known-defect name 'glycylaspartylalanine')
+        "(3S)-3-(2-aminoacetamido)-4-{[(1S)-1-carboxyethyl]amino}-4-oxobutanoic acid",  # L8 item 22 (the Blue Book gives no PIN to the peptide name; amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'glycyl-L-aspartyl-L-alanine' (known-defect name 'glycylaspartylalanine')
     ),
     (
         "CC1CCC2C(C(=O)O)=CC3CC(C)(C)CC132",  # fused-ring,medium
@@ -1891,10 +1891,10 @@ CANARY_COMPOUNDS = [
         "O=C(Cc1ccccc1)OC/C=C/c1ccccc1",  # aromatic,medium
         # breadth job 1 change-asserted-value: was '(2E)-3-phenylprop-2-enyl
         # phenylacetate'. (the Blue Book, "Substituents derived from
-        # unsaturated acyclic compounds"):17216 'prop-2-en-1-yl (preferred prefix)':
+        # unsaturated acyclic compounds") 'prop-2-en-1-yl (preferred prefix)':
         # the free-valence locant stays on an unsaturated alcohol part. OPSIN 2.9.0
         # full-InChIKey exact.
-        "(2E)-3-phenylprop-2-en-1-yl phenylacetate",  # phenylacetic acid retained (BB 6694)
+        "(2E)-3-phenylprop-2-en-1-yl phenylacetate",  # phenylacetic acid retained (the Blue Book)
     ),
     (
         "N[C@@H](CCC(=O)O)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@@H](CC(=O)O)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,large
@@ -1938,15 +1938,15 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@@H](O)[C@H](N)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@@H](CC(N)=O)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,medium
-        "(2S)-4-amino-2-{(2S)-2-[(2S,3R)-2-amino-3-hydroxybutanamido]-3-(1H-indol-3-yl)propanamido}-4-oxobutanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-threonyl-L-tryptophyl-L-asparagine' (known-defect name 'threonyltryptophylasparagine')
+        "(2S)-4-amino-2-{(2S)-2-[(2S,3R)-2-amino-3-hydroxybutanamido]-3-(1H-indol-3-yl)propanamido}-4-oxobutanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-threonyl-L-tryptophyl-L-asparagine' (known-defect name 'threonyltryptophylasparagine')
     ),
     (
         "CC(C)[C@H](N)C(=O)N[C@@H](CC(N)=O)C(=O)N[C@@H](CC(=O)O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S)-4-amino-2-[(2S)-2-amino-3-methylbutanamido]-4-oxobutanamido}butanedioic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-valyl-L-asparaginyl-L-aspartic acid' (known-defect name 'valylasparaginylaspartic acid')
+        "(2S)-2-{(2S)-4-amino-2-[(2S)-2-amino-3-methylbutanamido]-4-oxobutanamido}butanedioic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-valyl-L-asparaginyl-L-aspartic acid' (known-defect name 'valylasparaginylaspartic acid')
     ),
     (
         "CCCCCCCC(=O)OCC(=O)[C@@]1(O)CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@]4(C)[C@H]3[C@@H](O)C[C@@]21C",  # fused-ring,polyfunctional,large,steroid
-        "2-[(8S,9S,10R,11S,13S,14S,17R)-11,17-dihydroxy-10,13-dimethyl-3-oxo-2,3,6,7,8,9,10,11,12,13,14,15,16,17-tetradecahydro-1H-cyclopenta[a]phenanthren-17-yl]-2-oxoethyl octanoate",  # cage-loop: the steroid has its fusion name (user decision 2026-10-31;:50943 gives no PIN to the stereoparent); OPSIN 2.9.0 full InChIKey exact; was '(8S,9S,10R,11S,13S,14S,17R)-11,17-dihydroxy-3,20-dioxopregn-4-en-21-yl octanoate'
+        "2-[(8S,9S,10R,11S,13S,14S,17R)-11,17-dihydroxy-10,13-dimethyl-3-oxo-2,3,6,7,8,9,10,11,12,13,14,15,16,17-tetradecahydro-1H-cyclopenta[a]phenanthren-17-yl]-2-oxoethyl octanoate",  # cage-loop: the steroid has its fusion name (user decision 2026-10-31; gives no PIN to the stereoparent); OPSIN 2.9.0 full InChIKey exact; was '(8S,9S,10R,11S,13S,14S,17R)-11,17-dihydroxy-3,20-dioxopregn-4-en-21-yl octanoate'
     ),
     (
         "COc1cc(O)cc(O)c1",  # aromatic,small
@@ -1978,11 +1978,11 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NC(=O)C[C@H](NC(=O)[C@@H](N)CO)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O",  # aromatic,polyfunctional,medium
-        "(2S)-2-{(2S)-4-amino-2-[(2S)-2-amino-3-hydroxypropanamido]-4-oxobutanamido}-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-seryl-L-asparaginyl-L-tyrosine'
+        "(2S)-2-{(2S)-4-amino-2-[(2S)-2-amino-3-hydroxypropanamido]-4-oxobutanamido}-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-seryl-L-asparaginyl-L-tyrosine'
     ),
     (
         "CCCc1cc(O)c(CC)c(=O)o1",  # aromatic,heterocycle,small
-        # a phase : ring -OH expressed as the -ol SUFFIX.
+        # a phase: ring -OH expressed as the -ol SUFFIX.
         # OPSIN-RT verified (the 2-oxo remains a prefix as before).
         "3-ethyl-4-hydroxy-6-propyl-2H-pyran-2-one",  # RB-SFX (BB rule); was '3-ethyl-2-oxo-6-propyl-2H-pyran-4-ol'
     ),
@@ -2008,11 +2008,11 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC[C@H](C)[C@H](N)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](CC(C)C)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S)-5-amino-2-[(2S,3S)-2-amino-3-methylpentanamido]-5-oxopentanamido}-4-methylpentanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-isoleucyl-L-glutaminyl-L-leucine' (known-defect name 'isoleucylglutaminylleucine')
+        "(2S)-2-{(2S)-5-amino-2-[(2S,3S)-2-amino-3-methylpentanamido]-5-oxopentanamido}-4-methylpentanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-isoleucyl-L-glutaminyl-L-leucine' (known-defect name 'isoleucylglutaminylleucine')
     ),
     (
         "CC(C)[C@H](NC(=O)[C@@H](N)CCC(N)=O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-[(2S)-2,5-diamino-5-oxopentanamido]-3-methylbutanoic acid",  # l6 RB-ACYLAMINO method (1):32995; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact); was 'L-glutaminyl-L-valine'
+        "(2S)-2-[(2S)-2,5-diamino-5-oxopentanamido]-3-methylbutanoic acid",  # l6 RB-ACYLAMINO (method (1); controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact); was 'L-glutaminyl-L-valine'
     ),
     (
         "O=c1c2cccc(O)c2oc2ccc(O)c(O)c12",  # aromatic,heterocycle,fused-ring,medium
@@ -2044,7 +2044,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC[C@H](C)[C@H](NC(=O)[C@H](CS)NC(=O)[C@@H](N)Cc1c[nH]c2ccccc12)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,medium
-        "(2S,3S)-2-{(2R)-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]-3-sulfanylpropanamido}-3-methylpentanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tryptophyl-L-cysteinyl-L-isoleucine'
+        "(2S,3S)-2-{(2R)-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]-3-sulfanylpropanamido}-3-methylpentanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tryptophyl-L-cysteinyl-L-isoleucine'
     ),
     (
         "CC(O)CBr",  # acyclic,small
@@ -2068,7 +2068,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NCCCC[C@H](NC(=O)[C@@H]1CCCN1)C(=O)N[C@@H](CC(=O)O)C(=O)O",  # heterocycle,polyfunctional,medium
-        "(2S)-2-{(2S)-6-amino-2-[(2S)-pyrrolidine-2-carboxamido]hexanamido}butanedioic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-prolyl-L-lysyl-L-aspartic acid'
+        "(2S)-2-{(2S)-6-amino-2-[(2S)-pyrrolidine-2-carboxamido]hexanamido}butanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-prolyl-L-lysyl-L-aspartic acid'
     ),
     (
         "NC(=O)CC[C@H](N)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O",  # aromatic,polyfunctional,medium
@@ -2104,17 +2104,17 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](N)C(=O)NCC(=O)N[C@@H](CCCCN)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-6-amino-2-{2-[(2S)-2-amino-3-methylbutanamido]acetamido}hexanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-valylglycyl-L-lysine'
+        "(2S)-6-amino-2-{2-[(2S)-2-amino-3-methylbutanamido]acetamido}hexanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-valylglycyl-L-lysine'
     ),
     (
         "NC(=O)Nc1ccccc1",  # aromatic,small
-        #: monosubstituted urea omits the italic-N locant,
+        #: monosubstituted urea omits the italic-N locant (
         # the Blue Book `methylurea`); was "N-phenylurea".
         "phenylurea",
     ),
     (
         "C[C@@H](O)[C@H](NC(=O)[C@@H](N)Cc1cnc[nH]1)C(=O)N[C@@H](CO)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "(2S)-2-{(2S,3R)-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-3-hydroxybutanamido}-3-hydroxypropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-histidyl-L-threonyl-L-serine'
+        "(2S)-2-{(2S,3R)-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-3-hydroxybutanamido}-3-hydroxypropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-histidyl-L-threonyl-L-serine'
     ),
     (
         "CC1(C)CC23[C@@H]4CC(=O)[C@@H]2COC(=O)[C@@H]3CC[C@H]41",  # heterocycle,fused-ring,medium
@@ -2146,11 +2146,11 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N=C(N)NCCS(=O)O",  # acyclic,small
-        "2-(carbamimidoylamino)ethane-1-sulfinic acid",  # RB-P66412:34268); was 'hypotaurocyamine'
+        "2-(carbamimidoylamino)ethane-1-sulfinic acid",  # RB-P66412; was 'hypotaurocyamine'
     ),
     (
         "C[C@H](NC(=O)[C@H](CCC(=O)O)NC(=O)[C@@H](N)CCC(N)=O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(4S)-5-{[(1S)-1-carboxyethyl]amino}-4-[(2S)-2,5-diamino-5-oxopentanamido]-5-oxopentanoic acid",  # L8 item 22 the Blue Book gives no PIN to the peptide name;:32920 amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutaminyl-L-glutamyl-L-alanine' (known-defect name 'glutaminylglutamylalanine')
+        "(4S)-5-{[(1S)-1-carboxyethyl]amino}-4-[(2S)-2,5-diamino-5-oxopentanamido]-5-oxopentanoic acid",  # L8 item 22 (the Blue Book gives no PIN to the peptide name; amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutaminyl-L-glutamyl-L-alanine' (known-defect name 'glutaminylglutamylalanine')
     ),
     (
         "N[C@@H](CO)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
@@ -2158,7 +2158,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@@H](CS)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,large
-        "(2S)-2-{(2R)-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]-3-sulfanylpropanamido}-3-(1H-imidazol-5-yl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tryptophyl-L-cysteinyl-L-histidine'
+        "(2S)-2-{(2R)-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]-3-sulfanylpropanamido}-3-(1H-imidazol-5-yl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tryptophyl-L-cysteinyl-L-histidine'
     ),
     (
         "CSCC(=O)C(C)(C)C",  # acyclic,small
@@ -2170,7 +2170,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC[C@H](C)[C@H](N)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](CO)C(=O)O",  # aromatic,polyfunctional,medium
-        "(2S)-2-{(2S)-2-[(2S,3S)-2-amino-3-methylpentanamido]-3-(4-hydroxyphenyl)propanamido}-3-hydroxypropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-isoleucyl-L-tyrosyl-L-serine'
+        "(2S)-2-{(2S)-2-[(2S,3S)-2-amino-3-methylpentanamido]-3-(4-hydroxyphenyl)propanamido}-3-hydroxypropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-isoleucyl-L-tyrosyl-L-serine'
     ),
     (
         "CC1=CCC(=O)CC(=O)[C@@]23C(=O)N[C@@H](CC(C)C)[C@@H]2[C@H](C)C(C)=C[C@@H]3C1",  # heterocycle,fused-ring,medium
@@ -2186,11 +2186,11 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NCCCC[C@H](N)C(=O)N[C@@H](Cc1ccccc1)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O",  # aromatic,heterocycle,polyfunctional,large
-        "(2S)-2-{(2S)-2-[(2S)-2,6-diaminohexanamido]-3-phenylpropanamido}-3-(1H-imidazol-5-yl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-lysyl-L-phenylalanyl-L-histidine'
+        "(2S)-2-{(2S)-2-[(2S)-2,6-diaminohexanamido]-3-phenylpropanamido}-3-(1H-imidazol-5-yl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-lysyl-L-phenylalanyl-L-histidine'
     ),
     (
         "C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3CC[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C",  # fused-ring,medium,steroid
-        "(4R)-4-[(3R,5R,8R,9S,10S,13R,14S,17R)-3-hydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl]pentanoic acid",  # j7 RB-P101713:52548 acid suffix on a terminal segment;:51053 alpha/beta once the cholane map's C-11/C-12 swap is fixed); was '(3R,5R,8R,9S,10S,13R,14S,17R,20R)-3,24-dihydroxycholan-24-one'
+        "(4R)-4-[(3R,5R,8R,9S,10S,13R,14S,17R)-3-hydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl]pentanoic acid",  # j7 RB-P101713 (acid suffix on a terminal segment; alpha/beta once the cholane map's C-11/C-12 swap is fixed); was '(3R,5R,8R,9S,10S,13R,14S,17R,20R)-3,24-dihydroxycholan-24-one'
     ),
     (
         "CCC(O)CCl",  # acyclic,small
@@ -2226,7 +2226,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](N)C(=O)NCC(=O)N[C@H](C(=O)O)[C@@H](C)O",  # acyclic,polyfunctional,medium
-        "(2S,3R)-2-{2-[(2S)-2-amino-3-methylbutanamido]acetamido}-3-hydroxybutanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-valylglycyl-L-threonine'
+        "(2S,3R)-2-{2-[(2S)-2-amino-3-methylbutanamido]acetamido}-3-hydroxybutanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-valylglycyl-L-threonine'
     ),
     (
         "CC([NH3+])C(=O)CCCCCC(=O)[O-]",  # acyclic,small
@@ -2234,7 +2234,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)C[C@H](NC(=O)[C@H](CCCCN)NC(=O)[C@@H](N)CC(C)C)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S)-6-amino-2-[(2S)-2-amino-4-methylpentanamido]hexanamido}-4-methylpentanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-leucyl-L-lysyl-L-leucine'
+        "(2S)-2-{(2S)-6-amino-2-[(2S)-2-amino-4-methylpentanamido]hexanamido}-4-methylpentanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-leucyl-L-lysyl-L-leucine'
     ),
     (
         "CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3C[C@@H]4O[C@@]45C[C@@H](O)CC[C@]5(C)[C@H]3CC[C@]12C",  # heterocycle,fused-ring,medium,steroid
@@ -2246,7 +2246,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC[C@H](C)[C@H](NC(=O)[C@@H](N)CC(N)=O)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "(2S)-2-{(2S,3S)-2-[(2S)-2,4-diamino-4-oxobutanamido]-3-methylpentanamido}-3-(1H-imidazol-5-yl)propanoic acid",  # l6 RB-ACYLAMINO method (1):32995; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact); was 'L-asparaginyl-L-isoleucyl-L-histidine'
+        "(2S)-2-{(2S,3S)-2-[(2S)-2,4-diamino-4-oxobutanamido]-3-methylpentanamido}-3-(1H-imidazol-5-yl)propanoic acid",  # l6 RB-ACYLAMINO (method (1); controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact); was 'L-asparaginyl-L-isoleucyl-L-histidine'
     ),
     (
         "C[C@H](CCCC(C)(C)O)[C@H]1CC[C@H]2[C@@H]3[C@H](O)C[C@@H]4CC(=O)CC[C@]4(C)[C@H]3CC[C@]12C",  # fused-ring,medium,steroid
@@ -2254,7 +2254,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)C[C@H](NC(=O)[C@@H](N)Cc1ccc(O)cc1)C(=O)NCC(=O)O",  # aromatic,polyfunctional,medium
-        "{(2S)-2-[(2S)-2-amino-3-(4-hydroxyphenyl)propanamido]-4-methylpentanamido}acetic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tyrosyl-L-leucylglycine'
+        "{(2S)-2-[(2S)-2-amino-3-(4-hydroxyphenyl)propanamido]-4-methylpentanamido}acetic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tyrosyl-L-leucylglycine'
     ),
     (
         "CCCC(=O)OCC(O)COC(=O)CCC",  # acyclic,medium
@@ -2270,7 +2270,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](NC(=O)[C@H](CCC(=O)O)NC(=O)[C@@H](N)CCC(N)=O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(4S)-5-{[(1S)-1-carboxy-2-methylpropyl]amino}-4-[(2S)-2,5-diamino-5-oxopentanamido]-5-oxopentanoic acid",  # L8 item 22 the Blue Book gives no PIN to the peptide name;:32920 amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutaminyl-L-glutamyl-L-valine' (known-defect name 'glutaminylglutamylvaline')
+        "(4S)-5-{[(1S)-1-carboxy-2-methylpropyl]amino}-4-[(2S)-2,5-diamino-5-oxopentanamido]-5-oxopentanoic acid",  # L8 item 22 (the Blue Book gives no PIN to the peptide name; amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutaminyl-L-glutamyl-L-valine' (known-defect name 'glutaminylglutamylvaline')
     ),
     (
         "Fc1ccc(Br)cc1",  # aromatic,small
@@ -2278,11 +2278,11 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](NC(=O)CN)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O",  # aromatic,polyfunctional,medium
-        "(2S)-2-[(2S)-2-(2-aminoacetamido)-3-methylbutanamido]-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'glycyl-L-valyl-L-tyrosine'
+        "(2S)-2-[(2S)-2-(2-aminoacetamido)-3-methylbutanamido]-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'glycyl-L-valyl-L-tyrosine'
     ),
     (
         "CC(C(=O)O)[C@H](O)CC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3C[C@H](O)[C@]12C",  # fused-ring,large,steroid
-        "(3R,6R)-6-[(3R,5R,8R,9S,10S,12S,13R,14S,17R)-3,12-dihydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl]-3-hydroxy-2-methylheptanoic acid",  # j7 RB-P101713:52548); was '(3R,5R,8R,9S,10S,12S,13R,14S,17R,20R,24R)-3,12,24,27-tetrahydroxycholestan-27-one'
+        "(3R,6R)-6-[(3R,5R,8R,9S,10S,12S,13R,14S,17R)-3,12-dihydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl]-3-hydroxy-2-methylheptanoic acid",  # j7 RB-P101713; was '(3R,5R,8R,9S,10S,12S,13R,14S,17R,20R,24R)-3,12,24,27-tetrahydroxycholestan-27-one'
     ),
     (
         "O=C(O)C=CC(=O)O",  # acyclic,small
@@ -2298,7 +2298,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC[C@H](C)[C@H](N)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)N[C@@H](Cc1ccccc1)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "(2S)-2-{(2S)-2-[(2S,3S)-2-amino-3-methylpentanamido]-3-(1H-imidazol-5-yl)propanamido}-3-phenylpropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-isoleucyl-L-histidyl-L-phenylalanine'
+        "(2S)-2-{(2S)-2-[(2S,3S)-2-amino-3-methylpentanamido]-3-(1H-imidazol-5-yl)propanamido}-3-phenylpropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-isoleucyl-L-histidyl-L-phenylalanine'
     ),
     (
         "C1=CCCCCCC1",  # small
@@ -2310,7 +2310,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NCCCC[C@H](N)C(=O)NCC(=O)NCC(=O)O",  # acyclic,polyfunctional,medium
-        "{2-[(2S)-2,6-diaminohexanamido]acetamido}acetic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-lysylglycylglycine'
+        "{2-[(2S)-2,6-diaminohexanamido]acetamido}acetic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-lysylglycylglycine'
     ),
     (
         "CCCCC/C=C\\C(O)C(O)/C=C/CCCCCCC(=O)O",  # acyclic,medium
@@ -2318,7 +2318,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CCC1CC2CCC(O2)C(C)C(=O)OC(C)CC2CCC(O2)C(C)C(=O)OC(C)CC2CCC(O2)C(C)C(=O)OC(C)CC2CCC(O2)C(C)C(=O)O1",  # heterocycle,fused-ring,large
-        "5-ethyl-2,11,14,20,23,29,32-heptamethyl-4,13,22,31,37,38,39,40-octaoxapentacyclo[32.2.1.1^7,10.1^16,19.1^25,28]tetracontane-3,12,21,30-tetrone",  # DK-VBNUM target (g):3307); current '32-ethyl-2,5,11,14,20,23,29-heptamethyl-...' is in CANARY_KNOWN_DEFECTS; was RB-NORULE; was '3-ethyl-6,11,14,19,22,27,30-heptamethyl-4,8,12,16,20,24,28,34-octaoxa-pentacyclo[29.2.1.2(7,9).2(15,17).2(23,25)]tetracontan-5,13,21,29-tetraone'
+        "5-ethyl-2,11,14,20,23,29,32-heptamethyl-4,13,22,31,37,38,39,40-octaoxapentacyclo[32.2.1.1^7,10.1^16,19.1^25,28]tetracontane-3,12,21,30-tetrone",  # DK-VBNUM target; current '32-ethyl-2,5,11,14,20,23,29-heptamethyl-...' is in CANARY_KNOWN_DEFECTS; was RB-NORULE; was '3-ethyl-6,11,14,19,22,27,30-heptamethyl-4,8,12,16,20,24,28,34-octaoxa-pentacyclo[29.2.1.2(7,9).2(15,17).2(23,25)]tetracontan-5,13,21,29-tetraone'
     ),
     (
         "CCCCC(C)CCCCCCCC(C)CCCCC(=O)O",  # acyclic,medium
@@ -2326,7 +2326,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NCC(=O)N[C@@H](CCC(=O)O)C(=O)NCC(=O)O",  # acyclic,polyfunctional,medium
-        "(4S)-4-(2-aminoacetamido)-5-[(carboxymethyl)amino]-5-oxopentanoic acid",  # L8 item 22 the Blue Book gives no PIN to the peptide name;:32920 amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'glycyl-L-glutamylglycine' (known-defect name 'N-(glycylglutamyl)glycine')
+        "(4S)-4-(2-aminoacetamido)-5-[(carboxymethyl)amino]-5-oxopentanoic acid",  # L8 item 22 (the Blue Book gives no PIN to the peptide name; amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'glycyl-L-glutamylglycine' (known-defect name 'N-(glycylglutamyl)glycine')
     ),
     (
         "CC(C)CCC(=O)O",  # acyclic,small
@@ -2346,7 +2346,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NC(=O)C[C@H](N)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)N[C@@H](CS)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "(2R)-2-{(2S)-2-[(2S)-2,4-diamino-4-oxobutanamido]-3-(1H-imidazol-5-yl)propanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-asparaginyl-L-histidyl-L-cysteine'
+        "(2R)-2-{(2S)-2-[(2S)-2,4-diamino-4-oxobutanamido]-3-(1H-imidazol-5-yl)propanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-asparaginyl-L-histidyl-L-cysteine'
     ),
     (
         "CC(/C=C/C(=O)O)=C\\C=C\\C=C(C)\\C=C\\C(=O)O",  # acyclic,medium
@@ -2369,7 +2369,7 @@ CANARY_COMPOUNDS = [
         "(2E)-undec-2-en-1-yl acetate",
     ),
     (
-        # /: the cyclic-imide ring carbonyls are the
+        # (/): the cyclic-imide ring carbonyls are the
         # -trione pseudoketone SUFFIX, not detachable trioxo- prefixes.
         "CC1C(=O)NC(=O)NC1=O",  # heterocycle,small
         "5-methyl-1,3-diazinane-2,4,6-trione",
@@ -2396,7 +2396,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](Cc1cnc[nH]1)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)NCC(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "{(2S)-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-3-(1H-imidazol-5-yl)propanamido}acetic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-histidyl-L-histidylglycine'
+        "{(2S)-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-3-(1H-imidazol-5-yl)propanamido}acetic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-histidyl-L-histidylglycine'
     ),
     (
         "O=C(O)[C@H](O)[C@H](O)[C@H](O)[C@@H](O)C(=O)O",  # acyclic,small
@@ -2408,7 +2408,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](Cc1c[nH]c2ccccc12)C(=O)NCC(=O)N[C@@H](CC(=O)O)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,medium
-        "(2S)-2-{2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]acetamido}butanedioic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tryptophylglycyl-L-aspartic acid'
+        "(2S)-2-{2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]acetamido}butanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tryptophylglycyl-L-aspartic acid'
     ),
     (
         "NCCCC[C@H](NC(=O)[C@@H](N)Cc1ccccc1)C(=O)O",  # aromatic,polyfunctional,medium
@@ -2428,11 +2428,11 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](N)C(=O)N[C@@H](C)C(=O)N[C@@H](C)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-methylbutanamido]propanamido}propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-valyl-L-alanyl-L-alanine'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-methylbutanamido]propanamido}propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-valyl-L-alanyl-L-alanine'
     ),
     (
         "CC[C@H](C)[C@H](N)C(=O)NCC(=O)N[C@@H](CCC(=O)O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{2-[(2S,3S)-2-amino-3-methylpentanamido]acetamido}pentanedioic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-isoleucylglycyl-L-glutamic acid'
+        "(2S)-2-{2-[(2S,3S)-2-amino-3-methylpentanamido]acetamido}pentanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-isoleucylglycyl-L-glutamic acid'
     ),
     (
         "N[C@@H](Cc1cnc[nH]1)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O",  # aromatic,heterocycle,polyfunctional,large
@@ -2460,11 +2460,11 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O",  # aromatic,polyfunctional,large
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-(4-hydroxyphenyl)propanamido]-3-(4-hydroxyphenyl)propanamido}-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tyrosyl-L-tyrosyl-L-tyrosine'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-(4-hydroxyphenyl)propanamido]-3-(4-hydroxyphenyl)propanamido}-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tyrosyl-L-tyrosyl-L-tyrosine'
     ),
     (
         "C[C@@H](O)[C@H](NC(=O)[C@H](CCCCN)NC(=O)[C@@H](N)CCC(=O)O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(4S)-4-amino-5-{[(2S)-6-amino-1-{[(1S,2R)-1-carboxy-2-hydroxypropyl]amino}-1-oxohexan-2-yl]amino}-5-oxopentanoic acid",  # L8 item 22 the Blue Book gives no PIN to the peptide name;:32920 amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutamyl-L-lysyl-L-threonine' (known-defect name 'glutamyllysylthreonine')
+        "(4S)-4-amino-5-{[(2S)-6-amino-1-{[(1S,2R)-1-carboxy-2-hydroxypropyl]amino}-1-oxohexan-2-yl]amino}-5-oxopentanoic acid",  # L8 item 22 (the Blue Book gives no PIN to the peptide name; amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutamyl-L-lysyl-L-threonine' (known-defect name 'glutamyllysylthreonine')
     ),
     (
         "OCC(O)C(O)C(O)C(O)C(O)C(O)CO",  # acyclic,medium
@@ -2476,14 +2476,14 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C#N",  # acyclic,small
-        # a phase: PIN is 'formonitrile', the Blue Book
-        # "HCN formonitrile(PIN)... hydrogen cyanide"), not the retained
+        # a phase: PIN is 'formonitrile' (the Blue Book
+        # "HCN formonitrile(PIN) ... hydrogen cyanide"), not the retained
         # functional-class 'hydrogen cyanide'.
         "formonitrile",
     ),
     (
         "NC(=O)C[C@H](N)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@@H](CS)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,large
-        "(2S)-2-[(2R)-2-{(2S)-2-[(2S)-2,4-diamino-4-oxobutanamido]-3-(1H-indol-3-yl)propanamido}-3-sulfanylpropanamido]-3-(1H-imidazol-5-yl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-asparaginyl-L-tryptophyl-L-cysteinyl-L-histidine'
+        "(2S)-2-[(2R)-2-{(2S)-2-[(2S)-2,4-diamino-4-oxobutanamido]-3-(1H-indol-3-yl)propanamido}-3-sulfanylpropanamido]-3-(1H-imidazol-5-yl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-asparaginyl-L-tryptophyl-L-cysteinyl-L-histidine'
     ),
     (
         "C=CC(C)(O)CC/C=C(\\C)CCC(O)C(C)(O)CCCC(C)(O)CCCC(C)(O)CCCC(C)(O)CCCC(C)(O)CCCC(C)(O)CCCC(C)(O)CCCC(C)(O)CCCC(C)(O)CCCC(C)(O)CCCC(C)(O)CCC=C(C)C",  # acyclic,large
@@ -2512,7 +2512,7 @@ CANARY_COMPOUNDS = [
     (
         "O=[N+]([O-])c1sccc1-c1ncccn1",  # aromatic,heterocycle,small
         #.1 S2 +.2: pyrimidine is the senior parent
-        # (b)) and the demoted thiophene keeps its nitro. This IS
+        # and the demoted thiophene keeps its nitro. This IS
         # the OPSIN-verified PIN (RT True before and after); also a target
         # row in benchmarks/the gold set/among_rings_gold.json.
         "2-(2-nitrothiophen-3-yl)pyrimidine",
@@ -2523,11 +2523,11 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NCC(=O)N[C@@H](Cc1cnc[nH]1)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "(2S)-2-[(2S)-2-(2-aminoacetamido)-3-(1H-imidazol-5-yl)propanamido]-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'glycyl-L-histidyl-L-tyrosine'
+        "(2S)-2-[(2S)-2-(2-aminoacetamido)-3-(1H-imidazol-5-yl)propanamido]-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'glycyl-L-histidyl-L-tyrosine'
     ),
     (
         "CCOCCCO",  # acyclic,small
-        "3-ethoxypropan-1-ol",  # RB-P5141:23348); was '4-oxahexan-1-ol'
+        "3-ethoxypropan-1-ol",  # RB-P5141; was '4-oxahexan-1-ol'
     ),
     (
         "NCCCC(=O)C(=O)O",  # acyclic,polyfunctional,small
@@ -2535,7 +2535,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)C[C@H](NC(=O)[C@H](CO)NC(=O)[C@@H](N)Cc1ccccc1)C(=O)O",  # aromatic,polyfunctional,medium
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-phenylpropanamido]-3-hydroxypropanamido}-4-methylpentanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-phenylalanyl-L-seryl-L-leucine'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-phenylpropanamido]-3-hydroxypropanamido}-4-methylpentanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-phenylalanyl-L-seryl-L-leucine'
     ),
     (
         "O=CC/C=C\\CCCCCCCC(=O)O",  # acyclic,polyfunctional,small
@@ -2548,7 +2548,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)C[C@H](N)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](CC(N)=O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-4-amino-2-{(2S)-5-amino-2-[(2S)-2-amino-4-methylpentanamido]-5-oxopentanamido}-4-oxobutanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-leucyl-L-glutaminyl-L-asparagine' (known-defect name 'leucylglutaminylasparagine')
+        "(2S)-4-amino-2-{(2S)-5-amino-2-[(2S)-2-amino-4-methylpentanamido]-5-oxopentanamido}-4-oxobutanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-leucyl-L-glutaminyl-L-asparagine' (known-defect name 'leucylglutaminylasparagine')
     ),
     (
         "CC(=O)OCCc1ccccc1",  # aromatic,small
@@ -2568,7 +2568,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)C[C@H](NC(=O)[C@H](CCC(=O)O)NC(=O)[C@@H](N)CC(N)=O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(4S)-5-{[(1S)-1-carboxy-3-methylbutyl]amino}-4-[(2S)-2,4-diamino-4-oxobutanamido]-5-oxopentanoic acid",  # L8 item 22 the Blue Book gives no PIN to the peptide name;:32920 amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-asparaginyl-L-glutamyl-L-leucine' (known-defect name 'asparaginylglutamylleucine')
+        "(4S)-5-{[(1S)-1-carboxy-3-methylbutyl]amino}-4-[(2S)-2,4-diamino-4-oxobutanamido]-5-oxopentanoic acid",  # L8 item 22 (the Blue Book gives no PIN to the peptide name; amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-asparaginyl-L-glutamyl-L-leucine' (known-defect name 'asparaginylglutamylleucine')
     ),
     (
         "CC(C)CC1C(=O)N2CC(C)CC2C(=O)NC(C(C)C)C(=O)OC(C(C)C)C(=O)N2NCCCC2C(=O)N2NCC(O)CC2C(=O)N1C",  # heterocycle,fused-ring,polyfunctional,large
@@ -2580,7 +2580,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CCC12C=C/C(C)=C\\C(C)(O)CCC(OC)C(C)C(O)C(C)C(O)C3OC(=CC3=O)CC(=O)OC(C1)C(C)C(=O)O2",  # heterocycle,fused-ring,polyfunctional,large
-        "(17Z)-21-ethyl-9,11,16-trihydroxy-13-methoxy-10,12,16,18,24-pentamethyl-2,22,26-trioxatricyclo[19.3.1.1^5,8]hexacosa-5,17,19-triene-3,7,23-trione",  # DK-VBNUM target:9685, superscripts {5,8} < {14,17}); current '(4Z)-1-ethyl-...-tricyclo[19.3.1.1^14,17]...' is in CANARY_KNOWN_DEFECTS; was RB-NORULE; was '(4Z)-1-ethyl-6,11,13-trihydroxy-9-methoxy-4,6,10,12,22-pentamethyl-20,24,26-trioxa-tricyclo[19.3.1.1(14,17)]hexacosa-2,4,16-trien-15,19,23-trione'
+        "(17Z)-21-ethyl-9,11,16-trihydroxy-13-methoxy-10,12,16,18,24-pentamethyl-2,22,26-trioxatricyclo[19.3.1.1^5,8]hexacosa-5,17,19-triene-3,7,23-trione",  # DK-VBNUM target (superscripts {5,8} < {14,17}); current '(4Z)-1-ethyl-...-tricyclo[19.3.1.1^14,17]...' is in CANARY_KNOWN_DEFECTS; was RB-NORULE; was '(4Z)-1-ethyl-6,11,13-trihydroxy-9-methoxy-4,6,10,12,22-pentamethyl-20,24,26-trioxa-tricyclo[19.3.1.1(14,17)]hexacosa-2,4,16-trien-15,19,23-trione'
     ),
     (
         "COC1OC2(OC)CC3CCC(O)C(C)C3(C)C(OC)C2=C1C",  # heterocycle,fused-ring,medium
@@ -2596,7 +2596,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](CC(=O)O)C(=O)N[C@@H](CS)C(=O)O",  # acyclic,polyfunctional,small
-        "(3S)-3-amino-4-{[(1R)-1-carboxy-2-sulfanylethyl]amino}-4-oxobutanoic acid",  # L8 item 22 the Blue Book gives no PIN to the peptide name;:32920 amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-aspartyl-L-cysteine' (known-defect name 'aspartylcysteine')
+        "(3S)-3-amino-4-{[(1R)-1-carboxy-2-sulfanylethyl]amino}-4-oxobutanoic acid",  # L8 item 22 (the Blue Book gives no PIN to the peptide name; amino + oxo on a terminal chain atom; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-aspartyl-L-cysteine' (known-defect name 'aspartylcysteine')
     ),
     (
         "CC1=C(O)C(=O)[C@H](O)[C@H](O)C1",  # small
@@ -2604,11 +2604,11 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@H](CCC[C@H](C)C(=O)O)[C@H]1CC[C@H]2[C@@H]3CC[C@H]4CC(=O)CC[C@]4(C)[C@H]3CC[C@]12C",  # fused-ring,polyfunctional,medium,steroid
-        "(2S,6R)-6-[(5S,8R,9S,10S,13R,14S,17R)-10,13-dimethyl-3-oxohexadecahydro-1H-cyclopenta[a]phenanthren-17-yl]-2-methylheptanoic acid",  # j7 RB-P101713:52548); was '(5S,8R,9S,10S,13R,14S,17R,20R,25S)-27-hydroxycholestan-3,27-dione'
+        "(2S,6R)-6-[(5S,8R,9S,10S,13R,14S,17R)-10,13-dimethyl-3-oxohexadecahydro-1H-cyclopenta[a]phenanthren-17-yl]-2-methylheptanoic acid",  # j7 RB-P101713; was '(5S,8R,9S,10S,13R,14S,17R,20R,25S)-27-hydroxycholestan-3,27-dione'
     ),
     (
         "Cc1cnc(N)c(C)n1",  # aromatic,heterocycle,small
-        # a phase : ring -NH2 is the principal group -> -amine SUFFIX
+        # a phase: ring -NH2 is the principal group -> -amine SUFFIX
         #, not an amino prefix. OPSIN-RT verified.
         "3,5-dimethylpyrazin-2-amine",  # RB-P14 (BB rule); was '2,6-dimethylpyrazin-3-amine'
     ),
@@ -2642,7 +2642,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC[C@H](C)[C@H](N)C(=O)N[C@H](C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O)[C@@H](C)CC",  # aromatic,heterocycle,polyfunctional,medium
-        "(2S)-2-{(2S,3S)-2-[(2S,3S)-2-amino-3-methylpentanamido]-3-methylpentanamido}-3-(1H-imidazol-5-yl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-isoleucyl-L-isoleucyl-L-histidine'
+        "(2S)-2-{(2S,3S)-2-[(2S,3S)-2-amino-3-methylpentanamido]-3-methylpentanamido}-3-(1H-imidazol-5-yl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-isoleucyl-L-isoleucyl-L-histidine'
     ),
     (
         "CCCCCCC/C=C/CCCCCCCCC(=O)[O-]",  # acyclic,charged,medium
@@ -2702,7 +2702,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](NC(=O)[C@@H](NC(=O)[C@@H](N)CCCCN)C(C)C)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S)-2-[(2S)-2,6-diaminohexanamido]-3-methylbutanamido}-3-methylbutanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-lysyl-L-valyl-L-valine'
+        "(2S)-2-{(2S)-2-[(2S)-2,6-diaminohexanamido]-3-methylbutanamido}-3-methylbutanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-lysyl-L-valyl-L-valine'
     ),
     (
         "CCCCCCCCCC(=O)OC",  # acyclic,small
@@ -2726,7 +2726,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@H](NC(=O)[C@H](Cc1c[nH]c2ccccc12)NC(=O)[C@@H](N)Cc1ccccc1)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,large
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-phenylpropanamido]-3-(1H-indol-3-yl)propanamido}propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-phenylalanyl-L-tryptophyl-L-alanine'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-phenylpropanamido]-3-(1H-indol-3-yl)propanamido}propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-phenylalanyl-L-tryptophyl-L-alanine'
     ),
     (
         "CC(=O)[C@H]([NH3+])C(=O)[O-]",  # acyclic,small
@@ -2762,7 +2762,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@H](NC(=O)CN)C(=O)N[C@@H](CO)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-[(2S)-2-(2-aminoacetamido)propanamido]-3-hydroxypropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'glycyl-L-alanyl-L-serine'
+        "(2S)-2-[(2S)-2-(2-aminoacetamido)propanamido]-3-hydroxypropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'glycyl-L-alanyl-L-serine'
     ),
     (
         "O=C(/C=C/C=C/c1ccc(O)cc1)N1CCCCC1",  # aromatic,heterocycle,medium
@@ -2774,7 +2774,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@@H](O)[C@H](NC(=O)[C@@H](NC(=O)[C@@H](N)CCCNC(=N)N)[C@@H](C)O)C(=O)N[C@@H](CC(=O)O)C(=O)O",  # acyclic,polyfunctional,large
-        "(2S)-2-[(2S,3R)-2-{(2S,3R)-2-[(2S)-2-amino-5-(carbamimidoylamino)pentanamido]-3-hydroxybutanamido}-3-hydroxybutanamido]butanedioic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-arginyl-L-threonyl-L-threonyl-L-aspartic acid' (known-defect name 'arginylthreonylthreonylaspartic acid')
+        "(2S)-2-[(2S,3R)-2-{(2S,3R)-2-[(2S)-2-amino-5-(carbamimidoylamino)pentanamido]-3-hydroxybutanamido}-3-hydroxybutanamido]butanedioic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-arginyl-L-threonyl-L-threonyl-L-aspartic acid' (known-defect name 'arginylthreonylthreonylaspartic acid')
     ),
     (
         "CCCCC/C=C\\C/C=C\\C/C=C\\C/C=C\\CCCCCC(=O)OC[C@H](O)COC(=O)CCC/C=C\\C/C=C\\C/C=C\\CCCCCCCC",  # acyclic,large
@@ -2814,7 +2814,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@@H](O)[C@H](NC(=O)CN)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "(2S)-2-[(2S,3R)-2-(2-aminoacetamido)-3-hydroxybutanamido]-3-(1H-imidazol-5-yl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'glycyl-L-threonyl-L-histidine'
+        "(2S)-2-[(2S,3R)-2-(2-aminoacetamido)-3-hydroxybutanamido]-3-(1H-imidazol-5-yl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'glycyl-L-threonyl-L-histidine'
     ),
     (
         "C/C=C/C(=O)c1c(OC)cc(O)c(CC)c1O",  # aromatic,medium
@@ -2830,7 +2830,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC1=C[C@@H]2C(C)(C)[C@H]3CC[C@H](C)[C@@]23CC1",  # fused-ring,small
-        "(1R,2S,5R,7R)-2,6,6,9-tetramethyltricyclo[5.4.0.0^1,5]undec-8-ene",  # quick-wins F-Q1: DK-VBNUM 661 fixed, superscripts {1,5} < {3,7}:9685); was '(1R,3R,6S,7R)-2,2,6,10-tetramethyl-tricyclo[5.4.0.0(3,7)]undec-10-ene'
+        "(1R,2S,5R,7R)-2,6,6,9-tetramethyltricyclo[5.4.0.0^1,5]undec-8-ene",  # quick-wins F-Q1: DK-VBNUM 661 fixed, superscripts {1,5} < {3,7}; was '(1R,3R,6S,7R)-2,2,6,10-tetramethyl-tricyclo[5.4.0.0(3,7)]undec-10-ene'
     ),
     (
         "CC/C=C\\CC",  # acyclic,small
@@ -2838,11 +2838,11 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC[C@H](C)[C@H](NC(=O)[C@@H](N)Cc1c[nH]c2ccccc12)C(=O)NCC(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,medium
-        "{(2S,3S)-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]-3-methylpentanamido}acetic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tryptophyl-L-isoleucylglycine'
+        "{(2S,3S)-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]-3-methylpentanamido}acetic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tryptophyl-L-isoleucylglycine'
     ),
     (
         "CC(C)C[C@H](NC(=O)[C@H](C)N)C(=O)N[C@H](C(=O)N[C@@H](CCC(N)=O)C(=O)O)[C@@H](C)O",  # acyclic,polyfunctional,medium
-        "(2S)-5-amino-2-[(2S,3R)-2-{(2S)-2-[(2S)-2-aminopropanamido]-4-methylpentanamido}-3-hydroxybutanamido]-5-oxopentanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-alanyl-L-leucyl-L-threonyl-L-glutamine' (known-defect name 'alanylleucylthreonylglutamine')
+        "(2S)-5-amino-2-[(2S,3R)-2-{(2S)-2-[(2S)-2-aminopropanamido]-4-methylpentanamido}-3-hydroxybutanamido]-5-oxopentanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-alanyl-L-leucyl-L-threonyl-L-glutamine' (known-defect name 'alanylleucylthreonylglutamine')
     ),
     (
         "CCc1cnc(C)cn1",  # aromatic,heterocycle,small
@@ -2850,19 +2850,19 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC[C@H](C)[C@H](NC(=O)[C@@H](N)CS)C(=O)N[C@@H](CC(=O)O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S,3S)-2-[(2R)-2-amino-3-sulfanylpropanamido]-3-methylpentanamido}butanedioic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-cysteinyl-L-isoleucyl-L-aspartic acid' (known-defect name 'cysteinylisoleucylaspartic acid')
+        "(2S)-2-{(2S,3S)-2-[(2R)-2-amino-3-sulfanylpropanamido]-3-methylpentanamido}butanedioic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-cysteinyl-L-isoleucyl-L-aspartic acid' (known-defect name 'cysteinylisoleucylaspartic acid')
     ),
     (
         "CC[C@H](C)[C@H](NC(=O)CN)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O",  # aromatic,polyfunctional,medium
-        "(2S)-2-[(2S,3S)-2-(2-aminoacetamido)-3-methylpentanamido]-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'glycyl-L-isoleucyl-L-tyrosine'
+        "(2S)-2-[(2S,3S)-2-(2-aminoacetamido)-3-methylpentanamido]-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'glycyl-L-isoleucyl-L-tyrosine'
     ),
     (
         "N[C@@H](Cc1cnc[nH]1)C(=O)N[C@@H](Cc1ccccc1)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O",  # aromatic,heterocycle,polyfunctional,large
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-3-phenylpropanamido}-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-histidyl-L-phenylalanyl-L-tyrosine'
+        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-3-phenylpropanamido}-3-(4-hydroxyphenyl)propanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-histidyl-L-phenylalanyl-L-tyrosine'
     ),
     (
         "NCCCC[C@H](NC(=O)[C@H](CC(N)=O)NC(=O)[C@@H](N)CC(=O)O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-6-amino-2-{(2S)-4-amino-2-[(2S)-2-amino-3-carboxypropanamido]-4-oxobutanamido}hexanoic acid",  # PB-S S3 method (1):32995 "Method (1) generates preferred IUPAC names":32998;:54470 carboxy form; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-aspartyl-L-asparaginyl-L-lysine' (known-defect name 'aspartylasparaginyllysine')
+        "(2S)-6-amino-2-{(2S)-4-amino-2-[(2S)-2-amino-3-carboxypropanamido]-4-oxobutanamido}hexanoic acid",  # PB-S S3 (method (1) "Method (1) generates preferred IUPAC names"; carboxy form; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-aspartyl-L-asparaginyl-L-lysine' (known-defect name 'aspartylasparaginyllysine')
     ),
     (
         "C[C@@H](O)[C@H](O)[C@H](O)[C@@H](N)C=O",  # acyclic,polyfunctional,small
@@ -2904,7 +2904,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC[C@H](C)[C@H](NC(=O)[C@H](CCC(N)=O)NC(=O)[C@@H](N)Cc1c[nH]c2ccccc12)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,large
-        "(2S,3S)-2-{(2S)-5-amino-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]-5-oxopentanamido}-3-methylpentanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-tryptophyl-L-glutaminyl-L-isoleucine'
+        "(2S,3S)-2-{(2S)-5-amino-2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]-5-oxopentanamido}-3-methylpentanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tryptophyl-L-glutaminyl-L-isoleucine'
     ),
     (
         "CCCCCCC/C=C\\CCCCCCCC(=O)O",  # acyclic,medium
@@ -2912,7 +2912,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](NC(=O)[C@@H](N)[C@@H](C)O)C(=O)N[C@@H](CCCCN)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-6-amino-2-{(2S)-2-[(2S,3R)-2-amino-3-hydroxybutanamido]-3-methylbutanamido}hexanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-threonyl-L-valyl-L-lysine'
+        "(2S)-6-amino-2-{(2S)-2-[(2S,3R)-2-amino-3-hydroxybutanamido]-3-methylbutanamido}hexanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-threonyl-L-valyl-L-lysine'
     ),
     (
         "CC1=CCCC1(C)C",  # small
@@ -2930,7 +2930,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](NC(=O)[C@H](CCC(N)=O)NC(=O)[C@@H](N)[C@@H](C)O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S)-5-amino-2-[(2S,3R)-2-amino-3-hydroxybutanamido]-5-oxopentanamido}-3-methylbutanoic acid",  # PB-S S1 method (1):32995, "Method (1) generates preferred IUPAC names":32998; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-threonyl-L-glutaminyl-L-valine' (known-defect name 'threonylglutaminylvaline')
+        "(2S)-2-{(2S)-5-amino-2-[(2S,3R)-2-amino-3-hydroxybutanamido]-5-oxopentanamido}-3-methylbutanoic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-threonyl-L-glutaminyl-L-valine' (known-defect name 'threonylglutaminylvaline')
     ),
     (
         "N[C@@H](CC(=O)O)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O",  # aromatic,heterocycle,polyfunctional,large
@@ -2938,7 +2938,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC[C@H](C)[C@H](NC(=O)[C@@H](N)Cc1ccccc1)C(=O)N[C@@H](CC(C)C)C(=O)O",  # aromatic,polyfunctional,medium
-        "(2S)-2-{(2S,3S)-2-[(2S)-2-amino-3-phenylpropanamido]-3-methylpentanamido}-4-methylpentanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-phenylalanyl-L-isoleucyl-L-leucine'
+        "(2S)-2-{(2S,3S)-2-[(2S)-2-amino-3-phenylpropanamido]-3-methylpentanamido}-4-methylpentanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-phenylalanyl-L-isoleucyl-L-leucine'
     ),
     (
         "CC1(C)C(=O)CC(O)C23C(=O)OC4OCC(=CCC12)C43",  # heterocycle,fused-ring,polyfunctional,medium
@@ -2950,7 +2950,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NC(=O)CC[C@H](NC(=O)[C@@H](N)Cc1cnc[nH]1)C(=O)N[C@@H](CS)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "(2R)-2-{(2S)-5-amino-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-5-oxopentanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST method (1):32995; controller ruling, peptides are not PINs); was 'L-histidyl-L-glutaminyl-L-cysteine'
+        "(2R)-2-{(2S)-5-amino-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-5-oxopentanamido}-3-sulfanylpropanoic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-histidyl-L-glutaminyl-L-cysteine'
     ),
     (
         "CC(=O)OCC(=O)[C@@]1(O)[C@@H](C)C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@]4(C)[C@@]3(F)[C@@H](O)C[C@@]21C",  # fused-ring,polyfunctional,large,steroid
@@ -2982,12 +2982,12 @@ CANARY_COMPOUNDS = [
     ),
     (
         "O=c1cc(-c2ccccc2)c2cc(O)c(O)cc2o1",  # aromatic,heterocycle,fused-ring,medium
-        #: coumarin -> PIN 2H-1-benzopyran-2-one (d)); OPSIN-RT verified
+        #: coumarin -> PIN 2H-1-benzopyran-2-one; OPSIN-RT verified
         "6,7-dihydroxy-4-phenyl-2H-1-benzopyran-2-one",
     ),
     (
         "CC(CCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC[C@@H]4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C)C(=O)O",  # fused-ring,medium,steroid
-        "(6R)-6-[(3S,5R,8R,9S,10S,13R,14S,17R)-3-hydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl]-2-methylheptanoic acid",  # j7 RB-P101713:52548); was '(3S,5R,8R,9S,10S,13R,14S,17R,20R)-3,27-dihydroxycholestan-27-one'
+        "(6R)-6-[(3S,5R,8R,9S,10S,13R,14S,17R)-3-hydroxy-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-17-yl]-2-methylheptanoic acid",  # j7 RB-P101713; was '(3S,5R,8R,9S,10S,13R,14S,17R,20R)-3,27-dihydroxycholestan-27-one'
     ),
     (
         "C[C@H](NC(=O)[C@@H](N)CCC(=O)O)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,medium

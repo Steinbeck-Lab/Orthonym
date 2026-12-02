@@ -1,7 +1,7 @@
 """
 CI Benchmark Test Suite -- 100 compounds from ChEBI 500-sample (seed=123).
 
-Deterministic regression test: verifies that name_compound produces
+Deterministic regression test: verifies that name_compound() produces
 the exact same IUPAC name for 100 representative ChEBI compounds.
 Any change in output indicates a naming regression.
 
@@ -53,25 +53,25 @@ from tests.support.rt_assert import (
 # (the gate on) and every name it asserts is read back by a FRESH OPSIN call to the
 # input's full InChIKey (tests/support/rt_assert.py), never by the engine's own gate:
 #
-# _ships(name) the default tier ships exactly ``name``; best-effort
-# names the molecule, round-trip exact (never worse). A
+#   _ships(name)                 the default tier ships exactly ``name``; best-effort
+#                                names the molecule, round-trip exact (never worse). A
 # Chapter name (furostan, an oligosaccharide, the AMP
-# hydrate) is shipped by the earlier decision recorded in
+#                                hydrate) is shipped by the earlier decision recorded in
 # test_regression_v5.py: (the Blue Book)
-# identifies no PIN there, so none is claimed here.
-# _declined_at_default(name) the default tier declines (NO_VERIFIED_PIN); the strict
-# path builds exactly ``name`` and the best-effort tier
-# gives it; both read back exactly. ``name`` is pinned as
-# the strict path's output, not claimed to be the PIN.
-# _declined(code) the default tier declines (``code`` when given) and the
-# best-effort tier names the molecule, round-trip exact.
-# _out_of_scope(sentinel, c) no tier names it: the default tier returns ``sentinel``
-# with limit code ``c``; a wider tier must never be wrong.
-# _tier_contract best-effort names the molecule, round-trip exact; the
-# default tier declines or ships a name that round-trips
-# too (assert_tier_contract).
-# _constitution_only(name) the default tier ships ``name`` on the constitution-only
-# comparison (OPSIN cannot assign its CIP labels).
+#                                identifies no PIN there, so none is claimed here.
+#   _declined_at_default(name)   the default tier declines (NO_VERIFIED_PIN); the strict
+#                                path builds exactly ``name`` and the best-effort tier
+#                                gives it; both read back exactly. ``name`` is pinned as
+#                                the strict path's output, not claimed to be the PIN.
+#   _declined(code)              the default tier declines (``code`` when given) and the
+#                                best-effort tier names the molecule, round-trip exact.
+#   _out_of_scope(sentinel, c)   no tier names it: the default tier returns ``sentinel``
+#                                with limit code ``c``; a wider tier must never be wrong.
+#   _tier_contract()             best-effort names the molecule, round-trip exact; the
+#                                default tier declines or ships a name that round-trips
+#                                too (assert_tier_contract).
+#   _constitution_only(name)     the default tier ships ``name`` on the constitution-only
+#                                comparison (OPSIN cannot assign its CIP labels).
 _GATE = pytest.mark.opsin_gate
 
 
@@ -144,7 +144,7 @@ class _TierRow:
     def _check_constitution_only(self, smiles):
         name = name_compound(smiles, emit_tier="pin")
         assert name == self.name, self._regression(smiles, name)
-        # OPSIN 2.9.0 reports "Failed to assign CIP stereochemistry... limitation in
+        # OPSIN 2.9.0 reports "Failed to assign CIP stereochemistry ... limitation in
         # OPSIN" for this name, so the full-key read-back is not available. Check the two
         # halves independently: (1) the name without its stereodescriptors reads back, by
         # a fresh OPSIN call, to the input's constitution (first InChIKey block);
@@ -222,7 +222,7 @@ CI_BENCHMARK = [
     ),
     # a phase Plan 02 Task 03: estra ring system locant correction
     # 1,2,4-trien → 1,3,5-trien (canonical estra-1,3,5-triene numbering for
-    # the aromatic A-ring per IUPAC. Per Plan 01 SUMMARY this is
+    # the aromatic A-ring per IUPAC). Per Plan 01 SUMMARY this is
     # "unrelated to a phase" (incidental locant correction, not a cascade
     # decision). Acceptable churn.
     # L5 (TRIAGE default-tier-pin-or-decline): the old text 'estra-1,3,5-trien-3,17-diol' is
@@ -241,13 +241,13 @@ CI_BENCHMARK = [
         "C[C@H](CCC(=O)O)[C@H]1C[C@H](O)[C@@]2(C)C3=CCC4C(C)(C)C(=O)"
         "CC[C@]4(C)C3=CC[C@]12C",
         # j7 (TRIAGE g2 G2-C6): the terminal -COOH is the '-24-oic acid' suffix, the
-        # senior class, the Blue Book); the 3-one becomes '3-oxo'; the
-        # C-9=C-11 bond takes the compound locant '9(11)' (1),:16634).
+        # senior class (the Blue Book); the 3-one becomes '3-oxo'; the
+        # C-9=C-11 bond takes the compound locant '9(11)'.
         # The old '...chola-7,9-dien-3,24-dione' read C-9=C-10 (OPSIN: no parse).
-        # A name:50943: no PIN in Chapter, labelled best_effort;
+        # A name (no PIN in Chapter), labelled best_effort;
         # OPSIN full-InChIKey exact.
         # NPL 2026-11-01: INTRODUCTION (the Blue Book) "PINs are not identified for the compounds in this
-        # Chapter", so the PIN tier ships the systematic name of Chapters to (:50943); OPSIN 2.9.0
+        # Chapter", so the PIN tier ships the systematic name of Chapters to; OPSIN 2.9.0
         # full-InChIKey exact.
         "(4R)-4-[(10S,13R,14R,15S,17R)-15-hydroxy-4,4,10,13,14-pentamethyl-3-oxo-2,3,4,5,6,10,12,13,14,15,16,17-"
         "dodecahydro-1H-cyclopenta[a]phenanthren-17-yl]pentanoic acid",
@@ -255,17 +255,17 @@ CI_BENCHMARK = [
     pytest.param(
         "CCCCCCCCCCCCCCCCCCCCCC(=O)OC[C@@H](O)COC(=O)CCCCCCCCC",
         # 2026-11-02: "Esters of polyols" (the Blue Book) "When anions are different, two
-        # methods are used"; "Method (1) generates preferred IUPAC names" (:31836), 'propane-1,2,3-triyl
-        # 1,2-diacetate 3-propanoate (PIN)' (:31833). OPSIN reads the PIN through its acyloxy twin.
+        # methods are used"; "Method (1) generates preferred IUPAC names", 'propane-1,2,3-triyl
+        # 1,2-diacetate 3-propanoate (PIN)'. OPSIN reads the PIN through its acyloxy twin.
         _ships("(2S)-2-hydroxypropane-1,3-diyl 1-decanoate 3-docosanoate"),
         marks=_GATE,
     ),
     # L4: a free acid owns the suffix, so the ester is the prefix of a partial ester of a
     # polybasic acid: "Partial esters of polybasic acids and their salts"
-    # (the Blue Book) "Method (1) generates preferred IUPAC names." (:31940), method (1)
-    # being "substitutively on the basis of the anion... the ester group(s) being cited as
-    # prefixes"; '2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)' (:31950). The alkoxy part
-    # of a branched alkyl is a compound prefix,:27665) cited in its own marks.
+    # (the Blue Book) "Method (1) generates preferred IUPAC names.", method (1)
+    # being "substitutively on the basis of the anion ... the ester group(s) being cited as
+    # prefixes"; '2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)'. The alkoxy part
+    # of a branched alkyl is a compound prefix cited in its own marks.
     # The old 'decyloxycarbonyl' read the carbon COUNT and named the isomer n-decyl.
     # OPSIN 2.9.0 full-InChIKey exact; pin_verified with the gate on.
     pytest.param(
@@ -292,8 +292,8 @@ CI_BENCHMARK = [
     pytest.param(
         "CC(C)CCC1O[C@H]2C[C@H]3[C@@H]4CCC5CCCC[C@]5(C)[C@H]4CC[C@]3"
         "(C)[C@H]2[C@@H]1C",
-        # NPL 2026-11-01: 'furostan' is a parent INTRODUCTION, the Blue Book); DT4-A builds its
-        # systematic fusion name with a second-order component,:12718), OPSIN-exact
+        # NPL 2026-11-01: 'furostan' is a parent (INTRODUCTION, the Blue Book); DT4-A builds its
+        # systematic fusion name with a second-order component, OPSIN-exact
         _ships("(4aS,4bS,6aS,6bR,7S,9aS,10aS,10bR)-4a,6a,7-trimethyl-8-(3-methylbutyl)octadecahydro-1H-"
                "naphtho[2',1':4,5]indeno[2,1-b]furan"),
         marks=_GATE,
@@ -302,14 +302,14 @@ CI_BENCHMARK = [
         "CC(C)[C@H](N)C(=O)N[C@@H](CCCN=C(N)N)C(=O)N[C@@H](CCCCN)"
         "C(=O)O",
         _ships(
-            "(2S)-6-amino-2-{(2S)-2-[(2S)-2-amino-3-methylbutanamido]-5-(carbamimidoylamino)pentanamido}hexanoic acid"),  # PB-S S1: was _declined_at_default("valylarginyllysine"); method (1),:32995; OPSIN 2.9.0 full InChIKey exact
+            "(2S)-6-amino-2-{(2S)-2-[(2S)-2-amino-3-methylbutanamido]-5-(carbamimidoylamino)pentanamido}hexanoic acid"),  # PB-S S1: was _declined_at_default("valylarginyllysine"); method (1); OPSIN 2.9.0 full InChIKey exact
         marks=_GATE,
     ),
     pytest.param(
         "NC(=O)[C@H](CCC/N=C(/N)CF)NC(=O)c1ccccc1",
         # The name leaves out the E/Z of the amidine C=N, which the InChIKey cannot see, so it is no PIN since
         # d900357be (stereo_unexpressed). "Stereodescriptors used in substitutive nomenclature"
-        # (the Blue Book,:44624): "In preferred IUPAC names, stereodescriptors, preceded by a locant,
+        # (the Blue Book): "In preferred IUPAC names, stereodescriptors, preceded by a locant,
         # must be cited to specify each stereogenic unit". The strict path and best-effort built the same name.
         # change-asserted-value (lane l17 suite fix, item 7 f60ed2e5d9, 113d76c6ce): the molecule holds two amides, the
         # benzamide on a ring and the pentanamide on a chain. Primary source: "Systems composed of rings and
@@ -337,7 +337,7 @@ CI_BENCHMARK = [
     pytest.param(
         "CC(C)[C@H](NC(=O)[C@@H](N)CC(=O)O)C(=O)N[C@@H](Cc1ccccc1)"
         "C(=O)O",
-        _ships("(3S)-3-amino-4-{[(2S)-1-{[(1S)-1-carboxy-2-phenylethyl]amino}-3-methyl-1-oxobutan-2-yl]amino}-4-oxobutanoic acid"),  # program 18: the substitutive PIN:2052)
+        _ships("(3S)-3-amino-4-{[(2S)-1-{[(1S)-1-carboxy-2-phenylethyl]amino}-3-methyl-1-oxobutan-2-yl]amino}-4-oxobutanoic acid"),  # program 18: the substitutive PIN
         marks=_GATE,
     ),
     # L5 (TRIAGE default-tier-pin-or-decline): the old text is a different molecule (OPSIN
@@ -382,7 +382,7 @@ CI_BENCHMARK = [
     pytest.param(
         "N[C@@H](CC(=O)O)C(=O)NCC(=O)N[C@@H](Cc1c[nH]c2ccccc12)"
         "C(=O)O",
-        _ships("(3S)-3-amino-4-[(2-{[(1S)-1-carboxy-2-(1H-indol-3-yl)ethyl]amino}-2-oxoethyl)amino]-4-oxobutanoic acid"),  # program 18: the substitutive PIN:2052)
+        _ships("(3S)-3-amino-4-[(2-{[(1S)-1-carboxy-2-(1H-indol-3-yl)ethyl]amino}-2-oxoethyl)amino]-4-oxobutanoic acid"),  # program 18: the substitutive PIN
         marks=_GATE,
     ),
     pytest.param(
@@ -396,7 +396,7 @@ CI_BENCHMARK = [
         "CC[C@H](C)[C@H](NC(=O)[C@@H](NC(=O)[C@@H](N)CC(N)=O)"
         "[C@@H](C)O)C(=O)O",
         _ships(
-            "(2S,3S)-2-{(2S,3R)-2-[(2S)-2,4-diamino-4-oxobutanamido]-3-hydroxybutanamido}-3-methylpentanoic acid"),  # PB-S S1: was _declined_at_default("asparaginylthreonylisoleucine"); method (1),:32995; OPSIN 2.9.0 full InChIKey exact
+            "(2S,3S)-2-{(2S,3R)-2-[(2S)-2,4-diamino-4-oxobutanamido]-3-hydroxybutanamido}-3-methylpentanoic acid"),  # PB-S S1: was _declined_at_default("asparaginylthreonylisoleucine"); method (1); OPSIN 2.9.0 full InChIKey exact
         marks=_GATE,
     ),
     pytest.param(
@@ -435,7 +435,7 @@ CI_BENCHMARK = [
     ),
     pytest.param(
         "O=c1c2c(O)cccc2oc2c3c(cc(O)c12)OC1OCCC31",
-        # DT4-A (2026-11-01): second-order fusion components, the Blue Book); OPSIN-exact
+        # DT4-A (2026-11-01): second-order fusion components (the Blue Book); OPSIN-exact
         _ships("6,8-dihydroxy-1,2,3a,12c-tetrahydro-7H-furo[3',2':4,5]furo[2,3-c]xanthen-7-one"),
         marks=_GATE,
     ),
@@ -474,7 +474,7 @@ CI_BENCHMARK = [
     ),
     (
         "O=C(/C=C/c1ccc(Cl)cc1)c1ccccc1",
-        "4-chlorochalcone",  #:28297, halo is a characteristic group lower than ketone
+        "4-chlorochalcone",  # halo is a characteristic group lower than ketone
     ),
     pytest.param(
         "CN(C)CCC=C1c2ccccc2COc2ccccc21",
@@ -505,7 +505,7 @@ CI_BENCHMARK = [
         marks=_GATE,
     ),
     # "Functional class nomenclature for general nomenclature"
-    # (the Blue Book): 'propanal oxime... N-hydroxypropan-1-imine (PIN)'; the
+    # (the Blue Book): 'propanal oxime ... N-hydroxypropan-1-imine (PIN)'; the
     # oxime is named substitutively, 'N-hydroxy' cited among the prefixes in
     # alphanumerical order. OPSIN full InChIKey exact.
     ("CSCCCCC=NO", "N-hydroxy-5-(methylsulfanyl)pentan-1-imine"),
@@ -514,7 +514,7 @@ CI_BENCHMARK = [
         "C=CC1=C(C)C2=[N]3->[Fe]45<-[N]6=C(C=c7c(CCC(=O)O)c(C)c"
         "([n]74)=C2)[C@]2(CCC(=O)O2)[C@@](C)(O)C6=Cc2c(C=C)c(C)"
         "c([n]25)C=C13",
-        # An iron porphyrin is an organometallic, out of scope): declined at every tier.
+        # An iron porphyrin is an organometallic (out of scope): declined at every tier.
         _out_of_scope("iron compound (not supported)", "UNSUPPORTED_ELEMENT"),
         marks=_GATE,
     ),
@@ -535,7 +535,7 @@ CI_BENCHMARK = [
         "O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@H](O)[C@H]"
         "(O[C@H]3O[C@H](CO)[C@H](O)[C@H](O)[C@H]3O)[C@H]2O)"
         "[C@@H]1O",
-        _declined_at_default(  # relabel 2026-10-31:50943, no PIN in Chapter: was _ships
+        _declined_at_default(  # relabel 2026-10-31 (no PIN in Chapter): was _ships
             "α-D-galactopyranosyl-(1->3)-β-D-galactopyranosyl-(1->4)-2-acetamido-2-deoxy-"
             "β-D-glucopyranosyl-(1->6)-β-D-galactopyranosyl-(1->4)-D-glucopyranose"
         ),
@@ -544,8 +544,8 @@ CI_BENCHMARK = [
     (
         "O=C([O-])[C@H](O)[C@H](O)COP(=O)([O-])[O-]",
         # j7 (TRIAGE g2 G2-C7): the trianion's junior -O-P(=O)(O-)2 is the anionic
-        # prefix 'phosphonatooxy' BB:41213, twin of the PIN prefix
-        # 'phosphonooxy' BB:36333); OPSIN full-InChIKey exact. The
+        # prefix 'phosphonatooxy' (the Blue Book, twin of the PIN prefix
+        # 'phosphonooxy' the Blue Book); OPSIN full-InChIKey exact. The
         # old value was not a parseable name; the engine had also shipped the
         # charge-dropping monoanion '...-4-(phosphonooxy)butanoate' with the gate off.
         "(2R,3R)-2,3-dihydroxy-4-(phosphonatooxy)butanoate",
@@ -553,7 +553,7 @@ CI_BENCHMARK = [
     pytest.param(
         "CCCCCCCC(=O)N[C@H](C(=O)N[C@@H](Cc1ccccc1)C(=O)N[C@@H]"
         "(CCC(=O)O)C(=O)N[C@@H](CC(C)C)C(=O)O)C(C)C",
-        # (the Blue Book) gives the peptide name no PIN; the substitutive name is the PIN ((1S)::44624)
+        # (the Blue Book) gives the peptide name no PIN; the substitutive name is the PIN ((1S):)
         _ships("(4S)-5-{[(1S)-1-carboxy-3-methylbutyl]amino}-4-{(2S)-2-[(2S)-3-methyl-2-"
                "octanamidobutanamido]-3-phenylpropanamido}-5-oxopentanoic acid"),
         marks=_GATE,
@@ -582,9 +582,9 @@ CI_BENCHMARK = [
         "OC[C@H](N)C(=O)O)OC(=O)CCCCCCCCC/C=C\\C/C=C\\CCCCC",
         # Declined at the default tier (NO_VERIFIED_PIN); the strict path's name is pinned, and
         # the best-effort tier gives the same name. Its enclosing marks follow
-        # 'Multiple types of enclosing marks' (the Blue Book, nesting order {[({})]}
-        #:7446): the propoxy group holds a stereo '(2R)' and two '{' groups, so its natural
-        # level-4 mark '(' would stand next to '(2R)'; (:7509) "When the nesting
+        # 'Multiple types of enclosing marks' (the Blue Book, nesting order {[({[( )]})]}
+        #): the propoxy group holds a stereo '(2R)' and two '{' groups, so its natural
+        # level-4 mark '(' would stand next to '(2R)'; "When the nesting
         # order given in results in consecutive enclosing marks of the same level, the
         # next level of enclosing mark is used" escalates it to '[', and the outer group is
         # '{' -- the Blue Book's own '(3S)-2-[(2S)-2-{[(2S)-...]amino}propanoyl]-...' (:7509ff).
@@ -601,7 +601,7 @@ CI_BENCHMARK = [
         marks=_GATE,
     ),
     # fix a performance pass (was 2,5-dithiahexane): (the Blue Book), two
-    # heterounits -> substitutive, the analog of "1,2-dimethoxyethane (PIN)" (:27754).
+    # heterounits -> substitutive, the analog of "1,2-dimethoxyethane (PIN)".
     ("CSCCSC", "1,2-bis(methylsulfanyl)ethane"),
     # L4: the old value is unparseable text. Since 4e4e7cc52 the default tier emits a name only
     # when the strict PIN path built and verified it, and no producer builds a PIN for this
@@ -633,7 +633,7 @@ CI_BENCHMARK = [
         "OC[C@H]1O[C@H](OC[C@H]2O[C@H](OC[C@H]3O[C@H](O)[C@H](O)"
         "[C@@H](O)[C@@H]3O)[C@H](O)[C@@H](O)[C@H]2O)[C@H](O)"
         "[C@@H](O)[C@@H]1O",
-        # relabel 2026-10-31:50943, no PIN in Chapter: was _ships
+        # relabel 2026-10-31 (no PIN in Chapter): was _ships
         _declined_at_default("α-D-glucopyranosyl-(1->6)-α-D-galactopyranosyl-(1->6)-α-D-glucopyranose"),
         marks=_GATE,
     ),
@@ -667,12 +667,12 @@ CI_BENCHMARK = [
         "NC(CCC(=O)NC(CSC(CC=O)c1ccccc1O)C(=O)NCC(=O)O)C(=O)O",
         # Declined at the default tier (NO_VERIFIED_PIN); the strict path's name is pinned (the
         # best-effort tier names it differently; that name must round-trip). Its enclosing marks
-        # follow (the Blue Book, order:7446): the deepest child of the propanoyl
+        # follow (the Blue Book, order): the deepest child of the propanoyl
         # group is the '{...}' (level 3), so its mark is the level-4 '(' (the first child
-        # '(4-amino-4-carboxybutanamido)' is not adjacent to it, so:7509 does not
+        # '(4-amino-4-carboxybutanamido)' is not adjacent to it, so does not
         # escalate), and that child keeps its own level as a sibling does in '4-(6-{2-[(3-
         # methylphenyl)methylidene]hydrazin-1-yl}-2-[2-(pyridin-2-yl)ethoxy]pyrimidin-4-yl)
-        # morpholine (PIN)' (:19441, 'General methodology':19420). Re-derived
+        # morpholine (PIN)' ('General methodology'). Re-derived
         # independently in tests/unit/rules/test_leads_l7_39.py.
         _declined_at_default(
             "N-(2-(4-amino-4-carboxybutanamido)-3-{[1-(2-hydroxyphenyl)-3-oxopropyl]sulfanyl}"
@@ -699,17 +699,17 @@ CI_BENCHMARK = [
     # LO fix round, A (2): before LO3/LO4 the builder named neither ring system and the default tier
     # declined both. Both names are PINs by the book's own pattern, so the default tier ships them
     # (OPSIN 2.9.0 reads each to the input's full InChIKey, ``assert_tier_contract``).
-    # (1) '...cyclopropa[c][1]benzofuran-4(3aH)-one': (:23710) a fusion name needs two rings of
-    # five or more members (6 + 5, the cyclopropane is the attached component,:14007
-    # 'naphtho[1,8a-b]azirine (PIN)':14011 is the same topology: a ring fused on a bond that ends at a
-    # fusion atom). The ring system needs two indicated hydrogens ('2H,5H-pyrano[2,3-b]pyran (PIN)',
-    #:24649: here 1H,5H, the lowest nonfusion pair, an independent perfect-matching count leaves
+    # (1) '...cyclopropa[c][1]benzofuran-4(3aH)-one': a fusion name needs two rings of
+    # five or more members (6 + 5, the cyclopropane is the attached component
+    # 'naphtho[1,8a-b]azirine (PIN)' is the same topology: a ring fused on a bond that ends at a
+    # fusion atom). The ring system needs two indicated hydrogens ('2H,5H-pyrano[2,3-b]pyran (PIN)'
+    #: here 1H,5H, the lowest nonfusion pair, an independent perfect-matching count leaves
     # {1|2} x {3a|5|7} and no set with C4); the 4-one cannot sit on an indicated hydrogen (4H leaves C3a
-    # without a partner), so it takes 'added indicated hydrogen':24841 -> (3)
-    #:24806;:24689, '4,4a-dihydro-2H,5H-...-5,6(6aH)-dione (PIN)':24854); the four hydro
-    # prefixes complete the total hydrogenation, whose locants are omitted:17026,
-    #:3007; 'hexahydro-1H-2-benzopyran-1,3(4H)-dithione (PIN)':32551, 'hexahydro-1H-isoindole-1,3(2H)-dione
-    # (PIN)':33849). ASSUMED (the book gives no numbering rule for an atom with four ring bonds): the
+    # without a partner), so it takes 'added indicated hydrogen' (->
+    #; '4,4a-dihydro-2H,5H-...-5,6(6aH)-dione (PIN)'); the four hydro
+    # prefixes complete the total hydrogenation, whose locants are omitted (
+    #; 'hexahydro-1H-2-benzopyran-1,3(4H)-dithione (PIN)', 'hexahydro-1H-isoindole-1,3(2H)-dione
+    # (PIN)'). ASSUMED (the book gives no numbering rule for an atom with four ring bonds): the
     # numbering of the ring system is OPSIN's (LO4b record, Left 4).
     pytest.param(
         "C[C@H](O)/C=C1\\C[C@H](O)[C@]23C[C@H]2C(C)(C)O[C@]3(O)C1=O",
@@ -719,10 +719,10 @@ CI_BENCHMARK = [
         ),
         marks=_GATE,
     ),
-    # (2) the steroid skeleton keeps its fixed numbering (a):3227). The 14-ol sits on a fusion atom, which has no
+    # (2) the steroid skeleton keeps its fixed numbering. The 14-ol sits on a fusion atom, which has no
     # hydrogen in the mancude parent: the one indicated hydrogen accommodates it and the other three
     # ols stay on hydro positions, as in '1,3b,4,5,6,6a,7,7a-octahydro-3aH-cyclopenta[a]pentalene-3a,4-diol
-    # (PIN)':24768,:24790) and '1,4-dihydro-3aH-indene-3a-carboxylic acid (PIN)' (:24778).
+    # (PIN)' and '1,4-dihydro-3aH-indene-3a-carboxylic acid (PIN)'.
     pytest.param(
         "C=C1[C@@H](O)CC[C@]2(C)C3=C(CC[C@@H]12)[C@]1(O)[C@@H](O)"
         "C[C@H]([C@H](C)CC[C@H](CC)C(C)C)[C@@]1(C)C[C@@H]3O",
@@ -733,9 +733,9 @@ CI_BENCHMARK = [
         ),
         marks=_GATE,
     ),
-    # (the Blue Book) '=S: -thione and sulfanylidene';
-    # (:29561) C=O > C=S > C=Se > C=Te are ketonic suffixes, and ketones, pseudoketones
-    # and heterones (class 16,:18189) outrank amines (class 19): the ring thione
+    # (the Blue Book) '=S: -thione and sulfanylidene'
+    # C=O > C=S > C=Se > C=Te are ketonic suffixes, and ketones, pseudoketones
+    # and heterones (class 16) outrank amines (class 19): the ring thione
     # is the suffix, the amine a prefix. Indicated hydrogen takes the lowest locant
     # ('2(1H)', not '2(3H)'), which puts the amino group at C-6. OPSIN full InChIKey exact.
     ("Nc1[nH]c(=S)ncc1F", "6-amino-5-fluoropyrimidine-2(1H)-thione"),
@@ -756,7 +756,7 @@ CI_BENCHMARK = [
         "[C@H](O[C@H]3O[C@H](CO)[C@@H](O)[C@H](O[C@@H]4O[C@H](CO)"
         "[C@H](O)[C@H](O)[C@H]4O)[C@H]3NC(C)=O)[C@H]2O)"
         "[C@@H](CO)O[C@H]1O",
-        _declined_at_default(  # relabel 2026-10-31:50943, no PIN in Chapter: was _ships
+        _declined_at_default(  # relabel 2026-10-31 (no PIN in Chapter): was _ships
             "β-D-galactopyranosyl-(1->3)-2-acetamido-2-deoxy-α-D-glucopyranosyl-(1->3)-β-"
             "D-galactopyranosyl-(1->4)-2-acetamido-2-deoxy-β-D-glucopyranose"
         ),
@@ -792,10 +792,10 @@ CI_BENCHMARK = [
     ),
     pytest.param(
         "CC1CCC/C=C\\C=C\\C(O)CC(O)C/C=C\\C=C\\C(O)C/C=C/C=C\\C(=O)O1",
-        # (heading 'General methodology', the Blue Book),:16497:
+        # (heading 'General methodology', the Blue Book),:
         # "For euphonic reasons, when the endings 'ene' and 'yne' are preceded by a multiplying
         # prefix and a locant the letter 'a' is inserted." (cf. '1-oxacycloundeca-2,4,6,8,10-
-        # pentaene (PIN)',:8498). The macrolactone namer used to ship '...oxacyclotetracos-
+        # pentaene (PIN)'). The macrolactone namer used to ship '...oxacyclotetracos-
         # 3,5,9,11,17,19-hexaen-2-one' (OPSIN read it back exactly, but it lacks the 'a'); the
         # name below is the Blue Book spelling, also read back exactly (leads L7 / 38).
         _ships(
@@ -807,7 +807,7 @@ CI_BENCHMARK = [
     # L5 (TRIAGE gateoff-chain-handler-names-fragment): the old text is a wrong molecule.
     # With the gate off the polyfunctional producer named a C20 chain with a 'hexol' suffix
     # (OPSIN: C40H68O8 for the input's C29H51O12P): the six OH are the inositol's, on no atom
-    # of that chain. It now declines, the Blue Book). The PIN tier declines;
+    # of that chain. It now declines (the Blue Book). The PIN tier declines;
     # best-effort names the phosphatidylinositol exactly.
     pytest.param(
         "CCCCC/C=C\\C/C=C\\C/C=C\\CCCCCCC(=O)OC[C@@H](O)COP(=O)(O)"
@@ -839,10 +839,10 @@ CI_BENCHMARK = [
     (
         "CC(C)=CCC[C@@H](C(=O)O)[C@H]1C(=O)C[C@@]2(C)C3=C(CC"
         "[C@]12C)[C@@]1(C)CCC(=O)C(C)(C)[C@@H]1[C@@H](O)C3",
-        # j7 (TRIAGE g2 G2-C6): the terminal -COOH is the '-21-oic acid' suffix,
+        # j7 (TRIAGE g2 G2-C6): the terminal -COOH is the '-21-oic acid' suffix (
         # the Blue Book), the ketones 'oxo' prefixes; was '6,21-dihydroxy...
         # -3,16,21-trione'. name, labelled best_effort; OPSIN full-InChIKey exact.
-        # NPL 2026-11-01: INTRODUCTION (the Blue Book); the systematic name (:50943), OPSIN 2.9.0 exact.
+        # NPL 2026-11-01: INTRODUCTION (the Blue Book); the systematic name, OPSIN 2.9.0 exact.
         "(2R)-2-[(5R,6S,10S,13R,14R,17R)-6-hydroxy-4,4,10,13,14-pentamethyl-3,16-dioxo-2,3,4,5,6,7,10,11,12,13,14,15,16,17-"
         "tetradecahydro-1H-cyclopenta[a]phenanthren-17-yl]-6-methylhept-5-enoic acid",
     ),
@@ -861,10 +861,10 @@ CI_BENCHMARK = [
     ),
     (
         "CCCCCC=CCC=CCCCCCCCC(=O)OCC(O)COP(=O)(O)OCCN",
-        # (the Blue Book): esters (class 9,:18182) outrank alcohols (class 17,
-        #:18190), so the ester is the parent, cited as 'alkyl alkanoate';
+        # (the Blue Book): esters (class 9) outrank alcohols (class 17,
+        #), so the ester is the parent, cited as 'alkyl alkanoate';
         # the phosphoric acid diester and the free hydroxyl are prefixes of the 'yl'
-        # word (cf. Phosphatidylethanolamine,:55172, example name:55180). OPSIN
+        # word (cf. Phosphatidylethanolamine, example name). OPSIN
         # full InChIKey exact.
         "3-{[(2-aminoethoxy)hydroxyphosphoryl]oxy}-2-hydroxypropyl octadeca-9,12-dienoate",
     ),
@@ -896,8 +896,8 @@ CI_BENCHMARK = [
         "CCC/C=C/C/C=C/C/C=C/CCCCC(=O)O",
         "(6E,9E,12E)-hexadeca-6,9,12-trienoic acid",
     ),
-    # DT4 F1: the oxo fused-ring name is built now (was _declined, a production-state snapshot).
-    # (Specific rules related to indicated hydrogen...): the remaining indicated hydrogen
+    # DT4 F1: the oxo fused-ring name is built now (was _declined(), a production-state snapshot).
+    # (Specific rules related to indicated hydrogen ...): the remaining indicated hydrogen
     # goes to the lowest nonfusion peripheral atom, 'hydro' prefixes take the saturated positions;
     # its example "(not 4,5-dihydro-...6H-...; 4H is lower than 6H)". So 6H, not 6,7-dihydro-8H
     # (OPSIN 2.9.0 reads both to the input's InChIKey).
@@ -956,7 +956,7 @@ CI_BENCHMARK = [
     ),
     pytest.param(
         "CC(=O)CCC1=C(C)C[C@@]2(CC1=O)C(=O)[C@@H]1C[C@@](O)(CO1)C2=O",
-        # The ring ketones are the principal characteristic group class 16,
+        # The ring ketones are the principal characteristic group (class 16,
         # the Blue Book, above the hydroxy compounds of class 17), so the spiro
         # parent takes the suffix '-2,4,5'-trione' and the hydroxy, methyl and
         # 3-oxobutyl groups are prefixes. OPSIN full InChIKey exact (this spelling, the
@@ -973,8 +973,8 @@ CI_BENCHMARK = [
             ".planning/preexisting-triage/TRIAGE-2026-10-09.md")),
     ),
     # L4: the ester of an enol, named as functional class: "Definitions"
-    # (the Blue Book) "... formally derived from an organic oxoacid... and an alcohol,
-    # phenol, heterol, or enol", (:31663) "All preferred IUPAC names for esters are
+    # (the Blue Book) "... formally derived from an organic oxoacid ... and an alcohol,
+    # phenol, heterol, or enol", "All preferred IUPAC names for esters are
     # named by functional class nomenclature" ('ethyl acetate'), so the first word is the group
     # name. The ketone ranks below the ester, so it is 'dioxo' inside the group. The old
     # value is a wrong molecule and the raw name '2-dodecyl-3-hydroxynaphthalene-1,4-dione
@@ -987,8 +987,8 @@ CI_BENCHMARK = [
     ),
     # PS lane 1 a performance pass change-asserted-value (user decision 2026-10-20): the retained nucleotide
     # name is no PIN. "RETAINED NAMES" (the Blue Book) 'The following are traditional
-    # names for esters of nucleosides with phosphoric acid.' lists 5'-adenylic acid (:55007) with no
-    # (PIN) tag, and "PREFERRED IUPAC NAMES" (:1978),:2052, says "Preferred IUPAC names (PINs)
+    # names for esters of nucleosides with phosphoric acid.' lists 5'-adenylic acid with no
+    # (PIN) tag, and "PREFERRED IUPAC NAMES", says "Preferred IUPAC names (PINs)
     # for the natural products in Chapter are not identified." The strict path still builds the name, the default
     # tier declines it, best-effort ships it labelled systematic_verified (read back by OPSIN).
     pytest.param(
@@ -1004,11 +1004,11 @@ CI_BENCHMARK = [
         ),
         marks=_GATE,
     ),
-    # L5 (TRIAGE chain-handler-names-fragment): the old text is unparseable ('adenine...
+    # L5 (TRIAGE chain-handler-names-fragment): the old text is unparseable ('adenine ...
     # imidazolylpropanoate'). With the gate off the polyfunctional producer named the histidine
     # alcohol '(2S)-2-amino-3-(1H-imidazol-4-yl)propanol' (OPSIN: C6H11N3O for the input's
     # C16H21N8O8P): it cited an '-ol' suffix for an OH that is on no atom of its chain. It now
-    # declines, the Blue Book, the suffix groups must sit on the parent). The
+    # declines (the Blue Book, the suffix groups must sit on the parent). The
     # PIN tier builds no verified name; best-effort names it and the name round-trips.
     pytest.param(
         "Nc1ncnc2c1ncn2[C@@H]1O[C@H](COP(=O)(O)O)[C@@H](OC(=O)"
@@ -1034,7 +1034,7 @@ CI_BENCHMARK = [
         "CSCC[C@H](N)C(=O)N[C@@H](CC(N)=O)C(=O)N[C@@H](Cc1cnc[nH]1)"
         "C(=O)O",
         _ships(
-            "(2S)-2-{(2S)-4-amino-2-[(2S)-2-amino-4-(methylsulfanyl)butanamido]-4-oxobutanamido}-3-(1H-imidazol-5-yl)propanoic acid"),  # PB-S S1: was _declined_at_default("methionylasparaginylhistidine"); method (1),:32995; OPSIN 2.9.0 full InChIKey exact
+            "(2S)-2-{(2S)-4-amino-2-[(2S)-2-amino-4-(methylsulfanyl)butanamido]-4-oxobutanamido}-3-(1H-imidazol-5-yl)propanoic acid"),  # PB-S S1: was _declined_at_default("methionylasparaginylhistidine"); method (1); OPSIN 2.9.0 full InChIKey exact
         marks=_GATE,
     ),
     pytest.param(

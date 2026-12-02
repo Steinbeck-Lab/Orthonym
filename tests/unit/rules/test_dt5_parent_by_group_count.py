@@ -1,14 +1,14 @@
 """Lane DT5, cause D3: the fused system is not the parent because another ring system holds more principal groups.
 
-Blue Book (VERIFIED, ``the Blue Book Blue Book``):
+Blue Book (VERIFIED, the Blue Book):
 
-* ``### **** SENIORITY ORDER FOR PARENT STRUCTURES`` (:18871), **** (:18875): "The senior parent
+* ``### SENIORITY ORDER FOR PARENT STRUCTURES``,: "The senior parent
   structure has the maximum number of substituents corresponding to the principal characteristic group (suffix) or
   senior parent hydride in accord with the seniority of classes and the seniority of suffixes." It
-  comes before the seniority of ring systems. Table 4.1 (:18189) class 17 "Hydroxy compounds and chalcogen
+  comes before the seniority of ring systems. Table 4.1 class 17 "Hydroxy compounds and chalcogen
   analogues (includes alcohols and phenols, which no longer have a separate ranking order)": the phenolic and the
   alcoholic hydroxy groups count together.
-* "General methodology for naming substituent groups" (:15800): in a substituent prefix the free valence is the
+* "General methodology for naming substituent groups": in a substituent prefix the free valence is the
   'suffix', so a ring system that is a substituent cites its -OH as the prefix 'hydroxy' ('2-hydroxydecahydro-
   naphthalen-1-yl').
 
@@ -58,7 +58,7 @@ def test_the_ring_with_more_principal_groups_is_the_parent(smiles, name):
 
 
 # Rows the change must leave as they were (named before it, recorded before it): equal numbers of groups leave the
-# parent to the seniority of rings: the decalin has two rings), a ring without a group is a substituent
+# parent to the seniority of rings (the decalin has two rings), a ring without a group is a substituent
 # whatever the size of its chain, and a benzene ring is never the parent of a larger ring system that has no group.
 CONTROLS = [
     ('Oc1ccccc1C1C(O)CCC2CCCCC12', '1-(2-hydroxyphenyl)decahydronaphthalen-2-ol'),

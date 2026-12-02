@@ -1,9 +1,9 @@
-"""Spelling check: the head locants of a multiplicative name are locants of the multiplied parent unit
-(registered with:func:`orthonym.validation.pin_spelling.register`).
+"""Spelling check the head locants of a multiplicative name are locants of the multiplied parent unit
+(registered with :func:`orthonym.validation.pin_spelling.register`).
 
- "Multiplicative name formation" (the Blue Book), item (a): "the locants for the positions of substitution
+"Multiplicative name formation" (the Blue Book), item (a): "the locants for the positions of substitution
 of the linking multiplicative substituent atom or group to the identical parent structural unit"; '2,2'-{oxybis[(1E)-
-ethene-2,1-diyl-4,1-phenylene]}dipropanoic acid (PIN)' (:50799): a ring between the link and the parent belongs to the
+ethene-2,1-diyl-4,1-phenylene]}dipropanoic acid (PIN)': a ring between the link and the parent belongs to the
 linker. So '4,4'-oxybis(1-phenylethan-1-one)', whose 4,4' are positions of the phenyl prefix that a two-carbon parent
 does not have (PIN '1,1'-[oxydi(4,1-phenylene)]di(ethan-1-one)'), is no PIN.
 

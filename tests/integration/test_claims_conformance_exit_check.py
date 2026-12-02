@@ -8,7 +8,7 @@ default-tier only). Since 2026-10-20 (user decision) the code differs from that
 text for one class: a molecule the best-effort tier leaves without a name gets the
 name the default tier ships when OPSIN cannot read its stereodescriptors
 (``pin_unverified``, ``assembly/default_tier_offer.py``). ba4c1a58c put that check in ``name_tiered`` only. Plain
-``Orthonym(...).name``, ``name_compound`` and ``name_with_confidence`` could still
+``Orthonym(...).name()``, ``name_compound`` and ``name_with_confidence`` could still
 return a name that no round trip had passed: with OPSIN unavailable (a timeout on a
 loaded host, the jar present) the trivial last resort (``_apply_trivial_fallback``)
 returned 'benzol' for benzene at the default AND best-effort tiers, ungated, and an
@@ -124,7 +124,7 @@ def test_unavailable_opsin_returns_no_unverified_name_from_any_entry_point():
     """With OPSIN unavailable no entry point returns a name for benzene (the trivial
     last resort 'benzol' used to ship at both tiers), while the documented grammar
     carve-out 'scyllo-inositol' ships at the best-effort tier only: its licence is the
-    exact InChIKey of the structure, not OPSIN, and:50943 gives it no PIN, so the
+    exact InChIKey of the structure, not OPSIN, and gives it no PIN, so the
     PIN tier declines it (relabel 2026-10-31; it used to ship at the PIN tier only).
     Control: with OPSIN reachable the same process code names benzene."""
     stubbed = _run_fresh("stub", "c1ccccc1", "O[C@H]1[C@H](O)[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O")
@@ -216,7 +216,7 @@ def test_rs_component_is_refused_and_the_salt_name_is_readable_or_absent():
     assert is_failure_name(name) or _jar_full_key(name) == _input_key(TROPISETRON_HCL), name
 
 
-@pytest.mark.usefixtures("np_producer_only")   # NPL 2026-11-01: the list name is the fallback behind the systematic offer, the Blue Book)
+@pytest.mark.usefixtures("np_producer_only")   # NPL 2026-11-01: the list name is the fallback behind the systematic offer (the Blue Book)
 def test_component_list_name_exception():
     """An exact-match list name OPSIN rejects is still accepted as a component. Since 2026-11-02 (user decision
     R1-NP; INTRODUCTION, the Blue Book, "Preferred IUPAC names (PINs) are not identified for the

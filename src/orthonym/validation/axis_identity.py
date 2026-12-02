@@ -1,24 +1,24 @@
 """Biaryl stereogenic axes (atropisomers): the configuration the standard InChIKey cannot see.
 
- "Stereogenic axis" (the Blue Book,:44824): "Stereodescriptors 'M' and 'P' are used in preferred
+"Stereogenic axis" (the Blue Book): "Stereodescriptors 'M' and 'P' are used in preferred
 IUPAC names. The lowest locant on the axis is cited before the stereodescriptor." "Specification of
-stereogenic axes" (:49797) gives the PINs '(1M)-6,6′-dinitro[1,1′-biphenyl]-2,2′-dicarboxylic acid' (:49803) and
-'(2P)-2-[2-(hydroxymethyl)naphthalen-1-yl]-3,5-dimethylphenol' (:49828).
+stereogenic axes" gives the PINs '(1M)-6,6′-dinitro[1,1′-biphenyl]-2,2′-dicarboxylic acid' and
+'(2P)-2-[2-(hydroxymethyl)naphthalen-1-yl]-3,5-dimethylphenol'.
 
 An axis reaches Orthonym only in a CXSMILES string (``|wU:..|``/``|wD:..|``, RDKit's ``STEREOATROPCW/CCW``); RDKit drops
 an allene configuration at parse, and a Mol with an atropisomer tag is declined at input (``input_mol``). The M and P
 forms share one standard InChIKey, so a name is checked here atom by atom:
 
-*:func:`axis_verdict` -- 'n/a' (the input has no axis: every other molecule), 'match' (the name's read-back has the
+* :func:`axis_verdict` -- 'n/a' (the input has no axis: every other molecule), 'match' (the name's read-back has the
   input's one axis with the same M/P), 'omission' (the name cites no axial descriptor: it names the input without its
-  axis and is not the PIN,:44624), 'mismatch' (anything else, fail closed).
-*:func:`axis_decorated` -- the descriptor-free name with the axis cited at the front, kept only on 'match'.
-*:func:`axial_locant_twin` -- the spelling OPSIN reads: OPSIN main reads '(M)-' and no locant before an axial
+  axis and is not the PIN), 'mismatch' (anything else, fail closed).
+* :func:`axis_decorated` -- the descriptor-free name with the axis cited at the front, kept only on 'match'.
+* :func:`axial_locant_twin` -- the spelling OPSIN reads: OPSIN main reads '(M)-' and no locant before an axial
   descriptor (dan2097/opsin#356); OPSIN 2.9.0 reads no axial descriptor, so there no name gets one.
 
 Labels come from ``rdCIPLabeler`` on a fresh parse of a string, never from a renumbered Mol (a renumbering can flip
 RDKit's atropisomer label), and the same labeller reads both sides. OPSIN's extended SMILES puts the wedge on a bond
-that RDKit may read as a Kekule double bond, where it drops it without an error;:func:`_read_extended` moves the wedge
+that RDKit may read as a Kekule double bond, where it drops it without an error; :func:`_read_extended` moves the wedge
 onto RDKit's aromatic writing of the same atoms and fails closed when any wedge is lost.
 """
 import re
@@ -189,7 +189,7 @@ def axis_verdict(input_smiles: Optional[str], name: Optional[str]) -> str:
 
 
 def record_axis_omission(name: Optional[str]) -> None:
-    """Label a name that leaves the input's axis out: it names the input and is not the PIN
+    """Label a name that leaves the input's axis out: it names the input and is not the PIN (
     "Stereodescriptors used in substitutive nomenclature", the Blue Book: "In preferred IUPAC names,
     stereodescriptors, preceded by a locant, must be cited to specify each stereogenic unit")."""
     from ..metrics.provenance import record_non_pin_label, record_stereo_unexpressed
@@ -225,10 +225,10 @@ def _locant_key(token: str):
 
 def axis_decorated(input_smiles: Optional[str], name: Optional[str]) -> Optional[str]:
     """``name`` with the one axis of ``input_smiles`` cited at the front ('(1M)-[1,1'-binaphthalene]-2,2'-diol'), when
-    OPSIN reads that name (or its:func:`axial_locant_twin`) back to the input's InChIKey and axis; else None.
+    OPSIN reads that name (or its :func:`axial_locant_twin`) back to the input's InChIKey and axis; else None.
 
-    The locant is the lowest of the axis atoms' locants in OPSIN's numbering of ``name``; an unprimed
-    locant before its primed one,:3193); a leading group of stereodescriptors takes it in locant order."""
+    The locant is the lowest of the axis atoms' locants in OPSIN's numbering of ``name`` (an unprimed
+    locant before its primed one); a leading group of stereodescriptors takes it in locant order."""
     inp = _axis_mol(input_smiles)
     if inp is None or not name or axial_descriptors(name):
         return None

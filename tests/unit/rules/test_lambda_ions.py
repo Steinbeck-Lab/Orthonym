@@ -1,12 +1,12 @@
 """Ions of a hydride with a nonstandard bonding number (``rules/lambda_convention.py``: ``ionic_lambda``,
 ``lambda_ion_name``).
 
- "Nonstandard bonding numbers" (the Blue Book) cites the λ; "General rule for systematically
+"Nonstandard bonding numbers" (the Blue Book) cites the λ; "General rule for systematically
 naming cationic centers in parent hydrides" keeps it on the cation: 'tetrafluoro(methyl)-λ4-sulfanium (PIN)'
-(:41384). "Anions formed by addition of hydride ions" names an anion that holds one bond more than its
-standard hydride by 'uide', without a λ: 'tetramethylphosphanuide (PIN) tetramethyl-λ5-phosphanide' (:41106). With
+. "Anions formed by addition of hydride ions" names an anion that holds one bond more than its
+standard hydride by 'uide', without a λ: 'tetramethylphosphanuide (PIN) tetramethyl-λ5-phosphanide'. With
 a double bond the book's cation of a characteristic group takes another hydride ('(1,4-phenylene)bis(dioxo-
-λ6-sulfanylium) (PIN)',,:42174), so a λ ion with a multiple bond is named but not as the PIN.
+λ6-sulfanylium) (PIN)'), so a λ ion with a multiple bond is named but not as the PIN.
 """
 import pytest
 from rdkit import Chem

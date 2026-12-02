@@ -1,6 +1,6 @@
 """The fused parent of a bridged fused system: its PIN name and every IUPAC numbering
- :14241,:14245,:14177,:12493,
- :12501), from the engine's parent tables (``bridged_fused_pin.parents``)."""
+(
+), from the engine's parent tables (``bridged_fused_pin.parents``)."""
 import pytest
 from rdkit import Chem
 
@@ -44,7 +44,7 @@ def test_a_pin_parent_is_named_with_all_its_numberings(smiles, name, n_numbering
 
 
 def test_locants_follow_p25_3_3_1_1():
-    #:12501 "including fusion heteroatoms but not fusion carbon atoms. Each fusion carbon
+    # "including fusion heteroatoms but not fusion carbon atoms. Each fusion carbon
     # atom is given the same number as the immediately preceding nonfusion skeletal atom,
     # modified by a Roman letter": integers for nonfusion atoms and heteroatoms, '3a' for
     # fusion carbons
@@ -58,7 +58,7 @@ def test_locants_follow_p25_3_3_1_1():
 
 
 def test_thioxanthene_keeps_its_traditional_numbering():
-    # (:12493): "xanthene and its chalcogen analogues... traditional numberings
+    #: "xanthene and its chalcogen analogues ... traditional numberings
     # are retained" (S is 10, CH2 is 9)
     mol, fp = _parent("c1ccc2c(c1)Cc1ccccc1S2")
     sulfur = next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "S")
@@ -77,7 +77,7 @@ def test_a_lettered_fusion_heteroatom_map_is_discarded():
 
 @pytest.mark.parametrize("smiles,name", [
     # the catalogue's '9H-beta-carboline' is not a PIN (no Blue Book line) and its
-    # 'imidazo[2,1-b]thiazole' spelled the thiazole without its locants:11982);
+    # 'imidazo[2,1-b]thiazole' spelled the thiazole without its locants;
     # since S2c-1 the two-component producer names both skeletons, numbered by OPSIN
     ("c1ccc2c(c1)[nH]c1cnccc12", "pyrido[3,4-b]indole"),
     ("c1cn2ccsc2n1", "imidazo[2,1-b][1,3]thiazole"),
@@ -88,7 +88,7 @@ def test_parents_the_tables_cannot_certify_get_the_producers_name(smiles, name):
 
 
 def test_benzo_names_need_heteroatom_locants():
-    # (:11815): "for preferred IUPAC names locants must be cited"
+    #: "for preferred IUPAC names locants must be cited"
     assert is_pin_parent_name("1,3-benzoxazole") and is_pin_parent_name("3-benzoxepine")
     assert not is_pin_parent_name("benzoxazole") and not is_pin_parent_name("1,2-benzisoxazole")
     assert "naphthacene" not in PIN_PARENT_NAMES and "tetracene" in PIN_PARENT_NAMES

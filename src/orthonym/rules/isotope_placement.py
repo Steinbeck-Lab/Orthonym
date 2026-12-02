@@ -13,7 +13,7 @@ from rdkit import Chem
 def labelled_group_locant(candidate: str, off: int) -> int:
     """The locant of the substituent group that holds the descriptor spliced at ``off`` of ``candidate``, else 99.
 
-     (the Blue Book), "The preferred IUPAC name is based on the senior parent structure that has the
+    (the Blue Book), "The preferred IUPAC name is based on the senior parent structure that has the
     lowest locant(s) for isotopically modified substituent groups": '2-bromo-1-{[2-(81Br)bromopentyl]oxy}pentane
     (PIN) [not 2-(81Br)bromo-1-[(2-bromopentyl)oxy]pentane]', "attached at '1' which is lower than '2'". Where two
     placements read back to the same molecule (the constitution without the nuclide is symmetric), the group is the

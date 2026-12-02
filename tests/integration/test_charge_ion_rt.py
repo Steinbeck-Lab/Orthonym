@@ -87,11 +87,11 @@ class TestSaltNaming:
     """Test salt compounds produce correct IUPAC salt names."""
 
     def test_a3_1_sodium_hydrogen_fumarate(self):
-        """A3#1: the partial salt is named by method (1) of, the PIN
-        (the Blue Book; 'potassium 6-carboxyhexanoate (PIN)':31602), with
+        """A3#1: the partial salt is named by method (1) of the PIN
+        (the Blue Book; 'potassium 6-carboxyhexanoate (PIN)'), with
         the free acid as a 'carboxy' prefix; the 'hydrogen' word is method (2),
-        general nomenclature only. The (2E) descriptor is kept,
-        :46740). j7 (TRIAGE g5 C13, same producer as g3 C09's row); OPSIN
+        general nomenclature only. The (2E) descriptor is kept (
+        ). j7 (TRIAGE g5 C13, same producer as g3 C09's row); OPSIN
         full-InChIKey exact."""
         result = name_compound('O=C([O-])/C=C/C(=O)O.[Na+]')
         assert result == 'sodium (2E)-3-carboxyprop-2-enoate', result
@@ -147,8 +147,8 @@ class TestRetainedIonNames:
 
     def test_naphthoate(self):
         result = name_compound('O=C([O-])c1ccc2ccccc2c1')
-        # (the Blue Book): '2-naphthoic acid... naphthalene-2-carboxylic acid
-        # (PIN)'. The bare 'naphthoate' is also the wrong isomer (OPSIN reads it as the
+        # (the Blue Book): '2-naphthoic acid ... naphthalene-2-carboxylic acid
+        # (PIN)'.  The bare 'naphthoate' is also the wrong isomer (OPSIN reads it as the
         # 1-isomer), so the PIN anion carries the locant.
         assert result == 'naphthalene-2-carboxylate', f"Got: {result}"
 
@@ -225,14 +225,14 @@ class TestPhospholipidZwitterionNaming:
 class TestAminoAcidZwitterionNaming:
     """Amino acid zwitterions are named by the zwitterion rule, not by the retained acid name.
 
-     "Zwitterionic amino acids are named in two ways" (the Blue Book, example
-    :54561 'azaniumylacetate glycine zwitterion'): the cationic centre is the prefix 'azaniumyl'
-    and the anionic one the suffix 'ate',:42473). The retained names glycine, alanine... name the neutral acid; (:50943) gives
+    "Zwitterionic amino acids are named in two ways" (the Blue Book, example
+    'azaniumylacetate glycine zwitterion'): the cationic centre is the prefix 'azaniumyl'
+    and the anionic one the suffix 'ate'. The retained names glycine, alanine... name the neutral acid; gives
     no PIN in Chapter for them. Each name below reads back to the input's full InChIKey in
     OPSIN (stereo included: L is S except cysteine, D is R)."""
 
     def test_glycine_zwitterion(self):
-        """Glycine zwitterion is 'azaniumylacetate', the Blue Book)."""
+        """Glycine zwitterion is 'azaniumylacetate' (the Blue Book)."""
         result = name_compound('[NH3+]CC([O-])=O')
         assert result == 'azaniumylacetate', f"Expected azaniumylacetate, got: {result}"
 
@@ -260,7 +260,7 @@ class TestAminoAcidZwitterionNaming:
             f"Expected (2R)-2-azaniumyl-4-methylpentanoate, got: {result}"
 
     def test_l_proline_zwitterion(self):
-        """L-proline zwitterion: the ring N is the cationic centre, 'pyrrolidin-1-ium'
+        """L-proline zwitterion: the ring N is the cationic centre, 'pyrrolidin-1-ium' (
         "General rule for systematically naming cationic centers in parent hydrides",
         the Blue Book), the carboxylate the suffix of the anionic parent."""
         result = name_compound('O=C([O-])[C@@H]1CCC[NH2+]1')
@@ -295,7 +295,7 @@ class TestAminoAcidZwitterionNaming:
         assert result == '2-azaniumylpropanoate', f"Expected 2-azaniumylpropanoate, got: {result}"
 
     def test_amino_acid_zwitterions_are_named_with_azaniumyl(self):
-        """An amino acid zwitterion carries the prefix 'azaniumyl',:54561), never the
+        """An amino acid zwitterion carries the prefix 'azaniumyl', never the
         retained acid name, which describes the neutral molecule."""
         for smi in [
             '[NH3+]CC([O-])=O',
@@ -456,7 +456,7 @@ class TestGetIonSitesFiltering:
         assert len(sites['anions']) == 0
 
     def test_p74_anionic_center_precedence(self):
-        """IUPAC: anionic center takes precedence for parent selection."""
+        """IUPAC anionic center takes precedence for parent selection."""
         from orthonym.perception.ions import get_ion_sites
         mol = Chem.MolFromSmiles('O=C([O-])c1ccccc1[N+](=O)[O-]')
         sites = get_ion_sites(mol)

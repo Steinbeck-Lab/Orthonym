@@ -3,7 +3,7 @@
 OPSIN gives a neutral metal without an oxidation number a typical charge when the other components are ions, and
 keeps a metal that cites one at that number less its bonds. The number is the sum of the bonds to ligands counted as
 anions (oxo two, chloro and alkyl one; a carbonyl zero); a carbene, a silylidene or a metal-metal bond gets none
-(``rules.adduct_stock_number``). An adduct name is no PIN, the Blue Book): best-effort only.
+(``rules.adduct_stock_number``). An adduct name is no PIN (the Blue Book): best-effort only.
 """
 import pytest
 from rdkit import Chem

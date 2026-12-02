@@ -1,8 +1,8 @@
-"""An ester of a carboxylic acid on a ring nitrogen is named as a traditional ester "Pseudoesters",
-, the Blue Book: "When 'E', in R-CO-O-E, is an element from the following list: B, Al, In, Ga, Tl, Si,
-Ge, Sn, Pb, N(cyclic), P, As, Sb, Bi, the pseudoester is named as a traditional ester, unless... salts > acids >
+"""An ester of a carboxylic acid on a ring nitrogen is named as a traditional ester ("Pseudoesters",
+the Blue Book: "When 'E', in R-CO-O-E, is an element from the following list: B, Al, In, Ga, Tl, Si,
+Ge, Sn, Pb, N(cyclic), P, As, Sb, Bi, the pseudoester is named as a traditional ester, unless ... salts > acids >
 anhydrides > esters"; 'borinan-1-yl acetate (PIN)', 'phosphinan-1-yl benzoate (PIN)'). An open-chain N is another class:
-'1-[(dimethylamino)oxy]ethan-1-one (PIN)' (:32068). The ring_n_pseudoester handler offers the ester name; the spelling
+'1-[(dimethylamino)oxy]ethan-1-one (PIN)'. The ring_n_pseudoester handler offers the ester name; the spelling
 check (validation/spelling/checks_ring_n_pseudoester.py) lowers the label of an acyloxy-prefix name.
 """
 import pytest
@@ -28,7 +28,7 @@ def test_the_acyloxy_prefix_name_is_flagged(smiles, name):
 @pytest.mark.parametrize("smiles,name", [
     ("CC(=O)ON1C(=O)CCC1=O", "2,5-dioxopyrrolidin-1-yl acetate"),
     ("OC(=O)CCC(=O)ON1C(=O)CCC1=O", "4-[(2,5-dioxopyrrolidin-1-yl)oxy]-4-oxobutanoic acid"),   # an acid outranks it
-    ("CC(=O)ON(C)C", "1-[(dimethylamino)oxy]ethan-1-one"),                                  # open-chain N,:32068
+    ("CC(=O)ON(C)C", "1-[(dimethylamino)oxy]ethan-1-one"),                                  # open-chain N
     ("CC(=O)OC1CC(C)(C)N(OC(=O)c2ccccc2)C(C)(C)C1",
      "1-(benzoyloxy)-2,2,6,6-tetramethylpiperidin-4-yl acetate"),                            # another ester: not decided
     ("CC(=O)O[n+]1ccccc1", "1-(acetyloxy)pyridin-1-ium"),                                    # a cation outranks it

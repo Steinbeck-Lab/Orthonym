@@ -88,7 +88,7 @@ def test_min_ratio_fallback_constant_exists():
 
 @pytest.mark.integration
 def test_min_ratio_accept_constant_removed():
-    """Confirm the top-level ratio-accept gate constant is gone .
+    """Confirm the top-level ratio-accept gate constant is gone.
 
     The CONSTANT `_MIN_RATIO_ACCEPT` must not appear anywhere in
     composer.py source. Comments referencing it in the commit history
@@ -105,7 +105,7 @@ def test_min_ratio_accept_constant_removed():
 
 @pytest.mark.integration
 def test_cascade_ratio_min_constant_removed():
-    """Confirm the top-level cascade-ratio-min gate constant is gone .
+    """Confirm the top-level cascade-ratio-min gate constant is gone.
 
     The CONSTANT `_CASCADE_RATIO_MIN` must not appear anywhere in
     composer.py source.

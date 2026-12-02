@@ -2,7 +2,7 @@
 
 WHY
 ---
-Both JVM bridges shelled out ``java -jar...`` **per call**. Measured 2026-07-30 by
+Both JVM bridges shelled out ``java -jar ...`` **per call**. Measured 2026-07-30 by
 counting ``subprocess`` invocations whose argv contains ``java`` over 15 molecules
 spanning all naming classes: 65 spawns (4.33/molecule) before any fix, 37 (2.47/molecule)
 after the ``_java_available`` probe was cached in ``. Of those 37, **30 came
@@ -21,7 +21,7 @@ module does **not** reimplement either tool — it drives the *same* code the CL
 and it reproduces the CLI's own input/output framing exactly:
 
 * **OPSIN** — ``opsin/opsin-cli/.../Cli.java:interactiveSmilesOutput`` calls
-  ``nts.parseChemicalName(name, cfg)`` and writes ``result.getSmiles`` (nothing at all
+  ``nts.parseChemicalName(name, cfg)`` and writes ``result.getSmiles()`` (nothing at all
   when it is null) followed by a newline. ``generateOpsinConfigObjectFromCmd`` sets all
   five config flags explicitly from ``cmd.hasOption(...)``, so with no flags every one is
   ``false`` and with ``-r`` only ``allowRadicals`` is ``true``. We set all five explicitly
@@ -32,7 +32,7 @@ and it reproduces the CLI's own input/output framing exactly:
     - the CLI reads **line by line**, so a name containing a newline is two inputs to it
       and one to us. Those are NOT equivalent, so such names are refused here and the
       caller's subprocess path handles them.
-* **centres** — ``com.simolecule.centres.LabelCip`` exposes *only* ``main(String)``
+* **centres** — ``com.simolecule.centres.LabelCip`` exposes *only* ``main(String[])``
   (verified with ``javap``); there is no programmatic API to call, and reimplementing its
   logic would risk changing labels. So we invoke ``LabelCip.main`` with the identical argv
   and the identical temp file, capturing ``System.out`` into a ``ByteArrayOutputStream``.
@@ -57,9 +57,9 @@ SAFETY
 * **Fallback, never failure.** Every entry point returns a sentinel meaning "I could not
   do this; use your subprocess path" when jpype is absent, the jars are missing, or the
   JVM will not start. A missing JVM must never hard-fail a name (``centres_bridge``).
-* **fork-safe.** A JVM does not survive ``fork``, and ``eval/harness.py`` uses
+* **fork-safe.** A JVM does not survive ``fork()``, and ``eval/harness.py`` uses
   ``mp.Pool`` (processes). A child that inherited a parent's JVM would see
-  ``isJVMStarted == True`` while the JVM's threads no longer exist — and a JNI call into
+  ``isJVMStarted() == True`` while the JVM's threads no longer exist — and a JNI call into
   that is liable to crash the worker outright rather than raise something catchable. So we
   record the pid that actually called ``startJVM`` and refuse to touch a JVM started by any
   other pid. In the normal flow this never triggers (laziness means the parent starts no
@@ -105,7 +105,7 @@ _FORK_HOOK_REGISTERED = False
 
 # Live Java handles (populated by _start).
 _N2S_CLS = None        # uk.ac.cam.ch.wwmm.opsin.NameToStructure (the class)
-_N2S = None            #...and its singleton, built on FIRST OPSIN call (see _n2s)
+_N2S = None            # ...and its singleton, built on FIRST OPSIN call (see _n2s)
 _CFG_CLS = None        # uk.ac.cam.ch.wwmm.opsin.NameToStructureConfig
 _CFG_BY_RADICALS: dict = {}
 _LABELCIP = None       # com.simolecule.centres.LabelCip
@@ -137,10 +137,10 @@ def _reset_handles() -> None:
 
 
 def _drop_jpype_gc_callback_in_child() -> None:
-    """Runs in every ``fork`` child of a process that started the JVM.
+    """Runs in every ``fork()`` child of a process that started the JVM.
 
     JPype's ``startJVM`` adds ``_jpype._collect`` to ``gc.callbacks``; it ends every Python
-    collection by calling ``System.gc`` and waiting for the JVM's VM thread. A fork child
+    collection by calling ``System.gc()`` and waiting for the JVM's VM thread. A fork child
     has no JVM (only the forking thread survives), so its first garbage collection would
     wait forever on a thread that does not exist (audit 2026-10-13, defect 2). Dropping the
     callback in the child is correct for the child's own code too: it never has a JVM, and
@@ -149,7 +149,7 @@ def _drop_jpype_gc_callback_in_child() -> None:
     JPype's ``atexit`` hook ``_JTerminate`` calls ``_jpype.shutdown`` into the same dead JVM
     when ``jpype.config.onexit`` is true (the default), so a child that ends through
     ``sys.exit`` or by reaching the end of its script hangs too. ``multiprocessing`` children
-    end with ``os._exit`` and skip it; a plain ``os.fork`` child does not. The hook reads
+    end with ``os._exit`` and skip it; a plain ``os.fork()`` child does not. The hook reads
     ``onexit`` at exit time, so clearing it here turns the shutdown off in the child only.
     Never raises.
     """
@@ -158,22 +158,22 @@ def _drop_jpype_gc_callback_in_child() -> None:
         collect = getattr(_jpype, "_collect", None)
         if collect is not None:
             gc.callbacks[:] = [cb for cb in gc.callbacks if cb is not collect]
-    except Exception:  # pragma: no cover - a failing hook must not break fork
+    except Exception:  # pragma: no cover - a failing hook must not break fork()
         pass
     try:
         import jpype.config
         jpype.config.onexit = False
-    except Exception:  # pragma: no cover - a failing hook must not break fork
+    except Exception:  # pragma: no cover - a failing hook must not break fork()
         pass
 
 
 def _register_fork_hook_once() -> None:
-    """Register:func:`_drop_jpype_gc_callback_in_child` (once per process). Caller holds _LOCK."""
+    """Register :func:`_drop_jpype_gc_callback_in_child` (once per process). Caller holds _LOCK."""
     global _FORK_HOOK_REGISTERED
     if _FORK_HOOK_REGISTERED:
         return
     _FORK_HOOK_REGISTERED = True
-    if hasattr(os, "register_at_fork"):  # POSIX only; Windows has no fork
+    if hasattr(os, "register_at_fork"):  # POSIX only; Windows has no fork()
         os.register_at_fork(after_in_child=_drop_jpype_gc_callback_in_child)
 
 
@@ -251,7 +251,7 @@ def _start(pid: int) -> bool:
         return False
 
     if jpype.isJVMStarted():
-        # Started by someone else, or inherited across fork -- see "fork-safe".
+        # Started by someone else, or inherited across fork() -- see "fork-safe".
         # We cannot change a running JVM's classpath and cannot verify a
         # post-fork JVM without risking a crash, so refuse.
         if _STARTED_PID != pid:
@@ -283,7 +283,7 @@ def _start(pid: int) -> bool:
         opts = [f"-Xmx{xmx}", *JVM_HYGIENE_FLAGS, *_cds_options(classpath)]
         major = jdk_major(_jvm_library())
         if major is not None and major >= NATIVE_ACCESS_MIN_JDK:
-            # JDK 24+ prints a 4-line "restricted method... System::load" warning to stderr for JPype's own native
+            # JDK 24+ prints a 4-line "restricted method ... System::load" warning to stderr for JPype's own native
             # load; the option silences it. Only a JDK that knows the option gets it.
             opts.append("--enable-native-access=ALL-UNNAMED")
         ladder = [opts]
@@ -325,8 +325,8 @@ def _start(pid: int) -> bool:
 
     try:
         if opsin_jar:
-            # Bind the CLASS only. `getInstance` builds OPSIN's parse automaton
-            # (~0.8 s) and is deferred to the first OPSIN call by `_n2s`, so a
+            # Bind the CLASS only. `getInstance()` builds OPSIN's parse automaton
+            # (~0.8 s) and is deferred to the first OPSIN call by `_n2s()`, so a
             # molecule that only needs centres never pays for it. This is worth
             # doing because the worker model is processes with
             # maxtasksperchild=25: every worker recycle re-pays whatever start-up
@@ -434,7 +434,7 @@ def centres_available() -> bool:
 
 def opsin_stdout(name: str, allow_radicals: bool,
                  jar_path: Optional[str] = None) -> Tuple[Optional[str], bool]:
-    """Memoising front of:func:`_opsin_stdout_uncached` (Lever I, 2026-09-12): within one
+    """Memoising front of :func:`_opsin_stdout_uncached` (Lever I, 2026-09-12): within one
     naming scope the same (name, allow_radicals, jar_path) is parsed once; a served result is
     a pure function of the name, so the memo is exact. Unserved results are never cached, and
     nothing is cached outside a scope or in ORTHONYM_MEMO=verify mode."""
@@ -469,7 +469,7 @@ def opsin_stdout(name: str, allow_radicals: bool,
 
 def _same_jar(jar_path: str) -> bool:
     """True when ``jar_path`` names the jar the JVM was started with, in any spelling
-    (relative, symlinked,...). a performance pass R1: a relative spelling used to be
+    (relative, symlinked, ...). a performance pass R1: a relative spelling used to be
     refused, sending every oracle check to a fresh ``java -jar`` subprocess."""
     if _OPSIN_JAR is None:
         return False
@@ -526,7 +526,7 @@ def _opsin_stdout_uncached(name: str, allow_radicals: bool,
 
 
 #: How OPSIN refused a name, by ``(name, allow_radicals)``: ``(kind, locant)`` (:func:`refusal_kind`,
-#::func:`refusal_locant`). Filled by:func:`_opsin_stdout_uncached` from the message of the parse it makes,
+#: :func:`refusal_locant`). Filled by :func:`_opsin_stdout_uncached` from the message of the parse it makes,
 #: so a caller that asks after a read-back that found no structure costs no second parse.
 _REFUSALS: "collections.OrderedDict[tuple, Tuple[str, Optional[str]]]" = collections.OrderedDict()
 _REFUSALS_MAX = 20000
@@ -546,13 +546,13 @@ def refusal_locant(message: Optional[str]) -> Optional[str]:
 
 
 def refusal_kind(message: Optional[str]) -> str:
-    """The kind of an OPSIN 2.9.0 refusal, from the message of ``OpsinResult.getMessage``.
+    """The kind of an OPSIN 2.9.0 refusal, from the message of ``OpsinResult.getMessage()``.
 
     ``"grammar"``: no tokenisation of the name exists (``Parser.parse``: "<name> is unparsable due to the
-    following being uninterpretable:..."); ``"locant"``: the name tokenised and the structure builder asked
+    following being uninterpretable: ..."); ``"locant"``: the name tokenised and the structure builder asked
     for a locant the fragment does not have (``Fragment.getAtomByLocantOrThrow``: "Could not find the atom
-    with locant X.",:func:`refusal_locant`); ``"other"``: any other message (a valency, an assignment of
-    double bonds, a polycyclic spiro system's locant, a name that is a substituent,...), which says nothing
+    with locant X.", :func:`refusal_locant`); ``"other"``: any other message (a valency, an assignment of
+    double bonds, a polycyclic spiro system's locant, a name that is a substituent, ...), which says nothing
     about where the name was refused."""
     text = message or ""
     if " is unparsable due to the following being uninterpretable" in text:
@@ -616,7 +616,7 @@ def opsin_refusal(name: str, allow_radicals: bool = False) -> Optional[Tuple[str
 
 
 def opsin_refusal_kind(name: str, allow_radicals: bool = False) -> Optional[str]:
-    """The kind of:func:`opsin_refusal`: ``"grammar"``, ``"locant"`` or ``"other"``; None where that is None."""
+    """The kind of :func:`opsin_refusal`: ``"grammar"``, ``"locant"`` or ``"other"``; None where that is None."""
     refusal = opsin_refusal(name, allow_radicals)
     return refusal[0] if refusal else None
 
@@ -632,7 +632,7 @@ def opsin_warnings(name: str, allow_radicals: bool = True) -> Tuple[Tuple[str, s
     raises no warning or rejects the name. Same parse and configuration as
     :func:`opsin_stdout`; memoised the same way (a pure function of the name).
 
-    Raises:class:`OpsinUnavailable` when the in-process path cannot serve the name (no
+    Raises :class:`OpsinUnavailable` when the in-process path cannot serve the name (no
     JVM or jar, an embedded newline, a Java-side failure); an unserved answer is never
     cached."""
     from .assembly.memo import _MODE as _memo_mode, _process_cache, _PROCESS_MAX

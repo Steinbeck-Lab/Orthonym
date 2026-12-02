@@ -42,10 +42,10 @@ class TestBoronicAcidNaming:
         assert features.principal_group == "boronic_acid"
 
     def test_boronic_acid_prefix_form_in_seniority(self):
-        """Boronic acid prefix is 'borono' (;.
+        """Boronic acid prefix is 'borono' ( ).
 
         -B(OH)2 has the *preselected* prefix 'borono' (Blue Book /
-         retained); 'dihydroxyboranyl' is the non-PIN systematic
+        retained); 'dihydroxyboranyl' is the non-PIN systematic
         alternative. Updated from the pre-G2 'dihydroxyboranyl' assertion.
         """
         from orthonym.rules.seniority import PREFIX_FORMS

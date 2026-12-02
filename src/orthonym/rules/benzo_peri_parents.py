@@ -1,10 +1,10 @@
 """Benzo rings ortho-fused to a peri-fused retained parent: 'hexabenzo[a,d,g,l,o,r]ovalene'.
 
- (the Blue Book): the peripheral sides of the base component are lettered "a, b, c, etc.... the
+(the Blue Book): the peripheral sides of the base component are lettered "a, b, c, etc. ... the
 side 1,2 being 'a'", and the letters are "as low as possible"; the benzo prefixes are multiplied ('dibenzo[a,j]-
 anthracene'). The base component is the component with the most rings: ovalene (10 rings) and
 coronene (7 rings) are named here, with the numbering ``data.polycyclic_data`` holds for them (OPSIN's own); a
-system that also holds another component with as many rings (b), the Blue Book) keeps the name
+system that also holds another component with as many rings (the Blue Book) keeps the name
 below the PIN (its base is not decided here). Every candidate is a name for the caller to read back; the bare system only (no substituent).
 """
 from functools import lru_cache
@@ -120,7 +120,7 @@ def _component_smiles(name: str) -> Optional[str]:
 
 def _other_component_with_as_many_rings(mol, stem: str, rings: int) -> Optional[str]:
     """A parent component other than ``stem`` that ``mol`` contains with at least ``rings`` rings, or None: such a
-    component decides the base by (b) "a component containing the greater number of rings" (or by a later
+    component decides the base by "a component containing the greater number of rings" (or by a later
     criterion on a tie), so the name of ``stem`` is not the PIN. The retained names of Table 2.7 and the acenes,
     phenes and helicenes of up to the ring count of ``mol``; a component OPSIN gives no structure for is no
     evidence either way and is skipped."""

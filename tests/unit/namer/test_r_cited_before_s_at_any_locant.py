@@ -1,15 +1,15 @@
 """R is cited before S whatever locant each is attached at (names).
 
-``### **** Sequence Rule **4a**`` (``the Blue Book``), its example (``:45465``)::
+``### Sequence Rule **4a**`` (the Blue Book), its example::
 
     (2R,3s,4S,6R)-2,6-dichloro-5-[(1R)-1-chloroethyl]-3-[(1S)-1-chloroethyl]heptan-4-ol (PIN)
 
-cites the (1R)-chloroethyl first, at the HIGHER locant 5; ``****`` (``:22603``, under ``### ****
+cites the (1R)-chloroethyl first, at the HIGHER locant 5```` (under ``###
 CRITERIA RELATED ONLY TO CONFIGURATION``): "When names based on alphanumerical order and isotopic descriptors are the
 same, further choice depends on the alphabetic order of the stereochemical descriptors 'R' and 'S'". The locant a
-prefix is attached at is no tier of the order of citation: ``****`` (``:3517``, under ``### ****
+prefix is attached at is no tier of the order of citation: ```` (under ``###
 ALPHANUMERICAL ORDER``) compares only the locants INSIDE the prefix names ("the fact that 'N' is lower than '4' is
-irrelevant", ``:3527``).
+irrelevant").
 
 Every row below named the S prefix first: the sites that write the order of citation tied the two names in
 and let the locant they are attached at, or the order the atoms were written in, decide. The numbering of each
@@ -100,7 +100,7 @@ def test_r_is_cited_before_s_when_the_numbering_is_a_choice(smiles, why):
 
 
 def test_the_book_example_that_the_engine_can_name():
-    """``4-{3,4-bis[(1R)-1-chloroethyl]phenoxy}-1,2-bis[(1S)-1-chloroethyl]benzene (PIN)`` (:22597), parsed by OPSIN
+    """``4-{3,4-bis[(1R)-1-chloroethyl]phenoxy}-1,2-bis[(1S)-1-chloroethyl]benzene (PIN)``, parsed by OPSIN
     to the SMILES below: the name is the one the book prints."""
     jar_or_skip("opsin")
     smiles = "Cl[C@H](C)C=1C=C(OC2=CC(=C(C=C2)[C@H](C)Cl)[C@H](C)Cl)C=CC1[C@@H](C)Cl"
@@ -108,7 +108,7 @@ def test_the_book_example_that_the_engine_can_name():
                                      "benzene")
 
 
-#: ``****`` (:3517): the locants INSIDE the prefix names decide, not those they are attached at.
+#: ````: the locants INSIDE the prefix names decide, not those they are attached at.
 P_14_5_4 = [
     ("CCC(C)CC1CCC(=O)C(CCC(C)C)C1", "4-(2-methylbutyl)-2-(3-methylbutyl)cyclohexan-1-one"),
     ("CCC(C)CC1CC(CCC(C)C)CCC1=O", "2-(2-methylbutyl)-4-(3-methylbutyl)cyclohexan-1-one"),
@@ -117,16 +117,16 @@ P_14_5_4 = [
 
 @pytest.mark.parametrize("smiles, expected", P_14_5_4)
 def test_the_locant_a_prefix_is_attached_at_is_no_tier_of_the_order_of_citation(smiles, expected):
-    """``4-(2-methylbutyl)-N-(3-methylbutyl)aniline (PIN)`` (:3523): "for ordering the substituents '2' is lower
-    than '3'; the fact that 'N' is lower than '4' is irrelevant" (:3527); ``6-(1-chloroethyl)-5-(2-chloroethyl)-1H-indole
-    (PIN)`` (:3529) cites the prefix at the higher locant first."""
+    """``4-(2-methylbutyl)-N-(3-methylbutyl)aniline (PIN)``: "for ordering the substituents '2' is lower
+    than '3'; the fact that 'N' is lower than '4' is irrelevant"; ``6-(1-chloroethyl)-5-(2-chloroethyl)-1H-indole
+    (PIN)`` cites the prefix at the higher locant first."""
     jar_or_skip("opsin")
     assert name_compound(smiles) == expected
     assert name_is_rt_exact(expected, smiles)
 
 
-#: The locants INSIDE the prefix names,:3517) come before the configuration: ``****`` (:22603) is for
-#: "names based on alphanumerical order... the same", and 1-chloropropyl and 2-chloropropyl are not. The numbering of
+#: The locants INSIDE the prefix names come before the configuration: ```` is for
+#: "names based on alphanumerical order ... the same", and 1-chloropropyl and 2-chloropropyl are not. The numbering of
 #: the chain is fixed by the suffix, so N1 and N3 stand where they do. Best-effort tier, the general engine: its keys
 #: had the letters, then R/S, and a prefix met first was cited first otherwise.
 LOCANTS_INSIDE_BEFORE_CONFIGURATION = [
@@ -152,7 +152,7 @@ def test_the_locants_inside_the_names_come_before_the_configuration(label, smile
 
 
 #: C-prefixes of a polyamine carry their attachment locant in their text ('2-[(2S)-butan-2-yl]'); the numbering is
-#: fixed by the amines and their N-methyls, so R stands at the higher locant and is cited first (:45465).
+#: fixed by the amines and their N-methyls, so R stands at the higher locant and is cited first.
 POLYAMINE_C_PREFIXES = [
     ("pentane-1,5-diamine, two C-prefixes", "CNCC(CC(CN(C)C)[C@H](C)Cl)[C@@H](C)Cl",
      "4-[(1R)-1-chloroethyl]-2-[(1S)-1-chloroethyl]-N1,N1,N5-trimethylpentane-1,5-diamine"),

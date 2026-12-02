@@ -7,21 +7,21 @@ dianhydride`` ("Unexpected number of words in anhydride") and the multiplied cha
 default tier gave for the PubChem rows that reach the carve-out were the name of another molecule (an acid
 residue named as a chain: a hydroxy group, a double bond, a ring or a stereo centre of it lost).
 
- Di- and polyanhydrides (the Blue Book): "Di- and polyanhydrides have two or more
+Di- and polyanhydrides (the Blue Book): "Di- and polyanhydrides have two or more
 -CO-O-CO- or related groups, such as -SO2-O-SO2-, respectively. They are named using the class name
 'dianhydride', 'trianhydride', etc., preceded by the names of the acid groups cited as separate words."
- Mixed anhydrides (:32253) cites an acid "without the class name 'acid'", so each word of the name is
-an acid name without its 'acid', and OPSIN reads ``<word> acid``. (:32380) cites the acid groups
-"in their order of occurrence in the structure... The numerical prefix 'di-' is used", 'diacetic butanedioic
-dianhydride (PIN)' (:32386); (:32443) gives the chalcogen analogues 'bis(thioanhydride)'
-('diacetic butanedioic bis(thioanhydride) (PIN)',:32446); (:36925) 'tetraacetic hypodiphosphoric
-tetraanhydride (PIN)' (:36933) names the anhydrides of a polynuclear non-carbon oxoacid with the same words.
+Mixed anhydrides cites an acid "without the class name 'acid'", so each word of the name is
+an acid name without its 'acid', and OPSIN reads ``<word> acid``. cites the acid groups
+"in their order of occurrence in the structure ... The numerical prefix 'di-' is used", 'diacetic butanedioic
+dianhydride (PIN)'; gives the chalcogen analogues 'bis(thioanhydride)'
+('diacetic butanedioic bis(thioanhydride) (PIN)'); 'tetraacetic hypodiphosphoric
+tetraanhydride (PIN)' names the anhydrides of a polynuclear non-carbon oxoacid with the same words.
 
 The name is read back as follows, with nothing taken from the producer of the name.
 
 1. Each word is split into a multiplier and an acid name in every way the multiplier spellings allow
    (``bis(X)``, ``di(X)``, ``diX`` and the word as it stands), and OPSIN reads ``<acid> acid`` to a structure
-   (and reads it once: no ``APPEARS_AMBIGUOUS`` warning, Citation of locants,:2869).
+   (and reads it once: no ``APPEARS_AMBIGUOUS`` warning, Citation of locants).
 2. The input is split at each of its anhydride links, an oxygen (or chalcogen) atom between an acyl carbon and
    a second acyl or oxoacid centre, into the acids it would give by hydrolysis; the acids of the reading and
    these must be the same set (full InChIKeys, so a lost stereo centre or double bond shows here), and the
@@ -32,7 +32,7 @@ The name is read back as follows, with nothing taken from the producer of the na
    unsymmetrical diacid between two different acids, with no locants to say which way round it lies) is no
    proof of the input: it is not verified.
 4. The descriptors of each acid, labelled as a free acid, must be those the same atoms have in the whole structure
-   (``perception.stereo.assign_stereochemistry``;, the Blue Book): a word that states the free-acid
+   (``perception.stereo.assign_stereochemistry``; the Blue Book): a word that states the free-acid
    configuration of an atom the link makes another configuration is the name of the same structure with a wrong
    descriptor, and it is not verified.
 

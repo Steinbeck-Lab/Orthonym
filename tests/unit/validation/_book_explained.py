@@ -8,8 +8,8 @@ Keys are (book line, name as printed, rule)."""
 _LISTING = ("a listing row prints the ring component without its indicated hydrogen; P-14.7.1 "
             "(:3721) and P-25.7.1.3.1 (:14605, :14607) require it in a PIN")
 
-#: listing rows of (Table 2.9, heading:11700, rows:11708-:11714) and
-#: (:11801-:11811), and the amplificant table (:14896); the Table 2.9 listing also
+#: listing rows of (Table 2.9, heading, rows) and
+#:, and the amplificant table; the Table 2.9 listing also
 #: prints 'indole (PIN)'
 LISTING_ROWS = {
     (11708, "arsindole", "P-14.7.1"): "P-25.2.1 listing row (:11708); " + _LISTING,
@@ -24,8 +24,8 @@ LISTING_ROWS = {
     (14898, "pyrrole", "P-14.7.1"): "P-26.2.2.1 amplificant table (:14896); the PIN is 1H-pyrrole (:3721)",
 }
 
-#: rows against the book's own rule: (:3448) alphabetizes 'chlorophenyl' before
-#: 'hydroxy' (this stereo example cites N-hydroxy first); (:2869) 'all locants must
+#: rows against the book's own rule: alphabetizes 'chlorophenyl' before
+#: 'hydroxy' (this stereo example cites N-hydroxy first); 'all locants must
 #: be cited' (the book writes the suffix locant beside other locants 8 times for
 #: cyclohexane-1-carboxylic acid and 12 times for ethan-1-ol, and omits it once each, these rows)
 OWN_RULE_ROWS = {

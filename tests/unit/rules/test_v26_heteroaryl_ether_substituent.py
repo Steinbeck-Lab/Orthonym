@@ -5,7 +5,7 @@ classify_substituent counted the arm carbons and DROPPED the O/S/Se root, so the
 coverage check declined the candidate -> unknown (methoxypyridine, methylsulfanyl-
 pyridine, and the triazine flagship all failed). The get_heterocycle_substituents
 loop now detects a single-bond O/S/Se/Te ether root and emits the (R)oxy /
-(R)sulfanyl / (R)selanyl / (R)tellanyl prefix /: the O case
+(R)sulfanyl / (R)selanyl / (R)tellanyl prefix (/): the O case
 uses the fragment namer's contracting O-attach path (methoxy, not methyloxy); the
 chalcogens name the arm + stem with enclosure for a complex arm. Fail-closed.
 """
@@ -30,7 +30,7 @@ def test_triazine_flagship():
     # (N2/N4 assignment follows the ring numbering; RT-verified either way.)
     # The N-prefixes are cited in one alphanumerical series with the ring prefixes,
     # (the Blue Book): 'tert-butyl' files under 'b' ('4-butyl-4-tert-
-    # butylcyclohexan-1-ol (PIN)',:3465), before 'cyclopropyl'.
+    # butylcyclohexan-1-ol (PIN)'), before 'cyclopropyl'.
     assert name_compound("CSc1nc(NC2CC2)nc(NC(C)(C)C)n1") == \
         "N4-tert-butyl-N2-cyclopropyl-6-(methylsulfanyl)-1,3,5-triazine-2,4-diamine"
 
@@ -40,7 +40,7 @@ def test_triazine_flagship():
     ("Cc1ccccn1", "2-methylpyridine"),
     ("Clc1ccccn1", "2-chloropyridine"),
     # O-ether on benzene (different handler) unaffected
-    # a review RISK 7: bare anisole IS the PIN (the Blue Book / the Blue Book)
+    # a review RISK 7: bare anisole IS the PIN (the Blue Book)
     ("COc1ccccc1", "anisole"),
 ])
 def test_regression_guards(smi, pin):

@@ -1,12 +1,12 @@
 """Detachable amide-type prefixes of an acyclic chain substituent (lane/l17 item 12).
 
 ``assembly.substituent_naming`` names a chain substituent from its bonds: it enumerates the groups on the chain,
-numbers the chain from the free valence and cites each group as a prefix,. Two of its passes for a
+numbers the chain from the free valence and cites each group as a prefix. Two of its passes for a
 pendant amide-type group live here, each a function of the molecule and the atoms handed in:
 
-*:func:`consume_acylated_nitrogen` -- a pendant acylated nitrogen -N(R')-CO-R or -N(R')-SO2-R on a chain carbon is
+* :func:`consume_acylated_nitrogen` -- a pendant acylated nitrogen -N(R')-CO-R or -N(R')-SO2-R on a chain carbon is
   the method-(1) amido prefix of (the Blue Book), like the same group on a ring or a parent chain;
-*:func:`consume_sulfamoyl` -- a sulfonamide -SO2-NR2 on a chain carbon, moved from the producer unchanged.
+* :func:`consume_sulfamoyl` -- a sulfonamide -SO2-NR2 on a chain carbon, moved from the producer unchanged.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from rdkit import Chem
 def consume_acylated_nitrogen(mol, sub_set, attach_idx, consumed, add_prefix) -> None:
     """Consume every pendant acylated nitrogen of the chain substituent ``sub_set`` as an amido prefix on its host
     carbon (``n_acyl_amido.chain_acylated_n_prefix``): the group's atoms join ``consumed`` and the prefix, enclosed
-    when it is compound, the Blue Book; marks escalate by,:7444: '(N-methylacetamido)',
+    when it is compound (the Blue Book; marks escalate by: '(N-methylacetamido)',
     but the simple 'acetamido' bare, '(acetamidomethyl)'), is handed to ``add_prefix(host, prefix)``. None is consumed in
     a molecule with a dipeptide unit, nor in a fragment the engine cut from one (``n_acyl_amido.in_peptide``, which says what
     the scoping is and what it was measured to change)."""
@@ -42,8 +42,8 @@ def consume_acylated_nitrogen(mol, sub_set, attach_idx, consumed, add_prefix) ->
 
 def _is_ketone_acyl(mol, sub_set, attach) -> bool:
     """True when ``attach``, the free-valence carbon of a chain substituent, is the carbonyl carbon of an acyl group
-    on a carbon (a ketone,; its parent-side neighbour is a carbon) whose chain continues on a carbon:
-    '(N-methylacetamido)acetyl' "substitution on acyl groups is identical to that of acids",
+    on a carbon (a ketone, its parent-side neighbour is a carbon) whose chain continues on a carbon:
+    '(N-methylacetamido)acetyl' ("substitution on acyl groups is identical to that of acids"
     "Substituents of the types -NH-CO-R and -NH-SO2-R", ``acyl_prefix.acyl_prefix_text`` writes the acyl name from the
     prefixes the chain holds). An acyl group on N or O (an amide, an ester) keeps its own prefix tiers."""
     outside = [n for n in attach.GetNeighbors() if n.GetIdx() not in sub_set]
@@ -60,7 +60,7 @@ def consume_sulfamoyl(mol, sub_set, attach_idx, consumed, _add_prefix, _ring_inf
     """Moved unchanged from ``substituent_naming._name_polyfunctional_acyclic_substituent_impl`` (its pass 1f); the
     producer's own helpers are handed in, so this module imports nothing from it.
 
-    Pass 1f (a phase E2c, /, WRONG-MOLECULE
+    Pass 1f (a phase E2c, / WRONG-MOLECULE
     RISK): a sulfonamide -S(=O)(=O)-NH2/-NHR/-NR2 hanging off a backbone
     carbon is the retained 'sulfamoyl' prefix, or its N-substituted
     '(R-sulfamoyl)'/'(dialkylsulfamoyl)' form -- '(methylsulfamoyl)methyl'

@@ -1,26 +1,26 @@
-"""(c) — omission of a trivial mono-suffix locant on a ring (Phase C tranche A).
+"""— omission of a trivial mono-suffix locant on a ring (Phase C tranche A).
 
-Governing rule chain, verbatim from ``the Blue Book Blue Book``:
+Governing rule chain, verbatim from the Blue Book:
 
-```` "Citation of locants" (``:2869``) is **DENY BY DEFAULT** —
+"Citation of locants" is **DENY BY DEFAULT** —
 
     "if any locants are essential … then all locants must be cited for the parent
      structure or that structural unit"
 
-so ```` "Omission of locants" (``:2871``) grants narrow LICENCES, and its own
+so "Omission of locants" grants narrow LICENCES, and its own
 preamble says *"for absolute clarity in preferred IUPAC names it is necessary to be
 prescriptive about when omission of locants is permissible."*
 
-The licence exercised here, (c), is witnessed verbatim:
+The licence exercised here, is witnessed verbatim:
 
-    ``:14916`` "by suffixes, such as 'cyclohexanecarboxylic acid' (PIN) and
+    "by suffixes, such as 'cyclohexanecarboxylic acid' (PIN) and
                  'cyclohexanone' (PIN)"
-    ``:26854`` "(1) cyclopentanol (PIN)"
+    "(1) cyclopentanol (PIN)"
 
 ROOT CAUSE this file guards (found by a validated call-trace, 2026-07-28):
 ``_handler_shared._generate_suffix`` gates its whole elision block — including
 the ``should_omit_locant_one`` call — on ``features.principal_chain`` being non-empty
-(``:411``). A RING parent has no principal chain, so **rings never reached the elision
+. A RING parent has no principal chain, so **rings never reached the elision
 logic at all**, and the non-terminal ring branch cited the locant unconditionally. The
 sibling TERMINAL ring branch already withheld it, which is why ``cyclohexanecarbaldehyde``
 was correct while ``cyclohexan-1-one`` was not.
@@ -38,7 +38,7 @@ def _name(smiles: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# 1. The licence fires — trivial mono-suffix locant on a saturated carbocycle #
+# 1. The licence fires — trivial mono-suffix locant on a saturated carbocycle  #
 # --------------------------------------------------------------------------- #
 class TestLicensedOmission:
     @pytest.mark.parametrize("smiles,expected,authority", [
@@ -54,8 +54,8 @@ class TestLicensedOmission:
 
 
 # --------------------------------------------------------------------------- #
-# 2. The deny-default holds — every one of these MUST keep its locant #
-# (the Part-D tripwire set; each asserts the whole name) #
+# 2. The deny-default holds — every one of these MUST keep its locant          #
+#    (the Part-D tripwire set; each asserts the whole name)                    #
 # --------------------------------------------------------------------------- #
 class TestDenyByDefault:
     @pytest.mark.parametrize("smiles,expected,why", [
@@ -148,7 +148,7 @@ class TestDenyByDefault:
 
 
 # --------------------------------------------------------------------------- #
-# 3. The predicate itself, unit-level #
+# 3. The predicate itself, unit-level                                         #
 # --------------------------------------------------------------------------- #
 class TestPredicateDeniesByDefault:
     @staticmethod

@@ -3,7 +3,7 @@ cannot see a hydrogen.
 
 The standard InChIKey does not see the hydrogens of an over-valent halogen: ``C[Cl-]1CCCCC1`` and ``C[ClH-]1CCCCC1``
 have one key, and so do ``C1CC[Cl]CC1`` and ``C1CC[ClH]CC1``. A name of such a drawing that reads back to the key can
-still hold one hydrogen more or less on the halogen.:func:`depiction_matches` compares the two graphs with every atom
+still hold one hydrogen more or less on the halogen. :func:`depiction_matches` compares the two graphs with every atom
 labelled by its element, isotope, formal charge and hydrogen count, so that difference is seen.
 
 Hydrogen counts follow the OpenSMILES rules: a bracket atom has the hydrogens written in it; an atom outside brackets

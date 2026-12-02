@@ -18,7 +18,7 @@ class TestStereoDetectionRegex:
     """Test the stereo detection regex for correct matching."""
 
     # The fixed regex: allows zero or more digits before R/S/E/Z,
-    # requires closing)-
+    # requires closing )-
     PATTERN = r'\(\d*[RSrsEZez]\)-'
 
     def test_locanted_R(self):

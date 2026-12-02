@@ -25,7 +25,7 @@ def _raw():
 
 @pytest.mark.unit
 class TestTask91EtaCarveOut:
-    """: the raw producer (the validity gate is off under pytest without the opsin_gate mark) builds the
+    """the raw producer (the validity gate is off under pytest without the opsin_gate mark) builds the
     eta-hapto names. With the gate on they ship at no tier: OPSIN reads no eta name and (the Blue Book)
     gives them no PIN (user decision 2026-11-01)."""
 
@@ -42,7 +42,7 @@ class TestTask91EtaCarveOut:
         # (item 4): neutral propene C=CC (C3H6) is NOT the η³-prop-2-en-1-yl
         # anion (C3H5) — naming it so drops 1 H per ligand (C6H12Ni named for a
         # C6H10Ni constitution). The conservation veto declines -> abstain
-        # (organometallics out of scope,. See _organometallic_conserves.
+        # (organometallics out of scope). See _organometallic_conserves.
         assert (
             Orthonym().name("[Ni].[CH2]=CC.[CH2]=CC", on_failure="label")
             == "nickel compound (not supported)"
@@ -62,7 +62,7 @@ class TestTask91EtaCarveOut:
     def test_cymantrene_anion_declines(self):
         # 'Compounds with at least one metal-carbon single bond'
         # (the Blue Book): a charged complex carries its charge number,
-        # 'pentaammine(ethanido)osmium(1+) chloride' (:39793). The name
+        # 'pentaammine(ethanido)osmium(1+) chloride'. The name
         # 'tricarbonyl(η⁵-cyclopentadienyl)manganese' states a neutral complex,
         # so it does not describe the net -1 input; the engine declines rather
         # than ship a wrong structure (core principle 2).
@@ -178,7 +178,7 @@ class TestTask92CovalentMetalCarbonPredicate:
 
 @pytest.mark.unit
 class TestTask93CarbonylStockDecision:
-    """BB verbatim, P6a.pdf pp. examples): every neutral-metal
+    """BB verbatim (P6a.pdf pp. examples): every neutral-metal
     carbonyl PIN example given ('tricarbonyliron', 'dicarbonyl...molybdenum')
     OMITS the Stock oxidation number. Cationic examples use ionic charge
     notation ('molybdenum(1+)'), never a Roman-numeral Stock number, for a
@@ -247,7 +247,7 @@ class TestTask95Metallacycle:
     (skeletal replacement name)'. Orthonym ships the skeletal-replacement
     form (systematic/PIN-style per project convention; the BB explicitly
     withholds an official PIN designation for transition-metal
-    organometallics at."""
+    organometallics at)."""
 
     def test_platinacyclopentadiene(self):
         assert (
@@ -273,7 +273,7 @@ class TestTask95Metallacycle:
 
 
 # ---------------------------------------------------------------------------
-# Task 9.6 -- dimetal seniority tractable; fail-closed)
+# Task 9.6 -- dimetal seniority (tractable; fail-closed)
 # ---------------------------------------------------------------------------
 
 
@@ -285,7 +285,7 @@ class TestTask96DimetalClass1Class2:
     group ('diphenylstibanyl') on the organic ligand."""
 
     def test_mu_bridge_dinuclear_fails_closed(self):
-        """ (two class-1 metals + mu-bridge) is the hardest
+        """(two class-1 metals + mu-bridge) is the hardest
         construct -- explicitly deferred (design-contract). Must fail
         closed, never guess a partial/atom-dropping name."""
         smi = "c1cc(sc1[Hg]O)[Hg]c1ccncc1[As](C)C"
@@ -293,13 +293,13 @@ class TestTask96DimetalClass1Class2:
         assert name.endswith("(not supported)")
 
     def test_class1_class2_dimetal_p6952_built(self):
-        """ (BUILD): class-1 central metal (Hg, Group 12) +
+        """(BUILD): class-1 central metal (Hg, Group 12) +
         class-2 substituent metalloid (Sb, Group 15). Named additively with
         Hg as central atom, the Sb-bearing aryl cited as the recursive
         substituent '4-(diphenylstibanyl)phenyl'. BB worked example
         VERBATIM (the Blue Book). The complex ligand's enclosing marks
-        upgrade to '' nesting, since the name already contains
-        ''). Was previously deferred/fail-closed; now built via a class-
+        upgrade to '[]' (nesting, since the name already contains
+        '()'). Was previously deferred/fail-closed; now built via a class-
         aware metal partition + Group-12 recursive ligand naming + a general
         'stibanyl' substituent primitive (mirrors the arsanyl machinery)."""
         smi = "c1ccc(cc1)[Hg]c1ccc(cc1)[Sb](c1ccccc1)c1ccccc1"
@@ -332,7 +332,7 @@ class TestSigmaLigandNamerFailsClosed:
     """``_ligand_name_from_atoms`` classified alkyl ligands by INTERNAL DEGREE
     ONLY, so it could not tell an n-alkyl attached at a chain END (propyl) from
     a branched isomer attached at an INTERNAL carbon (isopropyl, sec-butyl) —
-    both give the degree pattern {1, 1, 2,...} — and it never inspected bond
+    both give the degree pattern {1, 1, 2, ...} — and it never inspected bond
     order, so an allyl / propargyl backbone read as the saturated n-alkyl. It
     therefore named isopropyl-/allyl-/sec-butyl-metal fragments as the linear
     n-alkyl, silently dropping the branch or the C=C/C#C: a DIFFERENT molecule.
@@ -363,10 +363,10 @@ class TestSigmaLigandNamerFailsClosed:
         assert self._lig("C#CC[Ti]") is None        # propargyl (C#C was dropped)
 
     @pytest.mark.parametrize("smi", [
-        "CC(C)[Ti](Cl)(Cl)Cl",   # isopropyl-TiCl3 (was → trichlorido(propyl)titanium)
-        "C=CC[Ti](Cl)(Cl)Cl",    # allyl (was → …(propyl)…, C=C dropped)
-        "C#CC[Ti](Cl)(Cl)Cl",    # propargyl (was → …(propyl)…, C#C dropped)
-        "CCC(C)[Ti](Cl)(Cl)Cl",  # sec-butyl (was → (butyl)trichloridotitanium)
+        "CC(C)[Ti](Cl)(Cl)Cl",   # isopropyl-TiCl3  (was → trichlorido(propyl)titanium)
+        "C=CC[Ti](Cl)(Cl)Cl",    # allyl            (was → …(propyl)…, C=C dropped)
+        "C#CC[Ti](Cl)(Cl)Cl",    # propargyl        (was → …(propyl)…, C#C dropped)
+        "CCC(C)[Ti](Cl)(Cl)Cl",  # sec-butyl        (was → (butyl)trichloridotitanium)
         "CC(C)[Fe]Cl",           # class fires across whitelisted metals
         "CC(C)[V](Cl)Cl",
     ])

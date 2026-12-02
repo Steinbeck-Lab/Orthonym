@@ -1,6 +1,6 @@
 """Unit tests for compound class pre-routing infrastructure.
 
-Tests classify_compound_class which routes molecules to class-specific
+Tests classify_compound_class() which routes molecules to class-specific
 handlers before the 33-handler cascade. The function returns a class label
 (steroid, alkaloid, terpene, carbohydrate) or None for general routing.
 
@@ -10,7 +10,7 @@ Test classes:
 - TestClassifyTerpene: Terpene molecules classified as 'terpene'
 - TestClassifyCarbohydrate: Carbohydrate molecules classified as 'carbohydrate'
 - TestClassifyGeneral: Non-NP molecules return None
-- TestSugarInMainCascade: Sugar detection wired into name_compound
+- TestSugarInMainCascade: Sugar detection wired into name_compound()
 - TestExistingNPPreserved: Existing NP detection order preserved
 """
 
@@ -22,7 +22,7 @@ from orthonym import name_compound
 from tests.support.read_back import mol as _mol
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
 
@@ -190,7 +190,7 @@ class TestClassifyGeneral:
 
 @pytest.mark.unit
 class TestSugarInMainCascade:
-    """Sugar detection wired into name_compound returns sugar name."""
+    """Sugar detection wired into name_compound() returns sugar name."""
 
     def test_glucose_nonstereo_returns_sugar_name(self):
         """A hexopyranose WITHOUT stereo takes the systematic oxane name; a
@@ -202,11 +202,11 @@ class TestSugarInMainCascade:
         hexopyranoses reduce to the one skeleton ``OCC1OC(O)C(O)C(O)C1O``, and
         the sugar base name is itself configurational: "Systematic
         carbohydrate names", paragraph (the Blue Book) "The configuration of >CH-OH
-        groups of the sugar is designated by the configurational prefix(es)...
+        groups of the sugar is designated by the configurational prefix(es) ...
         such as 'glycero', 'gluco', 'manno', etc. Each name is qualified by a 'D'
         or 'L' stereodescriptor". 'glucopyranose' for a ring that has no
         stereocentres defined asserts four centres the input does not carry (OPSIN
-        2.9.0 reads 'glucopyranose' to...-GASJEMHNSA-N, the input is
+        2.9.0 reads 'glucopyranose' to ...-GASJEMHNSA-N, the input is
         an InChIKey), so the non-stereo fallback refuses a skeleton
         shared by several base names and the systematic namer supplies the name that
         is true of the input; it reads back to the input's full InChIKey.

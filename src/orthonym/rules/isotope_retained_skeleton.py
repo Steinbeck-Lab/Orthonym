@@ -6,8 +6,8 @@ def retained_skeleton_dropped(pin_name, style, original, nonsubstitutable) -> bo
     position for the label (``isotopes._ISOTOPE_NONSUBSTITUTABLE_RETAINED``, passed as ``nonsubstitutable``), and, at the PIN tier, a retained amino-acid name with
     a label at a position the retained name does not number. (inserted 1 December 2021): "When the nuclide is
     located at a position in a retained name that is not numbered, a systematic name that identifies separately the
-    relevant atom is used for the IUPAC preferred name"; (:50943) identifies no PIN for 'glycine'. A completely
-    labelled molecule names no position,:44196, '(2H6)benzene (PIN)'): it keeps the retained name
+    relevant atom is used for the IUPAC preferred name"; identifies no PIN for 'glycine'. A completely
+    labelled molecule names no position ('(2H6)benzene (PIN)'): it keeps the retained name
     ('(2H5)glycine', below the PIN)."""
     if pin_name in nonsubstitutable:
         return True

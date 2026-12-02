@@ -9,30 +9,30 @@ names differ: ``…-2-methylpiperazin-1-yl}…`` against ``…-3-methylpiperazin
 acetate`` against ``…-en-11-yl acetate``, a butenoate chain against a propenoate chain.
 
 The Blue Book decides between such names. The criteria are applied in this order
-(the Blue Book, " SENIORITY OF ACYCLIC CHAINS (THE PRINCIPAL CHAIN)":20916, "
-SENIORITY CRITERIA APPLICABLE TO RINGS, RING SYSTEMS, OR ACYCLIC CHAINS":21014, " CRITERIA
-RELATED TO ALPHANUMERICAL ORDER OF NAMES":22234):
+(the Blue Book, "SENIORITY OF ACYCLIC CHAINS (THE PRINCIPAL CHAIN)", "
+SENIORITY CRITERIA APPLICABLE TO RINGS, RING SYSTEMS, OR ACYCLIC CHAINS", "CRITERIA
+RELATED TO ALPHANUMERICAL ORDER OF NAMES"):
 
 1. The acid component of the split: "Systems composed of rings and chains" (1) "Within
-   the same class, a ring or ring system has seniority over a chain" (:19336); then "The
-   principal chain has the greater number of skeletal atoms [criterion (b) in ]" (:20938).
+   the same class, a ring or ring system has seniority over a chain"; then "The
+   principal chain has the greater number of skeletal atoms [criterion (b) in ]".
 2. "Polyester names formed by using substitutive nomenclature, and/or multiplicative
-   nomenclature, and functional class nomenclature" (:31858): "seniority of rings, ring systems, and chains; number
+   nomenclature, and functional class nomenclature": "seniority of rings, ring systems, and chains; number
    and location of substituents; and alphanumerical order is applied in forming the alcoholic component"
    (``rules.ester_seniority``): the acid component by substituents, then the alcohol component by ring before chain,
-   the longest chain through the attachment carbon (b)) and substituents ('2-{2-[(acetyloxy)methyl]phenyl}ethyl
+   the longest chain through the attachment carbon and substituents ('2-{2-[(acetyloxy)methyl]phenyl}ethyl
    acetate', the ethyl chain senior to the methyl chain).
 3. "The senior ring or ring system has the lowest locants for points of attachment
-   (if a substituent group)" (:21354, ``pyridin-2-yl`` before ``pyridin-3-yl``): the alkyl
+   (if a substituent group)" (``pyridin-2-yl`` before ``pyridin-3-yl``): the alkyl
    component, when the two names cite the same skeleton.
-4. "The preferred IUPAC name is the name that is earlier in alphanumerical order...
-   Alphabetic letters are considered first in the order that they appear in the name... Then, if
+4. "The preferred IUPAC name is the name that is earlier in alphanumerical order ...
+   Alphabetic letters are considered first in the order that they appear in the name ... Then, if
    still there is a choice, numerical locants are considered in the order of their appearance in
-   the name", then (:22603) the order of the descriptors R and S.
+   the name", then the order of the descriptors R and S.
 
 Only the splits that tie are named and compared; a name is taken from the split that the order
 puts first, and every other criterion of ``_select_best_bond`` stays as it was. What this does not
-model: the heteroatoms of an acid chain (a)), the multiple bonds of the chain,
+model: the heteroatoms of an acid chain, the multiple bonds of the chain,
 and the seniority of two different ring skeletons.
 """
 from __future__ import annotations
@@ -79,8 +79,8 @@ def _parent_key(mol, bond: Dict) -> Tuple[int, int]:
 
 def ester_split_rank(mol, bond: Dict) -> tuple:
     """The seniority of the ester split ``bond`` (the smaller is the senior): the acid component, ring before chain and
-    the longer chain,, then the polyester criteria of ``rules.ester_seniority``
-    ; ```` for a bond that is no ester. It is the first two criteria of ``choose_split``."""
+    the longer chain, then the polyester criteria of ``rules.ester_seniority``
+    ``()`` for a bond that is no ester. It is the first two criteria of ``choose_split``."""
     if bond.get("type") != "ester" or "match" not in bond or "acid_atom" not in bond:
         return ()
     return (_parent_key(mol, bond), ester_seniority_key(mol, bond["match"]))
@@ -119,7 +119,7 @@ def tied_ester_splits(mol, bonds: List[Dict], best: Dict, balance) -> List[Dict]
     symmetry class), or ``[best]`` when ``best`` is not an ester or stands alone.
 
     ``balance(mol, bond)`` is the engine's evenness score. An ester whose acid ring carries fewer
-    substituents than another of the same skeleton is left out, as the engine does), and
+    substituents than another of the same skeleton is left out (as the engine does), and
     so is one whose parent roles are swapped when ``best``'s are not (the two names are not of one
     kind)."""
     if best.get("type") != "ester":
@@ -141,7 +141,7 @@ def choose_split(mol, group: List[Dict], best: Dict, style: str, name_split, ade
     first; ``(best, its name)`` when none of them gives an adequate name.
 
     ``name_split(mol, bond, style)`` names the molecule from a split, ``adequate(name, mol, bond)``
-    is the engine's coverage gate and ``exhausted`` its exploration budget."""
+    is the engine's coverage gate and ``exhausted()`` its exploration budget."""
     named = {}
     for bond in group:
         if named and exhausted():

@@ -1,8 +1,8 @@
 """The tetralin-class conservation veto (``partial_sat_sp3_substituent_drop``) keeps its documented scope.
 
- (the Blue Book), "Fused ring systems and mancude ring assemblies composed of fused ring
+(the Blue Book), "Fused ring systems and mancude ring assemblies composed of fused ring
 systems": "Preferred IUPAC names for the partially saturated and fully saturated compounds are formed by
-using 'hydro' prefixes" ('decahydronaphthalene (PIN)':24233). The veto stops a name that drops an sp3-ring
+using 'hydro' prefixes" ('decahydronaphthalene (PIN)'). The veto stops a name that drops an sp3-ring
 substituent of an aromatic + saturated fused system ('NC1CCc2ccccc2C1' -> '4-butylcyclohexan-1-amine').
 Two defects made it suppress correct names:
 

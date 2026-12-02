@@ -1,8 +1,8 @@
 """A protonated chain amine beside a senior neutral group is the '-aminium' parent (``rules.protonated_aminium``).
 
- (the Blue Book-18170): '6 Cations' before '7 Acids'; the acid is the 'carboxy' prefix
- :29910, '4-carboxy-1-methylpyridin-1-ium chloride (PIN)':29914); the cation is named from the amine by
-Table 7.4 'amine -> aminium':41415; '3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium bromide (PIN)':31709).
+(the Blue Book): '6 Cations' before '7 Acids'; the acid is the 'carboxy' prefix
+('4-carboxy-1-methylpyridin-1-ium chloride (PIN)'); the cation is named from the amine by
+Table 7.4 'amine -> aminium' ('3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium bromide (PIN)').
 Was '3-(methylazaniumyl)propanoic acid', labelled below the PIN.
 """
 import pytest
@@ -20,10 +20,10 @@ pytestmark = pytest.mark.opsin_gate
     ("CC([NH3+])C(=O)O", "1-carboxyethan-1-aminium"),
     ("[NH3+]CCCC(=O)O", "3-carboxypropan-1-aminium"),
     ("C[C@H]([NH3+])C(=O)O", "(1S)-1-carboxyethan-1-aminium"),
-    # '1-hydrazinylmethanamine (PIN)', the Blue Book): the C locant of methanamine is cited
+    # '1-hydrazinylmethanamine (PIN)' (the Blue Book): the C locant of methanamine is cited
     ("[NH3+]CC(=O)O", "1-carboxymethanaminium"),
     ("C[NH2+]CC(=O)O", "1-carboxy-N-methylmethanaminium"),
-    # aryl: 'aniline -> anilinium':41415; 'N,N,N-trimethylanilinium (PIN)':41455)
+    # aryl: 'aniline -> anilinium' ('N,N,N-trimethylanilinium (PIN)')
     ("[NH3+]c1ccc(C(=O)O)cc1", "4-carboxyanilinium"),
     ("Oc1ccc([NH3+])cc1", "4-hydroxyanilinium"),
     ("[NH3+]c1ccc(S(=O)(=O)O)cc1", "4-sulfoanilinium"),
@@ -37,7 +37,7 @@ def test_pin(smiles, expected):
 
 
 def test_the_zwitterion_keeps_the_anion_parent():
-    # (:42411): the anionic centre is the parent of a zwitterion
+    #: the anionic centre is the parent of a zwitterion
     assert tier_row("CC([NH3+])C(=O)[O-]", "pin")["name"] == "2-azaniumylpropanoate"
 
 
@@ -59,7 +59,7 @@ def test_a_second_amine_nitrogen_declines_the_forced_amine():
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # an N-acyl cation is an amidium, not an aminium; '*N*,*N*,*N*-trimethylbenzamidium (PIN)'
+    # an N-acyl cation is an amidium, not an aminium ('*N*,*N*,*N*-trimethylbenzamidium (PIN)'
     # the Blue Book)
     ("C[NH2+]C(C)=O", "N-methylacetamidium"),
     ("C[NH+](C)C(C)=O", "N,N-dimethylacetamidium"),
@@ -71,7 +71,7 @@ def test_an_n_acyl_cation_keeps_the_amidium_pin(smiles, expected):
 
 
 def test_a_protonated_carbamate_claims_no_aminium_pin():
-    # (:41415): the largest neutral parent with a nitrogen suffix; never '1-methoxy-1-oxomethanaminium'
+    #: the largest neutral parent with a nitrogen suffix; never '1-methoxy-1-oxomethanaminium'
     assert tier_row("C[NH2+]C(=O)OC", "pin")["tier"] != "pin_verified"
 
 

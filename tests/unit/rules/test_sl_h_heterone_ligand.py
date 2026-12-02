@@ -3,38 +3,38 @@ group is ``methoxyphosphanone``, not ``[(oxophosphanyl)oxy]methane``.
 
 Governing text (the Blue Book, quoted with its section heading):
 
-* "HETERONES" (:25977): "Compounds containing the -PO, -PO2, -AsO or -AsO2 are called
-  heterones (see,. In the presence of a more senior characteristic group they are
+* "HETERONES": "Compounds containing the -PO, -PO2, -AsO or -AsO2 are called
+  heterones. In the presence of a more senior characteristic group they are
   described by the compound prefixes oxophosphanyl, dioxo-lambda5-phosphanyl, oxoarsanyl, and
   dioxo-lambda5-arsanyl." The prefix is for a heterone that is NOT the principal group.
-* example (:25985): ``[(2-methylpropyl)amino]arsanone (PIN)``, with ``N-(2-methylpropyl)-1-oxoarsanamine``
+* example: ``[(2-methylpropyl)amino]arsanone (PIN)``, with ``N-(2-methylpropyl)-1-oxoarsanamine``
   listed beside it without the (PIN) label: the one ligand of the -AsO hub is the heteroatom group
   'amino', cited as a prefix of the heterone.
-* "Acyclic heterones" (:29390): "Method (1)", the suffix 'one', "leads to preferred IUPAC
-  names"; "Heterones" (:28281): 'C6H5-P=O phenylphosphanone (PIN)' (:28291).
-*, under " POLYFUNCTIONAL KETONES, PSEUDOKETONES AND HETERONES" (:29585): heterones "are
+* "Acyclic heterones": "Method (1)", the suffix 'one', "leads to preferred IUPAC
+  names"; "Heterones": 'C6H5-P=O phenylphosphanone (PIN)'.
+* under "POLYFUNCTIONAL KETONES, PSEUDOKETONES AND HETERONES": heterones "are
   senior to hydroxy compounds and their chalcogen analogues, amines, and imines in the seniority order
   of classes".
-* / (:27633,:27649): 'methoxy', 'phenoxy', 'methylsulfanyl' are the
-  preferred prefixes of the R-O-, R-S- groups; (:7272) cites the one ligand of a
+* /: 'methoxy', 'phenoxy', 'methylsulfanyl' are the
+  preferred prefixes of the R-O-, R-S- groups; cites the one ligand of a
   mononuclear hub with enclosing marks when it is a compound prefix.
 
 UNVERIFIED BY THE BOOK (the label rests on an analogy, and the reviewer decides): the Blue Book prints
 no phosphanone with an alkoxy or aryloxy ligand. The one printed heteroatom ligand is the amino ligand
-of the ARSANONE (:25985); puts -PO and -AsO in one sentence, gives the suffix 'one' to
+of the ARSANONE; puts -PO and -AsO in one sentence, gives the suffix 'one' to
 both, and ranks a heterone above the alcohol, the amine and every other prefix-only group of
 the ligand, so the heterone is the principal characteristic group and the parent. Nor does the book make
--O-P=O an acid group of its own: "Names of mononuclear noncarbon oxoacids" (:35409, the list at
-:35431) holds phosphinic, phosphinous, phosphonic, phosphonous, phosphoric and phosphorous acid and no
+-O-P=O an acid group of its own: "Names of mononuclear noncarbon oxoacids" (the list at
+) holds phosphinic, phosphinous, phosphonic, phosphonous, phosphoric and phosphorous acid and no
 HO-P=O, and metaphosphorous acid [HPO2]n = (-P(OH)O-)n is polymeric and "only for general nomenclature"
-(:36677). The hub has bonding number 3 with ONE ligand, the shape of phenylphosphanone (:28291).
+. The hub has bonding number 3 with ONE ligand, the shape of phenylphosphanone.
 The independent check of every name below is OPSIN 2.9.0 reading it back WITHOUT the radical option to
 the input's full InChIKey; what would make a row wrong is a Blue Book entry that names -O-P=O in
 another way, and the book is silent.
 
-The prefix case is unchanged: (:25977) "In the presence of a more senior characteristic group they
+The prefix case is unchanged: "In the presence of a more senior characteristic group they
 are described by the compound prefixes oxophosphanyl" -- methyl 2-(cyclohexylmethyl)-3-
-[(oxophosphanyl)oxy]propanoate keeps it,:36299).
+[(oxophosphanyl)oxy]propanoate keeps it.
 """
 import pytest
 from rdkit import Chem
@@ -82,7 +82,7 @@ HETERONES = [
     # the arsenic hub with the oxy ligand
     ("CO[As]=O", "methoxyarsanone", "P-61.6 :25977 -AsO, by analogy with :25985"),
     # the chalcogen analogues of the hub: the producer builds them for organyl ligands already
-    # (ethylphosphanethione, below), so the ligand route does not narrow them: (:29585)
+    # (ethylphosphanethione, below), so the ligand route does not narrow them:
     # "Ketones, pseudoketones and heterones, and their chalcogen analogues in the order =O > =S > =Se > =Te"
     ("COP=S", "methoxyphosphanethione", "P-64.7.1 :29585 'their chalcogen analogues'; suffix 'thione'"),
     ("COP=[Se]", "methoxyphosphaneselone", "P-64.7.1 :29585; suffix 'selone' (P-68.3.2.3.1, :39109)"),
@@ -111,14 +111,14 @@ def test_the_heterone_with_a_heteroatom_ligand_is_the_phosphanone_at_both_tiers(
     ("CCP=[Se]", "ethylphosphaneselone"),
 ])
 def test_the_organyl_heterones_are_unchanged(smiles, name):
-    """:28291 'C6H5-P=O phenylphosphanone (PIN)'."""
+    """ 'C6H5-P=O phenylphosphanone (PIN)'."""
     assert name_default(smiles).get("name") == name
     assert name_breadth(smiles).get("name") == name
 
 
 def test_a_senior_group_keeps_the_oxophosphanyl_prefix():
-    """ (:25977): 'In the presence of a more senior characteristic group they are described by
-    the compound prefixes oxophosphanyl'; the ester is class 9, the heterone class 16,:18162)."""
+    """(): 'In the presence of a more senior characteristic group they are described by
+    the compound prefixes oxophosphanyl'; the ester is class 9, the heterone class 16."""
     smiles = "COC(=O)C(CC1CCCCC1)COP=O"
     name = "methyl 2-(cyclohexylmethyl)-3-[(oxophosphanyl)oxy]propanoate"
     assert _reads_back_without_radicals(name, smiles)
@@ -153,7 +153,7 @@ def test_the_producer_declines_outside_the_class(smiles, why):
 # ---- the recursive substituent namer must not turn a heterone name into a prefix ----------------
 
 def test_the_ligand_route_is_not_offered_to_the_recursive_fragment_namer(monkeypatch):
-    """ (:25977): the prefix form of the heterone is 'oxophosphanyl'; a heterone has no '-yl' form.
+    """(): the prefix form of the heterone is 'oxophosphanyl'; a heterone has no '-yl' form.
     ``name_fragment_recursively`` names the H-capped fragment of a substituent as a molecule and turns
     the name into a prefix by suffix surgery, so a fragment name must not be a heterone name."""
     mol = Chem.MolFromSmiles("COP=O")

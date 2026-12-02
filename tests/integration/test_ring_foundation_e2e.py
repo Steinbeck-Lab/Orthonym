@@ -11,13 +11,13 @@ Success Criteria:
 5. SC5: Ring selected as parent when appropriate
 
 RING Requirements:
--: Cycloalkane detection
--: Substituted cycloalkanes
--: Cycloalkene detection
--: Ring vs chain parent selection
--: Benzene retained names
--: Substituted benzene naming
--: Polycyclic aromatic naming
+- Cycloalkane detection
+- Substituted cycloalkanes
+- Cycloalkene detection
+- Ring vs chain parent selection
+- Benzene retained names
+- Substituted benzene naming
+- Polycyclic aromatic naming
 """
 
 import pytest

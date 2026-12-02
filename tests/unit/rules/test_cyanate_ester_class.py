@@ -1,9 +1,9 @@
-"""Esters of cyanic, thiocyanic and selenocyanic acid outrank a junior principal group, the Blue Book,
-"9 Esters"; "Cyanic acid",:30979, "classified as an acid, thus generating... esters"). (:32035):
+"""Esters of cyanic, thiocyanic and selenocyanic acid outrank a junior principal group (the Blue Book,
+"9 Esters"; "Cyanic acid", "classified as an acid, thus generating ... esters").:
 "In the presence of a characteristic group having seniority for citation as suffix, an ester group is indicated by
-appropriate prefixes" -- only then. 'propan-2-yl thiocyanate (PIN)' (:32033), '3-(thiocyanato)propanoic acid (PIN)'
-(:31013), 'S-ethyl 3-(thiocyanato)propanethioate (PIN)' (:32041); junior-group precedent '3-oxobutyl bromate (PIN)'
-(:35974). The spelling check (validation/spelling/checks_cyanate_ester.py) lowers the label of a prefix name; the
+appropriate prefixes" -- only then. 'propan-2-yl thiocyanate (PIN)', '3-(thiocyanato)propanoic acid (PIN)'
+, 'S-ethyl 3-(thiocyanato)propanethioate (PIN)'; junior-group precedent '3-oxobutyl bromate (PIN)'
+. The spelling check (validation/spelling/checks_cyanate_ester.py) lowers the label of a prefix name; the
 thiocyanate handler names one thiocyanate beside a junior group in the functional-class form.
 """
 import pytest
@@ -22,20 +22,20 @@ FLAGGED = [
     ("N#CSCCSC#N", "2-(thiocyanato)ethyl thiocyanate"),            # two esters, one written as a prefix
     ("O=C(Cl)C1=C(SC#N)CCCC1", "2-(thiocyanato)cyclohex-1-ene-1-carbonyl chloride"),   # acid halide, class 10
     ("N#COc1ccccc1", "cyanatobenzene"),
-    ("N#CSC1CCOC1=O", "3-(thiocyanato)oxolan-2-one"),     # a lactone is a pseudoketone, junior to esters (:32112)
+    ("N#CSC1CCOC1=O", "3-(thiocyanato)oxolan-2-one"),     # a lactone is a pseudoketone, junior to esters
     ("N#COCCSC#N", "2-cyanatoethyl thiocyanate"),          # two esters, one written as a prefix
     ("N#C[Se]CCO", "2-(selenocyanato)ethan-1-ol"),
 ]
 PASSING = [
     ("N#CSCCO", "2-hydroxyethyl thiocyanate"),
-    ("OC(=O)CCSC#N", "3-(thiocyanato)propanoic acid"),             #:31013
-    ("CC(C)SC#N", "propan-2-yl thiocyanate"),                      #:32033
-    ("CCSC(=O)CCSC#N", "S-ethyl 3-(thiocyanato)propanethioate"),   #:32041
+    ("OC(=O)CCSC#N", "3-(thiocyanato)propanoic acid"),             #
+    ("CC(C)SC#N", "propan-2-yl thiocyanate"),                      #
+    ("CCSC(=O)CCSC#N", "S-ethyl 3-(thiocyanato)propanethioate"),   #
     ("N#CSCCSC#N", "ethane-1,2-diyl bis(thiocyanate)"),
     ("CC(=O)SC#N", "acetyl thiocyanate"),                          # an acyl thiocyanate is an anhydride
     ("C[N+](C)(C)CCSC#N", "N,N,N-trimethyl-2-(thiocyanato)ethan-1-aminium"),   # an ion outranks esters
     ("N#CCCN=C=S", "3-isothiocyanatopropanenitrile"),              # isothiocyanate, not an ester
-    ("CC(C)(C)OC(=O)NCCSC#N", "tert-butyl [2-(thiocyanato)ethyl]carbamate"),   # carbonic acids outrank cyanic (:30746)
+    ("CC(C)(C)OC(=O)NCCSC#N", "tert-butyl [2-(thiocyanato)ethyl]carbamate"),   # carbonic acids outrank cyanic
     ("COC(=O)CCSC#N", "methyl 3-(thiocyanato)propanoate"),          # a carboxylic ester outranks it
 ]
 
@@ -80,6 +80,6 @@ def test_prefix_names_are_kept_below_the_pin(smiles):
 
 @pytest.mark.opsin_gate
 def test_dithioperoxycyanic_acid_is_no_ester():
-    """HS-S-CN is 'dithioperoxycyanic acid', the Blue Book), not 'sulfanyl thiocyanate'."""
+    """HS-S-CN is 'dithioperoxycyanic acid' (the Blue Book), not 'sulfanyl thiocyanate'."""
     res = name_breadth("N#CSS")
     assert res.get("name") != "sulfanyl thiocyanate", res

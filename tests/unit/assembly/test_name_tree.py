@@ -7,10 +7,10 @@ helper functions, and contract invariants. Mirrors the a phase
 concern; parametrized expansion gives generous test count).
 
 Test classes:
-- TestNameTreeNodeIntegrity - 12-field frozen-dataclass shape
-- TestNameTreeNodeDefaults - every field's default value
-- TestNamingResultShape - NamedTuple integrity (3 fields)
-- TestNormalizeLocants - _normalize_locants sort/dedupe/idempotent
+- TestNameTreeNodeIntegrity      - 12-field frozen-dataclass shape
+- TestNameTreeNodeDefaults       - every field's default value
+- TestNamingResultShape          - NamedTuple integrity (3 fields)
+- TestNormalizeLocants           - _normalize_locants sort/dedupe/idempotent
 - TestAlphabetizePrefixes - _alphabetize_prefixes IUPAC ordering
 
 Per internal notes honest-fail-on-data: every test must pass green; no
@@ -37,7 +37,7 @@ from orthonym.assembly.name_tree import (
 
 
 class TestNameTreeNodeIntegrity:
-    """160-AUDIT-DECOMP.md § 5 + CONTEXT D-04 12-field schema lock."""
+    """internal notes-DECOMP.md + internal notes 12-field schema lock."""
 
     def test_is_dataclass(self):
         """internal notes: NameTreeNode is a dataclass."""
@@ -75,7 +75,7 @@ class TestNameTreeNodeIntegrity:
         )
 
     def test_field_names_match_audit_spec(self):
-        """160-AUDIT-DECOMP.md § 5 + CONTEXT D-04: field-name set is locked."""
+        """internal notes-DECOMP.md + internal notes: field-name set is locked."""
         names = {f.name for f in dataclasses.fields(NameTreeNode)}
         expected = {
             "parent_stem",
@@ -98,7 +98,7 @@ class TestNameTreeNodeIntegrity:
         )
 
     def test_parent_stem_is_required(self):
-        """CONTEXT D-04 § 5.1: parent_stem is the only required field."""
+        """internal notes: parent_stem is the only required field."""
         # Per the spec parent_stem has no default; must be provided.
         with pytest.raises(TypeError):
             NameTreeNode()  # type: ignore[call-arg]
@@ -132,7 +132,7 @@ class TestNameTreeNodeIntegrity:
 
 
 class TestNameTreeNodeDefaults:
-    """160-AUDIT-DECOMP.md § 5: per-field default values per CONTEXT D-04."""
+    """internal notes-DECOMP.md: per-field default values per internal notes."""
 
     def test_locants_default_is_empty_tuple(self):
         n = NameTreeNode(parent_stem="ethan")
@@ -155,7 +155,7 @@ class TestNameTreeNodeDefaults:
         assert n.indicated_h == ()
 
     def test_unsaturation_locants_default_is_empty_pair(self):
-        """CONTEXT D-04 § 5.7: ((double), (triple)) tuple pair; both empty by default."""
+        """internal notes: ((double), (triple)) tuple pair; both empty by default."""
         n = NameTreeNode(parent_stem="ethan")
         assert n.unsaturation_locants == ((), ())
 
@@ -189,7 +189,7 @@ class TestNamingResultShape:
     """internal notes: NamingResult is a NamedTuple with 3 fields."""
 
     def test_has_three_fields(self):
-        """CONTEXT D-05 § 5.2: name + tree + atom_to_locant_hint."""
+        """internal notes: name + tree + atom_to_locant_hint."""
         assert NamingResult._fields == ("name", "tree", "atom_to_locant_hint")
 
     def test_construct_with_all_three(self):
@@ -232,7 +232,7 @@ class TestNamingResultShape:
 
 
 class TestNormalizeLocants:
-    """160-AUDIT-DECOMP.md § 5 + CONTEXT D-04: locants are canonical (sorted + deduped)."""
+    """internal notes-DECOMP.md + internal notes: locants are canonical (sorted + deduped)."""
 
     def test_sort_ascending(self):
         assert _normalize_locants((3, 1, 2)) == (1, 2, 3)
@@ -267,7 +267,7 @@ class TestNormalizeLocants:
 
 
 class TestAlphabetizePrefixes:
-    """160-AUDIT-DECOMP.md § 5: P-13 alphabetization for prefix subtrees."""
+    """internal notes-DECOMP.md: alphabetization for prefix subtrees."""
 
     def test_alphabetize_two_prefixes(self):
         """Ethyl before methyl (e < m alphabetically)."""
@@ -294,7 +294,7 @@ class TestAlphabetizePrefixes:
         assert isinstance(result, tuple)
 
     def test_iupac_p13_ignores_di_prefix(self):
-        """: di- prefix IGNORED for alphabetization sort key.
+        """di- prefix IGNORED for alphabetization sort key.
 
         dimethyl (sort key 'methyl') should still sort by 'methyl', not 'd'.
         Per internal notes + composer.py:7685 sort discipline.

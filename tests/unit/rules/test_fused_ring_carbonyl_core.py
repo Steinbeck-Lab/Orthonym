@@ -1,7 +1,7 @@
 """A fused-ring name built on a ring carbonyl core that another ring carbonyl system outranks is not the PIN.
 
- (the Blue Book): "There is no seniority order difference between ketones and pseudoketones...
-between rings and ring systems, are considered". (d) (:19415): the system with more rings is senior.
+(the Blue Book): "There is no seniority order difference between ketones and pseudoketones ...
+between rings and ring systems, are considered".: the system with more rings is senior.
 The fused-core match takes the first catalog core it finds (a coumarin beside a naphthopyranone);
 rules.lactones.ring_carbonyl_core_checked labels that name below the PIN (best-effort keeps it).
 """
@@ -33,7 +33,7 @@ def test_core_outranked_by_senior_ring_carbonyl_system_is_not_pin(smiles, name):
     # the senior naphthopyranone is the parent (another producer, once the coumarin name is labelled)
     ("O=C1Oc2ccccc2C=C1Cc1coc2c(c1=O)ccc1ccccc12",
      "3-[(2-oxo-2H-1-benzopyran-3-yl)methyl]-4H-naphtho[1,2-b]pyran-4-one"),
-    # a heterocycle outranks a carbocycle (a),:19412): the coumarin stays the parent
+    # a heterocycle outranks a carbocycle: the coumarin stays the parent
     ("O=C1Oc2ccccc2C=C1C1CCC(=O)CC1", "3-(4-oxocyclohexyl)-2H-1-benzopyran-2-one"),
     ("O=C1CCC(c2ccc3ccc(=O)oc3c2)CC1", "7-(4-oxocyclohexyl)-2H-1-benzopyran-2-one"),
     ("O=C1Oc2ccccc2C=C1C1CCC(=O)c2ccccc21", "3-(4-oxo-1,2,3,4-tetrahydronaphthalen-1-yl)-2H-1-benzopyran-2-one"),

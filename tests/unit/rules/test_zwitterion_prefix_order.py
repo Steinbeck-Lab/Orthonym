@@ -1,12 +1,12 @@
 """A zwitterion named on its anion cites the cation prefix among the anion parent's own prefixes.
 
- "Anionic and cationic centers on different parent structures" (the Blue Book) names the
+"Anionic and cationic centers on different parent structures" (the Blue Book) names the
 cationic part as a prefix of the anionic parent (``rules/charged_router.py::_route_zwitterion``):
-'(N,N-dimethylmethanaminiumyl)acetate (PIN)' (:42473). When the parent cites prefixes of its own, the
-cation prefix is one of them: "Simple prefixes... are arranged alphabetically" (:3448),
+'(N,N-dimethylmethanaminiumyl)acetate (PIN)'. When the parent cites prefixes of its own, the
+cation prefix is one of them: "Simple prefixes ... are arranged alphabetically"
 "The name of a prefix for a substituent is considered to begin with the first letter of its complete name"
-(:3477), and "Hyphens are used in substitutive names:... (b) after parentheses, if the closing
-parenthesis is followed by a locant" (:6936). The route used to write the prefix in front of the parent's
+, and "Hyphens are used in substitutive names: ... (b) after parentheses, if the closing
+parenthesis is followed by a locant". The route used to write the prefix in front of the parent's
 name, so 10,110 PubChem names read '4-(trimethylazaniumyl)3-(acetyloxy)butanoate'.
 
 The PIN tier spells the cation 'N,N-dimethylmethanaminiumyl' and verifies it through its

@@ -21,7 +21,7 @@ from typing import List, Optional, Tuple
 # Pre-compiled patterns and constants (hoisted from function bodies)
 # ============================================================================
 
-# Used by is_complex_substituent — compound multiplier+substituent patterns
+# Used by is_complex_substituent() — compound multiplier+substituent patterns
 _MULT_SUBSTITUENT_RE = re.compile(
     r'^(?:di|tri|tetra|penta|hexa)'
     r'(?:methyl|ethyl|propyl|butyl|pentyl|hexyl|heptyl|octyl|'
@@ -48,11 +48,11 @@ _MULT_ALT = '|'.join(_MULTIPLIER_SYLLABLES)
 # ⚠ Phase C Task 5a: the multiplier alternation used to stop at ``hexa``, which
 # was invisible for as long as every fully-halogenated alkyl carried locants --
 # ``is_complex_substituent`` returns True on the FIRST digit it sees, so this regex
-# was never the load-bearing gate. (``:3007``) removes those digits, and
+# was never the load-bearing gate. removes those digits, and
 # the truncation surfaced immediately as a LOST enclosing mark:
 # ``(1,1,2,2,3,3,3-heptafluoropropyl)benzene`` became ``heptafluoropropylbenzene``
 # (hepta is not in the old list), while ``(pentafluoroethyl)benzene`` was fine.
-# ``:3023`` prints ``1-chloro-2-(pentafluoroethyl)benzene (PIN)`` WITH the marks, and
+# prints ``1-chloro-2-(pentafluoroethyl)benzene (PIN)`` WITH the marks, and
 # a bare ``heptafluoropropylbenzene`` also reads as ``heptafluoro`` + ``propylbenzene``.
 # The multiplier set is now complete, because the substituted-alkyl class is OPEN.
 #
@@ -73,7 +73,7 @@ _HALOALKYL_RE = re.compile(
     r'hexadecyl|heptadecyl|octadecyl|nonadecyl|icosyl)$'
 )
 
-# Halogen-substituted simple alkoxy compound prefix): a halogen prefix
+# Halogen-substituted simple alkoxy (compound prefix): a halogen prefix
 # fused onto a bare alkoxy stem -> takes enclosing marks, '(chloromethoxy)'. Bare
 # 'methoxy'/'ethoxy' are simple and NOT matched. BB '1-(chloromethoxy)-4-nitrobenzene'.
 _HALO_ALKOXY_RE = re.compile(
@@ -85,12 +85,12 @@ _HALO_ALKOXY_RE = re.compile(
 
 # (the Blue Book): the retained contracted R-O- prefixes 'methoxy',
 # 'ethoxy', 'propoxy', 'butoxy' and 'phenoxy' "are fully substitutable (with the exception
-# of tert-butoxy) and are considered as simple prefixes" (:17958 'methoxy' is a simple
-# prefix). One of them carrying a substituent prefix is a compound prefix,
-#:15762, "a simple substituent group... to which is attached one or more simple
-# substituent groups"), which takes parentheses,:7232): '1-(chloromethoxy)-4-
-# nitrobenzene (PIN)' (:27711), '[2-(carboxymethoxy)ethoxy]acetic acid' (:23112),
-# '1-methoxy-2-(2-methoxyethoxy)ethane (PIN)' (:27756). Without a locant the digit test
+# of tert-butoxy) and are considered as simple prefixes" ('methoxy' is a simple
+# prefix). One of them carrying a substituent prefix is a compound prefix (
+#, "a simple substituent group ... to which is attached one or more simple
+# substituent groups"), which takes parentheses: '1-(chloromethoxy)-4-
+# nitrobenzene (PIN)', '[2-(carboxymethoxy)ethoxy]acetic acid',
+# '1-methoxy-2-(2-methoxyethoxy)ethane (PIN)'. Without a locant the digit test
 # cannot see it ('methoxymethoxy', 'chloromethoxy', 'phenylmethoxy'). Every stem that
 # ends the name is tried, and a split whose root is a substituent prefix decides
 # ('methoxymethoxy' = 'methoxy' + 'methoxy'; 'methoxym' + 'ethoxy' has no prefix root).
@@ -99,10 +99,10 @@ _HALO_ALKOXY_RE = re.compile(
 # simple. The substituent prefix in front of the stem may itself be enclosed: the prefix
 # producers pass '(methylsulfanyl)methoxy' and '(trifluoromethyl)methoxy', a root that
 # ends in a closing mark, and the compound prefix takes the next mark around it
-# ('[(4-methylphenyl)methoxy]benzene',,:21618).
+# ('[(4-methylphenyl)methoxy]benzene').
 #
-# ONE rule. "Substituted" is the question is_substituted_substituent answers (c),
-#:7035, "any component which is substituted automatically requires use of the
+# ONE rule. "Substituted" is the question is_substituted_substituent answers (
+#, "any component which is substituted automatically requires use of the
 # multiplicative forms 'bis', 'tris', etc."), and the same answer decides the enclosing marks
 # here (needs_brackets, is_complex_substituent) and in enclose_if_compound /
 # format_substituent_prefix. So is_substituted_contracted_alkoxy is that predicate
@@ -138,7 +138,7 @@ def _contracted_alkoxy_root_is_a_prefix(name_lower: str) -> bool:
 
     A root that ends in an enclosed DESCRIPTOR is not a substituent prefix: an isotope
     descriptor modifies the simple prefix it precedes, which keeps 'di'
-    ('1,2-di[(13C)methyl]benzene (PIN. ', the Blue Book), so '(2H3)methoxy'
+    ('1,2-di[(13C)methyl]benzene (PIN.)', the Blue Book), so '(2H3)methoxy'
     is simple. The descriptor test is the one _enclosed_leader_is_a_substituent uses."""
     for stem in _CONTRACTED_ALKOXY_STEMS:
         if name_lower.endswith(stem):
@@ -179,7 +179,7 @@ def _enclosure_names_a_group(inner: str) -> bool:
 # ethylamino, propylamino). These are compound substituents per IUPAC
 # and require enclosing marks.
 # Breadth job 1 (M03): every cycloalkyl ring size, not only C5/C6 -- a compound
-# prefix takes enclosing marks, the Blue Book), so '2-cyclopropyl
+# prefix takes enclosing marks (the Blue Book), so '2-cyclopropyl
 # amino-2-oxo...' is '2-(cyclopropylamino)-2-oxo...'.
 _ALKYLAMINO_RE = re.compile(
     r'^(?:methyl|ethyl|propyl|butyl|pentyl|hexyl|heptyl|octyl|'
@@ -193,10 +193,10 @@ _ALKYLAMINO_RE = re.compile(
 # a phase SUBST-01: a substituted substituent whose carrier is itself a '-yl'
 # group bearing a terminal alkyl-yl tail ('cyclohexylmethyl', 'cyclopentylethyl',
 # 'piperidinylmethyl') is a compound prefix requiring enclosing marks
-# ('(cyclohexylmethyl)benzene',. The internal 'yl' before the terminal
+# ('(cyclohexylmethyl)benzene'). The internal 'yl' before the terminal
 # alkyl marks the compound boundary; simple alkyls ('methyl') lack it, and FG
 # heads ('hydroxymethyl') do not end the head in 'yl'. A ring-YLIDENE head is the
-# same compound prefix ('(cyclohexylidenemethyl)benzene (PIN)',,
+# same compound prefix ('(cyclohexylidenemethyl)benzene (PIN)',
 # the Blue Book), hence the optional 'idene'.
 _RINGYL_ALKYL_RE = re.compile(
     r'yl(?:idene)?(?:methyl|ethyl|propyl|butyl|pentyl|hexyl|heptyl|octyl)$'
@@ -206,16 +206,16 @@ _COMPOUND_OXY_PREFIXES = frozenset((
     'sulfooxy', 'sulfonyloxy', 'phosphonooxy', 'phosphonatoxy', 'carbonyloxy',
     # (the Blue Book): an acid's own acyl prefix joined to
     # 'oxy' or 'amino' by concatenation is a compound prefix, enclosed as
-    # '3-(sulfooxy)propanoic acid (PIN)' (:36488) and '3-(sulfamoyloxy)propanoic
-    # acid (PIN)' (:36494); 'sulfino' is the prefix of -SO-OH,:17971).
+    # '3-(sulfooxy)propanoic acid (PIN)' and '3-(sulfamoyloxy)propanoic
+    # acid (PIN)'; 'sulfino' is the prefix of -SO-OH.
     'sulfinooxy', 'sulfoamino', 'sulfinoamino',
 ))
 
 # BUG-B guard: FG types that substituent naming demonstrably handles on 1-3C branches.
 # Each entry verified empirically (a phase-01 + a phase-01) to produce correct
-# prefix via name_substituent on small branches in BOTH polyfunctional.py and
+# prefix via name_substituent() on small branches in BOTH polyfunctional.py and
 # composer.py code paths. FG types NOT in this set stay in the polyfunctional
-# prefix list (IUPAC.
+# prefix list (IUPAC).
 #
 # NOTE (W2F-P3): 'nitro' is now IN this set. The historical exclusion (drops
 # sulfanyl/nitro/amino/azido on small branches) was caused by
@@ -224,7 +224,7 @@ _COMPOUND_OXY_PREFIXES = frozenset((
 # nitro branches faithfully ('nitromethyl' / '1,2-dinitropropyl', verified). thiol,
 # azido, secondary_amine, tertiary_amine stay OUT (their branch-path behaviour is
 # unverified — separate follow-on). FG types NOT in this set stay in the
-# polyfunctional prefix list (IUPAC.
+# polyfunctional prefix list (IUPAC).
 BRANCH_HANDLED_FGS: frozenset = frozenset({
     'primary_alcohol',    # -> "hydroxymethyl", "2-hydroxypropyl"
     'secondary_alcohol',  # -> "hydroxy" included in branch name
@@ -232,7 +232,7 @@ BRANCH_HANDLED_FGS: frozenset = frozenset({
     'fluoro', 'chloro', 'bromo', 'iodo',  # -> "fluoromethyl" etc.
     'nitro',              # W2F-P3 -> "nitromethyl", "1,2-dinitropropyl"
     'azido',              # -> "azidomethyl", "3-azidopropyl" (substituent_naming
-                          # Pass 1c3;, BB '(2-azidoethyl)benzene (PIN)')
+                          # Pass 1c3; BB '(2-azidoethyl)benzene (PIN)')
 })
 # a phase (E3 Task 6) tried adding 'aldehyde' here and REVERTED it: it
 # broke `tests/unit/rules/test_bugb_guard.py::test_no_dangerous_entries`
@@ -252,20 +252,20 @@ BRANCH_HANDLED_FGS: frozenset = frozenset({
 # frozenset and its dangerous-FG contract untouched.
 
 # ---------------------------------------------------------------------------
-# (b)/(d) /: the italicized STRUCTURAL prefixes that are written with a
+# // the italicized STRUCTURAL prefixes that are written with a
 # hyphen and are nevertheless part of a SIMPLE retained prefix name.
 #
-# 'tert-butyl' is a retained *preferred* prefix, BB 16270) and the Blue
-# Book cites it BARE, hyphen and all: BB 16286 ***tert*-butyldi(methyl)phosphane
-# (PIN)** -- no enclosing marks on the first cited group. BB 16282 adds that the
-# retained name "has never been recommended for further substitution... Acceptable
+# 'tert-butyl' is a retained *preferred* prefix (the Blue Book) and the Blue
+# Book cites it BARE, hyphen and all: the Blue Book ***tert*-butyldi(methyl)phosphane
+# (PIN)** -- no enclosing marks on the first cited group. the Blue Book adds that the
+# retained name "has never been recommended for further substitution ... Acceptable
 # locants have never been adopted for this name", so the hyphen can never be a
-# locant boundary. Two rules state the consequence, and NEITHER is:
-# `****` clause (b) (BB 7070) carries the verbatim example `di-*tert*-butyl`,
-# making the SIMPLE multiplier correct (not 'bis(tert-butyl)'); `****`
-# clause (d) (BB 6964) supplies the hyphen. The BARE citation is inferred from
-# BB 3465 `4-butyl-4-*tert*-butylcyclohexan-1-ol` (PIN) -- bare directly after a
-# locant -- and BB 16286 `*tert*-butyldi(methyl)phosphane` (PIN).
+# locant boundary. Two rules state the consequence, and NEITHER is
+# `` clause (b) (the Blue Book) carries the verbatim example `di-*tert*-butyl`,
+# making the SIMPLE multiplier correct (not 'bis(tert-butyl)'); ``
+# clause (d) (the Blue Book) supplies the hyphen. The BARE citation is inferred from
+# the Blue Book `4-butyl-4-*tert*-butylcyclohexan-1-ol` (PIN) -- bare directly after a
+# locant -- and the Blue Book `*tert*-butyldi(methyl)phosphane` (PIN).
 # NOTE: 'N-tert-butyl' does NOT occur in the Blue Book (0 hits in 4 encodings,
 # against 30 for `*tert*-butyl` as a positive control), so it must not be quoted
 # as an example. is the PARENTHESES rule and its six-item list does not
@@ -274,7 +274,7 @@ BRANCH_HANDLED_FGS: frozenset = frozenset({
 #
 # THE ONE definition of this carve-out. Do not re-derive it inline: before
 # it existed as three divergent copies (is_complex_substituent's inline strip,
-# format_substituent_prefix's startswith open-code, organometallics'
+# format_substituent_prefix's startswith() open-code, organometallics'
 # `'-' in name`) and was MISSING from needs_brackets, so the predicates disagreed
 # and the union of them over-enclosed 'tert-butyl' -> '(tert-butyl)arsonic acid'.
 _ITALICIZED_STRUCTURAL_PREFIXES = ("sec-", "tert-")
@@ -285,7 +285,7 @@ def strip_italicized_structural_prefix(name: str) -> Tuple[str, bool]:
     substituent name.
 
     Returns ``(remainder, had_prefix)``. The hyphen of such a prefix is part of a
-    SIMPLE retained name /, BB 16282/16286) and must therefore
+    SIMPLE retained name (/ the Blue Book) and must therefore
     not be read as evidence that the name is a compound substituent.
 
     The remainder is what decides: ``tert-butyl`` reduces to the simple ``butyl``
@@ -313,7 +313,7 @@ def has_structural_hyphen(name: str) -> bool:
     """Does ``name`` carry a hyphen that makes it a COMPOUND substituent?
 
     True for every hyphen except a leading italicized structural prefix
-    (b)/(d): ``tert-butyl`` / ``sec-butyl`` are simple; ``2-methylpropyl`` and
+    (/``tert-butyl`` / ``sec-butyl`` are simple``2-methylpropyl`` and
     ``tert-butyl-dimethylsilyl`` are compound).
 
     Examples:
@@ -331,7 +331,7 @@ def has_structural_hyphen(name: str) -> bool:
 def multiplier_needs_hyphen(name: str) -> bool:
     """Does a SIMPLE multiplier joined to ``name`` keep a hyphen boundary?
 
-    (b)/(d): ``di-tert-butyl`` (never ``ditert-butyl``), ``di-sec-butyl``. This
+    /``di-tert-butyl`` (never ``ditert-butyl``)``di-sec-butyl``. This
     is the SECOND leg of the italicized-prefix rule — the first
     (``has_structural_hyphen``) withholds enclosing marks, this one inserts the
     hyphen — and it shares the one detection primitive so the two legs can never
@@ -351,7 +351,7 @@ def italicized_prefix_is_bare(name: str) -> bool:
     """Must ``name`` be cited BARE because its only hyphen is an italicized one?
 
     ``True`` only when ``name`` leads with an italicized structural prefix AND
-    the remainder is itself simple — ``tert-butyl`` / ``sec-butyl`` (BB 16286
+    the remainder is itself simple — ``tert-butyl`` / ``sec-butyl`` (the Blue Book
     cites ``*tert*-butyldi(methyl)phosphane`` (PIN) with the group bare).
     ``False`` for everything else, including a compound remainder
     (``tert-butylsulfanyl`` keeps its marks) and any name that does not
@@ -389,7 +389,7 @@ def italicized_prefix_is_bare(name: str) -> bool:
     return not (needs_brackets(remainder) or is_complex_substituent(remainder))
 
 
-# Shared C1-C20 alkyl roots used by needs_brackets, is_complex_substituent,
+# Shared C1-C20 alkyl roots used by needs_brackets(), is_complex_substituent(),
 # and regex patterns. Extends coverage beyond the original C1-C10 lists.
 _ALKYL_ROOTS_FULL = (
     'methyl', 'ethyl', 'propyl', 'butyl', 'pentyl',
@@ -401,7 +401,7 @@ _ALKYL_ROOTS_FULL = (
 # Chalcogen compound-substituent suffixes that, fused to an alkyl root, form a
 # COMPLEX (compound) substituent requiring enclosing marks per IUPAC /
 # — '(methylsulfanyl)', '(methylselanyl)', '(methyltellanyl)'. a phase
-# assembly/parenthesisation fix : the Se/Te analogues (selanyl/tellanyl + the oxidized
+# assembly/parenthesisation fix: the Se/Te analogues (selanyl/tellanyl + the oxidized
 # seleninyl/selenonyl/tellurinyl/telluronyl) were missing, so 'methylselanyl' was
 # wrongly classed simple -> '1-methylselanylpropane' instead of PIN
 # '1-(methylselanyl)propane'.
@@ -409,7 +409,7 @@ _COMPOUND_S_SUFFIXES_COMPLEX = (
     'sulfinyl', 'sulfonyl', 'sulfanyl',
     'seleninyl', 'selenonyl', 'selanyl',
     'tellurinyl', 'telluronyl', 'tellanyl',
-    # DD2 Fix B (Phase D, (1)): (alkyl)disulfanyl is a compound
+    # DD2 Fix B (Phase D): (alkyl)disulfanyl is a compound
     # substituent — '(methyldisulfanyl)methane'. Bare 'disulfanyl' (terminal
     # -S-SH, no alkyl root) is simple and is not matched by the root loop. The
     # selenium and tellurium chains are the same kind of prefix ('R'-disulfanyl',
@@ -438,8 +438,8 @@ _COMPOUND_FG_PREFIXES = (
     'nitro', 'mercapto', 'sulfanyl', 'phospho',
     # Wave-2 C2: '(isothiocyanatomethyl)benzene' BB verbatim
     'isothiocyanato', 'isocyanato',
-    #: 'azidomethyl' is azido + methyl, a compound prefix; BB
-    # '(2-azidoethyl)benzene (PIN)' (:25995). Reached once the polyfunctional
+    # 'azidomethyl' is azido + methyl, a compound prefix; BB
+    # '(2-azidoethyl)benzene (PIN)'. Reached once the polyfunctional
     # substituent namer consumes the azido group (Pass 1c3, TRIAGE g7 C14).
     'azido',
     'fluoro', 'chloro', 'bromo', 'iodo',
@@ -448,7 +448,7 @@ _COMPOUND_FG_PREFIXES = (
 )
 
 # Wave2 T2b: heteroatom-substituted amino/oxy preselected prefixes
-# / — compound substituents that take enclosing
+# (/) — compound substituents that take enclosing
 # marks per. BB PINs: '4-(hydroxyamino)phenol',
 # '2-(aminooxy)ethan-1-amine', '8-(chloroamino)octanoic acid'.
 _COMPOUND_HETEROATOM_AMINO_PREFIXES = frozenset({
@@ -465,7 +465,7 @@ _COMPOUND_HETEROATOM_AMINO_PREFIXES = frozenset({
     'hydroxyimino',
 })
 
-#: parent-hydride stems that, when carrying an acyl-suffix-family
+# parent-hydride stems that, when carrying an acyl-suffix-family
 # ending, form a compound prefix INCLUDING a parent-hydride name (so it needs
 # enclosing marks: 'cyclohexanecarbonyl' -> '(cyclohexanecarbonyl)'). Curated on
 # purpose -- a simple substituent root such as 'hydroxy' (hydroxycarbonimidoyl) is
@@ -487,7 +487,7 @@ _ACYL_SUFFIX_FAMILY = frozenset({
 
 # Wave2 T3b: parent-hydride stems used as roots of the PIN acid-stem
 # chalcogen-oxide prefixes ('methanesulfinyl' / 'benzenesulfonyl' /
-# 'cyclohexanesulfinyl',. Consumed by needs_brackets alongside
+# 'cyclohexanesulfinyl'). Consumed by needs_brackets alongside
 # _ALKYL_ROOTS_FULL so those compound prefixes take enclosing marks.
 _HYDRIDE_STEM_ROOTS = tuple(
     f"{p}ane" for p in (
@@ -499,16 +499,16 @@ _HYDRIDE_STEM_ROOTS = tuple(
     f"cyclo{p}ane" for p in ('prop', 'but', 'pent', 'hex', 'hept', 'oct')
 )
 
-# Used by alpha_sort_key — pre-compiled regex patterns
+# Used by alpha_sort_key() — pre-compiled regex patterns
 # A leading locant set: arabic numerals, each optionally with a letter (4a) and
 # primes (3', 2'') -- the primed locants of a spiro / ring-assembly parent are
-# locants like any other and never letters preamble, the Blue Book:
+# locants like any other and never letters (preamble, the Blue Book:
 # letters are compared "unless used as locants"). Without the primes, the
 # rendered prefix "3',4,4'-trihydroxy" kept its locants and its multiplier, and
 # keyed at "t" (or, as a raw string, at the digit "3").
 _LOCANT_PREFIX_RE = re.compile(r"^\d+[a-z]?['\u2032\u2033]*(?:λ\d+)?(?:,\d+[a-z]?['\u2032\u2033]*(?:λ\d+)?)*-")
 # A leading locant set that holds an italic N: 'N-', 'N,N-', and a set that mixes the italic
-# letter with numerals ('N,2-dimethyl',, the Blue Book: the letters are cited first).
+# letter with numerals ('N,2-dimethyl', the Blue Book: the letters are cited first).
 _N_LOCANT_PREFIX_RE = re.compile(
     r"^(?:[nN],?[nN]?|(?:[nN][0-9]*['\u2032\u2033]*|\d+[a-z]?['\u2032\u2033]*)"
     r"(?:,(?:[nN][0-9]*['\u2032\u2033]*|\d+[a-z]?['\u2032\u2033]*))*)-")
@@ -517,28 +517,28 @@ _PARENT_LOCANT_SET_RE = re.compile(
     r"^(?:[NOSP][0-9]*['\u2032\u2033]*|\d+[a-z]?['\u2032\u2033]*)"
     r"(?:,(?:[NOSP][0-9]*['\u2032\u2033]*|\d+[a-z]?['\u2032\u2033]*))*-")
 # Leading indicated-hydrogen descriptor (e.g. '1H-', '2H-'). Like a locant, the
-# italic indicated H is IGNORED for alphabetization (IUPAC, so
+# italic indicated H is IGNORED for alphabetization (IUPAC), so
 # '(1H-imidazol-5-yl)' must sort at 'i', not at the leading digit '1'.
 _INDICATED_H_PREFIX_RE = re.compile(r'^\d+[hH]-')
 
 # ---------------------------------------------------------------------------
 # alphanumerical-order NOISE: what may never enter the PRIMARY key.
 #
-# `### **** ALPHANUMERICAL ORDER` closes its preamble (the Blue Book)
+# `### ALPHANUMERICAL ORDER` closes its preamble (the Blue Book)
 # with, verbatim:
 #
-# In these subsections the principles of alphanumerical order do not include
-# Greek letters (except in conjunctive names) or isotopic or stereochemical
-# descriptors.
+#     In these subsections the principles of alphanumerical order do not include
+#     Greek letters (except in conjunctive names) or isotopic or stereochemical
+#     descriptors.
 #
-# and:44601 says the same from the other side: capitalized CIP stereodescriptors
+# and says the same from the other side: capitalized CIP stereodescriptors
 # "are written in italics to indicate that they are not involved in the primary
-# stage of alphanumerical order". The preamble (:3442) also excludes Roman
-# letters "used as locants... or in an isotopic descriptor".
+# stage of alphanumerical order". The preamble also excludes Roman
+# letters "used as locants ... or in an isotopic descriptor".
 #
 # So `[(E)-2-phenylethenyl]` alphabetizes at `p`, NOT at `e`. This matters twice
-# over: since wired (g) ("lowest locants to the substituent
-# cited first as a prefix",:3307) the key decides LOCANTS, not merely citation
+# over: since wired ("lowest locants to the substituent
+# cited first as a prefix") the key decides LOCANTS, not merely citation
 # order, so a wrong key is a wrong name rather than a cosmetic one.
 #
 # ⚠ THIS CANNOT SHIP WITHOUT ``cip_descriptor_rank_key``. Before that tier
@@ -546,7 +546,7 @@ _INDICATED_H_PREFIX_RE = re.compile(r'^\d+[hH]-')
 # that forbids it to break -- gold row W2F-P8-01 pits `(1R)-1-chloroethyl`
 # against `(1S)-1-chloroethyl`, whose Roman letters are identical. Stripping the
 # descriptor alone made them tie and the order fell through to the engineering
-# fallback, flipping the PIN and failing the gate at 1649/1651. (j) is what
+# fallback, flipping the PIN and failing the gate at 1649/1651. is what
 # is supposed to decide there. The two changes are one change.
 #
 # A "descriptor run" is one or more descriptor tokens joined by hyphens and
@@ -582,7 +582,7 @@ _ALPHA_NOISE_RUN_RE = re.compile(
 
 # An isotopic descriptor is BRACKETED and JUXTAPOSED -- no hyphen joins it to the
 # name it modifies -- so the hyphen-terminated run above can never reach it.
-# (f)'s own example list prints `di([4-2H]benzoyl)` (:7104), i.e. the
+# 's own example list prints `di([4-2H]benzoyl)`, i.e. the
 # descriptor carries its own locant inside the brackets. Requiring a following
 # letter keeps this off ordinary enclosing marks: `[pent-2-en-1-yl]` cannot match
 # (it does not end in digits-then-element), and neither can a bare `[3]`.
@@ -590,18 +590,18 @@ _ALPHA_ISOTOPE_RE = re.compile(r"\[[\d,\-]*\d+[a-z]{1,2}\](?=[a-z])", re.IGNOREC
 
 
 def strip_alphanumerical_noise(text: str) -> str:
-    """Remove everything (``the Blue Book``) bars from a sort key.
+    """Remove everything (the Blue Book) bars from a sort key.
 
     Greek letters, isotopic descriptors and stereochemical descriptors are not
     part of alphanumerical order. THE single definition of that exclusion, so the
     ~140 ``alpha_sort_key`` call sites cannot each grow their own -- one already
     had (``rules/ring_substituents.py`` open-coded ``_alpha_sort_key(_strip_stereo(nm))``).
     A Greek letter this leaves inside a key (the 'α' of a steroid locant '3α', the 'λ' of
-    an inner 'λ4') is left out of the letters tier by:func:`_key_letters`.
+    an inner 'λ4') is left out of the letters tier by :func:`_key_letters`.
 
     What is removed here does not vanish from the ordering: it reappears at
-    ``prefix_citation_sort_key`` tier 3 via:func:`cip_descriptor_rank_key`,
-    which is where (j) says configuration belongs.
+    ``prefix_citation_sort_key`` tier 3 via :func:`cip_descriptor_rank_key`,
+    which is where says configuration belongs.
 
     Examples:
         >>> strip_alphanumerical_noise('(e)-3-phenylprop-2-en-1-yl')
@@ -612,19 +612,19 @@ def strip_alphanumerical_noise(text: str) -> str:
         '[pent-2-en-1-yl]'
         >>> strip_alphanumerical_noise('[4-2h]benzoyl')
         'benzoyl'
-        >>> strip_alphanumerical_noise('decyl') # not a descriptor
+        >>> strip_alphanumerical_noise('decyl')          # not a descriptor
         'decyl'
     """
     return _ALPHA_ISOTOPE_RE.sub('', _ALPHA_NOISE_RUN_RE.sub('', text))
 
 
 # ============================================================================
-# Terminal Functional Group Types (IUPAC
+# Terminal Functional Group Types (IUPAC)
 # ============================================================================
 
 # Terminal functional groups that always occupy position 1 by definition.
 # The chain is numbered FROM the terminal group, so locant-1 is implicit.
-# Canonical source: IUPAC. Used by should_omit_locant_one.
+# Canonical source: IUPAC. Used by should_omit_locant_one().
 def unbranched_alkylidene_name(mol, c_idx, exclude_idx):
     """Ylidene name for an UNBRANCHED all-carbon H-saturated chain rooted at
     the double-bonded carbon *c_idx* (walking away from *exclude_idx*):
@@ -663,10 +663,10 @@ def unbranched_alkylidene_name(mol, c_idx, exclude_idx):
 
 TERMINAL_FG_TYPES = frozenset({
     "carboxylic_acid",  # Always at chain end (locant 1)
-    "peroxy_acid",      # Always at chain end: propaneperoxoic acid)
-    "imidic_acid",      # Always at chain end: ethanimidic acid)
-    "hydrazonic_acid",  # Always at chain end: methanehydrazonic acid)
-    #: their S / Se / Te analogues ('propanimidothioic acid')
+    "peroxy_acid",      # Always at chain end (propaneperoxoic acid)
+    "imidic_acid",      # Always at chain end (ethanimidic acid)
+    "hydrazonic_acid",  # Always at chain end (methanehydrazonic acid)
+    # their S / Se / Te analogues ('propanimidothioic acid')
     "imidothioic_acid", "imidoselenoic_acid", "imidotelluroic_acid",
     "hydrazonothioic_acid", "hydrazonoselenoic_acid", "hydrazonotelluroic_acid",
     "aldehyde",         # Always at chain end (locant 1)
@@ -681,14 +681,14 @@ TERMINAL_FG_TYPES = frozenset({
     "thioic_O_acid",    # Always at chain end (locant 1)
     "dithioic_acid",    # Always at chain end (locant 1)
     "carbamic_acid",    # Retained name, terminal (locant 1)
-    # a phase Tier FRN-A chalcogen acids functional replacement; IUPAC PIN
+    # a phase Tier FRN-A chalcogen acids (functional replacement; IUPAC PIN
     # 'propaneselenoic Se-acid' / 'propanetelluroic Te-acid' — never carries locant-1)
     "selenoic_Se_acid", "selenoic_O_acid", "diselenoic_acid",
     "telluroic_Te_acid", "telluroic_O_acid", "ditelluroic_acid",
-    # a phase Tier FRN-B chalcogen amides functional replacement; IUPAC PIN
+    # a phase Tier FRN-B chalcogen amides (functional replacement; IUPAC PIN
     # 'propanethioamide' / 'propaneselenoamide' — never carries locant-1)
     "thioamide", "selenoamide", "telluroamide",
-    # a phase Tier FRN-C chalcogen aldehydes — "propanethial" / "propaneselenal" /
+    # a phase Tier FRN-C chalcogen aldehydes (— "propanethial" / "propaneselenal" /
     # "propanetellural"; suffix is "-thial"/"-selenal"/"-tellural" per seniority.py SUFFIX_FORMS,
     # but FG identifier is the long form. Always terminal — never carries locant-1.)
     "thioaldehyde", "selenoaldehyde", "telluroaldehyde",
@@ -708,7 +708,7 @@ TERMINAL_FG_TYPES = frozenset({
     "hydrazonamide",
     "hydrazidine",
     "thiohydrazide",
-    # a phase, the Blue Book): the imidohydrazide (amidrazone)
+    # a phase (the Blue Book): the imidohydrazide (amidrazone)
     # characteristic carbon -C(=NH)-NH-NH2 is ALWAYS chain-terminal, exactly like
     # its siblings hydrazide / amidine / hydrazonamide above, so its suffix
     # locant-1 is implicit and elided -- 'cyclohexanecarboximidohydrazide' and
@@ -721,7 +721,7 @@ TERMINAL_FG_TYPES = frozenset({
 
 
 # ============================================================================
-# Centralized Locant-1 Elision (IUPAC
+# Centralized Locant-1 Elision (IUPAC)
 # ============================================================================
 
 
@@ -733,17 +733,17 @@ TERMINAL_FG_TYPES = frozenset({
 # 'ethanethiol'); including them here changed the SUBSTITUTED-alcohol locant
 # (2-phenylethan-1-ol -> 2-phenylethanol), a separate unsettled question outside
 # Phase B. Carbonyl-type suffixes (-one/-al) always cite the locant in PINs
-#, 1-phenylethan-1-one) and are likewise excluded.
+# (1-phenylethan-1-one) and are likewise excluded.
 _ETHANE_SUFFIX_ELIDE_FGS = frozenset({
     "primary_amine", "secondary_amine", "tertiary_amine",
-    # DD2 (Phase D, /: the peroxol family is a single monovalent
+    # DD2 (Phase D, /): the peroxol family is a single monovalent
     # chalcogen suffix on a terminal carbon — exactly like -amine — so on a
     # monosubstituted ethane the two carbons are equivalent and the locant is
-    # omitted: 'ethaneperoxol' verbatim), 'ethanedithioperoxol', not
+    # omitted: 'ethaneperoxol' (verbatim), 'ethanedithioperoxol', not
     # 'ethane-1-peroxol'. These route through _generate_suffix (no dedicated
     # handler), so the elision must be declared here.
     "hydroperoxide", "so_thioperoxol", "os_thioperoxol", "dithioperoxol", "diselenoperoxol", "ditelluroperoxol",
-    # D-FOLLOWON item 1 /: the S/Se/Te oxoacid suffixes
+    # D-FOLLOWON item 1 (/): the S/Se/Te oxoacid suffixes
     # (-sulfinic/-sulfonic/-selenonic/-seleninic/-telluronic/-tellurinic acid)
     # attach to a chain carbon whose locant is now computed (the _pick_locant_atom
     # neighbor-walk fix). On the symmetric 2-carbon (ethane) parent the two carbons
@@ -752,55 +752,55 @@ _ETHANE_SUFFIX_ELIDE_FGS = frozenset({
     # 'ethane-1-sulfinic acid'. methane (chain_length==1) is already elided by
     # Rule 1; a chain of 3+ carbons (butane-2-sulfinic acid) keeps its locant.
     "sulfinic_acid", "sulfonic_acid",
-    # W3-P04 /: the FRN-modified sulfur-oxo-acid suffixes
+    # W3-P04 (/): the FRN-modified sulfur-oxo-acid suffixes
     # attach to a chain carbon exactly like sulfonic/sulfinic, so their locant
     # elides on the symmetric 2-carbon (ethane) parent (ethanesulfonothioic
     # S-acid, PIN); methane is covered by Rule 1; C3+ keeps the locant.
     "sulfonoperoxoic_acid", "sulfonothioic_S_acid",
     "sulfinimidic_acid", "sulfonimidic_acid",
     "selenonic_acid", "seleninic_acid", "telluronic_acid", "tellurinic_acid",
-    # C1 /: sulfonohydrazide is the N-analogue of sulfonic
+    # C1 (/): sulfonohydrazide is the N-analogue of sulfonic
     # acid and attaches to a chain carbon exactly the same way, so it elides its
     # locant on a symmetric 2-carbon (ethane) parent: 'ethanesulfonohydrazide'
     # (PIN), not 'ethane-1-sulfonohydrazide'. methane is covered by Rule 1; a
     # 3+ carbon chain keeps its locant (parallels sulfonohydrazide above).
     "sulfonohydrazide",
-    # Wave2 /: the sulfonamide characteristic S attaches
+    # Wave2 (/): the sulfonamide characteristic S attaches
     # to a chain carbon exactly like sulfonic_acid, so its suffix locant elides on the
     # symmetric 2-carbon (ethane) parent -> 'ethanesulfonamide' (PIN, OPSIN-RT), not
     # 'ethane-1-sulfonamide'; N-substituents don't perturb the ethane symmetry
     # (N-methylethanesulfonamide). A 3+ carbon chain keeps its locant
     # (propane-1-sulfonamide).
     "primary_sulfonamide", "secondary_sulfonamide", "tertiary_sulfonamide",
-    # Task Y /: sulfinamide's characteristic S attaches to
+    # Task Y (/): sulfinamide's characteristic S attaches to
     # a chain carbon exactly like sulfonamide's, so the suffix locant elides on the
     # symmetric 2-carbon parent -> 'ethanesulfinamide', not 'ethane-1-sulfinamide'.
     # A 3+ carbon chain KEEPS its locant, which the Blue Book's own worked PINs
-    # require: `butane-2-sulfinamide`  and
-    # `N-hydroxypropane-1-sulfinamide` . (This closes the TODO that stood
+    # require: `butane-2-sulfinamide` and
+    # `N-hydroxypropane-1-sulfinamide`. (This closes the TODO that stood
     # here reading "Sulfinamide (no FG defined yet) deferred".)
     "primary_sulfinamide", "secondary_sulfinamide", "tertiary_sulfinamide",
-    # Wave2 /: sulfonimidamide attaches to a chain
+    # Wave2 (/): sulfonimidamide attaches to a chain
     # carbon exactly like sulfonamide -> 'ethanesulfonimidamide' (OPSIN-RT),
     # not 'ethane-1-sulfonimidamide'. propane-1- keeps its locant.
     "sulfonimidamide",
-    # Wave2 item 25): sulfinimidamide, S-suffix parallel ->
+    # Wave2 (item 25): sulfinimidamide, S-suffix parallel ->
     # 'ethanesulfinimidamide' (propane-1- keeps its locant).
     "sulfinimidamide",
     # Wave-2 P1AM: Se imidamide suffixes attach to a chain carbon
     # like the S siblings -> 'methaneseleninimidamide' / 'methaneselenonimidamide'.
     "seleninimidamide",
     "selenonimidamide",
-    # Wave-2 P1AM Task 7 /, BB 2877): amidrazones are
+    # Wave-2 P1AM Task 7 (/ the Blue Book): amidrazones are
     # cited without terminal locants -> 'methanimidohydrazide' (not
     # 'methan-1-imidohydrazide').
     "imidohydrazide",
-    # Wave2 /: the imine =NH sits on a chain carbon;
+    # Wave2 (/): the imine =NH sits on a chain carbon;
     # on the symmetric 2-carbon (ethane) parent the locant elides -> 'ethanimine'
     # (BB VERBATIM 'N-methylethanimine (PIN)'), not 'ethan-1-imine'. A 3+ carbon
     # chain keeps its locant (BB VERBATIM 'N-hydroxypropan-1-imine (PIN)').
     "imine",
-    # Wave2 /: selenol/tellurol are monovalent-chalcogen
+    # Wave2 (/): selenol/tellurol are monovalent-chalcogen
     # suffixes exactly like -ol/-thiol, so the locant elides on the symmetric 2-carbon
     # (ethane) parent -> 'ethaneselenol'/'ethanetellurol' (PIN, OPSIN-RT), not
     # 'ethane-1-selenol'. Unlike -ol/-thiol (which have dedicated handlers that already
@@ -810,15 +810,15 @@ _ETHANE_SUFFIX_ELIDE_FGS = frozenset({
     "selenol", "tellurol",
 })
 
-# (b) (the Blue Book, heading " The locant '1' is omitted:"):
-# "in monosubstituted homogeneous chains consisting of only two identical atoms...
-# CH3-CH2-OH ethanol (PIN)" (:2907). The same licence reaches the two-carbon chain that holds a
+# (the Blue Book, heading "The locant '1' is omitted:"):
+# "in monosubstituted homogeneous chains consisting of only two identical atoms ...
+# CH3-CH2-OH ethanol (PIN)". The same licence reaches the two-carbon chain that holds a
 # multiple bond, whose carbons are as equivalent as ethane's: 'ethenol' for the 'enol'
 # (-CH=CH2 on the hydroxy group's carbon) and 'ethenethiol' for the thiol, not 'ethen-1-ol' /
 # 'ethene-1-thiol'. Kept apart from ``_ETHANE_SUFFIX_ELIDE_FGS`` because ethane's own -ol / -thiol
 # are written by their dedicated handlers and the spelling of ethane's isotopologues is pinned
 # elsewhere ('ethane-1-(2H1)thiol'): only the unsaturated chain is reached through here. A
-# substituent on the chain makes ``is_monosubstituted`` False and keeps the locant:2869,
+# substituent on the chain makes ``is_monosubstituted`` False and keeps the locant (
 # '2-chloroethan-1-ol').
 _DINUCLEAR_UNSATURATED_SUFFIX_ELIDE_FGS = frozenset({"enol", "thiol"})
 
@@ -866,7 +866,7 @@ def should_omit_locant_one(
     if chain_length == 1:
         return True
 
-    # Rule 2: di-/trinuclear bond locants (d)): omit bond locant.
+    # Rule 2: di-/trinuclear bond locants: omit bond locant.
     # ethene/ethyne (chain_length 2, only one bond position) always omit;
     # propene/propyne (chain_length 3) omit ONLY when the caller passes
     # chain_length=3, which it does solely for an UNSUBSTITUTED trinuclear
@@ -885,17 +885,17 @@ def should_omit_locant_one(
     # equivalent and the group sits on a terminal carbon, so the locant is always
     # 1 and is omitted: 'ethanamine'/'ethanol'/'ethanethiol', not
     # 'ethan-1-amine'. This is FG-class-gated on purpose: carbonyl-type suffixes
-    # (-one/-al) ALWAYS cite their locant in PINs — '1-phenylethan-1-one',
+    # (-one/-al) ALWAYS cite their locant in PINs (— '1-phenylethan-1-one',
     # 'propan-2-one'), so a ketone on ethane must NOT elide. methane
     # (chain_length==1) is covered unconditionally by Rule 1; multi-instance
     # suffixes (ethane-1,2-diamine) keep locants (is_monosubstituted is False).
     #
-    # (the Blue Book, example:44186 '(2-13C)ethan-1-ol [not (2-13C)ethanol]'):
+    # (the Blue Book, example '(2-13C)ethan-1-ol [not (2-13C)ethanol]'):
     # when an isotopic modification forces a locant in the current scope, ALL
     # locants must be specified and none omitted — so the ethane suffix locant is
-    # restored (C[13CH2][15NH2] -> (1-13C,15N)ethan-1-amine, not...ethanamine).
+    # restored (C[13CH2][15NH2] -> (1-13C,15N)ethan-1-amine, not ...ethanamine).
     # This is the chain-suffix analogue of the ring guard at
-    # handlers/_handler_shared.py:440. Keyed on locants_are_forced (NOT the
+    # handlers/_handler_shared.py:440. Keyed on locants_are_forced() (NOT the
     # broader scope_has_isotopic_modification) so a single-atom label whose
     # descriptor is itself locant-free — (15N)ethanamine — still elides.
     if (context == "suffix" and not is_ring
@@ -921,7 +921,7 @@ def should_omit_locant_one(
         # so the fact is carried down by the ambient parent-positional isotope scope
         # rules/isotopes.py enters ONLY when a labelled atom sits on the PARENT ring
         # (loc_rank >= 1 AND parent-labelled). It is DELIBERATELY the narrow
-        # parent-positional flag, NOT locants_are_forced: a positional locant a label
+        # parent-positional flag, NOT locants_are_forced(): a positional locant a label
         # needs INSIDE A SUBSTITUENT -- '(1,1,2,2,2-pentafluoro(1-13C)ethyl)benzene',
         # the ¹³C on the ethyl -- leaves the ring symmetric and must NOT restore a ring
         # locant, and locant-free descriptors ('(2H3)methoxybenzene', '(2H6)benzene')
@@ -933,13 +933,13 @@ def should_omit_locant_one(
         return True  # Symmetric carbocyclic: omit
 
     # Rule 5: Monosubstituted hydrocarbon chain at position 1.
-    #: the locant '1' is omitted ONLY where the position is
+    # the locant '1' is omitted ONLY where the position is
     # unambiguous — methane (Rule 1, chain_length==1) and ETHANE (chain_length==2,
     # the two carbons are equivalent so there is a single monosubstitution product
     # -> 'chloroethane'). For propane and longer the terminal substituent is
     # distinguishable from interior positions ('1-chloropropane' != '2-chloropropane',
     # '1-chloropentane' is the PIN), so the locant MUST be cited. a phase
-    # (the Blue Book; gold 'ClCCCCC' -> '1-chloropentane'). Previously this
+    # (the Blue Book gold 'ClCCCCC' -> '1-chloropentane'). Previously this
     # used `chain_length > 1`, which wrongly elided the locant for all chains.
     if context == "prefix" and not is_ring and is_monosubstituted and chain_length == 2:
         # (the Blue Book): all locants are cited while an isotopic modification forces one
@@ -961,7 +961,7 @@ def is_only_one_substitutable_position(parent_mol) -> bool:
     Returns True iff every substitutable ring position of ``parent_mol`` is
     equivalent — i.e. all H-bearing ring carbons share ONE RDKit canonical rank
     (``CanonicalRankAtoms(breakTies=False)`` = symmetry equivalence classes). This
-    is the real Blue Book condition "only one kind of substitutable
+    is the real Blue Book condition ("only one kind of substitutable
     hydrogen" / "no isomer generated by moving") that replaces the
     ``num_double==1`` / ring-monosubstituted COUNT PROXIES, which conflate "one
     feature" with "ring is symmetric".
@@ -971,7 +971,7 @@ def is_only_one_substitutable_position(parent_mol) -> bool:
       * substituent-prefix locant: ring + unsaturation, substituents
         stripped (cyclohexane -> True -> methylcyclohexane; cyclohexene -> False ->
         3-bromocyclohex-1-ene; benzene -> True -> toluene).
-      * bond locant (d)/4.4): the SATURATED ring WITH substituents (so
+      * bond locant (/4.4): the SATURATED ring WITH substituents (so
         an unsubstituted cyclohexene -> cyclohexane -> True -> omit -> 'cyclohexene';
         bromocyclohexene -> bromocyclohexane -> False -> keep the ene-locant).
     """
@@ -1016,7 +1016,7 @@ ALKYL_NAMES = {
 def get_alkyl_name(carbon_count: int) -> str:
     """Get alkyl substituent name for a given carbon count.
 
-    Returns 'methyl' for 1, 'ethyl' for 2,..., 'decyl' for 10.
+    Returns 'methyl' for 1, 'ethyl' for 2, ..., 'decyl' for 10.
     For carbon counts > 10, delegates to the centralized chain_names module
     which supports up to 999 carbons using IUPAC compositional naming.
 
@@ -1040,25 +1040,25 @@ def get_alkyl_name(carbon_count: int) -> str:
 # Multiplier Prefixes
 # ============================================================================
 
-# The multiplying prefixes (di, tri,... / bis, tris,...) live in ``data/multipliers.py``, a leaf
+# The multiplying prefixes (di, tri, ... / bis, tris, ...) live in ``data/multipliers.py``, a leaf
 # module with no orthonym imports. These names are the same dict objects, so every importer of
 # ``naming_utils.SIMPLE_MULTIPLIERS`` / ``COMPLEX_MULTIPLIERS`` is unchanged.
 from ..data.chain_names import multiplying_prefix  # noqa: E402
 from ..data.locant_text import render_locants  # noqa: E402
-from ..data.multipliers import COMPLEX_MULTIPLIERS, SIMPLE_MULTIPLIERS  # noqa: E402,F401 (re-exported)
-from .multiplied_leader import multiplied_enclosed_leader  # noqa: E402 ('bis[2,4,6-tri(propan-2-yl)phenyl]')
+from ..data.multipliers import COMPLEX_MULTIPLIERS, SIMPLE_MULTIPLIERS  # noqa: E402,F401  (re-exported)
+from .multiplied_leader import multiplied_enclosed_leader  # noqa: E402  ('bis[2,4,6-tri(propan-2-yl)phenyl]')
 
 
 def simple_multiplier_word(n: int) -> Optional[str]:
     """The simple multiplying prefix for ``n``, or ``None`` when no
     word can be formed.
 
-    ``SIMPLE_MULTIPLIERS`` is only the BASIC-term table (Table 1.4,,
-    ``the Blue Book``) and stops at ``20: icosa``. Everything above 20 is
-    not tabulated but COMPOSED, per (``the Blue Book``): the
+    ``SIMPLE_MULTIPLIERS`` is only the BASIC-term table (Table 1.4,
+    the Blue Book) and stops at ``20: icosa``. Everything above 20 is
+    not tabulated but COMPOSED, per (the Blue Book): the
     basic terms are cited "in the order opposite to that of the constituent
     digits in the arabic numbers", joined without hyphens -- 21 ``henicosa``,
-    22 ``docosa``, 31 ``hentriaconta`` (verbatim examples at ``:2820``-``:2821``).
+    22 ``docosa``, 31 ``hentriaconta`` (verbatim examples at).
     ``data.chain_names.multiplying_prefix`` is the single place that states the
     rule; this function only turns its ``ValueError`` into ``None``.
 
@@ -1079,7 +1079,7 @@ def simple_multiplier_word(n: int) -> Optional[str]:
 def needs_brackets(name: str) -> bool:
     """Determine if a substituent name is a compound substituent needing parentheses.
 
-    Per IUPAC, compound substituents (those that contain locants,
+    Per IUPAC compound substituents (those that contain locants,
     hyphens, or functional group prefixes fused with alkyl names) must be
     enclosed in parentheses when used as prefixes on ring parents.
 
@@ -1127,7 +1127,7 @@ def needs_brackets(name: str) -> bool:
        (name.startswith('[') and name.endswith(']')):
         return False
 
-    # / (BB 16286 '*tert*-butyldi(methyl)phosphane' (PIN), cited
+    # / (the Blue Book '*tert*-butyldi(methyl)phosphane' (PIN), cited
     # BARE): a leading italicized structural prefix is part of a SIMPLE retained
     # name, so it must not trip the hyphen rule below. Decide on the REMAINDER --
     # 'tert-butyl' -> 'butyl' (simple, bare) but 'tert-butylsulfanyl' ->
@@ -1172,7 +1172,7 @@ def needs_brackets(name: str) -> bool:
     if _HALO_ALKOXY_RE.match(name_lower):
         return True
     # Any other substituent prefix on a retained contracted alkoxy is compound too
-    #:27667,,: '(methoxymethoxy)', '(phenylmethoxy)'.
+    #: '(methoxymethoxy)', '(phenylmethoxy)'.
     if is_substituted_contracted_alkoxy(name_lower):
         return True
 
@@ -1181,9 +1181,9 @@ def needs_brackets(name: str) -> bool:
     # But NOT: methoxy, ethoxy (these are simple ether prefixes, single concept)
     # Uses module-level _COMPOUND_FG_PREFIXES and _ALKYL_ROOTS_FULL (C1-C20).
     # The FG prefix may carry a basic multiplying prefix: 'dihydroxymethyl' is
-    # two hydroxy on methyl, as compound a prefix as 'hydroxymethyl'
-    # "Parentheses are used around compound (see and complex...
-    # prefixes", the Blue Book; '(chloromethyl)silane (PIN)':7236). Left
+    # two hydroxy on methyl, as compound a prefix as 'hydroxymethyl' (
+    # "Parentheses are used around compound and complex ...
+    # prefixes", the Blue Book; '(chloromethyl)silane (PIN)'). Left
     # bare, '2-dihydroxymethylphenol' was shipped for 2-(dihydroxymethyl)phenol.
     # A multiplied ALKYL ('dimethyl') is no FG prefix and stays simple.
     _fg_heads = [name_lower]
@@ -1200,7 +1200,7 @@ def needs_brackets(name: str) -> bool:
                         return True
 
     # Compound sulfur/selenium/tellurium prefixes: alkyl + sulfinyl/sulfonyl/sulfanyl
-    # Per IUPAC, "methylsulfinyl" = methyl + sulfinyl = compound substituent
+    # Per IUPAC "methylsulfinyl" = methyl + sulfinyl = compound substituent
     # requiring parentheses: "2-(methylsulfinyl)ethanoic acid"
     # But NOT bare "sulfinyl", "sulfonyl", "sulfanyl" (simple, no alkyl prefix)
     # Wave2 T3b: the PIN acid-stem forms build on the PARENT HYDRIDE
@@ -1215,9 +1215,9 @@ def needs_brackets(name: str) -> bool:
 
     # W2F-P2: ACYL-substituted chalcogen prefixes — an acyl group on
     # a sulfanyl/selanyl/tellanyl (acetylsulfanyl, formylsulfanyl,
-    # propanoylsulfanyl, benzoylsulfanyl,...) — are compound substituents and
-    # take enclosing marks: '9-(acetylsulfanyl)-9-oxononanoic acid'
-    # BB 18128). The acyl stem is retained 'acetyl'/'formyl' or ends in '-oyl'.
+    # propanoylsulfanyl, benzoylsulfanyl, ...) — are compound substituents and
+    # take enclosing marks: '9-(acetylsulfanyl)-9-oxononanoic acid' (
+    # the Blue Book). The acyl stem is retained 'acetyl'/'formyl' or ends in '-oyl'.
     for s_suffix in _COMPOUND_S_SUFFIXES_COMPLEX:
         if name_lower.endswith(s_suffix):
             acyl = name_lower[: -len(s_suffix)]
@@ -1226,17 +1226,17 @@ def needs_brackets(name: str) -> bool:
 
     # C4-C: ANY substituent root carrying a chalcogen suffix is a
     # compound prefix, not just the alkyl/hydride-stem roots enumerated above.
-    # The root loop at:792 is keyed on _ALKYL_ROOTS_FULL + _HYDRIDE_STEM_ROOTS,
+    # The root loop at is keyed on _ALKYL_ROOTS_FULL + _HYDRIDE_STEM_ROOTS,
     # so aryl ('phenyl'), cycloalkyl ('cyclohexyl') and alkoxy ('methoxy',
     # 'tert-butoxy') roots all fell through and shipped UNENCLOSED. That is a
     # wrong-structure defect, not a style one: '2-phenyldisulfanylethan-1-ol'
     # reparses as 2-phenyl + disulfanyl (OPSIN -> CC(O)SSc1ccccc1, a DIFFERENT
     # molecule), which is why suppressed it.
     # The Blue Book requires the marks for exactly these roots:
-    # '4-(phenylsulfanyl)piperidine (PIN)' BB 27832
-    # '(methoxysulfanyl)cyclohexane (PIN)' BB 27914
-    # '[(methoxysulfanyl)oxy]methane (PIN)' BB 39479
-    # 'methyl 4-[(phenylsulfanyl)sulfonyl]naphthalene-1-carboxylate (PIN)' BB 31717
+    # '4-(phenylsulfanyl)piperidine (PIN)' the Blue Book
+    # '(methoxysulfanyl)cyclohexane (PIN)' the Blue Book
+    # '[(methoxysulfanyl)oxy]methane (PIN)' the Blue Book
+    # 'methyl 4-[(phenylsulfanyl)sulfonyl]naphthalene-1-carboxylate (PIN)' the Blue Book
     # Stated as a RULE over the root rather than a longer list, because every
     # extension of that list has leaked the next root (this is the third such
     # gap found in this predicate family). A bare chalcogen prefix keeps its
@@ -1249,9 +1249,9 @@ def needs_brackets(name: str) -> bool:
                 return True
 
     # W2F-P2: benzyl-based oxy/chalcogen prefixes (benzyloxy,
-    # benzylsulfanyl,...) are compound substituents (benzyl = substituted
+    # benzylsulfanyl, ...) are compound substituents (benzyl = substituted
     # methyl) and take enclosing marks: '9-(benzyloxy)-9-oxononanoic acid'
-    # /:18097). Bare 'benzyl' and 'benzyloxymethyl' (remainder
+    # (/ 18097). Bare 'benzyl' and 'benzyloxymethyl' (remainder
     # not a bare oxy/chalcogen suffix) are unaffected.
     if name_lower.startswith("benzyl"):
         rest = name_lower[len("benzyl"):]
@@ -1286,21 +1286,21 @@ def needs_brackets(name: str) -> bool:
                     and remainder not in _ALKYL_ROOTS_FULL):
                 return True
 
-    #: the thiocyanato pseudohalide prefix (-S-C#N) is parenthesized
-    # in PINs — BB '3-(thiocyanato)propanoic acid (PIN)':31013, 'S-ethyl
-    # 3-(thiocyanato)propanethioate (PIN)':32041. Its N-anchored sibling
+    # the thiocyanato pseudohalide prefix (-S-C#N) is parenthesized
+    # in PINs — BB '3-(thiocyanato)propanoic acid (PIN)', 'S-ethyl
+    # 3-(thiocyanato)propanethioate (PIN)'. Its N-anchored sibling
     # isothiocyanato is NOT enclosed (isothiocyanatobenzene, isothiocyanatosilane),
     # so match the bare word EXACTLY, never endswith (which would also catch
     # 'isothiocyanato').
     if name_lower == "thiocyanato":
         return True
 
-    #: a substituent prefix that INCLUDES the name of a parent hydride
+    # a substituent prefix that INCLUDES the name of a parent hydride
     # (an acyl-suffix-family prefix built on a ring or hydrazine parent) is
     # parenthesised so two parent hydrides are not read as one -- BB verbatim
-    # '4-(cyclohexanecarbonyl)benzene-1-carbothioic acid (PIN)' (:7322),
-    # '2-(hydrazinecarbonyl)benzene-1-sulfonic acid (PIN)' (:34012),
-    # '3-(hydrazinecarbohydrazonoyl)benzoic acid (PIN)' (:34638). Gated on a
+    # '4-(cyclohexanecarbonyl)benzene-1-carbothioic acid (PIN)',
+    # '2-(hydrazinecarbonyl)benzene-1-sulfonic acid (PIN)',
+    # '3-(hydrazinecarbohydrazonoyl)benzoic acid (PIN)'. Gated on a
     # CURATED parent-hydride stem list (not a generic root match): the root
     # 'hydroxy' in 'hydroxycarbonimidoyl' is a simple substituent on the acyl
     # carbon, NOT a second parent hydride, and must stay bare (2 baseline MATCH
@@ -1319,8 +1319,8 @@ def _concatenated_prefix_needs_marks(name: str) -> bool:
     """A compound prefix without a locant -- a substituent prefix in front of its parent prefix,
     as ``is_substituted_substituent`` reads it ('silylamino', 'cyanoamino', 'chlorophenyl',
     'methylcarbamoyl', 'nitrosooxy', 'iodoethynyl') -- takes enclosing marks:
-    (the Blue Book) "Parentheses are used around compound... and complex... prefixes",
-    '(silylamino)silyl' (:26322), '4-(disilylamino)cyclohexane-1-carbonitrile (PIN)' (:38198).
+    (the Blue Book) "Parentheses are used around compound ... and complex ... prefixes",
+    '(silylamino)silyl', '4-(disilylamino)cyclohexane-1-carbonitrile (PIN)'.
     The contracted amide prefixes ('acetamido', 'benzamido') are cited bare ('2-acetamido...',
     '4-benzamido...' in the Blue Book) although they take 'bis'."""
     return not name.lower().endswith('amido') and is_substituted_substituent(name)
@@ -1331,7 +1331,7 @@ def _concatenated_prefix_needs_marks(name: str) -> bool:
 # ============================================================================
 #
 # ENCLOSING MARKS (the Blue Book) and "Multiple types of
-# enclosing marks" (:7444): "the nesting order is as follows: {[({})]}", so
+# enclosing marks" (): "the nesting order is as follows: {[({[( )]})]}", so
 # the marks of every type nest in one sequence and a name is read with ONE depth
 # counter over the types it counts. The functions below are that counter, and
 # nothing else: pure, no orthonym import, no regex, no name logic.
@@ -1466,19 +1466,19 @@ def enclosing_opener(s: str, pos: int, marks: str = '([{') -> Optional[int]:
 
 
 # Pre-compiled patterns for compute_nesting_depth
-#: Indicated hydrogen -- (1H), (3H), (9aH) etc.
+# Indicated hydrogen -- (1H), (3H), (9aH) etc.
 _INDICATED_H_RE = re.compile(r'\(\d+[a-z]?H\)')
-#: Fusion/spiro/ring-assembly/von Baeyer brackets -- [2,3-b],
+# Fusion/spiro/ring-assembly/von Baeyer brackets -- [2,3-b],
 # [4.5], [2.2.1], [1,1'-biphenyl] (ring-assembly enclosures carry primes).
 # (the Blue Book) "the square brackets of ring fusion, spiro
 # fusion, ring assembly, or the extended von Baeyer names are ignored": that
 # includes descriptors with superscript locants, written '^n' ('[3.2.3^7.2^4]',
-# '[3.2.1.0^2,4]'); 'tris(tetracyclo[3.2.0.0^2,7.0^4,6]heptane)' (:10824).
+# '[3.2.1.0^2,4]'); 'tris(tetracyclo[3.2.0.0^2,7.0^4,6]heptane)'.
 _FUSION_BRACKET_RE = re.compile(r"\[[0-9a-z,.'^\-]+\]")
-# (the Blue Book) "the square brackets of... ring assembly
-#... names are ignored", with (heading:7444) "the presence of square
+# (the Blue Book) "the square brackets of ... ring assembly
+# ... names are ignored", with (heading) "the presence of square
 # brackets and/or parentheses that are an integral part of the name of a parent
-# structure does not affect the nesting order" (:7446). _FUSION_BRACKET_RE's
+# structure does not affect the nesting order". _FUSION_BRACKET_RE's
 # character class cannot see three spellings of a ring-assembly enclosure the
 # builders emit: the component parentheses
 # ('[1,1'-bi(cyclohexan)]', also around a von Baeyer component
@@ -1486,8 +1486,8 @@ _FUSION_BRACKET_RE = re.compile(r"\[[0-9a-z,.'^\-]+\]")
 # ('[1,1':4',1''-terphenyl]') and replicated indicated hydrogen
 # ('[1H,1'H-2,2'-biindol]'). Counting those marks put a ring-assembly prefix one
 # or two levels too deep: '{[1,1'-bi(cyclohexan)]-4-yl}benzene', where the BB
-# writes '4-[4-([1,1'-bi(cyclohexan)]-4-yl)phenyl]-...' (:17102) and
-# '3,5-di([1,1':3',1''-terphenyl]-3-yl)pyridine' (:23917). The match is anchored
+# writes '4-[4-([1,1'-bi(cyclohexan)]-4-yl)phenyl]-...' and
+# '3,5-di([1,1':3',1''-terphenyl]-3-yl)pyridine'. The match is anchored
 # on the assembly form itself -- a locant set of >= 2 locants, '-', a
 # multiplying prefix (ASSEMBLY_MULTIPLIERS in rules/ring_assemblies.py) and a
 # component that closes the bracket -- so a nesting bracket such as
@@ -1500,7 +1500,7 @@ _RING_ASSEMBLY_BRACKET_RE = re.compile(
     + r"(?:bi|ter|quater|quinque|sexi|septi|octi|novi|deci|undeci|dodeci)"
     + r"(?:[a-z]+|\((?:[^()\[\]{}]|\[[^\[\]{}]*\])+\))\]"
 )
-#: Stereo descriptors -- (R), (S), (E), (Z), (1R,2S), etc.
+# Stereo descriptors -- (R), (S), (E), (Z), (1R,2S), etc.
 _STEREO_PAREN_RE = re.compile(r'\((?:\d+[a-z]?,)*[RSEZ](?:,\d+[a-z]?[RSEZ]?)*\)')
 
 
@@ -1510,11 +1510,11 @@ def compute_nesting_depth(name: str) -> int:
     Analyzes a name string and returns the effective nesting depth by
     counting only nesting-relevant brackets, per the following subsections:
 
-    -: Ignore indicated hydrogen parentheses, e.g., (1H), (3H)
-    -: Ignore fusion/spiro/ring assembly/von Baeyer brackets
-    -: Count stereo descriptor and compound locant parentheses
-    -: Escalate if consecutive same-level marks would result
-    -: Isotopic labeling convention (not applicable -- not implemented)
+    - Ignore indicated hydrogen parentheses, e.g., (1H), (3H)
+    - Ignore fusion/spiro/ring assembly/von Baeyer brackets
+    - Count stereo descriptor and compound locant parentheses
+    - Escalate if consecutive same-level marks would result
+    - Isotopic labeling convention (not applicable -- not implemented)
 
     Args:
         name: The chemical name string to analyze.
@@ -1531,22 +1531,22 @@ def compute_nesting_depth(name: str) -> int:
     working = _INDICATED_H_RE.sub('__IH__', working)
 
     # Remove ring-assembly enclosures, with their integral component marks
-    # +, then fusion/spiro/von Baeyer square brackets
+    # (+), then fusion/spiro/von Baeyer square brackets
     #
     working = _RING_ASSEMBLY_BRACKET_RE.sub('__RA__', working)
     working = _FUSION_BRACKET_RE.sub('__FB__', working)
 
     # Now measure how deep the remaining (nesting-relevant) marks actually nest.
-    # (the Blue Book) cycles "{[({})]}": after { } comes
-    #  again, then , so the depth is the NESTING depth, not "which mark
+    # (the Blue Book) cycles "{[({[( )]})]}": after { } comes
+    # ( ) again, then [ ], so the depth is the NESTING depth, not "which mark
     # types occur". The old type test capped at 3, so a name already four levels
     # deep ('2-fluoro-4-({6-[methyl(prop-2-en-1-yl)amino]hexyl}oxy)phenyl') was
     # enclosed in '(' again -- '(' directly around '(' -- instead of '['.
     # For names up to three levels this equals the old type test (the marks are
-    # added innermost-first in the ([ { order).
+    # added innermost-first in the ( [ { order).
     #
     # TRIAGE j12 finding 8: the depth is counted in MARK LEVELS, not in raw
-    # bracket levels. A group whose mark was escalated by (:7509,
+    # bracket levels. A group whose mark was escalated by (
     # "consecutive enclosing marks of the same level, the next level of enclosing
     # mark is used": '[(2S)-2-{...}propanoyl]' where '(' would stand next to
     # '(2S)') sits one mark level above its raw depth, and everything around it
@@ -1570,7 +1570,7 @@ def compute_nesting_depth(name: str) -> int:
 
 
 def _mark_levels(text: str):
-    """The mark levels (0 = '(', 1 = '[', 2 = '{', 3 = '(' again,...)
+    """The mark levels (0 = '(', 1 = '[', 2 = '{', 3 = '(' again, ...)
     of the top-level enclosed groups of ``text``, or None when the marks are
     unbalanced."""
     opens = {'(': 0, '[': 1, '{': 2}
@@ -1606,12 +1606,12 @@ def _mark_levels(text: str):
 def apply_enclosing_marks(name: str, depth: int = 0) -> str:
     """Apply the IUPAC enclosing marks at the nesting depth.
 
-    Nesting order:  ->  -> { } ->  again
+    Nesting order: ( ) -> [ ] -> { } -> ( ) again
     Depth 0: parentheses
     Depth 1: square brackets (name already contains parentheses)
     Depth 2: braces (name already contains brackets)
 
-    When depth=-1 (sentinel for auto-detect), calls compute_nesting_depth
+    When depth=-1 (sentinel for auto-detect), calls compute_nesting_depth()
     on the input name to determine the effective starting depth from the
     name's existing brackets per (Dec 2025 errata). This makes
     all callers that use the default depth automatically benefit from
@@ -1640,7 +1640,7 @@ def apply_enclosing_marks(name: str, depth: int = 0) -> str:
         # Auto-detect: compute effective depth from name content
         depth = compute_nesting_depth(name)
 
-    #: Check for consecutive same-level marks.
+    # Check for consecutive same-level marks.
     # If the name starts with the same type of bracket we'd add, escalate --
     # BUT only if the leading bracket is nesting-relevant (not indicated H,
     # not fusion/spiro brackets).
@@ -1675,7 +1675,7 @@ def renest_group_and_ancestors(name: str, open_idx: int) -> str:
 
     For a producer that SPLICES a substituent into an already-marked prefix: the
     spliced group gets deeper, and every enclosing group must move up the
-    "{[({})]}" order (the Blue Book) with it. Re-marking only the
+    "{[({[( )]})]}" order (the Blue Book) with it. Re-marking only the
     spliced group left '3-[[3-(alpha-L-rhamnopyranosyloxy)decanoyl]oxy]' with a
     bracket directly inside a bracket. Each group's mark is what
     ``apply_enclosing_marks(content, -1)`` gives its content, the same rule every
@@ -1701,7 +1701,7 @@ def enclose_if_compound(name: str) -> str:
 
     A SIMPLE prefix (``methyl``, ``phenyl``, ``cyclohexyl``, and the retained
     ``benzyl``) is cited bare — BB ``2-benzylpyridine`` (PIN),. A
-    COMPOUND or COMPLEX prefix takes enclosing marks, escalating (-> [ -> {
+    COMPOUND or COMPLEX prefix takes enclosing marks, escalating ( -> [ -> {
     when the name already carries brackets — BB
     ``2-[(4-bromophenyl)methyl]pyridine`` (PIN), /.
 
@@ -1713,7 +1713,7 @@ def enclose_if_compound(name: str) -> str:
 
     A prefix that is NOT fully enclosed yet CONTAINS an inner enclosing mark is
     also compound and takes an OUTER (escalating) mark — ``cyclohexyl(methyl)amino``
-    (an N,N-disubstituted amino core, -> ``[cyclohexyl(methyl)amino]``.
+    (an N,N-disubstituted amino core) -> ``[cyclohexyl(methyl)amino]``.
     Neither ``needs_brackets`` nor ``is_complex_substituent`` sees this when the
     core carries no locant or hyphen, so the inner-mark test is the third arm of
     the union. (The same gap was patched inline at one call site with
@@ -1740,7 +1740,7 @@ def enclose_if_compound(name: str) -> str:
     if not name or _is_fully_enclosed(name):
         return name
     # Lane L2: the writer's record decides the marks when it has decided them
-    # (``assembly.prefix_derivation``;, the Blue Book)
+    # (``assembly.prefix_derivation``; the Blue Book)
     from .prefix_derivation import carried, derivation_of
     _rec = derivation_of(name)
     if _rec is not None and _rec.enclosed is not None:
@@ -1750,16 +1750,16 @@ def enclose_if_compound(name: str) -> str:
         # Review F1 (properfix a performance pass): ``apply_enclosing_marks`` always
         # returns a plain ``str``, which used to drop the record of a
         # recorded ``name`` right here -- the single most-called enclosure
-        # site in the engine (~150 callers). ``carried`` keeps it (the
-        # mark itself carries no new fact; (c) is
+        # site in the engine (~150 callers). ``carried()`` keeps it (the
+        # mark itself carries no new fact; is
         # about the CORE prefix, enclosed or not).
         return carried(apply_enclosing_marks(name, -1), like=name)
     # A compound prefix without a locant -- a substituent prefix in front of its
     # parent prefix, as is_substituted_substituent reads it ('silylamino',
     # 'cyanoamino', 'chlorophenyl', 'methylcarbamoyl', 'nitrosooxy') -- is enclosed
     # too: (the Blue Book) "Parentheses are used around compound
-    #... and complex... prefixes"; '(silylamino)silyl' (:26322),
-    # '4-(disilylamino)cyclohexane-1-carbonitrile (PIN)' (:38198). The contracted
+    # ... and complex ... prefixes"; '(silylamino)silyl',
+    # '4-(disilylamino)cyclohexane-1-carbonitrile (PIN)'. The contracted
     # amide prefixes ('acetamido', 'benzamido') are cited bare ('2-acetamido...',
     # '4-benzamido...' in the Blue Book) although they take 'bis'.
     if not name.lower().endswith('amido') and is_substituted_substituent(name):
@@ -1802,7 +1802,7 @@ def is_complex_substituent(name: str) -> bool:
     # Check for digits (indicates locants within the substituent name)
     if any(ch.isdigit() for ch in name):
         return True
-    # (b)/(d) /: decide on the REMAINDER after an italicized structural
+    # // decide on the REMAINDER after an italicized structural
     # prefix, the way needs_brackets already does. Using the carve-out only as an
     # early-exit gate (which is what has_structural_hyphen below is) left every
     # suffix rule further down anchored to the RAW name, so the predicate
@@ -1815,11 +1815,11 @@ def is_complex_substituent(name: str) -> bool:
         return is_complex_substituent(_remainder)
     # Check for hyphens (indicates compound substituent) — EXCEPT a leading
     # italicized 'sec-'/'tert-' detachable prefix on an otherwise-simple retained
-    # name (tert-butyl, sec-butyl). IUPAC (b) (BB 7070, verbatim
+    # name (tert-butyl, sec-butyl). IUPAC (the Blue Book, verbatim
     # `di-*tert*-butyl`) treats these as SIMPLE for multiplication (di-tert-butyl,
-    # NOT bis(tert-butyl)) and BB 3465 cites the prefix bare straight after a
-    # locant. (NOT, the parentheses rule -- verbatim at BB 7085,
-    # "*Parentheses (round brackets)... are used to enclose multiplied components
+    # NOT bis(tert-butyl)) and the Blue Book cites the prefix bare straight after a
+    # locant. (NOT the parentheses rule -- verbatim at the Blue Book,
+    # "*Parentheses (round brackets) ... are used to enclose multiplied components
     # that are: (a) simple substituent prefixes having locants*"; and
     # 'N-tert-butyl' is not a Blue Book example -- verified absent.)
     # a phase assembly/parenthesisation fix: without this,
@@ -1828,7 +1828,7 @@ def is_complex_substituent(name: str) -> bool:
     #: the strip is the SHARED primitive, not an inline copy.
     if has_structural_hyphen(name):
         return True
-    # Check for embedded multiplier + substituent name patterns (IUPAC
+    # Check for embedded multiplier + substituent name patterns (IUPAC)
     if _MULT_SUBSTITUENT_RE.match(name):
         return True
     # Compound oxy-prefixes require brackets (OPSIN/IUPAC parenthesization)
@@ -1842,33 +1842,33 @@ def is_complex_substituent(name: str) -> bool:
             for s_suffix in _COMPOUND_S_SUFFIXES_COMPLEX:
                 if remainder == s_suffix:
                     return True
-    # a substituent prefix on a chalcogen prefix is compound: '[(acetylsulfanyl)peroxy]' (:39499)
+    # a substituent prefix on a chalcogen prefix is compound: '[(acetylsulfanyl)peroxy]'
     if any(name_lower.endswith(s) and name_lower[:-len(s)].endswith('yl') for s in _COMPOUND_S_SUFFIXES_COMPLEX):
         return True
-    # DD2 Fix B (Phase D, (1)): (alkyl)peroxy is a compound substituent
+    # DD2 Fix B (Phase D): (alkyl)peroxy is a compound substituent
     # requiring enclosing marks — '(methylperoxy)ethane', '(ethylperoxy)benzene'.
     # The simple 'peroxy' bridge and 'hydroperoxy' prefix are NOT compound.
     if name_lower.endswith('peroxy') and name_lower not in ('peroxy', 'hydroperoxy'):
         return True
-    # Acyloxy compound prefixes per IUPAC:
+    # Acyloxy compound prefixes per IUPAC
     # "acetyloxy", "benzoyloxy", "propanoyloxy" etc. are compound prefixes
     # (acyl + oxy) that require complex multipliers (bis/tris) and parenthesization.
     if name.endswith('yloxy') and len(name) > 5:
         # Matches: acetyloxy, benzoyloxy, propanoyloxy, butanoyloxy, etc.
         # Does NOT match: methoxy, ethoxy (simple alkoxy, no 'yl' before 'oxy')
         return True
-    # Haloalkyl compound substituents per IUPAC:
+    # Haloalkyl compound substituents per IUPAC
     # "fluoromethyl", "trifluoromethyl", "chloroethyl" etc.
     if _HALOALKYL_RE.match(name):
         return True
-    # Compound FG-prefix + alkyl substituents per IUPAC: a simple
+    # Compound FG-prefix + alkyl substituents per IUPAC a simple
     # functional prefix fused to an alkyl-yl root is a SUBSTITUTED (compound)
     # substituent and takes enclosing marks — 'hydroxymethyl' -> '(hydroxymethyl)',
     # 'cyanomethyl' -> '(cyanomethyl)', 'carboxymethyl', 'aminoethyl', 'oxoethyl'.
-    # BB PINs: '2-(hydroxymethyl)benzene-1,4-diol' (:6802),
-    # '6-(hydroxymethyl)oxane-2,3,4-triol' (:2688), '(cyanomethyl)' (:33087),
-    # '4-chloro-2-(hydroxymethyl)-5-oxohexyl' (:25293). This is the SAME set that
-    # needs_brackets already recognises (~:961); is_complex_substituent was the
+    # BB PINs: '2-(hydroxymethyl)benzene-1,4-diol',
+    # '6-(hydroxymethyl)oxane-2,3,4-triol', '(cyanomethyl)',
+    # '4-chloro-2-(hydroxymethyl)-5-oxohexyl'. This is the SAME set that
+    # needs_brackets() already recognises (~:961); is_complex_substituent was the
     # divergent predicate that missed it, so an N-substituent 'cyanomethyl' or a
     # ring sub-substituent 'hydroxymethyl' was cited BARE ('N-cyanomethylacetamide',
     # 'N-(4-hydroxymethylphenyl)acetamide'). The di/bis MULTIPLIER is decided
@@ -1877,19 +1877,19 @@ def is_complex_substituent(name: str) -> bool:
     for _fg in _COMPOUND_FG_PREFIXES:
         if name_lower.startswith(_fg) and name_lower[len(_fg):] in _ALKYL_ROOTS_FULL:
             return True
-    # A substituent prefix on a retained contracted alkoxy, the Blue Book)
-    # is a compound prefix and takes enclosing marks,:7232):
-    # '1-(chloromethoxy)-4-nitrobenzene (PIN)' (:27711). Without this the bridged fused
+    # A substituent prefix on a retained contracted alkoxy (the Blue Book)
+    # is a compound prefix and takes enclosing marks:
+    # '1-(chloromethoxy)-4-nitrobenzene (PIN)'. Without this the bridged fused
     # and partially hydrogenated fused names and the cyclohexane prefixes cited
     # 'methoxymethoxy' and 'chloromethoxy' bare. The same test as needs_brackets.
     if is_substituted_contracted_alkoxy(name_lower):
         return True
-    # Alkyl+amino compound substituents per IUPAC:
+    # Alkyl+amino compound substituents per IUPAC
     # "methylamino", "ethylamino", "phenylamino" etc.
     if _ALKYLAMINO_RE.match(name):
         return True
     # Breadth job 1 (M03): an organyl on a diazenyl / hydrazinyl group is a compound
-    # prefix and takes enclosing marks, the Blue Book):
+    # prefix and takes enclosing marks (the Blue Book):
     # '(phenyldiazenyl)', 'N'-[1-(tert-butyldiazenyl)cyclohexyl]' -- never
     # '1-tert-butyldiazenylcyclohexyl'. The bare 'diazenyl' / 'hydrazinyl' stay simple.
     if (name_lower.endswith(('yldiazenyl', 'ylhydrazinyl', 'ylethynyl', 'ylethenyl'))   # '(phenylethynyl)' likewise
@@ -1898,7 +1898,7 @@ def is_complex_substituent(name: str) -> bool:
     # Acylamino compound substituents: "ethanoylamino", "propanoylamino" etc.
     if name.endswith('amino') and 'oyl' in name:
         return True
-    # S-amido compound substituents per IUPAC: a `<parent-hydride>sulfonamido`
+    # S-amido compound substituents per IUPAC a `<parent-hydride>sulfonamido`
     # / `sulfinamido` prefix (methanesulfonamido, benzenesulfonamido, ethanesulfonamido)
     # is a compound substituent (its stem is a sulfonyl/sulfinyl acyl) and is enclosed
     # -> the gold-oracle PIN `3-(methanesulfonamido)propanoic acid`,
@@ -1910,14 +1910,14 @@ def is_complex_substituent(name: str) -> bool:
             and name_lower not in ('sulfonamido', 'sulfinamido')):
         return True
     # W3-P10: a SUBSTITUTED pnictogen-yl prefix (dihydroxyarsanyl /
-    # dimethylarsanyl /...stibanyl /...bismuthanyl) is a compound substituent
+    # dimethylarsanyl / ...stibanyl / ...bismuthanyl) is a compound substituent
     # requiring enclosing marks -> '4-(dihydroxyarsanyl)benzoic acid'. The bare
     # parent-hydride-yl form ('arsanyl', 'stibanyl') stays simple.
     for _pnictyl in ('arsanyl', 'stibanyl', 'bismuthanyl'):
         if name.endswith(_pnictyl) and name != _pnictyl:
             return True
-    # The same for phosphanyl, the Blue Book):
-    # '3-(hydroxyphosphanyl)propanoic acid (PIN)' (:27272),
+    # The same for phosphanyl (the Blue Book):
+    # '3-(hydroxyphosphanyl)propanoic acid (PIN)',
     # '4-[ethyl(methyl)phosphanyl]-1H-imidazole'. The bare 'phosphanyl' and the
     # catenated parent-hydride prefixes 'diphosphanyl' / 'triphosphanyl' stay
     # simple.
@@ -1928,16 +1928,16 @@ def is_complex_substituent(name: str) -> bool:
     # A nitrogen-ylidene prefix carrying its own prefix is a compound prefix too:
     # '4-(phenylhydrazinylidene)cyclohexane-1-carboxylic acid (PIN)'
     # (the Blue Book), '4-[(dimethylcarbamoyl)hydrazinylidene]heptanoic acid
-    # (PIN)' (:38678), 'methyl [(methylimino)silyl]acetate (PIN)' (:26578). The
-    # bare 'imino' / 'hydrazinylidene' (and their multiplied 'diimino', (b)
-    #:7072) stay simple.
+    # (PIN)', 'methyl [(methylimino)silyl]acetate (PIN)'. The
+    # bare 'imino' / 'hydrazinylidene' (and their multiplied 'diimino'
+    #) stay simple.
     for _n_ylidene in ('imino', 'hydrazinylidene'):
         if name_lower.endswith(_n_ylidene):
             _ny_head = name_lower[:-len(_n_ylidene)]
             if _ny_head and _ny_head not in ('di', 'tri', 'tetra', 'penta', 'hexa'):
                 return True
     # An N-substituted carbamoyl / carbamothioyl / oxamoyl is a compound prefix:
-    # '2-[(methylcarbamoyl)amino]naphthalene-1-carboxylic acid (PIN)' (:33354); '(methyloxamoyl)'.
+    # '2-[(methylcarbamoyl)amino]naphthalene-1-carboxylic acid (PIN)'; '(methyloxamoyl)'.
     for _carbamoyl in ('carbamoyl', 'carbamothioyl', 'oxamoyl'):
         if name_lower.endswith(_carbamoyl) and name_lower != _carbamoyl:
             return True
@@ -1970,89 +1970,89 @@ def is_complex_substituent(name: str) -> bool:
 
 
 # ===========================================================================
-# (c) / (a): is the prefix SUBSTITUTED? (the MULTIPLIER
+# / is the prefix SUBSTITUTED? (the MULTIPLIER
 # question, which is NOT the enclosure question above)
 # ===========================================================================
 #
 # `is_complex_substituent` decides ENCLOSURE and its operative test
-# is "contains a digit / hyphen / a known compound morpheme". Using it to pick
+# is "contains a digit / hyphen / a known compound morpheme".  Using it to pick
 # the multiplier conflated two different rules and was wrong in BOTH
 # directions:
 #
-# * `propan-2-yl`, `naphthalen-2-yl`, `bicyclo[3.2.1]octan-3-yl` are SIMPLE
-# prefixes that merely carry a locant. (a) parenthesises them and
-# (a) multiplies them with the SIMPLE `di` —
+#   * `propan-2-yl`, `naphthalen-2-yl`, `bicyclo[3.2.1]octan-3-yl` are SIMPLE
+# prefixes that merely carry a locant. parenthesises them and
+# multiplies them with the SIMPLE `di` —
 # `di(propanG2Gyl)!(preferred!prefix)` at the Blue Book,
-# `tetra(naphthalenG2Gyl)` at:7089, `di(bicyclo[3.2.1]octanG3Gyl)` under
-# clause (f), and `1,4-di(propan-2-yl)cyclohexane (PIN)` at:25721.
-# The digit test made all of these `bis`.
-# * `hydroxymethyl`, `carboxymethyl`, `oxomethyl`, `silylamino`,
-# `phenyldiazenyl` are SUBSTITUTED prefixes with no digit anywhere, so the
-# digit test missed them and emitted `di` where (a) requires `bis`.
+# `tetra(naphthalenG2Gyl)` at, `di(bicyclo[3.2.1]octanG3Gyl)` under
+# clause (f), and `1,4-di(propan-2-yl)cyclohexane (PIN)` at.
+#     The digit test made all of these `bis`.
+#   * `hydroxymethyl`, `carboxymethyl`, `oxomethyl`, `silylamino`,
+#     `phenyldiazenyl` are SUBSTITUTED prefixes with no digit anywhere, so the
+# digit test missed them and emitted `di` where requires `bis`.
 #
 # The Blue Book's own matched pair states the real rule in one molecule:
-# `1,4-di(propan-2-yl)cyclohexane (PIN)` (:25721)
-# `1,4-bis(2-chloropropan-2-yl)benzene (PIN)` (:25793)
-# one `chloro` apart, and the multiplier flips. `**P"16.3.5**` (:7104) clause
+# `1,4-di(propan-2-yl)cyclohexane (PIN)`
+# `1,4-bis(2-chloropropan-2-yl)benzene (PIN)`
+# one `chloro` apart, and the multiplier flips. `**P"16.3.5**` clause
 # (a) names the criterion outright: "*compound or complex (i.e. SUBSTITUTED)
-# prefixes*"; `### **P"16.3.2** General!methodology.` (:7031) clause (c): "*any
+# prefixes*"; `### **P"16.3.2** General!methodology.` clause (c): "*any
 # component which is substituted automatically requires use of the
 # multiplicative forms 'bis', 'tris', etc.*", against clause (a)'s
-# "*UNSUBSTITUTED prefixes, such as ethyl or tert-butyl... are multiplied by
+# "*UNSUBSTITUTED prefixes, such as ethyl or tert-butyl ... are multiplied by
 # the multiplicative prefixes 'di', 'tri', etc.*"
 #
-# WHAT THE GRAPH CAN AND CANNOT DECIDE. The rule is a property of the SKELETON
+# WHAT THE GRAPH CAN AND CANNOT DECIDE.  The rule is a property of the SKELETON
 # ("does the prefix's own parent hydride bear a substituent?"), so the graph is
 # the primary authority and `_fragment_bears_substituent` below implements it.
 # But the graph alone is REFUTED by the Blue Book in two independent ways, and
 # both refutations are load-bearing, so the graph is consulted only when a caller
 # can supply it and the two name-level carve-outs are applied on top:
 #
-# 1. RETAINED SPELLINGS. `tert-butyl` is branched in the graph, yet
-# (a) (`:7033`) lists it verbatim among the "*unsubstituted
-# prefixes, such as ethyl or tert-butyl*" taking `di` — `di-*tert*-butyl`
-# (`:7070`), `1,2-di-*tert*-butylbenzene (PIN)` (`:25717`). One connection
-# table therefore has two valid names on OPPOSITE sides of the rule: the
-# retained `tert-butyl` takes `di-`, its systematic synonym
-# `2-methylpropan-2-yl` takes `bis`. `benzyl` is the same case
-# (`### **** Retained prefixes that are preferred prefixes`,
-# `:16272`; `dibenzyl` inside a PIN at `:23258`) and is even simpler,
-# because `:24420` forbids substituting it at all, so (a) can never
-# fire on the spelling.
-# 2. WHICH ATOM IS THE PARENT. The same O-CH3 fragment is `methoxy` (a simple
-# retained contracted prefix, `di`) when the oxygen is the attachment, and
-# the `methoxy` half of `methoxymethyl` (compound, `bis`) when a carbon is.
-# Nothing in the connection table of the WHOLE prefix says which parse the
-# producer chose.
+#   1. RETAINED SPELLINGS.  `tert-butyl` is branched in the graph, yet
+# (`:7033`) lists it verbatim among the "*unsubstituted
+#      prefixes, such as ethyl or tert-butyl*" taking `di` — `di-*tert*-butyl`
+#      (`:7070`), `1,2-di-*tert*-butylbenzene (PIN)` (`:25717`).  One connection
+#      table therefore has two valid names on OPPOSITE sides of the rule: the
+#      retained `tert-butyl` takes `di-`, its systematic synonym
+#      `2-methylpropan-2-yl` takes `bis`.  `benzyl` is the same case
+# (`### Retained prefixes that are preferred prefixes`,
+#      `:16272`; `dibenzyl` inside a PIN at `:23258`) and is even simpler,
+# because `:24420` forbids substituting it at all, so can never
+#      fire on the spelling.
+#   2. WHICH ATOM IS THE PARENT.  The same O-CH3 fragment is `methoxy` (a simple
+#      retained contracted prefix, `di`) when the oxygen is the attachment, and
+#      the `methoxy` half of `methoxymethyl` (compound, `bis`) when a carbon is.
+#      Nothing in the connection table of the WHOLE prefix says which parse the
+#      producer chose.
 #
 # So: graph when available, and a WHOLE-TOKEN vocabulary reconstruction of the
-# producer's own derivation otherwise. The reconstruction differs from the
+# producer's own derivation otherwise.  The reconstruction differs from the
 # morpheme-peel it replaces in the two ways that made the peel wrong in both
 # directions:
 #
-# * a split requires BOTH sides to be RECOGNISED units. The old tail test
-# accepted any remainder "ending in a group-shaped letter", so `nitroso`
-# split as `nitro` + `so` (bare `'o'` was an accepted ending) and
-# `oxolan-2-yl` split as `oxo` + `lan-2-yl`. Both shipped a wrong `bis`.
-# * the vocabulary is DERIVED FROM THE PRODUCERS' OWN TABLES rather than
-# hand-listed, so it cannot be wrong on its complement the way the closed
-# hand-list was: `methoxymethyl` was simply absent from it and silently read
-# as simple.
+#   * a split requires BOTH sides to be RECOGNISED units.  The old tail test
+#     accepted any remainder "ending in a group-shaped letter", so `nitroso`
+#     split as `nitro` + `so` (bare `'o'` was an accepted ending) and
+#     `oxolan-2-yl` split as `oxo` + `lan-2-yl`.  Both shipped a wrong `bis`.
+#   * the vocabulary is DERIVED FROM THE PRODUCERS' OWN TABLES rather than
+#     hand-listed, so it cannot be wrong on its complement the way the closed
+#     hand-list was: `methoxymethyl` was simply absent from it and silently read
+#     as simple.
 
 # --- vocabulary 1: characteristic-group prefixes, straight from the producer ---
 # `rules/seniority.PREFIX_FORMS` is the table the namer itself uses to spell a
-# characteristic group as a prefix. Cycle-free: `rules/seniority` imports
+# characteristic group as a prefix.  Cycle-free: `rules/seniority` imports
 # nothing from `orthonym`, and `rules/__init__` imports only from it.
 #
 # `**P"16.3.3**`(b) (`:7067`, continuing at `:7094`) puts these on the BASIC
 # multiplier: "*simple substituent prefixes, including parent hydrides with 'ene'
 # and 'yne' endings (without locants), and characteristic groups*" — verbatim
 # `diimino` (`:7072`), `dibromo` (`:7073`), and `1,4-dinitrosobenzene (PIN)`
-# under `## **** Nitro and nitroso compounds` (`:25943`).
+# under `## Nitro and nitroso compounds` (`:25943`).
 #
 # Some entries in the table are themselves CONCATENATED compound prefixes
 # (`phosphonooxy`, `carbamoyloxy`, `nitrooxy`, `aminooxy`, `sulfanyloxy`,
-# `carbamoylamino`, `hydroxyimino`, `sulfanylcarbonyl`,...). They are NOT
+# `carbamoylamino`, `hydroxyimino`, `sulfanylcarbonyl`, ...).  They are NOT
 # filtered by hand: each one decomposes into two units of this same vocabulary,
 # so the split test below classifies them correctly on its own.
 from ..rules.seniority import PREFIX_FORMS as _SENIORITY_PREFIX_FORMS  # noqa: E402
@@ -2062,36 +2062,36 @@ _FG_PREFIX_SPELLINGS: frozenset = frozenset(
 )
 
 # --- vocabulary 2: the SIX retained contracted alkoxy prefixes ------------
-# `### **** Retained names` (`:27665`), verbatim at `:27667`: "*Some
-# contracted names are retained for R-O– substituent groups... and are
+# `### Retained names` (`:27665`), verbatim at `:27667`: "*Some
+# contracted names are retained for R-O– substituent groups ... and are
 # considered as simple prefixes requiring the numerical prefixes 'di', 'tri',
 # etc. They are:*" — and the list that follows is exactly these six, each
-# "(preferred prefix)". Confirmed in a PIN: `1,2-dimethoxybenzene (PIN)`
+# "(preferred prefix)".  Confirmed in a PIN: `1,2-dimethoxybenzene (PIN)`
 # (`:27705`), `1,1-dimethoxypropane (PIN)` (`:5098`).
 #
-# The list is CLOSED. Every OTHER `<R>oxy` prefix is formed by concatenation and
-# takes the DERIVED multiplier — `****` (`:27633`), verbatim:
+# The list is CLOSED.  Every OTHER `<R>oxy` prefix is formed by concatenation and
+# takes the DERIVED multiplier — `` (`:27633`), verbatim:
 # "*Substituent prefix names for R′-O– groups are formed by concatenation, i.e.,
 # by adding the prefix 'oxy' to the substituent prefix name for the group R′.
 # These compound prefixes require the numerical multiplying prefixes 'bis',
 # 'tris', etc.*", first example `pentyloxy (preferred prefix)` (`:27637`).
 #
 # So a predicate that keys on the SHAPE "ends in -oxy" is wrong whichever answer
-# it gives; only membership decides. `tert-butoxy` reaches this set through the
+# it gives; only membership decides.  `tert-butoxy` reaches this set through the
 # italicized-prefix carve-out, which strips `tert-` first.
 _RETAINED_CONTRACTED_ALKOXY: frozenset = frozenset({
     'methoxy', 'ethoxy', 'propoxy', 'butoxy', 'phenoxy', 'butoxy',
 })
 
 # --- vocabulary 3: retained hydrocarbyl and divalent prefixes -------------
-# `### **** Retained prefixes that are preferred prefixes` (`:16270`),
+# `### Retained prefixes that are preferred prefixes` (`:16270`),
 # `:16272`: "*The traditional prefixes benzyl, benzylidene, benzylidyne are
 # retained preferred prefixes, but are not to be substituted*"; `:24414`
-# `C6H5-CH2– benzyl (preferred prefix)`. `dibenzyl` appears inside a PIN at
+# `C6H5-CH2– benzyl (preferred prefix)`.  `dibenzyl` appears inside a PIN at
 # `:23258`, `dibenzylphosphinite (PIN)` at `:40975`.
 #
 # `methylene`/`ethylene` are here because they must NOT be classed substituted:
-# their `bis` comes from the separate (b) ambiguity rule (`:7162`
+# their `bis` comes from the separate ambiguity rule (`:7162`
 # `bis(methylene)` "*whereas dimethylene might be used to define the –CH2-CH2–
 # group*"), which is `CATENATION_AMBIGUOUS_PREFIXES`, not substitution.
 _RETAINED_HYDROCARBYL: frozenset = frozenset({
@@ -2104,9 +2104,9 @@ _RETAINED_HYDROCARBYL: frozenset = frozenset({
 })
 
 # The acyl groups of the standard alpha-amino acids, formed by changing 'ine' (or 'an' in
-# tryptophan) to 'yl' Acyl groups, the Blue Book: "alanyl, valyl, tryptophyl";
+# tryptophan) to 'yl' (Acyl groups, the Blue Book: "alanyl, valyl, tryptophyl";
 # 'cysteinyl' instead of 'cysteyl'). Each is one simple unit; 'alanylglutamyl' is two (a
-# compound substituent group,,:15762) and so takes enclosing marks,:7232).
+# compound substituent group) and so takes enclosing marks.
 _AMINO_ACID_ACYLS: frozenset = frozenset({
     'glycyl', 'alanyl', 'valyl', 'leucyl', 'isoleucyl', 'seryl', 'threonyl', 'cysteinyl',
     'methionyl', 'aspartyl', 'glutamyl', 'asparaginyl', 'glutaminyl', 'lysyl', 'arginyl',
@@ -2114,9 +2114,9 @@ _AMINO_ACID_ACYLS: frozenset = frozenset({
 })
 
 # --- vocabulary 4: mononuclear hydride -yl / -ylidene carriers ------------
-# The `-yl` forms of the preselected mononuclear parent hydrides /
-#. Bare, these are simple prefixes; several additionally take `bis`
-# via (a) (`:7140` `bis(sulfanyl) (preferred prefix)` "*whereas
+# The `-yl` forms of the preselected mononuclear parent hydrides (/
+#). Bare, these are simple prefixes; several additionally take `bis`
+# via (`:7140` `bis(sulfanyl) (preferred prefix)` "*whereas
 # disulfanyl defines the –SSH group*"), which is the separate ambiguity leg.
 _HYDRIDE_YL_CARRIERS: frozenset = frozenset({
     'silyl', 'germyl', 'stannyl', 'plumbyl', 'boryl', 'alumanyl',
@@ -2150,9 +2150,9 @@ _SIMPLE_PREFIX_VOCABULARY: frozenset = (
     | _BRIDGE_PREFIXES
 )
 
-# The units that may be DETACHED from the FRONT of a compound prefix. This is
+# The units that may be DETACHED from the FRONT of a compound prefix.  This is
 # the same vocabulary: a compound prefix is built by concatenating units, so any
-# unit can lead. Sorted longest-first so `carbamoyloxy` peels `carbamoyl`, not
+# unit can lead.  Sorted longest-first so `carbamoyloxy` peels `carbamoyl`, not
 # a shorter accidental match.
 _FRONT_PREFIX_UNITS: Tuple[str, ...] = tuple(
     sorted(_SIMPLE_PREFIX_VOCABULARY, key=len, reverse=True)
@@ -2162,7 +2162,7 @@ _FRONT_PREFIX_UNITS: Tuple[str, ...] = tuple(
 # Used ONLY as a negative filter: a stem that splits into
 # `<front unit> + <recognised stem>` is substituted (`chloropropan-2-yl`), and
 # one that does not is a bare hydride (`oxolan-2-yl` -> `oxo` + `lan`, and `lan`
-# is no stem). Incompleteness here is fail-soft toward "simple", i.e. toward the
+# is no stem).  Incompleteness here is fail-soft toward "simple", i.e. toward the
 # pre-existing behaviour, never toward a newly-wrong `bis`.
 _CHAIN_STEM_ROOTS: Tuple[str, ...] = (
     'meth', 'eth', 'prop', 'but', 'pent', 'hex', 'hept', 'oct', 'non',
@@ -2182,9 +2182,9 @@ def _build_hydride_stems() -> frozenset:
         for tail in ('an', 'en', 'ane', 'ene'):
             stems.add('cyclo' + root + tail)
     # Hantzsch-Widman ring stems, from the producers' own two tables: the
-    # heteroatom prefix (`oxa`, `thia`, `aza`,...) loses its terminal 'a' before
+    # heteroatom prefix (`oxa`, `thia`, `aza`, ...) loses its terminal 'a' before
     # a vowel-initial HW stem, giving `oxolan`, `oxan`, `oxocan`, `thiolan`,
-    # `azolidin`, and the multiplied forms `dioxolan`, `trioxan`. Needed because
+    # `azolidin`, and the multiplied forms `dioxolan`, `trioxan`.  Needed because
     # a stem is the NEGATIVE filter on a split: without `oxolan` here,
     # `oxolan-2-ylmethyl` cannot be recognised as ring-yl + alkyl.
     try:
@@ -2274,7 +2274,7 @@ _STEM_BRACKET_RE = re.compile(r"\[[^\[\]]*\]")
 # Renamed to end a name-collision: this leading-prefix pattern used to shadow the
 # paren form as ``_INDICATED_H_RE``, so compute_nesting_depth silently counted
 # ``(2H)`` as a nesting level and escalated `(...)` enclosures to `[...]`
-#: added-indicated-H parentheses are IGNORED).
+# (added-indicated-H parentheses are IGNORED).
 _LEADING_IH_PREFIX_RE = re.compile(r"^\d+[hH]-")
 
 # clause (a) (the Blue Book): "*The basic numerical prefixes 'di',
@@ -2282,7 +2282,7 @@ _LEADING_IH_PREFIX_RE = re.compile(r"^\d+[hH]-")
 # cumulative suffixes*" -- `diol`, `dicarboxylic acid`, `disulfonic acid`.
 #
 # `get_multiplier_prefix` is called for SUFFIXES as well as for substituent
-# prefixes, and a suffix word is NEVER decomposed for substituted-ness. Without
+# prefixes, and a suffix word is NEVER decomposed for substituted-ness.  Without
 # this guard the morpheme scan read `carboxylic acid` as `carboxy` + `lic acid`
 # and `sulfonic acid` as `sulfo` + `nic acid`, emitting `benzene-1,4-bis-
 # carboxylic acid` and `4-methylbenzene-1,3-bissulfonic acid` -- 10 gold
@@ -2296,22 +2296,22 @@ _FUNCTIONAL_SUFFIX_TAILS = (
 
 # clause (b) (`:7104`), verbatim: "*'thioic acid' and 'dithioic acid'
 # suffixes, and their Se and Te analogues, as exceptions to suffixes described in
-# and *" -- `bis(thioic!acid)![multiple!preferred!suffix...
+# and " -- `bis(thioic!acid)![multiple!preferred!suffix ...
 # whereas!dithioic!acid!describes!a!–CSSH!suffix]` (`:7106`) and
-# `bis(dithioic!acid)... not!didithoic!acid` (`:7108`).
+# `bis(dithioic!acid) ... not!didithoic!acid` (`:7108`).
 #
-# ⚠ MATCHED AS A WHOLE TOKEN, never with `endswith`. `'carbodithioic
+# ⚠ MATCHED AS A WHOLE TOKEN, never with `endswith`.  `'carbodithioic
 # acid'.endswith('dithioic acid')` is True, and the Blue Book puts the two on
-# OPPOSITE sides four lines apart, both PINs, under `### ****
+# OPPOSITE sides four lines apart, both PINs, under `###
 # Functional replacement in systematic names of carboxylic acids`:
-# `benzene-1,2-dicarbodithioic acid (PIN) (not tetrathiophthalic acid)`:30313
-# `ethanebis(dithioic acid) (PIN) (not tetrathiooxalic acid)`:30317
+# `benzene-1,2-dicarbodithioic acid (PIN) (not tetrathiophthalic acid)`
+# `ethanebis(dithioic acid) (PIN) (not tetrathiooxalic acid)`
 # The `endswith` form shipped `cyclohexane-1,2-biscarbodithioic acid`.
 _BIS_SUFFIX_EXCEPTION_TOKENS: frozenset = frozenset({
     'thioic acid', 'dithioic acid',
     'selenoic acid', 'diselenoic acid',
     'telluroic acid', 'ditelluroic acid',
-    # (e) (the Blue Book): 'bis' "before names beginning with a multiplicative prefix 'di'",
+    # (the Blue Book): 'bis' "before names beginning with a multiplicative prefix 'di'",
     # 'bis(diazonium) (preselected suffix) (not didiazonium)'; the -SSH suffix is 'dithioperoxol'
     'dithioperoxol', 'diselenoperoxol', 'ditelluroperoxol',
 })
@@ -2319,14 +2319,14 @@ _BIS_SUFFIX_EXCEPTION_TOKENS: frozenset = frozenset({
 # Backwards-compatible alias: several sibling modules and tests import this name.
 _BIS_SUFFIX_EXCEPTIONS = tuple(sorted(_BIS_SUFFIX_EXCEPTION_TOKENS))
 
-# `### ****` (`:30215`) spells the same suffixes with an ITALIC
+# `### ` (`:30215`) spells the same suffixes with an ITALIC
 # CHALCOGEN LOCANT (`thioic O-acid`, `dithioic S-acid`, `selenoic Se-acid`) and
-# notes the locants are "normally... omitted". Keying the exception on the
+# notes the locants are "normally ... omitted".  Keying the exception on the
 # locant-free spelling ALONE made the whole `<alkane>bis(thioic O-acid)` family
 # abstain: `OC(=S)CCC(O)=S` fell from `butanebisthioic O-acid` to
 # `unknown organic compound`, and the candidate the build then offered was
 # `butanedithioic S-acid` -- a single -CSSH, which is precisely the collision
-# (b) exists to prevent. So the infix is stripped before the lookup.
+# exists to prevent. So the infix is stripped before the lookup.
 _CHALCOGEN_LOCANT_INFIX_RE = re.compile(
     r"\b(?:Se|Te|As|[OSNP])(?:'|′)*-(?=acid\b)", re.IGNORECASE)
 
@@ -2335,7 +2335,7 @@ def _normalise_suffix_token(suffix: str) -> str:
     """Lower-case a suffix token and drop any italic chalcogen locant infix.
 
     ``'thioic O-acid'`` -> ``'thioic acid'``; ``'dithioic S-acid'`` ->
-    ``'dithioic acid'``. Leaves everything else untouched.
+    ``'dithioic acid'``.  Leaves everything else untouched.
     """
     token = ' '.join(suffix.strip().split())
     token = _CHALCOGEN_LOCANT_INFIX_RE.sub('', token)
@@ -2343,14 +2343,14 @@ def _normalise_suffix_token(suffix: str) -> str:
 
 
 def suffix_takes_derived_multiplier(suffix_name: str) -> bool:
-    """(a) vs (b): does this SUFFIX take bis/tris, not di/tri?
+    """vs does this SUFFIX take bis/tris, not di/tri?
 
     `**P"16.3.3**` (`:7038`): "*The basic numerical prefixes 'di', 'tri',
     'tetra', etc. are used to indicate a multiplicity of: (a) functional and
     cumulative suffixes, basic or modified by functional replacement, **with the
-    exception of 'thioic acid' and 'dithioic acid' described in (b)***".
+    exception of 'thioic acid' and 'dithioic acid' described in ".
 
-    So the answer is False for every suffix except that one closed family. A
+    So the answer is False for every suffix except that one closed family.  A
     suffix is NEVER decomposed for substituted-ness -- doing so read
     `carboxylic acid` as `carboxy` + `lic acid` and broke 10 gold rows.
 
@@ -2370,11 +2370,11 @@ def suffix_takes_derived_multiplier(suffix_name: str) -> bool:
 
 
 def get_suffix_multiplier_prefix(count: int, suffix_name: str) -> str:
-    """The multiplier for a FUNCTIONAL or CUMULATIVE SUFFIX (a)).
+    """The multiplier for a FUNCTIONAL or CUMULATIVE SUFFIX.
 
-    A separate entry point from:func:`get_multiplier_prefix` because the two
+    A separate entry point from :func:`get_multiplier_prefix` because the two
     callers are asking different questions and the substituent answer is not the
-    suffix answer. Sharing one function meant a suffix could be handed to a
+    suffix answer.  Sharing one function meant a suffix could be handed to a
     substituent decomposition -- the mechanism behind
     `benzene-1,4-biscarboxylic acid`.
     """
@@ -2391,7 +2391,7 @@ def get_suffix_multiplier_prefix(count: int, suffix_name: str) -> str:
 
 # A leading locant set on a substituent prefix: `2-`, `2,2-`, `1,3-`, `2'-`, and
 # -- widened in -FINAL -- the ITALIC LETTER locants `N-`, `N,N'-`, `O-`,
-# `S-`, `N2-`. Without the letter forms, `N-pentylcarbamoyl` never had its
+# `S-`, `N2-`.  Without the letter forms, `N-pentylcarbamoyl` never had its
 # locant peeled, so the prefix unit behind it was unreachable and the whole
 # `N-`-substituted-carbamoyl class read as simple.
 _LEADING_LOCANT_RE = re.compile(
@@ -2399,7 +2399,7 @@ _LEADING_LOCANT_RE = re.compile(
     re.IGNORECASE)
 
 # Multiplicative syllables that may precede a repeated substituent morpheme
-# (`trimethylsilyl`, `difluoromethyl`). Only ever peeled when a real morpheme
+# (`trimethylsilyl`, `difluoromethyl`).  Only ever peeled when a real morpheme
 # follows, so a chain root that merely begins with one (`tridecyl`) is safe.
 _LEADING_MULTIPLIER_SYLLABLES = (
     'tetrakis', 'pentakis', 'hexakis', 'tris', 'bis',
@@ -2428,8 +2428,8 @@ def _stem_splits_into_prefix_plus_stem(stem: str) -> bool:
     """Does an alphabetic hydride stem decompose as `<prefix unit><stem>`?
 
     ``chloropropan`` -> ``chloro`` + ``propan`` (a recognised stem) -> True, so
-    the prefix is substituted. ``oxolan`` -> ``oxo`` + ``lan``, and ``lan`` is
-    no stem, so False and the prefix stays simple. This is the exact test the
+    the prefix is substituted.  ``oxolan`` -> ``oxo`` + ``lan``, and ``lan`` is
+    no stem, so False and the prefix stays simple.  This is the exact test the
     old code lacked: it accepted any remainder "ending in a group-shaped letter",
     which `lan-2-yl` satisfies.
     """
@@ -2461,11 +2461,11 @@ def _is_bare_hydride_yl(token: str, require_known_stem: bool = False) -> bool:
     """Is ``token`` an UNSUBSTITUTED parent hydride carrying only its own
     attachment (and unsaturation) locants?
 
-    These are simple by (a) and parenthesised by (a) -- two
+    These are simple by and parenthesised by -- two
     different rules, which is the whole point:
     `di(propanG2Gyl)!(preferred!prefix)` (`:7087`),
     `tetra(naphthalenG2Gyl)` (`:7090`), and clause (f)
-    `di(bicyclo[3.2.1]octanG3Gyl)`. Verbatim PIN witnesses for the ring case:
+    `di(bicyclo[3.2.1]octanG3Gyl)`.  Verbatim PIN witnesses for the ring case:
     `1,2-di(furan-2-yl)-2-hydroxyethan-1-one (PIN)` (`:29677`),
     `di(1*H*-imidazol-1-yl)methanethione (PIN)` (`:29544`),
     `di(naphthalen-2-yl)ethanedione (PIN)` (`:28380`),
@@ -2481,9 +2481,9 @@ def _is_bare_hydride_yl(token: str, require_known_stem: bool = False) -> bool:
         return False
     if require_known_stem:
         # STRICTER role: as one HALF of a split, the stem must be a stem we
-        # actually know. Without this asymmetry `oxolan-2-yl` splits into `oxo`
+        # actually know.  Without this asymmetry `oxolan-2-yl` splits into `oxo`
         # + `lan-2-yl`, because `lan` is alphabetic and does not itself split --
-        # exactly the I2 defect, reintroduced from the other side. Being strict
+        # exactly the I2 defect, reintroduced from the other side.  Being strict
         # here makes an incomplete stem table fail toward "SIMPLE", i.e. toward
         # the pre-existing behaviour, never toward a newly-wrong `bis`.
         if stem in _HYDRIDE_STEMS:
@@ -2496,9 +2496,9 @@ def _is_bare_hydride_yl(token: str, require_known_stem: bool = False) -> bool:
         # the ORIGINAL token actually carries the `-<locs>-di|tri|tetraen/yn`
         # marker that produced the 'a' -- so this only ever fires on the shape the
         # polyene substituent newly emits (a review-polyene BLOCKER 1: a
-        # SUBSTITUTED polyene prefix must take `bis`, not `di`, per (a);
+        # SUBSTITUTED polyene prefix must take `bis`, not `di`, per
         # the UNSUBSTITUTED form stays `di` via the loose/_is_single_simple_unit
-        # path and (b)). Additive by construction.
+        # path and). Additive by construction.
         if (stem.endswith('a') and stem[:-1] in _CHAIN_STEM_ROOTS
                 and _MULTIPLIED_UNSAT_MARKER_RE.search(token)):
             return True
@@ -2507,7 +2507,7 @@ def _is_bare_hydride_yl(token: str, require_known_stem: bool = False) -> bool:
 
 
 def _is_single_simple_unit(token: str) -> bool:
-    """Is ``token`` ONE simple nomenclatural component (a))?"""
+    """Is ``token`` ONE simple nomenclatural component ?"""
     if not token:
         return False
     if token in _SIMPLE_PREFIX_VOCABULARY:
@@ -2520,8 +2520,8 @@ def _enclosed_leader_is_a_substituent(work: str) -> bool:
 
     `(4-methylphenyl)methyl` -> yes, a detached prefix by construction.
     `[1,2,4]triazolo[...]pyrimidin-2-yl` -> NO: `[1,2,4]` is a locant list, and
-    (f) is verbatim that bracket-bearing simple components keep the BASIC
-    multiplier (`di([4G2H]benzoyl)!(preferred!prefix)`). Reading a leading
+    is verbatim that bracket-bearing simple components keep the BASIC
+    multiplier (`di([4G2H]benzoyl)!(preferred!prefix)`).  Reading a leading
     fusion/isotope bracket as a substituent is what made every bracket-leading
     fused heterocyclyl take `bis`.
     """
@@ -2543,7 +2543,7 @@ def _enclosed_leader_is_a_substituent(work: str) -> bool:
                     return False
                 # A descriptor, not a substituent: only digits, commas, dots,
                 # primes, hyphens and a bare element/italic letter (`1,2,4`,
-                # `3.2.1`, `1,5-a`, `4-2H`). Anything with a real name in it
+                # `3.2.1`, `1,5-a`, `4-2H`).  Anything with a real name in it
                 # (`4-methylphenyl`) is a detached prefix.
                 return _enclosure_names_a_group(inner)
     return False
@@ -2556,18 +2556,18 @@ def is_substituted_substituent(
     atoms=None,
     attachment: Optional[int] = None,
 ) -> bool:
-    """Is this substituent prefix SUBSTITUTED, per (c) / (a)?
+    """Is this substituent prefix SUBSTITUTED, per / ?
 
     ``True`` -> the derived multipliers ``bis``/``tris``/``tetrakis``.
     ``False`` -> the basic multipliers ``di``/``tri``/``tetra``.
 
-    This answers ONLY the multiplier question. Enclosing marks are decided
-    separately by:func:`is_complex_substituent` /:func:`needs_brackets`
+    This answers ONLY the multiplier question.  Enclosing marks are decided
+    separately by :func:`is_complex_substituent` / :func:`needs_brackets`
     , and the two genuinely disagree: ``propan-2-yl`` is enclosed AND
     simply multiplied — ``di(propan-2-yl)``.
 
     A prefix is substituted when a DETACHABLE substituent prefix sits in front
-    of its own parent core. A prefix that is nothing but an (unsubstituted)
+    of its own parent core.  A prefix that is nothing but an (unsubstituted)
     parent hydride with attachment/unsaturation locants is simple, however many
     digits it carries.
 
@@ -2588,21 +2588,21 @@ def is_substituted_substituent(
     if not name:
         return False
     # Lane L2 (R2): the writer that built the prefix recorded whether it attached a
-    # substituent prefix (``assembly.prefix_derivation``), (c)
+    # substituent prefix (``assembly.prefix_derivation``)
     # (the Blue Book); that record decides. A name without one is read below.
     from .prefix_derivation import derivation_of
     _rec = derivation_of(name)
     if _rec is not None:
         return _rec.substituted
 
-    # (a) names `tert-butyl` among the UNSUBSTITUTED prefixes, and
-    # `sec-` behaves identically. Decide on the remainder, via THE shared
-    # primitive, so this leg cannot drift from the enclosure legs. This runs
+    # names `tert-butyl` among the UNSUBSTITUTED prefixes, and
+    # `sec-` behaves identically.  Decide on the remainder, via THE shared
+    # primitive, so this leg cannot drift from the enclosure legs.  This runs
     # FIRST, before the graph, because it is precisely the case where the
     # SPELLING overrides the connection table.
     remainder, had_italicized = strip_italicized_structural_prefix(name)
     if had_italicized:
-        # `tert-butyl` -> `butyl`, simple. `tert-butylsulfanyl` ->
+        # `tert-butyl` -> `butyl`, simple.  `tert-butylsulfanyl` ->
         # `butylsulfanyl`, still a compound prefix.
         return is_substituted_substituent(remainder, mol=mol, atoms=atoms,
                                           attachment=attachment)
@@ -2619,9 +2619,9 @@ def is_substituted_substituent(
     # substituent: it describes the prefix it precedes, so the multiplier
     # is decided on that prefix. Without this peel every stereo-bearing prefix
     # read as simple and a substituted one took 'di': '1,3-di[(1s,4s)-4-methyl
-    # cyclohexyl]propan-2-ol' against (a) (the Blue Book, 'bis' for
+    # cyclohexyl]propan-2-ol' against (the Blue Book, 'bis' for
     # "compound or complex (i.e. substituted) prefixes"; TRIAGE g7 C16).
-    # '(2S)-butan-2-yl' stays simple ('di[(2S)-butan-2-yl]', (a)).
+    # '(2S)-butan-2-yl' stays simple ('di[(2S)-butan-2-yl]').
     _stereo_block = re.match(r'^\((?:\d+[RSEZrsez],)*\d*[RSEZrsez]\)-', work)
     if _stereo_block and len(work) > _stereo_block.end():
         return is_substituted_substituent(work[_stereo_block.end():], mol=mol,
@@ -2629,7 +2629,7 @@ def is_substituted_substituent(
 
     lowered = work.lower()
 
-    # GRAPH-PRIMARY. When a caller supplies the fragment, (c) is a
+    # GRAPH-PRIMARY. When a caller supplies the fragment, is a
     # question about the skeleton and the graph answers it directly; the name is
     # then consulted only for the two carve-outs above and below, which are
     # spelling facts the graph cannot see.
@@ -2640,7 +2640,7 @@ def is_substituted_substituent(
                 return False
             return graph_verdict
 
-    # A SUFFIX, not a substituent prefix. Suffix tokens are multi-word
+    # A SUFFIX, not a substituent prefix.  Suffix tokens are multi-word
     # (`carboxylic acid`, `dithioic O-acid`); a substituent prefix never is.
     # The routed callers use `get_suffix_multiplier_prefix`, and this is the
     # backstop for any that were missed -- without it, the fail-safe below would
@@ -2653,17 +2653,17 @@ def is_substituted_substituent(
         return False
 
     # A CONCATENATED unit is substituted even when the producers' table carries
-    # it as one spelling. `PREFIX_FORMS` contains both kinds -- `nitroso` and
+    # it as one spelling.  `PREFIX_FORMS` contains both kinds -- `nitroso` and
     # `hydroperoxy` are single units, while `phosphonooxy`, `nitrooxy`,
     # `carbamoyloxy`, `aminooxy`, `sulfanyloxy` and `hydroxyimino` are
     # concatenations of two -- so this split is tested BEFORE whole-token
     # membership, or the table's own compound entries would short-circuit to
-    # "simple". The Blue Book files them under sections literally titled
-    # `**** Compound and complex substituent groups` (`:36327`,
+    # "simple".  The Blue Book files them under sections literally titled
+    # `Compound and complex substituent groups` (`:36327`,
     # which Appendix 2's row `:56614` cites for `phosphonooxy*`) and
-    # `### **** Substituent groups formed by concatenation` (`:31276`,
-    # for `sulfooxy`), and `****` (`:36484`) says outright they are
-    # "*formed by concatenation or substitution (see *".
+    # `### Substituent groups formed by concatenation` (`:31276`,
+    # for `sulfooxy`), and `` (`:36484`) says outright they are
+    # "*formed by concatenation or substitution *".
     #
     # NO multiplier syllable is peeled here -- that is what keeps `disulfanyl`
     # (-S-SH, a single preselected prefix) from splitting into `di` + `sulfanyl`.
@@ -2673,7 +2673,7 @@ def is_substituted_substituent(
     if _splits_at_a_unit_boundary(lowered, allow_multiplier=False):
         return True
 
-    # ONE recognised component -> simple (a)). Tested on the WHOLE
+    # ONE recognised component -> simple. Tested on the WHOLE
     # token before any multiplier peeling, which is what makes `nitroso`,
     # `tridecyl`, `disulfanyl` and `hydroperoxy` safe: each is itself a listed
     # prefix, so it is never decomposed into a prefix plus a syllable.
@@ -2690,8 +2690,8 @@ def is_substituted_substituent(
 
     # `acetamido`, `benzamido`, `formamido` -- the contracted spelling of
     # `<acyl>ylamino`, i.e. a concatenation of two units, so `bis` per
-    # (a). Cf. `### **** Substituents of the types
-    # -NH-CO-R and -NH-SO2-R` (`:32991`). The bare `amido` has an empty head and
+    #. Cf. `### Substituents of the types
+    # -NH-CO-R and -NH-SO2-R` (`:32991`).  The bare `amido` has an empty head and
     # is not caught.
     if lowered.endswith('amido') and len(lowered) > 5:
         return True
@@ -2702,14 +2702,14 @@ def is_substituted_substituent(
         return True
 
     # Peel an optional leading locant set -- the locants of a DETACHED prefix
-    # (`2-methylbutyl`, `N-pentylcarbamoyl`). A locant belonging to the core's
+    # (`2-methylbutyl`, `N-pentylcarbamoyl`).  A locant belonging to the core's
     # own attachment or unsaturation sits AFTER the stem (`propan-2-yl`) and was
     # already handled by `_is_single_simple_unit`.
     #
     # ORDER MATTERS, and getting it wrong shipped a regression: the enclosed-
     # leader test used to run on the RAW name, so a leading locant blocked it
     # permanently and `3-(4-methylphenyl)propyl` read as simple while
-    # `(4-methylphenyl)propyl` read as substituted. Hence the peel is repeated
+    # `(4-methylphenyl)propyl` read as substituted.  Hence the peel is repeated
     # here and the leader test re-run on the peeled body.
     body = lowered
     m = _LEADING_LOCANT_RE.match(body)
@@ -2722,20 +2722,20 @@ def is_substituted_substituent(
         # The detached prefix after the locant set may itself begin with an
         # italicized structural prefix, alone or multiplied: '4-tert-butylphenyl',
         # '2,4-di-tert-butylphenyl', 'N-tert-butylcarbamoyl'. Its italic letters are
-        # part of that simple prefix ('tert-butyl', (a), the Blue Book)
+        # part of that simple prefix ('tert-butyl', the Blue Book)
         # and are set aside here as they are at the front of a name above; what
         # follows decides ('butylphenyl' is two units, so the whole prefix is
-        # substituted and takes 'bis', (c):7035, (a):7104,
-        # 'bis({3,5-di-tert-butyl-2-...phenyl}methylidene)':37980).
+        # substituted and takes 'bis',
+        # 'bis({3,5-di-tert-butyl-2-...phenyl}methylidene)').
         unitalic, had_italic = _set_aside_italicized_prefix(body)
         if had_italic:
             return is_substituted_substituent(unitalic)
 
-    # A retained contracted alkoxy prefix, the Blue Book) with a
+    # A retained contracted alkoxy prefix (the Blue Book) with a
     # substituent prefix in front of its stem, read from the root's ending where the
     # vocabulary split does not know the root ('acetylmethoxy', 'ethenylmethoxy',
-    # 'bis(trifluoromethyl)methoxy'): substituted, so 'bis' (c),:7035) and
-    # enclosing marks,:7232). The enclosure predicates ask this same
+    # 'bis(trifluoromethyl)methoxy'): substituted, so 'bis' and
+    # enclosing marks. The enclosure predicates ask this same
     # predicate through is_substituted_contracted_alkoxy.
     return _splits_into_two_units(body) or _contracted_alkoxy_root_is_a_prefix(body) or multiplied_enclosed_leader(body)
 
@@ -2757,22 +2757,22 @@ def _set_aside_italicized_prefix(body: str) -> Tuple[str, bool]:
     return body, False
 
 
-# The -yl groups of the cationic mononuclear parent hydrides, and of borane,
+# The -yl groups of the cationic mononuclear parent hydrides and of borane (
 # 'boranyl', no longer 'boryl'). As the TAIL of a split they make 'trimethylazaniumyl' two units, 'trimethyl' on
-# 'azaniumyl': a compound prefix, "considered to begin with the first letter of its complete name",
-# the Blue Book; 'dimethyl[6-(trimethylazaniumyl)hexyl]sulfanium',:42360), so it is cited at 't' and
+# 'azaniumyl': a compound prefix, "considered to begin with the first letter of its complete name" (
+# the Blue Book; 'dimethyl[6-(trimethylazaniumyl)hexyl]sulfanium'), so it is cited at 't' and
 # not at 'm'. Not in ``_SIMPLE_PREFIX_VOCABULARY``: a bare 'azaniumyl' keeps the multiplier it has.
 _CATIONIC_HYDRIDE_YLS: frozenset = frozenset({
     'azaniumyl', 'phosphaniumyl', 'arsaniumyl', 'stibaniumyl', 'bismuthaniumyl',
     'oxidaniumyl', 'sulfaniumyl', 'selaniumyl', 'tellaniumyl', 'boranyl',
 })
-# the anionic hydride -yl groups:41227) as a split tail: '(tert-butylazanidyl)' like '(tert-butylazaniumyl)'
+# the anionic hydride -yl groups as a split tail: '(tert-butylazanidyl)' like '(tert-butylazaniumyl)'
 _ANIONIC_HYDRIDE_YLS = frozenset({'azanidyl', 'phosphanidyl', 'arsanidyl', 'methanidyl', 'silanidyl', 'boranuidyl'})
 
 
-# The retained acyl groups 'acetyl', 'benzoyl' and 'formyl' "Definitions and name formation", the Blue Book). As the TAIL of a split
+# The retained acyl groups 'acetyl', 'benzoyl' and 'formyl' ("Definitions and name formation", the Blue Book). As the TAIL of a split
 # they make 'trifluoroacetyl' two units, 'trifluoro' on 'acetyl': a compound prefix, "considered to begin with the first
-# letter of its complete name", the Blue Book), so it is cited at 't' and not at 'f'
+# letter of its complete name" (the Blue Book), so it is cited at 't' and not at 'f'
 # ('fluoroacetyl' with a multiplier read as a separate one). Not in ``_SIMPLE_PREFIX_VOCABULARY``: a bare 'acetyl'
 # keeps the multiplier it has.
 _RETAINED_ACYL_GROUPS: frozenset = frozenset({'acetyl', 'benzoyl', 'formyl'})
@@ -2782,9 +2782,9 @@ def _is_recognised_prefix_component(token: str) -> bool:
     """One complete substituent-prefix component of any recognised kind.
 
     A vocabulary unit, a bare parent-hydride-yl, or a concatenated acyl form
-    (`acetamido`, `hexadecanoyloxy`). A bare parent-hydride STEM (`benzene`,
+    (`acetamido`, `hexadecanoyloxy`).  A bare parent-hydride STEM (`benzene`,
     `propan`) is deliberately NOT a component: a stem is not a prefix, and
-    accepting one would split the simple `benzenesulfinyl` -- (a)'s
+    accepting one would split the simple `benzenesulfinyl` -- 's
     "*functionalized parent hydrides*" class, verbatim
     `di(benzenesulfinyl)acetic!acid!(PIN)` (`:7324`) -- into two units.
     """
@@ -2797,8 +2797,8 @@ def _is_recognised_prefix_component(token: str) -> bool:
     if len(token) > 5 and token.endswith('yloxy'):
         return True
     # `acetamido`, `benzamido`, `formamido`: an acyl stem concatenated with
-    # `amido`, i.e. the contracted spelling of `<acyl>ylamino`. Compound by
-    # (a); cf. `### **** Substituents of the types
+    # `amido`, i.e. the contracted spelling of `<acyl>ylamino`.  Compound by
+    # cf. `### Substituents of the types
     # -NH-CO-R and -NH-SO2-R` (`:32991`) and its `bis(cyanomethyl)oxamide (PIN)`
     # (`:33087`).
     if len(token) > 5 and token.endswith('amido'):
@@ -2824,11 +2824,11 @@ def _is_replacement_named_hydride_yl(token: str) -> bool:
 
     "Nondetachable prefixes describe structural modifications to the parent
     structure creating new parent structures, for example, replacement prefixes,
-    which can be either skeletal replacement ('a') prefixes (see or..."
-    , the Blue Book). The 'a' prefixes are part of the parent
+    which can be either skeletal replacement ('a') prefixes or ..."
+    (the Blue Book). The 'a' prefixes are part of the parent
     hydride, so the whole token is one component. As the tail of a split this
     makes '2-ethyl-1-oxabutyl' two units ('ethyl' + '1-oxabutyl'), a substituted
-    prefix that takes 'bis' (a), the Blue Book); '1-oxabutyl'
+    prefix that takes 'bis' (the Blue Book); '1-oxabutyl'
     alone stays a single unit."""
     m = _A_PREFIX_RUN_RE.match(token)
     if not m or m.end() >= len(token):
@@ -2847,9 +2847,9 @@ def _splits_at_a_unit_boundary(body: str, allow_multiplier: bool = True,
     answer is kept for the life of the process: the scan of every unit at every offset is run once per body
     (500 sampled molecules asked 29,148 times for 376 distinct arguments).
 
-    That is the operative form of (c) / (a): a compound prefix is
+    That is the operative form of / a compound prefix is
     one built by concatenating units, and **both** sides of the split must be
-    recognised. Requiring only the front to be recognised and testing the tail
+    recognised.  Requiring only the front to be recognised and testing the tail
     by SHAPE is what produced `bis(nitroso)` (`nitro` + `so`, where `so` merely
     ended in a group-shaped letter) and `bis(oxolan-2-yl)` (`oxo` + `lan-2-yl`).
 
@@ -2885,7 +2885,7 @@ def _splits_at_a_unit_boundary(body: str, allow_multiplier: bool = True,
             # A located prefix after the unit that opens with an enclosed
             # substituent is a second unit too: 'hydroxy-3-[(2-methylprop-2-
             # enoyl)oxy]propoxy' is 'hydroxy' + '[(...)oxy]propoxy', a substituted
-            # prefix that takes 'tris' (a), the Blue Book).
+            # prefix that takes 'tris' (the Blue Book).
             if m and _enclosed_leader_is_a_substituent(tail):
                 return True
             if _splits_at_a_unit_boundary(tail, allow_multiplier, _depth + 1):
@@ -2911,7 +2911,7 @@ _splits_into_two_units = _splits_at_a_unit_boundary
 
 
 def _fragment_bears_substituent(mol, atoms, attachment: Optional[int]):
-    """GRAPH form of (c): does the fragment's own parent hydride bear a
+    """GRAPH form of does the fragment's own parent hydride bear a
     substituent?
 
     Returns ``True``/``False``, or ``None`` when the graph cannot decide and the
@@ -2919,13 +2919,13 @@ def _fragment_bears_substituent(mol, atoms, attachment: Optional[int]):
     fragment whose parent-hydride choice is genuinely name-dependent).
 
     The test: walk the skeleton reachable from ``attachment`` through atoms of the
-    attachment atom's own element, plus any ring system it belongs to. Anything
+    attachment atom's own element, plus any ring system it belongs to.  Anything
     hanging off that skeleton is a substituent.
 
-    NOTE the deliberate asymmetry with the name path. This is consulted only
+    NOTE the deliberate asymmetry with the name path.  This is consulted only
     when a caller supplies a fragment, and today NO caller can -- every one of
     the ~88 `get_multiplier_prefix` call sites has already reduced its fragment
-    to a string by the time the multiplier is chosen. That is reported as a
+    to a string by the time the multiplier is chosen.  That is reported as a
     finding rather than papered over: threading the graph to all of them is a
     separate, larger refactor, and the name path above is not a fallback but the
     primary implementation, because is decided by the DERIVATION the
@@ -2965,7 +2965,7 @@ def _fragment_bears_substituent(mol, atoms, attachment: Optional[int]):
     return bool(idxs - skeleton)
 
 
-# W3-P03-7 (c)/(d), BB 38222/L7104): unbranched primary-alkyl prefixes
+# W3-P03-7 (/(d), the Blue Book): unbranched primary-alkyl prefixes
 # whose NAME begins with a numerical-multiplier syllable take ENCLOSING MARKS
 # when multiplied (count > 1), so the reader cannot fold the multiplier into the
 # alkyl stem — 'di(dodecyl)silane' (PIN), 'di(decyl)', 'di(tridecyl)', 'tri(decyl)'
@@ -2977,8 +2977,8 @@ def _fragment_bears_substituent(mol, atoms, attachment: Optional[int]):
 # syllable). This is orthogonal to is_complex_substituent (which would wrongly
 # switch the multiplier to bis) and to needs_brackets (which never flags them).
 _P1634_MARK_ALKYL_STEMS = frozenset({
-    "decyl",        # C10 (dec- = deca)
-    "dodecyl",      # C12 (do- = di in dodeca)
+    "decyl",        # C10  (dec- = deca)
+    "dodecyl",      # C12  (do-  = di in dodeca)
     "tridecyl",     # C13
     "tetradecyl",   # C14
     "pentadecyl",   # C15
@@ -2990,7 +2990,7 @@ _P1634_MARK_ALKYL_STEMS = frozenset({
 
 
 def needs_p1634_marks(name: str) -> bool:
-    """(c)/(d): does this alkyl prefix take enclosing marks when multiplied?
+    """/(d): does this alkyl prefix take enclosing marks when multiplied?
 
     Returns True for unbranched primary-alkyl names beginning with a numerical-
     multiplier syllable (decyl C10; dodecyl..nonadecyl C12-C19). Such names are
@@ -3014,42 +3014,42 @@ def needs_p1634_marks(name: str) -> bool:
 # two -SH). These take the derived multipliers bis/tris/... even though the
 # name itself is simple; then parenthesizes the multiplied term.
 CATENATION_AMBIGUOUS_PREFIXES = frozenset({
-    "sulfanyl",   # disulfanyl -SSH verbatim example)
-    "selanyl",    # diselanyl -SeSeH: 'diselanyl, -SeSeH')
+    "sulfanyl",   # disulfanyl -SSH (verbatim example)
+    "selanyl",    # diselanyl -SeSeH ('diselanyl, -SeSeH')
     "tellanyl",   # ditellanyl -TeTeH
-    "phosphanyl", # diphosphanyl examples)
-    "arsanyl",    # diarsanyl (diarsane
-    "stibanyl",   # distibanyl (distibane
+    "phosphanyl", # diphosphanyl (examples)
+    "arsanyl",    # diarsanyl (diarsane)
+    "stibanyl",   # distibanyl (distibane)
     "azanyl",     # diazanyl = hydrazinyl -NH-NH2
     "oxidanyl",   # dioxidanyl -OOH
     # the ylidene forms collide the same way ('disulfanylidene' reads as =S-SH, from disulfane): the book multiplies
     # them with 'bis', '5,7-bis(sulfanylidene)-...-dione (PIN)' (the Blue Book), '3,5-bis(sulfanylidene)-...
-    # pentathianonan-9-oic acid (PIN)' (:36957); 'disulfanylidene' occurs nowhere in the book
+    # pentathianonan-9-oic acid (PIN)'; 'disulfanylidene' occurs nowhere in the book
     "sulfanylidene", "selanylidene", "tellanylidene",
     # The catenated-chain prefixes themselves are ALSO ambiguous when multiplied:
     # two -S-S-H groups are 'bis(disulfanyl)', because 'didisulfanyl' would read as
     # a catenation ('di' + 'disulfanyl' = a 4-sulfur -SSSS- chain). BB
     # verbatim: '3,4-bis(disulfanyl)benzamide (PIN)' (the Blue Book) and
-    # 'bis(disulfanyl)... (not didisulfanyl)' (the Blue Book). The tri- forms
+    # 'bis(disulfanyl) ... (not didisulfanyl)' (the Blue Book). The tri- forms
     # (-S-S-S-H = trisulfanyl) collide the same way ('ditrisulfanyl' -> a -SSSSSS-
     # chain), so they take bis/tris too.
-    "disulfanyl",  # -SSH -> bis(disulfanyl) (the Blue Book, the Blue Book)
+    "disulfanyl",  # -SSH -> bis(disulfanyl) (the Blue Book)
     "diselanyl",   # -SeSeH -> bis(diselanyl)
     "ditellanyl",  # -TeTeH -> bis(ditellanyl)
-    "trisulfanyl", # -SSSH -> bis(trisulfanyl)
+    "trisulfanyl", # -SSSH  -> bis(trisulfanyl)
     "triselanyl",  # -SeSeSeH
     "tritellanyl", # -TeTeTeH
-    # (e) (the Blue Book) 'bis', 'tris'... "before names beginning
-    # with a multiplicative prefix 'di'": 'bis(diazenyl) (preselected prefix...)
-    # (not didiazenyl)' (:7194). The other catenated dinuclear hydride prefixes.
-    "diazenyl",    # HN=N- -> bis(diazenyl) (:7194)
+    # (the Blue Book) 'bis', 'tris' ... "before names beginning
+    # with a multiplicative prefix 'di'": 'bis(diazenyl) (preselected prefix ...)
+    # (not didiazenyl)'. The other catenated dinuclear hydride prefixes.
+    "diazenyl",    # HN=N- -> bis(diazenyl)
     "diazanyl",    # H2N-NH- -> bis(diazanyl)
     "disilanyl", "digermanyl", "distannanyl", "diplumbanyl", "diboranyl",
     "diphosphanyl", "diarsanyl", "distibanyl", "dibismuthanyl", "dioxidanyl",
 })
 
 
-# (c): the skeletal replacement ('a') prefixes at the front of a
+# the skeletal replacement ('a') prefixes at the front of a
 # substituent prefix, in full ('oxa', 'dioxa', 'thia', 'aza', 'sila': '1-oxaethyl',
 # '1,2-oxazol-3-yl', 'oxan-2-yl', '2-azabicyclo[...]') or with the final 'a' elided
 # before a Hantzsch-Widman stem ('oxolan-2-yl', 'oxiran-2-yl', 'azetidin-1-yl',
@@ -3065,20 +3065,20 @@ _REPLACEMENT_FRONT_RE = re.compile(
     r"|(?:di|tri|tetr|tetra)?(?:ox|thi|selen|tellur|az|phosph|ars|stib|bism|sil|germ|"
     r"stann|plumb|bor)(?=ir|et|ol|in|an|ep|oc|on|ec))")
 # (The retained fusion names 'thianthrene', 'oxanthrene', 'selenanthrene',
-# 'phosphinoline', 'arsinoline', 'phosphindole',... open with an 'a' stem but are
-# not replacement names, 'thianthrene (PIN)':11757; 'indazole' is retained too.
+# 'phosphinoline', 'arsinoline', 'phosphindole', ... open with an 'a' stem but are
+# not replacement names, 'thianthrene (PIN)'; 'indazole' is retained too.
 # A mononuclear or catenated hydride parent ('silane', 'disilane', 'phosphane') is
-# not a replacement name either; its own multiplier rule is (a).)
+# not a replacement name either; its own multiplier rule is.)
 
 #: The endings of a parent hydride name that a multiplicative name multiplies
-#: ('azetidine', 'azepane', '1,3-dioxolane', 'silane'): (c) applies to the
+#: ('azetidine', 'azepane', '1,3-dioxolane', 'silane'): applies to the
 #: parent join of multiplicative nomenclature as to a substituent prefix
 #: ('bis(azacyclododecane) (PIN)', the Blue Book).
 _PARENT_HYDRIDE_ENDINGS = ("ane", "ene", "ine", "ole", "ane)", "ine)")
 
 
 def opens_with_replacement_prefix(name: Optional[str]) -> bool:
-    """ (c) (the Blue Book,:7174-7178): does this substituent prefix open,
+    """(the Blue Book): does this substituent prefix open,
     after its locants and indicated hydrogen, with a skeletal replacement ('a')
     prefix, so that 'di' in front of it could be read as part of the replacement
     count ('di(1,2-oxazol-3-yl)' as a 'dioxazole')? Substituent prefixes (ending
@@ -3134,21 +3134,21 @@ def get_multiplier_prefix(count: int, substituent_name: str) -> str:
     measured at **zero** calls from here. "Has digits/hyphens" is the *complex* test, and
     the two disagree:
 
-        1,2-xylene complex=True substituted=False -> 'di'
-        propan-2-yl complex=True substituted=False -> 'di'
-        bromomethyl complex=True substituted=True -> 'bis'
-        sulfanyl complex=False substituted=False -> 'bis' (catenation-ambiguous)
+        1,2-xylene    complex=True  substituted=False  -> 'di'
+        propan-2-yl   complex=True  substituted=False  -> 'di'
+        bromomethyl   complex=True  substituted=True   -> 'bis'
+        sulfanyl      complex=False substituted=False  -> 'bis'  (catenation-ambiguous)
 
-    The governing rule is ** / **, not (which is *alphanumerical
+    The governing rule is / not (which is *alphanumerical
     order* — a section this project has twice cited by mistake for di/bis). The
-    discriminator is a *contracted* name: ``:5098`` ``1,1-dimethoxypropane (PIN)`` takes
-    ``di`` because ``methoxy`` is contracted (``:17958``), while ``:35344``
+    discriminator is a *contracted* name: ``1,1-dimethoxypropane (PIN)`` takes
+    ``di`` because ``methoxy`` is contracted, while
     ``1,1-bis(methylsulfanyl)pentane (PIN)`` takes ``bis`` for the uncontracted form.
 
     ⛔ **Do not "fix" this by re-pointing at ``is_complex_substituent``.** Commit
     `` did exactly that and regressed in both directions —
-    ``bis(propan-2-yl)`` against the PIN at ``:25719``, and ``dihydroxymethyl`` against
-    (a). Preserve the ordering of the checks.
+    ``bis(propan-2-yl)`` against the PIN at, and ``dihydroxymethyl`` against
+    . Preserve the ordering of the checks.
 
     Args:
         count: Number of identical substituents.
@@ -3179,58 +3179,58 @@ def get_multiplier_prefix(count: int, substituent_name: str) -> str:
     # which appears ZERO times in the Blue Book, while sibling producers spelled
     # the same fragment `di-tert-butyl`.
     #
-    # `**** Hyphens` -> `**** Hyphens are used in substitutive
+    # `Hyphens` -> `Hyphens are used in substitutive
     # names:` clause `(d) to separate italic letters from Roman letters`
     # (the Blue Book) with the verbatim example `di-tert-butyl `
-    # (:6964); `### **** Cyclic hydrocarbons` has `1,2-di-tert-butyl-
-    # benzene (PIN)` (:25717) and `tri-tert-butylphenyl` at:37495. The multiplier
-    # is the SIMPLE `di`/`tri` because `**** General methodology` clause
-    # (a) (:7033) lists "unsubstituted prefixes, such as ethyl or tert-butyl"
+    #; `### Cyclic hydrocarbons` has `1,2-di-tert-butyl-
+    # benzene (PIN)` and `tri-tert-butylphenyl` at. The multiplier
+    # is the SIMPLE `di`/`tri` because `General methodology` clause
+    # (a) lists "unsubstituted prefixes, such as ethyl or tert-butyl"
     # among the simple components "multiplied by the multiplicative prefixes
     # 'di', 'tri', etc." -- so `bis(tert-butyl)` and `di(tert-butyl)` are both
     # wrong, and neither occurs in the text.
     #
     # -CLOSEOUT Item A, ORDERING CORRECTION. This hyphen leg used to run
     # FIRST, on the asserted ground that "only ever fires for an italicized-
-    # prefix-led name, which is simple by (a) and therefore never takes
+    # prefix-led name, which is simple by and therefore never takes
     # bis/tris, so the derived-multiplier branch below is unreachable with a
     # hyphen". That assertion is FALSE: `tert-butylsulfanyl` is italicized-
     # prefix-led and SUBSTITUTED (it reduces to the compound `butylsulfanyl`),
-    # so it takes `bis` per (a) — and running the hyphen leg first
+    # so it takes `bis` per — and running the hyphen leg first
     # emitted `di-tert-butylsulfanyl`. The substituted test therefore has to
     # come first, and the two rules DO collide, exactly as (`:6968`)
     # anticipates: "*No hyphen is placed after a numerical prefix cited in front
     # of a compound substituent enclosed by parentheses*" — so a substituted
     # italicized-led prefix takes `bis(...)` with NO hyphen, while a simple one
-    # (`tert-butyl`) keeps the (d) hyphen. Both legs now reachable.
+    # (`tert-butyl`) keeps the hyphen. Both legs now reachable.
     #
-    # The MULTIPLIER question is (c) /
-    # (a) -- "is the component SUBSTITUTED?" -- and NOT the enclosure
+    # The MULTIPLIER question is /
+    # -- "is the component SUBSTITUTED?" -- and NOT the enclosure
     # question that `is_complex_substituent` answers. Consulting the
     # enclosure predicate here was wrong in both directions: it made every
     # locant-bearing SIMPLE prefix `bis` (`bis(propan-2-yl)` against
     # `1,4-di(propan-2-yl)cyclohexane (PIN)`, the Blue Book) and left every
     # digit-free SUBSTITUTED prefix `di` (`dihydroxymethyl` against
-    # (a)'s `bis(bromomethyl)` class). `is_complex_substituent` keeps
+    # 's `bis(bromomethyl)` class). `is_complex_substituent` keeps
     # its own job unchanged; only this decision moved.
     #
-    # The second leg is (d) (a simple component that would be AMBIGUOUS
+    # The second leg is (a simple component that would be AMBIGUOUS
     # if multiplied by 'di' -- `disulfanyl` is -S-SH, so two -SH must be
     # `bis(sulfanyl)`), and it is preserved exactly as it was.
-    # The third leg is (c): a component that opens with a skeletal
+    # The third leg is a component that opens with a skeletal
     # replacement ('a') prefix, of an 'a' chain or a Hantzsch-Widman ring, takes
     # the derived multiplier "to describe clearly the number of replacement atoms"
-    # ('bis(1,2-oxazol-3-yl)... whereas di(1,2-oxazol-3-yl) might be interpreted as
-    # a dioxazole ring system', the Blue Book; 'bis(azacyclododecane)':7176).
+    # ('bis(1,2-oxazol-3-yl) ... whereas di(1,2-oxazol-3-yl) might be interpreted as
+    # a dioxazole ring system', the Blue Book; 'bis(azacyclododecane)').
     # The fourth leg is a prefix that carries 'hydro' prefixes of its own. Hydro
     # prefixes are detachable prefixes that are "not included in the category of
     # alphabetized detachable prefixes which describe substitution" (the summary
     # of changes, item 5, the Blue Book), so the rule text of /
-    # (a) (:7085,:7104) does not settle the multiplier; the Blue Book's
+    # does not settle the multiplier; the Blue Book's
     # one multiplied hydro-prefixed prefix takes 'bis':
-    # 'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)',
-    #:38232), and it has no 'di(' before such a prefix. Indicated hydrogen alone
-    # keeps 'di': 'di(1H-imidazol-1-yl)methanethione (PIN)',:29544).
+    # 'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)' (
+    #), and it has no 'di(' before such a prefix. Indicated hydrogen alone
+    # keeps 'di': 'di(1H-imidazol-1-yl)methanethione (PIN)'.
     if is_substituted_substituent(substituent_name) \
             or substituent_name in CATENATION_AMBIGUOUS_PREFIXES \
             or opens_with_replacement_prefix(substituent_name) \
@@ -3238,7 +3238,7 @@ def get_multiplier_prefix(count: int, substituent_name: str) -> str:
         # (the Blue Book): the basic term plus 'kis', for every count.
         return multiplying_prefix(count, "complex")
     else:
-        # Single source of the / simple-multiplier rule.
+        # Single source of the /simple-multiplier rule.
         # ``count <= 1`` already returned above, so ``None`` here can only mean
         # "outside the composition's range" -- the same ValueError the inlined
         # ``get_chain_prefix`` call used to raise.
@@ -3246,7 +3246,7 @@ def get_multiplier_prefix(count: int, substituent_name: str) -> str:
         if word is None:
             raise ValueError(
                 f"no simple multiplying prefix can be formed for {count}")
-        # (d): a SIMPLE prefix led by an italicized structural prefix
+        # a SIMPLE prefix led by an italicized structural prefix
         # keeps a hyphen between the multiplier and the italic letters --
         # `di-tert-butyl`, never `ditert-butyl`. Reached only on the simple leg,
         # so a substituted `tert-`-led prefix correctly gets `bis(...)` above
@@ -3267,12 +3267,12 @@ def multiplied_component(count: int, name: str, marked: str) -> str:
     used to keep a private ``{1:'', 2:'di', 3:'tri'}`` table -- and therefore
     could never emit ``bis``/``tris`` at all -- cannot drift again.
 
-    Two rules interact here and both are in:
+    Two rules interact here and both are in
 
-    * `****` clause (d) (``the Blue Book``, verbatim
+    * `` clause (d) (the Blue Book, verbatim
       ``di-*tert*-butyl``): a hyphen separates the multiplier from a BARE
       italicized prefix.
-    * `****` (``:6968``): "*No hyphen is placed after a numerical prefix
+    * ``: "*No hyphen is placed after a numerical prefix
       cited in front of a compound substituent enclosed by parentheses, even if
       that substituent begins with locants*" -- so once the caller has enclosed
       the component, the hyphen is dropped.
@@ -3290,21 +3290,21 @@ def multiplied_component(count: int, name: str, marked: str) -> str:
         'di(dodecyl)'
     """
     if count > 1 and marked == name and enclose_if_compound(name) != name:
-        # (a) (the Blue Book-7087, "simple substituent prefixes
-        # having locants", 'di(propan-2-yl)') and (:7232, compound and
+        # (the Blue Book, "simple substituent prefixes
+        # having locants", 'di(propan-2-yl)') and (compound and
         # complex prefixes): a multiplied component a caller passes bare takes the
         # marks its name needs, so no producer can write 'dipropan-2-yl'.
         marked = enclose_if_compound(name)
     elif count > 1 and marked == name and needs_p1634_marks(name):
-        # (the Blue Book, "Parentheses... are used to enclose
-        # multiplied components that are:") (c) "simple substituent prefixes...
+        # (the Blue Book, "Parentheses ... are used to enclose
+        # multiplied components that are:") (c) "simple substituent prefixes ...
         # beginning with a multiplicative prefix" ('di(dodecyl)') and (d) those
-        # "beginning with 'dec'" ('di(decyl)', 'tri(decyl)') (:7104); the
-        # multiplier stays the basic one. 'di(dodecyl)silane (PIN)' (:38222).
+        # "beginning with 'dec'" ('di(decyl)', 'tri(decyl)'); the
+        # multiplier stays the basic one. 'di(dodecyl)silane (PIN)'.
         marked = f"({name})"
     mult = get_multiplier_prefix(count, name)
     if mult.endswith('-') and marked != name:
-        #: the component is enclosed, so the hyphen goes.
+        # the component is enclosed, so the hyphen goes.
         mult = mult[:-1]
     if ((mult in COMPLEX_MULTIPLIERS.values() or mult.endswith('kis'))
             and not _is_fully_enclosed(marked)):
@@ -3402,14 +3402,14 @@ def _wrap_n_substituent(name: str) -> str:
                 # The opening paren matches the closing paren at the end
                 return name
     # Contains an inner enclosing mark (stereo prefix, compound sub-substituent,
-    # an already-bracketed sub-fragment, etc.) -> escalate (-> [ -> { per
+    # an already-bracketed sub-fragment, etc.) -> escalate ( -> [ -> { per
     # via the shared primitive, which auto-detects the nesting depth
     # from the name's existing marks. The old `'(' in name -> f"[{name}]"` capped
     # at one level and produced a double `[[...]...]` when the name already held a
     # square bracket (e.g. an N-[(biphenylyl)methyl] arm) -- a phase (B).
     if any(mark in name for mark in '(['):
         return apply_enclosing_marks(name, -1)
-    return name if re.match(r"(?:di|tri|tetra|bis|tris|tetrakis)\(", name) or ((m := re.match(r"(?:di|tri|tetra)(?=[a-z])", name)) and enclose_if_compound(name[m.end():]) == name[m.end():]) else enclose_if_compound(name)  # noqa: E501 -- a multiplied simple prefix ('dimethyl') stays bare;:7270,:7232
+    return name if re.match(r"(?:di|tri|tetra|bis|tris|tetrakis)\(", name) or ((m := re.match(r"(?:di|tri|tetra)(?=[a-z])", name)) and enclose_if_compound(name[m.end():]) == name[m.end():]) else enclose_if_compound(name)  # noqa: E501 -- a multiplied simple prefix ('dimethyl') stays bare
 
 
 def _is_fully_enclosed(name: str) -> bool:
@@ -3440,7 +3440,7 @@ def _is_locant_token(token: str) -> bool:
 
 
 #: The italic designators that begin a retained ring parent name: 's-indacene
-#: (PIN)', 'as-indacene (PIN)', the Blue Book).
+#: (PIN)', 'as-indacene (PIN)' (the Blue Book).
 _ITALIC_PARENT_DESIGNATOR_RE = re.compile(r"^(?:as|s)-(?=[a-z])")
 
 
@@ -3449,8 +3449,8 @@ def begins_with_italic_designator(name: str) -> bool:
     ('s-indacene', 'as-indacen-1-yl'). A preceding prefix that ends in a Roman
     letter is then joined with a hyphen: (the Blue Book, "Hyphens
     are used in substitutive names:") (d) "to separate italic letters from Roman
-    letters" (:6960), example '*as*-indacene' (:6966); '...cyclopenta[*cd*]-*s*-
-    indacene (PIN)' (:14505). So '3-methyl-s-indacene', not '3-methyls-indacene'."""
+    letters", example '*as*-indacene'; '...cyclopenta[*cd*]-*s*-
+    indacene (PIN)'. So '3-methyl-s-indacene', not '3-methyls-indacene'."""
     return bool(name) and bool(_ITALIC_PARENT_DESIGNATOR_RE.match(name))
 
 
@@ -3461,7 +3461,7 @@ def starts_with_locant(prefix: str) -> bool:
     ``'chloro'`` and ``'methyl'`` -> False.
 
     WHY: a locant is always separated from the preceding prefix by a hyphen, and
-    the benzene joiner used to test only ``first_char.isdigit``. An ITALIC
+    the benzene joiner used to test only ``first_char.isdigit()``. An ITALIC
     locant starts with a letter, so a merged prefix list glued together as
     ``3-chloroN-methylbenzamide`` -- which OPSIN parsed to the correct InChIKey,
     the documented failure mode where a structural oracle cannot see a spelling
@@ -3486,16 +3486,16 @@ def locant_sort_key(locant) -> Tuple[int, int, str]:
     numerals; numerals then sort numerically, and same-letter italics
     lexically. The Blue Book's own mixed sets are the authority:
 
-    * ``:42213`` ``*N*,*N*,*N*,1-tetramethylquinolin-1-ium-3-aminium (PIN)``
-    * ``:42460`` ``*N*,1,4-triphenyl-1*H*-1,2,4-triazol-4-ium-3-aminide (PIN)``
+    * ``*N*,*N*,*N*,1-tetramethylquinolin-1-ium-3-aminium (PIN)``
+    * ``*N*,1,4-triphenyl-1*H*-1,2,4-triazol-4-ium-3-aminide (PIN)``
 
     Both show the italic letters leading and ONE multiplying prefix spanning the
-    whole set -- which is (``:7038``) clause (b) (``:7067``), "the basic
+    whole set -- which is clause (b), "the basic
     numerical prefixes 'di', 'tri', 'tetra', etc. are used to indicate a
-    multiplicity of:... simple substituent prefixes", whose own example list
+    multiplicity of: ... simple substituent prefixes", whose own example list
     prints ``dimethyl``. Multiplicity is a property of the substituent NAME, not
     of which atom carries it, so an ``N``-methyl and a ring/chain ``methyl`` are
-    ONE group of two. "Citation of locants" (``:2869``) is then
+    ONE group of two. "Citation of locants" is then
     deny-by-default and requires the whole locant set to be cited.
 
     WHY THIS EXISTS AS A SHARED HELPER: a merged group holds ``int`` and ``str``
@@ -3531,18 +3531,18 @@ def format_substituent_prefix(name: str, locants: List[int], count: int) -> str:
 
     name-hygiene fix, item (e) / inventory (a phase — begin; consolidation lands in
     assembly/parenthesisation fix / a phase). This is the ONE correct substituent-prefix + needs-parens
-    reference /. a phase consolidates the divergent
+    reference (/). a phase consolidates the divergent
     needs-parens / enclosing-mark / prefix-assembly predicates onto THIS function;
     do NOT add a 4th. The divergent predicates as of 169.7:
-      - rules/amides.py _has_positional_locants(name)
-      - assembly/naming_utils.py is_complex_substituent(name)
-      - assembly/naming_utils.py apply_enclosing_marks(name, depth)
+      - rules/amides.py              _has_positional_locants(name)
+      - assembly/naming_utils.py      is_complex_substituent(name)
+      - assembly/naming_utils.py      apply_enclosing_marks(name, depth)
 
     -FIX Item 9 — this paragraph used to assert three things that are all
     FALSE today, and a false comment is how the next session acquires a wrong
     belief, so it is corrected rather than trimmed:
 
-    * it claimed the predicates "DISAGREE today... on 'trifluoromethyl'/
+    * it claimed the predicates "DISAGREE today ... on 'trifluoromethyl'/
       'tert-butyl': is_complex_substituent True but _has_positional_locants
       False". `is_complex_substituent('tert-butyl')` is **False**;
     * it claimed they are independent. `_has_positional_locants` now DELEGATES
@@ -3585,44 +3585,44 @@ def format_substituent_prefix(name: str, locants: List[int], count: int) -> str:
     # Get the multiplier prefix
     multiplier = get_multiplier_prefix(count, name)
 
-    #: any term modified by a DERIVED multiplier (bis/tris/
+    # any term modified by a DERIVED multiplier (bis/tris/
     # tetrakis/...kis) is enclosed in parentheses, even when the base name
-    # is simple (bis(sulfanyl),.
+    # is simple (bis(sulfanyl)).
     derived_multiplier = bool(multiplier) and (
         multiplier in COMPLEX_MULTIPLIERS.values() or multiplier.endswith("kis")
     )
 
     # Complex substituents get parentheses around the name.
-    # Per IUPAC, compound substituent names containing numeric locants
+    # Per IUPAC compound substituent names containing numeric locants
     # need enclosing marks to avoid ambiguity:
     # - count > 1: always wrap for bis/tris multiplier (e.g., "3,5-bis(2-methylpropyl)")
     # - count == 1: wrap if name has bare digits at the start (e.g., "3-(2-methylpropyl)")
-    # but NOT for names that already have their own parenthesization (e.g., "(oxan-2-yl)oxy")
-    # and NOT for names that are just hyphenated (e.g., "3-sec-butyl" is fine)
+    #   but NOT for names that already have their own parenthesization (e.g., "(oxan-2-yl)oxy")
+    #   and NOT for names that are just hyphenated (e.g., "3-sec-butyl" is fine)
     complex = is_complex_substituent(name)
     # W3-P03-1: FG-fused-alkyl prefixes (carboxymethyl, hydroxymethyl,
-    # aminomethyl,...) are digit-less/hyphen-less COMPOUND substituents that
+    # aminomethyl, ...) are digit-less/hyphen-less COMPOUND substituents that
     # is_complex_substituent misses but needs_brackets flags (BB '3-(carboxymethyl)
     # heptanedioic acid'). Fold needs_brackets in here — the ONE canonical
     # enclosing-mark predicate the docstring mandates.
     #
-    #: this used to carry a FOURTH copy of the (b)/(d) tert-/sec- carve-out
-    # (`and not name.lower.startswith(("tert-", "sec-"))`), because needs_brackets
+    #: this used to carry a FOURTH copy of the /tert-/sec- carve-out
+    # (`and not name.lower().startswith(("tert-", "sec-"))`), because needs_brackets
     # lacked it. needs_brackets now owns the carve-out (via
     # strip_italicized_structural_prefix), so the open-code is gone. It was also
     # strictly BROADER than the rule: it suppressed the marks on 'tert-butyl' (right,
-    # (b)/(d)) but equally on 'tert-butylsulfanyl' (wrong — a compound chalcogen
-    # prefix takes marks under, exactly as '(methylsulfanyl)' does).
+    # /) but equally on 'tert-butylsulfanyl' (wrong — a compound chalcogen
+    # prefix takes marks under exactly as '(methylsulfanyl)' does).
     if needs_brackets(name):
         complex = True
     # A compound prefix without a locant ('silylamino', 'cyanoamino',
     # 'methylcarbamoyl', 'nitrosooxy'): the same arm as enclose_if_compound
-    #, the Blue Book; '4-(disilylamino)cyclohexane-1-carbonitrile
-    # (PIN)',:38198). The contracted amide prefixes stay bare ('4-benzamido...').
+    # (the Blue Book; '4-(disilylamino)cyclohexane-1-carbonitrile
+    # (PIN)'). The contracted amide prefixes stay bare ('4-benzamido...').
     if (not complex and not name.lower().endswith('amido')
             and is_substituted_substituent(name)):
         complex = True
-    # W3-P03-7 (c)/(d)): a multiplied alkyl name beginning with a numeric-
+    # W3-P03-7 (/(d)): a multiplied alkyl name beginning with a numeric-
     # multiplier syllable (decyl / dodecyl..nonadecyl) takes enclosing marks —
     # 'di(dodecyl)silane' — but the multiplier stays basic di/tri (get_multiplier_
     # prefix, computed above from is_complex_substituent, is untouched, so it is
@@ -3631,14 +3631,14 @@ def format_substituent_prefix(name: str, locants: List[int], count: int) -> str:
         complex = True
     if _has_stereo_prefix(name):
         # Name has a CIP stereo descriptor prefix (e.g., "(R)-sec-butyl"):
-        # the descriptor's parentheses count, the Blue Book),
-        # so the next mark of the order (BB 7444) -- '[' for a name no
+        # the descriptor's parentheses count (the Blue Book),
+        # so the next mark of the order (the Blue Book) -- '[' for a name no
         # deeper than the descriptor, '{' once it carries its own '[...]':
         # '{(2S)-1-[4-(5-carboxypentyl)phenyl]-...-2-ylamino}', not '[(2S)-1-[...'.
         formatted_name = apply_enclosing_marks(name, -1)
     elif ('(' in name or '[' in name) and not _is_fully_enclosed(name):
         # (W2E-P1FC Task 8, generalized by w2f p1 per
-        # /: the name CARRIES an enclosing mark
+        # /): the name CARRIES an enclosing mark
         # anywhere — leading '(benzylsulfanyl)methyl', interior
         # 'bromo(phenyl)methyl', or trailing-stem
         # '[(4-methoxyphenyl)methoxy]methyl' — but is not itself fully
@@ -3654,7 +3654,7 @@ def format_substituent_prefix(name: str, locants: List[int], count: int) -> str:
         formatted_name = apply_enclosing_marks(name, -1)
     elif (complex or derived_multiplier) and not name.startswith(('(', '[', '{')):
         # Complex name (or a simple name taking a derived bis/tris/...kis
-        # multiplier, without existing enclosing marks: wrap.
+        # multiplier) without existing enclosing marks: wrap.
         # Decision A part 2 (lysopine): a name that arrives already enclosed in
         # braces ('{[(1R)-1-carboxyethyl]amino}', the third mark of the
         # order, the Blue Book) is fully enclosed -- the elif above has
@@ -3665,7 +3665,7 @@ def format_substituent_prefix(name: str, locants: List[int], count: int) -> str:
     else:
         formatted_name = name
 
-    # (the Blue Book, nesting order "{[({})]}"): a name its
+    # (the Blue Book, nesting order "{[({[( )]})]}"): a name its
     # producer already wrapped in plain parentheses (the benzene amido branch
     # returns '((2R)-2-chloropropanamido)') reached the else branch above
     # unchanged, so '(' sat directly around the descriptor's '(' --
@@ -3683,7 +3683,7 @@ def format_substituent_prefix(name: str, locants: List[int], count: int) -> str:
     # never start with 'tert-'/'sec-', so the bis/tris path is unaffected.
     #: a DIFFERENT rule from the enclosure carve-out (this one inserts a
     # hyphen, that one withholds marks) but the same DETECTION, so it shares the
-    # one primitive rather than open-coding a fifth startswith. The leg now has
+    # one primitive rather than open-coding a fifth startswith(). The leg now has
     # its own named primitive (multiplier_needs_hyphen) because a SECOND producer
     # -- organometallics._ligand_token -- needed it and was shipping the
     # malformed 'ditert-butyl' for want of it.
@@ -3697,17 +3697,17 @@ def format_substituent_prefix(name: str, locants: List[int], count: int) -> str:
             "%r + %r" % (multiplier, formatted_name))
 
     # Assemble: locants-multiplier+name. An empty locant list (elided per
-    #, e.g. a mononuclear parent: phenylmethanol) takes no hyphen.
+    # e.g. a mononuclear parent: phenylmethanol) takes no hyphen.
     #
     # Lane L2 proper-fix a performance pass (review finding F1): every return above this
     # point is a plain ``str`` (f-string / ``apply_enclosing_marks``), which
     # drops the writer's ``assembly.prefix_derivation`` record even when
-    # ``name`` carried one on entry (c)
+    # ``name`` carried one on entry (
     # substitution). A caller that groups several occurrences of the SAME
     # substituent AFTER this function has formatted each one individually
     # (``composer._merge_duplicate_prefixes``) then re-derives the multiplier
     # from the finished text with no record left to read -- the mechanism
-    # ``carried`` exists for exactly this ("a writer step that adds marks or
+    # ``carried()`` exists for exactly this ("a writer step that adds marks or
     # a descriptor to a recorded name keeps the record",
     # ``assembly/prefix_derivation.py``). Thread the INPUT's record onto the
     # fully-formatted output so it survives past this writer.
@@ -3721,15 +3721,15 @@ def format_substituent_prefix(name: str, locants: List[int], count: int) -> str:
 # Alphabetization Sort Key
 # ============================================================================
 
-# Prefixes to IGNORE for IUPAC alphabetization: every multiplying prefix to 100, basic and 'kis',;
-#:3448 ignores them), and sec-/tert-. 'pentacosafluoro' keys at 'f', before '(hexafluoro-2-methylpropan-2-yl)'
-# ('1,1,...-pentacosafluoro-7-(1,1,1,3,3,3-hexafluoro-2-methylpropan-2-yl)dodecane (PIN)',:25799).
+# Prefixes to IGNORE for IUPAC alphabetization: every multiplying prefix to 100, basic and 'kis' (
+# ignores them), and sec-/tert-. 'pentacosafluoro' keys at 'f', before '(hexafluoro-2-methylpropan-2-yl)'
+# ('1,1,...-pentacosafluoro-7-(1,1,1,3,3,3-hexafluoro-2-methylpropan-2-yl)dodecane (PIN)').
 IGNORE_FOR_ALPHA = {multiplying_prefix(n, kind) for n in range(2, 101) for kind in ("simple", "complex")} | {"sec", "tert"}
 
 # Note: iso-, neo-, cyclo- are INCLUDED in alphabetization
 # (they are non-detachable prefixes that affect alphabetical order)
 
-# Pre-sorted prefix list for alpha_sort_key — longest first to avoid partial matches
+# Pre-sorted prefix list for alpha_sort_key() — longest first to avoid partial matches
 _SORTED_ALPHA_PREFIXES = sorted(IGNORE_FOR_ALPHA - {"sec", "tert"},
                                 key=len, reverse=True)
 
@@ -3783,18 +3783,18 @@ def _strip_leading_marks_and_locants(text: str) -> str:
 
 def _multiplier_is_structural(text: str, prefix: str, remainder: str) -> bool:
     """True when the leading 'multiplier' ``prefix`` of ``text`` is part of the name's own stem, so that
-    ``alpha_sort_key`` keeps it, ``the Blue Book``: "The name of a prefix for a substituent
-    is considered to begin with the first letter of its complete name";,:3448, lets only the
+    ``alpha_sort_key`` keeps it (the Blue Book: "The name of a prefix for a substituent
+    is considered to begin with the first letter of its complete name";, lets only the
     multiplier of identical SEPARATE prefixes drop out).
 
-    * 'diazenyl' (HN=N-, and 'diazo': the leading 'di' is structural (the two
-      nitrogens of diazene/diazo), never a multiplier; the book multiplies them with bis ('bis(diazenyl)',
+    * 'diazenyl' (HN=N-) and 'diazo': the leading 'di' is structural (the two
+      nitrogens of diazene/diazo), never a multiplier; the book multiplies them with bis() ('bis(diazenyl)',
       not 'didiazenyl'). Exact-remainder match so 'diazido' (a genuine 2x azido) still strips to 'azido'.
     * 'diphosphanyl', 'disilanyl', 'trisulfanyl': a multiplier in front of a hydride group whose
-      multiplication the book spells 'bis(phosphanyl)',:7188; ``CATENATION_AMBIGUOUS_PREFIXES``)
-      is the chain of the hydride, not a multiplier: '3-disilanyl-2-silylhexasilane' (:21681) cites
+      multiplication the book spells 'bis(phosphanyl)' (``CATENATION_AMBIGUOUS_PREFIXES``)
+      is the chain of the hydride, not a multiplier: '3-disilanyl-2-silylhexasilane' cites
       'disilanyl' at 'd'. 'trisulfanyl' also reads as 'tris' + 'ulfanyl'; 'bis', 'tris' and 'tetrakis'
-      multiply an enclosed unit,:7368), so the reading 'tri' + 'sulfanyl' is the one tried."""
+      multiply an enclosed unit, so the reading 'tri' + 'sulfanyl' is the one tried."""
     if remainder in ('azenyl', 'azo'):
         return True
     if remainder in _CATENATED_HYDRIDE_GROUP_STEMS:
@@ -3842,24 +3842,24 @@ def _alpha_sort_key_core(substituent_name: str) -> str:
 
     # preamble, last sentence (the Blue Book). Applied FIRST and
     # GLOBALLY, before any other stripping, for two reasons:
-    # * a descriptor sits AHEAD of the locant it qualifies ('(1E,3E,5E)-hepta-
-    # 1,3,5-trien-1-yl'), so the locant strip below cannot see the locant
-    # until the descriptor is gone;
-    # * `prefix_citation_sort_key` builds its tier-1 key from EVERY alpha
-    # character this function returns, so an INTERNAL descriptor
-    # ('2-[(2Z)-pent-2-en-1-yl]cyclopentyl') contributes a stray 'z' unless it
-    # is removed wherever it occurs, not merely at the front.
+    #  * a descriptor sits AHEAD of the locant it qualifies ('(1E,3E,5E)-hepta-
+    #    1,3,5-trien-1-yl'), so the locant strip below cannot see the locant
+    #    until the descriptor is gone;
+    #  * `prefix_citation_sort_key` builds its tier-1 key from EVERY alpha
+    #    character this function returns, so an INTERNAL descriptor
+    #    ('2-[(2Z)-pent-2-en-1-yl]cyclopentyl') contributes a stray 'z' unless it
+    #    is removed wherever it occurs, not merely at the front.
     # Conjunctive names are the rule's own carve-out; this engine does not emit
-    # them is not a PIN construction here), so the exception cannot fire.
+    # them (is not a PIN construction here), so the exception cannot fire.
     text = strip_alphanumerical_noise(text)
 
     # Leading positional descriptors are ALWAYS ignored for alphabetization
-    #, under `### **** ALPHANUMERICAL ORDER` at BB 3436:
+    # (under `### ALPHANUMERICAL ORDER` at the Blue Book:
     # "*The name of a prefix for a substituent is considered to begin with the
-    # first letter of its complete name*", BB 3477, example
+    # first letter of its complete name*", the Blue Book, example
     # `7-(1,2-difluorobutyl)-5-ethyltridecane (PIN)`; a locant is not a letter.
-    # NOT, whose heading is `## **** Lowest set of locants`
-    # (BB 3189) and which carries no alphabetization content at all -- the one
+    # NOT whose heading is `## Lowest set of locants`
+    # (the Blue Book) and which carries no alphabetization content at all -- the one
     # site in src/ where a citation sweep misfired on the word "locant". Line
     # 2018 below, in this same function, always cited for the same
     # subject.): a parent locant ('3-'), a compound locant set ('2,4-'), and
@@ -3871,12 +3871,12 @@ def _alpha_sort_key_core(substituent_name: str) -> str:
     text = _LOCANT_PREFIX_RE.sub('', text)
     text = _INDICATED_H_PREFIX_RE.sub('', text)
 
-    # (a phase assembly/parenthesisation fix,): a COMPOUND substituent cited as a
+    # (a phase assembly/parenthesisation fix): a COMPOUND substituent cited as a
     # fully-enclosed unit is alphabetized on the first letter of its COMPLETE
     # name — its INTERNAL multiplying prefix (di/tri…) is part of the name and
     # is NOT ignored ('(2,4-dimethylpentyl)' sorts at 'd', before 'ethyl';
     # '2-(2,4-dihydroxyphenyl)' sorts at 'd', before 'hydroxy'). Contrast
-    #: a bare 'di'/'tri' multiplying SEPARATE simple prefixes on the
+    # a bare 'di'/'tri' multiplying SEPARATE simple prefixes on the
     # parent IS ignored ('2,2-dimethyl' sorts at 'm'). The enclosing marks
     # disambiguate the two rules, so only fully-enclosed input takes the
     # complete-name path.
@@ -3907,7 +3907,7 @@ def _alpha_sort_key_core(substituent_name: str) -> str:
     # e.g., "N,N-dimethylamino" -> "dimethylamino" -> "amino" (after multi-prefix strip)
     text = _N_LOCANT_PREFIX_RE.sub('', text)
 
-    # Handle hyphenated detachable prefixes: sec- and tert- — the
+    # Handle hyphenated detachable prefixes: sec- and tert- (— the
     # italicized prefix is ignored, so 'tert-butyl' sorts at 'b'). A DIFFERENT
     # rule from the enclosure carve-out, but the same DETECTION, so it calls the
     # one primitive instead of re-deriving the literal tuple 1400 lines below the
@@ -3916,7 +3916,7 @@ def _alpha_sort_key_core(substituent_name: str) -> str:
     if _text_had_italicized:
         return _text_remainder
 
-    # Handle non-hyphenated multiplicative prefixes (di-, tri-,...): for a
+    # Handle non-hyphenated multiplicative prefixes (di-, tri-, ...): for a
     # SIMPLE prefix these are ignored. Sort by longest prefix first
     # to avoid partial matches (e.g., 'tetra' before 'tri'). The result is a
     # sort key only, never reconstructed.
@@ -3928,19 +3928,19 @@ def _alpha_sort_key_core(substituent_name: str) -> str:
                 if _multiplier_is_structural(text, prefix, remainder):
                     return text
                 # 'di-tert-butyl': a multiplier on an italicized-prefix name. Both
-                # are ignored -- (:3448) the multiplier, /
-                # (:3477/:3495) the italic 'tert' -- so it keys at
+                # are ignored -- the multiplier, /
+                # the italic 'tert' -- so it keys at
                 # 'butyl', like the bare 'tert-butyl' above ('4-butyl-4-tert-
-                # butylcyclohexan-1-ol (PIN)',:3465). The remainder '-tert-butyl'
+                # butylcyclohexan-1-ol (PIN)'). The remainder '-tert-butyl'
                 # used to be returned as the key.
                 if remainder.startswith('-'):
                     _it_rest, _it_had = strip_italicized_structural_prefix(remainder[1:])
                     if _it_had:
                         return _it_rest
                 # 'di(prop-1-en-2-yl)', 'bis(2-chloroethyl)': the multiplier
-                # multiplies the WHOLE enclosed unit, so (:3448)
+                # multiplies the WHOLE enclosed unit, so
                 # ignores it and the unit keys by its own complete name
-                #,:3477) -- 'propenyl', 'chloroethyl'. The '(' guard
+                # -- 'propenyl', 'chloroethyl'. The '(' guard
                 # below is for a multiplier carved out of the MIDDLE of a
                 # compound name; a fully enclosed remainder is not that.
                 if _is_fully_enclosed(remainder):
@@ -3949,25 +3949,25 @@ def _alpha_sort_key_core(substituent_name: str) -> str:
                 # own STEM is not a multiplicative prefix. `pentan-2-yl` is
                 # `pent` + `an-2-yl`, not `penta` + `n-2-yl`; stripping gave the
                 # key `n-2-yl`, which sorted it before `octyl` and (because
-                # `prefix_citation_sort_key` delegates here, and (g) gives
+                # `prefix_citation_sort_key` delegates here, and gives
                 # the lowest locant to the prefix cited FIRST) also inverted the
-                # locants. `### **** ALPHANUMERICAL ORDER` -> `****`
+                # locants. `### ALPHANUMERICAL ORDER` -> ``
                 # (the Blue Book) only lets a MULTIPLICATIVE prefix be
-                # ignored; `****` (:3477) says a prefix "is considered to
+                # ignored; `` says a prefix "is considered to
                 # begin with the first letter of its COMPLETE name", and the
                 # complete name here begins `p`.
                 #
                 # Two structural tells, neither a name list:
-                # (a) a multiplicative prefix multiplies a substituent NAME, so
-                # it is never followed by `-<digit>` -- that hyphen-locant
-                # belongs to the stem's own unsaturation
-                # (`penta-1,3-dien-1-yl` is pent + a + `-1,3-dien-1-yl`).
-                # `di-tert-butyl` is unaffected: its hyphen precedes a
-                # LETTER, not a digit.
-                # (b) the candidate is `<chain stem>` + the linking `a`, and the
-                # name continues with the alkane/alkene/alkyne morphology
-                # `an`/`en`/`yn` -- `pentan-`, `hexane-`, `decan-`. A genuine
-                # multiplied prefix never continues that way.
+                #  (a) a multiplicative prefix multiplies a substituent NAME, so
+                #      it is never followed by `-<digit>` -- that hyphen-locant
+                #      belongs to the stem's own unsaturation
+                #      (`penta-1,3-dien-1-yl` is pent + a + `-1,3-dien-1-yl`).
+                #      `di-tert-butyl` is unaffected: its hyphen precedes a
+                #      LETTER, not a digit.
+                #  (b) the candidate is `<chain stem>` + the linking `a`, and the
+                #      name continues with the alkane/alkene/alkyne morphology
+                #      `an`/`en`/`yn` -- `pentan-`, `hexane-`, `decan-`. A genuine
+                #      multiplied prefix never continues that way.
                 if re.match(r'-\d', remainder):
                     return text
                 if _chain_stem_continues(prefix, remainder):
@@ -3982,14 +3982,14 @@ def _alpha_sort_key_core(substituent_name: str) -> str:
                 if remainder.startswith(('dec', 'cos', 'cont', 'acont', 'nam', 'noyl', 'hect', 'triacont', 'tetracont',
                                          'hexacont', 'heptacont', 'octacont', 'nonacont')):
                     return text
-                # vs, decided STRUCTURALLY rather than by
+                # vs decided STRUCTURALLY rather than by
                 # whether the caller happened to wrap the string.
                 #
                 # ignores a multiplicative prefix that multiplies
                 # SEPARATE simple prefixes on the parent ('2,2-dimethyl' -> 'm').
                 # counts one INTERNAL to a single compound substituent,
                 # which "is considered to begin with the first letter of its
-                # complete name" (:3477) -- the BB's own
+                # complete name" -- the BB's own
                 # `7-(1,2-difluorobutyl)-5-ethyltridecane (PIN)` alphabetizes the
                 # compound prefix at 'd', ahead of 'ethyl'.
                 #
@@ -3999,21 +3999,21 @@ def _alpha_sort_key_core(substituent_name: str) -> str:
                 # keyed at 'm' instead of 'd' and was cited last instead of
                 # first. It had been masked: the prefix also carried a `(4E)`
                 # whose '(' sorted ahead of every letter and accidentally
-                # restored the right order, so removing the descriptor per:3446
+                # restored the right order, so removing the descriptor per
                 # exposed it. Invariant 9, an unmasked generator.
                 #
                 # Strip ONLY when the remainder is a BARE SIMPLE PREFIX. Two
                 # independent tells are needed; neither alone separates the
                 # cases actually observed:
-                # * `is_substituted_substituent` -- the predicate that already
+                #  * `is_substituted_substituent` -- the predicate that already
                 # answers "is this prefix substituted?" for 's bis/di
-                # choice. Catches 'hydroxypentyl' (from '4,5-dihydroxypentyl'),
-                # whose own locants the leading-locant strip already consumed.
-                # * residual LOCANTS or enclosing marks -- what is left when a
-                # multiplier is carved out of the middle of a compound name.
-                # Catches 'methyl-2-(propan-2-ylidene)deca-4,8-dien-1-yl',
-                # which the predicate reads as unsubstituted because it is a
-                # fragment rather than a well-formed name.
+                #    choice. Catches 'hydroxypentyl' (from '4,5-dihydroxypentyl'),
+                #    whose own locants the leading-locant strip already consumed.
+                #  * residual LOCANTS or enclosing marks -- what is left when a
+                #    multiplier is carved out of the middle of a compound name.
+                #    Catches 'methyl-2-(propan-2-ylidene)deca-4,8-dien-1-yl',
+                #    which the predicate reads as unsubstituted because it is a
+                #    fragment rather than a well-formed name.
                 # A leading-locant test cannot serve as a third: '2,2-dimethyl'
                 # and '4,5-dihydroxypentyl' both carry one and go opposite ways.
                 if is_substituted_substituent(remainder) \
@@ -4026,23 +4026,23 @@ def _alpha_sort_key_core(substituent_name: str) -> str:
 
 
 # The groups of a hydride whose multiplication takes 'bis' (CATENATION_AMBIGUOUS_PREFIXES, the
-# parents of /: 'di' + one of these is a chain of the hydride ('disilanyl'), not two groups.
+# parents of /): 'di' + one of these is a chain of the hydride ('disilanyl'), not two groups.
 _CATENATED_HYDRIDE_GROUP_STEMS = frozenset(CATENATION_AMBIGUOUS_PREFIXES - {
     p for p in CATENATION_AMBIGUOUS_PREFIXES if p.startswith(('di', 'tri'))
 }) | frozenset({'silanyl', 'germanyl', 'stannanyl', 'plumbanyl', 'boranyl', 'bismuthanyl'})
 
 
 # Enclosing marks are TYPOGRAPHY, not alphanumerical content.
-# orders "nonitalic Roman letters" and then numerals (:3442); a bracket is
+# orders "nonitalic Roman letters" and then numerals; a bracket is
 # neither, so it may not enter a sort key.
 _ENCLOSING_MARKS_RE = re.compile(r'[()\[\]{}]')
 
 
 # Letters that are not tier-1 letters: the italic structural prefixes
-# 'sec'/'tert' /,:3477/:3495, '1-(butan-2-yl)-3-tert-
+# 'sec'/'tert' (/, '1-(butan-2-yl)-3-tert-
 # butylbenzene (PIN)') and an ISOLATED single letter -- a letter locant or
 # italic element ('N', '4a', '1H', 's-indacene'), which the preamble
-# (:3442) excludes: letters are considered first "unless used as locants or
+# excludes: letters are considered first "unless used as locants or
 # part of a compound or composite locant". No word of a substituent name is a
 # single letter, so an isolated letter is always one of these.
 _NON_TIER1_LETTERS_RE = re.compile(
@@ -4050,8 +4050,8 @@ _NON_TIER1_LETTERS_RE = re.compile(
 
 
 def _key_letters(text: str) -> str:
-    """The Roman LETTERS of a sort-key text, in order (P-14.5 tier 1). Greek letters are left out (P-14.5,
-    BlueBookV2.md:3446): the 'α' of a steroid locant '3α' sorted after every Roman letter."""
+    """The Roman LETTERS of a sort-key text, in order (tier 1). Greek letters are left out (
+    the Blue Book): the 'α' of a steroid locant '3α' sorted after every Roman letter."""
     return ''.join(ch for ch in _NON_TIER1_LETTERS_RE.sub('', text) if 'a' <= ch.lower() <= 'z')
 
 
@@ -4060,11 +4060,11 @@ def prefix_roman_and_italic(text: str) -> tuple:
     multiplier is part of the text): the two tiers of ``AlphaKey`` for a text that is
     not reduced to its key.
 
-     (``the Blue Book``, ``## **** CRITERIA RELATED TO ALPHANUMERICAL
+    (the Blue Book, ``## CRITERIA RELATED TO ALPHANUMERICAL
     ORDER OF NAMES``): "all Roman letters are considered before any italic letters, unless
     the latter are used as locants or are a part of a compound or composite locant";
-     (:3442,:3446) leaves out Greek letters and isotopic and stereochemical
-    descriptors; (:3495) considers 'sec' and 'tert' after the Roman letters,
+    leaves out Greek letters and isotopic and stereochemical
+    descriptors; considers 'sec' and 'tert' after the Roman letters,
     their absence first. The Roman letters are read as ``_key_letters`` reads them for
     every other key (letter locants, '4a', fusion letters, 's-indacene' are not
     Roman letters of the name)."""
@@ -4075,40 +4075,40 @@ def prefix_roman_and_italic(text: str) -> tuple:
 class AlphaKey(str):
     """The text of a sort key, ORDERED letters first.
 
-    ``### **** ALPHANUMERICAL ORDER`` (``the Blue Book``):
-    "*Nonitalic Roman letters are considered first... When all the Roman
-    letters are identical, the set of locants... are compared*"; ``****``
-    (``:3477``): "*The name of a prefix for a substituent is considered to begin
+    ``### ALPHANUMERICAL ORDER`` (the Blue Book):
+    "*Nonitalic Roman letters are considered first ... When all the Roman
+    letters are identical, the set of locants ... are compared*"````
+    : "*The name of a prefix for a substituent is considered to begin
     with the first letter of its complete name*". A plain string comparison of
     the key text lets a hyphen or a digit decide against a letter, because both
     sort below every lowercase letter in ASCII: ``'prop-1-en-2-yl'`` <
     ``'propan-2-ylidene'`` (``'-'`` < ``'a'``), although the letters say
     ``propanylidene`` < ``propenyl``; ``'hydroxy-4-methylpentyl'`` <
     ``'hydroxymethyl'``, although ``hydroxymethyl`` is an initial segment of
-    ``hydroxymethylpentyl`` and comes first (``:21663``,
+    ``hydroxymethylpentyl`` and comes first (
     ``4-methyl-3-methylidenehexanoic acid (PIN)``). The Blue Book's own
-    ``5-(butan-2-yl)-5-butylhentriacontane (PIN)`` (``:3461``) is the
+    ``5-(butan-2-yl)-5-butylhentriacontane (PIN)`` is the
     letter-by-letter reading.
 
     The value IS the key text (so ``alpha_sort_key('dimethyl') == 'methyl'``
     and every inspection of the text is unchanged); only the ORDER differs from
     ``str``, tier by tier:
 
-    1. the Roman letters (``_key_letters``) -- (:3442), (:3477);
+    1. the Roman letters (``_key_letters``) --;
     2. the italic structural prefixes of the ORIGINAL name, absence first --
-       ``****`` (:3495) "When... Roman letters do not permit a
-       decision..., italicized letters are considered": '4-butyl-4-tert-
-       butylcyclohexan-1-ol (PIN)' (:3465). The key text of 'butyl' and
-       'tert-butyl' is 'butyl' for both, so without this tier ``sorted``
+       ```` "When ... Roman letters do not permit a
+       decision ..., italicized letters are considered": '4-butyl-4-tert-
+       butylcyclohexan-1-ol (PIN)'. The key text of 'butyl' and
+       'tert-butyl' is 'butyl' for both, so without this tier ``sorted()``
        kept the input order and one molecule got both spellings;
     3. the key text, which carries the locants when the letters tie
-       ,:3517), and then the prefix's OWN locants in order of appearance
+       , and then the prefix's OWN locants in order of appearance
        (``_own_locants``, the tier ``prefix_citation_sort_key`` reads too; the key text has
        dropped a leading one);
     4. the lambda convention (``_lambda_key``) and then the original name, as
-       ``**** NONALPHANUMERICAL ORDER`` (``:3537``) orders its
+       ``NONALPHANUMERICAL ORDER`` orders its
        characters ("Letters or numbers are always preferred to any other character"; its
-       example ``3-[amino(methyl)silyl]-3-[(aminomethyl)silyl]cyclopentan-1-ol (PIN)``,:3545:
+       example ``3-[amino(methyl)silyl]-3-[(aminomethyl)silyl]cyclopentan-1-ol (PIN)``,:
        'amino(methyl)silyl' before '(aminomethyl)silyl') -- where the Blue Book says nothing
        it only keeps the order total.
 
@@ -4136,8 +4136,8 @@ class AlphaKey(str):
         return self._locs
 
     def _core_order(self):
-        """Every tier of:meth:`_order` that has, without the last (the original name as
-         orders its characters, enclosing marks included): the key of the order of citation
+        """Every tier of :meth:`_order` that has, without the last (the original name as
+        orders its characters, enclosing marks included): the key of the order of citation
         (:func:`alpha_sort_key_with_locants`) goes on with the configuration BEFORE that tier, so a
         name cited with enclosing marks (``[(1R)-1-chloroethyl]``) ties with the same name cited
         without (``(1S)-1-chloroethyl``) on everything the book orders by."""
@@ -4198,7 +4198,7 @@ _ITALIC_PREFIX_RE = re.compile(r"(?<![a-z])(sec|tert)-")
 
 def _italic_prefixes(name: str) -> tuple:
     """The italic structural prefixes ('sec', 'tert') of a substituent name, in
-    order of appearance,:3495)."""
+    order of appearance."""
     return tuple(_ITALIC_PREFIX_RE.findall(name.lower())) if name else ()
 
 
@@ -4206,7 +4206,7 @@ import contextlib as _contextlib
 import contextvars as _contextvars
 
 #: While set, a prefix that begins with 'amino' is ordered as the 'azaniumyl' it will be cited as (see
-#::func:`amino_cited_as_azaniumyl`): the name of the neutral molecule is numbered and ordered for the ion.
+#: :func:`amino_cited_as_azaniumyl`): the name of the neutral molecule is numbered and ordered for the ion.
 _AMINO_AS_AZANIUMYL = _contextvars.ContextVar("orthonym_amino_as_azaniumyl", default=False)
 _LEADING_AMINO_RE = re.compile(r"^([\d,'\-\s(\[{]*)amino")
 
@@ -4216,8 +4216,8 @@ def amino_cited_as_azaniumyl():
     """Within the block ``alpha_sort_key`` orders a prefix that begins with 'amino' as 'azaniumyl'.
 
     The zwitterion of an amino acid is named from the neutral molecule's name with its 'amino' group re-cited as
-    'azaniumyl', the Blue Book). The two prefixes stand at different places of the alphabet ('anilino'
-    and 'arsono' lie between them,:3446), so a name built with 'amino' in the order would be misordered
+    'azaniumyl' (the Blue Book). The two prefixes stand at different places of the alphabet ('anilino'
+    and 'arsono' lie between them), so a name built with 'amino' in the order would be misordered
     after the change, and the lowest-locant tie of would be decided for the wrong prefix. The neutral
     name is built inside this block: the order and the numbering are those of the ion's name, and only the word is
     changed afterwards."""
@@ -4229,9 +4229,9 @@ def amino_cited_as_azaniumyl():
 
 
 def alpha_sort_key(substituent_name: str) -> str:
-    """ alphanumerical sort key for a substituent prefix.
+    """alphanumerical sort key for a substituent prefix.
 
-    Thin wrapper over:func:`_alpha_sort_key_core` that removes enclosing marks
+    Thin wrapper over :func:`_alpha_sort_key_core` that removes enclosing marks
     from the finished key.
 
     ⚠ **This strip is load-bearing, not cosmetic.** The core returns the key
@@ -4239,7 +4239,7 @@ def alpha_sort_key(substituent_name: str) -> str:
     comparisons outright because ``(`` is ASCII 40 and ``[`` is 91 -- both below
     every lowercase letter. ``alpha_sort_key('4-[(1R)-1-chloroethyl]phenoxy')``
     used to yield ``'[1-chloroethyl]phenoxy'``, which sorts ahead of
-    ``'chloroethyl'`` and, through (g), took locant 1 -- the wrong
+    ``'chloroethyl'`` and, through took locant 1 -- the wrong
     numbering for gold row W2F-P8-01. The defect was masked while
     stereodescriptors were still in the key, since their ``(`` sorted earlier
     still. ``tests/unit/rules/test_anilino_preferred_prefix.py`` had already
@@ -4248,7 +4248,7 @@ def alpha_sort_key(substituent_name: str) -> str:
     The key is only ever COMPARED, never reconstructed into a name, so dropping
     marks cannot affect any emitted string.
 
-    The result is an:class:`AlphaKey`: its text is the key, its ORDER is
+    The result is an :class:`AlphaKey`: its text is the key, its ORDER is
     's (letters first, then the text), so ``'propan-2-ylidene'`` sorts
     before ``'prop-1-en-2-yl'`` and ``'hydroxymethyl'`` before
     ``'1-hydroxy-4-methylpentyl'``.
@@ -4275,47 +4275,47 @@ def alpha_sort_key_with_locants(name: str, locants_key: tuple = (), primary=None
     (``locants_key``, from the site), then its other configurational symbols and its name as given: the
     order of citation of names that differ only in what leaves out, as a TOTAL order.
 
-    ``### **** ALPHANUMERICAL ORDER`` (``the Blue Book``) leaves stereochemical, isotopic and
+    ``### ALPHANUMERICAL ORDER`` (the Blue Book) leaves stereochemical, isotopic and
     Greek-letter descriptors out of the order, so ``(1R)-1-chloroethyl`` and ``(1S)-1-chloroethyl`` tie in
-    ``alpha_sort_key``, and a ``sorted`` of the two kept the order the molecule's atoms were written in:
+    ``alpha_sort_key``, and a ``sorted()`` of the two kept the order the molecule's atoms were written in:
     one molecule, two names (``2,3-dihydroxypropyl (2R)-2,3-dihydroxypropyl phosphate`` or the reverse; the
     same for the N-substituents of an amide, the two acids of an anhydride, the esters of a diester, the
-    groups of a silane). The tiers after, in this order:
+    groups of a silane). The tiers after in this order:
 
     1. 'R' before 'S' (:func:`rs_descriptor_rank_key`), whatever locant the names are cited with.
-       ``### **** Sequence Rule **4a**`` (``the Blue Book``), its example (``:45465``):
+       ``### Sequence Rule **4a**`` (the Blue Book), its example:
        ``(2R,3s,4S,6R)-2,6-dichloro-5-[(1R)-1-chloroethyl]-3-[(1S)-1-chloroethyl]heptan-4-ol (PIN)``: 'R' is
-       cited first, at the HIGHER locant 5. ``****`` (``:22603``, under ``### **** CRITERIA
+       cited first, at the HIGHER locant 5. ```` (under ``### CRITERIA
        RELATED ONLY TO CONFIGURATION``): "When names based on alphanumerical order and isotopic descriptors
        are the same, further choice depends on the alphabetic order of the stereochemical descriptors 'R'
-       and 'S'" (``1-[(1R)-1-bromoethyl]-1-[(1S)-1-bromoethyl]cyclopentane (PIN)``, ``:22609``), and
-       ``4-{3,4-bis[(1R)-...]phenoxy}-1,2-bis[(1S)-...]benzene (PIN)`` (``:22597``) cites R first at the
+       and 'S'" (``1-[(1R)-1-bromoethyl]-1-[(1S)-1-bromoethyl]cyclopentane (PIN)``), and
+       ``4-{3,4-bis[(1R)-...]phenoxy}-1,2-bis[(1S)-...]benzene (PIN)`` cites R first at the
        higher locant 4. The locant a prefix is attached at is no tier of the book's order of citation:
-       ``****`` (``:3517``, under ``### **** ALPHANUMERICAL ORDER``) orders prefixes of
+       ```` (under ``### ALPHANUMERICAL ORDER``) orders prefixes of
        identical letters by the lowest locants INSIDE the prefix names ('2' before '3' in
        ``1-(pentan-2-yl)-4-(pentan-3-yl)benzene``; "the fact that 'N' is lower than '4' is irrelevant",
-       ``:3527``), which ``alpha_sort_key`` reads (own locants). (``:21791``, under ``### ****
+       ), which ``alpha_sort_key`` reads (own locants). (under ``###
        CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS``) is a criterion of the NUMBERING (the
-       lower locant set "in their order of citation"), not of the order of citation: ``:22601`` is a
+       lower locant set "in their order of citation"), not of the order of citation: is a
        rejected name that applies it to a numbering. A name with no R/S sorts before one that has it (the empty
        rank tuple sorts first), and so, this tier being ahead of the locants, whatever the locants: ``4-(butan-2-yl)``
        before ``2-[(2R)-butan-2-yl]``: ASSUMED, the book has no example of that pair;
     2. the locants (``locants_key``) a site passes: the callers' convention for names the book does not
-       order (an N-entry before a C-entry of the same name): ASSUMED; ```` (``:3193``) is about the lowest
+       order (an N-entry before a C-entry of the same name): ASSUMED; is about the lowest
        locant set, not the order of citation;
-    3. all the configurational symbols (:func:`cip_descriptor_rank_key`): clause (j) of ``### ****
-       NUMBERING`` (``:3346``) puts ``Z``, ``R``, ``M``, ``r`` before ``E``, ``S``, ``P``, ``s``. ``Z`` before
+    3. all the configurational symbols (:func:`cip_descriptor_rank_key`): clause (j) of ``###
+       NUMBERING`` () puts ``Z``, ``R``, ``M``, ``r`` before ``E``, ``S``, ``P``, ``s``. ``Z`` before
        ``E`` is ASSUMED to carry over from the numbering rule: (j) ranks ``Z`` over ``E`` for the lower locant,
-       and Sequence Rule 3 (``### ****``, ``:44859``) has ``seqcis`` = ``Z`` precede ``seqtrans`` =
-       ``E`` ("irrespective of the alphabetical order", ``:45363``), but the book states no citation order for a
+       and Sequence Rule 3 (``### ``) has ``seqcis`` = ``Z`` precede ``seqtrans`` =
+       ``E`` ("irrespective of the alphabetical order"), but the book states no citation order for a
        ``Z`` and an ``E`` prefix, and names 'R' and 'S' only: so the E/Z order of a site that passes
        its locants is the locants' order, and this tier decides only what they leave. A name with no
        descriptor is cited before one with a descriptor (the empty rank tuple sorts first): ASSUMED. The book
-       does not rule on that pair; puts the absence of locants first (``:3442``), and
+       does not rule on that pair; puts the absence of locants first, and
        :func:`prefix_citation_sort_key` has this order. The counter-analogy points the other way: Sequence
-       Rule 4 (a) (``### ****``, ``:44863``) ranks "chiral stereogenic units" before "nonstereogenic
+       Rule 4 (a) (``### ``) ranks "chiral stereogenic units" before "nonstereogenic
        units", but that orders ligands by CIP priority, not names for citation, and it is not applied here;
-    4. the name as given in order (``:3537``), which keeps the order total where the book says nothing.
+    4. the name as given in order, which keeps the order total where the book says nothing.
 
     ``primary`` is the key of the first tier when a site has its own (default: ``alpha_sort_key(name)``).
 
@@ -4341,9 +4341,9 @@ def alpha_sort_key_total(name: str) -> tuple:
     N-substituents of one nitrogen). The tiers and their sources are those of that function.
 
     The key of the groups of a ring prefix too (``ring_prefix_numbering.citation_key``): the ring is numbered by it, so
-    the locants follow the citation (R first, ``:22597``). NOT for a prefix RENDERED with its attachment locant in
-    front (``2-[(2S)-butan-2-yl]``)::func:`alpha_sort_key` would read that locant as one of the prefix's own
-    (``****``, ``:3517``: "the fact that 'N' is lower than '4' is irrelevant", ``:3527``); use
+    the locants follow the citation (R first). NOT for a prefix RENDERED with its attachment locant in
+    front (``2-[(2S)-butan-2-yl]``): :func:`alpha_sort_key` would read that locant as one of the prefix's own
+    (````,: "the fact that 'N' is lower than '4' is irrelevant"); use
     :func:`rendered_prefix_citation_key`. A site that has the locants apart from the names passes them to
     :func:`alpha_sort_key_with_locants`.
 
@@ -4364,15 +4364,15 @@ def rendered_prefix_citation_key(prefix: str, marker=None, locants=None) -> tupl
 
     For RENDERED text only: on a bare name the leading locant is the name's own, and it is read as an
     attachment locant and dropped (``'3-methylpentan-2-yl'`` would sort before ``'2-methylpentan-3-yl'``, against
-    ``****``'s locant set '2,3' before '3,2', ``:3533``); a bare name takes:func:`alpha_sort_key_total`.
+    ````'s locant set '2,3' before '3,2'); a bare name takes :func:`alpha_sort_key_total`.
 
     :func:`alpha_sort_key` reads every locant of the text as the prefix's own, so a locant it is attached at
-    decided the order of two prefixes of identical letters: ``****`` (``the Blue Book``, under
-    ``### **** ALPHANUMERICAL ORDER``) compares only the locants INSIDE the prefix names ("the fact that
-    'N' is lower than '4' is irrelevant", ``:3527``; ``6-(1-chloroethyl)-5-(2-chloroethyl)-1H-indole (PIN)``,
-    ``:3529``, cites the prefix at the higher locant first), and the configuration then decides
+    decided the order of two prefixes of identical letters: ```` (the Blue Book, under
+    ``### ALPHANUMERICAL ORDER``) compares only the locants INSIDE the prefix names ("the fact that
+    'N' is lower than '4' is irrelevant"; ``6-(1-chloroethyl)-5-(2-chloroethyl)-1H-indole (PIN)``,
+    , cites the prefix at the higher locant first), and the configuration then decides
     (:func:`alpha_sort_key_with_locants`: ``4-{3,4-bis[(1R)-...]phenoxy}-1,2-bis[(1S)-...]benzene (PIN)``,
-    ``:22597``, R first at the higher locant). The attachment locants stay a tier of the key, after every tier the
+    , R first at the higher locant). The attachment locants stay a tier of the key, after every tier the
     book has, so two prefixes that tie on all of them keep the order of their locants.
 
     ``locants`` are the attachment locants when the site has them apart from the text (``p.locants``), ahead of those
@@ -4398,9 +4398,9 @@ def alpha_sort_key_rs(name: str) -> tuple:
     """:func:`alpha_sort_key` of a BARE name, then its R/S configuration: for a site that cites the groups
     it holds by and otherwise in the order it met them, which two names that differ only in R and S
     left to the order the atoms were written in. 'R' before 'S' whatever locant the names are cited with:
-    ``****`` (``the Blue Book``, under ``### **** CRITERIA RELATED ONLY TO CONFIGURATION``),
-    ``****`` (``:45465``). Every other tie (the book gives no order of citation for a Z and an E prefix)
-    keeps the order the site met them in, as before;:func:`alpha_sort_key_total` is the total order.
+    ```` (the Blue Book, under ``### CRITERIA RELATED ONLY TO CONFIGURATION``),
+    ````. Every other tie (the book gives no order of citation for a Z and an E prefix)
+    keeps the order the site met them in, as before; :func:`alpha_sort_key_total` is the total order.
 
     Examples:
         >>> sorted(['(2S)-butan-2-yl', '(2R)-butan-2-yl'], key=alpha_sort_key_rs)
@@ -4414,38 +4414,38 @@ def alpha_sort_key_rs(name: str) -> tuple:
 
 
 # ---------------------------------------------------------------------------
-# (j) / -- the CIP tie-break.
+# / -- the CIP tie-break.
 #
-# `****`'s numbering cascade ends with clause (j) (the Blue Book),
+# ``'s numbering cascade ends with clause (j) (the Blue Book),
 # verbatim:
 #
-# (j) When there is a choice for lower locants related to the presence of
-# stereogenic centers or stereoisomers, the lower locant is assigned to CIP
-# stereodescriptors *Z*, *R*, *M*, and *r* (pseudoasymmetry) that are
-# preferred to *E*, *S*, *P*, and *s*, respectively, which are preferred to
-# the non-CIP stereodescriptors *cis*, *trans*, or *r* (reference), *c*, and
-# *t*
+#     (j) When there is a choice for lower locants related to the presence of
+#     stereogenic centers or stereoisomers, the lower locant is assigned to CIP
+#     stereodescriptors *Z*, *R*, *M*, and *r* (pseudoasymmetry) that are
+#     preferred to *E*, *S*, *P*, and *s*, respectively, which are preferred to
+#     the non-CIP stereodescriptors *cis*, *trans*, or *r* (reference), *c*, and
+#     *t*
 #
-# and `****` (:22606) states the citation-order half: "When names based
+# and `` states the citation-order half: "When names based
 # on alphanumerical order and isotopic descriptors are the same, further choice
 # depends on the alphabetic order of the stereochemical descriptors 'R' and 'S'."
 #
-#:22589 specifies the tier ORDER outright -- "since the alphabetic characters
+# specifies the tier ORDER outright -- "since the alphabetic characters
 # and locants (ignoring the configuration symbols) are identical the
 # configurational symbols are compared and 'R' precedes 'S'" -- i.e. letters,
 # then locants, THEN configuration. That is why this is tier 3 and the
 # full-string engineering fallback moves to tier 4.
 #
 # ⚠ THREE of the four pairs happen to be alphabetical, but `Z` before `E` is
-# NOT::45363 says "'Z' is senior to 'E', **irrespective of the alphabetical
+# NOT: says "'Z' is senior to 'E', **irrespective of the alphabetical
 # order**". A string comparison silently gets that one backwards, which is why
-# this is an explicit rank table and not `sorted`.
+# this is an explicit rank table and not `sorted()`.
 #
 # Worked examples this reproduces, both printed as (PIN):
-#:22609 1-[(1R)-1-bromoethyl]-1-[(1S)-1-bromoethyl]cyclopentane
-#:22597 4-{3,4-bis[(1R)-1-chloroethyl]phenoxy}-1,2-bis[(1S)-1-chloroethyl]benzene
+# 1-[(1R)-1-bromoethyl]-1-[(1S)-1-bromoethyl]cyclopentane
+# 4-{3,4-bis[(1R)-1-chloroethyl]phenoxy}-1,2-bis[(1S)-1-chloroethyl]benzene
 #
-# (i) puts isotopic modifications AHEAD of (j) for low locants. Their
+# puts isotopic modifications AHEAD of (j) for low locants. Their
 # locants already reach tier 2, so no separate tier is added here; a case that
 # needs one would be an isotope-vs-isotope choice, which this engine has never
 # emitted.
@@ -4473,7 +4473,7 @@ _CIP_TOKEN_RE = re.compile(r"seqcis|seqtrans|cis|trans|[rsezmp]", re.IGNORECASE)
 
 
 def cip_descriptor_rank_key(prefix: str) -> tuple:
-    """(j) rank of a prefix's configurational symbols, in order.
+    """rank of a prefix's configurational symbols, in order.
 
     Lower sorts first, i.e. is cited first and takes the lower locant. Returns
     an empty tuple when the prefix carries no configuration, so a prefix WITH a
@@ -4490,7 +4490,7 @@ def cip_descriptor_rank_key(prefix: str) -> tuple:
         >>> cip_descriptor_rank_key('(2E)-pent-2-en-1-yl')
         (1,)
         >>> cip_descriptor_rank_key('methyl')
-        
+        ()
     """
     return tuple(_CIP_DESCRIPTOR_RANK[code.lower()] for code in cip_descriptor_codes(prefix))
 
@@ -4498,7 +4498,7 @@ def cip_descriptor_rank_key(prefix: str) -> tuple:
 def cip_descriptor_codes(prefix: str) -> tuple:
     """The configurational symbols of a prefix as written, in order of appearance.
 
-    The symbols:func:`cip_descriptor_rank_key` ranks, before they are ranked: the
+    The symbols :func:`cip_descriptor_rank_key` ranks, before they are ranked: the
     letters of each ``(2R,3S)`` or ``(1Z)`` block and a bare ``cis-``/``trans-``,
     so that a numbering key can pair each one with the locant the name cites it at.
 
@@ -4508,7 +4508,7 @@ def cip_descriptor_codes(prefix: str) -> tuple:
         >>> cip_descriptor_codes('[(1Z)-prop-1-en-1-yl]')
         ('Z',)
         >>> cip_descriptor_codes('methyl')
-        
+        ()
     """
     codes = []
     for block in _CIP_BLOCK_RE.findall(prefix or ''):
@@ -4520,10 +4520,10 @@ def cip_descriptor_codes(prefix: str) -> tuple:
 
 def rs_descriptor_rank_key(prefix: str) -> tuple:
     """The 'R' before 'S' rank of a prefix's chiral (upper-case) R/S symbols, in order: the part of
-    the configuration that ``****`` (``the Blue Book``, under ``### **** CRITERIA RELATED
+    the configuration that ```` (the Blue Book, under ``### CRITERIA RELATED
     ONLY TO CONFIGURATION``) orders the citation by -- "further choice depends on the alphabetic order of the
-    stereochemical descriptors 'R' and 'S'" -- and ``****`` (``:45465``) shows at the higher locant.
-    Every other symbol (Z/E, r/s, M/P, cis/trans) is left to:func:`cip_descriptor_rank_key`, for which the
+    stereochemical descriptors 'R' and 'S'" -- and ```` shows at the higher locant.
+    Every other symbol (Z/E, r/s, M/P, cis/trans) is left to :func:`cip_descriptor_rank_key`, for which the
     book gives no order of citation.
 
     Examples:
@@ -4532,13 +4532,13 @@ def rs_descriptor_rank_key(prefix: str) -> tuple:
         >>> rs_descriptor_rank_key('(2R,3S)-3-chlorobutan-2-yl') < rs_descriptor_rank_key('(2R,3R)-3-chlorobutan-2-yl')
         False
         >>> rs_descriptor_rank_key('(1Z)-prop-1-en-1-yl')
-        
+        ()
     """
     return tuple(0 if code == 'R' else 1 for code in cip_descriptor_codes(prefix) if code in ('R', 'S'))
 
 
 def cip_locant_rank_key(items) -> tuple:
-    """(j) NUMBERING key of ONE candidate numbering: descriptors WITH locants.
+    """NUMBERING key of ONE candidate numbering: descriptors WITH locants.
 
     ``items`` is an iterable of ``(locant, code)`` pairs, one per stereodescriptor
     the name would cite under that numbering (atom ``_CIPCode`` values R/S/r/s/M/P,
@@ -4547,14 +4547,14 @@ def cip_locant_rank_key(items) -> tuple:
     natural-product locants such as ``3a`` or ``4'``). Lower key = preferred
     numbering.
 
-    Why a second key next to:func:`cip_descriptor_rank_key`: that one ranks the
+    Why a second key next to :func:`cip_descriptor_rank_key`: that one ranks the
     CODES of one prefix in order of appearance -- right for citation order
     , where the locants are already equal. As a NUMBERING key it throws
     the locants away, so a lone descriptor ties across every numbering and the
     input atom order decides (``(1r)-``, ``(3r)-`` and ``(5r)-1,3,5-trimethyl-
     cyclohexane`` for one molecule, one per SMILES spelling).
 
-    ``### **** NUMBERING`` clause (j) (``the Blue Book``): "*the lower
+    ``### NUMBERING`` clause (j) (the Blue Book): "*the lower
     locant is assigned to CIP stereodescriptors Z, R, M, and r (pseudoasymmetry)
     that are preferred to E, S, P, and s, respectively*". Two tiers:
 
@@ -4562,16 +4562,16 @@ def cip_locant_rank_key(items) -> tuple:
        difference, so a descriptor at a lower locant wins and, at an equal locant,
        the preferred member of its pair wins. The Blue Book's own reading of "first
        point of difference": ``(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol (PIN)``
-       (``:3403``) "*the choice is between 'E' and 'Z' for position '2', not
+       "*the choice is between 'E' and 'Z' for position '2', not
        between 'R' and 'S' for position '4'*". With equal locant sets this orders
-       exactly as the rank tuple of:func:`cip_descriptor_rank_key` did.
+       exactly as the rank tuple of :func:`cip_descriptor_rank_key` did.
     2. only when tier 1 ties exactly: chiral (upper-case) before pseudoasymmetric
        (lower-case) at the first point of difference -- Sequence Rule 4a,
-       ``****`` (``:45459``) "*Chiral stereogenic units precede
+       ```` "*Chiral stereogenic units precede
        pseudoasymmetric stereogenic units*"; this reproduces hexachlorocyclohexane
-       isomer 2, ``(1R,2R,3r,4S,5S,6s)`` (``:48131``), not ``(1r,2R,3R,4s,5S,6S)``.
+       isomer 2``(1R,2R,3r,4S,5S,6s)``, not ``(1r,2R,3R,4s,5S,6S)``.
 
-    Returns ```` when no item carries a known descriptor, so stereo-free
+    Returns ``()`` when no item carries a known descriptor, so stereo-free
     numberings tie exactly as before.
 
     Examples:
@@ -4580,8 +4580,8 @@ def cip_locant_rank_key(items) -> tuple:
         >>> cip_locant_rank_key([(2, 'Z'), (4, 'S'), (8, 'R'), (9, 'E')]) < \
 cip_locant_rank_key([(2, 'E'), (4, 'R'), (8, 'S'), (9, 'Z')])
         True
-        >>> cip_locant_rank_key()
-        
+        >>> cip_locant_rank_key([])
+        ()
     """
     rows = sorted(
         (loc, _CIP_DESCRIPTOR_RANK[code.lower()], 0 if code[:1].isupper() else 1)
@@ -4595,30 +4595,30 @@ cip_locant_rank_key([(2, 'E'), (4, 'R'), (8, 'S'), (9, 'Z')])
 
 
 def numbering_cip_key(parent_items, prefixes=()) -> tuple:
-    """ (j) NUMBERING key of ONE candidate numbering: the stereodescriptors of the parent and those
+    """NUMBERING key of ONE candidate numbering: the stereodescriptors of the parent and those
     cited inside its prefixes, compared TOGETHER at their locants, at the first point of difference.
 
-    ``### **** NUMBERING`` (``the Blue Book``) criterion (g) (``:3307``) orders the prefixes by
-    , which leaves the stereodescriptors out (``:3446``), so two prefixes that differ only in R and S
-    TIE under (g); (h) (``:3320``) and (i) (``:3336``, "isotopic modifications have seniority for low locants
-    over stereodescriptors described in (j)", ``:3346``) come before (j), and (j) (``:3346``) then gives "the
-    lower locant... to CIP stereodescriptors Z, R, M, and r... preferred to E, S, P, and s". Its own row,
-    ``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)`` (``:3399``), is two prefixes; the next,
-    ``(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol (PIN)`` (``:3403``), "(the choice is between 'E' and 'Z' for
-    position '2', not between 'R' and 'S' for position '4')" (``:3405``), compares the descriptors of the
+    ``### NUMBERING`` (the Blue Book) criterion (g) orders the prefixes by
+    which leaves the stereodescriptors out, so two prefixes that differ only in R and S
+    TIE under (g); (h) and (i) ("isotopic modifications have seniority for low locants
+    over stereodescriptors described in (j)") come before (j), and (j) then gives "the
+    lower locant ... to CIP stereodescriptors Z, R, M, and r ... preferred to E, S, P, and s". Its own row,
+    ``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)``, is two prefixes; the next,
+    ``(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol (PIN)``, "(the choice is between 'E' and 'Z' for
+    position '2', not between 'R' and 'S' for position '4')", compares the descriptors of the
     parent in order of locant. A prefix's descriptors stand at the locant it is attached at; a prefix with
     several ('(2R,3S)-3-chlorobutan-2-yl') cites them in the order of its own name, after the parent's own
     at that locant.
 
-    ``parent_items`` are ``(locant, code)`` pairs of the parent (what:func:`cip_locant_rank_key` takes);
+    ``parent_items`` are ``(locant, code)`` pairs of the parent (what :func:`cip_locant_rank_key` takes);
     ``prefixes`` are ``(attachment locant, prefix name)`` pairs, the name as it is cited with its descriptors.
     Empty when nothing cites a descriptor, so achiral numberings tie.
 
     Examples:
-        >>> numbering_cip_key(, [(1, '(1R)-1-chloroethyl'), (3, '(1S)-1-chloroethyl')]) < \
-numbering_cip_key(, [(1, '(1S)-1-chloroethyl'), (3, '(1R)-1-chloroethyl')])
+        >>> numbering_cip_key([], [(1, '(1R)-1-chloroethyl'), (3, '(1S)-1-chloroethyl')]) < \
+numbering_cip_key([], [(1, '(1S)-1-chloroethyl'), (3, '(1R)-1-chloroethyl')])
         True
-        >>> numbering_cip_key([(2, 'Z'), (4, 'S')], ) < numbering_cip_key([(2, 'E'), (4, 'R')], )
+        >>> numbering_cip_key([(2, 'Z'), (4, 'S')], []) < numbering_cip_key([(2, 'E'), (4, 'R')], [])
         True
         >>> numbering_cip_key([(2, 'R'), (6, 'S')], [(3, '(1S)-1-chloroethyl')]) < \
 numbering_cip_key([(2, 'S'), (6, 'R')], [(3, '(1R)-1-chloroethyl')])
@@ -4652,16 +4652,16 @@ def _lambda_key(text: str) -> tuple:
     """The lambda-convention tier of a prefix key: a prefix that names an atom in a nonstandard
     valence state ('λ5-phosphanyl') is cited before the same prefix without one.
 
-     (h) (``the Blue Book``): "When a choice is needed between the same skeletal atom in different
+    (the Blue Book): "When a choice is needed between the same skeletal atom in different
     valence states, the one in a nonstandard valence state is assigned the lower locant. If a further
     choice is needed between the same skeletal atom in two or more nonstandard valence states, the one in
-    the higher valence state is assigned the lower locant", with its example (:3334) "1-(λ5-phosphanyl)-3-
+    the higher valence state is assigned the lower locant", with its example "1-(λ5-phosphanyl)-3-
     phosphanylpropan-2-ol (PIN) (λ5-phosphanyl is cited before phosphanyl and is given the lower
-    locant)". The book states the citation order in that example only: (:3442-3446) leaves Greek
+    locant)". The book states the citation order in that example only: leaves Greek
     letters out of the alphanumerical order, so the two prefixes tie on every tier before this one, and
     the tier before puts the group with the nonstandard bonding number first (the higher bonding
     number first between two such groups, as (h) numbers them). The tier sits after the tiers and
-    before, which would otherwise put the plain name first ("Letters or numbers are always
+    before which would otherwise put the plain name first ("Letters or numbers are always
     preferred to any other character")."""
     ns = [int(n) for n in _LAMBDA_BONDING_RE.findall(text)]
     return (0, tuple(sorted((-n for n in ns)))) if ns else _NO_LAMBDA
@@ -4693,26 +4693,26 @@ class _P146Text(str):
 def _own_locants(prefix: str, parent_locants: bool = False) -> tuple:
     """The locants a prefix carries, in ORDER OF APPEARANCE, as sort keys: the tier.
 
-    ``****`` (``the Blue Book``): "*When two or more prefixes consist of identical Roman
+    ```` (the Blue Book): "*When two or more prefixes consist of identical Roman
     letters, priority for order of citation is given to the group that contains the lowest locant(s) at
-    the first point of difference*" (``4-(2-methylbutyl)-N-(3-methylbutyl)aniline (PIN)``,:3523); the
-     preamble (:3442) puts the absence of locants first. The one implementation of that tier: the
+    the first point of difference*" (``4-(2-methylbutyl)-N-(3-methylbutyl)aniline (PIN)``); the
+    preamble puts the absence of locants first. The one implementation of that tier: the
     prefix key and ``AlphaKey`` both read it here, so neither can compare a later tier (the lambda
-    convention, ahead of a locant. ``parent_locants`` is as in ``prefix_citation_sort_key``.
+    convention) ahead of a locant. ``parent_locants`` is as in ``prefix_citation_sort_key``.
 
-    A descriptor's numbers are not locants of the prefix. ``### **** ALPHANUMERICAL ORDER``
-    (:3446): "In these subsections the principles of alphanumerical order do not include Greek letters
+    A descriptor's numbers are not locants of the prefix. ``### ALPHANUMERICAL ORDER``
+    : "In these subsections the principles of alphanumerical order do not include Greek letters
     (except in conjunctive names) or isotopic or stereochemical descriptors". So the '2' of '(2R)' in
     '(2R)-2,3-dihydroxypropyl' and the '13' of '[1-13C]' are read past (``strip_alphanumerical_noise``,
-    and the parenthesized nuclide of, '(2H3)methoxy',:43718); configuration is the later
-    ``cip_descriptor_rank_key`` tier (j))."""
+    and the parenthesized nuclide of '(2H3)methoxy'); configuration is the later
+    ``cip_descriptor_rank_key`` tier."""
     from .name_comparison import _LOCANT_TOKEN_FINDER, locant_sort_key
     body = _NUCLIDE_DESCRIPTOR_RE.sub('', strip_alphanumerical_noise(prefix))
     body = _PARENT_LOCANT_SET_RE.sub('', body) if parent_locants else body
     return tuple(locant_sort_key(t) for t in _LOCANT_TOKEN_FINDER.findall(body))
 
 
-#: An isotopically substituted unit's nuclide descriptor,:43718): in parentheses, juxtaposed to
+#: An isotopically substituted unit's nuclide descriptor: in parentheses, juxtaposed to
 #: the name it modifies, element symbols capitalized ('(2H3)methoxy', '(1-2H1)ethyl', '(13C,2H3)methyl').
 _NUCLIDE = r"(?:\d+(?:,\d+)*-)?\d+[A-Z][a-z]?\d*"
 _NUCLIDE_DESCRIPTOR_RE = re.compile(r"\(" + _NUCLIDE + r"(?:," + _NUCLIDE + r")*\)(?=[a-z])")
@@ -4720,46 +4720,46 @@ _NUCLIDE_DESCRIPTOR_RE = re.compile(r"\(" + _NUCLIDE + r"(?:," + _NUCLIDE + r")*
 
 def prefix_citation_sort_key(prefix: str, *,
                              parent_locants: bool = False) -> tuple:
-    """ alphanumerical order for citation, as a TOTAL order.
+    """alphanumerical order for citation, as a TOTAL order.
 
     Three tiers, consulted in turn:
 
-    1. the Roman LETTERS only. ``### **** ALPHANUMERICAL ORDER``'s preamble
-       (``the Blue Book``) puts "*Nonitalic Roman letters... first*", and
-       ``****`` (``:3448``) makes multiplicative prefixes not alter the
+    1. the Roman LETTERS only. ``### ALPHANUMERICAL ORDER``'s preamble
+       (the Blue Book) puts "*Nonitalic Roman letters ... first*", and
+       ```` makes multiplicative prefixes not alter the
        order already established. Digits and hyphens are dropped, so
        identical-letter prefixes (``pentan-2-yl`` vs ``pentan-3-yl``) tie here on
        purpose and tier 2 decides.
-    2. the prefix's OWN locants, in ORDER OF APPEARANCE. ``****``
-       (``:3517``): "*When two or more prefixes consist of identical Roman
+    2. the prefix's OWN locants, in ORDER OF APPEARANCE. ````
+       : "*When two or more prefixes consist of identical Roman
        letters, priority for order of citation is given to the group that
        contains the lowest locant(s) at the first point of difference*", whose
        first example is this very pair — ``4-(2-methylbutyl)-N-(3-methylbutyl)-
        aniline (PIN)``, "*for ordering the substituents '2' is lower than '3'*"
-       (``:3521``). Order of appearance rather than a sorted set, because
-       ``:3533`` prefers ``1-(2-methylpentan-3-yl)-1-(3-methylpentan-2-yl)cyclo-
+       . Order of appearance rather than a sorted set, because
+       prefers ``1-(2-methylpentan-3-yl)-1-(3-methylpentan-2-yl)cyclo-
        pentane (PIN)`` on the ground that "*the locant set '2,3' is lower than
        '3,2'*". Compared via ``locant_sort_key``, so locant 2 precedes locant 10.
     3. the CONFIGURATIONAL symbols, in order of appearance, ranked by
-       ``****`` clause (j) (``:3346``) / ``****`` (``:22606``).
-       ``:22589`` puts this tier exactly here: "*since the alphabetic characters
+       ```` clause (j) / ````.
+       puts this tier exactly here: "*since the alphabetic characters
        and locants (ignoring the configuration symbols) are identical the
        configurational symbols are compared and 'R' precedes 'S'*". Before this
        tier existed the descriptor was doing this job from INSIDE tier 1, which
-        (``:3446``) forbids -- and:44601 says outright that capitalized
+       forbids -- and says outright that capitalized
        CIP descriptors "are written in italics to indicate that they are not
        involved in the primary stage of alphanumerical order".
-    4. the full string, compared as ``**** NONALPHANUMERICAL ORDER``
-       (``the Blue Book``) orders characters: "Letters or numbers are always
+    4. the full string, compared as ``NONALPHANUMERICAL ORDER``
+       (the Blue Book) orders characters: "Letters or numbers are always
        preferred to any other character. When necessary the order of priority for
        other characters is as follows, listed in decreasing priority order: braces >
        square brackets > parentheses (round brackets) > periods > commas > semi-colons
-       > colons > hyphens", whose example (:3545) is ``3-[amino(methyl)silyl]-3-
+       > colons > hyphens", whose example is ``3-[amino(methyl)silyl]-3-
        [(aminomethyl)silyl]cyclopentan-1-ol (PIN)`` {not ``3-[(aminomethyl)silyl]-
        3-[amino(methyl)silyl]...``; "at the fourth character of the name, the letter
        'a' is preferred to an open parenthesis"}. Tiers 1-2 are not injective
        (``cyclohexylmethyl`` vs a differently-spelled prefix with the same letters
-       and no locants), and a tie in a ``sorted`` whose input order came from a
+       and no locants), and a tie in a ``sorted()`` whose input order came from a
        ``Counter`` over RDKit neighbours resolves to HOW THE SMILES WAS WRITTEN. That
        is how one molecule got two names: ``CCC(C)CSSSCCC(C)C`` and its own
        re-spelling gave ``1-(2-methylbutyl)-3-(3-methylbutyl)trisulfane`` and
@@ -4781,7 +4781,7 @@ def prefix_citation_sort_key(prefix: str, *,
 
     Passing the wrong convention was the whole defect: one strip served both, so
     the bare names lost the locant needs and keyed to ``('methylbutyl',
-    )`` apiece.
+    ())`` apiece.
     """
     alpha_letters = _key_letters(alpha_sort_key(prefix))
     locs = _own_locants(prefix, parent_locants)
@@ -4841,21 +4841,21 @@ def apply_vowel_elision(parent_stem: str, suffix: str) -> str:
 
 def _join_multiplied_suffix(suffix_multiplier: str, suffix: str) -> str:
     """Join a numerical multiplier to a characteristic-group suffix with the
-    IUPAC / (a) vowel elision applied.
+    IUPAC / vowel elision applied.
 
     The final letter 'a' of a multiplying prefix ('tetra', 'penta', 'hexa', …)
     is elided before the suffix '-ol' (tetra+ol → tetrol, hexa+ol → hexol;
-    Blue Book: ``benzenehexol``, ``cyclohexane-1,2,3,4-tetrol``) and
+    Blue Book ``benzenehexol````cyclohexane-1,2,3,4-tetrol``) and
     before the suffix '-amine' (tetra+amine → tetramine; **Blue Book
     states this verbatim**: "The terminal letter 'a' of a numerical prefix is
     elided before the suffix amine, i.e., 'tetramine', not 'tetraamine'",
     e.g. ``[1,1'-biphenyl]-3,3',4,4'-tetramine``, ``silanetetramine``).
 
     Also elided before the ketone suffix '-one' (tetra+one → tetrone, penta+one →
-    pentone): **Blue Book (1) states this verbatim** — "the final letter
+    pentone): **Blue Book states this verbatim** — "the final letter
     'a' of a numerical multiplying prefix is elided before the suffix '-one', for
-    example, 'tetrone'", with PINs ``pentacosane-7,9,17,19-tetrone`` (BB 28363) and
-    ``pyrene-1,3,6,8(2H,7H)-tetrone`` (BB 28932). (Both '-tetraone' and '-tetrone'
+    example, 'tetrone'", with PINs ``pentacosane-7,9,17,19-tetrone`` (the Blue Book) and
+    ``pyrene-1,3,6,8(2H,7H)-tetrone`` (the Blue Book). (Both '-tetraone' and '-tetrone'
     happen to round-trip through OPSIN, so RT alone could not decide the PIN — the
     Blue Book does.)
 
@@ -4904,25 +4904,25 @@ def format_suffix_with_locants(
         'butan-2-one'
         >>> format_suffix_with_locants("prop", "an", "ol", [1, 2], "di")
         'propane-1,2-diol'
-        >>> format_suffix_with_locants("pent", "an", "oic acid", )
+        >>> format_suffix_with_locants("pent", "an", "oic acid", [])
         'pentanoic acid'
-        >>> format_suffix_with_locants("prop", "an", "al", )
+        >>> format_suffix_with_locants("prop", "an", "al", [])
         'propanal'
     """
     # Build the base: stem + unsaturation (e.g., 'propan', 'buten')
     base = parent_stem + unsaturation
 
-    # (b) (`:7104`): the 'thioic acid'/'dithioic acid' suffixes and their
+    # (`:7104`): the 'thioic acid'/'dithioic acid' suffixes and their
     # Se/Te analogues are multiplied with the DERIVED multiplier ('bis'/'tris'/…)
     # AND enclosed in parentheses, and the italic chalcogen locant is OMITTED
     # inside the enclosure — `hexanebis(thioic acid)` (`:30231`),
     # `ethanebis(dithioic acid)` (`:30317`), NOT `hexanebisthioic O-acid`.
     # Gated on the same closed exception family that `get_suffix_multiplier_prefix`
     # already routed to 'bis' (`suffix_takes_derived_multiplier`), so it fires for
-    # exactly those suffixes and nothing else (a) 'dioic acid' still
+    # exactly those suffixes and nothing else ('dioic acid' still
     # takes 'di', unenclosed). The italic locant is dropped with the shared
     # infix regex so the drawn tautomer collapses to the "normally omitted"
-    # acid spelling `:30215`; OPSIN round-trips both to one structure).
+    # acid spelling (`:30215`; OPSIN round-trips both to one structure).
     if suffix_multiplier and suffix_takes_derived_multiplier(suffix):
         inner = ' '.join(_CHALCOGEN_LOCANT_INFIX_RE.sub('', suffix).split())
         if suffix_locants:
@@ -4930,14 +4930,14 @@ def format_suffix_with_locants(
             return f"{base}e-{locant_str}-{suffix_multiplier}({inner})"
         return f"{base}e{suffix_multiplier}({inner})"
 
-    # /: even at count 1 (no multiplier) 'dithioic acid' and
+    # / even at count 1 (no multiplier) 'dithioic acid' and
     # 'dithioate' are ENCLOSED so the 'di' of 'dithio-' is not misread as a
     # multiplicative 'di' on the suffix -- BB '...prop-2-ene(dithioic acid) (PIN)'
-    # (:30275), 'sodium propane(dithioate) (PIN)' (:31569). Plain 'thioic acid' at
-    # count 1 stays BARE ('hexanethioic O-acid',:30224), so the count=1 wrap is
+    #, 'sodium propane(dithioate) (PIN)'. Plain 'thioic acid' at
+    # count 1 stays BARE ('hexanethioic O-acid'), so the count=1 wrap is
     # scoped to EXACTLY these two 'di'-chalcogen tokens, never the wider
     # bis-exception family. The italic chalcogen locant is dropped with the shared
-    # infix regex (the "normally omitted" acid spelling,:30215).
+    # infix regex (the "normally omitted" acid spelling).
     if not suffix_multiplier:
         _di_norm = ' '.join(_CHALCOGEN_LOCANT_INFIX_RE.sub('', suffix).split())
         if _di_norm in ("dithioic acid", "dithioate"):
@@ -4968,16 +4968,16 @@ def format_suffix_with_locants(
             return f"{base}e-{locant_str}-{full_suffix}"
         else:
             # Without multiplier: base + '-locants-' + suffix
-            # IUPAC (a) vowel elision: drop terminal 'e' of the parent stem
+            # IUPAC vowel elision: drop terminal 'e' of the parent stem
             # only when the suffix begins with a, i, o, u, or y. Before consonant-
             # leading suffixes (-thione, -selone, -tellone, etc.) preserve the 'e'.
             #
             # Examples:
-            # propan + 1 + ol -> 'propan-1-ol' (elide e — 'o' is vowel)
-            # butan + 2 + one -> 'butan-2-one' (elide e — 'o' is vowel)
-            # propan + 2 + thione -> 'propane-2-thione' (keep e — 't' is consonant)
-            # propan + 2 + selone -> 'propane-2-selone' (keep e — 's' is consonant)
-            # ethan + 1 + thione -> 'ethane-1-thione' example PIN)
+            #   propan + 1 + ol     -> 'propan-1-ol'     (elide e — 'o' is vowel)
+            #   butan  + 2 + one    -> 'butan-2-one'     (elide e — 'o' is vowel)
+            #   propan + 2 + thione -> 'propane-2-thione' (keep e — 't' is consonant)
+            #   propan + 2 + selone -> 'propane-2-selone' (keep e — 's' is consonant)
+            # ethan + 1 + thione -> 'ethane-1-thione' (example PIN)
             if suffix and suffix[0] in _ELISION_VOWELS:
                 return f"{base}-{locant_str}-{suffix}"
             else:
@@ -4990,10 +4990,10 @@ def format_suffix_with_locants(
             # 'butanedioic acid', 'pentanedioic acid'
             full_suffix = _join_multiplied_suffix(suffix_multiplier, suffix)
             return apply_vowel_elision(base + "e", full_suffix)
-        # DD2 (Phase D,: a suffix led by an italic chalcogen-pair
+        # DD2 (Phase D): a suffix led by an italic chalcogen-pair
         # descriptor ('SO-thioperoxol' / 'OS-thioperoxol') needs a separating
         # hyphen even with no numeric locant — 'methane-SO-thioperoxol', not
-        # 'methaneSO-thioperoxol'. Matched explicitly (not a bare isupper test)
+        # 'methaneSO-thioperoxol'. Matched explicitly (not a bare isupper() test)
         # so a future uppercase-led suffix cannot silently inherit this path.
         if suffix.startswith(("SO-", "OS-")):
             return f"{base}e-{suffix}"

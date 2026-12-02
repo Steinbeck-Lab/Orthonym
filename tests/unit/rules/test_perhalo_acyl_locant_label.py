@@ -1,5 +1,5 @@
 """A completely and uniformly halogenated alkanoyl unit omits all its locants: 'heptafluorobutanoic acid (PIN)'
-, the Blue Book). An ester, salt, anion, acyl halide or acyl prefix that cites them keeps its
+(the Blue Book). An ester, salt, anion, acyl halide or acyl prefix that cites them keeps its
 name below the PIN label (validation/spelling/checks_perhalo_acyl_locant.py); an amide keeps its locants (N-H)."""
 import pytest
 
@@ -27,7 +27,7 @@ def test_a_locanted_perhalo_alkanoyl_unit_is_flagged(name):
     "methyl heptafluorobutanoate",
     "heptafluorobutanoic acid",
     "2,2,3,3,3-pentafluoropropanamide",          # the amide N-H is substitutable
-    "2,2,3,3,3-pentafluoropropan-1-ol",          # the CH2 is not substituted ('(PIN)':3021)
+    "2,2,3,3,3-pentafluoropropan-1-ol",          # the CH2 is not substituted ('(PIN)')
     "2,2-dichloro-3,3,3-trifluoropropanoate",    # not in the same way
     "methyl 2,2,3,3-tetrafluoropropanoate",      # partial
     "2,2,3,3,4,4,4-heptafluorobutane-1-sulfonate",
@@ -53,7 +53,7 @@ def test_an_acyl_prefix_with_locants_is_kept_below_the_pin_label():
 ])
 def test_the_ester_and_acyl_halide_writers_omit_the_locants(smiles, name):
     """The ester and acyl halide writers omit the locants of a completely halogenated chain
-    (assembly/perhalo_acyl.unlocanted_perhalo_prefix; 'heptafluorobutanoic acid (PIN)',:3017)."""
+    (assembly/perhalo_acyl.unlocanted_perhalo_prefix; 'heptafluorobutanoic acid (PIN)')."""
     from orthonym.cli import _tiered_namer
     row = _tiered_namer("pin", "pin").name_tiered(smiles)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row

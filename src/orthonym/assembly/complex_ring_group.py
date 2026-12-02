@@ -4,21 +4,21 @@ The complex-ring namers (``rules.spiro``) read the whole molecule as one ring sy
 substituent next to the spiro system adds a ring to the count of rings, a ring-ring bond to the
 ring graph, and none of them recognises the system any more (``phenyl`` on 9,9'-spirobi[fluorene]
 was named as a fluorene with two substituents and then declined). and treat the
-spiro system as ONE ring system, and a ring substituent of it as a substituent: " The
+spiro system as ONE ring system, and a ring substituent of it as a substituent: "The
 senior ring or ring system has the greater number of rings" (the Blue Book), the system
-ranked by " Polycyclic systems... (a) spiro ring system" (:19536).
+ranked by "Polycyclic systems ... (a) spiro ring system".
 
 ``senior_spiro_core`` finds the spiro system that is strictly senior to every other ring system of
-the molecule, ``rules.ring_selection.ring_system_score`` of each ring-bond-connected group
+the molecule (``rules.ring_selection.ring_system_score`` of each ring-bond-connected group
 of ring atoms) and cuts it out of the molecule with its ring atoms only. The complex-ring namers
 then name that stand-alone ring system as they always did, and the result is carried back to the
 atoms of the molecule: the substituents, the ring ones included, are named and cited on that
 numbering by the caller (``composer._enrich_complex_ring_with_subs``).
 
 Where the numbering of the system has symmetry, the numbering that cites the lowest locants to
-the substituents all together is taken "Lowest set of locants", the Blue Book;
- (f),:3301), and a tie between numberings that place different substituents differently is
-left to the criteria below it (g) alphanumerical order of the names), which this module
+the substituents all together is taken ("Lowest set of locants", the Blue Book;
+), and a tie between numberings that place different substituents differently is
+left to the criteria below it (alphanumerical order of the names), which this module
 does not decide: it declines, so the molecule keeps the route it had.
 """
 from __future__ import annotations
@@ -121,8 +121,8 @@ def _group_signature(mol, group: FrozenSet[int]) -> str:
 
 def assembly_units(mol, groups: List[FrozenSet[int]]) -> List[FrozenSet[int]]:
     """The ring groups, with the identical groups that are bonded to each other directly merged into one
-    unit: a ring assembly, '[1,1'-biphenyl]', '2,2'-binaphthalene') stands in the seniority of ring
-    systems as one system whose rings and skeletal atoms are the sums of its components
+    unit: a ring assembly ('[1,1'-biphenyl]', '2,2'-binaphthalene') stands in the seniority of ring
+    systems as one system whose rings and skeletal atoms are the sums of its components (
     "Seniority criteria for ring assemblies are based on the appropriate criteria for rings and ring
     systems given in ", the Blue Book)."""
     owner = {a: i for i, g in enumerate(groups) for a in g}
@@ -209,7 +209,7 @@ def _attachments(mol, group: FrozenSet[int]) -> Dict[int, List[Tuple[int, Set[in
 
 
 def _first_cited_signature(mol, sigs: Dict[str, Tuple[int, Set[int]]]) -> Optional[str]:
-    """The signature of the substituent cited first in the name (alphanumerical order,,
+    """The signature of the substituent cited first in the name (alphanumerical order),
     named as the sort keys of the numbering tie-breaks are (``name_substituent_for_ordering``: the
     same name at every tier, and no trace left in the naming memos); None when one cannot be named."""
     from .naming_utils import alpha_sort_key
@@ -226,8 +226,8 @@ def _first_cited_signature(mol, sigs: Dict[str, Tuple[int, Set[int]]]) -> Option
 def lowest_locant_numbering(mol, core: SpiroCore, atom_to_locant: Dict[int, object]
                             ) -> Optional[Dict[int, object]]:
     """``atom_to_locant`` (keys: atoms of the molecule) renumbered by the symmetry of the ring
-    system: the lowest locants of the substituents all together (f)), then the lowest locant
-    for the substituent cited first (g)); None when numberings that no criterion here
+    system: the lowest locants of the substituents all together, then the lowest locant
+    for the substituent cited first; None when numberings that no criterion here
     separates place different substituents differently."""
     from .composer import _primed_locant_sort_key
     full_attach = _attachments(mol, core.atoms)

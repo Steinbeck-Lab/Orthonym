@@ -1,11 +1,11 @@
 """Tests for: Ring-containing acyl fragment naming in acylamino prefixes.
 
-Bug: _check_for_acylamino calls _count_carbon_chain which traverses ring C-C bonds,
+Bug: _check_for_acylamino() calls _count_carbon_chain() which traverses ring C-C bonds,
 linearizing ring carbons. N-benzoylglycine (6 ring C + 1 carbonyl C = 7) becomes
 "heptanoylamino" instead of a benzoyl-based name.
 
-Fix: Detect rings in acyl fragment and use name_substituent_fragment for ring-containing
-acyl groups, preserving _count_carbon_chain for linear chains.
+Fix: Detect rings in acyl fragment and use name_substituent_fragment() for ring-containing
+acyl groups, preserving _count_carbon_chain() for linear chains.
 """
 
 from orthonym import name_compound

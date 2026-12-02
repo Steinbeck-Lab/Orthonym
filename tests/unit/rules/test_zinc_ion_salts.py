@@ -10,13 +10,13 @@ both. Every name is read back by a fresh OPSIN call to the full standard InChIKe
 and by the unchanged validity gate of the engine; a near-miss name is rejected by it.
 
 Labels. INTRODUCTION (the Blue Book): "neither preferred IUPAC names or preselected
-names (see for organometallic compounds involving the transition elements (including the
+names for organometallic compounds involving the transition elements (including the
 Group 3 elements) and Groups 1 and 2 elements, except for 'ocene' compounds, are noted";
-the heading of puts Groups 3 through 12 together; (:40173) calls
+the heading of puts Groups 3 through 12 together; calls
 "sodium ethenide" "also acceptable; it is a compositional name analogous to sodium chloride".
 A salt of a carbanion with a Group 3-12 metal cation is therefore a compositional name of an
 organometallic compound and is systematic_verified, not pin_verified (user answer 3 of
-2026-10-13). The ocene names "Ocenes": "(PIN)") and the eta-hapto additive names of the
+2026-10-13). The ocene names ("Ocenes": "(PIN)") and the eta-hapto additive names of the
 organometallic assembler keep their labels; carbon-free salts and the salts of acids, alcohols and
 thiols keep theirs (the named exceptions of section 3 of the plan).
 """
@@ -124,7 +124,7 @@ CARBANION_SALTS_OF_ZINC = [
 
 
 def test_each_ion_of_a_salt_is_named_with_the_hang_budgets_of_one_compound(monkeypatch):
-    """The ions of one salt are compounds of their own, "Neutral salts of acids are named
+    """The ions of one salt are compounds of their own ("Neutral salts of acids are named
     by citing the name of the cation(s) followed by the name of the anion"), as the components of an
     adduct are: ``salts._name_organic_ion_best_effort`` names an ion with the budgets of one
     compound, whatever is left of the budgets of the whole assembly, and puts the enclosing ones back.
@@ -157,8 +157,8 @@ def test_each_ion_of_a_salt_is_named_with_the_hang_budgets_of_one_compound(monke
 
 @pytest.mark.parametrize("smiles, name", CARBANION_SALTS_OF_ZINC)
 def test_carbanion_salts_of_zinc_are_not_pin_labelled(smiles, name):
-    """ notes no PIN for organometallic compounds of the transition elements (the heading of
-     puts Group 12 with them); calls the salt name 'a compositional name'. The wider
+    """notes no PIN for organometallic compounds of the transition elements (the heading of
+    puts Group 12 with them); calls the salt name 'a compositional name'. The wider
     tiers keep the name, the default tier declines it. The name is unchanged."""
     row = tier_row(smiles, "best-effort")
     assert row["name"] == name
@@ -171,11 +171,11 @@ def test_carbanion_salts_of_zinc_are_not_pin_labelled(smiles, name):
 
 def test_carbon_free_and_acid_salts_keep_their_label():
     """The named exception of section 3: the salts of acids, alcohols and thiols (the pattern of and
-    , ASSUMED for zinc: the book prints no zinc example). Changed asserted labels (2026-11-02, user decision
+    ASSUMED for zinc: the book prints no zinc example). Changed asserted labels (2026-11-02, user decision
     "decide what the Blue Book says", replacing the carbon-free convention of 2026-09-30; were pin_verified at both
-    tiers): a carbon-free salt has a preselected name at most, never a PIN PREFERRED IUPAC NAMES,
+    tiers): a carbon-free salt has a preselected name at most, never a PIN (PREFERRED IUPAC NAMES,
     the Blue Book: the label 'PIN' goes to compounds "that also contain at least one carbon atom in their
-    structure";:2058), so the PIN tier declines it and the best-effort tier gives the name below the PIN."""
+    structure"), so the PIN tier declines it and the best-effort tier gives the name below the PIN."""
     for smiles, name in [
         ("CC(=O)[O-].CC(=O)[O-].[Zn+2]", "zinc diacetate"),
         ("CC[O-].CC[O-].[Zn+2]", "zinc diethoxide"),
@@ -248,7 +248,7 @@ OCENE_AND_CYMANTRENE = [
      ("ruthenocene", "pin_verified", True), ("ruthenocene", "pin_verified", True)),
     ("Cc1c(C)c(C)[c-](C)c1C.Cc1c(C)c(C)[c-](C)c1C.[Fe+2]",
      ("decamethylferrocene", "pin_verified", True), ("decamethylferrocene", "pin_verified", True)),
-    # cymantrene: the eta-hapto name has no PIN,:39735) and no read-back (dan2097/opsin#350), so the PIN
+    # cymantrene: the eta-hapto name has no PIN and no read-back (dan2097/opsin#350), so the PIN
     # tier declines it (user decision 2026-11-01); best-effort keeps the adduct name that reads back
     ("[Mn+].c1cc[cH-]c1.[C-]#[O+].[C-]#[O+].[C-]#[O+]",
      ("manganese compound (not supported)", "abstain", False),
@@ -259,9 +259,9 @@ OCENE_AND_CYMANTRENE = [
 
 @pytest.mark.parametrize("smiles, default, best_effort", OCENE_AND_CYMANTRENE)
 def test_ionic_ocenes_and_cymantrene_keep_their_start_label_and_tier(smiles, default, best_effort):
-    """ (:39735) "except for 'ocene' compounds" and "Ocenes" (:40129; the examples
-    carry "(PIN)",:40133): the ocene names keep PIN status. The eta-hapto name of cymantrene ships at
-    no tier; user decision 2026-11-01). Each holds a Group 3-12 metal, no metal-carbon
+    """() "except for 'ocene' compounds" and "Ocenes" (the examples
+    carry "(PIN)"): the ocene names keep PIN status. The eta-hapto name of cymantrene ships at
+    no tier (user decision 2026-11-01). Each holds a Group 3-12 metal, no metal-carbon
     bond and a carbanion carbon with no positive neighbour, so only clauses (e) and (f) of the
     predicate keep it out of the rule."""
     for tier, expected in (("pin", default), ("best-effort", best_effort)):
@@ -269,7 +269,7 @@ def test_ionic_ocenes_and_cymantrene_keep_their_start_label_and_tier(smiles, def
         assert (row["name"], row["tier"], row["is_pin"]) == expected, (smiles, tier)
 
 
-BB_OCENE_ROWS = [   # Ocenes, the Blue Book,:40135,:40139: the structure and its (PIN)
+BB_OCENE_ROWS = [   # Ocenes, the Blue Book,: the structure and its (PIN)
     ("CC(=O)[c-]1cccc1.CC(=O)[c-]1cccc1.[Fe+2]", "1,1'-(ferrocene-1,1'-diyl)di(ethan-1-one)"),
     ("OCC[c-]1cccc1.[Os+2].c1cc[cH-]c1", "2-(osmocen-1-yl)ethanol"),
     ("C[c-]1cccc1.C[c-]1cccc1.[Ru+2].[Ru+2].c1cc[c-](CC[c-]2cccc2)c1", "1,1''-(ethane-1,2-diyl)bis(1'-methylruthenocene)"),
@@ -286,7 +286,7 @@ def test_the_predicate_excludes_ocene_and_eta_hapto_names():
             assert PREDICATE(smiles, best_effort[0]) is False, best_effort[0]
     # The best-effort name of cymantrene is an adduct name (em dash): no eta descriptor, so the predicate
     # holds for it. It moves nothing: the row is systematic_verified already (``_is_metal_adduct_without_pin``,
-    #, and the demotion reads pin_verified and pin_unverified rows only.
+    #), and the demotion reads pin_verified and pin_unverified rows only.
     cymantrene = OCENE_AND_CYMANTRENE[-1]
     assert PREDICATE(cymantrene[0], cymantrene[2][0]) is True
     assert cymantrene[2][1:] == ("systematic_verified", False)
@@ -303,8 +303,8 @@ def test_the_predicate_excludes_ocene_and_eta_hapto_names():
     ("[c-]1ccccc1.[c-]1ccccc1.[Cu+2]", "copper(II) benzenide", True),     # Group 11
     ("[c-]1ccccc1.[c-]1ccccc1.[c-]1ccccc1.[Sc+3]", "scandium tribenzenide", True),     # Group 3
     ("[c-]1ccccc1.[c-]1ccccc1.[c-]1ccccc1.[La+3]", "lanthanum tribenzenide", True),    # a lanthanide
-    # Groups 1 and 2 too:39735 names them with the transition elements; 'lithium methanide (compositional
-    # name...)':40189); changed asserted value 2026-11-30, was False
+    # Groups 1 and 2 too (names them with the transition elements; 'lithium methanide (compositional
+    # name ...)'); changed asserted value 2026-11-30, was False
     ("[Na+].C[CH2-]", "sodium ethan-1-ide", True),                        # Group 1
     ("[Ca+2].[CH3-].[CH3-]", "calcium bis(methanide)", True),             # Group 2
     ("[Sn+2].[CH3-].[CH3-]", "tin dimethanide", False),                   # Group 14:
@@ -324,7 +324,7 @@ def test_the_predicate_clauses(smiles, name, expected):
 def test_the_coordination_list_names_are_not_an_exception():
     """The former clause (d) is gone (2026-11-02, user decision "decide what the Blue Book says", replacing the
     path label of 2026-09-30; changed asserted value, was False): a name of the exact-structure list is no PIN
-    either INTRODUCTION, the Blue Book, "Preferred IUPAC names (PINs) are not identified for the
+    either (INTRODUCTION, the Blue Book, "Preferred IUPAC names (PINs) are not identified for the
     compounds in this Chapter"; the namer labels it systematic_verified), so the predicate does not read the list."""
     import orthonym.namer as nm
     original = nm._coordination_list_name
@@ -368,8 +368,8 @@ def test_other_metals_are_not_moved():            # reads the baseline fixture (
     with open(declared, newline="") as f:
         declared_keys = {(r["smiles"], r["tier_req"]) for r in csv.DictReader(f, delimiter="\t")}
     # The salts of an acid, an alcohol or a thiol take the element name of the cation and the multiplied anion, with no
-    # oxidation number: Salts (the Blue Book), 'germanium tetraacetate (PIN)' (:31581); (:28178),
-    # '(C6H5-O-)4 Pb4+ lead tetraphenoxide (PIN)' (:28196). The rows below are respelled so, with the label they had
+    # oxidation number: Salts (the Blue Book), 'germanium tetraacetate (PIN)';,
+    # '(C6H5-O-)4 Pb4+ lead tetraphenoxide (PIN)'. The rows below are respelled so, with the label they had
     # (``declared_respellings_pinc.tsv``): the rule is the book's, not a change of the metals the table admits.
     with open(baseline_path("zinc").parent / "declared_respellings_pinc.tsv", newline="") as f:
         respelled = {(r["smiles"], r["tier_req"]): (r["from_name"], r["to_name"])
@@ -406,8 +406,8 @@ def test_other_metals_are_not_moved():            # reads the baseline fixture (
             continue
         p10_name = respelled[key][1] if key in respelled else row["name"]
         if chapter_p10_name_is_no_pin(None, p10_name or ""):
-            # relabel 2026-10-31: a salt of a Chapter anion ('copper diglycinate', is no
-            # PIN:50943): the PIN tier declines it, the best-effort tier ships it below the PIN
+            # relabel 2026-10-31: a salt of a Chapter anion ('copper diglycinate') is no
+            # PIN: the PIN tier declines it, the best-effort tier ships it below the PIN
             if row["tier_req"] == "pin":
                 assert (now["tier"], now["limit_code"]) == ("abstain", "NO_VERIFIED_PIN"), key
             else:
@@ -418,7 +418,7 @@ def test_other_metals_are_not_moved():            # reads the baseline fixture (
             # 2026-11-02 (user decision "decide what the Blue Book says"; changed asserted labels, the baseline
             # rows were pin_verified): a carbon-free salt has a preselected name at most, never a PIN.
             # PREFERRED IUPAC NAMES (the Blue Book): the label 'PIN' goes to names of compounds "that also
-            # contain at least one carbon atom in their structure";:2058. The PIN tier declines it, the
+            # contain at least one carbon atom in their structure";. The PIN tier declines it, the
             # best-effort tier ships the same name below the PIN.
             if row["tier_req"] == "pin":
                 assert (now["tier"], now["limit_code"]) == ("abstain", "NO_VERIFIED_PIN"), key

@@ -6,14 +6,14 @@ valence and cites every group on it as a detachable prefix, the oxo on the free-
 included ('1-oxo'). That spelling is the name of the group by substitution on a ``-yl`` prefix; the
 Blue Book gives the acyl group the name of the acid and puts the other groups on it.
 
- Acyl groups derived from carboxylic acids with names retained only for general
+Acyl groups derived from carboxylic acids with names retained only for general
 nomenclature, (the Blue Book): "substitution on acyl groups is identical to that of
-acids... Preferred IUPAC names are systematic substitutive names", with 'propanoyl (preferred prefix)',
-'1-oxopropyl' the alternative that is not preferred (:30562). Substituted acyl prefixes the book prints as
-preferred: '3-chloropropanoyl' (N-acetyl-N-(3-chloropropanoyl)benzamide (PIN),:33117),
-'2-methylidenebutanoyl' ([2,3-dichloro-4-(2-methylidenebutanoyl)phenoxy]acetic acid (PIN),:31400),
-'oxoacetyl' (:30516) and, for the two-carbon acyl, 'chloroacetyl' ((chloroacetyl)oxyl (PIN),:40694); the
-locant of the one position a substituent can take on an acetyl group is omitted, (:3031) "All
+acids ... Preferred IUPAC names are systematic substitutive names", with 'propanoyl (preferred prefix)',
+'1-oxopropyl' the alternative that is not preferred. Substituted acyl prefixes the book prints as
+preferred: '3-chloropropanoyl' (N-acetyl-N-(3-chloropropanoyl)benzamide (PIN)),
+'2-methylidenebutanoyl' ([2,3-dichloro-4-(2-methylidenebutanoyl)phenoxy]acetic acid (PIN)),
+'oxoacetyl' and, for the two-carbon acyl, 'chloroacetyl' ((chloroacetyl)oxyl (PIN)); the
+locant of the one position a substituent can take on an acetyl group is omitted, "All
 locants are omitted for parent compounds when all substitutable hydrogen atoms have the same locant".
 """
 from typing import Dict, List, Optional
@@ -33,10 +33,10 @@ def acyl_prefix_text(mol, attach_idx: int, sub_atoms, prefix_on: Dict[int, List[
     free-valence carbon carries an oxo and nothing else, with the other groups of ``groups`` (prefix ->
     locants counted from the free valence) on it; None when the chain is not such a group. A two-carbon
     acyl takes one kind of prefix (acetyl has one position and the locant is omitted); two different
-    prefixes on the one carbon need the enclosing marks of, and the caller keeps its
+    prefixes on the one carbon need the enclosing marks of and the caller keeps its
     spelling. An acyl group on a nitrogen is the acylamino prefix of an amide: Substituents of the
     types -NH-CO-R and -NH-SO2-R (the Blue Book) names it by the 'amido' prefix (method (1),
-    '(4-acetamido-3-methylphenyl)arsonic acid (PIN)',:33010) or by 'acylamino' (method (2)); that
+    '(4-acetamido-3-methylphenyl)arsonic acid (PIN)') or by 'acylamino' (method (2)); that
     choice is not made here and the caller keeps its spelling."""
     n_carbons = len(backbone)
     if n_carbons < 2 or prefix_on.get(attach_idx) != ["oxo"]:
@@ -61,7 +61,7 @@ def is_acylsulfanyl(mol, sub_atoms, attach_idx) -> bool:
     """True for a thioester group -S-CO-R attached at its sulfur, R hydrogen or a carbon-only
     group: (the Blue Book) "an ester group is indicated by preferred prefixes
     [...] such as 'acylsulfanyl' for the group -S-CO-R", '1-[(acetylsulfanyl)peroxy]propan-1-one
-    (PIN)' (:39499). The fragment holds the sulfur, one oxo oxygen and carbon atoms only, with no
+    (PIN)'. The fragment holds the sulfur, one oxo oxygen and carbon atoms only, with no
     charge and no radical."""
     from rdkit import Chem
     try:
@@ -92,7 +92,7 @@ def is_acylsulfanyl(mol, sub_atoms, attach_idx) -> bool:
 def is_carbamate_amino_branch(mol, sub_atoms, attach_idx) -> bool:
     """True for a chain branch attached at an acyclic carbon (or at the nitrogen of the group itself) whose only
     heteroatoms are one carbamate ester group -NH-CO-O-R on it (Boc, Cbz, Fmoc, alkoxycarbonyl): the '[(alkoxycarbonyl)amino]' prefix of
-    (the Blue Book), '(benzyloxy)carbonyl (preferred prefix)' (:18116), on an alkyl chain
+    (the Blue Book), '(benzyloxy)carbonyl (preferred prefix)', on an alkyl chain
     ('2-[(tert-butoxycarbonyl)amino]ethyl'). The chain and the nitrogen are acyclic; R may hold rings. No charge, radical
     or isotope."""
     from rdkit import Chem
@@ -144,8 +144,8 @@ def is_carbamate_amino_branch(mol, sub_atoms, attach_idx) -> bool:
 def is_alkoxycarbonyl_branch(mol, sub_atoms, attach_idx) -> bool:
     """True for an ester group -CO-O-R (or -CO-S-R) attached at its carbonyl carbon to a ring atom, R a group of carbon
     atoms only:
-    the 'alkoxycarbonyl' ('(alkylsulfanyl)carbonyl',:18128) prefix of (the Blue Book), '2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)'
-    ,:31935). No charge, radical or isotope."""
+    the 'alkoxycarbonyl' ('(alkylsulfanyl)carbonyl') prefix of (the Blue Book), '2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)'
+    . No charge, radical or isotope."""
     from rdkit import Chem
     try:
         sub_set = set(sub_atoms)
@@ -178,7 +178,7 @@ def is_alkoxycarbonyl_branch(mol, sub_atoms, attach_idx) -> bool:
 
 def is_pin_fg_branch(mol, sub_atoms, attach_idx) -> bool:
     """The branches the PIN-tier functional-group namer of ``substituent_naming`` takes besides a chain carboxamide:
-    'acylsulfanyl', '[(alkoxycarbonyl)amino]', 'alkoxycarbonyl' and 'alkoxy...oxo', the Blue Book)."""
+    'acylsulfanyl', '[(alkoxycarbonyl)amino]', 'alkoxycarbonyl' and 'alkoxy...oxo' (the Blue Book)."""
     from .alkoxy_oxo_branch import is_alkoxy_oxo_chain_branch
     return (is_acylsulfanyl(mol, sub_atoms, attach_idx) or is_carbamate_amino_branch(mol, sub_atoms, attach_idx)
             or is_alkoxycarbonyl_branch(mol, sub_atoms, attach_idx)
@@ -212,13 +212,13 @@ def _head_on_nitrogen(mol, sub_atoms, attach_idx) -> bool:
 def tier_fg_engages(mol, sub_atoms, attach_idx, best_effort, pin) -> bool:
     """Whether Tier FG (the located FG assembly) names the fragment: best-effort or the PIN carve-outs, from an
     attachment atom of the fragment. A ring-bearing chain carboacyl branch is not assembled as '2-R-1-oxoethyl': the
-    cascade declines it and the caller spells the acyl group "Definitions and name formation",
-    the Blue Book: "Compound substitutive names for acyclic acyl groups, such as '1-oxopropyl'... are included
+    cascade declines it and the caller spells the acyl group ("Definitions and name formation",
+    the Blue Book: "Compound substitutive names for acyclic acyl groups, such as '1-oxopropyl' ... are included
     for use in general nomenclature"; the acyl name is the preferred prefix, "CH3-CO– acetyl (preferred
-    prefix) ethanoyl 1-oxoethyl",:30442). The head of an acyl on a nitrogen is not declined: that group is the amido
+    prefix) ethanoyl 1-oxoethyl"). The head of an acyl on a nitrogen is not declined: that group is the amido
     prefix of (``n_acyl_amido``), which is built before this one is asked; where it cannot name the group
     (the PIN tier's amide handler names no amide of a three-carbon N-substituent beside a ring-bearing acyl) nothing spells the acyl, and it floats as 'N-<acyl>' on a
-    parent that has no nitrogen suffix Position of locants, the Blue Book), so the general '[1-oxo-2-R-ethyl](R')amino' name stands."""
+    parent that has no nitrogen suffix (Position of locants, the Blue Book), so the general '[1-oxo-2-R-ethyl](R')amino' name stands."""
     if not (best_effort or pin) or attach_idx is None or attach_idx not in set(sub_atoms):
         return False
     try:
@@ -230,16 +230,16 @@ def tier_fg_engages(mol, sub_atoms, attach_idx, best_effort, pin) -> bool:
 
 
 def one_carbon_acyl_prefix(mol, attach_idx: int, sub_set) -> Optional[str]:
-    """Roadmap N5e: a one-carbon chain carrying =O and one more group is an acyl group (2),
+    """Roadmap N5e: a one-carbon chain carrying =O and one more group is an acyl group (
     the Blue Book) -- 'carbamoyl', '(R)carbamoyl', '<ring>-1-carbonyl', 'methoxycarbonyl', 'benzoyl' -- never
-    '{[R]amino}(oxo)methyl': (:32920) "method (2) ['carbamoyl'] for rings and ring systems"
-    ,:32922-:32928). The book's prefix (``book_prefixes.acyl_group_prefix``), or None."""
+    '{[R]amino}(oxo)methyl': "method (2) ['carbamoyl'] for rings and ring systems"
+    . The book's prefix (``book_prefixes.acyl_group_prefix``), or None."""
     from .book_prefixes import acyl_group_prefix, book_forms_enabled
     from .substituent_naming import name_substituent_fragment
     if (oxamoyl := oxamoyl_prefix(mol, attach_idx, sub_set)) is not None:
         return oxamoyl                               # -CO-CO-NH2 on a ring
     if (carbono := carbono_acyl_prefix(mol, sub_set, attach_idx)) is not None:
-        return carbono                               # 'carbonocyanidoyl', (1)
+        return carbono                               # 'carbonocyanidoyl'
     if not book_forms_enabled():
         return None
     parents = [nb.GetIdx() for nb in mol.GetAtomWithIdx(attach_idx).GetNeighbors() if nb.GetIdx() not in sub_set]
@@ -259,10 +259,10 @@ def one_carbon_acyl_prefix(mol, attach_idx: int, sub_set) -> Optional[str]:
 def oxamoyl_prefix(mol, attach_idx: int, sub_set) -> Optional[str]:
     """'oxamoyl' for the group -CO-CO-NH2 (``sub_set``, attached at the carbonyl carbon ``attach_idx``) on a ring
     atom, else None. (the Blue Book) "the group -CO-CO-NH2 is named using the prefixes 'amino' and
-    'oxo' as in method (1)...; by using the name 'oxamoyl' as in method (2)", and (:32928) "method (1)
+    'oxo' as in method (1) ...; by using the name 'oxamoyl' as in method (2)", and "method (1)
     is preferred for chains and method (2) for rings and ring systems, heterogeneous chains, and on nonterminal atoms
     of carbon chains" (rings only here): '2-oxamoylpyridine-3-carboxylic acid (PIN)'
-    (:32967), not '2-(2-amino-1,2-dioxoethyl)pyridine-3-carboxylic acid'."""
+    , not '2-(2-amino-1,2-dioxoethyl)pyridine-3-carboxylic acid'."""
     from .substituent_naming import oxamoyl_branch_name
     sub = set(sub_set)
     if len(sub) < 5 or any(mol.GetAtomWithIdx(i).GetIsotope() for i in sub):
@@ -279,7 +279,7 @@ def oxamoyl_prefix(mol, attach_idx: int, sub_set) -> Optional[str]:
 
 def _charge_or_label_on(mol, atoms) -> bool:
     """A charge, or a nuclide of the labelled molecule being named, on one of the oxamoyl atoms ``atoms``
-    (-CO-CO-N<): 'oxamoyl' numbers none of its atoms, so no descriptor can locate the label,
+    (-CO-CO-N<): 'oxamoyl' numbers none of its atoms, so no descriptor can locate the label (
     the Blue Book). A label on an N-substituent is that substituent's own ('[(13C)methyl]'), and a charge
     there is its own ('4-nitrophenyl')."""
     from .locant_omission import skeleton_label_on_atoms
@@ -293,8 +293,8 @@ def _double_o(mol, c_idx: int, nb) -> bool:
 
 def _substituted_oxamoyl(mol, c1: int, parent: int, sub: set) -> Optional[str]:
     """'methyloxamoyl', '[methyl(phenyl)oxamoyl]' for -CO-CO-N(R)R' (``sub``, attached at ``c1``): 'oxamoyl (preferred
-    prefix) (full substitution; see ' (the Blue Book). The -CO-N(R)R' end is named by the book's
-    carbamoyl writer (``book_prefixes.acyl_group_prefix``,, '[methyl(phenyl)carbamoyl]':32957), and the
+    prefix) (full substitution; see)' (the Blue Book). The -CO-N(R)R' end is named by the book's
+    carbamoyl writer (``book_prefixes.acyl_group_prefix``, '[methyl(phenyl)carbamoyl]'), and the
     group is that name with 'oxamoyl' for its final 'carbamoyl' (the same substituents on the same nitrogen). Any other
     end (a ring nitrogen, 'piperidine-1-carbonyl'; a nitrogen bonded to N, O or S) declines."""
     from .book_prefixes import acyl_group_prefix, book_forms_enabled
@@ -320,7 +320,7 @@ def _substituted_oxamoyl(mol, c1: int, parent: int, sub: set) -> Optional[str]:
         # The N-substituents are named as the benzamide writer names its N-substituents (rules.benzene
         # ``_detect_n_substituents``): the fragment namer, else the amide N-substituent namer for a ring-bearing
         # branch ('1-methylpiperidin-4-yl', which the fragment namer leaves unnamed on the PIN tier), then the
-        # branch's stereodescriptors,:44643, '[(1S)-1-phenylethyl]'). A branch whose descriptors
+        # branch's stereodescriptors ('[(1S)-1-phenylethyl]'). A branch whose descriptors
         # are not all written declines.
         from ..rules.amides import _name_n_substituent
         from ..rules.stereochemistry import count_expressed_stereo_descriptors
@@ -349,8 +349,8 @@ def _substituted_oxamoyl(mol, c1: int, parent: int, sub: set) -> Optional[str]:
 
 def ring_acyl_branch_prefix(mol, sub_atoms, attach_idx: int) -> Optional[str]:
     """The acyl prefix of a branch whose head is an acyclic carbon bearing =O ('benzoyl', '3-(trifluoromethyl)benzoyl',
-    'phenylcarbamoyl'; ``strict_ring_prefix.acyl_branch_head``), through:func:`one_carbon_acyl_prefix`,
-    ; None for any other branch."""
+    'phenylcarbamoyl'; ``strict_ring_prefix.acyl_branch_head``), through :func:`one_carbon_acyl_prefix` (
+    ); None for any other branch."""
     from .strict_ring_prefix import acyl_branch_head
     head = acyl_branch_head(mol, sub_atoms, attach_idx)
     return None if head is None else one_carbon_acyl_prefix(mol, head, set(sub_atoms) | {head})
@@ -382,9 +382,9 @@ def book_acyl_name(mol, sub_atoms, attach_idx: int) -> Optional[str]:
 
 def _free_valence_at_one(mol, attach_idx: int, name: str) -> bool:
     """True when ``name`` is an alkyl-type prefix ('1-carboxy-2-methylpropyl', no free-valence locant) of an acyclic
-    group attached at ``attach_idx``: (1) (the Blue Book) the free valence of such a prefix is at
-    position 1, so a stereocentre at the attachment has the locant 1, which (:44624) cites
-    ('[(1R)-1-chloropropyl]benzene (PIN)',:44668)."""
+    group attached at ``attach_idx``: (the Blue Book) the free valence of such a prefix is at
+    position 1, so a stereocentre at the attachment has the locant 1, which cites
+    ('[(1R)-1-chloropropyl]benzene (PIN)')."""
     import re
     if mol.GetAtomWithIdx(attach_idx).IsInRing() or mol.GetAtomWithIdx(attach_idx).GetSymbol() != 'C':
         return False
@@ -395,7 +395,7 @@ def _free_valence_at_one(mol, attach_idx: int, name: str) -> bool:
 def demoted_n_carbamoyl(suffix_name, locants, n_substituents, n_hydroxy, prefix_forms):
     """The prefix of a demoted ring carboxamide whose nitrogen carries substituents (or the N-hydroxy of a hydroxamic
     acid), as the benzene handler builds it: (the Blue Book) 'carbamoyl' for rings, the
-    N-substituents without the italic N ('5-methyl-2-[methyl(phenyl)carbamoyl]benzoic acid (PIN)',:32957). One
+    N-substituents without the italic N ('5-methyl-2-[methyl(phenyl)carbamoyl]benzoic acid (PIN)'). One
     group only; None for any other N-substituted suffix (the caller declines); a group whose nitrogen carries nothing
     takes its plain prefix form from ``prefix_forms``."""
     if not n_substituents.get(suffix_name) and suffix_name not in n_hydroxy:

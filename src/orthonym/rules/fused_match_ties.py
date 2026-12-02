@@ -1,8 +1,8 @@
 """The tiers of NUMBERING that choose among the automorphic numberings of a fused heterocycle core
 (``data.fused_heterocycles._select_lowest_locant_match``): (g) the prefix cited first at the lowest locant
-(``the Blue Book``, by, which leaves the stereodescriptors out, ``:3446``), (i) the lowest locants to the
-isotopically modified atoms (``:3336``), (j) the CIP stereodescriptors of the core and those cited inside its prefixes,
-together, at their locants (``:3346``; ``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)``, ``:3399``)."""
+(the Blue Book, by which leaves the stereodescriptors out), (i) the lowest locants to the
+isotopically modified atoms, (j) the CIP stereodescriptors of the core and those cited inside its prefixes,
+together, at their locants (``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)``)."""
 from typing import Dict, List, Tuple
 
 
@@ -91,8 +91,8 @@ def match_tiers(mol, match, core_atoms, sub_atoms, iupac_locants) -> Dict[str, t
     from ..assembly.naming_utils import alpha_sort_key, numbering_cip_key
     from ..data.fused_heterocycles import _coerce_locant_for_compare, _loc_to_float
     # (g) reads the prefixes as cited: a carbon-count proxy sorted '3-oxobutyl' as 'butyl', before 'ethyl'
-    # ('8-ethyl-1-(3-oxobutyl)-9H-xanthen-9-one' for '1-ethyl-8-(3-oxobutyl)-...'); (:3477) alphabetizes the
-    # complete prefix name, and alpha_sort_key leaves out the stereodescriptors,:3446)
+    # ('8-ethyl-1-(3-oxobutyl)-9H-xanthen-9-one' for '1-ethyl-8-(3-oxobutyl)-...'); alphabetizes the
+    # complete prefix name, and alpha_sort_key leaves out the stereodescriptors
     prefixes = _prefix_names(mol, match, core_atoms, sub_atoms, iupac_locants, real=None)
     alpha = sorted((alpha_sort_key(name), loc) for loc, name in prefixes)
     at = {}

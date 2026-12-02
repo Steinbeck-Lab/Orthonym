@@ -2,18 +2,18 @@
 
 Blue Book authority
 -------------------
-**** "Sulfonamides, sulfinamides, and related selenium and tellurium
-amides" (``the Blue Book Blue Book``):
+"Sulfonamides, sulfinamides, and related selenium and tellurium
+amides" (the Blue Book):
 
     "Sulfonamides, sulfinamides, and the analogous selenium and tellurium
     amides are named substitutively using the following suffixes:
-    -SO2-NH2 sulfonamide (preselected suffix)... These suffixes may be
+    -SO2-NH2 sulfonamide (preselected suffix) ... These suffixes may be
     assigned to any position of a parent hydride."
 
-Worked ``(PIN)``: ``CH3-SO2-NH2 methanesulfonamide (PIN)`` (``:32752``).
+Worked ``(PIN)``: ``CH3-SO2-NH2 methanesulfonamide (PIN)``.
 
-**** "*N*-Substitution", subsection ****
-(``the Blue Book``) — the decisive sentence:
+"*N*-Substitution", subsection
+(the Blue Book) — the decisive sentence:
 
     "Substituted primary amides, with general structures such as R-CO-NHR' and
     R-CO-NR'R'', **and the corresponding amides derived from chalcogen acids**
@@ -24,12 +24,12 @@ A sulfonamide is an amide derived from a chalcogen (sulfur) acid, so the italic
 ``N-`` locant is REQUIRED here. Confirmed by the Blue Book's own ``(PIN)``
 sulfonamide examples carrying that locant:
 
-* ``N*3-ethyl-N^1-methylnaphthalene-1,3-disulfonamide (PIN)`` (``:32805``)
-* ``3-chloro-N-(2-chlorophenyl)naphthalene-2-sulfonamide (PIN)`` (``:32881``)
+* ``N*3-ethyl-N^1-methylnaphthalene-1,3-disulfonamide (PIN)``
+* ``3-chloro-N-(2-chlorophenyl)naphthalene-2-sulfonamide (PIN)``
   — listed AGAINST the non-PIN ``2',3-dichloronaphthalene-2-sulfonanilide``,
   which is why the anilide contraction must never be emitted.
-* ``N-carbamoylbenzenesulfonamide (PIN)`` (``:33362``)
-* ``N-hydroxymethanesulfonamide (PIN)`` (``:38338``)
+* ``N-carbamoylbenzenesulfonamide (PIN)``
+* ``N-hydroxymethanesulfonamide (PIN)``
 
 These tests assert at the PRODUCER (``n_substituted_sulfonamide_name``), never
 through ``name_compound`` — the OPSIN self-consistency gate suppresses a wrong
@@ -77,7 +77,7 @@ def test_aryl_and_cycloalkyl_n_substituents(smiles, expected):
 
 
 def test_n_phenyl_is_not_contracted_to_an_anilide():
-    """P-66.1.1.3.1.1 / :32881 — the sulfonanilide form is explicitly non-PIN."""
+    """/ — the sulfonanilide form is explicitly non-PIN."""
     assert "anilide" not in _name("CS(=O)(=O)Nc1ccccc1")
 
 
@@ -93,7 +93,7 @@ def test_ring_parent_mono_n_substituted(smiles, expected):
 
 
 # --------------------------------------------------------------------------
-# N,N-disubstitution "R-CO-NR'R''")
+# N,N-disubstitution ("R-CO-NR'R''")
 # --------------------------------------------------------------------------
 @pytest.mark.parametrize("smiles,expected", [
     ("CS(=O)(=O)N(C)C",        "N,N-dimethylmethanesulfonamide"),
@@ -148,7 +148,7 @@ def test_fails_closed_outside_the_class(smiles, why):
     ("CNS(=O)(=O)c1ccc(Cl)cc1", "4-chloro-N-methylbenzene-1-sulfonamide"),
 ])
 def test_substituted_benzene_parent_merges_locants(smiles, expected):
-    """ + / (c) (the Blue Book,:2913): the N and ring
+    """+ / (the Blue Book): the N and ring
     locants are ONE ordered prefix list and a di-substituted ring cites the '1'."""
     assert _name(smiles) == expected
 
@@ -207,7 +207,7 @@ def test_heteroatom_in_acyclic_parent_fails_closed(smiles, was):
 # Task Y: INTERIOR attachment is not substitution.
 #
 # (the Blue Book): "These suffixes may be assigned to any
-# position of a parent hydride." The worked (PIN) at:32754 is
+# position of a parent hydride." The worked (PIN) at is
 # ``butane-2-sulfinamide (PIN)`` for CH3-CH2-CH(-SO-NH2)-CH3 -- the attachment
 # carbon is a branch point in SMILES terms, yet the PIN is a bare parent hydride
 # plus a SUFFIX locant, carrying no substituent prefix at all. So nothing has to

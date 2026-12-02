@@ -3,23 +3,23 @@
 Two root causes, each a class:
 
 1. Geminal characteristic groups (two -OH / -NH2 / -SH, or two aminium centres, on
-   ONE carbon) were counted once. The chain suffix builder took a set of the suffix
-   locants ('ethanamine' for CC(N)N), the prefix merge took a set of the prefix
+   ONE carbon) were counted once. The chain suffix builder took a set() of the suffix
+   locants ('ethanamine' for CC(N)N), the prefix merge took a set() of the prefix
    locants ('5,8-dihydroxy' for three OH), the generic 'alcohol' key was left
    out of the alcohol class union ('ethan-1-ol' for OC(O)CO), and the ring numbering
    read the suffix positions as a set. Each built a different molecule, which the
    round trip refused, so the PIN tier abstained. The Blue Book cites one locant per
-   suffix: (the Blue Book) "the set that, when compared term by term...
-   each cited in order of increasing value"; (c) (:3256) the suffixes first;
-   'cyclohexane-1,1-dicarboximidamide (PIN)' (:34236) and 'cyclohexane-1,1-di[(14C)
-   carboxylic acid] (PIN)' (:43774) cite the geminal locant twice; the bis(aminium)
-   PINs '2-(piperidin-1-ium-3-yl)propane-1,2-bis(aminium)',:42340) and
-   'N,N'-bis(trimethylsilyl)silanebis(aminium)',:41411).
+   suffix: (the Blue Book) "the set that, when compared term by term ...
+   each cited in order of increasing value"; the suffixes first;
+   'cyclohexane-1,1-dicarboximidamide (PIN)' and 'cyclohexane-1,1-di[(14C)
+   carboxylic acid] (PIN)' cite the geminal locant twice; the bis(aminium)
+   PINs '2-(piperidin-1-ium-3-yl)propane-1,2-bis(aminium)' and
+   'N,N'-bis(trimethylsilyl)silanebis(aminium)'.
 2. A bare anion of a mononuclear parent hydride took the salt word ('sulfide'), which
-   names no bare ion. (:40900-40902): "An anion derived formally by the
+   names no bare ion.: "An anion derived formally by the
    removal of one or more hydrons from any position of a neutral parent hydride is
-   preferably named by using the suffix '-ide'... Numerical prefixes 'di', 'tri',
-   etc. are used to denote multiplicity"; (:40945) 'azanide', 'azanediide'.
+   preferably named by using the suffix '-ide' ... Numerical prefixes 'di', 'tri',
+   etc. are used to denote multiplicity"; 'azanide', 'azanediide'.
 
 Every name below is also read back by a FRESH OPSIN call that does not go through the
 engine (tests.support.rt_assert._independent_parse) and compared by full InChIKey.
@@ -60,7 +60,7 @@ def _carbon_free(smiles):
 def _pin_row(smiles):
     # a carbon-free structure has a preselected name at most, so the default tier declines it (user decision
     # 2026-11-02; PREFERRED IUPAC NAMES, the Blue Book: the label 'PIN' goes to names of compounds
-    # "that also contain at least one carbon atom in their structure";:2058 "... the label 'preselected name'
+    # "that also contain at least one carbon atom in their structure"; "... the label 'preselected name'
     # is added to appropriate names"): the strict path's row is asserted, and best-effort gives the same name
     if (smiles in DEFAULT_TIER_DECLINES or _carbon_free(smiles)) and default_tier_rule_applies():
         return declined_pin_row(smiles)
@@ -74,7 +74,7 @@ def _assert_named(smiles, expected, tiers):
     assert _key(_independent_parse(expected, smiles)) == _key(smiles)
 
 
-# --- 1. geminal suffixes on a chain,, -----------------
+# --- 1. geminal suffixes on a chain -----------------
 
 @pytest.mark.parametrize("smiles,expected", [
     ("NCN", "methanediamine"),
@@ -87,7 +87,7 @@ def _assert_named(smiles, expected, tiers):
     ("CC(O)(O)C", "propane-2,2-diol"),
     ("SC(S)C", "ethane-1,1-dithiol"),
     ("OC(O)CCC(O)O", "butane-1,1,4,4-tetrol"),
-    #: the two OH make methanediol the parent, not benzene
+    # the two OH make methanediol the parent, not benzene
     ("OC(O)c1ccccc1", "phenylmethanediol"),
     # the generic 'alcohol' key joins the class union with a primary OH
     ("OC(O)CO", "ethane-1,1,2-triol"),
@@ -139,7 +139,7 @@ def test_multiplied_compound_prefix_is_enclosed(smiles, expected):
     _assert_named(smiles, expected, {"pin_verified"})
 
 
-# --- geminal suffixes on a ring: numbering by the multiset (c)) --------------
+# --- geminal suffixes on a ring: numbering by the multiset --------------
 
 @pytest.mark.parametrize("smiles,expected", [
     ("OC1(O)CCCCC1", "cyclohexane-1,1-diol"),
@@ -152,7 +152,7 @@ def test_multiplied_compound_prefix_is_enclosed(smiles, expected):
     ("NC1CCC(N)(N)CC1", "cyclohexane-1,1,4-triamine"),
     ("OC1(O)C=CC(O)CC1", "cyclohex-2-ene-1,1,4-triol"),
     # every ring -OH is a suffix once the alcohols are the principal class, so the
-    # tertiary OH is numbered as one; then the prefix takes the low locant (f))
+    # tertiary OH is numbered as one; then the prefix takes the low locant
     ("CC1(O)CCC(O)CC1", "1-methylcyclohexane-1,4-diol"),
     ("CC1(O)CCCC(O)C1", "1-methylcyclohexane-1,3-diol"),
     ("NC1(O)CCC(O)CC1", "1-aminocyclohexane-1,4-diol"),
@@ -163,8 +163,8 @@ def test_geminal_ring_suffix_numbering(smiles, expected):
 
 
 # --- review fix (finding 2): every -OH of the class is a suffix, and the suffixes are
-# numbered first. (c) (the Blue Book) "principal characteristic groups and
-# free valences (suffixes)" take the lowest locants; (:18875) the parent has
+# numbered first. (the Blue Book) "principal characteristic groups and
+# free valences (suffixes)" take the lowest locants; the parent has
 # the "maximum number of substituents corresponding to the principal characteristic
 # group". (1) Perception: a geminal pair next to a secondary or tertiary -OH was not
 # perceived at all -- the subtype suppression removed every generic 'alcohol'
@@ -174,8 +174,8 @@ def test_geminal_ring_suffix_numbering(smiles, expected):
 # SUBTYPE only, and a wholly exocyclic -CH2OH anchored its ring atom as if it were an
 # appended suffix; an -ol has no exocyclic-carbon suffix form, so the hydroxymethyl
 # ring atom took locant 1 ('1-(hydroxymethyl)cyclohexan-4-ol'). The Blue Book's own
-# '4-(2-hydroxyethyl)-3-(hydroxymethyl)-2-methylidenecyclopentan-1-ol (PIN)' (:26890)
-# and '2-(hydroxymethyl)benzene-1,4-diol (PIN)' (:6802) number the ring suffix first.
+# '4-(2-hydroxyethyl)-3-(hydroxymethyl)-2-methylidenecyclopentan-1-ol (PIN)'
+# and '2-(hydroxymethyl)benzene-1,4-diol (PIN)' number the ring suffix first.
 @pytest.mark.parametrize("smiles,expected", [
     ("OC1(O)CCCC1O", "cyclopentane-1,1,2-triol"),
     ("OC1C(O)(O)C(O)C(O)C1O", "cyclopentane-1,1,2,3,4,5-hexol"),
@@ -204,7 +204,7 @@ def test_geminal_pair_beside_a_subtype_alcohol_is_perceived(smiles, expected):
     ("SCC1CCC(S)CC1", "4-(sulfanylmethyl)cyclohexane-1-thiol"),
     ("OCC1=CCC(O)CC1", "4-(hydroxymethyl)cyclohex-3-en-1-ol"),
     ("OCC1CC=CC(O)C1", "5-(hydroxymethyl)cyclohex-2-en-1-ol"),
-    ("C=C1C(CO)C(CCO)CC1O",                                          # BB:26890
+    ("C=C1C(CO)C(CCO)CC1O",                                          # the Blue Book
      "4-(2-hydroxyethyl)-3-(hydroxymethyl)-2-methylidenecyclopentan-1-ol"),
     # unchanged neighbours: appended suffixes keep their exocyclic anchor
     ("OC(=O)C1CCC(CO)CC1", "4-(hydroxymethyl)cyclohexane-1-carboxylic acid"),
@@ -221,7 +221,7 @@ def test_ring_suffix_numbered_before_an_exocyclic_hydroxymethyl(smiles, expected
     ("[O-2]", "oxidanediide"),
     ("[Se-2]", "selanediide"),
     ("[Te-2]", "tellanediide"),
-    ("[NH-2]", "azanediide"),         # BB:40945 names it
+    ("[NH-2]", "azanediide"),         # the Blue Book names it
     ("[N-3]", "azanetriide"),
     ("[P-3]", "phosphanetriide"),
     ("[PH-2]", "phosphanediide"),
@@ -232,7 +232,7 @@ def test_mononuclear_hydride_anion(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("[OH-]", "hydroxide"),                    # preselected, (:41015)
+    ("[OH-]", "hydroxide"),                    # preselected
     ("[NH2-]", "azanide"),
     ("[Na+].[Na+].[S-2]", "disodium sulfide"),  # the salt keeps its table word
 ])
@@ -243,13 +243,13 @@ def test_mononuclear_anion_neighbours_unchanged(smiles, expected):
 # Review fix (finding 7): a salt of element ions keeps the name the default tier gives
 # it at the best-effort tier too. The bare-ion word 'azanetriide' let the best-effort
 # rescues join the ions in the adduct notation ('lithium(1+)—azanetriide (3/1)'), the
-# format of adducts, the Blue Book,:3765), where a salt is named "by
-# citing the name of the cation(s) followed by the name of the anion",
-#:31563). The bare ions keep their names. Changed asserted labels (2026-11-02,
+# format of adducts (the Blue Book), where a salt is named "by
+# citing the name of the cation(s) followed by the name of the anion" (
+#). The bare ions keep their names. Changed asserted labels (2026-11-02,
 # user decision "decide what the Blue Book says"; was pin_verified, the paper-run label of
 # 2026-09-30): a carbon-free salt has a preselected name at most, never a PIN.
 # PREFERRED IUPAC NAMES (the Blue Book): the label 'PIN' goes to names of compounds
-# "that also contain at least one carbon atom in their structure";:2058 "... the label
+# "that also contain at least one carbon atom in their structure"; "... the label
 # 'preselected name' is added to appropriate names". The names are unchanged.
 @pytest.mark.parametrize("smiles,expected,tier", [
     ("[Li+].[Li+].[Li+].[N-3]", "lithium nitride", "systematic_verified"),
@@ -278,16 +278,16 @@ def test_bare_ion_names_unchanged_at_best_effort(smiles, expected):
     assert _key(_independent_parse(expected, smiles)) == _key(smiles)
 
 
-# --- 3. diazonium: the suffix decides the parent, ------------------
-# (the Blue Book-41615) "Cations containing an -N2+ group attached to
-# a parent hydride are... named... by using the suffix 'diazonium'": 'methanediazonium
+# --- 3. diazonium: the suffix decides the parent ------------------
+# (the Blue Book) "Cations containing an -N2+ group attached to
+# a parent hydride are ... named ... by using the suffix 'diazonium'": 'methanediazonium
 # (PIN)', '2,4-dioxopentane-3-diazonium (PIN)'. A cation outranks every neutral class
-#,:18169), so the parent's own groups are prefixes and the chain is numbered
+#, so the parent's own groups are prefixes and the chain is numbered
 # from the suffix. Appending 'diazonium' to the neutral parent's name built
 # 'pentane-2,4-dionediazonium' (refused) and 'propanediazonium' (locant dropped).
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("CC(=O)C(C(C)=O)[N+]#N", "2,4-dioxopentane-3-diazonium"),   # BB:41615
+    ("CC(=O)C(C(C)=O)[N+]#N", "2,4-dioxopentane-3-diazonium"),   # the Blue Book
     ("CC(=O)CC[N+]#N", "3-oxobutane-1-diazonium"),
     ("OCC[N+]#N", "2-hydroxyethane-1-diazonium"),
     ("C=CC[N+]#N", "prop-2-ene-1-diazonium"),
@@ -302,9 +302,9 @@ def test_diazonium_named_from_its_suffix(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("C[N+]#N", "methanediazonium"),                    # BB:41613
+    ("C[N+]#N", "methanediazonium"),                    # the Blue Book
     ("c1ccccc1[N+]#N", "benzenediazonium"),
-    ("N#[N+]c1ccc([N+]#N)cc1", "benzene-1,4-bis(diazonium)"),   # BB:41619
+    ("N#[N+]c1ccc([N+]#N)cc1", "benzene-1,4-bis(diazonium)"),   # the Blue Book
 ])
 def test_diazonium_neighbours_unchanged(smiles, expected):
     _assert_named(smiles, expected, {"pin_verified"})
@@ -312,8 +312,8 @@ def test_diazonium_neighbours_unchanged(smiles, expected):
 
 def test_diazonium_dev_set_witness_names_at_best_effort():
     # milestone1500 M15 row: named RT-exact at best-effort, labelled below PIN
-    # ('ethene' takes no locant for its one double bond, (d) the Blue Book, as
-    # '2-chloroethen-1-yl':3003; the row was spelled 'eth-1-ene' before); it abstained before that.
+    # ('ethene' takes no locant for its one double bond, the Blue Book, as
+    # '2-chloroethen-1-yl'; the row was spelled 'eth-1-ene' before); it abstained before that.
     from tests.support.rt_assert import name_best_effort
     smi = "CCOC(=O)CN/C(=C\\[N+]#N)/O"
     row = name_best_effort(smi)
@@ -324,14 +324,14 @@ def test_diazonium_dev_set_witness_names_at_best_effort():
 
 
 # --- 4. one systematic benzene suffix beside a prefix cites its locant ---------------
-# (the Blue Book); 'sodium 4-methylbenzene-1-thiolate (PIN)' (:43599),
-# '3-[(4-sulfanylphenyl)disulfanyl]benzene-1-thiol (PIN)' (:27593).
+# (the Blue Book); 'sodium 4-methylbenzene-1-thiolate (PIN)',
+# '3-[(4-sulfanylphenyl)disulfanyl]benzene-1-thiol (PIN)'.
 
 @pytest.mark.parametrize("smiles,expected", [
     ("Cc1ccc(S)cc1", "4-methylbenzene-1-thiol"),
     ("Clc1ccc(S)cc1Cl", "3,4-dichlorobenzene-1-thiol"),
     ("Cc1ccc(C(N)=S)cc1", "4-methylbenzene-1-carbothioamide"),
-    ("Sc1ccccc1", "benzenethiol"),                      # alone: no locant (:6656)
+    ("Sc1ccccc1", "benzenethiol"),                      # alone: no locant
     ("Cc1ccc(C#N)cc1", "4-methylbenzonitrile"),         # retained parent: none
 ])
 def test_benzene_single_suffix_locant(smiles, expected):
@@ -341,7 +341,7 @@ def test_benzene_single_suffix_locant(smiles, expected):
 # --- 5. X2: polyhydroxy dicarboxylate anions take the systematic PIN ----------------
 # The carbohydrate acid name ('D-mannaric acid') is a natural-product name, and "PINs
 # for the natural products in Chapter are not identified" (the Blue Book);
-# the systematic acid's '-oic acid' becomes '-oate',:40955).
+# the systematic acid's '-oic acid' becomes '-oate'.
 
 @pytest.mark.parametrize("smiles,expected", [
     ("O=C([O-])[C@@H](O)[C@@H](O)[C@H](O)[C@H](O)C(=O)[O-]",
@@ -359,9 +359,9 @@ def test_aldarate_takes_systematic_pin(smiles, expected):
 
 # --- N-substituted geminal diamines: spelling and label -----------------------------
 # A mononuclear parent's nitrogens are told apart by primes alone ('N,N'-...',
-#, the Blue Book), and two amines on one carbon carrying the same
+# the Blue Book), and two amines on one carbon carrying the same
 # N-substituent are the multiplicative name's non-preferred alternative there
-# ("N,N'-methylenediethanamine (PIN) N,N'-diethylmethanediamine";:23180),
+# ("N,N'-methylenediethanamine (PIN) N,N'-diethylmethanediamine"),
 # so they ship labelled below PIN: a correct systematic name that is not the PIN,
 # systematic_verified (user decision 2026-09-30; Methods, "Tiers").
 
@@ -370,7 +370,7 @@ def test_aldarate_takes_systematic_pin(smiles, expected):
     ("CN(C)CN(C)C", "N,N,N',N'-tetramethylmethanediamine", "systematic_verified"),
     ("CCNC(C)NCC", "N1,N'1-diethylethane-1,1-diamine", "systematic_verified"),
     ("CCNCN", "N-ethylmethanediamine", "pin_verified"),
-    # BB:26369 'N3-ethyl-N1,N'3-dimethylhexane-1,3,3,6-tetramine (PIN)'
+    # the Blue Book 'N3-ethyl-N1,N'3-dimethylhexane-1,3,3,6-tetramine (PIN)'
     ("CCNC(CCCN)(CCNC)NC", "N3-ethyl-N1,N'3-dimethylhexane-1,3,3,6-tetramine",
      "pin_verified"),
 ])
@@ -431,7 +431,7 @@ def test_multi_anion_row_does_not_repeat_the_neutral_namings(monkeypatch):
     monkeypatch.setattr(ions, "_name_neutral_without_carbohydrate", nc_spy)
     Orthonym().name_tiered(_LIPID_DIANION)
     # the systematic namer names one skeleton: the neutral acid of the row has a name since the chain amido prefix
-    # (lane/l17 item 12,, so the anion path reaches it; the call site names it once per molecule and naming
+    # (lane/l17 item 12), so the anion path reaches it; the call site names it once per molecule and naming
     # state (``anion_neutral_names.neutral_skeleton_name_once``), where it ran 20 times before (24 ms the first, 1 ms each of the other 19,
     # measured), and the released code ran it 0 times on this row
     # Lane/l17 item 10: the alcohol fragment of an ester split whose own name cites its hydroxy group as a prefix is given

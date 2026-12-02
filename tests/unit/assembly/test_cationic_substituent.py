@@ -1,4 +1,4 @@
-""" a phase enabler /: a pendant ONIUM cation branch off a
+""" a phase enabler (/): a pendant ONIUM cation branch off a
 chain carbon must be nameable as a locanted substituent prefix.
 
 Root cause: ``_name_polyfunctional_acyclic_substituent``
@@ -31,15 +31,15 @@ def _terminal_attach(m):
 
 
 # The aminiumyl PIN prefix (ruling R5, RULINGS-ANION.md): "Prefix names" method (1) (the Blue Book, "all
-# prefix names are formed by adding the suffixes 'yl', 'ylidene', etc. to the cation name") leads to the PIN (:42299);
-# the example at:42473 is '(N,N-dimethylmethanaminiumyl)acetate (PIN)' for what was '(trimethylazaniumyl)acetate'. The
+# prefix names are formed by adding the suffixes 'yl', 'ylidene', etc. to the cation name") leads to the PIN;
+# the example at is '(N,N-dimethylmethanaminiumyl)acetate (PIN)' for what was '(trimethylazaniumyl)acetate'. The
 # substituent namer spells it so at the PIN-spelling default; each name reads back to the input's full InChIKey through its
 # azaniumyl twin (validation/twin_spellings.py), the spelling OPSIN 2.9.0 reads.
 
 
 def test_cationic_branch_substituent():
     """C[N+](C)(C)CC rooted at the terminal ethyl carbon ->
-    2-(N,N-dimethylmethanaminiumyl)ethyl method (1), the aminiumyl PIN prefix; was
+    2-(N,N-dimethylmethanaminiumyl)ethyl (method (1), the aminiumyl PIN prefix; was
     2-(trimethylazaniumyl)ethyl, spec docs/the workflow tooling/specs/2026-08-17--phase3-cationic-substituent-capability.md)."""
     m = Chem.MolFromSmiles("C[N+](C)(C)CC")
     attach = _terminal_attach(m)
@@ -72,7 +72,7 @@ def test_direct_attach_shape_unaffected_by_generic_namer():
     """The DIRECT-ATTACHMENT shape (cation itself IS attach_idx) is NOT
     reached through this generic ``name_substituent`` entry point at all --
     measured on HEAD (pre-fix): ``name_substituent`` calls
-    ``name_substituent_fragment(..., parent_chain=)`` (Tier 4, empty
+    ``name_substituent_fragment(..., parent_chain=[])`` (Tier 4, empty
     parent list), which blanks the ``parent_set`` Step 2e's direct-attach
     branch depends on, so it always falls to the decline regardless
     of structure. The REAL working direct-attach mechanism

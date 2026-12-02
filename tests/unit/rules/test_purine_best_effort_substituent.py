@@ -19,7 +19,7 @@ downstream /OPSIN round-trip gate.
 branch is UNAMBIGUOUSLY unidentified (`sub_info is None` for every atom in
 it), never partially-and-wrongly identified. A DIFFERENT, smaller molecule
 (`OP(=O)(O)OCn1cnc2c(N)ncnc21`, a bare phosphate directly on N9) is deliberately
-NOT used for a direct `name_substituted_purine` unit assertion here: probing
+NOT used for a direct `name_substituted_purine()` unit assertion here: probing
 it surfaced a PRE-EXISTING, separate bug -- `_identify_fused_substituent`'s
 functionalized-chain identifier mis-names the whole `-CH2-O-P(=O)(OH)2` branch
 as bare `hydroxymethyl` (2 atoms) while claiming (via `sub_info['atoms']`) to
@@ -49,7 +49,7 @@ _ACETYL_COA = (
     "OCC1OC(n2cnc3c(N)ncnc32)C(O)C1OP(=O)(O)O"
 )
 # Team-lead acceptance case #2: a phosphate arm directly on N9. NOT used for a
-# direct name_substituted_purine assertion (see module docstring); exercised
+# direct name_substituted_purine() assertion (see module docstring); exercised
 # only end-to-end, where the full pipeline's producer competition round-trips
 # correctly regardless of which internal candidate wins.
 _PHOSPHO_ARM_PURINE = "OP(=O)(O)OCn1cnc2c(N)ncnc21"
@@ -163,7 +163,7 @@ def test_acetyl_coa_end_to_end_best_effort_pipeline():
 def test_phospho_arm_purine_end_to_end_best_effort_pipeline():
     # Team-lead acceptance case #2, via the real pipeline (see module
     # docstring for why this is not also asserted as a direct
-    # name_substituted_purine call).
+    # name_substituted_purine() call).
     from orthonym import Orthonym
     from orthonym.validation.opsin_roundtrip import opsin_roundtrip_check
     from orthonym.jvm_budget import jvm_slots

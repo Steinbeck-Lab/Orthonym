@@ -1,17 +1,17 @@
-""" (1): the structures that are cyclophanes, read from the structure alone.
+"""the structures that are cyclophanes, read from the structure alone.
 
 The structure test behind the cyclic phane check and the cyclic phane producers. RDKit only; no
 engine naming code and no OPSIN, so that a check built on it is independent of the names it
 reads. Rules (the Blue Book, each line read with ``sed -n``):
 
-* "Preferred IUPAC names in phane nomenclature" (:23824); (:23826), item (1)
-  (:23828): "cyclophanes are cyclic phane structures containing one or more rings or ring
+* "Preferred IUPAC names in phane nomenclature";, item (1)
+  : "cyclophanes are cyclic phane structures containing one or more rings or ring
   systems, at least one ring or ring system of which must be a mancude system attached to
   adjacent atoms or chains at nonadjacent ring positions".
-* (:23831): "When the conditions given in for cyclic phane systems are not
+* "When the conditions given in for cyclic phane systems are not
   fulfilled, names of fused ring systems, bridged fused systems, or von Baeyer systems are
   preferred IUPAC names."
-* "Mancude systems attached to adjacent atoms of an alicyclic large ring." (:23833):
+* "Mancude systems attached to adjacent atoms of an alicyclic large ring.":
   such systems are fused or bridged fused, "A cyclophane name is not allowed" (the dodecahydro
   benzo[14]annulene example).
 
@@ -19,28 +19,28 @@ Reading of the rule: the rings of up to eight atoms that share an atom are the r
 systems of the skeleton (a larger ring is the macrocycle, not a component); each such system is
 one node, every other atom is one node. A cyclophane has a cycle in that node graph, and on the
 cycle a mancude system is entered and left at two atoms that are not bonded to each other.
-Mancude "Indicated hydrogen",:3557: "a mancude ring or ring system, i.e., one that
+Mancude ("Indicated hydrogen",: "a mancude ring or ring system, i.e., one that
 contains the maximum number of noncumulative double bonds") is read on the system alone: its
 hydride (every bond to an outside atom replaced by hydrogen) has every atom aromatic, or has the
 maximum number of noncumulative double bonds that its ring bonds allow (the indicated hydrogen of
 1H-indene or 9H-fluorene is the atom left over). RDKit leaves
 the furans of a conjugated macrocycle non-aromatic; the isolated ring is read instead. The
-porphyrin core is a retained parent (:51723 "porphyrin (fundamental parent structure)"), and the
+porphyrin core is a retained parent ("porphyrin (fundamental parent structure)"), and the
 tetrapyrrole macrocycles of its class (the reduced ones, the corrole, and those with nitrogen at the
 meso positions: porphyrazine, phthalocyanine) are read as that class, ASSUMED: the book names none of
 the last three. A structure with such a macrocycle and a separate cyclophane is judged on the cyclophane.
 
-The book states no size limit for a cyclophane (1),:23828;,:14800-:14801 "atoms and/or
+The book states no size limit for a cyclophane ("atoms and/or
 saturated or unsaturated chains as alternate components of a large ring"). The test judges a structure only
 where the book prints a phane PIN for it: its macrocycle has at least ten atoms (the smallest macrocycle of
-the book's cyclophane PIN rows is the ten-atom ring of the [2.2]metacyclophane name,:15021). Every other
+the book's cyclophane PIN rows is the ten-atom ring of the [2.2]metacyclophane name). Every other
 structure is unjudged, so a check built on the test abstains on it: a macrocycle of nine atoms or fewer
 ([5]metacyclophane, [6]metacyclophane, [1.1]metacyclophane, which the rings of up to eight atoms swallow or
 which fall under the minimum), a macrocycle whose only candidate ring system is partly hydrogenated (a tetralin: a hydro
 derivative is no mancude system), a ring system that RDKit cannot read as a hydride, and the tetrapyrrole class. A
 structure of these kinds keeps whatever name and label the engine gives it. A macrocycle of ten atoms or more closed
-across one polycyclic system by a chain is judged like any other: (:15033) prints
-'1(3,10)-fluoranthenacyclononaphane (I) (PIN)' (:15039), a phane PIN with one polycyclic amplificant and no other ring.
+across one polycyclic system by a chain is judged like any other: prints
+'1(3,10)-fluoranthenacyclononaphane (I) (PIN)', a phane PIN with one polycyclic amplificant and no other ring.
 """
 from __future__ import annotations
 
@@ -54,7 +54,7 @@ from .linear_phane import ring_system_hydride
 #: a ring of at most this many atoms belongs to a ring system of the skeleton; a larger one is the macrocycle
 _SMALL_RING = 8
 
-#: the smallest macrocycle of the book's cyclophane PIN rows (:15021); a structure whose macrocycles are smaller is unjudged
+#: the smallest macrocycle of the book's cyclophane PIN rows; a structure whose macrocycles are smaller is unjudged
 _MIN_MACROCYCLE = 10
 
 #: O, S, Se and Te with bonding number two carry no ring double bond
@@ -166,7 +166,7 @@ def _max_ring_double_bonds(mol: Chem.Mol, ring: Sequence[int]) -> int:
 
 def maximum_matching_size(graph: Dict[int, List[int]], atoms: List[int]) -> int:
     """The largest number of bonds of ``graph`` (atom -> neighbours) that no two share an atom, among the ``atoms``: the
-    maximum number of noncumulative double bonds of a ring system,:3557)."""
+    maximum number of noncumulative double bonds of a ring system."""
     best = 0
 
     def grow(todo: List[int], used: Set[int], size: int) -> None:
@@ -188,8 +188,8 @@ _MAX_MANCUDE_ATOMS = 30
 
 
 def is_mancude_system(mol: Chem.Mol, atoms: FrozenSet[int]) -> bool:
-    """ (1) 'a mancude system': the ring system ``atoms`` on its own, as its hydride, with the maximum number
-    of noncumulative double bonds,:3557); a ring system that needs indicated hydrogen (1H-indene, 9H-fluorene)
+    """ 'a mancude system': the ring system ``atoms`` on its own, as its hydride, with the maximum number
+    of noncumulative double bonds; a ring system that needs indicated hydrogen (1H-indene, 9H-fluorene)
     has it, a partly hydrogenated one (tetralin) does not."""
     got = ring_system_hydride(mol, atoms)
     if got is None:
@@ -204,7 +204,7 @@ def is_mancude_system(mol: Chem.Mol, atoms: FrozenSet[int]) -> bool:
     if not 5 <= hydride.GetNumAtoms() <= _MAX_MANCUDE_ATOMS:
         return False
     # a fused ring system only: two rings share a bond or nothing (a bridged system, the book lists apart from the mancude
-    # ones,:14902, shares more atoms; a spiro system shares one)
+    # ones, shares more atoms; a spiro system shares one)
     atom_rings = [set(r) for r in rings]
     if any(len(a & b) not in (0, 2) for i, a in enumerate(atom_rings) for b in atom_rings[i + 1:]):
         return False
@@ -257,7 +257,7 @@ def _holding_system(ring_systems: Sequence[FrozenSet[int]], atom: int) -> Option
 
 
 def p52_cyclophane_systems(mol: Optional[Chem.Mol]) -> List[FrozenSet[int]]:
-    """The atoms of each ring system that holds a cyclophane skeleton (1)), ordered by lowest
+    """The atoms of each ring system that holds a cyclophane skeleton, ordered by lowest
     atom index. A ring system is a group of rings that share two atoms or more (the macrocycle shares
     the atoms between the attachment atoms of a ring with it), so the whole skeleton of [2.2]paracyclophane
     is one system; rings that share one atom (spiro) are kept apart. A system that holds a tetrapyrrole
@@ -275,7 +275,7 @@ def p52_cyclophane_systems(mol: Optional[Chem.Mol]) -> List[FrozenSet[int]]:
     if not blocks:
         return []
     # the attachment atoms of a node are compared within one cycle: two ortho annulations on different
-    # macrocycles do not make a ring attached at nonadjacent positions,:23833)
+    # macrocycles do not make a ring attached at nonadjacent positions
     attached: Dict[Tuple[int, int], Set[int]] = {}
     for i, block in blocks.items():
         u, v, a, c = edges[i]
@@ -314,8 +314,8 @@ def _tetrapyrrole_atoms(mol: Chem.Mol) -> Set[int]:
     return core
 
 
-#: "Specification of double bonds" (:49684): "When more than seven nodes are present, all descriptors must be
-#: cited"; (:49237) says the same of a spiro system with a ring of eight members or more: the double bonds of its
+#: "Specification of double bonds": "When more than seven nodes are present, all descriptors must be
+#: cited"; says the same of a spiro system with a ring of eight members or more: the double bonds of its
 #: small rings are cited as well ('(2Z,6Z)-spiro[4.7]dodeca-2,6-diene (PIN)')
 _MIN_NODES_ALL_DESCRIPTORS = 8
 
@@ -323,10 +323,10 @@ _MIN_NODES_ALL_DESCRIPTORS = 8
 def large_cyclophane_ring_double_bonds(mol: Optional[Chem.Mol]) -> List[Tuple[int, int]]:
     """The double bonds inside a ring system of the skeleton of a cyclophane of more than seven nodes that are not aromatic in
     the isolated ring system, as atom index pairs (a hydro derivative or an indicated hydrogen ring: the double bond of
-    ``1^2Z`` in ``(1^2Z,2E)-1^1,1^4,1^5,1^6-tetrahydro-1(2,6)-pyridina-7(1,3)-benzenacyclododecaphan-2-ene (PIN)``,:49696).
+    ``1^2Z`` in ``(1^2Z,2E)-1^1,1^4,1^5,1^6-tetrahydro-1(2,6)-pyridina-7(1,3)-benzenacyclododecaphan-2-ene (PIN)``).
     The PIN cites a descriptor for each; a double bond of a mancude ring that is aromatic (benzene, furan, pyrrole) is cited by
     no name. The isolated ring system is read, not the molecule: RDKit leaves the furans of a conjugated macrocycle without
-    aromaticity. Empty when ``mol`` is no cyclophane in the sense of (1) (:mod:`.cyclophane` judges it); a ring system
+    aromaticity. Empty when ``mol`` is no cyclophane in the sense of (:mod:`.cyclophane` judges it); a ring system
     that is no hydride RDKit can read is not decided."""
     if not p52_cyclophane_systems(mol):
         return []
@@ -362,5 +362,5 @@ def is_phane_name(name: Optional[str]) -> bool:
 
 
 def is_p52_cyclophane(mol: Optional[Chem.Mol]) -> bool:
-    """True when ``mol`` has a cyclophane skeleton in the sense of (1)."""
+    """True when ``mol`` has a cyclophane skeleton in the sense of."""
     return bool(p52_cyclophane_systems(mol))

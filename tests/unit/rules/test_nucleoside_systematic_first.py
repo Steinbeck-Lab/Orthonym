@@ -1,9 +1,9 @@
 """Nucleosides and nucleotides: the systematic name is offered first, the nucleoside name is the fallback (K2).
 
- INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the compounds in
+INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the compounds in
 this Chapter", and the same paragraph: "When the full structure is known, a 'systematic name' may be generated in
-accordance with Rules described in Chapters through ". So 'adenosine' "RETAINED NAMES OF
-NUCLEOSIDES",:54943) and '5-methyluridine',:54963) are no PINs; the systematic substitutive name of the
+accordance with Rules described in Chapters through ". So 'adenosine' ("RETAINED NAMES OF
+NUCLEOSIDES") and '5-methyluridine' are no PINs; the systematic substitutive name of the
 molecule is offered first, as for the amino acids (E-AA) and the natural products (NPL), and labelled a PIN only when
 OPSIN reads it back with its stereodescriptors. Where no such name is built (guanosine, the nucleotides today), the
 nucleoside name ships below the PIN (tests/unit/data/test_retained_names_kept_below_pin.py).

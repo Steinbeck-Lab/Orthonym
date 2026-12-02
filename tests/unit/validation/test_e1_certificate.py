@@ -1,5 +1,5 @@
 # tests/unit/validation/test_e1_certificate.py
-"""v25 G1: E1 certificate — every heavy atom binds exactly once."""
+""": E1 certificate — every heavy atom binds exactly once."""
 import pytest
 from rdkit import Chem
 
@@ -147,7 +147,7 @@ def test_verify_partition_token_in_name_fails():
 
 
 def test_verify_partition_token_in_name_tolerates_terminal_e_elision():
-    # (a)/: a parent-hydride token's terminal 'e' is elided
+    # /a parent-hydride token's terminal 'e' is elided
     # before a vowel-initial ionic suffix, so the FULL token ('ethane') is
     # absent but its stem ('ethan') is present -> accepted on token-in-name.
     v = _verify_partition(ETHANOL, "ethan-1-ol",

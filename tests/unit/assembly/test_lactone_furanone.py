@@ -9,9 +9,9 @@ heteroatom of the parent (furan/pyran). The ring ester decomposes at perception 
 O -> ring heteroatom and the exocyclic =O -> oxo/-one).
 
 Targets verified by OPSIN round-trip:
-  O=C1OCC=C1 -> 2,5-dihydrofuran-2-one (== furan-2(5H)-one)
-  O=C1OC=CC=C1 -> pyran-2-one (== 2H-pyran-2-one)
-  CC(O)C1C=CC(=O)O1 -> 5-(1-hydroxyethyl)... furan-2-one form
+  O=C1OCC=C1                -> 2,5-dihydrofuran-2-one  (== furan-2(5H)-one)
+  O=C1OC=CC=C1              -> pyran-2-one             (== 2H-pyran-2-one)
+  CC(O)C1C=CC(=O)O1         -> 5-(1-hydroxyethyl)... furan-2-one form
 """
 import pytest
 from orthonym import Orthonym

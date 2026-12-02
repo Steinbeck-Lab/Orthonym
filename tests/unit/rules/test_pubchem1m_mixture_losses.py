@@ -1,26 +1,26 @@
 """PubChem 1M -- mixtures the paper run named and the breadth branch abstained (lane M).
 
-Two causes, both in the adduct assembly "Organic adducts": "Names are
+Two causes, both in the adduct assembly ("Organic adducts": "Names are
 formed by citing the names of individual compounds in the order of the formula connected
 by long (em) dashes"). The rows are PubChem rows (none is in eval/splits/a holdout split.json);
 every shipped name is read back by an independent OPSIN call to the input's full InChIKey
 (tests/support/rt_assert).
 
-  A A component is a compound of its own and has the hang budgets of one compound
+  A  A component is a compound of its own and has the hang budgets of one compound
      (``fragment_naming.own_hang_budgets``). The best-effort cage ceilings of 853298f0c (100
      skeletal atoms, 11 rings) let the von Baeyer analysis of a large spiro-fused component run
-     those budgets out, and the ``PerfBudgetExceeded`` of the nested ``name`` unwound to the
+     those budgets out, and the ``PerfBudgetExceeded`` of the nested ``name()`` unwound to the
      frame that owns the assembly's budgets, which abstained the whole drawing although every
      other component was named. A compound named alone meets the same trip at its outermost
-     ``name``, which offers the bounded rescue first, in the tier context of an outermost
+     ``name()``, which offers the bounded rescue first, in the tier context of an outermost
      call; the component now gets that offer (``adducts._budget_rescue_name``), then one run
      under the PIN ceilings of the von Baeyer analyses, where a ring system beyond them is
      refused at once (``adducts._pin_ceiling_name``). A spelling built for ``_readable_spellings``
      that runs its budgets out is left out instead of ending the adduct.
-  C A drawing of several fragments whose ions all carry one sign (photoacid-generator sulfonates:
+  C  A drawing of several fragments whose ions all carry one sign (photoacid-generator sulfonates:
      net charge -2 to -16, no cation) is routed to the POLY_ANION handler, whose neutralise-and-name
      pipeline names the acids (other species) and runs the budgets of the whole molecule out in
-     the nested namings of its drug-size components; the trip unwound to the outermost name,
+     the nested namings of its drug-size components; the trip unwound to the outermost name(),
      which abstained before the late recovery could offer the adduct of the ions as drawn. At the
      best-effort tier the pipeline now has the budgets of one compound, a trip is a producer that
      names nothing, and then the adduct of the CHARGED drawing is offered
@@ -28,9 +28,9 @@ every shipped name is read back by an independent OPSIN call to the input's full
   D A single compound whose main path and rescue both run the hang budgets out at the best-effort
      ceilings is named once more under the PIN ceilings (``Orthonym._try_pin_ceiling_rescue``, the
      shared rule of ``assembly.budget_rescue``), and ships only on an exact OPSIN read-back.
-  B The late recovery built the adduct name, OPSIN read it back to the input's full InChIKey,
+  B  The late recovery built the adduct name, OPSIN read it back to the input's full InChIKey,
      and ``_rt_match`` withdrew it because the canonical SMILES differ: OPSIN draws a
-     delocalised cation (imidazolium, azetium, benzothiazolium,...) on the other resonance
+     delocalised cation (imidazolium, azetium, benzothiazolium, ...) on the other resonance
      atom than the input has it, and a component's name spells either form. The exit asks every
      general tier for ``_shipped_name_round_trip`` alone (the full key, the radical graph and
      the protonation site); the recovery's adduct, and the stereo-emit check that reads it, are
@@ -54,7 +54,7 @@ EM = "—"
 
 
 # --------------------------------------------------------------------------
-# A a component that runs its hang budgets out
+# A  a component that runs its hang budgets out
 # --------------------------------------------------------------------------
 
 def _trips(*_a, **_k):
@@ -62,8 +62,8 @@ def _trips(*_a, **_k):
 
 
 def test_component_budget_trip_takes_the_t4_rescue(monkeypatch):
-    """The nested ``name`` of the component trips; the rescue names it, as it does at the
-    outermost ``name`` of a compound named alone."""
+    """The nested ``name()`` of the component trips; the rescue names it, as it does at the
+    outermost ``name()`` of a compound named alone."""
     monkeypatch.setattr(nm.Orthonym, "name", _trips)
     seen = []
 
@@ -97,7 +97,7 @@ def test_rescued_component_is_never_labelled_a_pin(monkeypatch):
 
 
 def test_rescue_runs_in_the_context_of_an_outermost_call(monkeypatch):
-    """The rescue of a compound named alone runs after the outermost ``name`` has unwound the
+    """The rescue of a compound named alone runs after the outermost ``name()`` has unwound the
     tier contexts it published; inside a mixture they are set, and the producer then ran the
     budget of the rescue out for components it names alone."""
     from orthonym.metrics.provenance import best_effort_ctx, general_fallback_ctx
@@ -176,7 +176,7 @@ def test_pin_ceilings_scope_overrides_the_tier_and_restores_it():
 
 def test_salt_ion_budget_trip_takes_the_t4_rescue(monkeypatch):
     """An ion of a salt is a compound of its own with the hang budgets of one compound
-    (``salts._name_organic_ion_best_effort``): a trip in its nested ``name`` is offered what a
+    (``salts._name_organic_ion_best_effort``): a trip in its nested ``name()`` is offered what a
     compound named alone is offered, instead of ending the whole salt."""
     from orthonym.rules import salts
     seen = []
@@ -219,7 +219,7 @@ def test_the_adduct_and_the_salt_share_one_rule_for_the_trip(monkeypatch):
 
 
 def _armed_scope():
-    fn.enter_name_scope("X")                 # depth 1, the budgets armed as at the outermost name
+    fn.enter_name_scope("X")                 # depth 1, the budgets armed as at the outermost name()
     guard = fn._fragment_guard
     before = (guard.perf_budget, guard.analysis_budget)
     assert None not in before
@@ -304,7 +304,7 @@ def test_mixture_with_a_component_that_runs_its_budgets_out_is_named(smiles, joi
 
 
 # --------------------------------------------------------------------------
-# B an adduct whose cation OPSIN draws on the other resonance atom
+# B  an adduct whose cation OPSIN draws on the other resonance atom
 # --------------------------------------------------------------------------
 
 #: A 1,3-substituted imidazolium (the ring cation of a PubChem 1M row of 13 components): the name
@@ -430,13 +430,13 @@ def test_pass_gives_no_pass_inside_the_pass(monkeypatch):
 # (a) Rule: the drawing as written is the structure to name (the contributor guide), and "General rule for
 # systematically naming cationic centers in parent hydrides" (the Blue Book) puts the suffix 'ium' on the
 # atom that carries the charge; the configuration of the drawn double bond is "Specification by
-# stereodescriptors 'E' and 'Z'" (:48271), method (b) here, so the name is labelled below the PIN.
-# (b) Independent check: OPSIN's own parse of the name (tests.support.rt_assert._independent_parse, not the engine)
-# puts the [N+] in the ring that holds no sulfur, the quinoline ring, as the input does; the old name's parse
-# puts it in the benzothiazole ring (``test_the_old_name_fails_the_charge_site_check``).
-# (c) Mutation: with the ring-ylidene prefix of a stereo-flagged bond switched off (the wide-tier producer of lane S,
-# ``ring_ylidene_carrier._ring_ylidene_bonds(..., allow_stereo=True)``) the tree gives the old name again
-# (``test_without_the_stereo_ylidene_prefix_the_old_name_returns``).
+# stereodescriptors 'E' and 'Z'", method (b) here, so the name is labelled below the PIN.
+#  (b) Independent check: OPSIN's own parse of the name (tests.support.rt_assert._independent_parse, not the engine)
+#      puts the [N+] in the ring that holds no sulfur, the quinoline ring, as the input does; the old name's parse
+#      puts it in the benzothiazole ring (``test_the_old_name_fails_the_charge_site_check``).
+#  (c) Mutation: with the ring-ylidene prefix of a stereo-flagged bond switched off (the wide-tier producer of lane S,
+#      ``ring_ylidene_carrier._ring_ylidene_bonds(..., allow_stereo=True)``) the tree gives the old name again
+#      (``test_without_the_stereo_ylidene_prefix_the_old_name_returns``).
 CYANINE_ETHANE = "CN\\1C2=CC=CC=C2S/C1=C\\C3=CC=[N+](C)C4=CC=CC=C34.CC"
 CYANINE_ETHANE_NAME = ("1-methyl-4-[(1Z)-(3-methyl-2,3-dihydro-1,3-benzothiazol-2-ylidene)methyl]quinolin-1-ium"
                        f"{EM}ethane (1/1)")
@@ -494,7 +494,7 @@ def test_cationic_adduct_is_named(smiles):
 
 
 # --------------------------------------------------------------------------
-# C an adduct of anions only (no cation in the drawing)
+# C  an adduct of anions only (no cation in the drawing)
 # --------------------------------------------------------------------------
 
 def _poly_anion_handler(monkeypatch, *, pipeline, adduct, verdict="verified", flags=None):
@@ -575,7 +575,7 @@ def test_adduct_of_two_sulfonate_anions_is_named(smiles):
 
 
 # --------------------------------------------------------------------------
-# S one naming per component and top-level naming (speed)
+# S  one naming per component and top-level naming (speed)
 # --------------------------------------------------------------------------
 
 @pytest.fixture
@@ -679,7 +679,7 @@ def test_spellings_and_readable_spellings_are_computed_once_per_scope(monkeypatc
 
 
 # --------------------------------------------------------------------------
-# D a single compound that runs the hang budgets out at the best-effort ceilings
+# D  a single compound that runs the hang budgets out at the best-effort ceilings
 # --------------------------------------------------------------------------
 
 def _best_effort_namer():
@@ -720,7 +720,7 @@ def test_pin_ceiling_name_is_labelled_below_the_pin(monkeypatch):
 
 
 def test_boundary_offers_the_pin_ceiling_run_after_the_t4_rescue(monkeypatch):
-    """The outermost name converts the trip of the main path into the offers of
+    """The outermost name() converts the trip of the main path into the offers of
     ``_try_perf_budget_t4_rescue`` and then ``_try_pin_ceiling_rescue``."""
     from orthonym.assembly import budget_rescue
     order = []

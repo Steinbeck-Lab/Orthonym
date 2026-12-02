@@ -2,7 +2,7 @@
 
 The wider tiers name a molecule in one pass with the breadth producers in it, so the ring cascade could name it on a
 ring parent that cites the principal characteristic group as a prefix: an amide as a prefix of a phenol, the two
-ring C=O of a bicyclic lactam as 'dioxo' on an indole parent.: the parent has the maximum number of
+ring C=O of a bicyclic lactam as 'dioxo' on an indole parent. the parent has the maximum number of
 principal characteristic groups. The cascade notes such a name and the PIN tier is asked for that molecule only; its
 row is taken when it is a PIN read back directly. A PIN that only a twin spelling verifies is not taken: the wider
 tiers ship the name OPSIN reads (user decision 2026-10-22).
@@ -29,7 +29,7 @@ _PIN_CASES = [
     # the principal group sits on a ring that is not the cascade's parent
     ("CN1C(=O)[C@@]2(O)NC(=O)[C@]1(C)SS[C@@H]2c1c[nH]c2ccccc12",
      "(1S,4R,5S)-5-hydroxy-4-(1H-indol-3-yl)-1,8-dimethyl-2,3-dithia-6,8-diazabicyclo[3.2.2]nonane-7,9-dione"),
-    # the final floor names an azanium cation on a ring parent: a cation is senior to an amide)
+    # the final floor names an azanium cation on a ring parent (a cation is senior to an amide)
     ("CCNC(=O)C[NH+](CC)[C@@H](C)C(=O)N[C@@H]1CCC[C@@H]([C@@H]1C)C",
      "(2S)-1-{[(1R,2S,3S)-2,3-dimethylcyclohexyl]amino}-N-ethyl-N-[2-(ethylamino)-2-oxoethyl]-1-oxopropan-2-aminium"),
     ("CCNC(=O)C[NH+](CC)[C@@H](C)C(=O)NC1CCCC(C)C1C",
@@ -112,7 +112,7 @@ def _asks_of_the_pin_tier(monkeypatch, smiles, tier):
 
 @pytest.mark.parametrize("tier", ["valid", "complete"])
 def test_a_final_floor_name_of_a_nitrogen_cation_asks_the_pin_tier(tier, monkeypatch):
-    """ (cationic centers on characteristic groups): the class the final-floor ask was built for, a formal
+    """(cationic centers on characteristic groups): the class the final-floor ask was built for, a formal
     positive charge on a nitrogen atom, is still asked at the tiers that run it."""
     asks, row = _asks_of_the_pin_tier(monkeypatch, _FLOOR_NITROGEN_CATION, tier)
     assert asks >= 1, row
@@ -146,7 +146,7 @@ def test_a_final_floor_name_without_a_nitrogen_cation_does_not_ask(smiles, tier,
     ("CCO", False),
 ])
 def test_only_a_nitrogen_cation_asks_the_pin_tier(smiles, expected):
-    """ (cationic centres): a charge-separated nitro, N-oxide or azide drawing is no cation, so the final-floor
+    """(cationic centres): a charge-separated nitro, N-oxide or azide drawing is no cation, so the final-floor
     ask (valid and complete only) is not made for it."""
     from rdkit import Chem
 

@@ -1,9 +1,9 @@
 """The twin of the '-aminiumyl' PIN prefix of a nitrogen with three methyl groups (``validation.twin_spellings``,
 rule ``aminiumyl_azaniumyl``).
 
- "Cationic substituent groups" (the Blue Book), method (1):42296 "all prefix names are formed by adding the
-suffixes 'yl', 'ylidene', etc. to the cation name",:42299 "Method (1) leads to preferred IUPAC names"; the cation name is
-'N,N,N-trimethylmethanaminium (PIN)' (:41438); (:42473) '(N,N-dimethylmethanaminiumyl)acetate (PIN)
+"Cationic substituent groups" (the Blue Book), method (1) "all prefix names are formed by adding the
+suffixes 'yl', 'ylidene', etc. to the cation name", "Method (1) leads to preferred IUPAC names"; the cation name is
+'N,N,N-trimethylmethanaminium (PIN)'; '(N,N-dimethylmethanaminiumyl)acetate (PIN)
 (trimethylammoniumyl)acetate'. OPSIN reads no '-aminiumyl' prefix and reads the azane-based spelling, so the PIN spelling is
 verified through that twin (the maintainers' ruling of 2026-11-01).
 """
@@ -55,7 +55,7 @@ def test_a_wider_tier_spells_the_azaniumyl_form_and_the_default_tier_the_pin():
     ("C[N+](C)(C)CCCC(=O)[O-]", "4-(N,N-dimethylmethanaminiumyl)butanoate", "pin_verified"),
     ("C[N+](C)(C)CCOP(=O)([O-])OCC(O)CO", "2,3-dihydroxypropyl 2-(N,N-dimethylmethanaminiumyl)ethyl phosphate",
      "pin_verified"),
-    ("C[N+](C)(C)[C-](C)C", "2-(N,N-dimethylmethanaminiumyl)propan-2-ide", "pin_verified"),        #:42517
+    ("C[N+](C)(C)[C-](C)C", "2-(N,N-dimethylmethanaminiumyl)propan-2-ide", "pin_verified"),        #
     ("C[N+](C)(C)CCOS(=O)(=O)[O-]", "2-(N,N-dimethylmethanaminiumyl)ethyl sulfate", "pin_verified"),
     ("C[N+](C)(C)c1ccccc1C(=O)[O-]", "2-(N,N-dimethylmethanaminiumyl)benzoate", "pin_verified"),
 ])

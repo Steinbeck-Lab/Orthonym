@@ -39,8 +39,8 @@ def _tf(smiles, attach):
 
 # Roadmap N5 (name-quality lane L2): the book's spellings. The fragment is the whole
 # molecule, so no parent atom is there for the acyl names: the carbonyl carbon is a
-# methyl with its prefixes, 'oxo(phenyl)methyl', the Blue Book);
-# 'cyclohexyl' (1),:15813). The replacement spellings, with the book
+# methyl with its prefixes, 'oxo(phenyl)methyl' (the Blue Book);
+# 'cyclohexyl'. The replacement spellings, with the book
 # spellings switched off, are pinned below.
 @pytest.mark.parametrize("smiles,attach,expected", [
     # benzoyl: -C(=O)-Ph, attach = carbonyl C (idx 1 in O=Cc1ccccc1)
@@ -79,8 +79,8 @@ def test_ring_attachment_still_composite_unchanged():
     mol, frag, at = _tf("C1CCCCC1", 0)
     got = terminal_fragment_name(mol, frag, at)
     assert got is not None
-    # roadmap N5d (name-quality lane L2): 'cyclohexyl' (1), the Blue Book;
-    # (c),:2913); 'cyclohexan-1-yl' with the book spellings switched off
+    # roadmap N5d (name-quality lane L2): 'cyclohexyl' (the Blue Book;
+    #); 'cyclohexan-1-yl' with the book spellings switched off
     assert got.name == "cyclohexyl"
     from orthonym.assembly.book_prefixes import mechanical_forms
     with mechanical_forms():

@@ -1,8 +1,8 @@
 """A silylidene or germylidene ligand on a metal admitted to bonded names (``rules.organometallics.
 _multiply_bonded_ligand_name``).
 
- "Definitions of terms" (the Blue Book): "names for substituent groups as defined in Section can
-also be used as ligand names"; "Specific method and retained names" (:40476) names the Group 14 radical
+"Definitions of terms" (the Blue Book): "names for substituent groups as defined in Section can
+also be used as ligand names"; "Specific method and retained names" names the Group 14 radical
 with two hydrogen atoms removed from one atom '-ylidene' ('silylidene'). The metal's oxidation number must be one of
 its charges in ``data/metal_scope.py`` (``perception.metals.bonded_valence_ok``). No PIN.
 """

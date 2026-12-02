@@ -39,8 +39,8 @@ class TestStereoFreeSteroids:
         assert "(R)" not in name and "(S)" not in name, f"Unexpected stereo in: {name}"
         # Should contain steroid-related naming
         assert "stigmast" in name.lower() or "ol" in name.lower()
-        # "Five-membered ring requirement" (the Blue Book-23710): the fusion
-        # name is the PIN; a stereoparent name would imply configuration,:51047).
+        # "Five-membered ring requirement" (the Blue Book): the fusion
+        # name is the PIN; a stereoparent name would imply configuration.
         assert "cyclopenta[a]phenanthrene" in name, name
         from tests.support.rt_assert import assert_full_rt
         assert_full_rt(name, smiles)
@@ -52,7 +52,7 @@ class TestStereoFreeSteroids:
         assert name is not None
         assert "(R)" not in name and "(S)" not in name, f"Unexpected stereo in: {name}"
         assert "ergost" in name.lower() or "ol" in name.lower()
-        # "Five-membered ring requirement" (the Blue Book-23710), as above.
+        # "Five-membered ring requirement" (the Blue Book), as above.
         assert "cyclopenta[a]phenanthren" in name, name
         from tests.support.rt_assert import assert_full_rt
         assert_full_rt(name, smiles)

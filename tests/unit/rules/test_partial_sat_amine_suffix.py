@@ -2,7 +2,7 @@
 (follow-on to DEFECT-hydro-fused-substituent-locants.md).
 `1,2,3,4-tetrahydronaphthalen-1-amine` is a Blue Book PIN (the Blue Book);
 the `-ol` sibling already worked, this adds the amine. Each emission full-InChIKey
-round-trips; seniority: amine < alcohol) and 0-wrong are asserted.
+round-trips; seniority (amine < alcohol) and 0-wrong are asserted.
 """
 from rdkit import Chem
 from rdkit.Chem import inchi

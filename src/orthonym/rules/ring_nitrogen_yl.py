@@ -1,7 +1,7 @@
 """The nitrogen of a ring that is a substituent of a ring parent.
 
 A nitrogen bonded to the parent ring and to two carbons of a ring of its own is the free valence
-of that ring: 'piperidin-1-yl' "General methodology for naming substituent groups",
+of that ring: 'piperidin-1-yl' ("General methodology for naming substituent groups",
 the heteromonocyclic parent hydride with the free valence at its nitrogen, locant 1), '1H-pyrrol-1-yl',
 '9H-carbazol-9-yl'. It is no amino group whose two substituents are chains: the carbons around such a
 ring are all-carbon and walk as an 'alkyl' group of the carbons of the ring (``-N1CCCCC1`` read as
@@ -45,8 +45,8 @@ def ring_yl_branch_in_scope(mol, fragment_atoms: Iterable[int], parent_atoms: It
     """``ring_yl_in_scope`` for a fragment bonded to the parent through a chain: the fragment holds a ring, every
     ring system in it is within the bounds, the whole fragment has at most ``MAX_RING_YL_SYSTEM`` atoms, and
     the parent ring system bears at least as many principal characteristic groups as every other ring system
-    : '2-[(decahydronaphthalen-1-yl)methyl]benzene-1,3-diol'). A tie is accepted here: the criteria after
-     are not applied, and the name still goes through the read-back and the spelling checks. The size limit
+    ('2-[(decahydronaphthalen-1-yl)methyl]benzene-1,3-diol'). A tie is accepted here: the criteria after
+    are not applied, and the name still goes through the read-back and the spelling checks. The size limit
     of the writers guards against naming a ring as the parent of a molecule whose parent is another ring;
     the groups tell which ring that is."""
     fragment = set(fragment_atoms)
@@ -87,10 +87,10 @@ def _ring_group(mol, atom_idx: int):
 
 def large_substituent_in_scope(mol, start_idx: int, sub_atoms, ring_atoms) -> bool:
     """A substituent of more than ten atoms that the benzene collector still names: a ring-nitrogen '-yl' group
-    (``ring_nitrogen_yl``), an 'a' chain ('4-(2,5,8,11-tetraoxatridecan-13-yl)benzoic acid', or a
-    group without a ring atom: a chain on a ring is a substituent of the ring whatever its length,
+    (``ring_nitrogen_yl``), an 'a' chain ('4-(2,5,8,11-tetraoxatridecan-13-yl)benzoic acid') or a
+    group without a ring atom: a chain on a ring is a substituent of the ring whatever its length
     (the Blue Book) "Names of cyclic hydrocarbons substituted by chains are formed by substituting chains,
-    saturated or unsaturated, into rings... This rule must be strictly applied in the context of preferred IUPAC
+    saturated or unsaturated, into rings ... This rule must be strictly applied in the context of preferred IUPAC
     names" ('5-[(11E)-heptadec-11-en-1-yl]benzene-1,3-diol'). A chain with a double bond to oxygen (the ester, acyl or
     acid group of carbon, phosphorus or sulfur) is left to the routes that name it as such: the substituent namer cites it as 'oxobutoxy' and the
     like, a worse name than the ester name another route gives."""

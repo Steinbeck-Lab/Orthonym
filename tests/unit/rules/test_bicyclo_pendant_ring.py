@@ -2,7 +2,7 @@
 Regression test for the bicyclo pendant-ring scope bug (a phase, beta-lactam layer 1).
 
 `is_bicyclo_system`'s zero-bridge ring-size guard (bicyclo.py, the
-`if lengths and min(lengths) == 0:` block) used to read `ri.AtomRings`
+`if lengths and min(lengths) == 0:` block) used to read `ri.AtomRings()`
 (whole-molecule SSSR) instead of the connected-component ring scope already
 computed a few lines earlier (`ring_atoms_set`, via
 `_get_largest_connected_ring_component`). That meant ANY pendant substituent
@@ -46,7 +46,7 @@ class TestPendantRingDoesNotBlockBicyclo:
         """
         Penicillin-G-like penam core (fused beta-lactam + thiazolidine,
         zero-length bridge) with a pendant phenyl on the acylamino side
-        chain. Before the fix, ri.AtomRings over the WHOLE molecule
+        chain. Before the fix, ri.AtomRings() over the WHOLE molecule
         included the phenyl's 6-ring, inflating sorted ring sizes to
         [4, 5, 6] so ring_sizes[-2] (5) >= 5 tripped the "route to fused"
         branch and is_bicyclo_system returned False -- even though the
@@ -91,7 +91,7 @@ class TestPendantRingDoesNotBlockBicyclo:
         block `is_bicyclo_system` outright (0 calls before the fix). We do
         not assert a full/correct final name -- the substituent (acylamino)
         spelling is a separate, not-yet-fixed layer, and the top-level
-         gate is expected to suppress a wrong candidate for it,
+        gate is expected to suppress a wrong candidate for it,
         which is correct 0-wrong behaviour, not a test failure.
         """
         import orthonym.assembly.composer as composer_module
@@ -129,7 +129,7 @@ class TestVonBaeyerByteIdenticalRegression:
     """
 
     CASES = [
-        ("C1CC2CCC1C2", "bicyclo[2.2.1]heptane"),  # R11 (2026-09-25, pre-existing-failures plan, Task 5)::9881, only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)":2038
+        ("C1CC2CCC1C2", "bicyclo[2.2.1]heptane"),  # R11 (2026-09-25, pre-existing-failures plan, Task 5): only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)"
         (
             "OC(=O)C1N2C(=O)CC2SC1(C)C",
             "3,3-dimethyl-7-oxo-4-thia-1-azabicyclo[3.2.0]heptane-2-carboxylic acid",
@@ -145,13 +145,13 @@ class TestVonBaeyerByteIdenticalRegression:
         ("C1CC2CCC1(C)C2", "1-methylbicyclo[2.2.1]heptane"),
         ("OC1CC2CCC1CC2", "bicyclo[2.2.2]octan-2-ol"),
         ("C1CC2CC1C(=O)C2", "bicyclo[2.2.1]heptan-2-one"),
-        # M4#1: main bridge maximized (2) before symmetric division,
+        # M4#1 main bridge maximized (2) before symmetric division,
         # so tricyclo[5.2.2.0^2,6] (main bridge 2) is preferred over the older
         # tricyclo[4.3.0.2^2,5] (main bridge 0). Since 7ea3918e4 (2026-10-07) this all-carbon
         # C11 cage has a fusion reading (indene + ethano bridge) and is named as a bridged
         # fused system before the von Baeyer path: (the Blue Book) with the
         # seniority "fused ring systems > bridged fused systems > non-fused bridged systems"
-        # (:23843) and the example:23875/:23883 "the bridged fused ring name is preferred to
+        # and the example "the bridged fused ring name is preferred to
         # the von Baeyer name". OPSIN 2.9.0 reads 'octahydro-1H-4,7-ethanoindene' back to the
         # full an InChIKey, the same key as the von Baeyer spelling.
         ("C1CC2CCC1C1CCCC21", "octahydro-1H-4,7-ethanoindene"),

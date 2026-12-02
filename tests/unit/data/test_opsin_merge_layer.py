@@ -12,7 +12,7 @@ class TestMergeLayerBehavior:
     """Tests for merge layer in data/__init__.py."""
 
     def test_hand_curated_wins_conflict(self):
-        """Hand-curated entries take precedence over OPSIN imports ."""
+        """Hand-curated entries take precedence over OPSIN imports."""
         from orthonym.data import ALL_RETAINED_NAMES
 
         # benzene is in both hand-curated and OPSIN
@@ -24,8 +24,8 @@ class TestMergeLayerBehavior:
         2026-09-26 (wp7) change-asserted-value: was 'more than 50 OPSIN-only
         entries in ALL_RETAINED_NAMES'. An OPSIN-import name now enters the PIN
         lookup only with Blue Book PIN evidence (data._OPSIN_IMPORT_PIN_EVIDENCE:
-        printed '(PIN)', prose such as:41017, or a ruling); the other
-        promoted names ('lepidine',...) live in OPSIN_UNVERIFIED_RETAINED_NAMES,
+        printed '(PIN)', prose such as or a ruling); the other
+        promoted names ('lepidine', ...) live in OPSIN_UNVERIFIED_RETAINED_NAMES,
         still served by get_retained_name (recorded non-PIN) and as the last-resort
         whole-molecule name. Mutation: reverting the split puts all of them back in
         ALL_RETAINED_NAMES and fails the disjointness below."""
@@ -46,13 +46,13 @@ class TestMergeLayerBehavior:
         assert not (unverified_only & set(ALL_RETAINED_NAMES))
 
     def test_backward_compatible_alias(self):
-        """RETAINED_NAMES is the same object as ALL_RETAINED_NAMES ."""
+        """RETAINED_NAMES is the same object as ALL_RETAINED_NAMES."""
         from orthonym.data import RETAINED_NAMES, ALL_RETAINED_NAMES
 
         assert RETAINED_NAMES is ALL_RETAINED_NAMES
 
     def test_get_retained_name_uses_merged(self):
-        """get_retained_name searches the merged dictionary."""
+        """get_retained_name() searches the merged dictionary."""
         from orthonym.data import get_retained_name, ALL_RETAINED_NAMES
         from orthonym.data.retained_names import RETAINED_NAMES as hand_curated
 
@@ -70,7 +70,7 @@ class TestMergeLayerBehavior:
         )
 
     def test_has_retained_name_uses_merged(self):
-        """has_retained_name checks the merged dictionary."""
+        """has_retained_name() checks the merged dictionary."""
         from orthonym.data import has_retained_name, ALL_RETAINED_NAMES
         from orthonym.data.retained_names import RETAINED_NAMES as hand_curated
 
@@ -85,7 +85,7 @@ class TestMergeLayerBehavior:
         assert has_retained_name(opsin_only_smi) is True
 
     def test_all_opsin_entries_have_is_pin_false(self):
-        """All OPSIN import entries have is_pin=False ."""
+        """All OPSIN import entries have is_pin=False."""
         from orthonym.data.opsin_imports import (
             OPSIN_ARYL_GROUPS,
             OPSIN_SIMPLE_GROUPS,
@@ -139,7 +139,7 @@ class TestMergeLayerBehavior:
         )
 
     def test_register_retained_name_still_works(self):
-        """register_retained_name modifies ALL_RETAINED_NAMES."""
+        """register_retained_name() modifies ALL_RETAINED_NAMES."""
         from orthonym.data import (
             ALL_RETAINED_NAMES,
             register_retained_name,

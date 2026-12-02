@@ -1,10 +1,10 @@
-"""Hydrogen ions and isotopic dihydrogens as adduct components "Names for hydrogen atoms and ions", Table 8.1,
-the Blue Book; nuclide descriptors,:43728; "Organic adducts",:3765).
+"""Hydrogen ions and isotopic dihydrogens as adduct components ("Names for hydrogen atoms and ions", Table 8.1,
+the Blue Book; nuclide descriptors; "Organic adducts").
 
 OPSIN reads none of 'hydron', 'deuteron', '(2H2)dihydrogen', and reads a dihydrogen beside a radical as one
 component; such a name ships through ``validation.hydrogen_word_read_back`` (each component read on its own) only when
 it reproduces the drawn structure with every hydrogen an atom, because the standard InChIKey puts a hydron into its
-protonation layer. Never a PIN,:4667: mixed adducts have none).
+protonation layer. Never a PIN (: mixed adducts have none).
 """
 import pytest
 from rdkit import Chem
@@ -127,6 +127,6 @@ def test_a_neutral_metal_beside_ions_takes_its_zero_oxidation_number(smiles, nam
 def test_a_bare_metal_beside_a_hydron_takes_its_zero_oxidation_number(smiles, name):
     """A reader that balances the charges of an adduct gives a bare metal word the charge of the ions beside it
     ('ethanol—palladium—hydron' reads Pd2+); the last producer of a mixture name cites the neutral atom drawn as
-    'palladium(0)', as the adduct body does, the Blue Book)."""
+    'palladium(0)', as the adduct body does (the Blue Book)."""
     r = name_best_effort(smiles)
     assert (r["name"], r["tier"], r["is_pin"]) == (name, "systematic_verified", False), r

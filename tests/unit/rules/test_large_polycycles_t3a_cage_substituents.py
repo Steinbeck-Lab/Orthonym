@@ -5,13 +5,13 @@ heteroatom-bearing carbon branch by its carbon count ('1-bromoadamantane' came o
 'tricyclo[3.3.1.1^3,7]decane', a bromomethyl branch as 'methyl'). The collector now declines such
 a cage, and builds the name through the shared substituent cascade (``rules.cage_substituents``).
 
- (the Blue Book): "Halogen compounds... are named in two ways: (1) by substitutive
-nomenclature, using the prefixes 'bromo', 'chloro', 'fluoro', and 'iodo'...". "Nitro and
-nitroso compounds" (the Blue Book,:25935): "Compounds containing the -NO2 or -NO group are
-named by means of the prefixes 'nitro' and 'nitroso'...".
+(the Blue Book): "Halogen compounds ... are named in two ways: (1) by substitutive
+nomenclature, using the prefixes 'bromo', 'chloro', 'fluoro', and 'iodo' ...". "Nitro and
+nitroso compounds" (the Blue Book): "Compounds containing the -NO2 or -NO group are
+named by means of the prefixes 'nitro' and 'nitroso' ...".
 
 The adamantane rows are named at the strict path and declined by the default tier, because
-adamantane is a retained parent "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES",
+adamantane is a retained parent ("RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES",
 the Blue Book: "The retained names adamantane and cubane are used in general nomenclature
 and as preferred IUPAC names."): their von Baeyer names are not PINs (Task 12 builds the retained
 names). The nortricyclene rows have no retained name and no fusion reading, so the von Baeyer
@@ -54,9 +54,9 @@ def test_best_effort_gives_the_strict_name(label):
 
 @pytest.mark.unit
 @pytest.mark.parametrize("smiles,token", [
-    (L["V01_1bromoadamantane_F6"], "1-bromo"),                   #:25768
+    (L["V01_1bromoadamantane_F6"], "1-bromo"),                   #
     (L["V02_1fluoroadamantane_F6"], "1-fluoro"),
-    (L["V03_1nitroadamantane_F6"], "1-nitro"),                   #:25935
+    (L["V03_1nitroadamantane_F6"], "1-nitro"),                   #
     (L["V04_1bromomethyladamantane_F6"], "1-(bromomethyl)"),
     (L["V08_1methylsulfanyladamantane_F6"], "1-(methylsulfanyl)"),
     ("BrCOC12CC3CC(CC(C3)C1)C2", "1-(bromomethoxy)"),            # the alkoxy-table hole
@@ -94,7 +94,7 @@ def test_a_branch_the_cascade_cannot_spell_declines_the_cage():
 ])
 def test_a_branch_that_can_be_the_principal_group_is_not_spelled_as_a_prefix(smiles):
     """A prefix form of a group that can be the suffix ('carbamoyl', '(dimethylamino)') on a cage
-    that has no senior group is not the preferred name, the Blue Book, Table 4.1:
+    that has no senior group is not the preferred name (the Blue Book, Table 4.1:
     "classes expressed by suffixes (classes 1 through 20)"): the collector declines the cage and the
     producers that choose the principal group name the molecule."""
     from rdkit import Chem

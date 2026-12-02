@@ -1,4 +1,4 @@
-""" selection of the fused ring system that is bridged, for every parent the
+"""selection of the fused ring system that is bridged, for every parent the
 package names (slice S2): (a) rings, (b) skeletal atoms, (c) heteroatoms, (d) the senior
 ring system, (e)-(h) divalent bridges; (two rings of five or more members)."""
 from dataclasses import replace
@@ -16,15 +16,15 @@ def _splits(smiles):
 
 
 @pytest.mark.parametrize("smiles,parent,bridge_sizes", [
-    ("C1=CC2=CC3=CC=C(C3)C2=C1", "azulene", [1]),                    #:19855
-    ("C1=CC23C=CCC2=CC(=C1)CC3", "azulene", [2]),                    #:14653
-    ("c1cc2c3ccn2Cc1c3", "indole", [1]),                             #:14253
-    ("C1=CC23C=CC(C=C2OC1)CC3", "1-benzopyran", [2]),                #:14648
-    ("C1=CC23COCC2(C=C1)C3", "2-benzofuran", [1]),                   #:24653
-    ("C1=CC2CCC1=C1Sc3ccccc3C=C12", "thioxanthene", [2]),            #:14193
-    ("C1=C2CC(=C1)C1=C2OC2=C(O1)C1=CC=C2C1", "oxanthrene", [1, 1]),  #:14187
-    ("C1=CC2=C3C=c4ccc(o4)=CC3=C1C2", "benzo[8]annulene", [1, 1]),   #:14189
-    ("C1=CC2=C3C4=CCC(=C3C=C1C2)C4", "benzo[7]annulene", [1, 1]),    #:19831
+    ("C1=CC2=CC3=CC=C(C3)C2=C1", "azulene", [1]),                    #
+    ("C1=CC23C=CCC2=CC(=C1)CC3", "azulene", [2]),                    #
+    ("c1cc2c3ccn2Cc1c3", "indole", [1]),                             #
+    ("C1=CC23C=CC(C=C2OC1)CC3", "1-benzopyran", [2]),                #
+    ("C1=CC23COCC2(C=C1)C3", "2-benzofuran", [1]),                   #
+    ("C1=CC2CCC1=C1Sc3ccccc3C=C12", "thioxanthene", [2]),            #
+    ("C1=C2CC(=C1)C1=C2OC2=C(O1)C1=CC=C2C1", "oxanthrene", [1, 1]),  #
+    ("C1=CC2=C3C=c4ccc(o4)=CC3=C1C2", "benzo[8]annulene", [1, 1]),   #
+    ("C1=CC2=C3C4=CCC(=C3C=C1C2)C4", "benzo[7]annulene", [1, 1]),    #
     ("C1=CC2C3C=CC(C3)C2C1", "indene", [1]),                         # dicyclopentadiene
     ("C12=CC=C(C3=C4C=5C6=CC=C(C5C(=C13)C4)C6)C2", "anthracene", [1, 1, 1]),  # three bridges
 ])
@@ -35,7 +35,7 @@ def test_the_bridged_parent_is_found(smiles, parent, bridge_sizes):
 
 
 @pytest.mark.parametrize("smiles,parent,bridge_sizes", [
-    # (b) (:14271) "include the maximum number of skeletal atoms", ex.:14277
+    # "include the maximum number of skeletal atoms", ex.
     # (17 atoms rather than 16): the larger parent wins over naphthalene + a longer bridge
     ("C1CC2CCCC1c1ccccc12", "benzo[7]annulene", [2]),       # not 1,4-propanonaphthalene
     ("c1ccc2c(c1)CC1CCCC2C1", "benzo[8]annulene", [1]),     # not 1,3-propanonaphthalene
@@ -61,9 +61,9 @@ def test_criterion_b_names(smiles, name):
 
 
 def test_criterion_d_indole_is_senior_to_indolizine():
-    #:14253 '1,5-methanoindole (PIN)': the indolizine reading of the same skeleton ties on
-    # (a)-(c); (d) (:14289, "see ") decides by the heteroatom locants (N1 < N4), as
-    # in:14329 ("the locant set '1,2,4'... is lower than the locant set '1,3,9'")
+    # '1,5-methanoindole (PIN)': the indolizine reading of the same skeleton ties on
+    # (a)-(c); (d) ("see ") decides by the heteroatom locants (N1 < N4), as
+    # in ("the locant set '1,2,4' ... is lower than the locant set '1,3,9'")
     mol = Chem.MolFromSmiles("c1cc2c3ccn2Cc1c3")
     system = ring_system(mol)
     unsat = selection.ring_unsaturation(mol, system)
@@ -78,7 +78,7 @@ def test_criterion_d_indole_is_senior_to_indolizine():
 
 
 def test_ears_are_whole_chains_between_branch_atoms():
-    # (:14043): a divalent bridge is joined to the fused ring system at its two
+    #: a divalent bridge is joined to the fused ring system at its two
     # ends only, so it is a whole chain of atoms with two ring-system neighbours
     mol = Chem.MolFromSmiles("C1CC2CCCC1c1ccccc12")
     sizes = sorted(len(c) for c in ears(mol, ring_system(mol)))
@@ -87,9 +87,9 @@ def test_ears_are_whole_chains_between_branch_atoms():
 
 @pytest.mark.parametrize("smiles", [
     "C1CC2C1C1CCC2C1",                         # tricyclo[4.2.1.0^2,5]nonane: every fused
-                                               # residual has one ring of 5+:23710)
+                                               # residual has one ring of 5+
     "C1=CC=C2C(=C1)C1c3ccccc3C2c2ccccc21",     # triptycene: a ring bridge ([1,2]benzeno,
-                                               #:14418) ranks first and is not spelled
+                                               #) ranks first and is not spelled
     "c1ccc2ccccc2c1",                          # a fused ring system has no bridge
     "C1CC2CCC1C2",                             # norbornane: no fused parent
 ])
@@ -100,14 +100,14 @@ def test_no_bridged_fused_reading(smiles):
 
 def test_the_ethano_and_etheno_readings_are_both_offered_to_criterion_j():
     # 2H,7H-4a,7-ethano-1-benzopyran: the -CH2-CH2- and -CH=CH- links both leave a
-    # 1-benzopyran; build applies (j) (:14395)
+    # 1-benzopyran; build() applies (j) ()
     _, splits = _splits("C1=CC23C=CC(C=C2OC1)CC3")
     assert sorted(s.n_double for s in splits) == [2, 3]
 
 
 @pytest.mark.parametrize("smiles,parents", [
     # xanthene (three rings in a horizontal row) and 6H-dibenzo[b,d]pyran (two rows):
-    # (b) (:19740, ex.:19759 'anthracene (PIN) > phenanthrene (PIN)') ranks
+    # (ex. 'anthracene (PIN) > phenanthrene (PIN)') ranks
     # xanthene first, the heteroatom locants (O10, O5) would pick dibenzo[b,d]pyran
     ("c1ccc2c(c1)Cc1ccccc1O2.c1ccc2c(c1)COc1ccccc1-2", {"xanthene", "dibenzo[b,d]pyran"}),
     # acridine and benzo[g]quinoline: (b) ties; the fusion-descriptor criteria (c)-(e) decide
@@ -115,7 +115,7 @@ def test_the_ethano_and_etheno_readings_are_both_offered_to_criterion_j():
 ])
 def test_criterion_d_declines_three_ring_parents_only_heteroatom_locants_separate(smiles, parents):
     # the heteroatom locant step is the book's (d) practice for two-ring parents
-    # (:14327-:14329,:14253); it never pre-empts (b)
+    #; it never pre-empts
     mol = Chem.MolFromSmiles(smiles)
     splits = [selection.Split(frozenset(f), (), (), selection._parent_name(mol, set(f)), 0,
                               frozenset()) for f in Chem.GetMolFrags(mol)]
@@ -124,10 +124,10 @@ def test_criterion_d_declines_three_ring_parents_only_heteroatom_locants_separat
 
 
 def test_criterion_d_fusion_descriptors_decide_only_a_tie(monkeypatch):
-    # (:19737) "applied successively until no alternatives remain": (a)
-    # (:19739; ex.:19751 'azulene (PIN) > naphthalene (PIN)') ranks cyclopenta[8]annulene
-    # (rings 8, 5;:13974) above benzo[7]annulene (7, 6;:17032), so the fusion-descriptor
-    # criteria (c), (d) (:19741-:19742) are never reached for this pair
+    # "applied successively until no alternatives remain": (a)
+    # (ex. 'azulene (PIN) > naphthalene (PIN)') ranks cyclopenta[8]annulene
+    # (rings 8, 5) above benzo[7]annulene (7, 6), so the fusion-descriptor
+    # criteria (c), (d) are never reached for this pair
     mol = Chem.MolFromSmiles("C1=CC=C2CC=CC=CC2=C1.C1C=CC2=C1C=CC=CC=C2")
     splits = [selection.Split(frozenset(f), (), (), selection._parent_name(mol, set(f)), 0,
                               frozenset()) for f in Chem.GetMolFrags(mol)]

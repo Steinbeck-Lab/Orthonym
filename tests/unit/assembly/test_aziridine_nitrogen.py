@@ -2,7 +2,7 @@
 
 RDKit's parser removes the tag of the nitrogen of an N-acyl aziridine; the standard InChI and CDK keep it.
 'Trigonal pyramid' (the Blue Book) treats the centre as tetrahedral with a phantom atom, and the nitrogen of an
-aziridine is position 1,:8222). ``assembly/aziridine_nitrogen.py`` adds '1R' or '1S' to the name of
+aziridine is position 1. ``assembly/aziridine_nitrogen.py`` adds '1R' or '1S' to the name of
 RDKit's reading when the drawing as written gets no name, and labels it systematic_verified.
 """
 import pytest

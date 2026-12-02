@@ -1,6 +1,6 @@
 """The ``producer`` of the ``name_tiered`` row: the code that built the name that ships.
 
-The pairs of ``tests/support/producer_pairs.py`` run the shipped path end to end. The tests at the
+The pairs of ``tests/support/producer_pairs.py`` run the shipped path end to end.  The tests at the
 end force the call sites that no corpus row reached when the seams were wired, so that each seam
 is exercised by a test that fails when the wrap is missing or reads the wrong molecule.
 """
@@ -37,7 +37,7 @@ def test_producer_of_the_shipped_name(smiles, tier, expected):
 
 
 # a NO_VERIFIED_PIN decline, an UNNAMEABLE decline, and a natural-product name the default tier withholds
-# (the UNNAMEABLE row was 'CC(=O)OCl' until 'acetic hypochlorous anhydride' became its PIN,
+# (the UNNAMEABLE row was 'CC(=O)OCl' until 'acetic hypochlorous anhydride' became its PIN)
 @pytest.mark.parametrize("smiles", [LABELLED_ESTER, "CCOCl", HEROIN])
 def test_producer_is_null_when_nothing_ships(smiles):
     r = row(smiles, "pin")
@@ -47,7 +47,7 @@ def test_producer_is_null_when_nothing_ships(smiles):
 # ---------------------------------------------------------------------------
 # Forced call sites, one test each. A trace over 8,700 namings (a dev split, the gold rows, Blue Book
 # rows, pubchem_2000 and chebi_5000 rows) found no row whose shipped name came from the last-resort
-# decomposition of name, from the three quality gates of _name_impl, or from the perf-budget T4
+# decomposition of name(), from the three quality gates of _name_impl, or from the perf-budget T4
 # rescue; one row ships from _try_t4_rescue, which the forced test pins beside the pair.
 # ---------------------------------------------------------------------------
 
@@ -90,12 +90,12 @@ def test_the_perf_budget_t4_rescue_reports_what_it_built(monkeypatch):
 
 
 def test_the_last_resort_decomposition_of_name_reports_what_it_built(monkeypatch):
-    # the main path ships a failure, so name asks the decomposition engine before abstaining
+    # the main path ships a failure, so name() asks the decomposition engine before abstaining
     callers = []
     _decomposing_stub(monkeypatch, callers)
     monkeypatch.setattr(Orthonym, "_name_impl", lambda self, *a, **k: FAILURE)
     r = row("CCO")
-    assert callers and set(callers) == {"run"}, callers     # _FailureRescues.run, in name
+    assert callers and set(callers) == {"run"}, callers     # _FailureRescues.run, in name()
     assert r["name"] == "ethanol" and r["producer"] == "decomposition", r
 
 
@@ -125,7 +125,7 @@ def test_the_quality_gates_of_name_impl_report_what_they_built(monkeypatch, gate
 
 
 def test_the_decomposition_rescue_of_name_carries_the_label_through_the_gate(monkeypatch):
-    # name sends the decomposition engine's name through the validity gate, which can rewrite it
+    # name() sends the decomposition engine's name through the validity gate, which can rewrite it
     # (a recomposed stereo descriptor, a grammar carve-out): the rewritten name keeps the producer
     callers = []
     _decomposing_stub(monkeypatch, callers)
@@ -278,7 +278,7 @@ def test_the_relative_stereo_offer_names_the_producer_of_its_source():
 
 def test_restore_withdrawn_keeps_the_producer(monkeypatch):
     # The isotope decorator names the labelled ester; OPSIN reads the name as ambiguous and the gate
-    # withdraws it; the last step of name gives the withdrawn name back. The name is the one the
+    # withdraws it; the last step of name() gives the withdrawn name back. The name is the one the
     # decorator returned, which was recorded before the gate withdrew it.
     calls = []
     real = namer.restore_withdrawn
@@ -334,7 +334,7 @@ def test_table_trivial_fallback_reports_the_table_name(monkeypatch):
 
 
 def test_table_trivial_one_atom_ion_salt(monkeypatch):
-    # the salt branch of name: when the producers leave a failure name, the table's name of the
+    # the salt branch of name(): when the producers leave a failure name, the table's name of the
     # salt replaces it. The stub reaches the branch (the class that names the salt would otherwise
     # return the same string first, and keep it); it does not depend on how the salt is named.
     monkeypatch.setattr(Orthonym, "_name_impl", lambda self, *a, **k: FAILURE)
@@ -344,7 +344,7 @@ def test_table_trivial_one_atom_ion_salt(monkeypatch):
 
 
 def test_table_np_parent_exact_list_name(monkeypatch):
-    # every producer declines, so name ends at the exact-match list of natural-product parents
+    # every producer declines, so name() ends at the exact-match list of natural-product parents
     import orthonym.assembly.general_engine as general_engine
     import orthonym.assembly.t4_coverage as t4_coverage
     import orthonym.decomposition as decomposition
@@ -366,7 +366,7 @@ def test_table_np_parent_exact_list_name(monkeypatch):
 
 
 def test_table_retained_structural_preference(monkeypatch):
-    # the recovery lane of name prefers the retained name of a molecule that is exactly a retained
+    # the recovery lane of name() prefers the retained name of a molecule that is exactly a retained
     # structure to the engine's own name, when it round-trips. The main path is stubbed to decline,
     # so that the engine names ethanol 'ethan-1-ol' and the table's 'ethanol' replaces it.
     monkeypatch.setattr(Orthonym, "_name_impl", lambda self, *a, **k: FAILURE)

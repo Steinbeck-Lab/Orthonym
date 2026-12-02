@@ -8,7 +8,7 @@ changes, and the default tier keeps its decline:
 * ``aziridine_nitrogen``: an aziridine nitrogen whose tag RDKit drops, cited in the name of RDKit's reading.
 
 ``assembly.halogen_drawing.halogen_drawing_scope`` (the decorator of the three public naming methods) calls
-:func:`has_fallback` and:func:`fallback_row`.
+:func:`has_fallback` and :func:`fallback_row`.
 """
 import contextlib
 import contextvars
@@ -30,7 +30,7 @@ _NOT_RETRIED = frozenset({"TIME_LIMIT"})
 
 @contextlib.contextmanager
 def as_drawn():
-    """While this block runs,:func:`has_fallback` is False."""
+    """While this block runs, :func:`has_fallback` is False."""
     token = _AS_DRAWN.set(True)
     try:
         yield
@@ -39,7 +39,7 @@ def as_drawn():
 
 
 def has_fallback(smiles) -> bool:
-    """True for a caller's SMILES string that a fallback applies to (cheap on any other input), outside:func:`as_drawn`."""
+    """True for a caller's SMILES string that a fallback applies to (cheap on any other input), outside :func:`as_drawn`."""
     if _AS_DRAWN.get() or not isinstance(smiles, str):
         return False
     from .aziridine_nitrogen import has_dropped_aziridine_nitrogen

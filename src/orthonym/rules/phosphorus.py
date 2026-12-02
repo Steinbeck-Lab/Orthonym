@@ -78,7 +78,7 @@ def _characterize_substituent(mol, start_idx: int, exclude: set) -> Optional[Tup
 
         elif atom_count == 10:
             # Naphthalene system (two fused 6-membered aromatic rings): its prefix cites
-            # the locant of the free valence (2), the Blue Book)
+            # the locant of the free valence (the Blue Book)
             from .ring_substituents import naphthalenyl_prefix
             naphthalenyl = naphthalenyl_prefix(mol, aromatic_atoms, start_idx)
             return ("aryl", naphthalenyl) if naphthalenyl else None
@@ -94,8 +94,8 @@ def _characterize_substituent(mol, start_idx: int, exclude: set) -> Optional[Tup
     # and the old walker followed C-C bonds ONLY, so every such fragment was
     # renamed as the straight chain of the same carbon count and any hanging
     # heteroatom was silently DROPPED:
-    # isopropyl -> 'propyl', cyclohexyl -> 'hexyl', benzyl -> 'heptyl',
-    # allyl -> 'propyl', -CH2CH2CH2OH -> 'propyl' (the -OH vanishes).
+    #   isopropyl -> 'propyl', cyclohexyl -> 'hexyl', benzyl -> 'heptyl',
+    #   allyl -> 'propyl', -CH2CH2CH2OH -> 'propyl' (the -OH vanishes).
     # Each produced a well-formed name for a DIFFERENT MOLECULE. Fail closed
     # instead; the callers all treat None as "cannot characterize".
     subtree = _prove_unbranched_terminal_alkyl(mol, start_idx, exclude)
@@ -176,7 +176,7 @@ def _count_alkyl_carbons(mol, start_idx: int, exclude: set) -> int:
     """
     Count carbon atoms in an alkyl group via BFS.
 
-    Backward-compatible wrapper around _characterize_substituent.
+    Backward-compatible wrapper around _characterize_substituent().
     """
     result = _characterize_substituent(mol, start_idx, exclude)
     if result is None:
@@ -209,15 +209,15 @@ def _count_alkyl_carbons(mol, start_idx: int, exclude: set) -> int:
 
 
 def _build_substituent_string(names: List[str]) -> Optional[str]:
-    """The prefix block of a mononuclear phosphorus-family centre,: the citation is
+    """The prefix block of a mononuclear phosphorus-family centre, the citation is
     :func:`assembly.prefix_marks.mononuclear_substituent_block` (its one home), with this centre's bound of four
     equal groups (None beyond it, so the caller fails closed).
 
-        ["methyl", "methyl", "methyl"] -> "trimethyl"
-        ["ethyl", "methyl", "methyl"] -> "ethyldi(methyl)" (BB 7290 'ethyldi(methyl)phosphane')
-        ["butyl", "ethyl", "methyl", "propyl"] -> "butyl(ethyl)(methyl)(propyl)"
-        ["methyl", "phenyl", "phenyl"] -> "methyldi(phenyl)"
-        ["tert-butyl", "methyl", "methyl"] -> "tert-butyldi(methyl)" (BB 16286)
+        ["methyl", "methyl", "methyl"]          -> "trimethyl"
+        ["ethyl", "methyl", "methyl"] -> "ethyldi(methyl)" (the Blue Book 'ethyldi(methyl)phosphane')
+        ["butyl", "ethyl", "methyl", "propyl"]  -> "butyl(ethyl)(methyl)(propyl)"
+        ["methyl", "phenyl", "phenyl"]          -> "methyldi(phenyl)"
+        ["tert-butyl", "methyl", "methyl"] -> "tert-butyldi(methyl)" (the Blue Book)
     """
     from ..assembly.prefix_marks import mononuclear_substituent_block
     return mononuclear_substituent_block(names, max_count=4)
@@ -228,8 +228,8 @@ def _build_locanted_substituent_string(names: List[str], locant: str) -> Optiona
     locant of that atom: ``P,P-diphenyl``, ``P-methyl-P-phenyl``,
     ``P,P-bis[4-(trifluoromethyl)phenyl]``.
 
-     Citation of locants (the Blue Book): "if any locants are essential for
-    defining the structure of the parent structure or of a unit of structure... then all
+    Citation of locants (the Blue Book): "if any locants are essential for
+    defining the structure of the parent structure or of a unit of structure ... then all
     locants must be cited". On the functional-class amide of a phosphorus (or arsenic,
     antimony) acid the organyl groups could stand on the central atom or on the nitrogen
     of the amide, so each is cited with its locant, as Amides and hydrazides
@@ -339,8 +339,8 @@ def name_phosphine_oxide(mol, phosphine_oxide_atoms: Tuple[int, ...]) -> Optiona
 
 
 # organo-oxoacid stems for the pnictogens, keyed by central element:
-# symbol -> (-onic stem, -inic stem)
-# BB L36051-36054 gives all six as PRESELECTED names. Bismuth has no oxoacid
+#   symbol -> (-onic stem, -inic stem)
+# the Blue Book gives all six as PRESELECTED names. Bismuth has no oxoacid
 # analogue in the Blue Book, so the family stops at Sb. This table is what makes
 # the two namers below element-generic instead of phosphorus-only -- an arsonic
 # acid is a oxoacid, never a organometallic.
@@ -351,8 +351,8 @@ _PNICTOGEN_OXOACID_STEMS = {
 }
 
 # a phase: the TRIVALENT -ous analogues (no =O; HE(OH)2 / H2E(OH) parents).
-# symbol -> (-onous full-word stem, -inous full-word stem)
-# BB gives all six as PRESELECTED preferred names (BB L35499-35507 phosphorus;
+#   symbol -> (-onous full-word stem, -inous full-word stem)
+# BB gives all six as PRESELECTED preferred names (the Blue Book phosphorus;
 # L35413-35443 arsenic/antimony). The whole word is stored (not just the base)
 # because the -ous namers append " acid" directly, exactly as the -onic/-inic
 # helpers do with the -ic words above.
@@ -378,12 +378,12 @@ def _organyl_or_junior_prefix(mol, c_idx: int, central_idx: int) -> Optional[str
     """Name the organyl rooted at ``c_idx`` (parent-side neighbour ``central_idx``)
     as a detachable prefix for a pnictogen-oxoacid parent.
 
-    Primary path: the narrow, stereo-safe:func:`organyl_prefix_name`, which
+    Primary path: the narrow, stereo-safe :func:`organyl_prefix_name`, which
     admits only C/H/halogen prefixes and keeps every existing pnictogen-acid name
     BYTE-IDENTICAL (``4-methylphenyl``, ``benzyl``, ``diphenyl``…). When the
     substituent additionally carries a group JUNIOR to the pnictogen oxoacid, that
     narrow guard fail-closes. These namers are reached only after seniority
-    selection made the P/As/Sb acid the PRINCIPAL group class 7c),
+    selection made the P/As/Sb acid the PRINCIPAL group (class 7c),
     so a ring hydroxy (class 17) or amine (class 19) on the substituent is a mere
     detachable prefix; the fallback names the FULL fragment with the general
     substituent enumerator (``4-hydroxyphenyl``, ``4-aminophenyl``) so
@@ -391,7 +391,7 @@ def _organyl_or_junior_prefix(mol, c_idx: int, central_idx: int) -> Optional[str
     can be built.
 
     Fail-closed (``None``) off a non-carbon attachment, a charged/radical atom in
-    the fragment (an ion/radical is a class SENIOR to the acid,, a
+    the fragment (an ion/radical is a class SENIOR to the acid), a
     multi-word / sentinel token, or an unexpressed stereo element (a
     stereo-stripped prefix names a different compound and cannot see it —
     it compares the InChIKey skeleton block). Pure: no mol mutation.
@@ -418,7 +418,7 @@ def _organyl_or_junior_prefix(mol, c_idx: int, central_idx: int) -> Optional[str
                 continue
             stack.append(j)
     # A charge-separated nitro group ([N+](=O)[O-]) is a neutral substituent drawn as an
-    # ion pair, 'nitro'), not an ion; every other charge is an ion, senior to the
+    # ion pair ('nitro'), not an ion; every other charge is an ion, senior to the
     # acid, and defers.
     nitro_atoms: set = set()
     for m in mol.GetSubstructMatches(_NITRO_PATTERN):
@@ -439,7 +439,7 @@ def _organyl_or_junior_prefix(mol, c_idx: int, central_idx: int) -> Optional[str
     if not token or token == 'substituent':
         # An unbranched chain carrying an acid group of its own: the free-valence-
         # numbered chain namer cites it as a prefix, (the Blue Book):
-        # '(4-arsonobutyl)phosphonic acid (PIN)' (:36542).
+        # '(4-arsonobutyl)phosphonic acid (PIN)'.
         from ..assembly.hetero_chain_prefix import unbranched_hetero_chain_prefix
         token = unbranched_hetero_chain_prefix(mol, sorted(frag), c_idx)
     if (not token or not isinstance(token, str)
@@ -464,17 +464,17 @@ def _name_pnictogen_onic_acid(
 ) -> Optional[str]:
     """R-E(=O)(OH)2 -> ``{R-yl}{stem} acid`` for E in {P, As, Sb}.
 
-    The single shared implementation behind:func:`name_phosphonic_acid` and its
+    The single shared implementation behind :func:`name_phosphonic_acid` and its
     arsenic/antimony analogues. Fail-closed (``None``) unless the one organyl can
     be named as a detachable prefix, so an unprovable substituent defers to the
     generic path rather than risking a wrong name.
 
-    : the organyl goes through:func:`organyl_prefix_name`, which routes to
+    : the organyl goes through :func:`organyl_prefix_name`, which routes to
     the shared substituent chokepoint, so a ring-bearing / branched / unsaturated
     organyl is NAMED instead of refused -- ``benzylphosphonic acid`` with the
-     retained preferred prefix (BB ``2-benzylpyridine`` PIN), and
+    retained preferred prefix (BB ``2-benzylpyridine`` PIN), and
     ``[(4-bromophenyl)methyl]phosphonic acid`` for the substituted benzyl that
-     forbids spelling as a benzyl (BB ``2-[(4-bromophenyl)methyl]-
+    forbids spelling as a benzyl (BB ``2-[(4-bromophenyl)methyl]-
     pyridine`` PIN). A compound or complex prefix takes enclosing marks.
     """
     from ..assembly.naming_utils import enclose_if_compound
@@ -503,9 +503,9 @@ def _name_pnictogen_inic_acid(
 ) -> Optional[str]:
     """R2E(=O)OH -> ``{R-yl}{R-yl}{stem} acid`` for E in {P, As, Sb}.
 
-    Shared implementation behind:func:`name_phosphinic_acid` and its
+    Shared implementation behind :func:`name_phosphinic_acid` and its
     arsenic/antimony analogues. Mixed substituents get the enclosing
-    marks from:func:`_build_substituent_string`, which yields the BB L36066
+    marks from :func:`_build_substituent_string`, which yields the the Blue Book
     verbatim PIN ``methyl(phenyl)arsinic acid`` for C6H5-As(CH3)(O)OH.
 
     ACCURACY FIX (Phase B): each substituent goes through the shared organyl
@@ -513,20 +513,20 @@ def _name_pnictogen_inic_acid(
     ``_characterize_substituent`` counts the carbons of a non-aromatic subtree
     as a LINEAR chain, so a cyclic substituent was silently renamed --
     benzyl(methyl)phosphinic acid came back as 'heptyl(methyl)phosphinic acid'
-    and cyclohexyl(methyl) as 'hexyl(methyl)', both a WRONG CONSTITUTION. Those
+    and cyclohexyl(methyl) as 'hexyl(methyl)', both a WRONG CONSTITUTION.  Those
     strings were caught downstream by the OPSIN check, but that gate
-    fails OPEN when no JRE is present, so the refusal has to happen here. Fixed
+    fails OPEN when no JRE is present, so the refusal has to happen here.  Fixed
     for P, As and Sb together since all three share this code path.
 
-    : that guard is now:func:`organyl_prefix_name`, which routes to the
+    : that guard is now :func:`organyl_prefix_name`, which routes to the
     shared substituent chokepoint, so the cyclic substituent is NAMED rather than
     refused -- ``benzyl(methyl)phosphinic acid``.
 
-     a review: substituents are named through
+    a review: substituents are named through
     :func:`_organyl_or_junior_prefix`, which falls back to the full-fragment
     enumerator for an aryl bearing a group JUNIOR to the acid, so
     ``bis(4-hydroxyphenyl)phosphinic acid`` / ``bis(4-aminophenyl)phosphinic
-    acid`` build: hydroxy/amine are junior to a class-7c acid).
+    acid`` build (hydroxy/amine are junior to a class-7c acid).
     """
     stem = _PNICTOGEN_OXOACID_STEMS.get(symbol, (None, None))[1]
     if stem is None:
@@ -556,9 +556,9 @@ def _name_pnictogen_onous_acid(
 ) -> Optional[str]:
     """R-E(OH)2 -> ``{R-yl}{stem}ous acid`` for E in {P, As, Sb}.
 
-    The trivalent (NO =O) analogue of:func:`_name_pnictogen_onic_acid`, sharing
-    its organyl-prefix chokepoint and fail-closed contract. BB L35467 verbatim
-    ``phenylstibonous acid`` for C6H5-Sb(OH)2; BB L35472 verbatim
+    The trivalent (NO =O) analogue of :func:`_name_pnictogen_onic_acid`, sharing
+    its organyl-prefix chokepoint and fail-closed contract. the Blue Book verbatim
+    ``phenylstibonous acid`` for C6H5-Sb(OH)2; the Blue Book verbatim
     ``(naphthalene-2,6-diyl)bis(phosphonous acid)`` shows the same
     substituent-prefix construction.
     """
@@ -588,9 +588,9 @@ def _name_pnictogen_inous_acid(
 ) -> Optional[str]:
     """R2E(OH) -> ``{R-yl}{R-yl}{stem}ous acid`` for E in {P, As, Sb}.
 
-    The trivalent (NO =O) analogue of:func:`_name_pnictogen_inic_acid`. Mixed
+    The trivalent (NO =O) analogue of :func:`_name_pnictogen_inic_acid`. Mixed
     substituents get the enclosing marks from
-    :func:`_build_substituent_string`. BB L35465 verbatim ``diphenylarsinous
+    :func:`_build_substituent_string`. the Blue Book verbatim ``diphenylarsinous
     acid`` for (C6H5)2As(OH).
     """
     stem = _PNICTOGEN_OUS_STEMS.get(symbol, (None, None))[1]
@@ -617,52 +617,52 @@ def _name_pnictogen_inous_acid(
 
 
 def name_phosphonous_acid(mol, match_atoms: Tuple[int, ...]) -> Optional[str]:
-    """R-P(OH)2 -> ``phenylphosphonous acid`` substituent-prefix PIN)."""
+    """R-P(OH)2 -> ``phenylphosphonous acid`` (substituent-prefix PIN)."""
     return _name_pnictogen_onous_acid(mol, match_atoms, 'P')
 
 
 def name_phosphinous_acid(mol, match_atoms: Tuple[int, ...]) -> Optional[str]:
-    """R2P(OH) -> ``diphenylphosphinous acid`` substituent-prefix PIN)."""
+    """R2P(OH) -> ``diphenylphosphinous acid`` (substituent-prefix PIN)."""
     return _name_pnictogen_inous_acid(mol, match_atoms, 'P')
 
 
 def name_arsonous_acid(mol, match_atoms: Tuple[int, ...]) -> Optional[str]:
-    """R-As(OH)2 -> ``phenylarsonous acid`` (BB L35413 preselected name)."""
+    """R-As(OH)2 -> ``phenylarsonous acid`` (the Blue Book preselected name)."""
     return _name_pnictogen_onous_acid(mol, match_atoms, 'As')
 
 
 def name_arsinous_acid(mol, match_atoms: Tuple[int, ...]) -> Optional[str]:
-    """R2As(OH) -> ``diphenylarsinous acid`` (BB L35465 preselected PIN)."""
+    """R2As(OH) -> ``diphenylarsinous acid`` (the Blue Book preselected PIN)."""
     return _name_pnictogen_inous_acid(mol, match_atoms, 'As')
 
 
 def name_stibonous_acid(mol, match_atoms: Tuple[int, ...]) -> Optional[str]:
-    """R-Sb(OH)2 -> ``phenylstibonous acid`` (BB L35467 preselected PIN)."""
+    """R-Sb(OH)2 -> ``phenylstibonous acid`` (the Blue Book preselected PIN)."""
     return _name_pnictogen_onous_acid(mol, match_atoms, 'Sb')
 
 
 def name_stibinous_acid(mol, match_atoms: Tuple[int, ...]) -> Optional[str]:
-    """R2Sb(OH) -> ``diphenylstibinous acid`` (BB L35435 preselected name)."""
+    """R2Sb(OH) -> ``diphenylstibinous acid`` (the Blue Book preselected name)."""
     return _name_pnictogen_inous_acid(mol, match_atoms, 'Sb')
 
 
 def name_arsonic_acid(mol, match_atoms: Tuple[int, ...]) -> Optional[str]:
-    """R-As(=O)(OH)2 -> ``methylarsonic acid`` (BB L36051 preselected name)."""
+    """R-As(=O)(OH)2 -> ``methylarsonic acid`` (the Blue Book preselected name)."""
     return _name_pnictogen_onic_acid(mol, match_atoms, 'As')
 
 
 def name_arsinic_acid(mol, match_atoms: Tuple[int, ...]) -> Optional[str]:
-    """R2As(=O)OH -> ``dimethylarsinic acid`` (BB L36052 preselected name)."""
+    """R2As(=O)OH -> ``dimethylarsinic acid`` (the Blue Book preselected name)."""
     return _name_pnictogen_inic_acid(mol, match_atoms, 'As')
 
 
 def name_stibonic_acid(mol, match_atoms: Tuple[int, ...]) -> Optional[str]:
-    """R-Sb(=O)(OH)2 -> ``methylstibonic acid`` (BB L36054 preselected name)."""
+    """R-Sb(=O)(OH)2 -> ``methylstibonic acid`` (the Blue Book preselected name)."""
     return _name_pnictogen_onic_acid(mol, match_atoms, 'Sb')
 
 
 def name_stibinic_acid(mol, match_atoms: Tuple[int, ...]) -> Optional[str]:
-    """R2Sb(=O)OH -> ``dimethylstibinic acid`` (BB L36054 preselected name)."""
+    """R2Sb(=O)OH -> ``dimethylstibinic acid`` (the Blue Book preselected name)."""
     return _name_pnictogen_inic_acid(mol, match_atoms, 'Sb')
 
 
@@ -677,18 +677,18 @@ def name_phosphonic_acid(mol, phosphonic_atoms: Tuple[int, ...]) -> Optional[str
     which the generic suffix assembler would otherwise emit (it correctly serves
     the genuine *suffix* acids like ``ethanesulfonic``).
 
-    Mirrors:func:`name_phosphinic_acid`. Returns ``None`` (fail-closed) when the
+    Mirrors :func:`name_phosphinic_acid`. Returns ``None`` (fail-closed) when the
     single organyl substituent is not a clean simple alkyl / aryl — the caller
     then defers to the generic path (no regression for complex parents).
 
-    Thin wrapper over the element-generic:func:`_name_pnictogen_onic_acid`,
+    Thin wrapper over the element-generic :func:`_name_pnictogen_onic_acid`,
     which the arsenic/antimony analogues share.
     """
     return _name_pnictogen_onic_acid(mol, phosphonic_atoms, 'P')
 
 
 def name_acyloxy_phosphonic_acid(mol) -> Optional[str]:
-    """ (BB L36999): a mixed acyl/phosphoric anhydride named
+    """(the Blue Book): a mixed acyl/phosphoric anhydride named
     SUBSTITUTIVELY as an ``(acyloxy)phosphonic acid`` (acid is senior to
     anhydride, so the substitutive acid name is the PIN, NOT the functional-class
     ``acetic phosphoric monoanhydride``).
@@ -762,7 +762,7 @@ _PNICTOGEN_ACID_MULT = multiplier_table(5, one='')
 
 
 def name_phosphane_carboxylic_acid(mol) -> Optional[str]:
-    """ (BB 39117): a carboxylic acid ``-C(=O)OH`` on a Group-15
+    """(the Blue Book): a carboxylic acid ``-C(=O)OH`` on a Group-15
     P/As/Sb parent hydride is expressed as the added-carbon ``-carboxylic acid``
     suffix on the phosphane/arsane/stibane parent hydride — NOT a phosphanyl
     prefix on methanoic acid (the generic acid namer's non-PIN
@@ -855,7 +855,7 @@ def name_phosphane_carboxylic_acid(mol) -> Optional[str]:
     if n == 1:
         return f"{stem}carboxylic acid"          # phosphanecarboxylic acid (PIN)
     # Multinuclear: the acid-bearing pnictogen (hub) must be a chain terminus so
-    # the '-carboxylic acid' suffix takes locant 1, lowest locant).
+    # the '-carboxylic acid' suffix takes locant 1 (lowest locant).
     ends = [i for i, d in deg.items() if d <= 1]
     if len(ends) != 2 or hub not in ends:
         return None
@@ -878,7 +878,7 @@ def name_phosphinic_acid(mol, phosphinic_atoms: Tuple[int, ...]) -> Optional[str
     Returns:
         Name like "dimethylphosphinic acid", or None if not simple
 
-    Thin wrapper over the element-generic:func:`_name_pnictogen_inic_acid`,
+    Thin wrapper over the element-generic :func:`_name_pnictogen_inic_acid`,
     which the arsenic/antimony analogues share.
     """
     return _name_pnictogen_inic_acid(mol, phosphinic_atoms, 'P')
@@ -886,8 +886,8 @@ def name_phosphinic_acid(mol, phosphinic_atoms: Tuple[int, ...]) -> Optional[str
 
 #: Organo-oxoacids with a substitutable hydrogen on the central atom: the principal
 #: group name -> the namer of ``{organyl}{stem} acid``. The trivalent '-ous' acids are in it too: the Note
-#: (:35457) rejects the suffix method for them as for the '-ic' ones, and 'diphenylarsinous acid (PIN)',
-#: 'phenylstibonous acid (PIN)' (:35465,:35467) are the substituent-prefix names.
+#: rejects the suffix method for them as for the '-ic' ones, and 'diphenylarsinous acid (PIN)',
+#: 'phenylstibonous acid (PIN)' are the substituent-prefix names.
 _ONIC_ACID_NAMERS = {
     "phosphonic_acid": name_phosphonic_acid,
     "phosphinic_acid": name_phosphinic_acid,
@@ -909,12 +909,12 @@ def name_oxoacid_functional_parent(mol, group_name: str, matches) -> Optional[st
     phosphinic, arsonic, arsinic, stibonic or stibinic acid or the trivalent phosphonous, phosphinous,
     arsonous, arsinous, stibonous or stibinous one, or None.
 
-     "Substitution of mononuclear noncarbon oxoacids with hydrogen atoms attached to
+    "Substitution of mononuclear noncarbon oxoacids with hydrogen atoms attached to
     the central atom (substitutable hydrogen)" (the Blue Book): the acid is a functional
     parent whose central-atom hydrogen is substituted, so the carbon framework is a prefix on
-    the acid word ('ethylphosphonic acid (PIN) (not ethanephosphonic acid)',:35461;
-    '[2-(methoxysulfonyl)phenyl]phosphonic acid (PIN)',,:36540). Its Note
-    (:35457) rejects the suffix method ('benzenephosphonic acid').
+    the acid word ('ethylphosphonic acid (PIN) (not ethanephosphonic acid)';
+    '[2-(methoxysulfonyl)phenyl]phosphonic acid (PIN)'). Its Note
+    rejects the suffix method ('benzenephosphonic acid').
 
     OFFERED to the suffix assemblers (polyfunctional, ring): they build the acid as a suffix only
     when this builder declines. One acid group is required (several are named multiplicatively,
@@ -975,7 +975,7 @@ def _p_ester_owner_group(mol, o_idx: int, p_idx: int) -> Optional[str]:
         # ('dodecylsulfanyl'). name_substituent rooted at S mis-fires (its S-attach
         # sulfanyl tier needs a CARBON parent side, but here the parent is the
         # ester O), so name the carbon arm R directly and append 'sulfanyl'
-        # / the composed-chalcogen morphology). Fail-closed off a clean
+        # (/ the composed-chalcogen morphology). Fail-closed off a clean
         # single-carbon-arm sulfenyl.
         s_idx = root.GetIdx()
         s_arms = [n for n in root.GetNeighbors()
@@ -1053,10 +1053,10 @@ def _assemble_p_owner_text(owner_tokens: List[str]) -> str:
         else:
             # The multiplier is the one (the shared primitive): 'bis' for a
             # substituted owner ('bis(2-chloroethyl)', 'tris(dodecylsulfanyl)'),
-            # the basic one with marks for a simple owner with locants, (a)
-            # (the Blue Book, 'di(propan-2-yl) disulfite (PIN)':36921), or
-            # beginning with a multiplying syllable, (c)/(d) (:7104,
-            # 'di(dodecyl)'), and 'tri-tert-butyl' (d),:6958). A
+            # the basic one with marks for a simple owner with locants
+            # (the Blue Book, 'di(propan-2-yl) disulfite (PIN)'), or
+            # beginning with a multiplying syllable, /(d) (
+            # 'di(dodecyl)'), and 'tri-tert-butyl'. A
             # character test (any hyphen or digit -> 'bis') wrote
             # 'bis(propan-2-yl) hydrogen phosphate'.
             parts.append(multiplied_component(k, token, enclose_if_compound(token)))
@@ -1065,10 +1065,10 @@ def _assemble_p_owner_text(owner_tokens: List[str]) -> str:
 
 # P-oxo-acid stem by (has_P_double_O/S, number of C ligands). Phosphite = no =O.
 _P_ACID_STEM = {
-    (True, 0): "phosphate",     # (RO)nP(=O)... -> "... phosphate"
-    (True, 1): "phosphonate",   # R-P(=O)(OR')(OR'') -> "... {R}phosphonate"
-    (True, 2): "phosphinate",   # R2-P(=O)(OR') -> "... {R,R}phosphinate"
-    (False, 0): "phosphite",    # (RO)3P -> "... phosphite"
+    (True, 0): "phosphate",     # (RO)nP(=O) ...            -> "... phosphate"
+    (True, 1): "phosphonate",   # R-P(=O)(OR')(OR'')        -> "... {R}phosphonate"
+    (True, 2): "phosphinate",   # R2-P(=O)(OR')             -> "... {R,R}phosphinate"
+    (False, 0): "phosphite",    # (RO)3P                    -> "... phosphite"
 }
 _HYDROGEN_MULT = {0: "", 1: "hydrogen", 2: "dihydrogen"}
 
@@ -1080,9 +1080,9 @@ def _acid_word_with_descriptor(mol, centre_idx: int, acid_word: str) -> str:
     """``acid_word`` of a functional-class ester name, with the descriptor of the stereogenic acid centre
     ``centre_idx`` in front of it in enclosing marks.
 
-     Phosphates, phosphonates, and related compounds (the Blue Book): "As the stereodescriptors
+    Phosphates, phosphonates, and related compounds (the Blue Book): "As the stereodescriptors
     'R' and 'S' describe the entire structure, either a salt or an ester, the full name is placed in parentheses
-    to denote the global configuration", 'methyl (S)-[methyl(phenyl)phosphinate] (PIN)' (:46022): the ester
+    to denote the global configuration", 'methyl (S)-[methyl(phenyl)phosphinate] (PIN)': the ester
     groups stand before the descriptor and the acid word after it. ``acid_word`` unchanged when the centre has
     no R/S label."""
     from ..perception.stereo import assign_stereochemistry
@@ -1104,7 +1104,8 @@ def _acid_word_with_descriptor(mol, centre_idx: int, acid_word: str) -> str:
 def _name_pnictogen_inate_ester(mol, match_atoms, symbol) -> Optional[str]:
     """R2E(=O)(O-R') -> ``{owner} {di-organyl}{stem}`` for E in {P, As, Sb}.
 
-    The functional-class ester of a phosphinic/arsinic/stibinic acid class 9): ``methyl diphenylphosphinate``, ``methyl diphenylarsinate``.
+    The functional-class ester of a phosphinic/arsinic/stibinic acid (Table
+    4.1 class 9): ``methyl diphenylphosphinate``, ``methyl diphenylarsinate``.
     This is the EXACT bridge shape the multiplicative pnictogen guard declines —
     two C-E bonds, one terminal =O, one -O-R ester residual — so declining that
     multiplicative name hands the molecule here. Element-generic so P/As/Sb cannot
@@ -1201,7 +1202,7 @@ def name_phosphate_ester(mol, phosphorus_idx: int) -> Optional[str]:
     (``dimethyl methylphosphonate`` — one P-C bond), phosphinate esters
     (``methyl dimethylphosphinate`` — two P-C bonds), and phosphite triesters
     (``triethyl phosphite`` — trivalent P, no P=O). The acidic H that remains on a
-    partial ester IS cited (``hydrogen``/``dihydrogen``, /; the older
+    partial ester IS cited (``hydrogen``/``dihydrogen``, /); the older
     code dropped it and emitted the anion name ``dimethyl phosphate`` for a
     NEUTRAL diester — a wrong (charged) structure 's skeleton block does
     not catch. Fail-closed (``None``) off the clean neutral single-P shape, or if
@@ -1303,10 +1304,10 @@ def name_phosphate_ester(mol, phosphorus_idx: int) -> Optional[str]:
             accounted |= frag
         stem_prefix = _assemble_p_owner_text(c_tokens)
         if len(c_tokens) == 1:
-            # (the Blue Book): "Parentheses (round brackets)... are
+            # (the Blue Book): "Parentheses (round brackets) ... are
             # used around compound and complex prefixes" -- the
             # one organyl ligand of the phosphonate is cited as '(naphthalen-2-yl)
-            # phosphonate (PIN)' (:44383), so '(1-cyano-1-isocyanoethyl)phosphonate'.
+            # phosphonate (PIN)', so '(1-cyano-1-isocyanoethyl)phosphonate'.
             from ..assembly.naming_utils import enclose_if_compound
             stem_prefix = enclose_if_compound(c_tokens[0])
 
@@ -1329,7 +1330,7 @@ def name_phosphate_ester(mol, phosphorus_idx: int) -> Optional[str]:
 #: ('2-aminoethyl (2S)-2,3-dihydroxypropyl hydrogen phosphate'). The ``phosphate_ester`` handler
 #: (``assembly/handlers/phosphate_ester.py``) asks the stereo injector for a front-of-name block
 #: without declaring that scope, and the injector adds a second, misplaced one
-#: ('(2S)-2-aminoethyl...'), which is accepted when OPSIN happens to read it and rejected
+#: ('(2S)-2-aminoethyl ...'), which is accepted when OPSIN happens to read it and rejected
 #: otherwise. So a molecule that has stereo is not offered the ester rank. HELD at False, by
 #: measurement: with the handler scope declared and this switch True the 188-molecule phosphate set
 #: improves (0 rows lost) but six existing tests fail, because the decomposition engine scores and
@@ -1356,8 +1357,8 @@ def phosphate_ester_offered(mol, matches) -> bool:
     ester can be built (:func:`name_phosphate_ester` returns a name that covers every atom).
 
     The offer behind the principal-group rank of ``rules.seniority.get_principal_group``
-     class 9, the Blue Book; "Esters of mononuclear noncarbon
-    oxoacids",:35916): the class outranks the amines, hydroxy compounds, ketones, aldehydes
+    (class 9, the Blue Book; "Esters of mononuclear noncarbon
+    oxoacids"): the class outranks the amines, hydroxy compounds, ketones, aldehydes
     and nitriles only when its name can be written. More than one ester match, a phosphorus
     ring atom (a cyclic ester is named as a heterocycle) or a charged phosphorus is never
     offered."""
@@ -1395,12 +1396,12 @@ def pnictogen_inate_ester_offered(mol, matches, symbol) -> bool:
 def name_phosphate_ester_anion(mol, phosphorus_idx: int) -> Optional[str]:
     """Functional-class name for the ANION of a P-oxoacid acid-ester.
 
-    Sibling of:func:`name_phosphate_ester` for the deprotonated form. The
+    Sibling of :func:`name_phosphate_ester` for the deprotonated form. The
     protonation word is derived IN PLACE from the surviving free ``-OH`` count
     (``_HYDROGEN_MULT``): the ``[O-]`` carry the charge and are NOT counted as
     hydrogens, so a monoester dianion (0 OH) -> ``dodecyl phosphate``, a monoanion
     (1 OH) -> ``dodecyl hydrogen phosphate``, a diester monoanion (0 OH, 2 owners)
-    -> ``diethyl phosphate``. Never neutralize-then-rename . Requires at
+    -> ``diethyl phosphate``. Never neutralize-then-rename. Requires at
     least one terminal ``[O-]`` (else -> ``None``, the NEUTRAL producer owns that
     shape) and that the molecule's only charges are those ``[O-]``. Fail-closed
     (``None``) off the clean single-P ester-anion shape (thio P=S/P-S, ring P,
@@ -1504,7 +1505,7 @@ def name_phosphate_ester_anion(mol, phosphorus_idx: int) -> Optional[str]:
             c_tokens.append(tok)
             accounted |= frag
         stem_prefix = _assemble_p_owner_text(c_tokens)
-        if len(c_tokens) == 1:          # as for the acid above: '(naphthalen-2-yl)phosphonate (PIN)' (:44383)
+        if len(c_tokens) == 1:          # as for the acid above: '(naphthalen-2-yl)phosphonate (PIN)'
             from ..assembly.naming_utils import enclose_if_compound
             stem_prefix = enclose_if_compound(c_tokens[0])
 
@@ -1551,7 +1552,7 @@ def get_phosphanyl_prefix(mol, phosphorus_idx: int, exclude_atoms: set = None) -
     # Get carbon neighbors, excluding parent attachment atoms
     neighbors = [n for n in phosphorus.GetNeighbors()
                  if n.GetSymbol() == 'C' and n.GetIdx() not in exclude_atoms]
-    # the hydroxy groups on P: 'dihydroxyphosphanyl (preselected prefix)', the Blue Book);
+    # the hydroxy groups on P: 'dihydroxyphosphanyl (preselected prefix)' (the Blue Book);
     # any other neighbour is not read here
     others = [n for n in phosphorus.GetNeighbors() if n.GetSymbol() != 'C' and n.GetIdx() not in exclude_atoms]
     hydroxy = [n for n in others if n.GetSymbol() == 'O' and n.GetDegree() == 1 and n.GetTotalNumHs() == 1
@@ -1588,20 +1589,20 @@ def get_phosphanyl_prefix(mol, phosphorus_idx: int, exclude_atoms: set = None) -
     if lam is not None:
         return f"{prefix}-{LAMBDA}{lam}-phosphanyl"
     # a group with substituents on it is a substituted group: it takes the multipliers 'bis', 'tris' and the marks
-    # of a compound prefix (c), the Blue Book), as the silyl group does (``mononuclear_group_name``)
+    # of a compound prefix (the Blue Book), as the silyl group does (``mononuclear_group_name``)
     from ..assembly.prefix_marks import mononuclear_group_name
     return mononuclear_group_name(sub_names, 'phosphanyl', max_count=4)
 
 
 def name_phosphanyl_substituent(mol, frag_atoms, attach_idx: int) -> Optional[str]:
-    """: name a phosphorus-rooted substituent on an acyclic parent.
+    """name a phosphorus-rooted substituent on an acyclic parent.
 
     ``-PH2`` -> ``phosphanyl``; ``-PR2`` -> ``dialkyl/diarylphosphanyl`` (via
     :func:`get_phosphanyl_prefix`). Wired into the chain/acid substituent path
     (``name_substituent`` Tier 1.93) so a trivalent-P substituent on a carbon
     chain is cited as the ``phosphanyl`` prefix rather than dropped.
 
-    Fail-closed collision guard load-bearing case): fires ONLY when
+    Fail-closed collision guard (load-bearing case): fires ONLY when
     ``attach_idx`` is a NEUTRAL, radical-free phosphorus whose every in-fragment
     heavy neighbour is a single-bonded carbon (organyl) — so a phosphoryl /
     phosphonic ``P=O`` (bonding number 5, but with an O neighbour) is EXCLUDED
@@ -1609,7 +1610,7 @@ def name_phosphanyl_substituent(mol, frag_atoms, attach_idx: int) -> Optional[st
     in this task; the λ5 hydride branch is added in Task 3.
 
     Non-standard valence: only the all-H λ-hydride (-PH4) is named here as
-    ``lambda5-phosphanyl`` /; house ASCII ``lambda5`` with NO
+    ``lambda5-phosphanyl`` (/ house ASCII ``lambda5`` with NO
     internal locant on a mononuclear prefix). Any other non-standard shape
     (organyl λ5, phosphoryl/phosphonic P=O) fails closed.
 
@@ -1642,17 +1643,17 @@ def name_phosphanyl_substituent(mol, frag_atoms, attach_idx: int) -> Optional[st
     if lam is None:
         return base  # standard-valence phosphanyl (bonding number 3)
     # Non-standard bonding number: name ONLY the all-H λ-hydride (-PH4) ->
-    # 'lambda5-phosphanyl' /. Organyl λ5 / any P=O declines.
+    # 'lambda5-phosphanyl' (/). Organyl λ5 / any P=O declines.
     from ..perception.lambda_hydride import is_lambda_hydride_phosphorus
     if is_lambda_hydride_phosphorus(mol, attach_idx):
         return f"{LAMBDA}{lam}-{base}"
     return None
 
 
-# --- a phase /: a mononuclear P/As/Sb ACYL
+# --- a phase (/): a mononuclear P/As/Sb ACYL
 # group cited as a SUBSTITUENT prefix on a senior parent -----------------------
 _ACYL_CHALCO_DOUBLE = {"O": "oxo", "S": "thio", "Se": "seleno", "Te": "telluro"}
-# alkyl root -> -oxy residual ester residual on an acid position)
+# alkyl root -> -oxy residual (ester residual on an acid position)
 _ACYL_OXY = {"methyl": "methoxy", "ethyl": "ethoxy", "propyl": "propoxy",
              "butyl": "butoxy", "phenyl": "phenoxy"}
 
@@ -1685,7 +1686,7 @@ def _acyl_residual_prefix(mol, resid_atom, central_idx: int) -> Optional[str]:
 
 
 def name_acyl_prefix_substituent(mol, frag_atoms, attach_idx: int) -> Optional[str]:
-    """: name a mononuclear P/As/Sb ACYL group carried as a
+    """name a mononuclear P/As/Sb ACYL group carried as a
     SUBSTITUENT prefix on a senior parent, CONSUMING the shared
     ``acyl_prefix_for`` table (never re-spelling the acyl base).
 
@@ -1699,10 +1700,10 @@ def name_acyl_prefix_substituent(mol, frag_atoms, attach_idx: int) -> Optional[s
     ``R,R'-E(=E')OH`` acid skeleton of where R/R' = H or organyl.
 
     Those organyl ligands ARE the ``-inoyl`` base's own defining substituents, so
-    they are cited WITHOUT a P-locant (BB L36080 ``methyl(phenyl)arsinoyl``, L39255
+    they are cited WITHOUT a P-locant (the Blue Book ``methyl(phenyl)arsinoyl``, L39255
     ``dimethylphosphinothioyl``). Any remaining in-fragment heteroatom ligand
     (``-OH`` -> ``hydroxy``, ``-SH`` -> ``sulfanyl``, ``-OR`` -> ``<R>oxy``) is an
-    acid-derived residual cited as a front prefix (BB L39242 ``hydroxyarsoryl``).
+    acid-derived residual cited as a front prefix (the Blue Book ``hydroxyarsoryl``).
 
     Returns ``None`` (caller falls through, fail-closed) for a trivalent
     phosphanyl / arsanyl (no =E'), a multiplicative >P(=E)< bridge (>1 attachment,
@@ -1729,7 +1730,7 @@ def name_acyl_prefix_substituent(mol, frag_atoms, attach_idx: int) -> Optional[s
 
     token = None                  # oxo / thio / imido / nitrido
     skeletal_c: List[int] = []    # in-frag single-bonded organyl carbons
-    residuals: List[str] = []     # residual prefix names (hydroxy / methoxy /...)
+    residuals: List[str] = []     # residual prefix names (hydroxy / methoxy / ...)
     for b in central.GetBonds():
         nb = b.GetOtherAtom(central)
         if nb.GetIdx() not in frag_set:
@@ -1811,7 +1812,7 @@ def _reachable_carbon_fragment(mol, start_c: int, block_o: int) -> List[int]:
 
 def name_phosphoanhydride_oxy_substituent(
         mol, o_idx: int, from_idx: int, _depth: int = 0) -> Optional[str]:
-    """ method (1): name an ``-O-P(=O)(…)…`` phosphoanhydride subgraph as a
+    """method (1): name an ``-O-P(=O)(…)…`` phosphoanhydride subgraph as a
     recursive phosphoryl-oxy substituent prefix.
 
     ``o_idx`` is the ester/bridging oxygen bonded to the parent atom ``from_idx``;
@@ -1823,7 +1824,7 @@ def name_phosphoanhydride_oxy_substituent(
     carry their own nomenclature.
 
     This is the valid SYSTEMATIC form the Blue Book lists as alternative (1) under
-     (`the Blue Book Blue Book`); the PIN (method 2) uses the
+    (`the Blue Book`); the PIN (method 2) uses the
     ``…diphosphoxan-1-yl`` skeletal-replacement parent and is a future PIN-tier
     build. Emitted only on the best-effort path, where a valid systematic name is
     preferred over silence. 0-wrong is preserved by the top-level /OPSIN
@@ -1884,15 +1885,15 @@ def name_phosphoanhydride_oxy_substituent(
             return None                                  # P-C / P-N / no-O ligand
     if oxo != 1:
         return None                                      # need exactly one P=O
-    # Ligand count, "Fundamental acyl groups for substituents derived from
-    # mononuclear noncarbon oxoacids", the Blue Book;:18069 '-PO<' phosphoryl): the
+    # Ligand count ("Fundamental acyl groups for substituents derived from
+    # mononuclear noncarbon oxoacids", the Blue Book; '-PO<' phosphoryl): the
     # phosphoryl group -P(=O)< has THREE free valences, one to the linking O and two to the
     # branches cited before 'phosphoryl'. A P with fewer branches leaves valences unfilled
     # and the name reads only as a radical. The bare -P=O (no branch) is
     # "Substitutive names for groups derived from mononuclear noncarbon
-    # oxoacids" (:36239; the list at:36299): '-P=O oxophosphanyl (preselected prefix)'.
-    # Preselected prefixes build PINs of organic derivatives "PRESELECTED NAMES",
-    #:2060: "noncarbon-containing characteristic groups, prefixes, and suffixes used in
+    # oxoacids" (the list at): '-P=O oxophosphanyl (preselected prefix)'.
+    # Preselected prefixes build PINs of organic derivatives ("PRESELECTED NAMES",
+    #: "noncarbon-containing characteristic groups, prefixes, and suffixes used in
     # PINs are designated as preselected prefixes or suffixes"). One branch is a P-H
     # (-O-PH(=O)OR), which no prefix here spells: decline.
     if p.GetTotalNumHs() == 1 and len(branches) == 1:
@@ -1907,16 +1908,16 @@ def name_phosphoanhydride_oxy_substituent(
         return 'phosphonooxy'
     # General phosphoryl bridge: cite branches in alphanumerical order,
     # then 'phosphoryl', wrapped and attached via the linking O -> '...oxy'
-    # method 1). Identical branches are multiplied, not repeated:
-    # "General methodology" (the Blue Book), point (a), "Simple components are...
-    # unsubstituted prefixes... All of these are multiplied by the multiplicative prefixes
-    # di..." (:7031) -- 'dimethoxyphosphoryl' (:55874), '3-[(dimethoxyphosphoryl)sulfanyl]
-    # propanoic acid (PIN)' "Compound and complex substituent groups",
-    #:36327/:36335). (:7272): "the first cited substituent never has
+    # (method 1). Identical branches are multiplied, not repeated:
+    # "General methodology" (the Blue Book), point (a), "Simple components are ...
+    # unsubstituted prefixes ... All of these are multiplied by the multiplicative prefixes
+    # di ..." -- 'dimethoxyphosphoryl', '3-[(dimethoxyphosphoryl)sulfanyl]
+    # propanoic acid (PIN)' ("Compound and complex substituent groups",
+    #).: "the first cited substituent never has
     # enclosing marks unless it includes a locant. The second and further substituents are
     # each enclosed with parentheses even for simple substituents." A bare 'hydroxy' after an
     # enclosed branch stays unenclosed, the Blue Book's own lipid spelling
-    # '(2-aminoethoxy)hydroxyphosphoryl' (:55180).
+    # '(2-aminoethoxy)hydroxyphosphoryl'.
     from ..assembly.naming_utils import (_is_fully_enclosed, alpha_sort_key_total,
                                          apply_enclosing_marks, enclose_if_compound,
                                          multiplied_component)
@@ -1926,7 +1927,7 @@ def name_phosphoanhydride_oxy_substituent(
     ordered = sorted(counts, key=alpha_sort_key_total)
 
     # The marks ESCALATE past any inside the branch and inside the body
-    #, the Blue Book: nesting '{[({})]}'). A raw '(...)' /
+    # (the Blue Book: nesting '{[({[( )]})]}'). A raw '(...)' /
     # '[...]' put '[' directly around '[' for a nested P-O-P bridge
     # ('[hydroxy[hydroxy(phosphonooxy)phosphoryl]oxyphosphoryl]oxy', where the
     # inner composed prefix was not even enclosed as a unit).
@@ -1951,10 +1952,10 @@ def name_phosphoanhydride_oxy_substituent(
 
 
 def _h_phosphonate_oxy(branch: str) -> Optional[str]:
-    """'[hydroxy(oxo)-λ5-phosphanyl]oxy' for -O-PH(=O)-R (R = 'hydroxy', an alkoxy,...): the P with one hydrogen
+    """'[hydroxy(oxo)-λ5-phosphanyl]oxy' for -O-PH(=O)-R (R = 'hydroxy', an alkoxy, ...): the P with one hydrogen
     is the λ5-phosphanyl group with its oxo and R prefixes, as (the Blue Book) names '=P(O)OH'
-    'hydroxy(oxo)-λ5-phosphanylidene (preselected prefix)' (:36279). The acyl-group name 'hydroxyphosphonoyl' (PH(O)<,
-    :36049) is not read by OPSIN, so this valid name ships below the PIN; a declined P-H made a large phosphate
+    'hydroxy(oxo)-λ5-phosphanylidene (preselected prefix)'. The acyl-group name 'hydroxyphosphonoyl' (PH(O)<,
+    ) is not read by OPSIN, so this valid name ships below the PIN; a declined P-H made a large phosphate
     polyether search every other split of its chain (it ran out of time)."""
     from ..assembly.naming_utils import apply_enclosing_marks
     from ..assembly.prefix_marks import mononuclear_substituent_block
@@ -1975,8 +1976,8 @@ def bare_oxophosphanyl_oxy_prefix(mol, sub_atoms, ring_set) -> Optional[str]:
     carbon-free exocyclic O-P group as unnameable and decline the PIN parent, so the older
     ring assembler named the molecule and spelled the ring from its retained table
     ('acridone', '2,3-dihydro-1H-isoindole-1,3-dione') where the PIN is 'acridin-9(10H)-one'
-    / '1H-isoindole-1,3(2H)-dione'; the Blue Book). Only the bare group
-    is admitted: it has no suffix form,:36239), so it cannot change the
+    / '1H-isoindole-1,3(2H)-dione' (the Blue Book). Only the bare group
+    is admitted: it has no suffix form, so it cannot change the
     principal characteristic group, unlike an O-P ester of an oxoacid (senior to a ketone).
     The spelling is the shared producer's (:func:`name_phosphoanhydride_oxy_substituent`).
     """
@@ -2038,12 +2039,12 @@ def _walk_phosphoanhydride_chain(mol, o_idx: int, from_idx: int):
 
 def name_phosphoxane_oxy_substituent(
         mol, o_idx: int, from_idx: int) -> Optional[str]:
-    """ method (2) — the PIN: name an ``-O-P(=O)(…)…`` phosphoanhydride
+    """method (2) — the PIN: name an ``-O-P(=O)(…)…`` phosphoanhydride
     bridge as the skeletal-replacement ``…phosphoxan-1-yl`` parent, returning
     ``'(<subs>[n]phosphoxan-1-yl)oxy'``.
 
-    ``diphosphoxane``/``triphosphoxane``/… are preselected parent hydrides,
-    `the Blue Book Blue Book,2971`): a chain of n phosphorus atoms bridged by
+    ``diphosphoxane``/``triphosphoxane``/… are preselected parent hydrides (
+    `the Blue Book,2971`): a chain of n phosphorus atoms bridged by
     (n-1) oxygens, numbered P at the odd locants 1,3,5,…,(2n-1). Each P carries its
     ``=O`` (``oxo``), its ``-OH`` (``hydroxy``), any ``-O-R`` ester (``{R}oxy``),
     and a ``λ⁵`` designator (all P are pentavalent). The attachment is at.
@@ -2127,7 +2128,7 @@ def name_phosphoxane_oxy_substituent(
     from ..assembly.naming_utils import enclose_if_compound
     detach = []
     for loc, tok in ester_subs:
-        #: a COMPOUND ester branch (its own locant/brackets, e.g. an
+        # a COMPOUND ester branch (its own locant/brackets, e.g. an
         # amino-acyl-decorated alkoxy) must be enclosed before the diphosphoxane
         # locant is prepended -- otherwise the leading digit of the branch
         # collides with the prepended locant ('3-4-[...]butoxy', OPSIN-unparseable).
@@ -2182,8 +2183,8 @@ def carbon_free_phospho_prefix(mol, sub_atoms, attach_idx: int) -> Optional[str]
     """A CARBON-FREE ``-P(=O)(OH)2`` / ``-P(=O)(O-)2`` substituent fragment ->
     its RETAINED detachable prefix.
 
-    ``phosphono``, the neutral di-hydroxy group) and ``phosphonato``
-     preselected prefix for the ``-P(O)(O-)2`` di-anion, BB:41213).
+    ``phosphono`` (the neutral di-hydroxy group) and ``phosphonato``
+    (preselected prefix for the ``-P(O)(O-)2`` di-anion, the Blue Book).
 
     Why this exists: the recursive substituent path (``name_substituent_fragment``
     Step 4) names a fragment by round-tripping it through the WHOLE-molecule
@@ -2210,7 +2211,7 @@ def carbon_free_phospho_prefix(mol, sub_atoms, attach_idx: int) -> Optional[str]
     centre = p_atom.GetSymbol()
     # "Retained names for substituent groups derived from mononuclear
     # noncarbon oxoacids" (the Blue Book): '-P(O)(OH)2 phosphono', '-As(O)(OH)2
-    # arsono', '-Sb(O)(OH)2 stibono (preselected prefix)' (:36029-:36031).
+    # arsono', '-Sb(O)(OH)2 stibono (preselected prefix)'.
     if centre not in _ONO_PREFIX:
         return None
     # Carbon-free, single-centre fragment.

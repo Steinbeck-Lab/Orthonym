@@ -1,8 +1,8 @@
-"""An ester beside a principal group senior to it is the pair 'alkoxy... oxo' on the chain (``assembly.ester_oxo_prefix``).
+"""An ester beside a principal group senior to it is the pair 'alkoxy ... oxo' on the chain (``assembly.ester_oxo_prefix``).
 
-``## **** Esters cited as prefixes`` (the Blue Book): '3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium
-bromide (PIN)' (:31708). An anion is senior to an ester, so the olate takes the suffix ('3-methoxy-3-oxopropoxide',
- :28180 for the retained word); a sulfonic acid too. A neutral alcohol or amine beside the ester keeps the ester.
+``## Esters cited as prefixes`` (the Blue Book): '3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium
+bromide (PIN)'. An anion is senior to an ester, so the olate takes the suffix ('3-methoxy-3-oxopropoxide',
+for the retained word); a sulfonic acid too. A neutral alcohol or amine beside the ester keeps the ester.
 """
 import pytest
 
@@ -14,7 +14,7 @@ pytestmark = pytest.mark.opsin_gate
 
 @pytest.mark.parametrize("smiles, name", [
     ("CCOC(=O)CC[N+](C)(C)C.[Br-]", "3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium bromide"),
-    ("[O-]CCC(=O)OC", "3-methoxy-3-oxopropan-1-olate"),     # a group senior to OH: not the alcohol's parent,
+    ("[O-]CCC(=O)OC", "3-methoxy-3-oxopropan-1-olate"),     # a group senior to OH: not the alcohol's parent
     ("OS(=O)(=O)CCC(=O)OC", "3-methoxy-3-oxopropane-1-sulfonic acid"),
     ("OC(=O)CCC(=O)OC", "4-methoxy-4-oxobutanoic acid"),
     ("OCCC(=O)OC", "methyl 3-hydroxypropanoate"),

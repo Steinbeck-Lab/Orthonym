@@ -2,7 +2,7 @@
 morpholine-4-carboxylate'.
 
 "Carboxy groups attached to cyclic parent hydrides or heteroacyclic parent hydrides are always named by using the
-suffix 'carboxylic acid'", the Blue Book: 'pyrrolidine-1-carboxylic acid (PIN)'), and "All
+suffix 'carboxylic acid'" (the Blue Book: 'pyrrolidine-1-carboxylic acid (PIN)'), and "All
 preferred IUPAC names for esters are named by functional class nomenclature". The carbamate namer
 cannot cite a ring through the nitrogen (``composer._named_n_substituents`` declines it), so this producer names the
 acid of the ester by the pipeline (``namer.name_pipeline_only``) and writes the ester of that acid: the name of the
@@ -15,7 +15,7 @@ from rdkit import Chem
 
 _ESTER = Chem.MolFromSmarts('[N;R;X3]!@[CX3](=O)!@[OX2]!@[#6]')
 #: the acid of the ester must be the only acid of the molecule ('ethyl 4-(6-carboxynaphthalen-2-yl)piperidine-1-
-#: carboxylate' is no PIN: the carboxylic acid is the senior group,
+#: carboxylate' is no PIN: the carboxylic acid is the senior group)
 _CARBOXY = Chem.MolFromSmarts('[CX3](=O)[OX2H1]')
 _OTHER_ACID = Chem.MolFromSmarts('[S,P,Se,B,As](=O)[OX2H1,OX1-]')
 

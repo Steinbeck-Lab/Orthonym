@@ -1,9 +1,9 @@
 """Unit tests for the class-agnostic conjugate classifier (a phase, -03).
 
-The conjugate controller (`rules/conjugate_controller.py`,) is a NEW standalone,
+The conjugate controller (`rules/conjugate_controller.py`) is a NEW standalone,
 class-agnostic primitive: it classifies a sulfate / phosphate / glycosyl(uronyl)
 fragment reached through a scaffold heteroatom linker and emits the functional-class
-word/head, deriving the charge→word in place (, never neutralize-then-rename).
+word/head, deriving the charge→word in place (never neutralize-then-rename).
 
 WAVE 0 CONTRACT: imports of the not-yet-built `conjugate_controller` symbols go
 INSIDE each test body (NOT at module level) so `pytest --collect-only` succeeds while
@@ -80,7 +80,7 @@ def test_find_sulfate():
 
 
 # ---------------------------------------------------------------------------
-# Charge -> word (the load-bearing detail,)
+# Charge -> word (the load-bearing detail)
 # ---------------------------------------------------------------------------
 def test_sulfate_word():
     """Anion -OSO2[O-] -> 'sulfate'; neutral -OSO2OH -> 'hydrogen sulfate'.
@@ -104,7 +104,7 @@ def test_sulfate_word():
 
 
 def test_phosphate_word():
-    """Phosphate three ionisation states :
+    """Phosphate three ionisation states:
     -OPO(OH)2 -> 'dihydrogen phosphate'; mono-anion -> 'hydrogen phosphate';
     di-anion -> 'phosphate'.
     """
@@ -130,7 +130,7 @@ def test_phosphate_word():
 
 
 # ---------------------------------------------------------------------------
-# Uronic glycoside head (the real gap,)
+# Uronic glycoside head (the real gap)
 # ---------------------------------------------------------------------------
 def test_uronic_head():
     """uronic_glycoside_head('β','D','glucuronopyranose')
@@ -153,7 +153,7 @@ def test_completeness_honest_fail():
     """classify_conjugate is importable and fails closed for a non-conjugate
     fragment (a plain hydroxyl / methyl substituent returns None).
 
-    The full no-silent-drop completeness invariant  lands in 182-02; here we
+    The full no-silent-drop completeness invariant lands in 182-02; here we
     assert the thin contract: the classifier returns None rather than guessing.
     """
     from orthonym.rules.conjugate_controller import classify_conjugate
@@ -169,7 +169,7 @@ def test_completeness_honest_fail():
 
 def test_rt_fallback():
     """The Phase-181 OPSIN RT gate `_alpha_beta_rt_ok` is the reused RT-check
-    fallback . Contract only here; full behaviour wired in 182-02.
+    fallback. Contract only here; full behaviour wired in 182-02.
     """
     from orthonym.rules.natural_products import _alpha_beta_rt_ok  # noqa: F401
 

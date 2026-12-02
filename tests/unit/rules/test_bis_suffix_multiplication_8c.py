@@ -1,15 +1,15 @@
 """ — a phase Item 3 Case A: bis-suffix multiplication for >= 2
-identical charged skeletal centres on ONE parent /.
+identical charged skeletal centres on ONE parent (/).
 
 Case A is suffix multiplication (the charged atom is the skeletal / characteristic
 group of ONE parent) -> ``parent-<locants>-bis(SUFFIX)``:
 
-  * ylium (carbenium hydride-loss,, the Blue Book "bis(ylium)" NOT
+  * ylium (carbenium hydride-loss, the Blue Book "bis(ylium)" NOT
     "diylium") — acyclic all-carbon parent.
-  * nitrilium (protonated nitrile, — routed through the poly-aminium
+  * nitrilium (protonated nitrile) — routed through the poly-aminium
     branch (classify_cation lumps the protonated-nitrile N as 'aminium'); the
     neutral-name ending 'dinitrile' disambiguates it from a real poly-amine.
-  * diazonium (terminal -N#N+, — ring parent, attachment locants.
+  * diazonium (terminal -N#N+) — ring parent, attachment locants.
 
 The ring ylium (``c1c[cH+][cH+]1`` -> cyclobut-3-ene-1,2-bis(ylium)) is deferred
 to Task 8E (it needs the Item-4 ring-cation numbering); it must ABSTAIN here.

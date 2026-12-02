@@ -1,10 +1,10 @@
 """A chain carrying a disulfanyl group is numbered from its free valence, and a phosphane with
 such an organyl group is named on the phosphane.
 
- (the Blue Book): disulfides are named with the prefix '(R)disulfanyl',
-'(methyldisulfanyl)methane (PIN)' (:27874), '1-(methyldiselanyl)-2-(methyldisulfanyl)ethane
-(PIN)' (:27880). (:39151): "Alkyl, aryl, etc. groups and groups derived from parent
-hydrides containing O, S, Se, and Te atoms are always denoted by prefixes" (:39153), so the
+(the Blue Book): disulfides are named with the prefix '(R)disulfanyl',
+'(methyldisulfanyl)methane (PIN)', '1-(methyldiselanyl)-2-(methyldisulfanyl)ethane
+(PIN)'.: "Alkyl, aryl, etc. groups and groups derived from parent
+hydrides containing O, S, Se, and Te atoms are always denoted by prefixes", so the
 phosphane is the parent: 'dimethyl[2-(methyldisulfanyl)ethyl]phosphane', not the substitutive
 '1-(dimethylphosphanyl)-2-(methyldisulfanyl)ethane' that shipped pin_verified. The chain namer
 used to decline every chalcogen-chalcogen link, and the string converter turned the capped

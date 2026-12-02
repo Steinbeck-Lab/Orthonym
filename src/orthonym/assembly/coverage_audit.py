@@ -7,7 +7,7 @@ Two carrier-specific proofs feed ONE verdict:
     by ``_final_opsin_validity_gate`` for this exact name (the CARRIED RULING
     in ``task-L0-brief.md``: already OPSIN-parses every PIN name, so a
     second OPSIN call per name would ~2x default-path cost). Only when no
-     result is available for this name (e.g. a tier/path that skipped
+    result is available for this name (e.g. a tier/path that skipped
     the gate) does this fall back to a fresh OPSIN re-anchor
     (``validate_atom_coverage``, the (mol, name) InChIKey-skeleton compare).
 
@@ -38,7 +38,7 @@ class CoverageVerdict:
             ``"e1_spine"`` (GeneralEngineResult, certify_general_result),
             ``"self01"`` (bare str, reused verdict -- no extra OPSIN
             call), ``"reanchor"`` (bare str, a fresh OPSIN re-anchor because
-            no verdict was available), ``"unavailable"`` (no proof
+            no verdict was available)``"unavailable"`` (no proof
             could be made -- OPSIN absent/erroring; fails OPEN in SHADOW).
         detail: free-text diagnostic, empty on a clean pass.
     """
@@ -78,11 +78,11 @@ def audit_coverage(mol, name: str, result_obj,
             disabled/unavailable/not_run means no real gate decision exists to
             reuse or repeat. Ignored when ``self01_complete`` is not ``None``
             (a real verdict always wins) and ignored on the GER path.
-        skip_detail: the:class:`CoverageVerdict` ``detail`` to use when
+        skip_detail: the :class:`CoverageVerdict` ``detail`` to use when
             ``skip_reanchor`` fires; defaults to a generic message.
 
     Returns:
-        A:class:`CoverageVerdict`. Fail-closed (``complete=False``) on an
+        A :class:`CoverageVerdict`. Fail-closed (``complete=False``) on an
         exception in the GER path; fail-OPEN (``complete=True,
         method="unavailable"``) on an exception, OPSIN-unavailable, or
         ``skip_reanchor`` in the bare-str path -- SHADOW must never break a

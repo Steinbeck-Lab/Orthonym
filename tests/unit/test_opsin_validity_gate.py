@@ -2,7 +2,7 @@
 
 RED scaffold per VALIDATION.md "Wave 0 Requirements": the gate function
 ``orthonym.namer._final_opsin_validity_gate`` does not exist until Plan 06
- lands. Until then this whole module SKIPS via the import guard, so the
+lands. Until then this whole module SKIPS via the import guard, so the
 ``-m "not slow"`` suite stays green. Plan 06 flips these to hard assertions.
 
 The gate contract (internal notes //):
@@ -19,9 +19,9 @@ The gate contract (internal notes //):
     names).
 
 Plan 06 will provide these seams on ``orthonym.namer`` (monkeypatched here):
-  - ``_validity_gate_status(name) -> str`` (cached 3-valued parse
-    outcome: 'parsed' | 'rejected' | 'unavailable';)
-  - ``_validity_gate_jar_present -> bool`` (JAR presence probe)
+  - ``_validity_gate_status(name) -> str``            (cached 3-valued parse
+    outcome: 'parsed' | 'rejected' | 'unavailable')
+  - ``_validity_gate_jar_present() -> bool``          (JAR presence probe)
   - ``_final_opsin_validity_gate(name, smiles) -> str``
 """
 import subprocess
@@ -68,7 +68,7 @@ class TestOpsinValidityGate:
         assert isinstance(out, str) and out  # never None / never empty
 
     def test_no_jar_is_fail_open_noop(self, monkeypatch):
-        """CRITICAL : JAR absent -> gate is a no-op, name unchanged."""
+        """CRITICAL: JAR absent -> gate is a no-op, name unchanged."""
         monkeypatch.setattr(namer, "_validity_gate_jar_present", lambda: False)
         # status would say 'rejected', but the JAR guard must short-circuit FIRST.
         monkeypatch.setattr(namer, "_validity_gate_status", lambda n: "rejected")
@@ -78,7 +78,7 @@ class TestOpsinValidityGate:
         """TRIAGE g7 C01 (2026-09-27): OPSIN 'unavailable' with the JAR present (a
         timeout / OSError / JVM crash mid-run that the oracle's retry ladder could
         not clear) verifies NOTHING, so the gate suppresses to the descriptive
-        fallback. It used to fail OPEN  and ship the candidate unverified:
+        fallback. It used to fail OPEN and ship the candidate unverified:
         measured in a fresh process with both probes stubbed like this, the PIN
         tier shipped 'benzene' for c1ccc2nc3ccc4ncccc4c3nc2c1. A name that is
         wrong must not ship because OPSIN was slow; a name that is right is kept
@@ -275,8 +275,8 @@ class TestOpsinOracleRetryLadder:
 
         monkeypatch.setattr(rs.subprocess, "run", fake_run)
         oracle = self._oracle()
-        assert oracle.rt_safe("CCO", "ethanol") is False   # fail closed...
-        assert ("ethanol", "CCO") not in oracle._cache      #... but not pinned
+        assert oracle.rt_safe("CCO", "ethanol") is False   # fail closed ...
+        assert ("ethanol", "CCO") not in oracle._cache      # ... but not pinned
         oracle._one_shot_down_until = 0.0
         assert oracle.rt_safe("CCO", "ethanol") is True
 
@@ -374,7 +374,7 @@ class TestOpsinOracleNonZeroExit:
 
         class _Res:
             returncode = 0          # OPSIN ran cleanly
-            stdout = ""             #...and definitively rejected (no SMILES)
+            stdout = ""             # ...and definitively rejected (no SMILES)
             stderr = "name is unparsable"
 
         monkeypatch.setattr(rs.subprocess, "run", lambda *a, **k: _Res())

@@ -42,7 +42,7 @@ class TestShadowAuditDoesNotChangeName:
 
     def test_shadow_audit_does_not_leak_across_molecules(self, opsin_gate):
         # A per-top-level-molecule reset is required, mirroring the existing
-        # confidence/pool/proof-ledger resets at the top of name -- else a
+        # confidence/pool/proof-ledger resets at the top of name() -- else a
         # bare-str winner after a GeneralEngineResult winner would incorrectly
         # inherit the previous molecule's result_obj. Needs the REAL gate on
         # (the `opsin_gate` fixture, not the suite's gate-off default) --
@@ -52,14 +52,14 @@ class TestShadowAuditDoesNotChangeName:
         # The general-engine winner: '7-azabicyclo[4.3.0]nonan-4-ol' (e1_spine; a ring
         # heteroatom keeps the von Baeyer name until the heterocyclic fusion parents are
         # built. '(6S,10S)-6,10-dimethylbicyclo[4.4.0]decan-3-ol' served here until the
-        # all-carbon fusion name,, the Blue Book, replaced it). 'CN(C)CC1CCCCC1O' served here until the PIN path named it
+        # all-carbon fusion name, the Blue Book, replaced it). 'CN(C)CC1CCCCC1O' served here until the PIN path named it
         # ('2-[(dimethylamino)methyl]cyclohexan-1-ol', PIN class program Task 8),
         # after which its verdict comes from and no longer tests the leak.
         nm = Orthonym(general_fallback=True, general_fallback_unverified=True,
                         allow_aromatic_general=True)
         # '2-azabicyclo[29.4.0]pentatriacontan-33-ol': a ring above the fusion builder's limit (30, DT4-B) keeps the
         # von Baeyer name ('OC1CCCC2CCNC2CC1' served here until the large-ring fusion name 'decahydro-1H-
-        # cycloocta[b]pyrrol-7-ol' replaced it,, the Blue Book; 'OC1CCC2CCNC2C1' before that)
+        # cycloocta[b]pyrrol-7-ol' replaced it, the Blue Book; 'OC1CCC2CCNC2C1' before that)
         nm.name("OC1CCC2C(C1)" + "C" * 28 + "N2")  # a GENERAL-engine winner (e1_spine)
         v1 = nm._last_coverage_verdict
         nm.name("CCO")  # a plain retained-name (bare-str) winner

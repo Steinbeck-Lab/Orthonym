@@ -1,4 +1,4 @@
-"""Task 8B RC3, the Blue Book): substituted URONIUM / THIOURONIUM cations.
+"""Task 8B RC3 (the Blue Book): substituted URONIUM / THIOURONIUM cations.
 
 A cation formed by adding a hydron to (iso)urea -- a carbon bonded to two N and one
 O (uronium) or one S (thiouronium) -- is named on the retained parent cation
@@ -27,7 +27,7 @@ DEFAULT_TIER_DECLINES = frozenset({
     "NC(=[NH2+])O",
     "NC(=[NH2+])S",
 })
-#... whose best-effort name is another one (it reads back exactly)
+# ... whose best-effort name is another one (it reads back exactly)
 BEST_EFFORT_NAMES_IT_OTHERWISE = frozenset({
     "NC(=[NH2+])O",
     "NC(=[NH2+])S",

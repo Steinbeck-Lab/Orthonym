@@ -9,7 +9,7 @@ from orthonym import __version__, cli, jars
 @pytest.fixture(autouse=True)
 def clean_env(monkeypatch):
     # set then remove: monkeypatch then puts the variable back to its first state after a test
-    # whose main has set it
+    # whose main() has set it
     monkeypatch.setenv("ORTHONYM_OPSIN", "")
     monkeypatch.delenv("ORTHONYM_OPSIN")
     monkeypatch.setattr(jars, "_CACHE", {})

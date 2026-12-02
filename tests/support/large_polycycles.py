@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "tests/data/large_polycycles"
 _ENGINES = {}
 
-#: Default seed of:func:`spellings`. 2 is the smallest seed whose first 14 spellings of
+#: Default seed of :func:`spellings`. 2 is the smallest seed whose first 14 spellings of
 #: the ladder's dimethylcubane include BOTH PIN names that the spelling-dependent cage
 #: numbering produced before it was fixed: index 2 gave 1,6-dimethyl..., the other 13
 #: gave 1,2-dimethyl... Seeds 1, 4, 7 and 10 give 1,2- only, so a test on them could not

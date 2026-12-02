@@ -1,6 +1,6 @@
 """If any locant is essential all are cited (the Blue Book); the PINs of N-substituted aldimines cite the carbon
-locant ('N,1-bis(4-chlorophenyl)methanimine (PIN)',:26524; '(1E)-1-[...]-N-[...]methanimine (PIN)',:50452), while a
-carbon with two prefixes has none ('(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)',:47666)
+locant ('N,1-bis(4-chlorophenyl)methanimine (PIN)'; '(1E)-1-[...]-N-[...]methanimine (PIN)'), while a
+carbon with two prefixes has none ('(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)')
 (validation/spelling/checks_methanimine_locant.py).
 """
 import pytest
@@ -25,8 +25,8 @@ def test_an_unlocanted_carbon_prefix_is_flagged(smiles, name):
 
 @pytest.mark.parametrize("smiles,name", [
     ("CCN=Cc1ccco1", "N-ethyl-1-(furan-2-yl)methanimine"),
-    ("Clc1ccc(N=Cc2ccc(Cl)cc2)cc1", "N,1-bis(4-chlorophenyl)methanimine"),                         #:26524
-    ("O/N=C(\\c1ccccc1)c1ccc(Cl)cc1", "(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine"),     #:47666
+    ("Clc1ccc(N=Cc2ccc(Cl)cc2)cc1", "N,1-bis(4-chlorophenyl)methanimine"),                         #
+    ("O/N=C(\\c1ccccc1)c1ccc(Cl)cc1", "(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine"),     #
     ("CC(=O)N=C(c1ccccc1)c1ccccc1", "N-acetyl(diphenyl)methanimine"),                          # a filled carbon
     ("CN(C)Cc1ccncc1", "N,N-dimethyl(pyridin-4-yl)methanamine"),                               # an amine
 ])

@@ -1,4 +1,4 @@
-"""Integration tests for a phase name_substituent and gap closures.
+"""Integration tests for a phase name_substituent() and gap closures.
 
 Tests the complete a phase deliverables:
 - name_substituent(mol, frag_atoms, attach_idx) end-to-end on real molecules
@@ -8,7 +8,7 @@ Tests the complete a phase deliverables:
 
 References:
     IUPAC 2013 (substituent prefix naming)
-    a phase Plan 02: gap closure,,
+    a phase Plan 02: gap closure
 """
 
 import pytest
@@ -22,7 +22,7 @@ from orthonym.assembly.substituent_enumerator import name_substituent
 # ============================================================================
 
 class TestNameSubstituentRealMolecules:
-    """Test name_substituent on real molecule fragments."""
+    """Test name_substituent() on real molecule fragments."""
 
     def test_toluene_methyl(self):
         """Methyl on benzene -> 'methyl'."""
@@ -92,7 +92,7 @@ class TestNameSubstituentRealMolecules:
 # ============================================================================
 
 class TestNameSubstituentNeverNone:
-    """Verify name_substituent NEVER returns None for any valid input."""
+    """Verify name_substituent() NEVER returns None for any valid input."""
 
     MOLECULES = [
         "CC",
@@ -113,7 +113,7 @@ class TestNameSubstituentNeverNone:
 
     @pytest.mark.parametrize("smi", MOLECULES)
     def test_never_none(self, smi):
-        """name_substituent returns non-None string for first atom as fragment."""
+        """name_substituent() returns non-None string for first atom as fragment."""
         mol = Chem.MolFromSmiles(smi)
         assert mol is not None
         frag_atoms = {0}
@@ -124,7 +124,7 @@ class TestNameSubstituentNeverNone:
 
 
 # ============================================================================
-# TestCanaryNamingStability: verify name_compound stability
+# TestCanaryNamingStability: verify name_compound() stability
 # ============================================================================
 
 
@@ -136,7 +136,7 @@ class TestGapClosureVerification:
     """Verify the a phase gap closures are effective."""
 
     def test_fused_ring_fallback_does_not_return_none_for_simple_c_sub(self):
-        """_identify_fused_substituent with fallback should name simple C substituents."""
+        """_identify_fused_substituent() with fallback should name simple C substituents."""
         from orthonym.rules.fused_rings import _identify_fused_substituent
         # Naphthalene with a propyl chain
         mol = Chem.MolFromSmiles("CCCc1ccc2ccccc2c1")
@@ -155,7 +155,7 @@ class TestGapClosureVerification:
             assert 'name' in result
 
     def test_composer_has_ring_atoms_helper(self):
-        """_has_ring_atoms utility function is importable and functional."""
+        """_has_ring_atoms() utility function is importable and functional."""
         from orthonym.assembly.composer import _has_ring_atoms
         mol = Chem.MolFromSmiles("c1ccccc1C")
         assert mol is not None
@@ -166,7 +166,7 @@ class TestGapClosureVerification:
         assert _has_ring_atoms(mol, {6}) is False
 
     def test_composer_name_reflects_ring_helper(self):
-        """_name_reflects_ring detects ring system identifiers in names."""
+        """_name_reflects_ring() detects ring system identifiers in names."""
         from orthonym.assembly.composer import _name_reflects_ring
         assert _name_reflects_ring("cyclohexyl") is True
         assert _name_reflects_ring("phenyl") is True

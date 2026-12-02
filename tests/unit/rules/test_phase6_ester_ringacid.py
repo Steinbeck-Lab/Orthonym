@@ -7,7 +7,7 @@ Two spies converged on `name_ester`'s ring-acid branch in
    whenever a ring substituent was present -- 'methyl
    2-methylcyclohexanecarboxylate' instead of the -required
    'methyl 2-methylcyclohexane-1-carboxylate'.
-2. nit-2: the ring was oriented in ONE arbitrary `RingInfo.AtomRings`
+2. nit-2: the ring was oriented in ONE arbitrary `RingInfo.AtomRings()`
    direction, never the reverse -- a lowest-locant violation AND a
    DETERMINISM defect (the same molecule, spelled with a different SMILES
    atom order, could flip which direction wins).
@@ -37,7 +37,7 @@ from tests.support.default_tier import (  # noqa: E402
 # as not the PIN is declined at the default tier with NO_VERIFIED_PIN; for the
 # molecules below the test asserts that decline, the strict path's name and label,
 # and the same name at the best-effort tier (tests/support/default_tier.py).
-# the diacylglycerol below is a PIN by method (1) now, tests/unit/rules/test_phase6_diacylglycerol.py)
+# the diacylglycerol below is a PIN by method (1) now (tests/unit/rules/test_phase6_diacylglycerol.py)
 DEFAULT_TIER_DECLINES = frozenset()
 
 

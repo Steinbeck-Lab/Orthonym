@@ -53,7 +53,7 @@ def _is_partial_sat(features: Any) -> bool:
     # partially-saturated carbocycle — name_partially_saturated_carbocycle would
     # DROP the C=O (2,3-dihydronaphthalene-1,4-dione -> 2,3-dihydronaphthalene,
     # a wrong structure suppressed by). Decline so tier_a_ring
-    # (name_cyclic_oxo_compound) names it correctly /.
+    # (name_cyclic_oxo_compound) names it correctly (/).
     for atom in mol.GetAtoms():
         if atom.GetSymbol() == 'C' and atom.IsInRing():
             for b in atom.GetBonds():
@@ -63,7 +63,7 @@ def _is_partial_sat(features: Any) -> bool:
                         and not o.IsInRing()):
                     return False
     if cached_is_complex_ring_system(features):
-        # -02 : an ortho-fused tetralin is ALWAYS "complex", which
+        # -02: an ortho-fused tetralin is ALWAYS "complex", which
         # used to veto the (correct) partially-saturated-carbocycle namer and let
         # the generic path re-emit the saturated bridge as a phantom alkyl
         # (`4-butyl-1,2,3,4-tetrahydronaphthalene`). Lift the veto ONLY for the
@@ -114,13 +114,13 @@ def name_partial_sat(
 
     # Inherit BOTH halves of the producer's answer:
     #
-    # * its numbering -- the parent name, its hydro locants and any
-    # principal-characteristic-group suffix were all spelled from THIS map,
-    # so enrichment must place its substituent prefixes on the same one or it
-    # spells a different molecule (`1-methyl-` for a 2-substituted tetralin);
-    # * what it already spelled -- this producer names AROMATIC-ring
-    # substituents itself and leaves only the sp3-ring ones to enrichment,
-    # so re-citing them yields `6-methyl-6-methyl-...`.
+    #  * its numbering -- the parent name, its hydro locants and any
+    #    principal-characteristic-group suffix were all spelled from THIS map,
+    #    so enrichment must place its substituent prefixes on the same one or it
+    #    spells a different molecule (`1-methyl-` for a 2-substituted tetralin);
+    #  * what it already spelled -- this producer names AROMATIC-ring
+    #    substituents itself and leaves only the sp3-ring ones to enrichment,
+    #    so re-citing them yields `6-methyl-6-methyl-...`.
     #
     # Both were suppressed by rather than shipped, i.e. each cost a
     # correct name. /.
@@ -130,7 +130,7 @@ def name_partial_sat(
         already_spelled_atoms=produced.spelled_offring_atoms or None,
     )
 
-    # a phase: route through pool.add — Tier B gate-fall-through.
+    # a phase: route through pool.add() — Tier B gate-fall-through.
     pool = get_current_pool()
     cand = pool.add(partial_sat_name, "partial_sat", features)
     if cand is None:

@@ -80,10 +80,10 @@ class TestGlycosideNaming:
     # pin. This is unchanged by F-spell-oxy (the gate-off raw string moved, the
     # production behaviour did not); asserted gate-on so it is meaningful.
     # Changed asserted value (lane/l17 item 3 fix a performance pass): B5 (the O-methyl thiocarbamate with the rhamnose glycoside) abstained
-    # here, because no producer ranked the thiocarbamate. It is the ester of carbamothioic acid "Esters of
+    # here, because no producer ranked the thiocarbamate. It is the ester of carbamothioic acid ("Esters of
     # carbonic acid, cyanic acid, and polycarbonic acids modified by functional replacement", the Blue Book: "Names of
-    # acids modified by functional replacement are used to generate preferred IUPAC names of corresponding esters";
-    # Table 4.1,:18182: class 9 esters above class 17 hydroxy compounds), named 'O-methyl (...)carbamothioate', and OPSIN
+    # acids modified by functional replacement are used to generate preferred IUPAC names of corresponding esters"
+    # Table 4.1,: class 9 esters above class 17 hydroxy compounds), named 'O-methyl (...)carbamothioate', and OPSIN
     # 2.9.0 reads the name back to the input (assert_full_rt, an independent parse). The abstain is no longer the behaviour
     # of the row; the guard of this test (suppresses a wrong name) stays for any row that still abstains.
     @pytest.mark.opsin_gate
@@ -101,8 +101,8 @@ class TestGlycosideNaming:
     # an RT-exact name at pin_verified where it used to abstain (TRIAGE.md 'Exit
     # criteria': a decline that becomes an RT-exact name -> the test asserts the name).
     # The acid is the principal characteristic group and the esters are acyloxy
-    # prefixes 'Esters cited as prefixes', the Blue Book); the
-    # enclosing marks nest ({}) per (:7446). OPSIN 2.9.0 full-InChIKey
+    # prefixes ('Esters cited as prefixes', the Blue Book); the
+    # enclosing marks nest ({[( )]}) per (). OPSIN 2.9.0 full-InChIKey
     # exact.
     @pytest.mark.opsin_gate
     def test_trigalloyl_ester_named_in_production(self):

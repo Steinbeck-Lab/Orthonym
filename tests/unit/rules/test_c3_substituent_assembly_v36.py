@@ -50,7 +50,7 @@ owns the real fix — NONE is a re-anchor gap in ``assembly/``:
     fixed.)
 
   * w0, w13 — the spiro ring engine DOES attach every FG (the candidate carries
-    ``diformyl``/``hydroxy``/``oxo``/etc. on the correct spiro core);
+    ``diformyl``/``hydroxy``/``oxo``/etc. on the correct spiro core)
     suppresses it only because a stereodescriptor is OMITTED (the OPSIN
     round-trip SMILES is the RIGHT constitution with a dropped ``@``). This is
     stereo OMISSION, not a substituent gap and not a wrong molecule
@@ -60,14 +60,14 @@ owns the real fix — NONE is a re-anchor gap in ``assembly/``:
   * w16 — the composer picks the ketone 6-ring as parent and the spiro-attached
     naphtho-dioxole partner (16 atoms) is dropped; the candidate is
     ``8-hydroxy-3,4-dihydronaphthalen-1(2H)-one`` (the tetralone alone), which
-     correctly vetoes as an atom-drop → the molecule abstains (NO silent
+    correctly vetoes as an atom-drop → the molecule abstains (NO silent
     wrong emission; 0-wrong already holds via /atom-coverage). Naming it
     requires routing the WHOLE spiro system through the complex_ring/spiro namer
     WITH a ketone principal group + phenol — a ring-engine capability no tier
     currently has. → RE-BUCKET to C1/C2 (ring program). The plan's Site-3 site
     (``composer.py`` ~:966-993) is only the ASSEMBLY_DISPATCH log line; the
     parent/substituent decision is upstream in perception
-    (``namer.py``'s NAMING_DECISION at:6414-6424).
+    (``namer.py``'s NAMING_DECISION at).
 
   * catb3 — genuine category-(b): two independently-nameable ring systems joined
     by an ester/carbamate linker. Overlaps C4's charter (see Task 6). Abstains
@@ -253,7 +253,7 @@ def test_c3_estramustine_names_GREEN():
           naive carbon-counting, so the carbamate is 'N,N-bis(2-chloroethyl)-
           carbamate', NOT the wrong 'pentanoate' (a 5-carbon guess that dropped
           the N and both Cl → a different molecule);
-      (2) the euphonic 'a' is restored (IUPAC so the stem is
+      (2) the euphonic 'a' is restored (IUPAC) so the stem is
           'estra-1,3,5(10)-trien', not the malformed 'estr-1,3,5(10)-trien'."""
     name, passed = _c3_rt(ESTRAMUSTINE)
     assert passed, f"estramustine did not name+round-trip: {name!r}"
@@ -265,9 +265,9 @@ def test_c3_estramustine_names_GREEN():
     assert "estr-" not in name, (
         f"estramustine euphonic 'a' dropped (bug 2 regressed): {name!r}"
     )
-    # The carbamate (class 9 "Esters", the Blue Book) outranks the 17-hydroxy group (class 17,:18190) in
-    # "SENIORITY ORDER FOR CLASSES" (:18158), so the carbamate handler names the molecule as the ester, as it names the
-    # steroid acetates above, on the systematic fused parent: "INTRODUCTION" (:50943) "Preferred IUPAC names (PINs)
+    # The carbamate (class 9 "Esters", the Blue Book) outranks the 17-hydroxy group (class 17) in
+    # "SENIORITY ORDER FOR CLASSES", so the carbamate handler names the molecule as the ester, as it names the
+    # steroid acetates above, on the systematic fused parent: "INTRODUCTION" "Preferred IUPAC names (PINs)
     # are not identified for the compounds in this Chapter", so the semisystematic 'estra-1,3,5(10)-trien-3-yl' the
     # steroid ester engine of rules/natural_products.py built before is not the name to pin. OPSIN reads it back (``passed``).
     assert name == ("(8R,9S,13S,14S,17S)-17-hydroxy-13-methyl-7,8,9,11,12,13,14,15,16,17-decahydro-6H-cyclopenta[a]"
@@ -309,7 +309,7 @@ C3_STEROID_ESTER_WITNESSES = {
 @pytest.mark.parametrize("key,smiles", sorted(C3_STEROID_ESTER_WITNESSES.items()))
 def test_c3_steroid_ester_class_names_and_round_trips(key, smiles):
     """Each steroid ester names (non-abstain) AND OPSIN-round-trips to the input
-    — the class-level proof of the v36-C3 Task 2' fix."""
+    — the class-level proof of the -C3 Task 2' fix."""
     name, passed = _c3_rt(smiles)
     assert not is_failure_name(name), f"{key} abstained: {name!r}"
     assert passed, f"{key} did not OPSIN-round-trip: {name!r}"

@@ -1,12 +1,12 @@
 """Lane L2 proper fix (R2): the multiplier of a substituent prefix comes from how its
 writer built it, never from its punctuation.
 
-* (a) (the Blue Book): simple components -- unsubstituted parent hydrides,
+* (the Blue Book): simple components -- unsubstituted parent hydrides,
   unsubstituted prefixes, functionalized parent hydrides, retained names -- take 'di',
-  'tri'; (c) (:7035) "any component which is substituted automatically requires use of
+  'tri'; (c) "any component which is substituted automatically requires use of
   the multiplicative forms 'bis', 'tris', etc.".
-* (f) (:7104) "simple components containing brackets": 'di(bicyclo[3.2.1]octan-
-  3-yl) (preferred prefix; see '; (a) (:7104) 'bis' for compound or
+* "simple components containing brackets": 'di(bicyclo[3.2.1]octan-
+  3-yl) (preferred prefix; see)'; 'bis' for compound or
   complex (substituted) prefixes: 'bis(2-chloropropan-2-yl)'.
 """
 import copy
@@ -71,9 +71,9 @@ WRITERS = [
     (lambda: _assemble_decorated_amino_prefix([("propan-2-yl", False)] * 2),
      "[di(propan-2-yl)amino]", True),
     (lambda: _assemble_decorated_amino_prefix([("methyl", False)] * 2),
-     "(dimethylamino)", True),                      # 'bis(dimethylamino)',:7104
+     "(dimethylamino)", True),                      # 'bis(dimethylamino)'
     (lambda: _located_acyclic_alkyl_name(_mol("CC(C)c1ccccc1"), [0, 1, 2], 1)[0],
-     "propan-2-yl", False),                         # '1,4-di(propan-2-yl)...',:25719
+     "propan-2-yl", False),                         # '1,4-di(propan-2-yl)...'
 ]
 
 

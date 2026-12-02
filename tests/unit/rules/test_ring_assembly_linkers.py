@@ -1,14 +1,14 @@
 """Ring assemblies as linkers: the polyvalent ring-assembly prefix, the central group of a multiplicative name, the linker
 of an assembly of parent radicals.
 
-``### ****`` "Substituent prefixes derived from ring assemblies" (the Blue Book),:16109: "Low locants are
-assigned to ring junctions, then to free valences" ('[1,1'-biphenyl]-4-yl (preferred prefix)',:16118). A ring assembly
+``### `` "Substituent prefixes derived from ring assemblies" (the Blue Book),: "Low locants are
+assigned to ring junctions, then to free valences" ('[1,1'-biphenyl]-4-yl (preferred prefix)'). A ring assembly
 that holds no principal characteristic group lies in the linker of a multiplicative name, where it is the central
-multiplicative substituent group,:5238): '10,10'-[[1,1'-biphenyl]-4,4'-diylbis(oxy)]di(decanoic acid)
+multiplicative substituent group: '10,10'-[[1,1'-biphenyl]-4,4'-diylbis(oxy)]di(decanoic acid)
 (PIN)' (the Blue Book). An assembly that holds the principal characteristic groups is the parent
 ('[1,1'-biphenyl]-4,4'-dicarboxylic acid'). "ASSEMBLIES OF PARENT RADICALS" (the Blue Book) names radical
 centres in identical parts "according to the principles for nomenclature of assemblies of identical units linked by
-multivalent substituents (see ".
+multivalent substituents ".
 """
 import pytest
 from rdkit import Chem
@@ -71,12 +71,12 @@ MULTIPLICATIVE = [
     ("OC(=O)CCCCCCCCCOc1ccc(cc1)-c1ccc(cc1)OCCCCCCCCCC(=O)O",
      "10,10'-[[1,1'-biphenyl]-4,4'-diylbis(oxy)]di(decanoic acid)"),
     ("OC(=O)CCOc1ccc(nc1)-c1ccc(OCCC(=O)O)cn1", "3,3'-[[2,2'-bipyridine]-5,5'-diylbis(oxy)]dipropanoic acid"),
-    # an unsymmetrical central group is allowed,:6295)
+    # an unsymmetrical central group is allowed
     ("OC(=O)Cc1ccc(cc1)-c1cccc(CC(=O)O)c1", "2,2'-([1,1'-biphenyl]-3,4'-diyl)diacetic acid"),
     # the assembly holds the principal characteristic groups: it is the parent
     ("OC(=O)c1ccc(cc1)-c1ccc(cc1)C(=O)O", "[1,1'-biphenyl]-4,4'-dicarboxylic acid"),
-    # rings bonded directly to a different ring are no assembly needs identical ring systems): the
-    # general detector's central ring group, as for any other linker,:23178;,:23172: identical
+    # rings bonded directly to a different ring are no assembly (needs identical ring systems): the
+    # general detector's central ring group, as for any other linker (: identical
     # parents "do not have to have a principal characteristic group")
     ("OC(=O)c1ccc(cc1)-c1cccc(n1)-c1ccc(cc1)C(=O)O", "4,4'-(pyridine-2,6-diyl)dibenzoic acid"),
     ("c1ccc(nc1)-c1ccc(cc1)-c1ccccn1", "2,2'-(1,4-phenylene)dipyridine"),
@@ -85,7 +85,7 @@ MULTIPLICATIVE = [
 
 @pytest.mark.opsin_gate
 def test_three_ring_assembly_is_no_central_pin():
-    """A terphenyl central group would need the superscript locants prefers (:16134): no PIN label."""
+    """A terphenyl central group would need the superscript locants prefers: no PIN label."""
     row = _tiered_namer("pin", "pin").name_tiered("OC(=O)CCOc1ccc(cc1)-c1ccc(cc1)-c1ccc(OCCC(=O)O)cc1")
     assert row["tier"] != "pin_verified" or "terphenyl]-4,4''-diyl" not in (row["name"] or ""), row
 

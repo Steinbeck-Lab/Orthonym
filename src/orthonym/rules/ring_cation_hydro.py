@@ -10,34 +10,34 @@ valence [3] > [1]").
 
 The numbering is one authority here, the one that names the neutral hydro ring
 (``heterocycles._mancude_hydro_select``) with the ring atom of the '-ium' as the suffix position.
- "General rule for systematically naming cationic centers in parent hydrides"
-(the Blue Book),:41368: a cation "derived formally by adding one or more hydrons to any
-position of a neutral parent hydride... or whose degree of hydrogenation has been modified (see
- is named by replacing the final letter 'e' of the parent hydride name, if any, by the suffix
-'ium'". The '-ium' is a suffix of the name, so "NUMBERING" (:3219) ranks its locant by
-(c) "principal characteristic groups and free valences (suffixes)" (:3256), after (b) "indicated
-hydrogen for unsubstituted compounds" (:3246) and before (e) "(i) low locants are given to
-hydro/dehydro prefixes" (:3288-:3289) and (f) "detachable alphabetized prefixes, all considered
-together" (:3301). A hydro prefix is detachable but not alphabetized and stands directly before
-the parent hydride (e),:3288): '2,2-dimethyl-1,3-dioxo-2,3-dihydro-1H-isoindol-2-ium (PIN)'
-,:41447).
+"General rule for systematically naming cationic centers in parent hydrides"
+(the Blue Book),: a cation "derived formally by adding one or more hydrons to any
+position of a neutral parent hydride ... or whose degree of hydrogenation has been modified (see
+) is named by replacing the final letter 'e' of the parent hydride name, if any, by the suffix
+'ium'". The '-ium' is a suffix of the name, so "NUMBERING" ranks its locant by
+(c) "principal characteristic groups and free valences (suffixes)", after (b) "indicated
+hydrogen for unsubstituted compounds" and before (e) "(i) low locants are given to
+hydro/dehydro prefixes" and (f) "detachable alphabetized prefixes, all considered
+together". A hydro prefix is detachable but not alphabetized and stands directly before
+the parent hydride: '2,2-dimethyl-1,3-dioxo-2,3-dihydro-1H-isoindol-2-ium (PIN)'
+.
 
 A zwitterion whose cationic ring atom and carboxylate share that ring (ectoine) is named by the
-same numbering with the anionic suffix added, ``hydro_ring_zwitterion_name``.
+same numbering with the anionic suffix added``hydro_ring_zwitterion_name``.
 "Zwitterionic compounds with at least one ionic center on a characteristic group"
-(the Blue Book),:42447: "Zwitterionic compounds with at least one ionic center on a
+(the Blue Book),: "Zwitterionic compounds with at least one ionic center on a
 characteristic group may be named by adding the appropriate ionic suffix to the name of the ionic
 parent hydride. In names, cationic suffixes are cited before anionic suffixes. For assignment of
 lower locants, ionic centers on skeletal atoms of the parent hydride are preferred to the locants
 for positions of attachment of characteristic groups denoted by ionic suffixes"; the example is
-'1-methyl-4,6-diphenylpyridin-1-ium-2-carboxylate (PIN)' (:42456). The 'ium' and the 'carboxylate'
-are suffixes of one name, so (c) numbers them together, the 'ium' first, before the hydro
+'1-methyl-4,6-diphenylpyridin-1-ium-2-carboxylate (PIN)'. The 'ium' and the 'carboxylate'
+are suffixes of one name, so numbers them together, the 'ium' first, before the hydro
 prefixes (e). A ring nitrogen that holds no hydron to remove (``N+(CH3)=C``) is the parent's atom plus a
-hydron, then substituted above, example '1-methylpyridin-1-ium (PIN)',:41394): its
+hydron, then substituted (above, example '1-methylpyridin-1-ium (PIN)'): its
 substituent is a prefix at the locant of the 'ium' (``hydron_site_parent``). The descriptors of a ring name
 that carries its own numbering are cited by the ring's producer (``ring_stereo_prefix``).
 
-The same ring cation as the cationic PREFIX of a zwitterion ('pyridin-1-ium-1-yl', is ``ring_cation_prefix``.
+The same ring cation as the cationic PREFIX of a zwitterion ('pyridin-1-ium-1-yl') is ``ring_cation_prefix``.
 """
 import re
 
@@ -72,7 +72,7 @@ def hydro_ring_zwitterion_name(mol, ring_system, cation_idx: int, anion_idx: int
     prefixes ('2-methyl-3,4,5,6-tetrahydropyrimidin-1-ium-4-carboxylate'). A cation that holds no
     hydron (a quaternary ring nitrogen, ``N+(CH3)=C``) is the neutral parent plus a hydron, then
     substituted (``hydron_site_parent``): '1,2-dimethyl-3,4,5,6-tetrahydropyrimidin-1-ium-4-
-    carboxylate'. '' where:func:`hydro_ring_cation_name` declines; the caller's producer then
+    carboxylate'. '' where :func:`hydro_ring_cation_name` declines; the caller's producer then
     stands."""
     try:
         ring_mol = neutralized_cation(mol, cation_idx)
@@ -91,7 +91,7 @@ def hydro_ring_zwitterion_name(mol, ring_system, cation_idx: int, anion_idx: int
 def ring_stereo_prefix(mol, locants):
     """The front block of descriptors of the ring atoms in ``locants`` (atom index -> locant of the name's
     numbering): '(2S,4R)-', or '' for a ring that has none. "NAMING OF STEREOISOMERS"
-    (the Blue Book),:44643: "They are placed at the front of the complete name when related to the
+    (the Blue Book),: "They are placed at the front of the complete name when related to the
     parent structure". A quaternary ring nitrogen ('[N@+]', no hydrogen) is a stereocentre of the name and is
     cited: '(1R,2S)-1-ethyl-1-methylpyrrolidin-1-ium-2-carboxylate' is read back to the input by OPSIN. None
     where the stereogenic ring nitrogen carries a hydrogen (a specified '[N@H+]'): OPSIN reads no descriptor
@@ -109,12 +109,12 @@ def ring_stereo_prefix(mol, locants):
 def ring_numbering_tie_key(mol, tokens_at):
     """The key that orders two numberings of one ring name that tie on every earlier tier of the numbering
     cascade (heteroatoms, the 'ium', the suffix, the set of substituent locants), as ``key(locants)``.
-     "NUMBERING" (the Blue Book): (g) "lowest locants for the substituent cited first as a prefix
-    in the name" (:3307; '1-methyl-4-nitronaphthalene (PIN)'), then (j) "When there is a choice for lower
+    "NUMBERING" (the Blue Book): (g) "lowest locants for the substituent cited first as a prefix
+    in the name" ('1-methyl-4-nitronaphthalene (PIN)'), then (j) "When there is a choice for lower
     locants related to the presence of stereogenic centers or stereoisomers, the lower locant is assigned to
-    CIP stereodescriptors Z, R, M, and r... that are preferred to E, S, P, and s" (:3346; '(2R,4S)-2,4-
-    difluoropentane (PIN)',:3383): the descriptors of the ring, then those inside the prefixes at the locant
-    of their attachment. ``tokens_at`` returns ``{prefix token: [ring atom,...]}`` (None: a prefix cannot
+    CIP stereodescriptors Z, R, M, and r ... that are preferred to E, S, P, and s" ('(2R,4S)-2,4-
+    difluoropentane (PIN)'): the descriptors of the ring, then those inside the prefixes at the locant
+    of their attachment. ``tokens_at()`` returns ``{prefix token: [ring atom, ...]}`` (None: a prefix cannot
     be named, the key is then empty and the caller declines). Two numberings equal under this key give the
     same string, so the canonical-rank tie-break after it decides no name."""
     from ..assembly.naming_utils import alpha_sort_key, cip_descriptor_rank_key, cip_locant_rank_key
@@ -137,7 +137,7 @@ def ring_numbering_tie_key(mol, tokens_at):
 def ring_cation_locants(mol, ring_system, centers, numbered=None, to_mol=None, subst_atoms=None):
     """``ions._charged_ring_locants`` for a ring cation whose substituents ``ions._p74_ring_substituent_prefix`` cites,
     with ``ring_numbering_tie_key`` after the criteria it ranks: a numbering that the heteroatoms, the cation and the
-    locants of the prefixes leave open is decided by (g) and (j), not by the order of the atoms of the input.
+    locants of the prefixes leave open is decided by and (j), not by the order of the atoms of the input.
     ``numbered`` is a bare copy of the ring that is numbered instead of ``mol`` and ``to_mol[k]`` the atom of ``mol``
     that is atom ``k`` of it (the numbering of ``emit_ring_poly_cation_ium``)."""
     from .ions import _charged_ring_locants, _p74_ring_substituent_groups
@@ -151,7 +151,7 @@ def ring_cation_locants(mol, ring_system, centers, numbered=None, to_mol=None, s
 
 def neutralized_cation(mol, cation_idx: int):
     """``mol`` with the cation at ``cation_idx`` neutral, index-preserving: the neutral ring that
-    the '-ium' is added to: the cation is the neutral parent plus a hydron). None for
+    the '-ium' is added to (the cation is the neutral parent plus a hydron). None for
     a cation with no hydrogen to remove (a quaternary ring nitrogen) or one that does not
     sanitize. The hydron is not an indicated hydrogen of the parent: a numbering that reads the
     protonated ring atom as the 'pyrrole-type' NH of the parent cites '1H-imidazol-1-ium'."""
@@ -175,9 +175,9 @@ def neutralized_cation(mol, cation_idx: int):
 
 def hydron_site_parent(mol, ring_system, cation_idx: int):
     """The neutral parent of a ring cation that holds no hydron to remove, index-preserving: the
-    parent hydride plus a hydron, which a substituent then replaces, the Blue Book:
+    parent hydride plus a hydron, which a substituent then replaces (the Blue Book:
     "a cation derived formally by adding one or more hydrons to any position of a neutral parent
-    hydride"; '1-methylpyridin-1-ium (PIN)',:41394: the quaternary ring nitrogen is the parent's atom
+    hydride"; '1-methylpyridin-1-ium (PIN)',: the quaternary ring nitrogen is the parent's atom
     plus a hydron, then substituted). For ``CC1=[N+](C)CCC(C(=O)[O-])N1`` the parent is the ring with the
     ring nitrogen ``N=C`` and no substituent, 3,4,5,6-tetrahydropyrimidine, and the methyl on the
     '-ium' atom is a prefix at the locant of the '-ium'. Only the cation with one exocyclic single
@@ -231,8 +231,8 @@ def _hydro_ring_cation_name(mol, ring_mol, ring_system, center_idx: int, anionic
         return ''
     # A ring carbon with three nitrogen neighbours is a guanidine group. Whether its exocyclic
     # nitrogen is an 'amino' prefix of the cation or the guanidine is a parent of its own is not
-    # settled by a Blue Book example "In the presence of a characteristic group
-    # having seniority over guanidine...",:34266, speaks of the prefix 'carbamimidoylamino'), and
+    # settled by a Blue Book example ("In the presence of a characteristic group
+    # having seniority over guanidine ...", speaks of the prefix 'carbamimidoylamino'), and
     # the caller's producers keep the cyclic guanidinium as they did before this module.
     if any(ring_mol.GetAtomWithIdx(i).GetAtomicNum() == 6 and sum(
             1 for n in ring_mol.GetAtomWithIdx(i).GetNeighbors() if n.GetAtomicNum() == 7) == 3
@@ -254,7 +254,7 @@ def _hydro_ring_cation_name(mol, ring_mol, ring_system, center_idx: int, anionic
                                           ring_system, a2l, skip)
     if prefix is None:
         return ''
-    # "NAMING OF STEREOISOMERS" (the Blue Book),:44643: "They are placed at the front
+    # "NAMING OF STEREOISOMERS" (the Blue Book),: "They are placed at the front
     # of the complete name when related to the parent structure": the ring's descriptors, in the
     # locants of the numbering this name carries.
     stereo = format_stereodescriptor_string(collect_stereodescriptors(mol, a2l))
@@ -265,7 +265,7 @@ def _hydro_ring_cation_name(mol, ring_mol, ring_system, center_idx: int, anionic
 
 
 def _cation_locant_is_lowest(ring_mol, ring_set, center_idx: int, a2l) -> bool:
-    """ (:42447): "For assignment of lower locants, ionic centers on skeletal atoms of the
+    """(): "For assignment of lower locants, ionic centers on skeletal atoms of the
     parent hydride are preferred to the locants for positions of attachment of characteristic
     groups denoted by ionic suffixes." The numbering of a zwitterion is selected with both suffix
     atoms as one set (``_mancude_hydro_select``), which ranks the set; the 'ium' comes first, so
@@ -284,7 +284,7 @@ def _stem_is_in_numbering(stem: str, sel) -> bool:
     selected numbering ``sel`` (``heterocycles._mancude_hydro_select``): the stem and the locant
     of the '-ium' are two readings of one numbering or the name is not built. The stem is written
     by the namer of the neutral hydro ring (its retained parent 'pyrimidine' or 'imidazole',
-    , the numbering by the selection that namer's hydro locants follow."""
+    ), the numbering by the selection that namer's hydro locants follow."""
     loc, ih = sel['loc'], sel['ih']
     hydro = render_locants(str(loc[p]) for p in sorted(sel['sp3_pos'] - ih, key=lambda q: loc[q]))
     lead = f"{hydro}-{sel['prefix']}"
@@ -307,14 +307,14 @@ def ring_cation_prefix(mol, cation_idx: int, attach_idx: int) -> str:
     '1,2-thiazol-2-ium-2-yl'. '' where it is not built (no simple monocycle, a hydro or fused parent, an
     exocyclic double bond or a charge elsewhere on the ring side, a substituent with no name).
 
-    ** "Anionic and cationic centers on different parent structures"** (the Blue Book): zwitterions
+    "Anionic and cationic centers on different parent structures"** (the Blue Book): zwitterions
     "may be named by prefixing the name of the cationic center or the parts of the structure containing the
-    cationic centers to the name of the anionic parent structure". ** "CATIONIC PREFIX NAMES"** (:42290),
+    cationic centers to the name of the anionic parent structure". "CATIONIC PREFIX NAMES"**,
     method (1), "Method (1) leads to preferred IUPAC names": "all prefix names are formed by adding the suffixes
     'yl', 'ylidene', etc. to the cation name", 'pyridin-1-ium-1-yl (preferred prefix)', 'the suffix 'yl' being
-    senior to 'ylidene''. The cation is the parent hydride plus a hydron,:41366): the ring is
+    senior to 'ylidene''. The cation is the parent hydride plus a hydron: the ring is
     numbered once (the heteroatoms, the 'ium' and its free valence at one atom, the prefixes of the ring in
-     order) by the numbering of ``ions._charged_ring_locants``. ``attach_idx`` is the anionic atom the free
+    order) by the numbering of ``ions._charged_ring_locants``. ``attach_idx`` is the anionic atom the free
     valence goes to; the bond to it decides 'yl' (single) or 'ylidene' (double)."""
     from ..perception.rings import get_ring_systems
     from .ions import (
@@ -370,10 +370,10 @@ def ring_cation_prefix_by_reentry(mol, cation_idx: int, attach_idx: int) -> str:
     an exocyclic double bond on the ring side) from the name of the cation itself, as its parent hydride plus a hydron
     carries it: '2-methylisoquinolin-2-ium-2-yl', '1-azabicyclo[2.2.2]octan-1-ium-1-yl'. '' where it is not built.
 
-    ** "CATIONIC PREFIX NAMES"** (the Blue Book), method (1), "Method (1) leads to preferred IUPAC names":
+    "CATIONIC PREFIX NAMES"** (the Blue Book), method (1), "Method (1) leads to preferred IUPAC names":
     "all prefix names are formed by adding the suffixes 'yl', 'ylidene', etc. to the cation name". The cation name is
     that of the ring side of the molecule with the bond to ``attach_idx`` replaced by hydrogen (one hydrogen for a
-    single bond, two for a double bond: the '-ium' of **** (:41366) is the position of the added hydron),
+    single bond, two for a double bond: the '-ium' of is the position of the added hydron),
     named by the pipeline, and its ending '-<k>-ium' (k the locant of the nitrogen, the one charged atom of the ring
     side) takes the suffix: the free valence is on the atom of the '-ium', the numbering of the cation is the numbering
     of the prefix. The caller reads the name it builds back to the full InChIKey of the molecule, so a numbering

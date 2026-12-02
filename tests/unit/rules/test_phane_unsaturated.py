@@ -11,21 +11,21 @@ The rules:
   (the Blue Book): "The presence of one or more double or triple bonds in an otherwise saturated
   phane parent hydride, except in amplificants with Hantzsch-Widman names, is denoted by changing the final
   letter 'e' of the phane parent hydride name to 'ene' or 'yne', with appropriate multiplying prefixes to
-  indicate the multiplicity of each kind of unsaturated site" (:16793); "Low locants are allocated for
-  double or triple bonds in accordance with the fixed numbering of the phane parent hydride" (:16795);
-  '1,9(1,3)-dibenzenacyclohexadecaphan-2-ene (PIN)' (:16821).
-* Phane structures with both double and triple bonds (:16823): "Double and triple bonds in a
+  indicate the multiplicity of each kind of unsaturated site"; "Low locants are allocated for
+  double or triple bonds in accordance with the fixed numbering of the phane parent hydride";
+  '1,9(1,3)-dibenzenacyclohexadecaphan-2-ene (PIN)'.
+* Phane structures with both double and triple bonds: "Double and triple bonds in a
   phane structure are described by the method of. Low locants are allocated to double and
   triple bonds first when considered together as a set in ascending order and, if a choice is still needed,
-  to double bonds" (:16825); '1,7(1,3)-dibenzenacyclotridecaphan-4-en-2-yne (PIN)' (:16829),
-  '1,7(1,3)-dibenzenacyclotridecaphan-2-en-5-yne (PIN)' (:16833).
-* (:16489): "In names, the ending 'ene' always precedes 'yne', with elision of the final letter
-  'e' in 'ene'"; (:16497): "The multiplying prefixes 'di', 'tri', etc., are placed before endings
+  to double bonds"; '1,7(1,3)-dibenzenacyclotridecaphan-4-en-2-yne (PIN)',
+  '1,7(1,3)-dibenzenacyclotridecaphan-2-en-5-yne (PIN)'.
+* "In names, the ending 'ene' always precedes 'yne', with elision of the final letter
+  'e' in 'ene'";: "The multiplying prefixes 'di', 'tri', etc., are placed before endings
   denoting unsaturation".
-* Specification of double bonds (:49684): "The omission of stereodescriptors 'E' and 'Z' to denote
+* Specification of double bonds: "The omission of stereodescriptors 'E' and 'Z' to denote
   the configuration of double bonds in cyclophanes is related to the total number of nodes in the system;
   for up to seven nodes, no descriptor is necessary. When more than seven nodes are present, all
-  descriptors are must be cited" (:49686); '1,4(1,4)-dibenzenacyclohexaphane-2,5-diene (PIN)' (:49692).
+  descriptors are must be cited"; '1,4(1,4)-dibenzenacyclohexaphane-2,5-diene (PIN)'.
 
 The read-back (``validation.phane_read_back``) shares no code with the producer: it parses the name, builds
 the molecule it states and compares the FULL InChIKey with the input.
@@ -128,7 +128,7 @@ def test_a_name_of_another_structure_is_not_read_back(name, smiles):
 
 def test_the_name_does_not_depend_on_the_order_of_the_atoms():
     """Two double bonds at the locants 2 and 6, one of them defined: the numbering that gives the 'Z'
-    the lower locant is chosen NUMBERING (j), the Blue Book: "the lower locant is assigned to CIP
+    the lower locant is chosen (NUMBERING (j), the Blue Book: "the lower locant is assigned to CIP
     stereodescriptors Z, R, M, and r [...] that are preferred to E, S, P, and s"), whichever atom the SMILES
     starts at."""
     import random
@@ -144,7 +144,7 @@ def test_the_name_does_not_depend_on_the_order_of_the_atoms():
 
 
 def test_the_lowest_locants_go_to_the_multiple_bonds_as_a_set():
-    """ (:16825): the set {2,4} of the first numbering is lower than {3,5} of the second."""
+    """(): the set {2,4} of the first numbering is lower than {3,5} of the second."""
     name = build_phane_pin(Chem.MolFromSmiles("C1#CC=CCc2cccc(c2)CCCCCCc2cccc1c2"))
     assert name.endswith("phan-4-en-2-yne")
 
@@ -168,7 +168,7 @@ def test_up_to_seven_nodes_a_trans_double_bond_has_no_name():
     (EIGHT_OPEN, "1,4(1,4)-dibenzenacyclooctaphan-2-ene"),
 ])
 def test_more_than_seven_nodes_cite_the_descriptor_the_input_defines(smiles, name):
-    """ (:49686): 'When more than seven nodes are present, all descriptors are must be cited'."""
+    """(): 'When more than seven nodes are present, all descriptors are must be cited'."""
     assert build_phane_pin(Chem.MolFromSmiles(smiles)) == name
     assert phane_read_back(name, smiles)
 
@@ -193,7 +193,7 @@ def test_an_atom_the_name_does_not_state_is_declined(smiles):
 
 
 def test_the_ene_ending_follows_the_spelling_of_the_book():
-    """The 'e' of 'phane' goes before a vowel only (:16821,:49692); 'ene' loses its 'e' before 'yne'."""
+    """The 'e' of 'phane' goes before a vowel only; 'ene' loses its 'e' before 'yne'."""
     for ok in ("1,4(1,4)-dibenzenacyclohexaphan-2-ene", "1,4(1,4)-dibenzenacyclohexaphane-2,5-diene",
                "1,7(1,3)-dibenzenacyclotridecaphan-4-en-2-yne", "1,4(1,4)-dibenzenacyclohexaphan-2-yne"):
         assert reader._parse(ok) is not None, ok

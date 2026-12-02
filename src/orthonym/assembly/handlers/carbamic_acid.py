@@ -20,7 +20,7 @@ from ..name_tree import NameTreeNode, NamingResult
 
 def _is_carbamic_acid(features: Any) -> bool:
     """Mirrors composer.py:855 (``features.principal_group == 'carbamic_acid'``); also a principal thio acid on a carbamic
-    nitrogen, 'diethylcarbamodithioic acid' (``assembly.carbamothioic_acid_names``,:30768)."""
+    nitrogen, 'diethylcarbamodithioic acid' (``assembly.carbamothioic_acid_names``)."""
     if getattr(features, 'principal_group', None) == 'carbamic_acid':
         return True
     from ..carbamothioic_acid_names import carbamothioic_unit

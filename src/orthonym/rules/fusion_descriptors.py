@@ -53,7 +53,7 @@ FUSION_PREFIXES: Dict[str, str] = {
     'cyclopentene': 'cyclopenta',
     'cycloheptadiene': 'cyclohepta',
     'cycloheptene': 'cyclohepta',
-    # an eight-membered carbocyclic attached component: 'cycloocta';
+    # an eight-membered carbocyclic attached component: 'cycloocta' (
     # the Blue Book 'dibenzo[4,5:6,7]cycloocta[1,2-c]furan (PIN)')
     'cyclooctatetraene': 'cycloocta',
     'cyclooctene': 'cycloocta',
@@ -83,7 +83,7 @@ FUSION_PREFIXES: Dict[str, str] = {
     'triazine': 'triazino',
     # 6-membered O/S/Se/Te heterocycles. (the Blue Book): the
     # attached-component prefix ADDS 'o' when there is no final 'e' -- "pyrano
-    # from pyran".:12030 gives "selenopyrano (from selenopyran, PIN)". These
+    # from pyran". gives "selenopyrano (from selenopyran, PIN)". These
     # were NOT in this table, so get_fusion_prefix's old general rule truncated
     # '-an' -> 'pyro'/'thiopyro' (OPSIN-unparseable). Cross-checked against
     # OPSIN's own fusionComponents token list (pyrano/thiopyrano/selenopyrano/
@@ -130,7 +130,7 @@ def get_fusion_edge(parent_ring: List[int], atom1: int, atom2: int) -> int:
         0
         >>> get_fusion_edge([0, 1, 2, 3, 4, 5], 1, 2)
         1
-        >>> get_fusion_edge([0, 1, 2, 3, 4, 5], 5, 0) # wraparound
+        >>> get_fusion_edge([0, 1, 2, 3, 4, 5], 5, 0)  # wraparound
         5
     """
     ring_size = len(parent_ring)
@@ -317,7 +317,7 @@ def generate_fusion_descriptor(
     return f"[{child_pos_lower},{child_pos_higher}-{fusion_letter}]"
 
 
-#: 1,2- and 1,3-azoles are components only by their Hantzsch-Widman names, the Blue Book)
+#: 1,2- and 1,3-azoles are components only by their Hantzsch-Widman names (the Blue Book)
 HW_FUSION_COMPONENT = {'oxazole': '[1,3]oxazole', 'isoxazole': '[1,2]oxazole',
                        'thiazole': '[1,3]thiazole', 'isothiazole': '[1,2]thiazole'}
 _INDICATED_H = re.compile(r'^\d+[a-z]?H-')
@@ -331,7 +331,7 @@ def strip_indicated_hydrogen(name: str) -> str:
 
 def fusion_component_name(name: str) -> str:
     """The parent-component spelling of a ring name: no indicated hydrogen, heteroatom locants in square brackets
-    ,:11907, '[1]benzopyrano[2,3-c]pyrrole (PIN)')."""
+    ('[1]benzopyrano[2,3-c]pyrrole (PIN)')."""
     core = strip_indicated_hydrogen(name)
     m = _HETERO_LOCANTS.match(core)
     return f"[{m.group(1)}]{m.group(2)}" if m else HW_FUSION_COMPONENT.get(core, core)
@@ -381,7 +381,7 @@ def get_fusion_prefix(ring_name: str) -> str:
     core = re.sub(r'^\d+[Hh]-', '', ring_name)
 
     # 1) Curated contracted retained forms: benzo, furo, thieno,
-    # pyrido, pyrano,...
+    #    pyrido, pyrano, ...
     if core in FUSION_PREFIXES:
         prefix = FUSION_PREFIXES[core]
         if prefix == 'cyclohexa':
@@ -389,22 +389,22 @@ def get_fusion_prefix(ring_name: str) -> str:
         return prefix
 
     # 2) The authoritative monocyclic registry is the source of truth for the
-    # attached-component prefix (pyran -> pyrano). This function historically
-    # kept its OWN lookup table that lacked 'pyran', so the general rule below
-    # truncated it to the OPSIN-unparseable 'pyro'. Consult the registry the
-    # rest of the fusion machinery already trusts (get_component_prefix).
+    #    attached-component prefix (pyran -> pyrano). This function historically
+    #    kept its OWN lookup table that lacked 'pyran', so the general rule below
+    #    truncated it to the OPSIN-unparseable 'pyro'. Consult the registry the
+    #    rest of the fusion machinery already trusts (get_component_prefix).
     if core in MONOCYCLIC_COMPONENTS:
         return MONOCYCLIC_COMPONENTS[core]['prefix']
 
     # 3) General rules for names not covered above.
     # (the Blue Book): "The names of attached components are formed by
-    # replacing the last letter 'e' by 'o'... (or by ADDING the letter 'o'
-    # when no final letter 'e' is present, i.e., pyrano from pyran)."
+    #    replacing the last letter 'e' by 'o' ... (or by ADDING the letter 'o'
+    #    when no final letter 'e' is present, i.e., pyrano from pyran)."
     name = core.lower()
     # an '-ene' name follows the general rule: (the Blue Book) "replacing the last letter 'e' by
-    # 'o' in the name of the component, i.e., indeno from indene" (the contracted forms naphtho, anthra,... are in
-    # FUSION_PREFIXES above); a monocyclic hydrocarbon takes 'a' ('cyclopropa', 'cyclobuta',:7685;
-    # 'cyclopropa[de]anthracene (PIN)',:7691)
+    # 'o' in the name of the component, i.e., indeno from indene" (the contracted forms naphtho, anthra, ... are in
+    # FUSION_PREFIXES above); a monocyclic hydrocarbon takes 'a' ('cyclopropa', 'cyclobuta';
+    # 'cyclopropa[de]anthracene (PIN)')
     if re.fullmatch(r'cyclo[a-z]+ene', name) and not name.endswith(('diene', 'triene', 'tetraene')):
         return name[:-3] + 'a'
     if name.endswith('ole'):
@@ -424,7 +424,7 @@ def get_fusion_prefix(ring_name: str) -> str:
 
 
 def _record_cyclohexa_component() -> None:
-    """ (the Blue Book): "Monocyclic hydrocarbon prefixes for
+    """(the Blue Book): "Monocyclic hydrocarbon prefixes for
     attached components other than 'benzo' are formed by dropping 'ne' from the
     name of the appropriate saturated monocyclic hydrocarbon" -- the six-membered
     carbocyclic attached component is 'benzo', so a fusion name with a 'cyclohexa'
@@ -510,7 +510,7 @@ def identify_parent_and_child(
 
     Returns:
         Tuple of (parent_name, child_name, parent_ring_list, child_ring_list)
-        Returns ('', '', , ) if rings cannot be identified
+        Returns ('', '', [], []) if rings cannot be identified
     """
     # a phase: route base-component decision through.3 cascade.
     # Source: https://iupac.qmul.ac.uk/fusedring/FR23.html
@@ -528,7 +528,7 @@ def identify_parent_and_child(
     if not name_a and not name_b:
         return ('', '', [], [])
 
-    # a phase primary:.3 cascade .
+    # a phase primary:.3 cascade.
     # The returned base_atoms determines parent/child ordering.
     base_atoms, _others = select_base_component(mol, [set(ring_a), set(ring_b)])
     if base_atoms == set(ring_a):
@@ -579,14 +579,14 @@ def _hetero_gap(mol, ring_atoms: List[int], hetero_indices: List[int]) -> int:
         return -1
 
     # Walk from pos0 to pos1 in both directions, count non-hetero atoms
-    # Direction 1: pos0 -> pos0+1 ->... -> pos1
+    # Direction 1: pos0 -> pos0+1 -> ... -> pos1
     gap_cw = 0
     i = (pos0 + 1) % ring_size
     while i != pos1:
         gap_cw += 1
         i = (i + 1) % ring_size
 
-    # Direction 2: pos0 -> pos0-1 ->... -> pos1
+    # Direction 2: pos0 -> pos0-1 -> ... -> pos1
     gap_ccw = 0
     i = (pos0 - 1) % ring_size
     while i != pos1:
@@ -607,7 +607,7 @@ def _identify_ring_name(mol, ring_atoms: List[int]) -> str:
     - 5-membered N+S: thiazole (1,3) vs isothiazole (1,2)
     - 6-membered 2N: pyrimidine (1,3) vs pyridazine (1,2) vs pyrazine (1,4)
 
-    Uses the MONOCYCLIC_COMPONENTS registry via get_component_by_pattern.
+    Uses the MONOCYCLIC_COMPONENTS registry via get_component_by_pattern().
 
     Args:
         mol: RDKit Mol object
@@ -653,7 +653,7 @@ def _identify_ring_name(mol, ring_atoms: List[int]) -> str:
     # a triazole; this was the confirmed root cause of task-123's abstains on
     # c1cnc2ncnn2c1 / c1cnc2[nH]nnc2c1 (child_name came back '' -> the whole
     # 2-component descriptor path declined). Mirrors the identical, already-
-    # verified adjacency test in rules/ring_substituents.py:253-259
+    # verified adjacency test in rules/ring_substituents.py:253-259 (
     # retained triazoles): 1,2,3-triazole has a MIDDLE N bonded to two ring
     # N's (the N1-N2-N3 run); 1,2,4-triazole has no N with two N neighbours.
     if ring_size == 5 and sorted_symbols == ['N', 'N', 'N']:
@@ -707,7 +707,7 @@ def edge_position_to_letter(parent_ring: List[int], edge: Tuple[int, int]) -> st
         edge: Tuple of (atom1, atom2) defining the edge
 
     Returns:
-        Letter designator ('a', 'b', 'c',...) or empty string if not found
+        Letter designator ('a', 'b', 'c', ...) or empty string if not found
 
     Examples:
         >>> edge_position_to_letter([0,1,2,3,4,5], (0, 1))
@@ -734,7 +734,7 @@ def handle_duplicate_edge_fusion(edge_letters: List[str]) -> List[str]:
 
     Returns:
         List of letters with primes applied where needed, sorted canonically
-        Order: a, b, c,... a', b',... a'', b'',...
+        Order: a, b, c, ... a', b', ... a'', b'', ...
 
     Examples:
         >>> handle_duplicate_edge_fusion(['a', 'c'])
@@ -886,7 +886,7 @@ def _get_iupac_ring_order_for_fusion(
     ring_set = set(ring_atoms)
 
     # Collect heteroatoms with priority
-    # Hantzsch-Widman O > S > Se > Te > N; Se/Te inserted for the
+    # Hantzsch-Widman O > S > Se > Te > N (Se/Te inserted for the
     # Wave-2 selenazolo class -- same order as _PCF_HET_NUM_SENIORITY).
     HETERO_PRIORITY = {'O': 0, 'S': 1, 'Se': 2, 'Te': 3, 'N': 4}
     hetero_info = []
@@ -1050,7 +1050,7 @@ def _orient_carbocyclic_for_fusion(
 
 # Element order for heteroatom-first ring numbering (senior element -> lowest
 # locant): O > S > Se > Te > N > P > As > Sb > B (Hantzsch-Widman element order;
-# (b), the Blue Book). Mirrors _PCF_HET_NUM_SENIORITY in
+# the Blue Book). Mirrors _PCF_HET_NUM_SENIORITY in
 # fused_rings.py so the 2-ring and polycomponent paths agree on child numbering.
 _FUSION_HET_NUM_SENIORITY = {
     'O': 0, 'S': 1, 'Se': 2, 'Te': 3, 'N': 4, 'P': 5, 'As': 6, 'Sb': 7, 'B': 8,
@@ -1059,11 +1059,11 @@ _FUSION_HET_NUM_SENIORITY = {
 
 def _het_tied_ring_orderings(mol, ring_atoms: List[int]) -> List[List[int]]:
     """Enumerate every full cyclic ordering of ``ring_atoms`` tied for lowest
-    heteroatom locants as a set, senior element first (a)
-    the Blue Book / (b):12558) -- the isolated-ring IUPAC numbering
+    heteroatom locants as a set, senior element first (
+    the Blue Book / (b)) -- the isolated-ring IUPAC numbering
     criterion shared by BOTH the parent and the child of a fusion pair.
 
-    Returns  for a non-simple cycle (a bridged/interior atom) so callers can
+    Returns [] for a non-simple cycle (a bridged/interior atom) so callers can
     fall back to the single-pick numbering and never lose a name that builds
     today.
     """
@@ -1111,7 +1111,7 @@ def _cooptimal_child_orderings(
     """Enumerate the co-optimal IUPAC numberings of an attached (child) ring.
 
     A child ring is numbered to give (1) lowest locants to its heteroatoms as a
-    set, senior element first (a) the Blue Book / (b):12558),
+    set, senior element first (the Blue Book / (b)),
     and then (2) lowest locants to the fusion-bond (shared) atoms. This returns
     EVERY ordering tied on both keys.
 
@@ -1121,9 +1121,9 @@ def _cooptimal_child_orderings(
     - Symmetric child (a heteroatom equidistant from the fusion bond): two
       orderings survive tied on both keys, and the caller breaks the remaining
       tie by citing the lower descriptor pair in the direction of the parent
-      lettering:11911; (d):13403/:13409).
+      lettering.
 
-    Returns  for a non-simple cycle (a bridged/interior atom) so the caller can
+    Returns [] for a non-simple cycle (a bridged/interior atom) so the caller can
     fall back to the single-pick numbering and never lose a name it builds today.
     """
     het_min = _het_tied_ring_orderings(mol, ring_atoms)
@@ -1171,14 +1171,14 @@ def _cooptimal_parent_orderings(
     whichever physical atom happened to sort first by RDKit atom index -- an
     artifact of input SMILES atom order, not chemistry.
 
-    Returns  for a non-simple cycle, mirroring _cooptimal_child_orderings.
+    Returns [] for a non-simple cycle, mirroring _cooptimal_child_orderings.
     """
     return _het_tied_ring_orderings(mol, ring_atoms)
 
 
 def _fusion_descriptor_citation_key(descriptor: str):
     """Sort key for choosing the lowest fusion descriptor among co-optimal child
-    numberings: edge letter first the Blue Book -- 'the letter
+    numberings: edge letter first (the Blue Book -- 'the letter
     as early in the alphabet as possible'), then the child locants IN CITATION
     ORDER (NOT sorted, so a genuinely descending PIN like [3,2-b] is preserved).
     A benzene-child descriptor carries only a letter."""
@@ -1236,7 +1236,7 @@ def _heavy_atom_skeleton_smiles(m) -> Optional[str]:
     """Canonical SMILES of ``m``'s heavy-atom graph with every bond single and
     no hydrogen: the element-labelled skeleton, blind to bond orders and to
     where (indicated) hydrogen sits. A fusion descriptor fixes exactly this
-    graph (which ring positions carry which heteroatom,; the
+    graph (which ring positions carry which heteroatom); the
     hydrogen/tautomer state is added by the caller's indicated-hydrogen step."""
     from rdkit import Chem as _Chem
     try:
@@ -1279,8 +1279,8 @@ def generate_systematic_name_for_fused_pair(
         Systematic fusion name, or None if name cannot be generated
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('c1ccc2cc3ccccc3cc2c1') # anthracene
-        >>> ri = mol.GetRingInfo
+        >>> mol = Chem.MolFromSmiles('c1ccc2cc3ccccc3cc2c1')  # anthracene
+        >>> ri = mol.GetRingInfo()
         >>> # Would generate 'benzo[a]naphthalene' for benzene fused to naphthalene
     """
     if len(shared_atoms) != 2:
@@ -1317,7 +1317,7 @@ def generate_systematic_name_for_fused_pair(
     # that is lowest in citation order. A SYMMETRIC child (heteroatom equidistant
     # from the fusion bond, e.g. the meta-Se of selenopheno[3,4-b]selenophene)
     # ties on heteroatom + fusion-bond locants; (the Blue Book)
-    # / (d) (:13403) break that tie by the lower cited pair
+    # / break that tie by the lower cited pair
     # ((3,4) < (4,3) -> [3,4-b], not [4,3-b]). A decisive/asymmetric child yields
     # a single ordering, so MATCH rows such as selenopheno[2,3-b]/[3,2-b]selenophene
     # and thieno[2,3-b]furan are byte-identical.
@@ -1367,7 +1367,7 @@ def generate_systematic_name_for_fused_pair(
             target_skeleton = None
 
     # Try every (parent, child) numbering combination. Candidates are only
-    # ever REPLACED by a strictly lower citation key: lowest
+    # ever REPLACED by a strictly lower citation key (lowest
     # letter, then lowest locants), so the loop is insensitive to iteration
     # order -- deterministic regardless of input atom order/SMILES spelling.
     for parent_iupac in parent_orders:
@@ -1403,7 +1403,7 @@ def generate_systematic_name_for_fused_pair(
         best_skeleton[1] if best_skeleton is not None else None)
     # (the Blue Book): a benzene ring ortho-fused to a
     # heteromonocycle of five or more members is named as a benzoheterocycle
-    # ('2-benzofuran (PIN)... benzo[c]furan'); the fusion-descriptor name built here
+    # ('2-benzofuran (PIN) ... benzo[c]furan'); the fusion-descriptor name built here
     # ('benzo[c]thiophene', 'benzo[d]isothiazole') is valid but never the PIN.
     # Recorded without a final 'e' so that the parent with a suffix
     # ('...benzo[c]thiophen-1-ol') is covered too. (The algorithmic caller replaces
@@ -1415,8 +1415,8 @@ def generate_systematic_name_for_fused_pair(
 
 
 # A benzo name with heteroatom locants ('1-benzothiophene', '1,3-benzoxazole'); the
-# 'benzis-' spellings ('1,2-benzisoxazole') are not PIN components,
-# the Blue Book: the Hantzsch-Widman names '1,2-oxazole',... must be used).
+# 'benzis-' spellings ('1,2-benzisoxazole') are not PIN components (
+# the Blue Book: the Hantzsch-Widman names '1,2-oxazole', ... must be used).
 _BENZO_NAME_RE = re.compile(r"^\d+(?:,\d+)*-benzo?(?!is)[a-z]")
 
 

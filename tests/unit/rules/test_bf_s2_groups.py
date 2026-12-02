@@ -1,6 +1,6 @@
-"""The parent choice against other ring systems:19408-:19418), the suffixes
-slice S2 adds:34720 'carbonitrile',:34941 'carbaldehyde',
- :32669 'carboxamide') and the 'nitro' prefix:25935). Every
+"""The parent choice against other ring systems, the suffixes
+slice S2 adds ('carbonitrile', 'carbaldehyde',
+'carboxamide') and the 'nitro' prefix. Every
 name was read back by OPSIN 2.9.0 to the input's full InChIKey (S2 planning notes)."""
 import pytest
 from rdkit import Chem
@@ -42,7 +42,7 @@ def test_p44_2_1_key_order():
 
 
 def test_a_ring_system_tied_on_p44_2_1_is_not_junior():
-    # (a)-(g) cannot choose between two identical bridged systems, so neither is
+    # -(g) cannot choose between two identical bridged systems, so neither is
     # the parent by that rule: the check declines a tie, as it declines a senior system
     from orthonym.rules.bridged_fused_pin import _other_ring_systems_are_junior
     twin = Chem.MolFromSmiles("c1cc2c(cc1Cc1ccc3c(c1)C1CCC3C1)C1CCC2C1")

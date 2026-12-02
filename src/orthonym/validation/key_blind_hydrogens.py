@@ -3,9 +3,9 @@
 The standard InChI drops the hydrogens of a hypervalent halogen, so two structures that differ in them share
 one key and one InChI string:
 
-    C[IH2] vs CI (methyl-lambda3-iodane vs iodomethane)
-    C[IH2+]C vs C[I+]C (a lambda3 'ium' of one hydrogen pair more vs the iodonium)
-    C[IH4] vs CI
+    C[IH2]      vs  CI            (methyl-lambda3-iodane vs iodomethane)
+    C[IH2+]C    vs  C[I+]C        (a lambda3 'ium' of one hydrogen pair more vs the iodonium)
+    C[IH4]      vs  CI
 
 ``CN1CCCC1C1CCC(CC1)[IH2]`` was named '2-(4-iodocyclohexyl)-1-methylpyrrolidine' and shipped as a preferred
 name, and a spiro iodonium as '3lambda3-iodaspiro[5.5]undecan-3-ium', each with the full key of the input.

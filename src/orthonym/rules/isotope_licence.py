@@ -1,16 +1,16 @@
 """When the default tier may cite a hydrogen nuclide without its count and without a locant.
 
- (the Blue Book,:43720): the descriptor stands "before the part of the compound that is
+(the Blue Book): the descriptor stands "before the part of the compound that is
 isotopically substituted"; "When polysubstitution at a single position is possible, the number of atoms
 substituted is always specified as a right subscript to the atomic symbol(s), even in case of
-monosubstitution." (heading Omission of locants,:44178; the rule:44180): "locants are
-omitted if no locants are necessary in unmodified names"; (:44202): "Locants are not omitted
-when there is a possibility of isomers"; Letter and/or numeral locants (:44208): "When locants are
-needed... then all locants must be cited" (:44210). Printed: '(2-2H1)acetic acid (PIN)' and
-'(O-2H)acetic acid (PIN)' (:43804,:43806), '1,1,1-trifluoro(2-2H1)ethane (PIN)' (:44155, under
-Numbering in relation to the unmodified compound), 'ethan(2H)ol (PIN) (as in ethanol)' (:44184),
-'(1-14C)pentan(3H)oic acid (PIN)' (:43812), 'cyclohexane(2H)carboxylic acid (PIN)' (:43816),
-'(2H3)acetonitrile (PIN) (as in trichloroacetonitrile)' (:44182).
+monosubstitution." (heading Omission of locants; the rule): "locants are
+omitted if no locants are necessary in unmodified names";: "Locants are not omitted
+when there is a possibility of isomers"; Letter and/or numeral locants: "When locants are
+needed ... then all locants must be cited". Printed: '(2-2H1)acetic acid (PIN)' and
+'(O-2H)acetic acid (PIN)', '1,1,1-trifluoro(2-2H1)ethane (PIN)' (under
+Numbering in relation to the unmodified compound), 'ethan(2H)ol (PIN) (as in ethanol)',
+'(1-14C)pentan(3H)oic acid (PIN)', 'cyclohexane(2H)carboxylic acid (PIN)',
+'(2H3)acetonitrile (PIN) (as in trichloroacetonitrile)'.
 
 A descriptor that cites one hydrogen, count-less and locant-free, is the Blue Book spelling in two places (and in front of the
 'methylidene' of a labelled methine, ``stands_before_a_one_hydrogen_group``).
@@ -30,19 +30,19 @@ hydrogens are not all alike ('(2H)formic acid' has the isomer '(O-2H)formic acid
 name cites locants ('1-chloro-1,2,2,2-tetrafluoroethane': '1-chloro-1,2,2,2-tetrafluoro(1-2H)ethane').
 
 A count-only descriptor over a retained name whose characteristic group is IMPLIED (``implied_group_hydrogens``).
- (:43800) prints '(2-2H1)acetic acid (PIN)' (:43804) next to '(O-2H)acetic acid (PIN)' (:43806), and
- (:43824) '(N-2H1)acetamide (PIN)' (:43828): the O-H of 'acetic acid' and the N-H of 'acetamide' are
+prints '(2-2H1)acetic acid (PIN)' next to '(O-2H)acetic acid (PIN)', and
+'(N-2H1)acetamide (PIN)': the O-H of 'acetic acid' and the N-H of 'acetamide' are
 positions of the unit the front descriptor stands before, because the name has no suffix of its own for them
-('ethan(2H)ol',:44184, has one). A descriptor that cites only a count, '(2H3)acetic acid', then has the isomer
-'(2-2H1,O-2H)acetic acid',:44202), so its locants are cited, '(2,2,2-2H3)acetic acid', and with them
-the locants of the unmodified name,:44180). The retained parents 'acetic acid', 'acetonitrile' and
-'acetaldehyde' omit the locants of their substituents,:3031); while the label sits on that parent
+('ethan(2H)ol', has one). A descriptor that cites only a count, '(2H3)acetic acid', then has the isomer
+'(2-2H1,O-2H)acetic acid', so its locants are cited, '(2,2,2-2H3)acetic acid', and with them
+the locants of the unmodified name. The retained parents 'acetic acid', 'acetonitrile' and
+'acetaldehyde' omit the locants of their substituents; while the label sits on that parent
 the omission is withdrawn (``retained_c2_unit_carries_isotope``, ``locant_omission.isotope_retained_c2_unit_scope``):
 '2-hydroxy(2,2-2H2)acetic acid'.
 
 OPSIN 2.9.0 rejects the count-less spelling, so it is only ever read through its twin
-(``validation.twin_spellings``, rule ``isotope_count_one``).:func:`twin_licensed` keeps that reading from
-licensing a count-less spelling where the Blue Book shows the count, and:func:`needs_locant` sends the
+(``validation.twin_spellings``, rule ``isotope_count_one``). :func:`twin_licensed` keeps that reading from
+licensing a count-less spelling where the Blue Book shows the count, and :func:`needs_locant` sends the
 placement search on to the locanted spellings where it cites a locant. Both apply at the default tier only:
 a wider tier shows the count and keeps the names it has.
 """
@@ -66,11 +66,11 @@ def stands_before_a_one_hydrogen_group(original: Chem.Mol, skel: str, off: int) 
     """True when ``off`` of ``skel`` is the front of the word 'methylidene' and the one labelled hydrogen of ``original``
     is on a carbon that bears no other hydrogen ('phenyl(2H)methylidene' for a labelled benzylidene).
 
-     (the Blue Book): the descriptor stands "before the part of the compound that is isotopically
-    substituted", and the part is the one-carbon group the word names; (:44180) omits a locant that the
-    unmodified name does not need, and 'methylidene' cites none ('[phenyl(13C)methyl]hydrazine (PIN)',:44259, is the
-    book's spelling of the same one-carbon unit). The group is the unit of (:44210): its carbon is the only
-    place of the nuclide, so there is no isomer to tell apart,:44202)."""
+    (the Blue Book): the descriptor stands "before the part of the compound that is isotopically
+    substituted", and the part is the one-carbon group the word names; omits a locant that the
+    unmodified name does not need, and 'methylidene' cites none ('[phenyl(13C)methyl]hydrazine (PIN)', is the
+    book's spelling of the same one-carbon unit). The group is the unit of: its carbon is the only
+    place of the nuclide, so there is no isomer to tell apart."""
     if not _ONE_HYDROGEN_GROUP_WORD.match(skel, off):
         return False
     labelled = [a for a in Chem.AddHs(original).GetAtoms() if a.GetAtomicNum() == 1 and a.GetIsotope()]
@@ -128,12 +128,12 @@ def implied_group_hydrogens(mol: Chem.Mol, scope: set, carriers: set, skel: str,
     structure with explicit hydrogens, ``scope`` the carbon run of the labelled ``carriers``
     (``isotopes._element_scope``).
 
-     (the Blue Book) prints '(2-2H1)acetic acid (PIN)' (:43804) and '(O-2H)acetic acid (PIN)'
-    (:43806); (:43824) '(N-2H1)acetamide (PIN)' (:43828): the front descriptor has the O-H and the N-H
-    of the retained name in its scope, so a count-only '(2H3)acetic acid' has an isomer and (:44202,
+    (the Blue Book) prints '(2-2H1)acetic acid (PIN)' and '(O-2H)acetic acid (PIN)'
+    ; '(N-2H1)acetamide (PIN)': the front descriptor has the O-H and the N-H
+    of the retained name in its scope, so a count-only '(2H3)acetic acid' has an isomer and (
     "Locants are not omitted when there is a possibility of isomers") cites the locants. A suffix written out
-    carries its own slot, 'ethan(2H)ol' (:44184), 'pentan(3H)oic acid' (:43812), and a prefix is a unit of its
-    own ('N-(2H3)acetylacetamide' labels the acetyl,:43730 '(2H3)methoxybenzene'; the unit is then the prefix
+    carries its own slot, 'ethan(2H)ol', 'pentan(3H)oic acid', and a prefix is a unit of its
+    own ('N-(2H3)acetylacetamide' labels the acetyl, '(2H3)methoxybenzene'; the unit is then the prefix
     word, ``_prefix_head``): those hydrogens are not in the scope, and neither is a heteroatom group of the
     labelled carbon itself (a 'hydroxy' prefix or an '-ol' suffix on it).
 
@@ -167,15 +167,15 @@ def implied_group_hydrogens(mol: Chem.Mol, scope: set, carriers: set, skel: str,
 
 def retained_c2_unit_carries_isotope(mol: Optional[Chem.Mol]) -> bool:
     """True when a labelled atom sits on a two-carbon chain unit that a retained parent names:
-    'acetic acid' (and 'acetate'), 'acetonitrile', 'acetaldehyde',,
-    . The unit is the carbon C-1 of a carboxyl, ester, nitrile or aldehyde group, the
+    'acetic acid' (and 'acetate'), 'acetonitrile', 'acetaldehyde' (
+    ). The unit is the carbon C-1 of a carboxyl, ester, nitrile or aldehyde group, the
     acyclic carbon C-2 bonded to it, and the heteroatoms of the group; an atom of it is labelled when it
-    is, or when a hydrogen on it is, the Blue Book: the locants of the parent are cited
+    is, or when a hydrogen on it is (the Blue Book: the locants of the parent are cited
     when the parent holds the label, not when a substituent does). A label in a substituent unit with
     marks of its own, an amide unit ('acetamido') or a ring is not read; this is a structural proxy for
     the parent the isotope module does not name (a longer chain reads too, and its producers do not use
     the retained parents), and every emission stays OPSIN-round-trip-gated. A stereogenic C-2 is not
-    read: the producers cite its descriptor bare ('(R)-chloro(hydroxy)acetic acid',,:44643) on the
+    read: the producers cite its descriptor bare ('(R)-chloro(hydroxy)acetic acid') on the
     locant-free spelling, which does not fit one that cites its locants, so those names keep the omitted
     form. Gates ``isotope_retained_c2_unit_scope``."""
     if mol is None:
@@ -275,10 +275,10 @@ def twin_licensed(candidate: str, original: Optional[Chem.Mol]) -> bool:
 
 
 def unit_has_no_free_position(skel: str, off: int, keys, original: Chem.Mol) -> bool:
-    """ (the Blue Book): does the unit that a locant-free descriptor spliced at ``off`` of ``skel``
+    """(the Blue Book): does the unit that a locant-free descriptor spliced at ``off`` of ``skel``
     modifies hold no further position for any of its nuclides? OPSIN is asked: the same slot with ONE more nuclide of a
     kind ('(13C2)' where the candidate has '(13C)') must not describe the constitution of ``original``; when it does the unit
-    had a free position and a possibility of isomers remains,:44202). ``skel`` is the name as far as it is
+    had a free position and a possibility of isomers remains. ``skel`` is the name as far as it is
     built, descriptors of other parts included, and ``original`` the labelled molecule whose constitution the name has:
     the check sees every descriptor of the name, not the labels of one group (``rules.isotopes._unit_completely_labelled``
     adds its guards for the single-descriptor placement). A control parse of the candidate's own count, with its

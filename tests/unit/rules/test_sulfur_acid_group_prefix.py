@@ -1,7 +1,7 @@
 """A sulfur acid group as a prefix through the shared substituent namers: 'sulfamoyl', 'aminosulfinyl', 'chlorosulfonyl'.
 
-Appendix 2 preferred prefixes: 'sulfamoyl*' (the Blue Book,, 'phenylsulfamoyl*' (:55494),
-'aminosulfinyl* (not sulfinamoyl)' (:55485); 'chlorosulfonyl (preselected prefix)' (:36472). Acid
+Appendix 2 preferred prefixes: 'sulfamoyl*' (the Blue Book), 'phenylsulfamoyl*',
+'aminosulfinyl* (not sulfinamoyl)'; 'chlorosulfonyl (preselected prefix)'. Acid
 halides rank above amides, so the acyl halide is the suffix. The shared namers returned a sentinel for these
 groups and the chain acid halide producer dropped them ('propanoyl chloride', rejected)
 (assembly.sulfur_acid_group_prefix).
@@ -50,7 +50,7 @@ def test_fragment_shapes(smiles, frag, attach, expected):
 
 @pytest.mark.parametrize("smiles", [
     # the sulfonamide is the principal group, so the suffix: '4-ethoxy-N-[(pyridin-2-yl)methyl]naphthalene-1-
-    # sulfonamide', never the prefix form '1-ethoxy-4-{[(pyridin-2-yl)methyl]sulfamoyl}naphthalene',
+    # sulfonamide', never the prefix form '1-ethoxy-4-{[(pyridin-2-yl)methyl]sulfamoyl}naphthalene' (
     # the Blue Book); the prefix writers decline it (assembly.acyl_halide_prefix.holds_principal_group)
     "CCOc1ccc(S(=O)(=O)NCc2ccccn2)c2ccccc12",
     "Cn1cnc(S(=O)(=O)Nc2ccc(N3CCCCC3)cc2)c1",

@@ -1,7 +1,7 @@
 """The 'chloro' twin of an organometallic component of an adduct name (``validation.halido_twin``).
 
- (the Blue Book) spells the halide ligand 'chlorido' ('trichlorido(methyl)titanium',:39789); OPSIN reads
-only the long-established 'chloro',:39767). A drawing of a complex beside its separate ligands is an adduct
+(the Blue Book) spells the halide ligand 'chlorido' ('trichlorido(methyl)titanium'); OPSIN reads
+only the long-established 'chloro'. A drawing of a complex beside its separate ligands is an adduct
 ; each organometallic component is read through its twin, and the read must reproduce the drawn charges.
 """
 import pytest

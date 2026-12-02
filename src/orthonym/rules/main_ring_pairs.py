@@ -2,12 +2,12 @@
 
 ``polycyclic._find_main_ring_impl`` lists the simple bh1->bh2 paths of a ring system and, for each
 bridgehead pair, takes from them the pairs of paths whose interiors (the atoms other than bh1 and bh2)
-are disjoint: the two paths and the two bridgeheads are a main ring "Selection of the main
-ring", ``the Blue Book Blue Book``: "The main ring of a polycyclic hydrocarbon ring system is
+are disjoint: the two paths and the two bridgeheads are a main ring ("Selection of the main
+ring", the Blue Book: "The main ring of a polycyclic hydrocarbon ring system is
 selected so as to include as many skeletal atoms of the structure as possible"), and a third path
-disjoint from both is the main bridge "Selection of the main bridge", ``:9603``; the main
+disjoint from both is the main bridge ("Selection of the main bridge"; the main
 ring is divided as symmetrically as possible by it, "Selection of the main bridge and
-secondary bridges", rule at ``:9661``). A ring system of 13 or more rings lists thousands
+secondary bridges", rule at). A ring system of 13 or more rings lists thousands
 of paths for one bridgehead pair, and the loops that tested every pair of them for disjointness
 (``_best_disjoint_pair_loop`` below and the loop of ``polycyclic._consider_multiatom_bridges``, one
 perf-budget unit per pair) are quadratic: 13,419 paths are 90 million pairs, more than seven times the
@@ -19,7 +19,7 @@ for the path at position p), the paths disjoint from path p are the complement o
 integers over p's interior atoms, one ``|`` per atom, and the paths of one length are a run of
 positions, so the partners of p of a given length are one ``&``.
 
-*:func:`best_disjoint_pair` (Cases 1 and 2): the pair with the largest ring size (the sum of the two
+* :func:`best_disjoint_pair` (Cases 1 and 2): the pair with the largest ring size (the sum of the two
   interior sizes plus two), then the larger balance (the smaller of them). Both are fixed by the two
   lengths, so the class of lengths is found first, longest partner of each path first, and only the pairs
   of that one class are listed and ranked by the canonical-rank tie key, as the loop ranked every pair
@@ -27,7 +27,7 @@ positions, so the partners of p of a given length are one ``&``.
   ``(ring size, balance, canonical-rank tuple of the atoms of the two paths)``, and of two equal keys the
   one with the lower (i, j), i < j, which the loop met first and kept (it replaced the incumbent only on
   a strictly larger key).
-*:func:`offered_multiatom_pairs` (Case 3): the pairs the loop offered to ``_MainRingBest.consider``,
+* :func:`offered_multiatom_pairs` (Case 3): the pairs the loop offered to ``_MainRingBest.consider``,
   found among the disjoint pairs only, visited in the order of the loop, so the incumbent that bounds
   the ring size evolves as it did and the longest-bridge search (``bridge_len``) is asked for the same
   free atoms in the same order.
@@ -76,7 +76,7 @@ _KEEP_BITS = 1 << 29
 
 class _Meter:
     """The perf-budget charge of a search, in operations on big integers of ``nbits`` bits: ``ops``
-    counts them, and:meth:`flush` spends the units of the operations counted so far (and the ``units``
+    counts them, and :meth:`flush` spends the units of the operations counted so far (and the ``units``
     charged as they are), never more in all than ``cap`` (the units the loop it replaces charged)."""
 
     __slots__ = ("spend", "nbits", "ops", "units", "spent")

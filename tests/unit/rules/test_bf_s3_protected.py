@@ -1,19 +1,19 @@
 """Slice S3 protection: names and declines the added-hydrogen rule must leave alone.
 
 - A monovalent suffix on a =CH- atom of the mancude parent needs no hydrogen, so the lowest
-  indicated hydrogen stays (b), the Blue Book, '1H-phenalen-4-ol (PIN)':3250):
+  indicated hydrogen stays (the Blue Book, '1H-phenalen-4-ol (PIN)'):
   '2,3,4,7,8,8a-hexahydro-1H-3a,7-methanoazulen-4-ol'.
-- A ketone on a saturated bridge atom needs none either (slice S1.8b,:28386):
+- A ketone on a saturated bridge atom needs none either (slice S1.8b):
   '1,2,3,4-tetrahydro-1,4-methanonaphthalen-9-one'.
 - Not pseudoketones of the ring system, so the builder still declines: an N-acyl group on a
-  ring nitrogen (an acyclic pseudoketone,:29370) and a lactone beside an acyclic ester
-   :32112 "A lactone, as a pseudoketone, ranks lower in the seniority of classes
+  ring nitrogen (an acyclic pseudoketone) and a lactone beside an acyclic ester
+  ("A lactone, as a pseudoketone, ranks lower in the seniority of classes
   than an acid or an ester").
 - A lactone beside a nitrile (change-asserted-value, lane DT5 2026-11-01): the row used to decline here
   as "the nitrile is senior". It is: (the Blue Book) puts nitriles in class 14 and
-  "ketones..., pseudoketones..." in class 16:29628 "There is no seniority order difference
+  "ketones ..., pseudoketones ..." in class 16 ("There is no seniority order difference
   between ketones and pseudoketones"), so the nitrile takes the suffix and the lactone is the 'oxo' prefix,
-  as (:32120) prints for a lactone beside an acid: '8-oxo-7-oxabicyclo[4.2.0]octane-4,5-
+  as prints for a lactone beside an acid: '8-oxo-7-oxabicyclo[4.2.0]octane-4,5-
   dicarboxylic acid (PIN)'. Independent check: OPSIN 2.9.0 and main read the name below back to the
   input's full InChIKey (a fresh parse outside the engine, ``PSEUDOKETONE_BESIDE_NITRILE``); mutation:
   ``bridged_fused_pin._pseudoketone_principal`` returning None for a senior group fails the test."""

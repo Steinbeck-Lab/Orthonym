@@ -1,7 +1,7 @@
 """W3-P08 thiocyanate-ester handler — functional-class naming.
 
 A thiocyanate ester R-S-C#N is named in the two-word functional-class form
-``<R> thiocyanate``; e.g. ``propan-2-yl thiocyanate``).
+``<R> thiocyanate`` (e.g. ``propan-2-yl thiocyanate``).
 Thiocyanic acid (HS-C#N) is a retained PIN (BBv2 L30987) and its esters are
 functional-class PINs (BBv2 L32033 '(CH3)2CH-S-CN propan-2-yl thiocyanate
 (PIN)').
@@ -39,11 +39,11 @@ def _is_thiocyanate(features: Any) -> bool:
     pg = getattr(features, 'principal_group', None)
     if pg is None:
         return True
-    # An ester class 9, the Blue Book) outranks a junior principal group, so one thiocyanate
+    # An ester (class 9, the Blue Book) outranks a junior principal group, so one thiocyanate
     # names the molecule in the functional-class form, '2-hydroxyethyl thiocyanate', as '2-hydroxyethyl nitrate'
-    #,:32035: the prefix only "in the presence of a characteristic group having seniority for
+    # (: the prefix only "in the presence of a characteristic group having seniority for
     # citation as suffix"). Two or more thiocyanates take a multiplied ester word this handler does not build.
-    # Only an ester of an organyl: HS-S-CN is 'dithioperoxycyanic acid', the Blue Book), no ester.
+    # Only an ester of an organyl: HS-S-CN is 'dithioperoxycyanic acid' (the Blue Book), no ester.
     from .nitrite_ester import principal_group_is_junior_to_esters
     if len(fg['thiocyanate']) != 1 or not principal_group_is_junior_to_esters(pg):
         return False

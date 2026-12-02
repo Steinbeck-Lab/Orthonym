@@ -1,5 +1,5 @@
 """
-Behavioral freeze test: verify name_compound output has not changed
+Behavioral freeze test: verify name_compound() output has not changed
 for simple chain SMILES (C*n, n=1..500) compared to a committed fixture.
 
 The fixture at tests/fixtures/chain_freeze_1_500.json was generated before
@@ -26,7 +26,7 @@ FIXTURE_PATH = pathlib.Path(__file__).parents[1] / "fixtures" / "chain_freeze_1_
 
 @pytest.mark.slow
 class TestBehavioralFreeze:
-    """Validate name_compound produces identical output to pre-change fixture."""
+    """Validate name_compound() produces identical output to pre-change fixture."""
 
     @classmethod
     def setup_class(cls):

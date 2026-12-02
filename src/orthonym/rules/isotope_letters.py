@@ -2,16 +2,16 @@
 
 An italic letter locant ('O', 'N') names a heteroatom that integer locants do not number: the
 hydroxyl oxygen of a carboxylic acid, the nitrogen of an amine or an amide. The Blue Book prints it
-bare where the parent holds one such atom, '(N-2H1)acetamide (PIN)' NAMES,,
-the Blue Book) and '(O-2H, 18O)acetic acid (PIN)',:44294, "the '18O' is an isotopic
-descriptor and the 'O' is a locant",:44296); its comparative table (:44506) prints a bare letter
+bare where the parent holds one such atom, '(N-2H1)acetamide (PIN)' (NAMES,
+the Blue Book) and '(O-2H, 18O)acetic acid (PIN)' ("the '18O' is an isotopic
+descriptor and the 'O' is a locant"); its comparative table prints a bare letter
 beside numerals, '(O,2,2,2-2H4)ethan-1-ol', for a parent with one oxygen.
 
- LOCANTS, Omission of locants, (:44180): "In preferred IUPAC names, locants
+LOCANTS, Omission of locants,: "In preferred IUPAC names, locants
 are omitted if no locants are necessary in unmodified names. However, if isotopic modification
 requires a locant to specify its position, then all locants must be specified and none are omitted."
- (:44202): "Locants are not omitted when there is a possibility of isomers".
- Letter and/or numeral locants (:44208): "When locants are needed for defining the structure of
+: "Locants are not omitted when there is a possibility of isomers".
+Letter and/or numeral locants: "When locants are needed for defining the structure of
 the parent structure or of a unit of structure as defined by its appropriate enclosing marks, then all
 locants must be cited for the parent structure or that structural unit."
 
@@ -35,7 +35,7 @@ from rdkit import Chem
 
 def acid_hydroxyl_takes_letter(heavy: Chem.Atom, skeleton: Optional[str]) -> bool:
     """Whether the labelled hydroxyl hydrogen on the oxygen bonded to ``heavy`` is cited by the italic locant
-    ``O``, the Blue Book, '(O-2H, 18O)acetic acid'): ``heavy`` is a carbon, or the boron or
+    ``O`` (the Blue Book, '(O-2H, 18O)acetic acid'): ``heavy`` is a carbon, or the boron or
     phosphorus (that bears a carbon of its own) of a boronic or a phosphonic acid that is the PARENT of the
     skeleton ('phenyl(O-2H)boronic acid', 'methyl(O-2H)phosphonic acid'; OPSIN reads the letter on them).
     The 'borono' and 'phosphono' of a prefix and the phosphorus of an ester are no parent: their
@@ -62,10 +62,10 @@ _HYDRAZINE_PARENT_RE = re.compile(r"hydrazine(?:-1-)?carboxylic acid$|hydrazine(
 def hydrazine_nitrogen_letters(skeleton: Optional[str]) -> Optional[List[str]]:
     """The letter locants of the nitrogens of a hydrazide or hydrazine parent, or None for any other skeleton.
 
-    A hydrazide cites its nitrogens N (bonded to the acyl carbon) and N', 'N'-methylacetohydrazide'); never
-    the numbers N1, N2 of the di- and polyamides, the Blue Book). The parent hydride hydrazine "is
-    numbered by numerical locants, 1 and 2, not N and N'",:38507), so a hydrazinecarboxylic acid takes
-    no letter at all (): the numerals of the integer sweep place its labels ('2-methyl(1-2H)hydrazine-1-carboxylic
+    A hydrazide cites its nitrogens N (bonded to the acyl carbon) and N' ('N'-methylacetohydrazide'); never
+    the numbers N1, N2 of the di- and polyamides (the Blue Book). The parent hydride hydrazine "is
+    numbered by numerical locants, 1 and 2, not N and N'", so a hydrazinecarboxylic acid takes
+    no letter at all ([]): the numerals of the integer sweep place its labels ('2-methyl(1-2H)hydrazine-1-carboxylic
     acid')."""
     if skeleton is None:
         return None
@@ -80,9 +80,9 @@ def nitrogen_letter_offer(skeleton: Optional[str], numbered: bool, bare_n: bool,
                           offered: List[str]) -> List[str]:
     """The letter locants offered for a labelled hydrogen on a non-ring nitrogen, those not in ``offered`` yet.
 
-    A hydrazide or hydrazine parent takes its own locants (:func:`hydrazine_nitrogen_letters`). Otherwise:
+    A hydrazide or hydrazine parent takes its own locants (:func:`hydrazine_nitrogen_letters`). Otherwise
     several nitrogens, or one the bare letter may not cite, take the numbered locant, every numeral the parent could
-    assign (1..n_pos) ascending so the lowest round-tripping one wins;: a single nitrogen keeps the bare
+    assign (1..n_pos) ascending so the lowest round-tripping one wins; a single nitrogen keeps the bare
     italic ``N`` (last where numbered)."""
     tags = hydrazine_nitrogen_letters(skeleton)
     if tags is None:
@@ -100,7 +100,7 @@ def geminal_nitrogen_letters(skeleton: Optional[str], offered: List[str]) -> Lis
     by, for a caller that offers letters already (``offered``): those of them it does not offer yet. Offered
     after every other locant, so no name that reads back with one of them changes.
 
-     under ' PRIMES' (the Blue Book, sentence:7739): the numbers of the parent differentiate "the
+    under 'PRIMES' (the Blue Book, sentence): the numbers of the parent differentiate "the
     nitrogen atoms of di- and polyamines, di- and polyimines, di- and polyamides, except for geminal amines,
     imines, and amides"; the nitrogens of those are told apart by primes, N and N' ('methanediamine')."""
     if not offered or skeleton is None or not _GEMINAL_NITROGENS_RE.search(skeleton):
@@ -153,7 +153,7 @@ def denotable_atoms(original: Chem.Mol, element: str) -> List[int]:
 
 def distinct_classes(original: Chem.Mol, element: str, atoms: Optional[Iterable[int]] = None) -> int:
     """The number of symmetry classes among ``atoms`` (default: every atom ``element``'s letter can
-    denote; ``letter_ranks``), the quantity: more than one means citing the letter alone leaves
+    denote``letter_ranks``), the quantity: more than one means citing the letter alone leaves
     a possibility of isomers. ``atoms`` index ``original``."""
     ranks = letter_ranks(original, element)
     chosen = denotable_atoms(original, element) if atoms is None else list(atoms)
@@ -202,7 +202,7 @@ def heavy_oxygen_on_carboxyl_carbonyl(mol) -> bool:
 
 def mixed_carboxyl_candidate(skel: str, keys, original) -> Optional[str]:
     """'(O-2H,18O)acetic acid' for the acid ``skel`` when the molecule's nuclides are one hydrogen nuclide on the
-    hydroxy oxygen and one oxygen nuclide on the =O of its one carboxy group, the Blue Book,
+    hydroxy oxygen and one oxygen nuclide on the =O of its one carboxy group (the Blue Book,
     'CH3-C18O-O2H (O-2H,18O)acetic acid (PIN)': the italic letter for the hydrogen, no locant for the oxygen
     nuclide); None for any other set of nuclides (the shared-locant search stays the answer)."""
     if not skel or not skel.endswith(' acid') or not skel[0].isalpha() or len(keys) != 2:

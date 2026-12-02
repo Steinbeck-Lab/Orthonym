@@ -1,5 +1,5 @@
-""" Milestone A3 -- isotope-descriptor PLACEMENT gaps / /
-. The decorator (``rules/isotopes.py``) already exists and already
+""" Milestone A3 -- isotope-descriptor PLACEMENT gaps (/ /
+). The decorator (``rules/isotopes.py``) already exists and already
 names simple isotopologues; this file covers three measured placement gaps
 plus a regression guard for the working simple cases.
 
@@ -33,10 +33,10 @@ def test_per_deuterated_glycine_systematic_parent():
     assert name and name not in ("unknown organic compound", None), "abstained"
     assert opsin_roundtrip_check(PER_D_GLYCINE, name)["passed"], name
     # a performance pass: every hydrogen is labelled, so the compound is "completely
-    # isotopically substituted" and cites no locant, the Blue Book
-    #:44196, heading ' Omission of locants'; '(2H6)benzene (PIN)'
-    #:44200). No labelled position has to be identified, so the
-    # systematic-parent switch (:44251) does not apply and the retained PIN
+    # isotopically substituted" and cites no locant (the Blue Book
+    #, heading 'Omission of locants'; '(2H6)benzene (PIN)'
+    #). No labelled position has to be identified, so the
+    # systematic-parent switch does not apply and the retained PIN
     # parent stays.
     assert name == "(2H5)glycine", name
 
@@ -51,11 +51,11 @@ def test_per_deuterated_glycine_systematic_parent():
 # none of which needed any code change. This specific witness's skeleton
 # carries a pseudoasymmetric ring-stereo descriptor, "(1r,3r)-", and
 # OPSIN 2.9.0 cannot parse THAT at all -- verified directly:
-# opsin_parse("(1r,3r)-1,3-difluorocyclobutane") -> None
-# opsin_parse("(1R,3R)-1-amino-3-fluorocyclobutane-1-carboxylic acid") -> None
-# opsin_parse("rel-(1R,3R)-...") -> None
-# opsin_parse("cis-3-fluoro-1-aminocyclobutane-1-carboxylic acid") -> None
-# opsin_parse("trans-...") -> None
+#   opsin_parse("(1r,3r)-1,3-difluorocyclobutane") -> None
+#   opsin_parse("(1R,3R)-1-amino-3-fluorocyclobutane-1-carboxylic acid") -> None
+#   opsin_parse("rel-(1R,3R)-...") -> None
+#   opsin_parse("cis-3-fluoro-1-aminocyclobutane-1-carboxylic acid") -> None
+#   opsin_parse("trans-...") -> None
 # every stereo notation tried, even on the isotope-free skeleton and even on
 # the simplest possible instance of the pattern. Placing the isotope
 # descriptor correctly cannot make an unparseable base name round-trip: the

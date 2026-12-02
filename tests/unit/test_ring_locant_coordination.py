@@ -3,7 +3,7 @@ Tests for ring locant coordination between ester prefixes and general substituen
 
 a phase-06: When a ring has both ester prefixes (acyloxy) AND other substituents
 (methyl, chloro, hydroxy, etc.), the locants must be computed from a single unified
-numbering system. Previously, _assemble_ring_with_ester_prefixes only handled ester
+numbering system. Previously, _assemble_ring_with_ester_prefixes() only handled ester
 prefixes and dropped all other substituents.
 
 References:
@@ -12,14 +12,14 @@ References:
 
 Since the PIN of a monoester is the functional class name, the single-ester rows below
 assert it, not the 'acyloxy' prefix form these tests were written for (a phase-06):
- "Preferred IUPAC names for esters", Monoesters (the Blue Book)
+"Preferred IUPAC names for esters", Monoesters (the Blue Book)
 "Monoesters formed from a monobasic acid and a 'monohydroxylic' component are named
 systematically by placing the 'hydroxylic' component denoted by an organyl group (alkyl,
 aryl, etc.) in front of the name of the acid component expressed as an anion" ('ethyl
 acetate (PIN)'; the aryl case is the Blue Book's '6-[4-(acetyloxy)phenyl]pyridin-3-yl
-acetate (PIN)',:31895, whose acetate ester is the principal group). The acyloxy prefix
-is for an ester that is not the principal characteristic group "Esters cited
-as prefixes",:31696). Every name asserted here reads back to its input's full InChIKey
+acetate (PIN)', whose acetate ester is the principal group). The acyloxy prefix
+is for an ester that is not the principal characteristic group ("Esters cited
+as prefixes"). Every name asserted here reads back to its input's full InChIKey
 with OPSIN 2.9.0.
 """
 from orthonym import name_compound
@@ -58,9 +58,9 @@ class TestMultipleEstersPlusSubstituent:
 
         change-asserted-value (lane l17 suite fix, item 2): the two acetates are the identical anions of one
         'alcoholic' component, a diol, so the name is the multiplicative functional class name. Primary source:
-        "Polyesters formed from a single 'alcoholic' component",: "When anions are identical functional class
+        "Polyesters formed from a single 'alcoholic' component", "When anions are identical functional class
         multiplicative nomenclature is used. Names are formed by citing the multivalent group, the multiplicative prefix,
-        and the multiplied anionic component name." (the Blue Book; 'ethane-1,2-diyl diacetate (PIN)',:31823).
+        and the multiplied anionic component name." (the Blue Book; 'ethane-1,2-diyl diacetate (PIN)').
         Independent check: ``assert_full_rt`` reads the name back with OPSIN to the input's full InChIKey. Mutation: the
         assertion fails at the lane base 32ce9ed20e, which names '1,5-bis(acetyloxy)-3-methylcyclohexane'."""
         from tests.support.rt_assert import assert_full_rt

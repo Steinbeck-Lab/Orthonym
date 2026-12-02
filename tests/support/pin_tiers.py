@@ -1,6 +1,6 @@
 """Both-tier assertions of the PIN class program (docs/the workflow tooling/plans/2026-09-30-pin-class-program.md).
 
-The default tier is ``Orthonym`` (the PIN tier: it emits a name only when the pipeline can
+The default tier is ``Orthonym()`` (the PIN tier: it emits a name only when the pipeline can
 build the PIN). The breadth tier is the best-effort instance of ``tests/support/rt_assert``.
 Every read-back is an independent OPSIN call (``rt_assert.name_is_rt_exact``)."""
 from orthonym import Orthonym
@@ -42,9 +42,9 @@ def assert_declined_at_default(smiles: str) -> None:
 
 #: The rule a carbon-free name follows (user decision 2026-11-02): PREFERRED IUPAC NAMES
 #: (the Blue Book) "the label 'PIN' is added to the names of compounds whose parent hydride contains
-#: at least one of the following elements: B, Si,... At, and that also contain at least one carbon atom in
-#: their structure";:2058 "... the label 'preselected name' is added to appropriate names";
-#: PRESELECTED NAMES (:2062).
+#: at least one of the following elements: B, Si, ... At, and that also contain at least one carbon atom in
+#: their structure"; "... the label 'preselected name' is added to appropriate names"
+#: PRESELECTED NAMES.
 CARBON_FREE_RULE = "P-12.1 (BlueBookV2.md:2056, :2058): a carbon-free name is a preselected name, never a PIN"
 
 

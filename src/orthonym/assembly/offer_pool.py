@@ -2,7 +2,7 @@
 
 A NEW, small, PURE module -- deliberately NOT built on `assembly.candidate_pool`
 or wired through `assembly.inner_dispatch`. The L2 a trace (task-L2-brief.md,
-a project rule) proved those are the wrong vehicle: `candidate_pool.best` ranks
+a project rule) proved those are the wrong vehicle: `candidate_pool.best()` ranks
 parent SKELETONS by the seniority criteria and `CandidateName` carries no
 `is_pin`/`tier`/coverage field at all, and restructuring `dispatch_inner` would
 hit `tier_a_ring.py:540-542`, which scrubs its own rejected candidates from the

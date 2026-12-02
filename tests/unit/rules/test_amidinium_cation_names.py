@@ -1,13 +1,13 @@
 """Amidinium cations take the cationic suffix of the amidine group, 'imidamidium'.
 
- (heading **** "Cationic compounds derived from neutral compounds
-expressed by suffixes are named in two ways", the Blue Book), method (1),:41431:
+(heading "Cationic compounds derived from neutral compounds
+expressed by suffixes are named in two ways", the Blue Book), method (1),:
 "Cationic suffixes derived from names of acids named by a suffix, amides, imides, nitriles,
 amines, and imines are formed by adding the suffix 'ium' to the basic suffix, as indicated in
-Table 7.4" (:41417: 'amide, carboxamide' -> 'amidium, carboxamidium'). An amidine is named as an
-amide by functional replacement, '-imidamide' and '-carboximidamide' "Suffixes for amidines",:34173,:34175), and
+Table 7.4" (: 'amide, carboxamide' -> 'amidium, carboxamidium'). An amidine is named as an
+amide by functional replacement, '-imidamide' and '-carboximidamide' ("Suffixes for amidines"), and
 the Blue Book's own cation is '5lambda5-quinolizin-5-ylium-2-carboximidamidium (PIN)'
-(:42217), drawn with =NH2(+) and -NH2 on one carbon. Neither name nor drawing places the
+, drawn with =NH2(+) and -NH2 on one carbon. Neither name nor drawing places the
 hydron on one nitrogen, so the names below are the cations of ethanimidamide and of
 benzenecarboximidamide; the name does not read '1-amino-1-azaniumylideneethane'.
 

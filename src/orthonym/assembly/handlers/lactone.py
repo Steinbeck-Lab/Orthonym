@@ -29,7 +29,7 @@ def _has_separate_senior_group(mol: Any, lactone_info: dict) -> bool:
     """True when a suffix-capable characteristic group SENIOR to the lactone
     (a pseudoketone) is present as a SEPARATE group from the lactone itself.
 
-     (the Blue Book): "A lactone, as a pseudoketone, ranks lower in the
+    (the Blue Book): "A lactone, as a pseudoketone, ranks lower in the
     seniority of classes than an acid or an ester, but higher than an alcohol,
     amine, or imine." Table 4.1 (the Blue Book): Acids (7) > Ketones/pseudoketones
     (16). So when a molecule carries BOTH a lactone and a group senior to the
@@ -71,7 +71,7 @@ def has_senior_group_outside(mol: Any, motif_atoms: set, own_atoms: tuple = ()) 
     lactone_atoms = set(motif_atoms)
     fgs = detect_functional_groups(mol)
     if get_principal_group(mol, fgs)[0] in _OXOACID_ESTERS_PROMOTED:
-        # the acyclic ester of a phosphorus or sulfur oxoacid ranks above the pseudoketone classes 9 and
+        # the acyclic ester of a phosphorus or sulfur oxoacid ranks above the pseudoketone (classes 9 and
         # 16, the note of class 9), where its name can be built: it is the principal group, not a group of the motif
         return True
     for fg_name, matches in fgs.items():
@@ -95,7 +95,7 @@ def _is_lactone(features: Any) -> bool:
     Pure read-only per internal notes / -26: reads features.mol via
     Chem.MolFromSmarts + GetSubstructMatches; no mutation.
 
-     seniority guard: decline the lactone-as-parent when a
+    seniority guard: decline the lactone-as-parent when a
     SEPARATE suffix-capable group senior to the ketone/pseudoketone tier is
     present, so dispatch falls through to the general suffix assembler (which
     builds e.g. ``5-oxooxolane-2-carboxylic acid`` with the ring C=O as
@@ -152,7 +152,7 @@ def name_lactone(
 
     pool = get_current_pool()
     pool.add(lactone_name, "lactone", features)
-    # composer.py:848 inline: _inject_stereo_if_missing(features, pool.best.name, atom_to_locant=None)
+    # composer.py:848 inline: _inject_stereo_if_missing(features, pool.best().name, atom_to_locant=None)
     final_name = _inject_stereo_if_missing(
         features, pool.best().name, atom_to_locant=None,
     )

@@ -15,7 +15,7 @@ def test_nothing_recorded_without_a_trail():
 
 
 def test_noted_returns_the_same_object():
-    class R:                      # an object with.name, like a GeneralEngineResult
+    class R:                      # an object with .name, like a GeneralEngineResult
         name = "ethanol"
     r = R()
     tok = pt.open_trail("CCO")

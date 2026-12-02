@@ -6,8 +6,8 @@ reached for a ring-bearing molecule (ring routing bypasses it). `_classify_phosp
 yields the ring substituents, so `name_mononuclear_hydride` emits the substitutive phosphane.
 
 This branch ran at the best-effort tier only. "Substitution of phosphanes,
-arsanes, and stibanes by organyl groups" (the Blue Book): "Alkyl, aryl, etc. groups...
-are always denoted by prefixes" (:39153), 'cyclohexylphosphane (PIN)' (:39165): the organyl
+arsanes, and stibanes by organyl groups" (the Blue Book): "Alkyl, aryl, etc. groups ...
+are always denoted by prefixes", 'cyclohexylphosphane (PIN)': the organyl
 phosphane is the PIN, so the branch now runs at every tier (the unit test below drives the
 contextvar directly, independent of the OPSIN gate which behaves differently under pytest).
 0-wrong: RT identity below + in production.

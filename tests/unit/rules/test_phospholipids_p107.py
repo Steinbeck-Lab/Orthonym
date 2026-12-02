@@ -2,7 +2,7 @@
 
 7c.1 — (4E)-sphing-4-enine.
 
-Blue Book: the retained name 'sphinganine' is preferred to the
+Blue Book the retained name 'sphinganine' is preferred to the
 systematic (2S,3R)-2-aminooctadecane-1,3-diol, and it generates the preferred
 names of its unsaturated / N- / O-substituted derivatives. The listed example
 is ``(4E)-sphing-4-enine`` for ``(2S,3R,4E)-2-aminooctadec-4-ene-1,3-diol``
@@ -41,16 +41,16 @@ def test_sphing_4_enine_smiles_is_2s_3r_4e():
 
 
 def test_sphing_4_enine_takes_its_systematic_name():
-    # NPL 2026-11-01: '(4E)-sphing-4-enine' is a Chapter name, no PIN INTRODUCTION, the Blue Book);
-    # the book prints the systematic name beside it (:55235), which the engine offers first.
+    # NPL 2026-11-01: '(4E)-sphing-4-enine' is a Chapter name, no PIN (INTRODUCTION, the Blue Book);
+    # the book prints the systematic name beside it, which the engine offers first.
     assert RAW.name(SPHING_4_ENINE) == "(2S,3R,4E)-2-aminooctadec-4-ene-1,3-diol"
 
 
 @pytest.mark.opsin_gate
 def test_sphinganine_takes_its_systematic_name():
     # 2026-11-01 (changed asserted value; advisor ruling, internal notes): was 'sphinganine'. LIPIDS
-    # (the Blue Book) sits inside Chapter, and INTRODUCTION (:50943) says "Preferred IUPAC names
-    # (PINs) are not identified for the compounds in this Chapter"; (:55227) prefers 'sphinganine' inside
+    # (the Blue Book) sits inside Chapter and INTRODUCTION says "Preferred IUPAC names
+    # (PINs) are not identified for the compounds in this Chapter"; prefers 'sphinganine' inside
     # lipid nomenclature and prints the systematic name beside it, which OPSIN 2.9.0 reads back to the full InChIKey.
     assert RAW.name(SPHINGANINE) == "(2S,3R)-2-aminooctadecane-1,3-diol"
     row = GATED.name_tiered(SPHINGANINE)
@@ -59,7 +59,7 @@ def test_sphinganine_takes_its_systematic_name():
 
 def test_phosphatidylserine_serine_parent_pin():
     # 7c.3: phosphatidylserine is named on the L-serine parent (the
-    # carboxylic acid outranks the phosphorus oxoacid,, NOT the phosphate-
+    # carboxylic acid outranks the phosphorus oxoacid), NOT the phosphate-
     # ester-parent form. Locant/config RT-verified.
     ps = "CCCCCCCCCCCCCCCCCC(=O)OC[C@H](COP(=O)(O)OC[C@H](N)C(=O)O)OC(=O)CCCCCCCCCCCCCCCCC"
     assert GATED.name(ps) == (

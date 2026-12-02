@@ -3,7 +3,7 @@
 Parametrized over every entry in
 ``src/orthonym/data/fusion_components.py`` ``MONOCYCLIC_COMPONENTS``;
 each entry's ``seniority`` value is asserted to fall within the
- Jan 2022 errata expected tier range emitted by the audit
+Jan 2022 errata expected tier range emitted by the audit
 script ``scripts/audit_benzo_fusion.py``.
 
 Tier ranges (STRICT — see 155-internal notes):
@@ -13,7 +13,7 @@ Tier ranges (STRICT — see 155-internal notes):
   * 60-69: 5-membered N+O heterocycles
   * 70-79: O-heterocycles
   * 80-89: S-heterocycles + N+S
-  * 200: carbocycles
+  * 200:   carbocycles
 
 The fixture file ``tests/fixtures/benzo_fusion/audit_c_results.json`` is
 the machine-readable mirror of ``internal notes-C.md``; if the catalog grows

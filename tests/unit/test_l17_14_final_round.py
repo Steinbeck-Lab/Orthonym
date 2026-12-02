@@ -125,11 +125,11 @@ _PSEUDOESTERS = {
 @pytest.mark.parametrize("smiles", sorted(_PSEUDOESTERS))
 def test_a_pseudoester_of_the_senior_acid_is_the_parent(smiles, tier):
     """(C1) "Definitions" (the Blue Book): "Pseudoesters are ranked as esters in the seniority order of
-    classes (see "; class 9 of Table 4.1 (:18182) ranks the esters by their acid and "Esters cited as
-    prefixes" (:31696) cites the ester of the junior acid as a prefix of the senior one's name ('ethyl 2-[(ethoxycarbonyl)
+    classes "; class 9 of Table 4.1 ranks the esters by their acid and "Esters cited as
+    prefixes" cites the ester of the junior acid as a prefix of the senior one's name ('ethyl 2-[(ethoxycarbonyl)
     oxy]-4,4-dimethyl-3-oxopentanoate (PIN)', the example of an ester cited beside a senior group): benzoic acid (a ring) is
     senior to acetic acid and the trimethylsilyl ester of the O acid is senior to the S-ester of its thioic analogue (class
-    7a,:18172, "Chalcogen analogues follow each of the corresponding oxygen acids"). The pseudoester ranked below every
+    7a, "Chalcogen analogues follow each of the corresponding oxygen acids"). The pseudoester ranked below every
     ester of ``SENIORITY_ORDER``, so the name was '4-{oxo[(trimethylsilyl)oxy]methyl}phenyl acetate' (the methyl analogue,
     'methyl 4-(acetyloxy)benzoate', was right) at both tiers as a PIN."""
     from orthonym.cli import _tiered_namer
@@ -158,8 +158,8 @@ _PARTIAL_ESTERS = {
     "CC(=O)Nc1ccc(OP(=O)(O)O)cc1": "4-acetamidophenyl dihydrogen phosphate",
 }
 # UNVERIFIED (ruling 2026-11-27, two a review readings, ~75%): beside a carboxylic or carbamate ester the free P-OH / S-OH
-# keeps the compound an acid class 7d above class 9;:36999 '(acetyloxy)phosphonic acid (PIN)' over the
-# class 8 anhydride;:40993 'hydrogen salts'), so the PIN would be the 'hydrogen' ester
+# keeps the compound an acid (class 7d above class 9; '(acetyloxy)phosphonic acid (PIN)' over the
+# class 8 anhydride; 'hydrogen salts'), so the PIN would be the 'hydrogen' ester
 # ('3-methoxy-3-oxopropyl hydrogen sulfate'); the book prints no PIN holding both groups. The carboxylic-ester name is
 # kept, below the PIN label (validation/spelling/checks_acid_beside_ester.py). Open item: internal notes
 _PARTIAL_ESTERS_BESIDE_AN_ESTER = {
@@ -175,9 +175,9 @@ _PARTIAL_ESTERS_BESIDE_AN_ESTER = {
 def test_a_partial_ester_of_a_noncarbon_oxoacid_ranks_by_its_acid(smiles, tier):
     """(C2) The partial ester beside an amide is the parent. (Beside a carboxylic or carbamate ester the ruling changed on
     2026-11-27, UNVERIFIED: see _PARTIAL_ESTERS_BESIDE_AN_ESTER; the text below is the earlier reading.) (the Blue Book) "The seniority order of anions
-    is corresponding to that of acids (see seniority order of acids in ", (:35916) "Partial acid esters of
-    polybasic acids are named by citing alkyl groups... followed by the word 'hydrogen'" (an ester name) and
-    (:55180), the book's phosphatidylethanolamine named on its carboxylic esters with the phosphate in a prefix. The
+    is corresponding to that of acids (see seniority order of acids in)", "Partial acid esters of
+    polybasic acids are named by citing alkyl groups ... followed by the word 'hydrogen'" (an ester name) and
+    , the book's phosphatidylethanolamine named on its carboxylic esters with the phosphate in a prefix. The
     carbamate (class 7b acid) and the carboxylic ester (7a) are the parent beside the partial ester of a class 7d acid;
     the amide (class 11) is below it. The three producers (``seniority._promoted_oxoacid_ester``,
     ``handlers.carbamate._carbamate_ranks_above_principal``, ``seniority.ESTER_ACID_ORDER``) read one order."""
@@ -226,7 +226,7 @@ _TWO_AMIDES = {
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 @pytest.mark.parametrize("smiles", sorted(_TWO_AMIDES))
 def test_the_senior_amide_of_two_is_the_parent_with_its_chain(smiles, tier):
-    """(I1) (a) (the Blue Book) and (:20938), ``rules.amide_parent``: of the two amide groups the senior
+    """(I1) (the Blue Book) and``rules.amide_parent``: of the two amide groups the senior
     parent is the acyl with the longer chain (isobutyramide before acetamide), at the same length the one with the multiple
     bond (prop-2-enamide before propanamide). ``classify_parts.chain_parent`` counted the amide groups of the class on each
     chain, so the glycyl chain that bears its own amide and the nitrogen of the other won the principal chain, and the amide
@@ -265,8 +265,8 @@ _CARBAMOTHIOATE_UNDER_AMIDE = ["CNC(=S)OC1CCC(N(C)C(C)=O)CC1", "CNC(=S)OCCNC(C)=
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles", _CARBAMOTHIOATE_UNDER_AMIDE)
 def test_no_pin_cites_a_carbamothioate_beside_an_amide(smiles):
-    """(I2) SENIORITY ORDER FOR CLASSES, Table 4.1 (the Blue Book,:18184): esters (class 9) are senior to amides
-    (class 11), and "Carbonic acid" (:30756) makes the ester of carbamothioic acid one of them: the PIN tier named
+    """(I2) SENIORITY ORDER FOR CLASSES, Table 4.1 (the Blue Book): esters (class 9) are senior to amides
+    (class 11), and "Carbonic acid" makes the ester of carbamothioic acid one of them: the PIN tier named
     'N-{2-[(methylcarbamothioyl)oxy]ethyl}acetamide' (the group cited in a prefix) as a PIN while the wider tiers gave the
     ester. The PIN tier has no name of the ester for these molecules and gives none."""
     from orthonym.cli import _tiered_namer
@@ -280,9 +280,9 @@ def test_no_pin_cites_a_carbamothioate_beside_an_amide(smiles):
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 def test_the_carbamate_is_senior_to_the_carbamothioate_and_spelled_as_a_carbamate(tier):
     """(I2) 'CNC(=O)Oc1ccc(SC(=O)N(C)C)cc1': the ester of carbamic acid and the S-ester of carbamothioic acid; the oxygen acid
-    is senior class 7a, the Blue Book: "Chalcogen analogues follow each of the corresponding oxygen
+    is senior (class 7a, the Blue Book: "Chalcogen analogues follow each of the corresponding oxygen
     acids"), so the carbamate is the parent and the S-ester a prefix. The thioester perception reads on the carbamothioate had
-    made the molecule a chalcogen ester whose acid word was '(dimethylamino)methanethioate',:30756: "Substitution
+    made the molecule a chalcogen ester whose acid word was '(dimethylamino)methanethioate' (: "Substitution
     of formic acid is not recommended"), at the PIN tier."""
     from orthonym.cli import _tiered_namer
     from tests.support.rt_assert import assert_full_rt
@@ -305,8 +305,8 @@ def test_the_vocabulary_reads_the_carbamic_esters_and_the_substituted_formic_aci
 
 
 # (F2) the pseudoesters of boron: the group 'boranetriyl' and the one-cut fallback of the mixed hub esters
-# B(OAc)3 left this list (program 12): "Anhydrides of mononuclear noncarbon oxoacids" (:35982) names it
-# 'acetic boric trianhydride (PIN)' (:35994), now its PIN (tests/unit/rules/test_acyloxy_boron_acids.py)
+# B(OAc)3 left this list (program 12): "Anhydrides of mononuclear noncarbon oxoacids" names it
+# 'acetic boric trianhydride (PIN)', now its PIN (tests/unit/rules/test_acyloxy_boron_acids.py)
 _BORON_AND_MIXED = {
     "CC(=O)OB(OC(C)=O)OC(=O)c1ccccc1": "(acetyloxy)(benzoyloxy)boranyl acetate",
     "CC(=O)O[Si](C)(OC(C)=O)OC(=O)c1ccccc1": "(acetyloxy)(benzoyloxy)(methyl)silyl acetate",
@@ -316,10 +316,10 @@ _BORON_AND_MIXED = {
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles", sorted(_BORON_AND_MIXED))
 def test_the_pseudoesters_of_a_hub_with_three_acyloxy_groups_keep_a_name_below_the_pin(smiles):
-    """(F2) "Definitions" (the Blue Book) lists B among the elements Z of a pseudoester, (:2056) among
-    the elements of the parent hydrides of PINs, and 'boranetriyl' is a group of the book,:37266);
-    (:31819) names the identical anions of one multivalent group by multiplicative nomenclature ('boranetriyl triacetate'),
-     (:31831) the different anions by method (1) (not built) or method (2), "acceptable in general
+    """(F2) "Definitions" (the Blue Book) lists B among the elements Z of a pseudoester, among
+    the elements of the parent hydrides of PINs, and 'boranetriyl' is a group of the book
+    names the identical anions of one multivalent group by multiplicative nomenclature ('boranetriyl triacetate'),
+    the different anions by method (1) (not built) or method (2), "acceptable in general
     nomenclature" ('(acetyloxy)(benzoyloxy)boranyl acetate'). The book prints no pseudoester of boron, so the name is below the
     PIN. The lane declined the one-cut name of a hub whose groups include identical ones, so the best-effort name of
     B(OAc)3 fell to the general engine's '1-{[bis(acetyloxy)boranyl]oxy}-1-oxoethane'."""
@@ -357,7 +357,7 @@ def test_the_peptide_reading_of_the_molecule_asked_is_made_once_per_naming_call(
     assert calls.count(Chem.MolFromSmiles("CC(=O)NCC(=O)NCC(=O)O").GetNumAtoms()) == 2, calls
 
 
-# (F5) (l) read literally against the parent that chose
+# (F5) read literally against the parent that chose
 _L_DIFFERS = ["CCC(=O)N(C)[C@@H](C)C(=O)N", "CCC(=O)N(C)[C@H](C)C(=O)NC"]
 _L_AGREES = ["CCC(=O)N[C@@H](C)C(=O)NCC", "CCC(=O)NCC(=O)N[C@@H](C)CC", "CCC(=O)N(C)CC(=O)N", "C[C@H](CC)C(=O)NCC(=O)N",
              "CCC(=O)N(C)C(C)C(=O)N"]       # the last: the centre of the alanyl chain is not given
@@ -368,7 +368,7 @@ def test_a_parent_chosen_over_a_stereogenic_chain_of_the_same_rank_is_below_the_
     """(F5) "The senior ring, ring system, or principal chain has one or more stereogenic centers [criterion (l)
     in ]" (the Blue Book): two chains that tie up to (k) (here two propanamide chains, no multiple bond, no
     isotope) and one of them stereogenic. The ruling of the lane reads (l) as the examples show it, so (the more
-    prefixes,:21604) picks the N-methylpropanamide chain; the literal reading picks the alanyl chain, so the name is not
+    prefixes) picks the N-methylpropanamide chain; the literal reading picks the alanyl chain, so the name is not
     shown to be the preferred one and is labelled below the PIN, at every tier."""
     from orthonym.cli import _tiered_namer
     for tier in ("pin", "best-effort"):

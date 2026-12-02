@@ -1,12 +1,12 @@
 """Slice S3 (Task S3.3): a ketone on a ring atom of the fused parent of a bridged fused name.
 
-The ketone needs a >CH2 group, the Blue Book-:28388): indicated hydrogen
-of the mancude bridged parent holds it when the parent allows:24768,
-'1,2,3,7,8,8a-hexahydro-4H-3a,7-methanoazulene-4,9-dione (PIN)':24792), otherwise 'added
-indicated hydrogen' follows the suffix locants:24693,:24695,
-'3,4-dihydronaphthalen-1(2H)-one (PIN)':3276), and a pair of ketones that removes one double
-bond needs none:24721, '2,3-dihydronaphthalene-1,4-dione (PIN)':24884). When a
-ring reading and a bridge reading of one parent tie, (c) (:3256) puts the ketone in the
+The ketone needs a >CH2 group (the Blue Book): indicated hydrogen
+of the mancude bridged parent holds it when the parent allows (
+'1,2,3,7,8,8a-hexahydro-4H-3a,7-methanoazulene-4,9-dione (PIN)'), otherwise 'added
+indicated hydrogen' follows the suffix locants (
+'3,4-dihydronaphthalen-1(2H)-one (PIN)'), and a pair of ketones that removes one double
+bond needs none ('2,3-dihydronaphthalene-1,4-dione (PIN)'). When a
+ring reading and a bridge reading of one parent tie, puts the ketone in the
 ring. Every name was read back by OPSIN 2.9.0 to the input's full InChIKey (S3 planning
 notes, ledger)."""
 import pytest

@@ -1,6 +1,6 @@
-""" (the Blue Book-17028): hydro prefixes express the hydrogenation of the MANCUDE
-parent ring system (quinoline, indole, 2-benzofuran, 1,8-naphthyridine,...), never a fusion name
-built from the saturated ring ('cyclohexa[b]pyridine'). (:12000): the six-membered
+"""(the Blue Book): hydro prefixes express the hydrogenation of the MANCUDE
+parent ring system (quinoline, indole, 2-benzofuran, 1,8-naphthyridine, ...), never a fusion name
+built from the saturated ring ('cyclohexa[b]pyridine').: the six-membered
 carbocyclic attached component is 'benzo'; 'cyclohexa' is not a fusion prefix, so a name that still
 carries it is never labelled a PIN."""
 import pytest
@@ -26,8 +26,8 @@ CLASS_ROWS = [
     # was returned before the builder was asked; the builder's names are the PINs of the rule above.
     ("C1=CCc2ncccc2C1", "5,8-dihydroquinoline"),
     ("OC(=O)C1CCc2ncccc2C1", "5,6,7,8-tetrahydroquinoline-6-carboxylic acid"),
-    # the catalogue holds 2-benzothiophene and 1,2-benzothiazole now,
-    # the Blue Book; 'hexahydro-2-benzothiophene-1,3-dione (PIN)',:32546)
+    # the catalogue holds 2-benzothiophene and 1,2-benzothiazole now (
+    # the Blue Book; 'hexahydro-2-benzothiophene-1,3-dione (PIN)')
     ("C1CCc2cscc2C1", "4,5,6,7-tetrahydro-2-benzothiophene"),
     ("C1CCc2sncc2C1", "4,5,6,7-tetrahydro-1,2-benzothiazole"),
 ]

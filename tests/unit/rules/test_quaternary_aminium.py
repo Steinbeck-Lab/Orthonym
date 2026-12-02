@@ -1,13 +1,13 @@
 """Wave-0 RED unit suite for the quaternary-cation ``-aminium`` emitter (a phase.1).
 
 Written BEFORE the implementation (the Nyquist gate). The standalone quaternary
-cation must emit the systematic ``-aminium`` SUFFIX PIN , NOT the non-PIN
+cation must emit the systematic ``-aminium`` SUFFIX PIN, NOT the non-PIN
 trivial (``tetramethylammonium``/``choline``) and NOT ``''``. The assertions
 MUST FAIL (not collection-error) on the pre-implementation HEAD. They flip to
 GREEN as Plan 184-02 adds the ``CATION_QUATERNARY`` branch (N->C demote +
-``find_principal_chain`` + ``-aminium`` suffix;).
+``find_principal_chain`` + ``-aminium`` suffix).
 
-The two PROTECT assertions MUST stay byte-identical : the betaine
+The two PROTECT assertions MUST stay byte-identical: the betaine
 zwitterion ``(trimethylazaniumyl)acetate`` (azaniumyl PREFIX, — a
 SEPARATE path that.1 must not touch). The phosphatidylcholine
 ``2-(trimethylazaniumyl)ethyl`` substituent path is gold-row-protected
@@ -15,13 +15,13 @@ SEPARATE path that.1 must not touch). The phosphatidylcholine
 
 Every assertion docstring cites the verbatim Blue Book P-number.
 
-Blue Book sources (the Blue Book Blue Book):
+Blue Book sources (the Blue Book):
   - line 41354: ``(CH3)4N+ -> N,N,N-trimethylmethanaminium (PIN)``;
     ``tetramethylammonium``/``tetramethylazanium`` are explicitly non-PIN.
   - (lines 41429-41438), method (1) + Table 7.4: add ``ium`` to the
     amine suffix; the three other substituents are N-locant prefixes.
-  -: substituent (e.g. 2-hydroxy) locant numbering.
-  -: zwitterion azaniumyl prefix (the PROTECT path).
+  - substituent (e.g. 2-hydroxy) locant numbering.
+  - zwitterion azaniumyl prefix (the PROTECT path).
 
 RED-by-design on HEAD (verified): ``C[N+](C)(C)C`` -> ``tetramethylammonium``,
 ``OCC[N+](C)(C)C`` -> ``choline``, ``CC[N+](C)(C)CC`` -> ``''``. PROTECT betaine
@@ -35,23 +35,23 @@ from orthonym.namer import Orthonym
 
 @pytest.mark.unit
 class TestQuaternaryAminium:
-    """.1 standalone quaternary cation -> systematic ``-aminium`` PIN .
+    """.1 standalone quaternary cation -> systematic ``-aminium`` PIN.
     RED on HEAD by design (trivial name or '')."""
 
     def test_choline_quaternary(self):
-        """ +: 2-hydroxyethyl-trimethyl quaternary cation ->
+        """+ 2-hydroxyethyl-trimethyl quaternary cation ->
         ``2-hydroxy-N,N,N-trimethylethan-1-aminium`` (``choline`` is a non-PIN
         biological trivial).
 
-         wp7 change-asserted-value: the elided '...ethanaminium' is no longer
+        wp7 change-asserted-value: the elided '...ethanaminium' is no longer
         accepted -- (the Blue Book) "the omission of the locant '1'
-        in 2-chloroethanol... is not allowed in preferred IUPAC names"; the
+        in 2-chloroethanol ... is not allowed in preferred IUPAC names"; the
         engine now cites it. OPSIN full-InChIKey exact."""
         assert Orthonym().name("OCC[N+](C)(C)C") == \
             "2-hydroxy-N,N,N-trimethylethan-1-aminium"
 
     def test_ethyldimethyl_quaternary(self):
-        """: N-substituent alphabetization (ethyl < methyl, di-
+        """N-substituent alphabetization (ethyl < methyl, di-
         ignored). CC[N+](C)(C)CC is N bonded to TWO ethyls + TWO methyls: parent
         = ethanaminium (one ethyl is the 2C chain through N), the other three
         branches = 1 ethyl + 2 methyl -> ``N-ethyl-N,N-dimethylethanaminium``.
@@ -71,7 +71,7 @@ class TestQuaternaryAminiumProtect:
     GREEN on HEAD; must remain GREEN through.1."""
 
     def test_betaine_azaniumyl_prefix_unchanged(self):
-        """: the betaine zwitterion is named anion-is-parent with the
+        """the betaine zwitterion is named anion-is-parent with the
         cation as an ``azaniumyl`` PREFIX -> ``(trimethylazaniumyl)acetate``.
         .1 changes only the STANDALONE quaternary cation suffix path; this
         zwitterion route (charged_router._route_zwitterion / cation_to_prefix)

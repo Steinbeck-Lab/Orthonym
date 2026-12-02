@@ -4,7 +4,7 @@ The PIN tier names a chain carboxamide by method (1) of ("method (1) is preferre
 the Blue Book), 'amino' and 'oxo' on the terminal atom (``assembly.chain_carboxamide.is_chain_carboxamide``), but
 only when the amide nitrogen carried hydrogen or saturated carbon; with a ring on the nitrogen the strict path had
 no prefix and only the breadth re-run named the molecule (pin_unverified). The Blue Book's own preferred prefix has
-a ring there: 'C6H5-NH-CO-CH2– 2-anilino-2-oxoethyl (preferred prefix)',:24603). The amino group itself, an
+a ring there: 'C6H5-NH-CO-CH2– 2-anilino-2-oxoethyl (preferred prefix)'. The amino group itself, an
 '-NH-R' branch with a ring R, is named at the PIN tier by the same located namer
 (``assembly.chain_carboxamide.is_ring_amino``), and the bare retained 'anilino' takes no enclosing marks.
 """
@@ -21,7 +21,7 @@ pytestmark = pytest.mark.opsin_gate
     ("OC(=O)c1ccc(CC(=O)Nc2ccncc2)cc1", "4-{2-oxo-2-[(pyridin-4-yl)amino]ethyl}benzoic acid"),
     ("O=C(Nc1ccccc1)CCCc1ccccc1C(=O)O", "2-(4-anilino-4-oxobutyl)benzoic acid"),
     ("O=C(O)CSCC(=O)Nc1cccnc1", "({2-oxo-2-[(pyridin-3-yl)amino]ethyl}sulfanyl)acetic acid"),
-    # the amino group with a ring on its nitrogen is named inside the prefix too ('anilino' bare,
+    # the amino group with a ring on its nitrogen is named inside the prefix too ('anilino' bare)
     ("O=C(Nc1ccccc1)CNC(=O)OC(C)(C)C", "tert-butyl (2-anilino-2-oxoethyl)carbamate"),
     ("CC(C)C[C@@H](C(=O)NC1CCCCC1)NC(=O)OC(C)(C)C",
      "tert-butyl [(2S)-1-(cyclohexylamino)-4-methyl-1-oxopentan-2-yl]carbamate"),

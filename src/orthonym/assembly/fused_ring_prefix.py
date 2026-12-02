@@ -1,7 +1,7 @@
 """Tier 4.4 of the substituent cascade (DT4 F2b): a fragment rooted on a fused ring system is that system's '-yl'
 fusion prefix with its own prefixes and stereodescriptors ('cholest-5-en-3β-yl' as '(3S,...)-10,13-dimethyl-17-[(2R)-6-
 methylheptan-2-yl]-2,3,4,7,8,9,10,11,12,13,14,15,16,17-tetradecahydro-1H-cyclopenta[a]phenanthren-3-yl').
-(the Blue Book) the free valence; (:23710) a fusion name, not von Baeyer, for a system of two or more
+(the Blue Book) the free valence; a fusion name, not von Baeyer, for a system of two or more
 rings of five or more members. Asked at every tier, before the general tiers' von Baeyer composition
 (``substituent_enumerator._recursive_fragment_substituent_name``)."""
 from __future__ import annotations

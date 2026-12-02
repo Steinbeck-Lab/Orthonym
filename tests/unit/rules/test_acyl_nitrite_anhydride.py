@@ -1,16 +1,16 @@
 """Mixed anhydrides of carboxylic acids with nitrous and nitric acid, and the acid names of the
 anhydride producer.
 
- Mixed anhydrides (the Blue Book): "Anhydrides derived from different monobasic
+Mixed anhydrides (the Blue Book): "Anhydrides derived from different monobasic
 acids are named by citing in alphabetical order the names of the two acids, substituted or
-unsubstituted" (:32255); "Mixed anhydrides with carbonic acid, cyanic acid, and inorganic acids
-are named as anhydrides" (:32272); 'acetic cyanic anhydride (PIN)' (:32276), 'benzoic
-phosphinous anhydride (PIN)' (:32280, an '-ous' inorganic acid), 'chloroacetic
-4-nitrobenzene-1-sulfonic anhydride (PIN)' (:32270: the alphabetical order does not count the
+unsubstituted"; "Mixed anhydrides with carbonic acid, cyanic acid, and inorganic acids
+are named as anhydrides"; 'acetic cyanic anhydride (PIN)', 'benzoic
+phosphinous anhydride (PIN)' (an '-ous' inorganic acid), 'chloroacetic
+4-nitrobenzene-1-sulfonic anhydride (PIN)' (: the alphabetical order does not count the
 locant). R-CO-O-N=O was named as an ester ('acetyl nitrite', pin_verified), the acid component of
 a ring acid lost its substituents ('benzoic' for 4-nitrobenzoic, a different molecule, stopped
 only by the read-back) and a nitrile carbon was counted into the acid chain ('propanoic' for
-cyanoacetic, the N dropped;,:34734: the -CN group is the prefix 'cyano' under a
+cyanoacetic, the N dropped;: the -CN group is the prefix 'cyano' under a
 senior group). Every name below reads back by OPSIN 2.9.0 to the input's full InChIKey.
 """
 import pytest
@@ -61,10 +61,10 @@ def test_controls_unchanged(smiles, pin):
     ("N#CC(=O)O[N+](=O)[O-]", "cyanomethanoic nitric anhydride"),
 ])
 def test_a_substituted_formic_acid_component_is_below_the_pin(smiles, name):
-    # (the Blue Book): -Cl, -CN, -NH2... on formic acid are named from
-    # carbonic acid ('NC-CO-OH carbonocyanidic acid (PIN)',:30832; 'NC-CO-O-CO-CN dicarbonic
-    # dicyanide (PIN)',:34860); keeps 'formic' for the rest ('nitroformic acid
-    # (PIN)',:30696). The 'methanoic' names read back exactly but are never the PIN: the
+    # (the Blue Book): -Cl, -CN, -NH2 ... on formic acid are named from
+    # carbonic acid ('NC-CO-OH carbonocyanidic acid (PIN)'; 'NC-CO-O-CO-CN dicarbonic
+    # dicyanide (PIN)'); keeps 'formic' for the rest ('nitroformic acid
+    # (PIN)'). The 'methanoic' names read back exactly but are never the PIN: the
     # best-effort tier keeps them labelled systematic_verified, the PIN tier declines.
     from tests.support.pin_tiers import name_breadth, name_default
     from tests.support.rt_assert import name_is_rt_exact

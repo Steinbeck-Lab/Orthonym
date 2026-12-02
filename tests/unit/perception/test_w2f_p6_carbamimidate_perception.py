@@ -1,4 +1,4 @@
-""" - N-substituted carbamimidate perception (W2F p6 Task 4).
+"""- N-substituted carbamimidate perception (W2F p6 Task 4).
 
 BB (the Blue Book): dedicated carbamimidate SMARTS
 [CX3](=[NX2])([NX3])[OX2][#6] (imino-N substitution allowed + a required amino

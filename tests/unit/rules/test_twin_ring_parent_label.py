@@ -1,5 +1,5 @@
-"""Of two identical benzene rings, the parent has more prefixes, then the lower locant set, the Blue Book,
-'1-methyl-4-(phenoxymethyl)benzene (PIN) [not [(4-methylphenyl)methoxy]benzene]',:21618;,:21698). A name on the
+"""Of two identical benzene rings, the parent has more prefixes, then the lower locant set (the Blue Book,
+'1-methyl-4-(phenoxymethyl)benzene (PIN) [not [(4-methylphenyl)methoxy]benzene]',). A name on the
 other ring is correct but no PIN (validation/spelling/checks_twin_ring_parent.py).
 """
 import pytest
@@ -23,7 +23,7 @@ def test_a_name_on_the_junior_ring_is_flagged(smiles, name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("Cc1ccc(COc2ccccc2)cc1", "1-methyl-4-(phenoxymethyl)benzene"),                      #:21618
+    ("Cc1ccc(COc2ccccc2)cc1", "1-methyl-4-(phenoxymethyl)benzene"),                      #
     ("Clc1ccc(OCc2ccccc2)cc1", "1-(benzyloxy)-4-chlorobenzene"),
     ("Cc1ccc(Oc2ccccc2[N+](=O)[O-])cc1", "1-(4-methylphenoxy)-2-nitrobenzene"),
     ("Clc1ccc(Oc2ccc(Br)cc2)cc1", "1-bromo-4-(4-chlorophenoxy)benzene"),                 # equal sets: later criteria
@@ -55,7 +55,7 @@ def test_a_suffix_twin_on_the_junior_ring_is_flagged(smiles, name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("N#Cc1ccc(Cl)cc1Cc1cccc(C#N)c1", "4-chloro-2-[(3-cyanophenyl)methyl]benzonitrile"),       #:21614
+    ("N#Cc1ccc(Cl)cc1Cc1cccc(C#N)c1", "4-chloro-2-[(3-cyanophenyl)methyl]benzonitrile"),       #
     ("OC(=O)c1ccccc1Oc1cccc(c1)C(=O)O", "2-(3-carboxyphenoxy)benzoic acid"),
     ("Oc1ccc(Cc2ccc(O)cc2)cc1", "4,4'-methylenediphenol"),                                      # multiplicative
     ("Oc1ccc(Oc2ccc(O)cc2Cl)cc1", "3-chloro-4-(4-hydroxyphenoxy)phenol"),                       # more prefixes win
@@ -79,7 +79,7 @@ def test_an_aniline_twin_on_the_junior_ring_is_flagged(smiles, name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("COc1ccc(Nc2ccccc2)cc1", "4-methoxy-N-phenylaniline"),                                       #:21610
+    ("COc1ccc(Nc2ccccc2)cc1", "4-methoxy-N-phenylaniline"),                                       #
     ("C1=CC=C(C(=C1)NC2=CC=C(C=C2)Cl)[N+](=O)[O-]", "N-(4-chlorophenyl)-2-nitroaniline"),
     ("COC1=CC=C(C=C1)NC2=CC=C(C=C2)Cl", "4-chloro-N-(4-methoxyphenyl)aniline"),                   # equal sets: not judged
     ("CC(=O)Nc1ccc(Nc2ccccc2)cc1", "N-[4-(phenylamino)phenyl]acetamide"),                         # an amide name

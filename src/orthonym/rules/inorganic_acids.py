@@ -1,10 +1,10 @@
-"""Inorganic oxoacids + functional-class derivatives / — PINs.
+"""Inorganic oxoacids + functional-class derivatives (/) — PINs.
 
 Orthonym has no functional-parent subsystem for the mononuclear and simple
 polynuclear inorganic oxoacids: free ``phosphoric``/``sulfuric``/… either return
 ``unknown`` or mis-name (``OP(=O)(O)O`` → ``trihydrophosphate``; ``OC(=O)O`` →
 ``methane``). The Blue Book gives these *retained / preselected* names directly
- phosphoric acid, sulfuric acid; carbonic acid; silicic
+(phosphoric acid, sulfuric acid; carbonic acid; silicic
 acid; boric/boronic/borinic acid; di-acids), so there is no
 constitutional algorithm to run — the correct PIN is a table lookup.
 
@@ -14,15 +14,15 @@ Because the match is on the full-molecule RDKit canonical SMILES, there are zero
 false positives — a charged conjugate base, an ester, or any substituted
 derivative simply will not match and cascades onward.
 
-Three tables, all consulted by:func:`name_inorganic_acid`:
-  * ``_INORGANIC_OXOACIDS`` — the FREE acids / /.
+Three tables, all consulted by :func:`name_inorganic_acid`:
+  * ``_INORGANIC_OXOACIDS`` — the FREE acids (/ /).
   * ``_INORGANIC_ACID_DERIVATIVES`` — a phase: acid-halide acyl-word forms
-    (``phosphoryl trichloride``, ``sulfuryl dichloride``, and the
+    (``phosphoryl trichloride````sulfuryl dichloride``) and the
     amide functional-class names (``phosphoric triamide``, ``sulfuric diamide``,
-    ``sulfamic acid``,. The acyl-halide names are spelled by the
+    ``sulfamic acid``). The acyl-halide names are spelled by the
     shared FRN engine (``rules.functional_replacement``).
   * ``_CARBONIC_FRN`` — a phase: the carbonic/carbamic functional-replacement
-    acids /.3) — ``carbonoperoxoic`` / ``carbonodithioic`` /
+    acids — ``carbonoperoxoic`` / ``carbonodithioic`` /
     ``carbonotrithioic`` / ``carbonimidic`` / ``carbamimidic`` / ``dicarbonic`` /
     ``tricarbonic`` — names built by the SAME FRN engine.
 
@@ -46,7 +46,7 @@ from .functional_replacement import (
 )
 from ..data.locant_text import render_locants
 
-# Single-bonded halogen -> class-infix combining form (1)).
+# Single-bonded halogen -> class-infix combining form.
 _HALIDO_INFIX = {"Cl": "chlorido", "F": "fluorido", "Br": "bromido", "I": "iodido"}
 _HALIDE_WORDS = frozenset({"bromide", "chloride", "fluoride", "iodide"})
 # pseudohalide class word -> class-infix combining form
@@ -63,7 +63,7 @@ _PSEUDOHALIDE_INFIX = {"azide": "azido", "cyanide": "cyanido", "isocyanide": "is
 #
 # GUARD ("Name construction guidelines"): "The names phosphonous,
 # phosphinous, phosphonic and phosphinic acid (and similarly for arsenic, antimony
-#...) can only be used when P, As or Sb is attached to atoms of hydrogen, carbon
+# ...) can only be used when P, As or Sb is attached to atoms of hydrogen, carbon
 # or another atom of a parent hydride such as N, As, Si." Only C and H are counted
 # as skeletal here, so a halogen / -N< amido / replaced -O on the central atom is a
 # CLASS infix, never a skeletal substituent. Hence ClP(O)(OH)2 -> phosphorochloridic
@@ -87,16 +87,16 @@ _INORGANIC_OXOACIDS = {
     "O=C(O)O": "carbonic acid",                 # H2CO3 (retained)
     "O[Si](O)(O)O": "silicic acid",             # Si(OH)4
     # (nitric acid HNO3 is intentionally NOT here — it already round-trips via the
-    # RETAINED_NAME tier; zwitterion/salt predicates decline its charge-separated
-    # form, so no early mis-route. Kept out to avoid a duplicate-table drift.)
+    #  RETAINED_NAME tier; zwitterion/salt predicates decline its charge-separated
+    #  form, so no early mis-route. Kept out to avoid a duplicate-table drift.)
     "O=P(O)(O)OP(=O)(O)O": "diphosphoric acid",  # (HO)2P(O)-O-P(O)(OH)2
     "O=P(O)(O)P(=O)(O)O": "hypodiphosphoric acid",  # (HO)2P(O)-P(O)(OH)2 (direct P-P; W3-P10 idx 1892 parent)
     "O=S(=O)(O)OS(=O)(=O)O": "disulfuric acid",  # (HO)SO2-O-SO2(OH)
-    # --- a phase: mononuclear halogen oxoacids, all preselected
-    # PINs). RDKit canonicalises the hypervalent X(=O)n(OH) forms to a
-    # charge-separated SMILES, so the keys carry the [X+n]/[O-] charges; the
-    # molecule is neutral overall and reaches INORGANIC_ACID@40 (the dispatch
-    # minimum). Every name OPSIN-RT-confirmed. ---
+    # --- a phase: mononuclear halogen oxoacids (all preselected
+    #     PINs). RDKit canonicalises the hypervalent X(=O)n(OH) forms to a
+    #     charge-separated SMILES, so the keys carry the [X+n]/[O-] charges; the
+    #     molecule is neutral overall and reaches INORGANIC_ACID@40 (the dispatch
+    #     minimum). Every name OPSIN-RT-confirmed. ---
     "OCl": "hypochlorous acid",                  # Cl(OH)
     "[O-][Cl+]O": "chlorous acid",               # Cl(O)(OH)
     "[O-][Cl+2]([O-])O": "chloric acid",         # Cl(O)2(OH)
@@ -110,27 +110,27 @@ _INORGANIC_OXOACIDS = {
     "[O-][I+2]([O-])O": "iodic acid",            # I(O)2(OH)
     "[O-][I+3]([O-])([O-])O": "periodic acid",   # I(O)3(OH) (metaperiodic)
     # --- a phase: the three preselected/retained boron parent acids
-    # /. These are the UNSUBSTITUTED parents; the
-    # carbon-bearing R-boronic acids (CB(O)O -> methylboronic acid) carry a
-    # carbon and so never match these exact carbon-free keys — they continue
-    # to the dedicated boronic_acid handler. Boron is kept OUT of the Group-14
-    # substitutive-suffix path (organometallics._GROUP14_SUFFIX_ELEMENTS) — a
+    # (/). These are the UNSUBSTITUTED parents; the
+    #     carbon-bearing R-boronic acids (CB(O)O -> methylboronic acid) carry a
+    #     carbon and so never match these exact carbon-free keys — they continue
+    #     to the dedicated boronic_acid handler. Boron is kept OUT of the Group-14
+    #     substitutive-suffix path (organometallics._GROUP14_SUFFIX_ELEMENTS) — a
     # boron hydroxy acid is named here, never 'boranetriol' (the lesson).
-    # Every name OPSIN-RT-confirmed. ---
+    #     Every name OPSIN-RT-confirmed. ---
     "OB(O)O": "boric acid",                      # B(OH)3 (H3BO3)
     "OBO": "boronic acid",                       # HB(OH)2 (H3BO2, parent)
     "BO": "borinic acid",                        # H2B(OH) (H3BO, parent)
     # --- a phase A.0: complete the mononuclear preselected
     # free-acid table. "Names of mononuclear noncarbon oxoacids":
-    # "Preselected names (see of the mononuclear noncarbon oxoacids
-    # used for deriving preferred IUPAC names... are noted in the following
-    # list". Every name below is verbatim "(preselected name)" in that list
-    # — the CLOSED preselected table, so the correct PIN is a lookup, no
-    # constitutional algorithm. Without these rows the engine either
-    # abstained or emitted a right-molecule non-PIN skeletal name
-    # (e.g. '2-hydroxy-1,3-dioxa-2-arsaprop-1-ene' for arsonic acid). Exact
-    # full-molecule canonical-SMILES keys => zero false positives; every name
-    # OPSIN-RT-confirmed (full InChIKey == input). The trivalent -ous /
+    # "Preselected names of the mononuclear noncarbon oxoacids
+    #     used for deriving preferred IUPAC names ... are noted in the following
+    #     list". Every name below is verbatim "(preselected name)" in that list
+    #     — the CLOSED preselected table, so the correct PIN is a lookup, no
+    #     constitutional algorithm. Without these rows the engine either
+    #     abstained or emitted a right-molecule non-PIN skeletal name
+    #     (e.g. '2-hydroxy-1,3-dioxa-2-arsaprop-1-ene' for arsonic acid). Exact
+    #     full-molecule canonical-SMILES keys => zero false positives; every name
+    #     OPSIN-RT-confirmed (full InChIKey == input). The trivalent -ous /
     # substituted acids are producer work (A.1), not table rows.
     # Arsenic (As):
     "O=[AsH2]O": "arsinic acid",                 # H2As(O)(OH)
@@ -167,19 +167,19 @@ _INORGANIC_OXOACIDS = {
     "[OH][Sb]([OH])[OH]": "stiborous acid",      # Sb(OH)3 (formerly antimonous acid)
     # --- a phase B.1: the di-/tri-nuclear PRESELECTED free acids.
     # "Preselected names": "The following traditional names are
-    # retained as preselected names... for consistency... the numerical
-    # infix 'di' has been uniformly used in naming dinuclear 'hypo' acids".
-    # Every name below is verbatim "(preselected name)" in that list — a
-    # CLOSED table, so the PIN is a lookup, no constitutional algorithm.
-    # Currently each abstained ('inorganic/arsenic/antimony compound (not
-    # supported)'). KEYS ARE THE Blue-Book PIN's OWN OPSIN-PARSE canonical
-    # SMILES (the bb_conformance oracle key), so every name round-trips
-    # through OPSIN to its exact key by construction => zero false positives.
-    # Note: diarsonic / hypodiarsonic / distibonic / hypodistibonic (the
-    # P/As-with-H '-onic' V-analogues) and hypodiboric and the polymeric
-    # 'meta' acids are NOT here — OPSIN 2.9.0 parses them to a charged /
-    # radical / unresolvable species, so they are not in the gold oracle and
-    # cannot be RT-confirmed; they degrade to abstain (never a wrong name).
+    #     retained as preselected names ... for consistency ... the numerical
+    #     infix 'di' has been uniformly used in naming dinuclear 'hypo' acids".
+    #     Every name below is verbatim "(preselected name)" in that list — a
+    #     CLOSED table, so the PIN is a lookup, no constitutional algorithm.
+    #     Currently each abstained ('inorganic/arsenic/antimony compound (not
+    #     supported)'). KEYS ARE THE Blue-Book PIN's OWN OPSIN-PARSE canonical
+    #     SMILES (the bb_conformance oracle key), so every name round-trips
+    #     through OPSIN to its exact key by construction => zero false positives.
+    #     Note: diarsonic / hypodiarsonic / distibonic / hypodistibonic (the
+    #     P/As-with-H '-onic' V-analogues) and hypodiboric and the polymeric
+    #     'meta' acids are NOT here — OPSIN 2.9.0 parses them to a charged /
+    #     radical / unresolvable species, so they are not in the gold oracle and
+    #     cannot be RT-confirmed; they degrade to abstain (never a wrong name).
     # Boron / silicon:
     "OB(O)OB(O)O": "diboric acid",                      # (HO)2B-O-B(OH)2
     "O[Si](O)(O)O[Si](O)(O)O": "disilicic acid",        # (HO)3Si-O-Si(OH)3
@@ -206,8 +206,8 @@ _INORGANIC_OXOACIDS = {
     "[OH][Sb]([OH])[Sb]([OH])[OH]": "hypodistiborous acid",  # (HO)2Sb-Sb(OH)2
     # Sulfur di-nuclear. disulfuric is above; dithionic/dithionous are
     # the S-S direct-bond 'hypo'-family preselected names.
-    "O=S(=O)(O)S(=O)(=O)O": "dithionic acid",           # HO-SO2-SO2-OH (hypodisulfuric)
-    "O=S(O)S(=O)O": "dithionous acid",                  # HO-SO-SO-OH (hypodisulfurous)
+    "O=S(=O)(O)S(=O)(=O)O": "dithionic acid",           # HO-SO2-SO2-OH  (hypodisulfuric)
+    "O=S(O)S(=O)O": "dithionous acid",                  # HO-SO-SO-OH    (hypodisulfurous)
     # Tri-nuclear:
     "O=[PH](O)OP(=O)(O)O[PH](=O)O": "triphosphonic acid",       # (HO)HP(O)-O-HP(O)-O-HP(O)(OH)
     "O=P(O)(O)OP(=O)(O)OP(=O)(O)O": "triphosphoric acid",       # (HO)2P(O)-O-P(O)(OH)-O-P(O)(OH)2
@@ -231,24 +231,24 @@ _INORGANIC_ACID_DERIVATIVES = {
     "NP(N)(N)=O": "phosphoric triamide",   # PIN ('phosphoramide' = non-PIN alt)
     "NS(N)(=O)=O": "sulfuric diamide",     # PIN ('sulfamide' = general name)
     # Wave-2 completion C2 (carbonic-family composite-N parents; exact keys):
-    "N=C(N)SSC(=N)N": "carbamimidic dithioperoxyanhydride",  # (formamidine disulfide; anhydride is the senior class per
+    "N=C(N)SSC(=N)N": "carbamimidic dithioperoxyanhydride",  # (formamidine disulfide; anhydride is the senior class per)
     "NN=C(N)N": "carbonohydrazonic diamide",                 # (aminoguanidine, BB verbatim)
     "NN=C(NN)NN": "hydrazinecarbohydrazonohydrazide",        # (BB verbatim)
     "NS(=O)(=O)O": "sulfamic acid",        # H2N-SO2-OH (contraction of sulfuramidic)
     # Wave-2 P1AM (2026-07-09): hydrazine-parent carbonic-family parents.
-    # (BB 32675): 'carboxamide' is ALWAYS the suffix on a
-    # heteroacyclic parent -> hydrazinecarboxamide (PIN);
-    # (BB 38623): "The systematic name is the preferred IUPAC name"
+    # (the Blue Book): 'carboxamide' is ALWAYS the suffix on a
+    # heteroacyclic parent -> hydrazinecarboxamide (PIN)
+    # (the Blue Book): "The systematic name is the preferred IUPAC name"
     # (semicarbazide = general nomenclature only). Intercepts @40 before
     # RETAINED_NAME which emitted 'semicarbazide'.
     "NNC(N)=O": "hydrazinecarboxamide",
-    # (BB 34480 verbatim): amidrazone of carbonic acid.
+    # (the Blue Book verbatim): amidrazone of carbonic acid.
     "N=C(NN)NN": "hydrazinecarboximidohydrazide",
     # family (aminoguanidine =NH tautomer; hydrazine parent +
-    # carboximidamide suffix per; OPSIN-RT verified).
+    # carboximidamide suffix per OPSIN-RT verified).
     "N=C(N)NN": "hydrazinecarboximidamide",
-    # (BB 34298): "The names biguanide, triguanide, etc., are
-    # no longer recommended. Condensed guanidines... are named systematically
+    # (the Blue Book): "The names biguanide, triguanide, etc., are
+    # no longer recommended. Condensed guanidines ... are named systematically
     # as the diamides of imidodicarbonimidic acid". Bare parent only; the
     # @40 exact key never matches substituted forms, which keep the guanidine
     # handler's RT-valid general name until the N^n locant subsystem exists.
@@ -263,16 +263,16 @@ _CARBONIC_FRN = {
     "O=C(O)OO": build_frn_acid_name("carbon", "peroxo", 1),          # carbonoperoxoic acid
     "O=C(S)S": build_frn_acid_name("carbon", "thio", 2),             # carbonodithioic acid (HS-CO-SH; S,S below)
     "S=C(S)S": build_frn_acid_name("carbon", "thio", 3),             # carbonotrithioic acid (HS-CS-SH)
-    "N=C(O)O": build_frn_acid_name("carbon", "imido", 1),            # carbonimidic acid (HO-C(=NH)-OH)
-    "N=C(N)O": build_frn_acid_name("carbam", "imido", 1),            # carbamimidic acid (H2N-C(=NH)-OH)
+    "N=C(O)O": build_frn_acid_name("carbon", "imido", 1),            # carbonimidic acid     (HO-C(=NH)-OH)
+    "N=C(N)O": build_frn_acid_name("carbam", "imido", 1),            # carbamimidic acid     (H2N-C(=NH)-OH)
     "O=C(O)OC(=O)O": build_polyacid_name("carbonic acid", 2),        # dicarbonic acid
     "O=C(O)OC(=O)OC(=O)O": build_polyacid_name("carbonic acid", 3),  # tricarbonic acid
 }
 
 # --- W3-P05: carbonic-acid halides ---
 # Carbonic acid (HO-CO-OH) with one -OH replaced by a halogen -> the retained
-# ``carbono{halogen}idic acid`` PIN; BB 30684-30686: 'Cl-COOH
-# carbonochloridic acid (PIN), not chloroformic acid'). (BB 30670)
+# ``carbono{halogen}idic acid`` PIN (the Blue Book: 'Cl-COOH
+# carbonochloridic acid (PIN), not chloroformic acid'). (the Blue Book)
 # FORBIDS naming X-CO-OH as a substituted formic/methanoic acid, so the general
 # chain-acid path's '1-chloro-1-oxomethanoic acid' is a non-PIN that MUST be
 # intercepted @40. Exact full-molecule canonical-SMILES keys => zero false
@@ -286,9 +286,9 @@ _CARBONIC_ACID_HALIDES = {
 
 # --- W3-P05: C-substituted formic acids (retained-name base) ---
 # Formic acid (H-CO-OH) whose formyl H is replaced by an approved substituent is
-# named on the retained 'formic acid' parent; BB 30692: 'permitted
+# named on the retained 'formic acid' parent (the Blue Book: 'permitted
 # when substituent groups are other than those cited in '). This is NOT
-# a general substituted-formic-acid engine forbids that: the
+# a general substituted-formic-acid engine (forbids that: the
 # halides/pseudohalides are their own retained 'carbono...idic acid' PINs, not
 # 'chloroformic'/'cyanoformic'); each entry is a Blue-Book (PIN) whose substituent
 # is off the forbidden list. Exact full-molecule canonical-SMILES key
@@ -296,7 +296,7 @@ _CARBONIC_ACID_HALIDES = {
 # entry also preempts the (now-tightened) carbamic_acid SMARTS whose old form
 # false-matched the nitro N and emitted a wrong 'carbamic acid'. OPSIN-RT-confirmed.
 _C1_ACID_C_SUBSTITUTED = {
-    "O=C(O)[N+](=O)[O-]": "nitroformic acid",              # O2N-CO-OH BB 30696
+    "O=C(O)[N+](=O)[O-]": "nitroformic acid",              # O2N-CO-OH the Blue Book
     # HOS2C-COOH: the -CS-O-SH acyl (dithiocarbonoperoxoyl) is off the
     # forbidden list, so the formic-parent name is a PIN (the Blue Book, location of
     # sulfur atoms unknown). The engine cannot build the compound acyl prefix, so
@@ -306,9 +306,9 @@ _C1_ACID_C_SUBSTITUTED = {
 
 # --- W3-P05: carbonic-acid pseudohalides ---
 # Carbonic acid (HO-CO-OH) with one -OH replaced by a pseudohalide (cyanido,
-# azido) -> the retained ``carbono{pseudohalide}idic acid`` PIN
-#, cyanido infix; BB 30832 'NC-CO-OH carbonocyanidic acid (PIN)'; BB 30834
-# carbonazidic acid). As with the halides,  FORBIDS the
+# azido) -> the retained ``carbono{pseudohalide}idic acid`` PIN (
+#, cyanido infix; the Blue Book 'NC-CO-OH carbonocyanidic acid (PIN)'; the Blue Book
+# carbonazidic acid). As with the halides, FORBIDS the
 # substituted-formic-acid name ('1-cyanomethanoic acid'). Exact full-molecule
 # canonical-SMILES keys => zero false positives: cyanoacetic acid (N#CCC(=O)O)
 # has an extra CH2 and never matches, cascading to the general acid path. Every
@@ -318,8 +318,8 @@ _CARBONIC_ACID_PSEUDOHALIDES = {
     "[N-]=[N+]=NC(=O)O": "carbonazidic acid",   # N3-CO-OH
 }
 
-# --- W3-P15 /: hydroxylamine functional-parent
-# PRESELECTED names ---
+# --- W3-P15 (/): hydroxylamine functional-parent
+#     PRESELECTED names ---
 # Hydroxylamine (H2N-OH) is, exceptionally, a functional parent to which acid /
 # amide suffixes attach at the OXYGEN atom (locant 'O'), and whose chalcogen
 # analogues take the 'thio' functional-replacement prefix. These have retained /
@@ -329,10 +329,10 @@ _CARBONIC_ACID_PSEUDOHALIDES = {
 # zero false positives (a substituted / charged derivative simply will not match
 # and cascades onward). Every name OPSIN-RT-confirmed.
 _HYDROXYLAMINE_PRESELECTED = {
-    # (BB 38400): H2N-O-SO2-OH -> the -OH acid suffix sits on the
+    # (the Blue Book): H2N-O-SO2-OH -> the -OH acid suffix sits on the
     # hydroxylamine O with locant 'O' ('not azanyl hydrogen sulfate').
     "NOS(=O)(=O)O": "hydroxylamine-O-sulfonic acid",
-    # (BB 38446): H2N-SH -> chalcogen analogue of hydroxylamine
+    # (the Blue Book): H2N-SH -> chalcogen analogue of hydroxylamine
     # ('thio' functional-replacement); preselected name.
     "NS": "thiohydroxylamine",
 }
@@ -350,8 +350,8 @@ _ALL_INORGANIC = {
 
 
 def _with_acid_locant(mol, name: Optional[str]) -> Optional[str]:
-    """``name`` with the italic element locant of a mixed chalcocarbonic acid ('carbamothioic O-acid',
-    :30768; ``rules.chalcogen_acid_locant``), verified through its twin. A wider tier ships the word OPSIN reads (user
+    """``name`` with the italic element locant of a mixed chalcocarbonic acid ('carbamothioic O-acid'
+    ``rules.chalcogen_acid_locant``), verified through its twin. A wider tier ships the word OPSIN reads (user
     decision 2026-10-22, "Best-effort ships readable"), which the spelling check labels below the PIN."""
     from .chalcogen_acid_locant import mol_acid_locant
     from ..metrics.provenance import wider_tier_ctx
@@ -363,25 +363,25 @@ def _with_acid_locant(mol, name: Optional[str]) -> Optional[str]:
 
 def lookup_exact_acid_name(canonical_smiles: str) -> Optional[str]:
     """Return the retained / functional-replacement inorganic-acid PIN for an
-    EXACT canonical-SMILES key (carbamimidic acid, carbonimidic acid,...), or
+    EXACT canonical-SMILES key (carbamimidic acid, carbonimidic acid, ...), or
     None. Consumed by the ester path so a tabled acid analog keeps its
     retained '-ic acid' stem instead of the systematic-but-non-PIN chain name
-    : 'carbamimidic acid', not '1-aminomethanimidic acid')."""
+    ('carbamimidic acid', not '1-aminomethanimidic acid')."""
     return _ALL_INORGANIC.get(canonical_smiles)
 
 
 def name_silicate_ester(mol) -> Optional[str]:
-    """Tetraalkyl silicate ester PIN / BB 35978): a NEUTRAL silicon
+    """Tetraalkyl silicate ester PIN (/ the Blue Book): a NEUTRAL silicon
     bearing exactly four ``-O-R`` groups (a fully-esterified silicic acid) ->
     ``{multiplier}{R} silicate`` (``tetramethyl silicate``,
     ``tetrakis(propan-2-yl) silicate``), or space-separated alphabetical citation
-    for mixed R (``ethyl methyl... silicate``). The functional-class ester word
+    for mixed R (``ethyl methyl ... silicate``). The functional-class ester word
     is the PIN, NOT the substitutive ``tetra(R)oxysilane``.
 
     Fail-closed (returns ``None``) for ANY Si that is not exactly Si(OR)4: a free
     Si-OH (partial ester / silicic acid -> stays the free-acid table row or the
     substitutive silanetriol path), an Si-C bond (genuine organosilicon ->
-     / mononuclear-hydride), a charge, or a non-carbon-rooted O substituent.
+    / mononuclear-hydride), a charge, or a non-carbon-rooted O substituent.
     """
     if mol is None:
         return None
@@ -467,7 +467,7 @@ def _amido_n_prefix(mol, n_idx: int, p_idx: int) -> Optional[str]:
     ``-N(R)(R')`` bonded to the acid P — ``"N,N-dimethyl"``, ``"N-methyl"``,
     ``"N-ethyl-N-methyl"`` — ``""`` for a bare ``-NH2``, or ``None`` (fail-closed)
     when any N-substituent is not a simple unbranched alkyl / phenyl-naphthyl aryl
-    : nonacidic-hydrogen substitution cited with the italic N locant).
+    (nonacidic-hydrogen substitution cited with the italic N locant).
     """
     from collections import Counter
 
@@ -495,19 +495,19 @@ def _amido_n_prefix(mol, n_idx: int, p_idx: int) -> Optional[str]:
     # a locant or a retained italicized prefix. The italic-N locant is joined by a
     # hyphen, so an unmarked locanted prefix would read as two locant sets --
     # enclosing marks come from the shared primitive:
-    # BB 32784 `N-(propan-2-yl)acetamide` (PIN) -> locanted organyl enclosed;
-    # BB 3465 `4-butyl-4-tert-butylcyclohexan-1-ol` (PIN) -> the retained
-    # italicized prefix is cited BARE even straight after a locant
-    # (the BB 3465 example itself; the rule is (d) for the
-    # hyphen and (b)/BB 7070 for the simple multiplier, NOT
-    #, which is the parentheses rule). Hence the bare
-    # N-substituent form, and `N,N-di-tert-butyl` keeps the
-    # multiplier's hyphen. ('N-tert-butyl' is not itself a BB example.)
+    # the Blue Book `N-(propan-2-yl)acetamide` (PIN) -> locanted organyl enclosed;
+    # the Blue Book `4-butyl-4-tert-butylcyclohexan-1-ol` (PIN) -> the retained
+    #            italicized prefix is cited BARE even straight after a locant
+    # (the the Blue Book example itself; the rule is for the
+    # hyphen and /the Blue Book for the simple multiplier, NOT
+    # which is the parentheses rule). Hence the bare
+    #            N-substituent form, and `N,N-di-tert-butyl` keeps the
+    #            multiplier's hyphen. ('N-tert-butyl' is not itself a BB example.)
     # "The numerical prefixes 'bis', 'tris', 'tetrakis', etc."
     # (the Blue Book): "used to indicate a multiplicity of: (a)
-    # compound or complex (i.e. substituted) prefixes" -- so
-    # `N,N-bis(2-chloroethyl)`, never `N,N-di(2-chloroethyl)`; the shared
-    # ``multiplied_component`` picks the multiplier and the marks.
+    #            compound or complex (i.e. substituted) prefixes" -- so
+    #            `N,N-bis(2-chloroethyl)`, never `N,N-di(2-chloroethyl)`; the shared
+    #            ``multiplied_component`` picks the multiplier and the marks.
     for nm in sorted(counts, key=alpha_sort_key):
         c = counts[nm]
         if c not in _MULT:
@@ -518,24 +518,24 @@ def _amido_n_prefix(mol, n_idx: int, p_idx: int) -> Optional[str]:
 
 
 def name_p_oxoacid_frn(mol) -> Optional[str]:
-    """ mononuclear P/As/Sb oxoacid functional-replacement PIN (Engine A).
+    """mononuclear P/As/Sb oxoacid functional-replacement PIN (Engine A).
 
     A NEUTRAL, single-fragment molecule with exactly one central atom E in
     {P, As, Sb} that bears one ``E=O``, at least one remaining ``-OH`` (so the
-    class is 'acid',, and at least one ``-OH`` REPLACED by a class
+    class is 'acid'), and at least one ``-OH`` REPLACED by a class
     group — amido (``-N(R)(R')``), halido (``-Cl/-F/-Br/-I``) or cyanatido
     (``-O-C#N``). The skeletal (C + H) substituent count on E selects the parent:
     0 -> the -oric stem (``phosphor`` / ``arsor`` / ``stibor``); 1 -> the -onic
-    stem (``phosphon`` / ``arson`` / ``stibon``).: a C-E bond forces
+    stem (``phosphon`` / ``arson`` / ``stibon``). a C-E bond forces
     the '-ono' stem, never '-ini'; a halogen/N/replaced-O is a CLASS infix, never
     skeletal, so ``Cl-E(O)(OH)2`` is ``E-orochloridic acid``, never
     ``chloro-E-onic acid``.
 
-        (CH3)2N-P(O)(OH)2 -> N,N-dimethylphosphoramidic acid
-        CH3-P(O)(OCN)(OH) -> methylphosphonocyanatidic acid
-        C6H5-P(O)(Cl)(OH) -> phenylphosphonochloridic acid
-        Cl-As(O)(OH)2 -> arsorochloridic acid (guard,
-        CH3-As(O)(Cl)(OH) -> methylarsonochloridic acid
+        (CH3)2N-P(O)(OH)2       -> N,N-dimethylphosphoramidic acid
+        CH3-P(O)(OCN)(OH)       -> methylphosphonocyanatidic acid
+        C6H5-P(O)(Cl)(OH)       -> phenylphosphonochloridic acid
+        Cl-As(O)(OH)2 -> arsorochloridic acid (guard)
+        CH3-As(O)(Cl)(OH)       -> methylarsonochloridic acid
 
     Fail-closed (returns ``None``) off this exact shape: a plain -onic / -oric acid
     (no class group -> the existing suffix/table paths own it), a fully-replaced
@@ -610,7 +610,7 @@ def name_p_oxoacid_frn(mol) -> Optional[str]:
 
     if oh_count < 1 or not infix_counts:             # class 'acid' + >=1 replacement
         return None
-    skeletal = len(organyl_c) + p.GetTotalNumHs()    #: only C + H
+    skeletal = len(organyl_c) + p.GetTotalNumHs()    # only C + H
     parent_stem = _FRN_CENTRAL_STEMS[symbol].get(skeletal)
     if parent_stem is None:
         return None                                  # -inic FRN (skeletal 2) out of scope
@@ -651,7 +651,7 @@ _HALIDE_CLASS_WORD = {"Cl": "chloride", "F": "fluoride", "Br": "bromide",
 
 
 def _halide_pseudohalide_class_word(mol, nb, ctr_idx: int) -> Optional[str]:
-    """ class word for a halide / pseudohalide attached to the central
+    """class word for a halide / pseudohalide attached to the central
     atom, else ``None`` (so an unrecognised neighbour fails the caller closed).
 
     Detection is tight (0-wrong): a bare halogen; azide ``-N=[N+]=[N-]``;
@@ -666,7 +666,7 @@ def _halide_pseudohalide_class_word(mol, nb, ctr_idx: int) -> Optional[str]:
             return _HALIDE_CLASS_WORD[sym]
         return None
     others = [x for x in nb.GetNeighbors() if x.GetIdx() != ctr_idx]
-    # cyanide ctr-C#N
+    # cyanide  ctr-C#N
     if sym == "C" and nb.GetTotalNumHs() == 0 and len(others) == 1:
         o = others[0]
         bond = mol.GetBondBetweenAtoms(nb.GetIdx(), o.GetIdx())
@@ -680,7 +680,7 @@ def _halide_pseudohalide_class_word(mol, nb, ctr_idx: int) -> Optional[str]:
     if ctr_bond.GetBondType() != Chem.BondType.SINGLE:
         return None
     mid_bond = mol.GetBondBetweenAtoms(nb.GetIdx(), o.GetIdx())
-    # azide ctr-N=[N+]=[N-]
+    # azide  ctr-N=[N+]=[N-]
     if o.GetSymbol() == "N" and mid_bond.GetBondType() == Chem.BondType.DOUBLE:
         tails = [x for x in o.GetNeighbors() if x.GetIdx() != nb.GetIdx()]
         if (len(tails) == 1 and tails[0].GetSymbol() == "N"
@@ -688,7 +688,7 @@ def _halide_pseudohalide_class_word(mol, nb, ctr_idx: int) -> Optional[str]:
                 == Chem.BondType.DOUBLE and tails[0].GetDegree() == 1):
             return "azide"
         return None
-    # isocyanate ctr-N=C=O / isothiocyanate ctr-N=C=S (cumulated double bonds)
+    # isocyanate ctr-N=C=O / isothiocyanate ctr-N=C=S  (cumulated double bonds)
     if o.GetSymbol() == "C" and mid_bond.GetBondType() == Chem.BondType.DOUBLE:
         cts = [x for x in o.GetNeighbors() if x.GetIdx() != nb.GetIdx()]
         if (len(cts) == 1
@@ -701,18 +701,18 @@ def _halide_pseudohalide_class_word(mol, nb, ctr_idx: int) -> Optional[str]:
     return None
 
 
-# a phase: chalcogenol -> chalcogen infix /.
+# a phase: chalcogenol -> chalcogen infix (/).
 _CHALCOGEN_INFIX = {"S": "thio", "Se": "seleno", "Te": "telluro"}
 
 
 def name_p_oxoacid_chalcogen_frn(mol) -> Optional[str]:
-    """ mononuclear P/As/Sb oxoacid CHALCOGEN-infix FRN (locant-free
+    """mononuclear P/As/Sb oxoacid CHALCOGEN-infix FRN (locant-free
     subset only). E(=O) with two or more acidic -OH replaced by the SAME chalcogen
     -SH / -SeH / -TeH, giving the position-undetermined, locant-free name::
 
-        As(O)(OH)(SH)2 -> arsorodithioic acid (BB L35636)
-        P(O)(SH)3 -> phosphorotrithioic acid
-        C6H5-P(O)(SH)2 -> phenylphosphonodithioic acid
+        As(O)(OH)(SH)2 -> arsorodithioic acid (the Blue Book)
+        P(O)(SH)3       -> phosphorotrithioic acid
+        C6H5-P(O)(SH)2  -> phenylphosphonodithioic acid
 
     SAFELY NARROW by design (0-wrong + the tautomer-locant spelling-blind
     spot): it fires ONLY when the =O is present and >=2 replacements are the SAME
@@ -798,24 +798,24 @@ def name_p_oxoacid_chalcogen_frn(mol) -> Optional[str]:
 
 
 def name_p_oxoacid_halide_amide(mol) -> Optional[str]:
-    """ / mononuclear P/As/Sb oxoacid HALIDE / AMIDE PIN.
+    """/ mononuclear P/As/Sb oxoacid HALIDE / AMIDE PIN.
 
-    The ``oh_count == 0`` sibling of:func:`name_p_oxoacid_frn`: every acidic -OH
+    The ``oh_count == 0`` sibling of :func:`name_p_oxoacid_frn`: every acidic -OH
     is replaced, so the compound is not class 'acid' — its class word is a halide /
     pseudohalide or, when no halide is present and every -OH became
     -NH2, an amide. The acid STEM WORD is the same one
     :func:`name_p_oxoacid_frn` builds (``phenylphosphonous``, ``phenylphosphonic``,
     ``N,N-dimethylphosphoramidic``); the halide/amide builders append the class
-    word(s) in / (b) seniority order::
+    word(s) in / seniority order::
 
-        C6H5-PBrCl -> phenylphosphonous bromide chloride (BB L35718)
-        (C6H5)2P-Cl -> diphenylphosphinous chloride (BB L35712)
-        C6H5-PCl2 -> phenylphosphonous dichloride (BB L35716)
-        (CH3)2N-P(O)Cl2 -> N,N-dimethylphosphoramidic dichloride
+        C6H5-PBrCl -> phenylphosphonous bromide chloride (the Blue Book)
+        (C6H5)2P-Cl -> diphenylphosphinous chloride (the Blue Book)
+        C6H5-PCl2 -> phenylphosphonous dichloride (the Blue Book)
+        (CH3)2N-P(O)Cl2   -> N,N-dimethylphosphoramidic dichloride
 
     Fail-closed (``None``) off this exact shape. In particular it declines the
     bare skeletal-0 no-infix case (``POCl3`` = phosphoryl trichloride, the
-     acyl-word exception — owned by the existing acyl path), any -OH
+    acyl-word exception — owned by the existing acyl path), any -OH
     left (that is class 'acid' -> the acid paths own it), an E=N/E=S multiple bond,
     an ester -OR neighbour, and the organyl+N-substituent combination that needs
     E-/N- locant disambiguation. Pure: no mol mutation.
@@ -901,9 +901,9 @@ def name_p_oxoacid_halide_amide(mol) -> Optional[str]:
         if organyl_names and n_prefixes:
             return None                              # E-/N- locant disambiguation, defer
         infix_counts = {"amido": len(amido_n)} if amido_n else {}
-        # (:35706) "names are formed on the basis of the senior class": beside a halide, a pseudohalide of
-        # an -ic acid is an infix, '(CH3)2N-P(O)(NCO)Cl N,N-dimethylphosphoramidisocyanatidic chloride (PIN)' (:35727);
-        # an -ous acid is not built ('sulfurimidisocyanatidous fluoride (PIN)',:35745): its two class words stay below the PIN
+        # "names are formed on the basis of the senior class": beside a halide, a pseudohalide of
+        # an -ic acid is an infix, '(CH3)2N-P(O)(NCO)Cl N,N-dimethylphosphoramidisocyanatidic chloride (PIN)';
+        # an -ous acid is not built ('sulfurimidisocyanatidous fluoride (PIN)'): its two class words stay below the PIN
         if oxo and _HALIDE_WORDS & set(class_counts):
             for cls in [c for c in class_counts if c in _PSEUDOHALIDE_INFIX]:
                 infix_counts[_PSEUDOHALIDE_INFIX[cls]] = class_counts.pop(cls)
@@ -923,11 +923,11 @@ def name_p_oxoacid_halide_amide(mol) -> Optional[str]:
         # Phosphane/arsane/stibane (PH3/AsH3/SbH3) are preselected parent hydrides
         #, so the bare trivalent -ous hydride amide H2E-NH2 / HE(NH2)2
         # (oxo == 0 AND no organyl) is the substitutive amine phosphanamine /
-        # arsanamine / stibanamine, amine is expressed as suffix), NOT
-        # 'phosphinous amide'. The functional-class -ous amide stays the PIN only
+        # arsanamine / stibanamine (amine is expressed as suffix), NOT
+        # 'phosphinous amide'.  The functional-class -ous amide stays the PIN only
         # when the acid carries organyl substituents (cf. dimethylphosphinous
-        # hydrazide, BB L23150; phenylphosphonous diamide) or is an oxoacid
-        # (oxo >= 1). Decline here so the substitutive namer builds the PIN.
+        # hydrazide, the Blue Book; phenylphosphonous diamide) or is an oxoacid
+        # (oxo >= 1).  Decline here so the substitutive namer builds the PIN.
         if oxo == 0 and not organyl_names:
             return None
         stem_word = _pnictogen_acid_stem_word(
@@ -956,11 +956,11 @@ def _pnictogen_acid_stem_word(symbol, oxo, skeletal, organyl_names, n_prefixes,
                               build_stem_word, enclose_if_compound,
                               build_sub_string, cite_central_locant=False) -> Optional[str]:
     """Return the acid name minus ``" acid"`` for a P/As/Sb halide/amide parent,
-    else ``None``. Reused by:func:`name_p_oxoacid_halide_amide`.
+    else ``None``. Reused by :func:`name_p_oxoacid_halide_amide`.
 
     ``cite_central_locant``: the organyl groups are cited with the locant of the central
     atom ('P,P-diphenylphosphinic'): the amide of the acid has a nitrogen that could carry
-    them, the Blue Book)."""
+    them (the Blue Book)."""
     if infix_counts:
         # class-infix FRN parent (amido) -> -oric/-onic stem, pentavalent only.
         if not oxo:
@@ -994,7 +994,7 @@ def _pnictogen_acid_stem_word(symbol, oxo, skeletal, organyl_names, n_prefixes,
 
 
 def name_p_frn_ester(mol) -> Optional[str]:
-    """ FRN-modified phosphorus-acid ESTER PIN.
+    """FRN-modified phosphorus-acid ESTER PIN.
 
     An ester of a functional-replacement-modified phosphorus acid: the central P
     carries one or more ``-O-R`` ester owners AND at least one class infix (amido
@@ -1003,12 +1003,12 @@ def name_p_frn_ester(mol) -> Optional[str]:
     replacing the acid's ``-ic`` ending on the SAME stem word that
     :func:`build_p_frn_acid_stem_word` builds::
 
-        CH3-O-P(Cl)-N(CH3)2 -> methyl N,N-dimethylphosphoramidochloridite
-        CH3-O-P(=O)(Cl)-NH2 -> methyl phosphoramidochloridate
+        CH3-O-P(Cl)-N(CH3)2  -> methyl N,N-dimethylphosphoramidochloridite
+        CH3-O-P(=O)(Cl)-NH2  -> methyl phosphoramidochloridate
 
     Requires >=1 ester owner AND >=1 class infix, so a plain phosphate/phosphite
-    ester (owned by:func:`~orthonym.rules.phosphorus.name_phosphate_ester`) and a
-    free FRN acid (owned by:func:`name_p_oxoacid_frn`) never reach here — this is a
+    ester (owned by :func:`~orthonym.rules.phosphorus.name_phosphate_ester`) and a
+    free FRN acid (owned by :func:`name_p_oxoacid_frn`) never reach here — this is a
     non-overlapping ADDITION, not a change to the hot ester path. Fail-closed off
     the shape (an ester -OR to non-C/S, an E=N/E=S bond, the organyl+N-substituent
     combination needing E-/N- locants, or an atom left unaccounted). Pure: no mol
@@ -1161,18 +1161,18 @@ def name_p_frn_ester(mol) -> Optional[str]:
     return " ".join(pieces)
 
 
-# Chalcogen replacement -> prefix /. No linking-o
-# elision on these prefixes 'thiosilicic acid').
+# Chalcogen replacement -> prefix (/). No linking-o
+# elision on these prefixes ('thiosilicic acid').
 _CHALCOGENOL_PREFIX = {"S": "thio", "Se": "seleno", "Te": "telluro"}
 _CHALCOGEN_PREFIX_ORDER = {"thio": 2, "seleno": 0, "telluro": 1}  # alpha: seleno<telluro<thio
 
 
 def name_silicic_acid_frn(mol) -> Optional[str]:
-    """ chalcogen-prefix functional replacement on silicic acid.
+    """chalcogen-prefix functional replacement on silicic acid.
 
     Silicic acid Si(OH)4 with one or more -OH replaced by -SH / -SeH / -TeH ->
     ``{thio|seleno|telluro}silicic acid`` (prefixes, cited alphabetically, no 'o'
-    elision, no italic locant; BB L35670 ``Si(OH)3(SH) thiosilicic acid``).
+    elision, no italic locant; the Blue Book ``Si(OH)3(SH) thiosilicic acid``).
 
     Fail-closed (returns ``None``) off this exact shape: any Si-C bond (genuine
     organosilicon), any non-``OH``/non-chalcogenol neighbour, no chalcogen
@@ -1218,12 +1218,12 @@ def name_silicic_acid_frn(mol) -> Optional[str]:
 
 
 def name_borane_amine(mol) -> Optional[str]:
-    """: amides of the boron acids are named SUBSTITUTIVELY on the
+    """amides of the boron acids are named SUBSTITUTIVELY on the
     parent hydride borane (BH3), not as ``boric triamide``.
 
-        B(NH2)3 -> boranetriamine (BB L35838; 'not boric triamide')
-        HB(NH2)2 -> boranediamine
-        H2B-NH2 -> boranamine
+        B(NH2)3 -> boranetriamine (the Blue Book; 'not boric triamide')
+        HB(NH2)2  -> boranediamine
+        H2B-NH2   -> boranamine
 
     Fail-closed (returns ``None``) off this exact shape: any B-C or B-O bond (a
     carbon-bearing boron -> boronic path; an oxygen-bearing boron -> the boric-acid
@@ -1263,11 +1263,11 @@ def name_borane_amine(mol) -> Optional[str]:
 # Parent (preselected) names keyed by (acid-centre element, bridge slot). A direct
 # centre-centre bond (no bridge) is the 'hypo' parent.
 #
-# a phase B.2 /.2.4): the DERIVATIVE element set is extended from
+# a phase B.2: the DERIVATIVE element set is extended from
 # {P, S, Se} to add the S-S direct 'dithionic' family and the pentavalent (=O,
 # degree-4) As / Sb '-oric' families, so a functional-class derivative of those
 # di-acids (diarsoric tetrachloride, distiboric tetraamide, a partial-amido
-# dithionic acid,...) builds through the SAME fail-closed, OPSIN-RT-gated
+# dithionic acid, ...) builds through the SAME fail-closed, OPSIN-RT-gated
 # producer as diphosphoric tetrachloride. Additive: the free parent acids are
 # tabled in _INORGANIC_OXOACIDS (matched at name_inorganic_acid's first lookup),
 # so they never reach this producer; and the producer runs LAST, only after every
@@ -1285,7 +1285,7 @@ _POLYACID_PARENT = {
     ("P", "bridge"): "diphosphoric acid",
     ("P", "direct"): "hypodiphosphoric acid",
     ("S", "bridge"): "disulfuric acid",
-    ("S", "direct"): "dithionic acid",          # HO-SO2-SO2-OH; 'hypodisulfuric')
+    ("S", "direct"): "dithionic acid",          # HO-SO2-SO2-OH ('hypodisulfuric')
     ("Se", "bridge"): "diselenic acid",
     ("As", "bridge"): "diarsoric acid",         # (HO)2As(O)-O-As(O)(OH)2
     ("As", "direct"): "hypodiarsoric acid",     # (HO)2(O)As-As(O)(OH)2
@@ -1389,10 +1389,10 @@ def _classify_acid_position(mol, nb, centre_idx):
 
 
 def name_polyacid_derivative(mol) -> Optional[str]:
-    """/.2.3/.2.4/.2.5.3: PIN for a di-nuclear noncarbon-oxoacid
+    """PIN for a di-nuclear noncarbon-oxoacid
     derivative (Engine B). Handles, off a tightly-detected backbone:
 
-      * uniform full replacement -> functional class /.2.4):
+      * uniform full replacement -> functional class:
         ``diphosphoric tetrachloride`` / ``diphosphoric tetraamide``
       * bridge chalcogen replacement -> prefix at the bridge locant:
         ``2-thiodisulfuric acid``
@@ -1471,12 +1471,12 @@ def name_polyacid_derivative(mol) -> Optional[str]:
             return None                              # mixed acyls -> out of scope
         aname, acnt = next(iter(acid_counts.items()))
         first = next(site for pl in positions.values() for (_, site) in pl)
-        #: 'tetraacetic', but 'tetrakis(2,3-dihydroxypropanoic)' for a substituted acid
+        # 'tetraacetic', but 'tetrakis(2,3-dihydroxypropanoic)' for a substituted acid
         acid_cited = multiplied_acid_word(aname, acnt, _isolated_acid_smiles(mol, first[0], first[1]))
         anh_mult = multiplying_prefix(n_total, table=_MULT)
         return f"{acid_cited} {parent_word} {anh_mult}anhydride"
 
-    # --- Case A: uniform full replacement -> functional class /.2.4) ---
+    # --- Case A: uniform full replacement -> functional class ---
     if oh_n == 0 and bridge_elem in (None, "O"):
         if kinds_set == {"halido"}:
             hal_words = {"chlorido": "chloride", "fluorido": "fluoride",
@@ -1536,7 +1536,7 @@ def name_polyacid_derivative(mol) -> Optional[str]:
 
 
 def name_polyacid_anion(frag_mol) -> Optional[str]:
-    """: anion word for a (partially or fully) deprotonated
+    """anion word for a (partially or fully) deprotonated
     di-/polynuclear noncarbon-oxoacid whose NEUTRAL parent is a tabled polyacid.
     Re-protonates every terminal ``-O(-)`` to ``-OH``, and iff the result is a
     recognised di-nuclear polyacid backbone with a tabled ``...ic acid`` parent,
@@ -1574,37 +1574,37 @@ def name_polyacid_anion(frag_mol) -> Optional[str]:
 
 # =============================================================================
 # a phase Group B: carbonic / poly-carbonic functional-replacement acids
-# /.1.3 mononuclear, -.4 di-/tri-/tetra-carbonic).
+# (mononuclear, -.4 di-/tri-/tetra-carbonic).
 #
 # A CARBON-backbone analogue of name_polyacid_derivative (which is P/S/Se-centred):
-# a linear alternating chain of acyl carbons C=X... C=X joined by O/S/Se/NH or
+# a linear alternating chain of acyl carbons  C=X ... C=X  joined by O/S/Se/NH or
 # peroxy (-O-O-) bridges, the two ends bearing an acidic / functional group. Every
 # oxygen of the parent poly-carbonic acid may be replaced: a =O by
 # =S/=Se/=Te (thio/seleno/telluro), =NH (imido) or =N-NH2 (hydrazono); a bridging
 # -O- by -S-/-Se- (thio/seleno), -NH- (imido) or -O-O- (peroxy); an acidic -OH by
-# -SH/-SeH/-TeH (thio/seleno/telluro), -OOH (peroxy), -NH2 (amido,,
+# -SH/-SeH/-TeH (thio/seleno/telluro), -OOH (peroxy), -NH2 (amido),
 # -NHNH2 (hydrazido) or a halide. Fully fail-closed by TOTAL heavy-
 # atom accounting: any atom the template cannot place -> None (degrade to the
 # systematic name; never a wrong constitution). Every emitted name has been
 # confirmed to round-trip through OPSIN 2.9.0 to the input structure.
 #
-# 0-WRONG TAUTOMER GUARD /.3): the nonspecific 'n-thio...' spelling
+# 0-WRONG TAUTOMER GUARD: the nonspecific 'n-thio...' spelling
 # is interpreted by OPSIN as the acyl-chalcogen tautomer (=S with -OH retained). So
 # a chalcogen on an acidic -XH position is emitted ONLY when the SAME chalcogen also
 # sits on that carbon's acyl (both determined, e.g. tetrathio); a determined
-# '=O + -SH' carbon (methanethioic S-acid territory, FAILS CLOSED
+# '=O + -SH' carbon (methanethioic S-acid territory) FAILS CLOSED
 # rather than emit an ambiguous name that would round-trip to the other tautomer.
 # =============================================================================
 
-# Poly-carbonic detachable-prefix words per replacement -.4); NOTE
+# Poly-carbonic detachable-prefix words per replacement (-.4); NOTE
 # these differ from the mononuclear STEM infixes (poly 'peroxy' vs mono 'peroxo').
 _CARB_CHALC_PREFIX = {"S": "thio", "Se": "seleno", "Te": "telluro"}
 _CARB_HALO_PREFIX = {"F": "fluoro", "Cl": "chloro", "Br": "bromo", "I": "iodo"}
-# the matching carbonic acid infixes, the Blue Book)
+# the matching carbonic acid infixes (the Blue Book)
 _CARB_HALO_INFIX = {"fluoro": "fluorido", "chloro": "chlorido",
                     "bromo": "bromido", "iodo": "iodido"}
 # Terminal-only prefixes (cannot sit at a bridge): a lone one on a symmetric parent
-# omits its locant; 'chlorodicarbonic acid', not '1-chloro...').
+# omits its locant ('chlorodicarbonic acid', not '1-chloro...').
 _CARB_TERMINAL_ONLY = set(_CARB_HALO_PREFIX.values()) | {"amido", "hydrazido"}
 _CARB_MULT = multiplier_table(10, one="")
 
@@ -1627,7 +1627,7 @@ def _carb_acyl(mol, c):
         return (sym, {x.GetIdx()})
     if sym == "N":
         others = [nb for nb in x.GetNeighbors() if nb.GetIdx() != c.GetIdx()]
-        if not others:                                   # =NH -> imido
+        if not others:                                   # =NH  -> imido
             return ("imido", {x.GetIdx()}) if x.GetTotalNumHs() == 1 else None
         if len(others) == 1 and others[0].GetSymbol() == "N":   # =N-NH2 -> hydrazono
             n2 = others[0]
@@ -1707,9 +1707,9 @@ def _bump_halide_infix(bump, kind, stem, acyl_kind):
     """Count the halide infix of a mononuclear carbonic acid whose acyl group is replaced by =NH or =N-NH2;
     False when ``kind`` is not such a halide (the caller then declines).
 
-     "Carbonic acid" (the Blue Book), (:30814): "Functional replacement of one of the
+    "Carbonic acid" (the Blue Book),: "Functional replacement of one of the
     -OH groups of carbonic acid by various atoms or groups is expressed by the following infixes: fluorido, -F;
-    chlorido, -Cl; bromido, -Br; iodido, -I": 'carbonochloridimidic acid (PIN)' (:30881). With
+    chlorido, -Cl; bromido, -Br; iodido, -I": 'carbonochloridimidic acid (PIN)'. With
     =NH / =N-NH2 the one chalcogen left is the acid -YH, so no italic letter locant is needed; a halide beside
     =O / =S (the tabled 'carbonochloridic acid', or the O/S-acid pair) stays out of scope."""
     if kind in _CARB_HALO_INFIX and stem == "carbon" and acyl_kind in ("imido", "hydrazono"):
@@ -1719,7 +1719,7 @@ def _bump_halide_infix(bump, kind, stem, acyl_kind):
 
 
 def name_carbonic_frn_family(mol):
-    """/.1.3 + -.4: PIN for a mononuclear carbonic/carbamic
+    """+ -.4: PIN for a mononuclear carbonic/carbamic
     functional-replacement acid or a di-/tri-/tetra-carbonic FRN acid, else None.
 
     Fail-closed by total heavy-atom accounting; pure (no mutation). The plain
@@ -1782,8 +1782,8 @@ def name_carbonic_frn_family(mol):
     # terminal is an acidic -OH / -SH / -SeH / -TeH / -OOH. If EVERY terminal is a
     # halide / amido / hydrazido, the -OH groups are fully replaced and the compound
     # is an acid HALIDE / AMIDE / HYDRAZIDE functional CLASS (dicarbonyl dichloride,
-    # dicarbonic diamide, carbonimidic diamide,...), owned by a different path --
-    # fail closed so it is not mis-named as an '-ic acid' principal-group
+    # dicarbonic diamide, carbonimidic diamide, ...), owned by a different path --
+    # fail closed so it is not mis-named as an '-ic acid' (principal-group
     # seniority). Without this, Cl-CO-O-CO-Cl and H2N-C(=NH)-NH-CO-NH2 were claimed.
     _ACIDIC = {"oh", "thio", "seleno", "telluro", "peroxy"}
     if not any(k in _ACIDIC for tl in terminals.values() for (k, _) in tl):
@@ -1909,7 +1909,7 @@ def name_carbonic_frn_family(mol):
         return reps
 
     # (the Blue Book): the acid of urea H2N-CO-NH-COOH is
-    # 'carbamoylcarbamic acid (PIN)' (:33374), named systematically on carbamic acid,
+    # 'carbamoylcarbamic acid (PIN)', named systematically on carbamic acid,
     # not as an imido/amido-replaced dicarbonic acid. The carbamic-acid assembly names
     # it once this builder declines ('carbamoyl(methyl)carbamic acid' already).
     # Longer chains (H2N-CO-NH-CO-NH-COOH) need a nested carbamoyl prefix that is not
@@ -1934,7 +1934,7 @@ def name_carbonic_frn_family(mol):
     total_o = 2 * n + 1                    # replaceable O positions of the parent
     n_reps = sum(len(v) for v in reps.values())
 
-    # Assemble the cited-prefix string (alphabetical; /.
+    # Assemble the cited-prefix string (alphabetical; /).
     frags = []
     single_infix = len(reps) == 1
     for infix in sorted(reps):
@@ -1957,7 +1957,7 @@ def name_carbonic_frn_family(mol):
 def _labelled_if_undesignated(name, acid_cs, terminals, order):
     """``name``, labelled below the PIN when a carbon is drawn C(=S)-OH (or Se, Te): the PIN cites the letter
     locants, '1,3-dithiodicarbonic O1,O3-acid (PIN)' against '1,3-dithiodicarbonic acid (PIN; the location of the
-    sulfur atoms is unknown)', the Blue Book-31085), and that spelling is not built."""
+    sulfur atoms is unknown)' (the Blue Book), and that spelling is not built."""
     if any(acid_cs[c][0] in ("S", "Se", "Te") and any(k == "oh" for k, _ in terminals[c]) for c in order):
         from ..metrics.provenance import record_non_pin_label
         record_non_pin_label(name, rule="P-65.2.3.1.2.2", detail="the chalcogen letter locants are not cited")
@@ -1968,18 +1968,18 @@ def _labelled_if_undesignated(name, acid_cs, terminals, order):
 # Three families the substitutive engine cannot spell (it names them on a
 # 'methane' / 'propanedinitrile' / anhydride parent instead):
 # * (the Blue Book) acyl halides and pseudohalides of cyanic acid,
-# "Method (1) generates preferred IUPAC names": 'carbononitridic chloride (PIN)',
-# 'carbononitridic azide (PIN)' (:31513,:31515);
-# * (:34844) "Nitriles corresponding to carbonic acid and di- and
-# polycarbonic acids are named by functional class nomenclature": 'carbonyl
-# dicyanide (PIN)', 'carbonimidoyl dicyanide (PIN)', 'carbonohydrazonoyl
-# dicyanide (PIN)', 'carbamoyl cyanide (PIN)' (:34848-:34858);
-# * (:33539) amides of di- and polycarbonic acids, "formed by adding the
-# functional class name 'amide' to that of the corresponding acid, preceded by
-# the numerical prefix 'di'", with N1/N3 and numerical locants: 'dicarbonic
-# diamide (PIN)', 'N1-(propan-2-yl)dicarbonic diamide (PIN)', 'N1-methyl-2-thio-
-# tricarbonic diamide (PIN)' (:33543-:33549), and the condensed ureas of
-# (:33505), 'N1-methyl-2-imidodicarbonic diamide (PIN)' (:33514).
+#     "Method (1) generates preferred IUPAC names": 'carbononitridic chloride (PIN)',
+# 'carbononitridic azide (PIN)';
+# * "Nitriles corresponding to carbonic acid and di- and
+#     polycarbonic acids are named by functional class nomenclature": 'carbonyl
+#     dicyanide (PIN)', 'carbonimidoyl dicyanide (PIN)', 'carbonohydrazonoyl
+# dicyanide (PIN)', 'carbamoyl cyanide (PIN)';
+# * amides of di- and polycarbonic acids, "formed by adding the
+#     functional class name 'amide' to that of the corresponding acid, preceded by
+#     the numerical prefix 'di'", with N1/N3 and numerical locants: 'dicarbonic
+#     diamide (PIN)', 'N1-(propan-2-yl)dicarbonic diamide (PIN)', 'N1-methyl-2-thio-
+# tricarbonic diamide (PIN)', and the condensed ureas of
+#, 'N1-methyl-2-imidodicarbonic diamide (PIN)'.
 # Each recogniser accounts for every heavy atom and fails closed (None) otherwise.
 
 _CYANIC_EXCLUDED_CLASS = {"cyanide"}          # N#C-C#N is 'oxalonitrile' (retained)
@@ -2075,7 +2075,7 @@ def _name_carbonic_nitrile(mol) -> Optional[str]:
             if (other.GetSymbol() == "N" and other.GetDegree() == 1
                     and other.GetTotalNumHs() == 2 and other.GetFormalCharge() == 0):
                 return f"{_CARBAMOYL_ACYL_WORD[kind]} cyanide"
-            # (:31482) 'NC-CO-Cl carbonocyanidoyl chloride (PIN)'
+            # 'NC-CO-Cl carbonocyanidoyl chloride (PIN)'
             if (kind == "O" and other.GetSymbol() in _HALIDE_CLASS_WORD
                     and other.GetDegree() == 1):
                 return f"carbonocyanidoyl {_HALIDE_CLASS_WORD[other.GetSymbol()]}"
@@ -2086,7 +2086,7 @@ def _name_carbonic_nitrile(mol) -> Optional[str]:
 def _name_polycarbonic_diamide(mol) -> Optional[str]:
     """H2N-C(=X)-[Y-C(=X)]k-NH2 (k = 1..3; X = O/S/Se/Te; Y = O/S/Se, -NH-, -O-O-),
     the amide nitrogens bearing carbon-only substituents, -> '[N1-...]<replacement
-    prefixes><di|tri|tetra>carbonic diamide',."""
+    prefixes><di|tri|tetra>carbonic diamide'."""
     if len(Chem.GetMolFrags(mol)) != 1:
         return None
     if any(a.GetFormalCharge() for a in atoms_of(mol)):
@@ -2242,7 +2242,7 @@ def name_carbonic_class_derivative(mol) -> Optional[str]:
 
 
 # --- Substituted / multiplicative hydrazinecarboxamide (semicarbazide) family ---
-# (BB 32675) 'carboxamide' + (systematic name is the
+# (the Blue Book) 'carboxamide' + (systematic name is the
 # PIN) + (multiplicative). The exact base 'NNC(N)=O' -> 'hydrazinecarboxamide'
 # is tabled above, but every SUBSTITUTED form and the symmetric bis-form (two units
 # joined through their amide nitrogens by an alkanediyl) were mis-perceived as a
@@ -2350,7 +2350,7 @@ def _hzc_unit_substituents(mol, center, extra_banned):
 
 
 def _hzc_assemble_prefix(subs):
-    """Alpha-ordered multiplied substituent prefix (P-14.5.2). ``subs`` is a list
+    """Alpha-ordered multiplied substituent prefix. ``subs`` is a list
     of ``(locant, token, …)``; identical tokens across N/1/2 combine."""
     from collections import defaultdict
 
@@ -2365,7 +2365,7 @@ def _hzc_assemble_prefix(subs):
     for tok, locs in groups.items():
         locs_sorted = sorted(locs, key=_loc_key)
         mult = multiplying_prefix(len(locs), table=_HZC_MULT)
-        #: a compound/complex substituent (internal locant, two prefixes,
+        # a compound/complex substituent (internal locant, two prefixes,
         # inner mark) takes enclosing marks -- '2-(propan-2-ylidene)', not
         # '2-propan-2-ylidene'.
         rendered = enclose_if_compound(tok)
@@ -2428,7 +2428,7 @@ def name_hydrazinecarboxamide(mol) -> Optional[str]:
     if len(centers) == 2:
         c1, c2 = centers
         # The bridge is a single unbranched all-carbon acyclic chain joining the
-        # two amide nitrogens multiplicative linker).
+        # two amide nitrogens (multiplicative linker).
         start = next((x.GetIdx() for x in mol.GetAtomWithIdx(c1['N']).GetNeighbors()
                       if x.GetSymbol() == 'C' and x.GetIdx() != c1['C']), None)
         if start is None:
@@ -2506,9 +2506,9 @@ def name_inorganic_acid(mol) -> Optional[str]:
     hzc = name_hydrazinecarboxamide(mol)
     if hzc is not None:
         return hzc
-    # a phase /.1.3 + -.4): carbonic / poly-carbonic
+    # a phase (+ -.4): carbonic / poly-carbonic
     # functional-replacement acids (carbonimidothioic acid, 2-imidodicarbonic acid,
-    # 1-amido-2-thiodicarbonic acid,...). Fail-closed by total heavy-atom
+    # 1-amido-2-thiodicarbonic acid, ...). Fail-closed by total heavy-atom
     # accounting; the plain parents + tabled FRN rows matched above never reach it.
     carb_frn = name_carbonic_frn_family(mol)
     if carb_frn is not None:
@@ -2523,11 +2523,11 @@ def name_inorganic_acid(mol) -> Optional[str]:
         return frn
     # a phase: chalcogen-infix FRN, locant-free di+ subset
     # (arsorodithioic / phosphorotrithioic). Fires only on >=2 identical -SH/-SeH/-TeH
-    # with a =O; mono / tautomer-locant cases fail closed (a phase's.
+    # with a =O; mono / tautomer-locant cases fail closed (a phase's).
     chalco_frn = name_p_oxoacid_chalcogen_frn(mol)
     if chalco_frn is not None:
         return chalco_frn
-    # a phase /: mononuclear P/As/Sb oxoacid HALIDE /
+    # a phase (/): mononuclear P/As/Sb oxoacid HALIDE /
     # AMIDE (oh_count == 0). Fires only when every -OH is replaced, so the acid
     # paths above (>=1 -OH) never reach here; fail-closed on the phosphoryl/sulfuryl
     # acyl-word exception so POCl3 stays 'phosphoryl trichloride'.
@@ -2559,7 +2559,7 @@ def name_inorganic_acid(mol) -> Optional[str]:
     axp = name_acyloxy_phosphonic_acid(mol) or name_acyloxy_boron_acid(mol)
     if axp is not None:
         return axp
-    # W3-P10.x): di-/polynuclear oxoacid derivatives (Engine B):
+    # W3-P10 (.x): di-/polynuclear oxoacid derivatives (Engine B):
     # diphosphoric tetrachloride/tetraamide, 2-thiodisulfuric acid,
     # 1,3-diamidodiphosphoric acid, tetraacetic hypodiphosphoric tetraanhydride.
     poly = name_polyacid_derivative(mol)
@@ -2572,7 +2572,7 @@ def name_inorganic_acid(mol) -> Optional[str]:
 
 
 def name_azinic_derivative(mol) -> Optional[str]:
-    """ ylidene derivatives of azinic acid H2N(O)OH (Wave-2
+    """ylidene derivatives of azinic acid H2N(O)OH (Wave-2
     completion C): CH3-CH=N(O)-OH -> ethylideneazinic acid (BB verbatim;
     aci-nitroethane). Fail-closed: exactly one N+ with a -O(-), an -OH and a
     DOUBLE bond to an unbranched all-carbon chain; net charge 0; nitro

@@ -1,10 +1,10 @@
 """DT3 step C: a kept re-run name keeps the PIN label only when evidence decides every part of it.
 
 ``assembly.pin_rerun.rerun_name_certified`` certifies a re-run name that ``Orthonym._name_with_pin_promotion`` keeps:
-no class of ``rerun_class_guard`` "INTRODUCTION", the Blue Book: "Preferred IUPAC names (PINs) are not
+no class of ``rerun_class_guard`` ("INTRODUCTION", the Blue Book: "Preferred IUPAC names (PINs) are not
 identified for the compounds in this Chapter"), no spelling check that fails or abstains, and a reader that models every
 parent-bearing unit of the name. The guard reads two more fundamental parents here: 'prostane (fundamental parent
-structure)' (:51473) and the carotenes, 'β,β-carotene (fundamental parent structure)' (:51459).
+structure)' and the carotenes, 'β,β-carotene (fundamental parent structure)'.
 """
 import pytest
 from rdkit import Chem
@@ -84,7 +84,7 @@ def test_no_structure_or_no_name_is_never_certified():
 
 def test_an_ylidene_prefix_with_its_own_ez_is_never_certified():
     """The blind panel of step C: '2-[(1Z,2R,3S,4S)-...cyclohexylidene]propanal' cites the E/Z descriptor of the
-    exocyclic double bond inside the prefix; (the Blue Book-48281) puts it at the front with the
+    exocyclic double bond inside the prefix; (the Blue Book) puts it at the front with the
     parent locant, '(2Z)-2-[...cyclohexylidene]propanal'. The class of that row is not certified."""
     smiles = ("C[C@H]1CCC(=C)[C@H](C1(C)C)/C=C/C(=C/CC[C@]2([C@@H](/C(=C(/C)\\C=O)/CC[C@]2(C)O)CCCO)C)/C")
     name = ("2-[(1Z,2R,3S,4S)-4-hydroxy-2-(3-hydroxypropyl)-3,4-dimethyl-3-{(3E,5E)-4-methyl-6-[(1R,3S)-2,2,3-"
@@ -110,7 +110,7 @@ def test_a_name_with_an_abstaining_check_is_never_certified():
 
 def test_a_fully_decided_name_is_certified():
     """The SNAC thioester: no guarded class, no failing or abstaining check, full coverage (a blind Blue Book reading
-    judged it the PIN,, the Blue Book)."""
+    judged it the PIN, the Blue Book)."""
     smiles = "CC(=O)NCCSC(=O)/C=C/CCC[C@H](O)/C=C/CC(C)O"
     name = "S-(2-acetamidoethyl) (2E,7S,8E)-7,11-dihydroxydodeca-2,8-dienethioate"
     assert rerun_name_certified(_mol(smiles), name) is True

@@ -41,10 +41,10 @@ def name_isothiocyanate(
         _name_isothiocyanate,
     )
 
-    # 'ISOCYANATES' (the Blue Book),:26001: "Preferred IUPAC names
+    # 'ISOCYANATES' (the Blue Book),: "Preferred IUPAC names
     # are generated substitutively using the prefix 'isocyanato' attached
     # directly to a parent hydride." The chalcogen analogue follows it:
-    # 'isothiocyanatobenzene (PIN) phenyl isothiocyanate' (:26009). Functional-
+    # 'isothiocyanatobenzene (PIN) phenyl isothiocyanate'. Functional-
     # class 'R isothiocyanate' is general nomenclature only, so this handler
     # declines under PIN style for EVERY attachment (aromatic included; see
     # isocyanate.name_isocyanate) and the form stays available under --trivial.

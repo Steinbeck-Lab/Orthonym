@@ -3,7 +3,7 @@
 Functional-class 'dimethyl sulfoxide' style names are general nomenclature
 only; the PIN is substitutive with sulfinyl/sulfonyl prefixes built on the
 ACID STEM ('methanesulfinyl', from methanesulfinic acid), the senior R as
-parent, and the multiplicative form for symmetric diaryls (BB:
+parent, and the multiplicative form for symmetric diaryls (BB
 '(methanesulfinyl)methane' 46154, '1-(ethanesulfinyl)butane' 28094,
 "(ethanesulfonyl)ethane" + "1,1'-sulfinyldibenzene" 28110-28115;
 'Multiplication of acyclic hydrocarbons is not permitted').
@@ -28,10 +28,10 @@ from orthonym import name_compound
 @pytest.mark.unit
 class TestSubstitutivePins:
     @pytest.mark.parametrize("smiles,expected", [
-        ("CS(=O)C", "(methanesulfinyl)methane"),          # BB 46154 verbatim
+        ("CS(=O)C", "(methanesulfinyl)methane"),          # the Blue Book verbatim
         ("CS(=O)(=O)C", "(methanesulfonyl)methane"),
-        ("CCS(=O)CCCC", "1-(ethanesulfinyl)butane"),      # BB 28094 verbatim
-        ("CCS(=O)(=O)CC", "(ethanesulfonyl)ethane"),      # BB 28115 verbatim
+        ("CCS(=O)CCCC", "1-(ethanesulfinyl)butane"),      # the Blue Book verbatim
+        ("CCS(=O)(=O)CC", "(ethanesulfonyl)ethane"),      # the Blue Book verbatim
         ("CS(=O)c1ccccc1", "(methanesulfinyl)benzene"),
         ("CS(=O)C1CCCCC1", "(methanesulfinyl)cyclohexane"),
     ])
@@ -39,7 +39,7 @@ class TestSubstitutivePins:
         assert name_compound(smiles) == expected
 
     @pytest.mark.parametrize("smiles,expected", [
-        ("O=S(c1ccccc1)c1ccccc1", "1,1'-sulfinyldibenzene"),    # BB 28110
+        ("O=S(c1ccccc1)c1ccccc1", "1,1'-sulfinyldibenzene"),    # the Blue Book
         ("O=S(=O)(c1ccccc1)c1ccccc1", "1,1'-sulfonyldibenzene"),
     ])
     def test_symmetric_diaryl_multiplicative(self, smiles, expected):
@@ -49,7 +49,7 @@ class TestSubstitutivePins:
 @pytest.mark.unit
 class TestPolyfunctionalAcidStemPrefix:
     """Non-principal sulfoxide/sulfone: acid-stem prefix with enclosing
-    marks (BB 28150 verbatim analog '2-(methanesulfonyl)ethan-1-ol')."""
+    marks (the Blue Book verbatim analog '2-(methanesulfonyl)ethan-1-ol')."""
 
     @pytest.mark.parametrize("smiles,expected", [
         ("CS(=O)CCO", "2-(methanesulfinyl)ethan-1-ol"),
@@ -60,12 +60,12 @@ class TestPolyfunctionalAcidStemPrefix:
         # ethanol here: it is a RETAINED name that keeps its retained form
         # under substitution AND drops the locant.
         # the Blue Book `CH3-COOH acetic acid (PIN) ethanoic acid`
-        # -- `ethanoic acid` is the non-PIN alternative.
+        #            -- `ethanoic acid` is the non-PIN alternative.
         # the Blue Book `difluoroacetic acid (PIN) (not 2,2-difluoroacetic acid)`
-        # -- the substituted form keeps `acetic acid` and the
-        # locant is explicitly marked "not".
+        #            -- the substituted form keeps `acetic acid` and the
+        #            locant is explicitly marked "not".
         # the Blue Book `sulfanylacetic acid (PIN)` -- a SULFUR substituent on
-        # acetic acid, the direct analogue of this row.
+        #            acetic acid, the direct analogue of this row.
         # the Blue Book `(1H-indol-1-yl)acetic acid (PIN)`,.
         # The old value was thus non-PIN on both counts. Both spellings parse
         # to the same molecule under OPSIN, so this is a spelling correction,
@@ -86,12 +86,12 @@ class TestConservation:
         for this, silently losing the `-S-CH3` — a DIFFERENT molecule. made
         it fail closed (`unknown organic compound`) and this test asserted that
         abstention, recording the real PIN as a deferral in its own comment:
-        "the PIN 1-(methanesulfinyl)-2-(methylsulfanyl)ethane (BB 18284) needs
+        "the PIN 1-(methanesulfinyl)-2-(methylsulfanyl)ethane (the Blue Book) needs
         the thioether principal-group demotion — documented deferral".
 
         CORRECTED 2026-08-02: that deferral has since closed and the producer
         now emits exactly the PIN the comment named. Verified verbatim at
-        ``the Blue Book``::
+        the Blue Book::
 
             CH3-S-CH2-CH2-SO-CH3
             1-(methanesulfinyl)-2-(methylsulfanyl)ethane (PIN)
@@ -177,7 +177,7 @@ class TestConservation:
 
 @pytest.mark.unit
 class TestCarbonPathMultipliedAcidGuard:
-    """F6 : the carbon-path sulfone/sulfoxide PREFIX builder must NOT emit a
+    """F6: the carbon-path sulfone/sulfoxide PREFIX builder must NOT emit a
     corrupted 'multiplied acid' stem when the R' arm itself carries a SECOND
     S-oxo-acid group. For CS(=O)(=O)CCS(O)(=O)=O (CH3-SO2-CH2CH2-SO3H), capping
     the sulfone S with -OH forms 'ethane-1,2-disulfonic acid'; stripping the
@@ -227,7 +227,7 @@ class TestTrivialAndControls:
 @pytest.mark.unit
 class TestSeleniumTelluriumOxide:
     """-6I — Se/Te oxide analogues (the Blue Book "selenium and
-    tellurium... named in the same way"; class names selenoxide/selenone,
+    tellurium ... named in the same way"; class names selenoxide/selenone,
     telluroxide/tellurone). The chemical-logic body is the SHARED, element-
     generic name_chalcogen_oxide_substitutive; only the prefix stem differs
     (seleninyl/selenonyl, tellurinyl/telluronyl)."""

@@ -1,13 +1,13 @@
-""": carboxy groups labelled in different ways, one suffix and the others prefixes.
+"""carboxy groups labelled in different ways, one suffix and the others prefixes.
 
 Cited rules (the Blue Book, with their section headings):
 
-* (heading 'Isotopically modified compounds',:43770): "the isotopically modified
+* (heading 'Isotopically modified compounds'): "the isotopically modified
   characteristic group with the greater number of modifications is chosen as the principal characteristic
   group to be cited as a suffix; the other characteristic is then cited as a prefix"
-  ('1-(13C)carboxycyclohexane-1-(14C)carboxylic acid (PIN)',:43778).
-* (heading 'Location of nuclides on positions not normally denoted by locants',:44251):
-  'benzene(13C)carboxylic acid (PIN)' (:44255), not the retained 'benzoic acid'.
+  ('1-(13C)carboxycyclohexane-1-(14C)carboxylic acid (PIN)').
+* (heading 'Location of nuclides on positions not normally denoted by locants'):
+  'benzene(13C)carboxylic acid (PIN)', not the retained 'benzoic acid'.
 * numbering: with one suffix the parent is numbered again; the engine numbers the carboxamide
   surrogate (``rules.isotope_suffix_split``), so the label on the other group moves the methyl from 4 to 5.
 """
@@ -30,7 +30,7 @@ _PIN_TIERS = ("pin_verified", "pin_unverified")
     ("OC(=O)C1CCC(CC1)[13C](=O)O", "4-carboxycyclohexane-1-(13C)carboxylic acid"),
     ("OC(=O)c1c(C(=O)O)c(C(=O)O)c(C(=O)O)c(C(=O)O)c1[13C](=O)O",
      "2,3,4,5,6-pentacarboxybenzene-1-(13C)carboxylic acid"),
-    #: the locant set ties, the first prefix in alphanumerical order takes the lower locant
+    # the locant set ties, the first prefix in alphanumerical order takes the lower locant
     ("OC(=O)c1cccc(Br)c1[13C](=O)O", "2-bromo-6-carboxybenzene-1-(13C)carboxylic acid"),
 ])
 def test_one_suffix_named_below_the_pin_and_read_back(smiles, name):

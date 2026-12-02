@@ -1,8 +1,8 @@
 """The ester of a hydrazinecarboxylic acid whose second nitrogen is a hydrazone carbon (program 14 lead, 2026-11-09).
 
- class 9 "Esters" (the Blue Book) outranks the hydrazine derivatives, so R-O-CO-NH-N=CR2 is the
-ester of '2-(ylidene)hydrazine-1-carboxylic acid', numbered 1 and 2 from the carbonyl:38507), as the
-amide of the same acid is '2-(propan-2-ylidene)hydrazine-1-carboxamide (PIN)' (:5096). The hydrazone handler took the
+class 9 "Esters" (the Blue Book) outranks the hydrazine derivatives, so R-O-CO-NH-N=CR2 is the
+ester of '2-(ylidene)hydrazine-1-carboxylic acid', numbered 1 and 2 from the carbonyl, as the
+amide of the same acid is '2-(propan-2-ylidene)hydrazine-1-carboxamide (PIN)'. The hydrazone handler took the
 molecule first and its name failed later, so the PIN tier declined.
 """
 import pytest

@@ -1,14 +1,14 @@
-"""The multiplier of an ion word that only carries locants or stereodescriptors,.
+"""The multiplier of an ion word that only carries locants or stereodescriptors.
 
- General methodology (the Blue Book): the "simple components" ("unsubstituted parent hydrides...;
+General methodology (the Blue Book): the "simple components" ("unsubstituted parent hydrides ...;
 functionalized parent hydrides, such as benzenesulfonic acid; or retained names, such as acetic acid") "are multiplied by
-the multiplicative prefixes 'di', 'tri', etc." (:7033), and "(c) any component which is substituted automatically requires
-use of the multiplicative forms 'bis', 'tris', etc." (:7035). (:7085) puts "(e) functionalized parent hydrides
-with locants" in parentheses, 'di(benzene-1-sulfonic acid)' (:7104), and the Blue Book prints a multiplied anion of that
-kind as '(2R)-3-hydroxypropane-1,2-diyl di[(3E,5E)-hepta-3,5-dienoate] (PIN)' (:47993). So the anion of an unsubstituted
+the multiplicative prefixes 'di', 'tri', etc.", and "(c) any component which is substituted automatically requires
+use of the multiplicative forms 'bis', 'tris', etc.". puts "(e) functionalized parent hydrides
+with locants" in parentheses, 'di(benzene-1-sulfonic acid)', and the Blue Book prints a multiplied anion of that
+kind as '(2R)-3-hydroxypropane-1,2-diyl di[(3E,5E)-hepta-3,5-dienoate] (PIN)'. So the anion of an unsubstituted
 chain or ring with locants and stereodescriptors, 'octadec-9-enoate', 'hexa-2,4-dienoate', is multiplied by 'di',
 'tri' and enclosed, 'zinc di[(9Z)-octadec-9-enoate]'; an anion with a substituent prefix, '2-ethylhexanoate',
-takes 'bis' (c); 'propane-1,3-diyl bis(chloroacetate) (PIN)',:31825).
+takes 'bis' ('propane-1,3-diyl bis(chloroacetate) (PIN)').
 """
 from __future__ import annotations
 

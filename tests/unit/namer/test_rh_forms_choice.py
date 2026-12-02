@@ -7,14 +7,14 @@ their locant digits: 41 names changed against main, 12 of them for the worse (au
 now ranks the names (``tests/unit/assembly/test_form_choice.py`` pins the rules on strings):
 
 * CHOICE OF A PARENT STRUCTURE (the Blue Book), "(a) parent with the maximum number of cationic,
-  including cationic suffixes" (:42334): rows 4, 17, 21.
-* NUMBERING (:3219) (c) "principal characteristic groups and free valences (suffixes)": rows 2, 29;
-   (:16633) "(1) a minimum number of compound locants" (:16635), "(2) when comparing double bond
-  locants that also include compound locants, any number in parentheses is ignored" (:16655): rows 1, 12, 26.
-* the names whose skeletons differ, by the fewer constructs the engine records as not PIN
-  "Five-membered ring requirement" (:23708), "When fusion names are not allowed, unsaturated von Baeyer ring
-  system names are preferred IUPAC names" (:23710);,:23682; "General rule for
-  systematically naming cationic centers in parent hydrides",:41366): rows 3, 33, 34, 35.
+  including cationic suffixes": rows 4, 17, 21.
+* NUMBERING (c) "principal characteristic groups and free valences (suffixes)": rows 2, 29;
+  "(1) a minimum number of compound locants", "(2) when comparing double bond
+  locants that also include compound locants, any number in parentheses is ignored": rows 1, 12, 26.
+* the names whose skeletons differ, by the fewer constructs the engine records as not PIN (
+  "Five-membered ring requirement", "When fusion names are not allowed, unsaturated von Baeyer ring
+  system names are preferred IUPAC names";; "General rule for
+  systematically naming cationic centers in parent hydrides"): rows 3, 33, 34, 35.
 * ``_FORMS_MAX_WORK`` counts the places of the +1, not the forms (the Kekule structures of one placement, which
   RDKit's enumeration did not give, count once): rows 13, 12, 22.
 
@@ -66,9 +66,9 @@ WORSE = [
      "P-31.1.4.2 (1): 2 compound locants in the ene list of the 20-ium macrocycle against 3"),
     # row 33 moved here from KEPT (lane/l17 fix a performance pass), change-asserted-value: the name was
     # '12-(1-methyl-1,4-dihydropyridin-4-ylidene)-7-(1-methylpyridin-1-ium-4-yl)-...-undecaen-23-ium' (the parent holds the
-    # cation, (a)) and is now main's name, the drawing's own. Quote: (the Blue Book) "When no
+    # cation) and is now main's name, the drawing's own. Quote: (the Blue Book) "When no
     # hydrogen atoms are present or when an 'ylidene' type substituent group is needed, it is necessary to use 'added
-    # [indicated] hydrogen'", 'pyridin-1(4H)-yl (preferred prefix)' (:16079): the spelling '1-methyl-1,4-dihydropyridin-4-ylidene'
+    # [indicated] hydrogen'", 'pyridin-1(4H)-yl (preferred prefix)': the spelling '1-methyl-1,4-dihydropyridin-4-ylidene'
     # (hydro prefixes where added hydrogen is required) is no PIN spelling, a construction of the kind criterion 1 ranks
     # first ("a name that is built from a construction of that kind is no candidate for the preferred name, whatever its
     # parent", ``assembly.form_choice``); the name of the drawing has none. The engine recorded that spelling as a label
@@ -86,8 +86,8 @@ WORSE = [
      # 'amino(oxo)methyl' of the drawing, so the drawing's name stands (lane/l17 fix a performance pass)
      "fewer non-PIN parts: 1-methylpyridin-1-ium-4-yl, not 1-azamethan-1-ium-1-yl and 1,4-dihydropyridin-4-ylidene (P-73.1.1.2)"),
     ("35", "C[N+]1=CC=C(C=C1)C=CC2=CC=C(C=C2)NC3=NC(=NC(=N3)N(CCO)CCO)NC4=CC=C(C=C4)C=CC5=CC=[N+](C=C5)C.[Cl-].[Cl-]",
-     # (g) (the Blue Book, section " NUMBERING":3219): "lowest locants for the substituent cited first as
-     # a prefix in the name"; (:3477): a compound prefix "is considered to begin with the first letter of its
+     # (the Blue Book, section "NUMBERING"): "lowest locants for the substituent cited first as
+     # a prefix in the name";: a compound prefix "is considered to begin with the first letter of its
      # complete name", so '{[4-[bis(2-hydroxyethyl)amino]...' is cited at 'b', before '[2-(1-methylpyridin-1-ium...' at
      # 'm', and takes locant 1 (it was 4); read back by ``opsin_key(name) == rdkit_key(smiles)`` below
      "1-{[4-[bis(2-hydroxyethyl)amino]-6-({4-[2-(1-methylpyridin-1-ium-4-yl)ethen-1-yl]phenyl}amino)-1,3,5-triazin-2-yl]amino}-4-[2-(1-methylpyridin-1-ium-4-yl)ethen-1-yl]benzene dichloride",
@@ -98,8 +98,8 @@ WORSE = [
 #: drawings of a polymethine cation, one that keeps the E/Z of the input's double bonds and one whose Kekule
 #: structure has moved them. STERODESCRIPTORS (the Blue Book), "The configuration of an organic compound
 #: is systematically indicated by one or more affixes added to a name that does not itself prescribe configuration"
-#: (:44570); (:44635), "From nine-membered rings onwards, stereodescriptors are required" (:44637). The
-#: moved form has the parent that holds the cation (a),:42334) and names no E/Z at all, and the standard
+#:;, "From nine-membered rings onwards, stereodescriptors are required". The
+#: moved form has the parent that holds the cation and names no E/Z at all, and the standard
 #: InChIKey does not see these bonds (a polymethine has no /b layer), so only the count of the stereo elements a
 #: form keeps (``charge_shift.kept_stereo``, ranked first by ``form_choice.beats``) separates the two names.
 STEREO = [
@@ -108,7 +108,7 @@ STEREO = [
      "4 E/Z bonds of the heptatriene bridge between two indolenine-type ends"),
     ("r2090", "CC1(C2=C(N=C1/C=C/C=C/C=C/3\\C(C4=C(N3CCCS(=O)(=O)O)C=CC(=C4)S(=O)(=O)O)(C)C)[N+](=CC(=C2)C(=O)NOCCCCCC(=O)ON5C(=O)CCC5=O)CCCS(=O)(=O)C)C",
      # the cation's fused ring is named now ('3H-pyrrolo[2,3-b]pyridin-7-ium', was the von Baeyer
-     # '2,9-diazabicyclo[4.3.0]nona...-2-ium-8-yl' prefix on an indole), and it is the parent (a))
+     # '2,9-diazabicyclo[4.3.0]nona...-2-ium-8-yl' prefix on an indole), and it is the parent
      "2-{(1E,3E,5E)-5-[3,3-dimethyl-5-sulfo-1-(3-sulfopropyl)-2,3-dihydro-1H-indol-2-ylidene]penta-1,3-dien-1-yl}-5-[({6-[(2,5-dioxopyrrolidin-1-yl)oxy]-6-oxohexyl}oxy)carbamoyl]-7-[3-(methanesulfonyl)propyl]-3,3-dimethyl-3H-pyrrolo[2,3-b]pyridin-7-ium",
      "3 E/Z bonds of the pentadiene bridge"),
 ]
@@ -142,7 +142,7 @@ KEPT = [
      "systematic_verified"),
     # row 30: the hydrazinyl unit holds one ylidene, which can stand on the far nitrogen only, so the
     # prefix cites no locant: "Omission of locants" (the Blue Book)
-    # 'ethylidenehydrazinyl (preferred prefix) (not 2-ethylidenehydrazin-1-yl)' (:2959); the name read
+    # 'ethylidenehydrazinyl (preferred prefix) (not 2-ethylidenehydrazin-1-yl)'; the name read
     # '(2-{...}hydrazinyl)' before, a locant of the unit without the free valence's
     ("30", "C[N+]1=C2C=CC=CN2C=C1C3=CC=C(C=C3)/C=N/NC(=O)N/N=C\\C4=CC=C(C=C4)C5=CN6C=CC=CC6=[N+]5C",
      "7-methyl-8-{4-[(1Z)-{[({(1E)-[4-(7-methyl-1,7-diazabicyclo[4.3.0]nona-1,3,5,8-tetraen-1-ium-8-yl)phenyl]methylidene}hydrazinyl)(oxo)methyl]hydrazinylidene}methyl]phenyl}-1,7-diazabicyclo[4.3.0]nona-1,3,5,8-tetraen-1-ium",
@@ -152,7 +152,7 @@ KEPT = [
      "pin_unverified"),
     ("t1", "C[n+]1c(-c4ccc(cc4)-c4ccc(cc4)-c3c(N=[N+]=[N-])c(N=[N+]=[N-])c(N=[N+]=[N-])c(N=[N+]=[N-])c3)[nH]c2ccccc21",
      "1-methyl-2-[4-(2',3',4',5'-tetraazido[1,1'-biphenyl]-4-yl)phenyl]-1H-1,3-benzimidazol-3-ium",
-     # three identical rings in a chain are one ring assembly "DEFINITIONS", the Blue Book: 'bi', 'ter',
+     # three identical rings in a chain are one ring assembly ("DEFINITIONS", the Blue Book: 'bi', 'ter',
      # 'quater' count the rings of the assembly): the name by the nested biphenyl is valid, the PIN is the terphenyl
      # form, so the label is below the PIN (the name is the one the choice ranks first, the label is not its subject)
      "systematic_verified"),
@@ -217,7 +217,7 @@ def test_the_renames_that_were_better_stay(row, smiles, name, tier):
 
 @pytest.mark.slow
 def test_a_macrocycle_with_the_ium_at_15_keeps_it_there():
-    # row 29, 25 s: (c), 'ium' at 15 against 16
+    # row 29, 25 s: 'ium' at 15 against 16
     smiles, name = SLOW_ROW_29
     result = _engine().name_tiered(smiles)
     assert (result["name"], result["tier"]) == (name, "systematic_verified")

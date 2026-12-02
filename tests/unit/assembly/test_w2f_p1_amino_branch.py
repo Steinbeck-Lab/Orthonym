@@ -100,7 +100,7 @@ class TestHelperContracts:
             "[(chloromethyl)amino]"
 
     def test_assembly_bis_identical_decorated(self):
-        # BB 40703 precedent: 'bis(chloromethyl)aminoxyl (PIN)'
+        # the Blue Book precedent: 'bis(chloromethyl)aminoxyl (PIN)'
         from orthonym.assembly.composer import _assemble_decorated_amino_prefix
         assert _assemble_decorated_amino_prefix(
             [("chloromethyl", True), ("chloromethyl", True)]
@@ -108,7 +108,7 @@ class TestHelperContracts:
 
     def test_assembly_mixed_alphanumerical_not_ascii(self):
         # '2-hydroxyethyl' sorts at 'h' (letters-only key), AFTER
-        # 'chloromethyl' — raw sorted would put '2-...' first (WRONG).
+        # 'chloromethyl' — raw sorted() would put '2-...' first (WRONG).
         from orthonym.assembly.composer import _assemble_decorated_amino_prefix
         assert _assemble_decorated_amino_prefix(
             [("2-hydroxyethyl", True), ("chloromethyl", True)]
@@ -211,7 +211,7 @@ class TestFailClosedBoundary:
 
 @pytest.mark.unit
 class TestRegressionGuards:
-    """Task 3: research §1.F gold-exposure rows — all HEAD-OK, must stay."""
+    """Task 3: research F gold-exposure rows — all HEAD-OK, must stay."""
 
     def test_ring_path_gold_w2e_p1fc_10(self):
         # rules/benzene.py path — file untouched by this plan
@@ -254,7 +254,7 @@ class TestMixedSimpleDecorated:
     """Task 3 decision rule (FIRST arm): the mixed simple+decorated surface
     is OPSIN-RT-verified at implementation time, so the grammar-derived name
     is kept (decorated always parenthesized; second-cited simple parenthesized
-    per. Not added to golds (not in the research's table)."""
+    per). Not added to golds (not in the research's table)."""
 
     def test_mixed_simple_decorated_verified(self):
         # OPSIN-RT re-verified at implementation time (diagnose OK)

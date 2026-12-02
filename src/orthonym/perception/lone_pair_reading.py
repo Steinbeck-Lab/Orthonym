@@ -25,7 +25,7 @@ What it holds, and what it does not:
   read the stand-in, and the flip they decide is applied to the atom of the element. The labels of a
   stand-in are labels of the stand-in, to be compared with one another and with nothing else.
 * RDKit drops the chirality of some lone-pair centres at parsing (N of an N-aryl aziridine, Sb, Bi, Te,
-  Po) that ``centres`` and the standard InChI keep.:func:`raw_reading` is the reading that keeps them,
+  Po) that ``centres`` and the standard InChI keep. :func:`raw_reading` is the reading that keeps them,
   for the checks that must see everything the string defines.
 * A pseudoasymmetric (r/s) label is never flipped on, a label ``centres`` or ``rdCIPLabeler`` does not
   give leaves RDKit's own tag, and so does ``rdCIPLabeler`` past its bound: nothing is then shown, and
@@ -58,7 +58,7 @@ _STAND_IN_RE = re.compile(r'(\[\d*)(' + '|'.join(STAND_IN) + r')(?![a-z])')
 
 class _NoStandardReading(Exception):
     """``centres`` gave no labels for the string (no jar or no JVM): nothing to compare. Raised, not
-    returned, so that:func:`_flips` does not remember the absence."""
+    returned, so that :func:`_flips` does not remember the absence."""
 
 
 def lone_pair_centres(mol) -> List[int]:
@@ -283,7 +283,7 @@ def hydrogen_molecules_as_atoms(mol):
 
 
 def standard_reading_inchikey(smiles: Optional[str]) -> Optional[str]:
-    """The full standard InChIKey of:func:`standard_reading_mol`, or None when ``smiles`` has none."""
+    """The full standard InChIKey of :func:`standard_reading_mol`, or None when ``smiles`` has none."""
     from .molcache import inchikey_of
     mol = standard_reading_mol(smiles)
     return (inchikey_of(mol) or None) if mol is not None else None

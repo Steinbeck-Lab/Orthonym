@@ -12,9 +12,9 @@ def _acyl_chain_of_carboxamide(features, chain, ring_atoms):
     """The chain that bears a carboxamide principal group, when ``chain`` (the principal chain by the whole match of the
     group) is one that does not.
 
-     "N-Substitution", (the Blue Book): R-CO-NHR' is named "by citing the substituents R'
+    "N-Substitution", (the Blue Book): R-CO-NHR' is named "by citing the substituents R'
     and R'' as prefixes preceded by the locant N" ('N-(propan-2-yl)acetamide (PIN)'), so the parent chain of the amide is
-    the acyl chain; "SENIORITY ORDER FOR PARENT STRUCTURES" (:18875): "The senior parent structure has the
+    the acyl chain; "SENIORITY ORDER FOR PARENT STRUCTURES": "The senior parent structure has the
     maximum number of substituents corresponding to the principal characteristic group (suffix)", and the carbonyl
     carbon is the one atom of the amide that a chain must hold to bear it (``parent_selection._count_pg_on_chain``). The
     chain finder takes the N-substituent carbon of the match as a host as well, so an N-alkyl of three carbons beat the
@@ -44,7 +44,7 @@ def ring_parent_choice(self, features):
             all_ring_atoms.update(ring)
 
         # Find potential principal chain (excluding ring atoms)
-        # IMPORTANT: namer.py does the chain finding, then passes result to select_parent
+        # IMPORTANT: namer.py does the chain finding, then passes result to select_parent()
         potential_chain = find_principal_chain(
             features.mol,
             features.functional_groups,
@@ -55,7 +55,7 @@ def ring_parent_choice(self, features):
         # 'Maximum number of substituents cited as prefixes' (the Blue Book:
         # 21604): "The preferred IUPAC name is based on the senior parent structure
         # that has the maximum number of substituents cited as prefixes" (the hydro
-        # prefixes excepted, as the rule says); example (4),:21624, counts the
+        # prefixes excepted, as the rule says); example (4), counts the
         # ring substituent of the parent chain. The call above leaves a ring bonded
         # to the chain out of that count, so two chains of one length bearing one
         # prefix each tie and the input's atom order decided ('methyl 2-benzyl
@@ -71,7 +71,7 @@ def ring_parent_choice(self, features):
         # before it. It only ever swaps in a chain of the same length that holds the same
         # principal group (an amine's nitrogen holds every chain it bonds to), and the scorer ranks a chain
         # against a ring on the count of principal groups it holds, its atom class and
-        # then 'ring senior to chain',,, none of which tells
+        # then 'ring senior to chain', none of which tells
         # two such chains apart. So the choice between ring and chain does not depend on
         # which of the two is passed, and a ring parent never reads the chain. Counting the
         # ring branches of a large ring system names whole macrocyclic branches (about 2 s
@@ -82,12 +82,12 @@ def ring_parent_choice(self, features):
         _p45_pending = p45_pending(features, potential_chain)
 
         # Only do parent selection if we found a meaningful chain (>= 2
-        # carbons) OR (C- / V-4, a 1-carbon chain whose
+        # carbons) OR (C- / V-4) a 1-carbon chain whose
         # principal-characteristic-group carbon is NOT ring-attached: the
         # ring then cannot express the PCG as a ring suffix, so the 1-carbon
         # parent (formamide / formic acid / methanal) must be parent-eligible
         # (else an N-aryl formamide falls to the ring -> 'carbamoylbenzene').
-        # select_parent applies the same ring-neighbour test, so a
+        # select_parent() applies the same ring-neighbour test, so a
         # ring-attached single PCG carbon (benzaldehyde/benzamide) is
         # unaffected.
         _run_parent_selection = bool(potential_chain) and len(potential_chain) >= 2
@@ -100,7 +100,7 @@ def ring_parent_choice(self, features):
             ):
                 _run_parent_selection = True
             else:
-                # Wave2 T3a: skeletal suffixes (-ol/-amine/-thiol/-imine,...)
+                # Wave2 T3a: skeletal suffixes (-ol/-amine/-thiol/-imine, ...)
                 # have no exocyclic-carbon form, so a ring-attached single
                 # PCG carbon still cannot put the suffix on the ring; nor can
                 # the sulfonic/sulfinic acid and amide suffixes.
@@ -116,8 +116,8 @@ def ring_parent_choice(self, features):
             # helper covers fused-hetero / PAH / benzene / simple-
             # hetero / spiro-stub / VB-stub / else->None per.
             _ring_info = _build_ring_info_for_parent_selection(features)
-            # a phase: stash on features so downstream pool.add call sites read it without a
-            # signature change (transient, not a MolecularFeatures field,; not frozen).
+            # a phase: stash on features so downstream pool.add() call sites read it without a
+            # signature change (transient, not a MolecularFeatures field; not frozen).
             features._ring_info = _ring_info
 
             # Pass pre-computed chain to select_parent
@@ -179,7 +179,7 @@ def cyclic_ring(self, features):
     ring_info = get_ring_info(features.mol)
     atom_rings = ring_info['atom_rings']
 
-    # Wave2 determinism): among monocyclic candidate rings,
+    # Wave2 (determinism): among monocyclic candidate rings,
     # atom_rings[0] (first SSSR ring) is SMILES-order-dependent. When the
     # principal characteristic group sits on EXACTLY ONE ring, makes
     # that ring senior (it precedes the seniority tiebreak) — so move
@@ -212,7 +212,7 @@ def cyclic_ring(self, features):
         # path below uses atom_rings[0] which preserves SSSR
         # cyclic traversal order needed by orientation functions.
         # Complex multi-ring (fused/bridged) systems are handled
-        # by _classify_complex_ring in the composer.
+        # by _classify_complex_ring() in the composer.
         #: reuse the one authoritative computation (see top of block)
         senior_ring_and_type(self, features, _principal_ring_system, atom_rings)
 
@@ -268,7 +268,7 @@ def ring_systems_and_pah(self, features):
         from .rules.branched_assembly import detect_assembly_or_branched
         assembly_info = detect_assembly_or_branched(features.mol, features.ring_systems, features)
         if not assembly_info and not features.chain_is_parent:
-            # / (the Blue Book,:24153): two ring systems of
+            # / (the Blue Book): two ring systems of
             # one skeleton that differ in hydrogenation are a ring assembly named with
             # 'hydro' prefixes ('2,3-dihydro-1,1'-biphenyl'). The detector offers a name
             # only when it is built and OPSIN reads it back to this structure, so a
@@ -283,7 +283,7 @@ def ring_systems_and_pah(self, features):
                 return True, None  # Skip other ring classification for assemblies
 
     # (a phase) chokepoint consolidation: compute the senior ring
-    # system ONCE via select_principal_ring_system) and carry it
+    # system ONCE (via select_principal_ring_system) and carry it
     # on the ParentSelectionResult, so the PAH guard, the among-rings
     # selector, and the derived senior_ring_system / principal_ring all
     # read ONE authoritative value instead of recomputing the identical
@@ -310,17 +310,17 @@ def ring_systems_and_pah(self, features):
         # parent decision. With >=2 ring systems, take the PAH
         # route ONLY when the PAH system survives:
         # (a) — a principal characteristic group on a
-        # DIFFERENT ring system makes that system the parent
-        # (2-(naphthalen-2-yl)cyclohexan-1-ol, not naphthalene);
+        #       DIFFERENT ring system makes that system the parent
+        #       (2-(naphthalen-2-yl)cyclohexan-1-ol, not naphthalene);
         # (b) — the among-rings winner must BE the PAH
-        # system (2-(naphthalen-2-yl)furan: furan is senior).
+        #       system (2-(naphthalen-2-yl)furan: furan is senior).
         from .rules.polycyclics import get_polycyclic_core_atoms
         _core = get_polycyclic_core_atoms(features.mol, pah_name)
         _core_set = set(_core) if _core else set()
         if _core_set:
             # counts the principal groups on each ring system: one with MORE than the PAH is the
             # parent ('4-[2-(1-hydroxynaphthalen-2-yl)ethyl]benzene-1,2-diol'). Only a PAH with strictly more
-            # skips the veto below;:19422 "the same number of a characteristic group must be
+            # skips the veto below; "the same number of a characteristic group must be
             # present in all cyclic structures to be compared", so a tie (none on either included) runs it.
             _pah_more = False
             if features.principal_group_atoms:
@@ -340,7 +340,7 @@ def ring_systems_and_pah(self, features):
                 _senior = _sel(features.mol, [rs for rs in features.ring_systems if set(rs) & _core_set
                                               or _n_pg(features.mol, set(rs), *_pg_args) == _n_pah])
             if pah_name:
-                # / build precedes: when the PAH has more principal groups, a
+                # / build (precedes): when the PAH has more principal groups, a
                 # senior heterocyclic SUBSTITUENT ring must not steal the parent (5-(1,3-dioxo-...-isoindol-2-yl)-
                 # naphthalene-1-carboxylic acid). Only the among-rings tie-break is skipped.
                 if (_senior and not (set(_senior) & _core_set)
@@ -371,7 +371,7 @@ def senior_ring_and_type(self, features, _principal_ring_system, atom_rings):
     # xanthene) take precedence over small monocyclic rings
     # (benzene) per IUPAC.
     #
-    #.1 S2: select_principal_ring_system, with the S1
+    #.1 S2: select_principal_ring_system (with the S1
     # unsaturation tiebreak) is now AUTHORITATIVE among ring
     # systems. The legacy ``size_diff >= 3`` heuristic that DISCARDED
     # the winner for equal/near-equal senior systems is deleted
@@ -388,7 +388,7 @@ def senior_ring_and_type(self, features, _principal_ring_system, atom_rings):
                 default_system = rs
                 break
 
-        # Guard (a): the principal characteristic group must be
+        # Guard (a) the principal characteristic group must be
         # IN the parent. If the PG sits on the default ring system,
         # that ring stays parent regardless of ring seniority.
         from .rules.parent_selection import is_principal_group_on_ring
@@ -400,7 +400,7 @@ def senior_ring_and_type(self, features, _principal_ring_system, atom_rings):
                 features.principal_group_atoms,
                 features.principal_group,
             )
-            # C4 +: a BRIDGING characteristic group
+            # C4 (+): a BRIDGING characteristic group
             # (e.g. a secondary amine N bonded to a carbon of EACH
             # ring — diaryl/aryl-heteroaryl amines) satisfies
             # for BOTH ring systems. When it also sits on the SENIOR
@@ -457,7 +457,7 @@ def senior_ring_and_type(self, features, _principal_ring_system, atom_rings):
                     is_benzene_ring as _ibr,
                 )
                 if all(_ibr(features.mol, r) for r in atom_rings):
-                    #: the ring with more principal-group
+                    # the ring with more principal-group
                     # instances wins before any substituent count.
                     _det_ring = _sbpr(features.mol,
                                       features.principal_group_atoms,
@@ -470,7 +470,7 @@ def senior_ring_and_type(self, features, _principal_ring_system, atom_rings):
         features.principal_ring = atom_rings[0]
     features.ring_type = classify_ring(features.mol, features.principal_ring)
 
-    # (BB 25207): the principal ketone-family group sits
+    # (the Blue Book): the principal ketone-family group sits
     # in BOTH the ring and a pendant chain; the ring won parent
     # selection (more of the group, or ring default on tie), so an
     # off-ring match must NOT become a second ring '-one' suffix —
@@ -479,10 +479,10 @@ def senior_ring_and_type(self, features, _principal_ring_system, atom_rings):
     # leaves principal_group_atoms unchanged on any ambiguity.
     # "Ring" here is the parent ring SYSTEM, not the one ring that
     # principal_ring names: rings joined by a spiro atom are one
-    # parent hydride, the Blue Book, "the naming of
+    # parent hydride (the Blue Book, "the naming of
     # parent hydrides containing free spiro unions"), and both of its
     # ketones are suffixes, 'spiro[4.5]decane-1,7-dione (PIN)'
-    #,:28404). Measured against the single ring, the
+    #. Measured against the single ring, the
     # ketone on the second spiro ring was 'off-ring' and the 1:1 tie
     # demoted it to 'oxo' ('1-oxospiro[4.5]decan-7-one').
     if not getattr(features, 'chain_is_parent', False):
@@ -496,7 +496,7 @@ def senior_ring_and_type(self, features, _principal_ring_system, atom_rings):
             features, _parent_system
         )
 
-    # (b) /: a mancude monocyclic hydrocarbon
+    # / a mancude monocyclic hydrocarbon
     # (all-carbon, RDKit-aromatic, NOT benzene, n>=7) is named as the
     # cyclo-polyene (cyclodeca-1,3,5,7,9-pentaene), never as an
     # [n]annulene component prefix and never dropped as "unknown".
@@ -522,8 +522,8 @@ _AMIDE_CLASSES = frozenset({'primary_amide', 'secondary_amide', 'tertiary_amide'
 
 def _both_amides(fg: str, principal_group: str) -> bool:
     """True when ``fg`` and the principal group are both amide classes: every carboxamide on the ring is cited in one
-    multiplied suffix;, the Blue Book, 'N2-methylpyridine-2,4-dicarboxamide'), so all
-    of them take the lowest locants before the prefixes, (c) (:3256), whatever their nitrogen carries."""
+    multiplied suffix (the Blue Book, 'N2-methylpyridine-2,4-dicarboxamide'), so all
+    of them take the lowest locants before the prefixes, whatever their nitrogen carries."""
     return fg in _AMIDE_CLASSES and principal_group in _AMIDE_CLASSES
 
 
@@ -550,11 +550,11 @@ def heterocyclic_ring(self, features):
                 sub_positions.add(idx)
                 break
 
-    # / ring-suffix fix : identify the ring atoms bearing the
+    # / ring-suffix fix: identify the ring atoms bearing the
     # principal characteristic group so the suffix gets the lowest
-    # locant (c)), after the heteroatom. Same extraction as
+    # locant, after the heteroatom. Same extraction as
     # the cycloalkene branch: a ring C whose FG-match heteroatom is
-    # exocyclic (C=O ketone, C-OH alcohol/phenol, C-NH2 amine,...).
+    # exocyclic (C=O ketone, C-OH alcohol/phenol, C-NH2 amine, ...).
     pg_ring_atoms = set()
     if features.principal_group:
         from .rules.seniority import get_prefix as _pg_get_prefix
@@ -576,18 +576,18 @@ def heterocyclic_ring(self, features):
         # (the assembly already unions them via the shared 'hydroxy'
         # prefix). Collect every same-prefix FG class so orient
         # gives the suffix-bearing ring carbons the lowest locants
-        # (c)) DETERMINISTICALLY (alcohol-class union);
+        # DETERMINISTICALLY (alcohol-class union);
         # without this the suffix-locant tie is broken by SMILES
-        # atom order -> non-deterministic numbering .
+        # atom order -> non-deterministic numbering.
         for _fg, _matches in features.functional_groups.items():
             # A principal group with no prefix form but an amide ring
             # suffix (an N-substituted amide: 'secondary_amide',
             # 'tertiary_amide') still anchors its own matches: its suffix
             # ('-carboxamide') takes the lowest locant before the
-            # prefixes, (c) (the Blue Book) --
+            # prefixes, (the Blue Book) --
             # 'N,N,6-trimethylpyridine-3-carboxamide', not 'N,N,2-
             # trimethylpyridine-5-carboxamide' ('2-chloropyridine-3-
-            # carboxamide (PIN)',:32895).
+            # carboxamide (PIN)').
             if (_fg != features.principal_group
                     or _pg_prefix is not None
                     or not _pg_has_suffix_form) and not _both_amides(_fg, features.principal_group) and (
@@ -600,7 +600,7 @@ def heterocyclic_ring(self, features):
                     # CASE A (twin of the cycloalkane branch
                     # below, ~3627): a WHOLLY-EXOCYCLIC appended
                     # suffix (-carboxylic acid, -carbaldehyde,
-                    # -carbonitrile, -carboxamide,...). The
+                    # -carbonitrile, -carboxamide, ...). The
                     # entire FG match lies OFF the ring, so the
                     # CASE-B ring-C-bonded-heteroatom test never
                     # fires and pg_ring_atoms stayed empty --
@@ -610,7 +610,7 @@ def heterocyclic_ring(self, features):
                     # rank, giving the suffix the HIGHER locant
                     # (2-methylfuran-5-carboxylic acid). The
                     # expressed-suffix ANCHOR is the ring atom
-                    # bonded to the match carbon; per (c)
+                    # bonded to the match carbon; per
                     # it takes the lowest locant BEFORE the
                     # detachable prefix (5-methylfuran-2-
                     # carboxylic acid). Same-prefix
@@ -666,7 +666,7 @@ def heterocyclic_ring(self, features):
                             pg_ring_atoms.add(atom_idx)
                             break
 
-    # (c) NUMBERING (the Blue Book): a principal
+    # NUMBERING (the Blue Book): a principal
     # characteristic group expressed as a SUFFIX takes the lowest
     # locant BEFORE a detachable prefix (f). The same-prefix loop
     # above anchors only a CARBON-centred appended suffix, so it
@@ -676,11 +676,11 @@ def heterocyclic_ring(self, features):
     # lactam-declined amide / cyclic imide / lactone-declined
     # ester / thioamide, whose get_prefix is None) and (B) a ring
     # atom bearing an exocyclic SULFUR-oxoacid suffix (S is not a
-    # carbon). Without these the (f) substituent set decided
+    # carbon). Without these the substituent set decided
     # and put the SUBSTITUTED ring atom at locant 1
     # (1-methylimidazolidine-2,5-dione, 1-methylpiperazine-4-
     # sulfonic acid). Feed the suffix atoms exactly as the carboxy
-    # path does so (c) governs.
+    # path does so governs.
     pg_ring_atoms |= ring_principal_suffix_atoms(
         features.mol, features.principal_ring,
         features.principal_group, features.functional_groups
@@ -696,7 +696,7 @@ def heterocyclic_ring(self, features):
         for a in m)
     if not pg_ring_atoms and not _pg_on_ring:
         # the principal group is carried off the ring: the heterocycle
-        # assembler still cites a ring suffix of its own (c))
+        # assembler still cites a ring suffix of its own
         from .rules.heterocycles import (
             ring_suffix_atoms_the_assembler_cites,
         )
@@ -705,7 +705,7 @@ def heterocyclic_ring(self, features):
             features.principal_group)
 
     # Orient considering heteroatoms, the principal group, then
-    # other substituents for lowest locants order).
+    # other substituents for lowest locants (order).
     oriented, atom_to_locant = orient_heterocycle_with_substituents(
         features.mol, features.principal_ring, sub_positions,
         principal_group_atoms=pg_ring_atoms if pg_ring_atoms else None,
@@ -742,7 +742,7 @@ def carbocyclic_ring(self, features):
 
     # Get ring double bonds, and the triple bonds:
     # (the Blue Book) numbers both, as one set first
-    # (e)(ii),:3290).
+    # ((ii)).
     features.ring_double_bonds = get_ring_double_bonds(
         features.mol, features.principal_ring
     )
@@ -751,7 +751,7 @@ def carbocyclic_ring(self, features):
     )
 
     # Determine principal group atoms on the ring
-    # IUPAC /: principal group gets lowest locant
+    # IUPAC / principal group gets lowest locant
     # We identify ring C atoms that directly bear the principal
     # group's characteristic heteroatom (e.g., C=O for ketone,
     # C-OH for alcohol). The characteristic heteroatom must be
@@ -763,14 +763,14 @@ def carbocyclic_ring(self, features):
         ring_set = set(features.principal_ring)
         # Breadth job 3 review fixes: the principal characteristic
         # group is the WHOLE equal-seniority class the suffix cites
-        # (DD5,, as on the chain path below -- the
+        # (DD5), as on the chain path below -- the
         # principal SUBTYPE's matches alone left a secondary or
         # tertiary ring -OH out of the anchor set when a primary
         # -CH2OH decided the subtype. And an -ol/-amine/-thiol/-one
         # decorates a skeletal atom: it has no exocyclic-carbon
         # suffix form (SKELETAL_SUFFIX_PGS), so a wholly exocyclic
         # match (the -CH2OH of 'hydroxymethyl') is a substituent and
-        # anchors nothing. (c) (the Blue Book) numbers
+        # anchors nothing. (the Blue Book) numbers
         # the suffixes first: '4-(hydroxymethyl)cyclohexan-1-ol',
         # not '1-(hydroxymethyl)cyclohexan-4-ol'.
         _pg_ring_matches = (features.principal_group_atoms
@@ -785,7 +785,7 @@ def carbocyclic_ring(self, features):
                 # acid, -carbonitrile). Its expressed-suffix
                 # ANCHOR (the ring atom bonded to the match
                 # carbon) takes the lowest locant per
-                # (c) (2-methylcyclohexane-1-
+                # (2-methylcyclohexane-1-
                 # carbaldehyde, never 1-methyl-2-). Matches
                 # with no ring contact at all (a CHO at the
                 # end of a demoted chain) contribute nothing.
@@ -813,15 +813,15 @@ def carbocyclic_ring(self, features):
                             pg_ring_atoms.add(atom_idx)
                             break
 
-    # v52 P1 Task D3 (c), the Blue Book): the loops
+    # v52 P1 Task D3 (the Blue Book): the loops
     # above only anchor a CARBON-rooted appended suffix
-    # (-carboxylic acid, -carbaldehyde,...) -- ``atom.GetSymbol
+    # (-carboxylic acid, -carbaldehyde, ...) -- ``atom.GetSymbol()
     # != 'C': continue`` skips every atom of a sulfonic_acid /
     # sulfinic_acid match, whose root is S, not C. So a ring
     # bearing -SO3H / -SO2H never got its suffix atom anchored
-    # and (f) (the substituent set) decided numbering
+    # and (the substituent set) decided numbering
     # instead, giving 'cyclohex-1-ene-4-sulfonic acid' where
-    # (c) requires the suffix at locant 1
+    # requires the suffix at locant 1
     # ('cyclohex-3-ene-1-sulfonic acid'). Reuse the SAME
     # ring_principal_suffix_atoms anchor the heterocycle branch
     # above already feeds for this exact family (its case B) --
@@ -874,8 +874,8 @@ def carbocyclic_ring(self, features):
 
 def _functional_groups_of_the_parent(features):
     """``features.functional_groups``, with the carboxamide group of the principal group cut down to the amide groups the
-    parent was chosen among (``rules.amide_parent.senior_carboxamide_group``:,,,,
-     when that choice left out some: the principal chain bears the principal group, which is the senior amide's, not
+    parent was chosen among (``rules.amide_parent.senior_carboxamide_group``:
+    ) when that choice left out some: the principal chain bears the principal group, which is the senior amide's, not
     one of every amide group of the class. The chain count of ``find_principal_chain`` read all of them, so a chain through
     the other amide's nitrogen ('CC(C)C(=O)NCC(=O)NC': the glycyl chain bears its own amide and the nitrogen of the isobutyramide,
     two groups of the class to the one of the isobutyryl chain) was the principal chain of a name whose parent is the
@@ -915,7 +915,7 @@ def chain_parent(self, features):
                     SKELETAL_SUFFIX_PGS,
                     _pg_attachment_atoms,
                 )
-                # (c) (the Blue Book): the principal characteristic
+                # (the Blue Book): the principal characteristic
                 # group gets the lowest locants, and that group is the WHOLE
                 # equal-seniority class the suffix cites -- DD5
                 # already unions primary/secondary/tertiary -ol (and the amine
@@ -947,7 +947,7 @@ def chain_parent(self, features):
                     # N-alkyl carbon OFF the chain, leaving the instance
                     # invisible to criterion (a): CCN(CC)CCCC(C)N shipped
                     # 'N5,N5-diethylpentane-2,5-diamine' (PIN 'N1,N1-diethyl-
-                    # pentane-1,4-diamine', cf. BB:4675). The suffix locant of
+                    # pentane-1,4-diamine', cf. the Blue Book). The suffix locant of
                     # such an instance is the chain atom bonded to its
                     # heteroatom, so anchor there. Only the heteroatom's own
                     # chain neighbours count (an -OH on a side-branch carbon

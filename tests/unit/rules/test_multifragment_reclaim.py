@@ -6,7 +6,7 @@ into the dispatch handlers, so ``_handle_multi_component_neutral`` -> ``name_add
 names a multi-fragment input whose only unnameable component needs the general engine
 tier. PIN tier (all three flags default ``False``) forwards ``False`` -> byte-identical
 output (a trace: `internal notes`). Rule for the adduct spelling:
- (components joined by an em dash, proportion ``(n/m)`` appended after a space).
+(components joined by an em dash, proportion ``(n/m)`` appended after a space).
 """
 import pytest
 
@@ -160,9 +160,9 @@ def test_1d_net_charged_adduct_best_effort():
     # The cation is a 1-benzothiophene, named by fusion: "Five-membered
     # ring requirement" (the Blue Book): "Fusion nomenclature gives preferred
     # IUPAC names only to compounds having at least two rings of at least five or
-    # more members... When fusion names are not allowed, unsaturated von Baeyer
-    # ring system names are preferred IUPAC names"; the benzo name,
-    # (:11815, '1-benzofuran (PIN)':11827); the '-ium', (:41368). The
+    # more members ... When fusion names are not allowed, unsaturated von Baeyer
+    # ring system names are preferred IUPAC names"; the benzo name
+    # ('1-benzofuran (PIN)'); the '-ium',. The
     # von Baeyer 'thiabicyclo[4.3.0]nona...-7-ium' asserted before is the non-fusion
     # form of the same cation; the engine has given the fusion name since 982bce233
     # (v52 phase 5, parent-hydride cations), before the paper code f67429619. Both

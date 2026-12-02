@@ -1,6 +1,6 @@
 """The ligands of a mononuclear -uide or -onium centre, named by the trusted substituent-prefix namer.
 
-The anion ``(CH3)2CH-I(-)-CH3`` is ``methyl(propan-2-yl)iodanuide``, the Blue Book): the
+The anion ``(CH3)2CH-I(-)-CH3`` is ``methyl(propan-2-yl)iodanuide`` (the Blue Book): the
 centre is the parent hydride ``iodane`` with the suffix 'uide', and every group on it is a detachable
 prefix. The prefix of a group is what the substitutive path names it: ``assembly.substituent_enumerator.
 name_substituent``, the five-tier chokepoint behind every organyl prefix of the mononuclear hydrides
@@ -10,7 +10,7 @@ nested compound prefix. ``perception.chains.classify_substituent``, which the
 -uide and -onium emitters used for their ligands, names a group that is no ring by its CARBON COUNT, so
 isopropyl came back 'propyl', tert-butyl 'butyl' and vinyl 'ethyl': another molecule's name.
 
-A ligand may carry a heteroatom and a group a suffix would express: the anion, "4 Anions",
+A ligand may carry a heteroatom and a group a suffix would express: the anion ("4 Anions",
 the Blue Book) or the cation ("6 Cations") of the centre outranks every neutral class a ligand holds,
 so the group stays a prefix, where ``organyl_prefix_name`` fail-closes on a heteroatom because a group of
 the HUB's class could be outranked by one of the organyl. A ligand with a net charge or a radical is no prefix of
@@ -18,7 +18,7 @@ the centre (a radical is senior to the anion, a cation makes the compound a zwit
 group with charged atoms (nitro) is a prefix.
 
 The prefixes are assembled by the caller through ``mononuclear_hydrides._build_mixed_substituent_string``
-, the Blue Book): the first cited group takes no enclosing marks, the second and every
+(the Blue Book): the first cited group takes no enclosing marks, the second and every
 further one is enclosed.
 """
 import contextvars
@@ -163,7 +163,7 @@ def _reads_back(mol, name: str) -> bool:
 
 def centre_name(mol, center_idx: int, suffix: str, bare: str) -> str:
     """The name of the mononuclear centre ``center_idx``: its ligands as prefixes (the first cited group with no
-    enclosing marks, the second and further ones enclosed, and ``suffix``; ``bare`` for a centre
+    enclosing marks, the second and further ones enclosed) and ``suffix````bare`` for a centre
     with no ligand; '' when a ligand has no name.
 
     In a call of a wider tier the name is the first of the ambient tier's and the default tier's ligand

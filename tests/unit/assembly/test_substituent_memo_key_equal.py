@@ -18,7 +18,7 @@ from orthonym.perception.molcache import bonds_of
 # ---- frozen reference (verbatim copy; do not edit) -------------------------------------------
 def _reference_key(mol, frag_atoms, attach_idx, allow_mancude,
                           best_effort_val):
-    """Complete cache key for:func:`name_substituent` (M1 Lever C1).
+    """Complete cache key for :func:`name_substituent` (M1 Lever C1).
 
     Every component is a proven wrong-name mechanism if omitted
     (`internal notes` Part 1 Lever C):
@@ -27,7 +27,7 @@ def _reference_key(mol, frag_atoms, attach_idx, allow_mancude,
        charges, isotopes AND attachment position (``pentyl`` vs ``pentan-2-yl``);
     2. attach-in-fragment flag (rooted vs unrooted);
     3. external free-valence order (single vs double attachment -> ``-yl`` vs
-       ``-ylidene``,;
+       ``-ylidene``);
     4. effective ``allow_mancude`` + best-effort tier (what Tier-4.5 may return);
     5. per-fragment-atom + per-in-fragment-bond ``_CIPCode`` state, in the
        canonical fragment-SMILES output order, so a difference in whether
@@ -65,7 +65,7 @@ def _reference_key(mol, frag_atoms, attach_idx, allow_mancude,
             _bond_items.append(((_rank.get(_bi, -1), _rank.get(_ei, -1)), _cip))
     _bond_items.sort(key=lambda t: t[0])
     bond_cips = tuple(c for _, c in _bond_items)
-    # Item-1 fix : MolFragmentToSmiles drops each fragment atom's bonds to
+    # Item-1 fix: MolFragmentToSmiles drops each fragment atom's bonds to
     # atoms OUTSIDE the fragment and back-fills implicit H, so two structurally
     # distinct substituents (terminal formyl-on-N `formamido` vs an acyl-bridge
     # `carbamoyl`) collide on the same `smi`. `ext_free_valence` above measures
@@ -79,7 +79,7 @@ def _reference_key(mol, frag_atoms, attach_idx, allow_mancude,
             for b in mol.GetAtomWithIdx(i).GetBonds()
             if b.GetOtherAtom(mol.GetAtomWithIdx(i)).GetIdx() not in frag_set))
         for i in _order)
-    # Item-1 fix, a performance pass (, a review C1): the fragment SMILES + external-bond
+    # Item-1 fix, a performance pass (a review C1): the fragment SMILES + external-bond
     # ORDERS still describe only the fragment and the multiplicities of its
     # outward bonds -- NOT what those bonds lead to. Producers on the cascade read
     # BEYOND the fragment: ``_name_amino_branch`` walks the acyl carbon's external

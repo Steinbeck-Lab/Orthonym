@@ -1,6 +1,6 @@
 """In preferred fusion names the oxazole and thiazole components are the Hantzsch-Widman names with their locants in
 square brackets ("the locants are enclosed in square brackets in the completed fusion name", the Blue Book;
-'2H-[1,2]oxazolo[5,4-c][1,3]oxazolo[3,2-a]pyridine (PIN)',:13074). A name without them is no PIN
+'2H-[1,2]oxazolo[5,4-c][1,3]oxazolo[3,2-a]pyridine (PIN)'). A name without them is no PIN
 (validation/spelling/checks_fusion_azole_component.py).
 """
 import pytest
@@ -32,7 +32,7 @@ def test_an_unbracketed_azole_component_is_flagged(smiles, name):
     ("C1=NOCO1", "1,4,2-dioxazole"),
     ("c1nnco1", "1,3,4-oxadiazole"),
     ("C1=CC=C2C(=C1)C(=O)N3C4=CC=CC=C4SC3=N2", "12H-[1,3]benzothiazolo[2,3-b]quinazolin-12-one"),
-    ("c1ccc2c(c1)ccc1cc3ocnc3cc12", "[1,2]benzoxazolo[6,5-g]quinoline"),                #:13447 (name form only)
+    ("c1ccc2c(c1)ccc1cc3ocnc3cc12", "[1,2]benzoxazolo[6,5-g]quinoline"),                # (name form only)
     ("c1cc2nc3scnc3cc2nc1", "di[1,3]thiazolo[4,5-b:5',4'-e]pyridine"),
 ])
 def test_other_names_pass(smiles, name):

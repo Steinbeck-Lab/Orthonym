@@ -1,13 +1,13 @@
 """
 Adduct / solvate / hydrate nomenclature — Blue Book (Wave-2 P0A).
 
-: "Names are formed by citing the names of individual compounds in
+"Names are formed by citing the names of individual compounds in
 the order of the formula connected by long (em) dashes (—). The
 proportions of components are indicated after the name by an arabic number
 separated by a solidus from other numbers; arabic numbers and the solidus
 are placed in parentheses, separated from the name by a space."
 
-: "organic components in order as described in, inorganic
+"organic components in order as described in inorganic
 components...; water (if present), is cited last." General nomenclature:
 "hydrates may be named by adding the word 'hydrate' to the name preceded by
 an appropriate numerical prefix... Terms such as 'hemi' and 'sesqui' are
@@ -95,8 +95,8 @@ HYDROGEN_COMPONENT_NAMES: Dict[str, str] = {
     "[H-]": "hydride",
     "N": "ammonia",
 }
-#: The hydrogen ions and the isotopically modified dihydrogens "Names for hydrogen atoms and ions", Table
-#: 8.1, the Blue Book; nuclide descriptors,:43728). OPSIN reads none of these words: an adduct name
+#: The hydrogen ions and the isotopically modified dihydrogens ("Names for hydrogen atoms and ions", Table
+#: 8.1, the Blue Book; nuclide descriptors). OPSIN reads none of these words: an adduct name
 #: with one ships through ``validation.hydrogen_word_read_back`` only when it reproduces the drawn structure exactly.
 #: Keys are RDKit's canonical SMILES of the fragment.
 HYDROGEN_ION_AND_ISOTOPE_NAMES: Dict[str, str] = {
@@ -108,7 +108,7 @@ HYDROGEN_ION_AND_ISOTOPE_NAMES: Dict[str, str] = {
 }
 _HYDRIDE_IONS = ("[H-]", "[1H-]", "[2H-]", "[3H-]")
 
-#: set while:func:`_component_adduct_name_once`, the last producer of a mixture name, names the components of a
+#: set while :func:`_component_adduct_name_once`, the last producer of a mixture name, names the components of a
 #: mixture with a tin or lead radical piece: that piece takes its radical name there when the OPSIN in use reads adducts with a radical component
 #: (``charged_router._group14_metal_radical_element``). The producers that run before it never see it set, so a
 #: mixture named today keeps its name.
@@ -155,7 +155,7 @@ def _metal_halide_oxide_component_name(frag_mol) -> Optional[str]:
     'iodocopper' for [Cu]I: the ligand prefixes in alphanumerical order, each with
     its multiplier, then the element name. Only for a true metal (the Groups 1-12
     metals and the f-block, perception.metals._TRUE_METAL_SYMBOLS_FOR_VETO: a
-    Group 13-16 element has a parent hydride and is named substitutively,
+    Group 13-16 element has a parent hydride and is named substitutively)
     with no charge and at most two hydrogens (cited as 'hydrido' beside the other ligands), whose every other atom
     is an uncharged, hydrogen-free terminal halogen (single bond) or oxygen (double bond) on it.
     """
@@ -212,8 +212,8 @@ _METALLOIDS = frozenset({"B", "Si", "Ge", "As", "Sb", "Te"})
 def _is_metalloid_hydride_anion(frag_mol) -> bool:
     """True for a one-atom hydride anion of a metalloid ('[BH4-]', '[SiH3-]'): an anion of a parent hydride, named
     by the component pipeline as one ('boranuide', "ANIONS FORMED BY ADDITION OF HYDRIDE IONS",
-    the Blue Book-41097, "the suffix 'uide' describes an anion formally derived by adding a hydride ion";
-    'silanide',,:40902), not by the element name of a metal atom, which gives it none."""
+    the Blue Book, "the suffix 'uide' describes an anion formally derived by adding a hydride ion";
+    'silanide'), not by the element name of a metal atom, which gives it none."""
     from ..data.metal_scope import PARENT_HYDRIDE_IONS, has_mechanism
     heavy = [a for a in frag_mol.GetAtoms() if a.GetAtomicNum() > 1]
     return (len(heavy) == 1 and heavy[0].GetTotalNumHs(includeNeighbors=True) > 0 and Chem.GetFormalCharge(frag_mol) < 0
@@ -257,7 +257,7 @@ def _ortho_fused_ring_bonds(mol) -> set:
 def _hantzsch_widman_ring_bonds(mol) -> set:
     """The indices of the bonds of the heteromonocycles of ``mol`` that a Hantzsch-Widman name covers.
 
-     Constructing and numbering Hantzsch-Widman names (the Blue Book): "Unsaturated compounds are those
+    Constructing and numbering Hantzsch-Widman names (the Blue Book): "Unsaturated compounds are those
     having the maximum number of noncumulative double bonds (mancude compounds)": the name of a heteromonocycle of 3
     to 10 members ('indigine', 'azocine') states no double-bond locant. A ring qualifies when it has no atom in
     another ring and at least one atom that is no carbon. A carbocycle is no such ring: it is named with the locants
@@ -283,7 +283,7 @@ def _same_up_to_kekule_form(parsed_smiles: str, mol) -> bool:
     bonds, and the canonical SMILES of each differs although they are one structure. Maximum number of
     noncumulative double bonds (the Blue Book): "The names of polycyclic fused ring systems are considered to
     correspond to the structure with the maximum number of noncumulative double bonds consistent with the appropriate
-    bonding number of the skeletal atoms... The stated bonding number is used in assigning noncumulative double
+    bonding number of the skeletal atoms ... The stated bonding number is used in assigning noncumulative double
     bonds": the name fixes the bonding number of each atom, not where the double bonds sit. Two molecules are one
     structure here when every atom carries the same element, charge, isotope, hydrogen count, radical count AND
     bonding number (the sum of its bond orders, Kekulized, hydrogens counted), and the graphs are equal once the
@@ -553,7 +553,7 @@ def _heavy_atoms(smiles: str) -> int:
 
 
 def _noting_pin_record(once, clean_parts: list):
-    """``once`` inside the fresh frame of a labelled part; appends to ``clean_parts`` whether its name is free of a
+    """``once()`` inside the fresh frame of a labelled part; appends to ``clean_parts`` whether its name is free of a
     non-PIN record of its own naming (``metrics.provenance.name_carries_non_pin_part``), which the empty context of
     the frame would otherwise drop (``rules.isotope_components.labelled_parts_adduct_name`` reads it). The naming
     starts with the shareable memo entries of the labelled parts named before it (``assembly.memo.shareable_entries``:
@@ -570,7 +570,7 @@ def _noting_pin_record(once, clean_parts: list):
 
 def _name_component_in_fresh_frame(once):
     """In the last producer of a mixture name (:func:`_component_adduct_name_once`, whose strict read-back decides
-    what ships) a small component (or a large one with an exotic centre,:func:`_has_exotic_centre`) that
+    what ships) a small component (or a large one with an exotic centre, :func:`_has_exotic_centre`) that
     :func:`_name_component` leaves without a name is named once more as a fresh
     outermost naming (``fragment_naming.name_in_fresh_frame``), unless that naming tripped a hang budget. The
     producers before it keep their names: their read-back compares the standard InChIKey, which does not see where a
@@ -702,7 +702,7 @@ def _name_component_once(frag_smi: str, style: str, *,
     # 1H-indole-3-carboxylate' for tropisetron); OPSIN 2.9.0 reads no r/s, so the
     # salt name built on it could not be read back either, and at the default
     # tier it shipped on the stereo-stripped branch.
-    return _note_non_pin_component(frag_smi, style, _passes_component_gate(frag_smi, name), general_fallback or allow_aromatic_general or general_fallback_unverified)  # noqa: E501 --: a component below the PIN keeps the adduct below it
+    return _note_non_pin_component(frag_smi, style, _passes_component_gate(frag_smi, name), general_fallback or allow_aromatic_general or general_fallback_unverified)  # noqa: E501 -- a component below the PIN keeps the adduct below it
 
 
 def _passes_component_gate(frag_smi: str, name: str) -> Optional[str]:
@@ -717,7 +717,7 @@ def _passes_component_gate(frag_smi: str, name: str) -> Optional[str]:
 
 
 def _component_bucket(frag_mol, frag_smi: str) -> int:
-    """/ citation buckets: 0 organic, 1 inorganic, 2 water."""
+    """/citation buckets: 0 organic, 1 inorganic, 2 water."""
     if frag_smi == "O":
         return 2  # "water (if present), is cited last"
     if any(a.GetAtomicNum() == 6 for a in frag_mol.GetAtoms()):
@@ -742,9 +742,9 @@ def _ring_systems(mol) -> List[set]:
 
 def _principal_group_parent_key(frag_mol, pg_matches) -> tuple:
     """The key of the parent structure that carries the principal characteristic group of a component
-    (smaller = more senior): a ring system before a chain, the Blue Book), the rings
-    by (a)-(g) (:19408, ``bridged_fused_pin.selection.p44_2_1_key``: a heterocycle, one with
-    nitrogen, more rings, more atoms...). A principal group on a chain, or on none, is ``(1,)``."""
+    (smaller = more senior): a ring system before a chain (the Blue Book), the rings
+    by -(g) (``bridged_fused_pin.selection.p44_2_1_key``: a heterocycle, one with
+    nitrogen, more rings, more atoms ...). A principal group on a chain, or on none, is ``(1,)``."""
     from orthonym.rules.bridged_fused_pin.selection import p44_2_1_key
     touched = set()
     for match in pg_matches:
@@ -762,11 +762,11 @@ def component_sort_key(frag_smi: str) -> tuple:
 
     (bucket, seniority index, -number of principal groups, parent key, -heavy_atoms,
     canonical_smiles): organic components ordered by the seniority of the class of their
-    principal characteristic group: "cited in the order of seniority of classes (see
-    "); within a class the component with more principal groups and then the
+    principal characteristic group ("cited in the order of seniority of classes (see
+    )"); within a class the component with more principal groups and then the
     senior parent ring system (:func:`_principal_group_parent_key`) comes first, which is how
     'benzene-1,2,3-triol—quinolin-8-ol (1/2)' and '1H-indole-2-carboxylic acid—3,5-dinitrobenzoic
-    acid (1/1)' are cited (:3769, "in the order of seniority of classes"); components without a
+    acid (1/1)' are cited ("in the order of seniority of classes"); components without a
     suffix-capable PCG (hydrocarbons, N-heterocycles-as-π-bases) rank after all PCG-bearing
     organics, ties by descending size then canonical SMILES -- reproduces every Blue Book
     example (coronene—trinitrobenzene big-first; benzene—pyridine resolved form).
@@ -796,7 +796,7 @@ def component_sort_key(frag_smi: str) -> tuple:
 
 def _unlabelled_smiles(frag_mol) -> str:
     """The canonical SMILES of ``frag_mol`` without its nuclide labels: the order of the components does not see a
-    label "Alphanumerical order", the Blue Book: "the principles of alphanumerical order do not include
+    label ("Alphanumerical order", the Blue Book: "the principles of alphanumerical order do not include
     ... isotopic or stereochemical descriptors"), so a labelled component sorts where its unlabelled skeleton does."""
     if not any(a.GetIsotope() for a in frag_mol.GetAtoms()):
         return Chem.MolToSmiles(frag_mol)
@@ -806,7 +806,7 @@ def _unlabelled_smiles(frag_mol) -> str:
     return Chem.MolToSmiles(Chem.RemoveHs(bare, sanitize=False))
 
 
-#: "an appropriate numerical prefix, such as 'mono','di', 'tri'"
+# "an appropriate numerical prefix, such as 'mono','di', 'tri'"
 _HYDRATE_MULTIPLIERS = multiplier_table(10, one="mono")
 
 
@@ -816,7 +816,7 @@ def _hydrate_word_form(named: List[Tuple[str, int]],
 
     Defined ONLY when every non-water component shares one count p; the
     prefix encodes the reduced water:parent ratio w/p — n/1 -> mono/di/
-    tri/..., 1/2 -> hemi, 3/2 -> sesqui line 4657; the Blue Book
+    tri/..., 1/2 -> hemi, 3/2 -> sesqui (line 4657; the Blue Book
     pairs (2/2/3) with 'sesquihydrate'). Anything else returns None and
     the caller emits the always-valid proportion notation instead.
     """
@@ -845,7 +845,7 @@ def _hydrate_word_form(named: List[Tuple[str, int]],
     return f"{base} {prefix}hydrate"
 
 
-#: the hydrogen cations of ``HYDROGEN_ION_AND_ISOTOPE_NAMES``, Table 8.1)
+#: the hydrogen cations of ``HYDROGEN_ION_AND_ISOTOPE_NAMES`` (Table 8.1)
 _HYDRON_WORDS = frozenset({"hydron", "proton", "deuteron", "triton"})
 
 
@@ -898,7 +898,7 @@ def _zero_metal_name(ordered, named, frag_mols) -> Optional[str]:
 
 
 def _zero_metal_named(ordered, named, frag_mols) -> Optional[List[Tuple[str, int]]]:
-    """The components of:func:`_zero_metal_name`, or None when no metal atom takes the zero."""
+    """The components of :func:`_zero_metal_name`, or None when no metal atom takes the zero."""
     if not any(Chem.GetFormalCharge(fm) != 0 for fm in frag_mols.values()):
         return None
     from ..data.metal_scope import ZERO_VALENT, has_mechanism
@@ -964,7 +964,7 @@ def _stock_numbered_when_misread(ordered, named, frag_mols, mol, style: str, fla
 
 
 def _assemble_adduct_name(named: List[Tuple[str, int]]) -> str:
-    """P-14.8.1: names joined by em-dash; proportions '(n/m/...)' appended
+    """names joined by em-dash; proportions '(n/m/...)' appended
     'separated from the name by a space'. Proportions are ALWAYS cited in
     the PIN form, including (1/1) (BB: 'benzene—pyridine (1/1)')."""
     names = EM_DASH.join(name for name, _count in named)
@@ -973,7 +973,7 @@ def _assemble_adduct_name(named: List[Tuple[str, int]]) -> str:
 
 
 def _mixture_smiles(components: List[Tuple[str, int]]) -> str:
-    """The SMILES of ``components`` [(canonical SMILES, count),...] as one mixture."""
+    """The SMILES of ``components`` [(canonical SMILES, count), ...] as one mixture."""
     return ".".join(smi for smi, count in components for _ in range(count))
 
 
@@ -1054,7 +1054,7 @@ def _component_spellings_once(frag_smi: str, primary: str, style: str, flags: di
     out: List[Tuple[int, str]] = []
     seen = {primary}
     # a divalent or trivalent radical component, one atom ('λ2-stannane') or more: its λ-convention name
-    # ('dimethyl-λ2-silane',, which OPSIN reads as an adduct component in any position where it reads no
+    # ('dimethyl-λ2-silane'), which OPSIN reads as an adduct component in any position where it reads no
     # radical one (``rules.lambda_component``): the first other spelling where the OPSIN in use reads no radical
     # adduct component (2.9.0), the last one otherwise, so it never displaces a spelling that ships there
     from .lambda_component import lambda_component_name
@@ -1097,7 +1097,7 @@ def _component_spellings_once(frag_smi: str, primary: str, style: str, flags: di
     if floor and floor not in seen:
         seen.add(floor)
         out.append((2, floor))
-    # a carbon-free anion, in a best-effort request: its name on the anionic parent hydride,
+    # a carbon-free anion, in a best-effort request: its name on the anionic parent hydride (
     # ``rules.hetero_group_anions``: 'chlorooxidanide' for hypochlorite), which OPSIN keeps charged inside an adduct
     # name, where it reads the '-ite' / '-ate' word as the neutral acid ('3-methylpentane—hypochlorite (1/1)' -> HOCl
     # beside the alkane). Offered after every other spelling, so a mixture that another spelling repairs keeps its name;
@@ -1167,7 +1167,7 @@ def _readable_spellings_once(ordered: List[Tuple[str, int]],
                         flags: dict) -> List[Tuple[str, int]]:
     """Component spellings whose adduct name OPSIN reads back.
 
-     (the Blue Book, "Names are formed by citing the names of
+    (the Blue Book, "Names are formed by citing the names of
     individual compounds in the order of the formula connected by long (em)
     dashes"). OPSIN reads the em dash as a hyphen and parses greedily across it,
     so two correct component names can fuse into one word it cannot build and the
@@ -1175,7 +1175,7 @@ def _readable_spellings_once(ordered: List[Tuple[str, int]],
     'benzene—2-aminopyridine' ('benzene-2-amin...'), 'triphenylene—benzene'
     ('tri(phenylene)benzene'), '...tetraazacyclododecane—formic acid',
     '...cyclohepta-1,3-diene—methanol' (the conjunctive '...dienemethanol'); with
-    three two-word components ('ethyl...propanoate', 'tert-butyl...carbamate',
+    three two-word components ('ethyl ...propanoate', 'tert-butyl ...carbamate',
     'carbon dioxide') in eight it also splits the words wrongly.
 
     ``named`` is returned unchanged when its adduct name already reads back to the
@@ -1299,12 +1299,12 @@ def _readable_spellings_once(ordered: List[Tuple[str, int]],
 def _label_mixed_adduct(name: str, ordered: List[Tuple[str, int]]) -> None:
     """Record that the name of an adduct of an organic component with an inorganic one or with water is no PIN.
 
-     "Mixed organic - inorganic adducts" (the Blue Book): "Although organic components are preferred
+    "Mixed organic - inorganic adducts" (the Blue Book): "Although organic components are preferred
     IUPAC names, preferred IUPAC names cannot be assigned to mixed adducts because preferred IUPAC names have not yet
-    been determined for inorganic components." "Retained names" (:7952): the names 'water', 'hydrogen
+    been determined for inorganic components." "Retained names": the names 'water', 'hydrogen
     chloride' and the like "are used in these recommendations but their use as preferred IUPAC names is deferred
     pending publication of recommendations for the selection of preferred inorganic names; thus, no PIN label will be
-    assigned in names including them (see ": a hydrate carries no PIN label either."""
+    assigned in names including them ": a hydrate carries no PIN label either."""
     buckets = {_component_bucket(Chem.MolFromSmiles(smi), smi) for smi, _count in ordered}
     if 0 in buckets and (1 in buckets or 2 in buckets):
         from orthonym.metrics.provenance import record_non_pin_label
@@ -1318,7 +1318,7 @@ def _label_mixed_adduct(name: str, ordered: List[Tuple[str, int]]) -> None:
 
 def _element_word(atom) -> Optional[str]:
     """The element name of a bare neutral atom, with the nuclide symbol of an isotope in parentheses before it
-    ('iron', '(57Fe)iron',; None for an atom that carries hydrogen or a charge."""
+    ('iron', '(57Fe)iron'); None for an atom that carries hydrogen or a charge."""
     if atom.GetFormalCharge() != 0 or atom.GetTotalNumHs() != 0:
         return None
     symbol = atom.GetSymbol()
@@ -1360,12 +1360,12 @@ def _element_set_name(components: List[Tuple[str, int]], frag_mols, mol) -> Opti
     (``_hydride_component_word``: 'alumane—iron (1/1)'); None for any other drawing, and for a name that OPSIN does not read back to exactly the
     drawn atoms (``_parse_reproduces_depiction``). A neutral atom takes its element name here, never the radical
     name of its parent hydride ('chlorine', not 'chloranyl'): the components of an adduct are cited by "the names
-    of individual compounds" "Mixed organic – inorganic adducts", the Blue Book), and OPSIN 2.9.0
+    of individual compounds" ("Mixed organic – inorganic adducts", the Blue Book), and OPSIN 2.9.0
     reads no 'chloranyl'. The Blue Book does not name inorganic adducts: "In this subsection, only adducts formed
-    from organic compounds are considered. Inorganic adducts are discussed in ref. 12,.5." "Organic
-    adducts",:3763). The name is the best-effort tier's (the caller's ``general_fallback_unverified``) and is
-    recorded as no PIN: a compound without carbon has a preselected name at most "PRESELECTED NAMES",
-    :2062), and an inorganic adduct has no PIN either."""
+    from organic compounds are considered. Inorganic adducts are discussed in ref. 12,.5." ("Organic
+    adducts"). The name is the best-effort tier's (the caller's ``general_fallback_unverified``) and is
+    recorded as no PIN: a compound without carbon has a preselected name at most ("PRESELECTED NAMES",
+    ), and an inorganic adduct has no PIN either."""
     words, bare = [], False
     gated = _gated_hydrogen_components(mol)
     for smi, count in components:
@@ -1431,17 +1431,17 @@ def readable_component_order(name: str, mol) -> str:
 
     1. A hydrogen deuteride or tritide component takes its binary name ('hydrogen deuteride', from the anion names
        'deuteride' and 'tritide' of "Names for hydrogen atoms and ions", Table 8.1, the Blue Book) in
-       place of its nuclide name '(2H1)dihydrogen',:43728), which no OPSIN reads; OPSIN 2.9.0 and main
+       place of its nuclide name '(2H1)dihydrogen', which no OPSIN reads; OPSIN 2.9.0 and main
        read the binary name in any position. Carbon-free, so no PIN either way.
     2. OPSIN reads a radical component of an adduct name ('-yl', '-ylidene', 'nitroso', and 'dihydrogen' as well)
        only as the LAST component; anywhere else it reads it as a prefix of the next one ("believes there to be 1
        components but 2 ratios were given": 'stannylidene—tin (1/1)' fails, 'tin—stannylidene (1/1)' reads). Such a
        name passes the gates today through its order twin (``validation.twin_spellings.component_order_twins``) and
-       shipped in the class order no reader reads "Organic adducts",:3765, cites the components "in the
-       order of seniority of classes", radicals first). An adduct name is no PIN "General organic method
-       for naming Lewis adducts",:37556, "these 'adduct names' are not PINs";,:4667), and the order of its
+       shipped in the class order no reader reads ("Organic adducts", cites the components "in the
+       order of seniority of classes", radicals first). An adduct name is no PIN ("General organic method
+       for naming Lewis adducts", "these 'adduct names' are not PINs"), and the order of its
        components carries no structure, so the name may ship with one component moved to the end: the first such
-       move, in component order. The class order (and water cited last,:4665) is kept whenever OPSIN reads
+       move, in component order. The class order (and water cited last) is kept whenever OPSIN reads
        it. Only where the OPSIN in use reads adducts with a radical component
        (``opsin_capabilities.radical_adduct_enabled``; OPSIN 2.9.0 reads none in any order).
 
@@ -1505,7 +1505,7 @@ def _closed_ion_word(smi: str, frag, style: str) -> Optional[str]:
     anion classes ('[Br-]' -> 'bromide', ``metal_atoms.lone_atom_name_and_basis``) or an ion that carries hydrogen
     ('[NH4+]' -> 'azanium'). It is the name the single-component pipeline gives the ion alone at the best-effort tier,
     as for every other component of the mixture ("Names are formed by citing the names of individual compounds",
-     "Mixed organic – inorganic adducts", the Blue Book). None for a neutral or radical atom; the whole
+    "Mixed organic – inorganic adducts", the Blue Book). None for a neutral or radical atom; the whole
     name still ships only when it reads back to the drawing."""
     if frag.GetNumAtoms() != 1:
         return None
@@ -1518,10 +1518,10 @@ def _closed_ion_word(smi: str, frag, style: str) -> Optional[str]:
 
 
 def _radical_hydride_word(smi: str, frag, style: str) -> Optional[str]:
-    """The word of a neutral one-atom component with radical electrons ('[PbH2]' -> 'plumbylidene',
+    """The word of a neutral one-atom component with radical electrons ('[PbH2]' -> 'plumbylidene'
     "Specific method and retained names", the Blue Book) when the OPSIN in use reads adducts with a radical
     component (``opsin_capabilities.radical_adduct_enabled``), else its λ name ('λ2-plumbane'): the name a fresh best-effort instance gives the
-    piece alone, through the component gate.:func:`_name_component` cannot give it: a neutral one-atom part takes
+    piece alone, through the component gate. :func:`_name_component` cannot give it: a neutral one-atom part takes
     only the table word there."""
     if frag.GetNumAtoms() != 1:
         return None
@@ -1530,7 +1530,7 @@ def _radical_hydride_word(smi: str, frag, style: str) -> Optional[str]:
         return None
     from orthonym.opsin_capabilities import radical_adduct_enabled
     if not radical_adduct_enabled():
-        # OPSIN 2.9.0 reads no radical component; it reads the λ-convention name of the atom ('λ2-plumbane',,
+        # OPSIN 2.9.0 reads no radical component; it reads the λ-convention name of the atom ('λ2-plumbane',
         # ``rules.lambda_component``) as an ordinary one
         from .lambda_component import lambda_component_name
         lam = lambda_component_name(smi)
@@ -1549,14 +1549,14 @@ def _radical_hydride_word(smi: str, frag, style: str) -> Optional[str]:
 
 
 def _component_adduct_name(components: List[Tuple[str, int]], frag_mols, mol, style: str) -> Optional[str]:
-    """The last name of a mixture at the best-effort tier, after:func:`_name_adduct_body` and the element set:
+    """The last name of a mixture at the best-effort tier, after :func:`_name_adduct_body` and the element set:
     every component named alone (a component of more than one heavy atom by the single-component pipeline at the
-    best-effort tier, charged ones included; one of at most one heavy atom by:func:`_one_atom_component_word`),
+    best-effort tier, charged ones included; one of at most one heavy atom by :func:`_one_atom_component_word`),
     cited in the order (``component_sort_key``) with the proportions. "Names are formed by citing the names of
-    individual compounds" "Mixed organic – inorganic adducts", the Blue Book). The name ships only when
+    individual compounds" ("Mixed organic – inorganic adducts", the Blue Book). The name ships only when
     OPSIN reads it back to exactly the drawn structure, charges and hydrogens included
     (``_parse_reproduces_depiction``; a reader that balances the charges of the components fails it), and it is no
-    PIN: "preferred IUPAC names cannot be assigned to mixed adducts"). None for a mixture of one component
+    PIN ("preferred IUPAC names cannot be assigned to mixed adducts"). None for a mixture of one component
     only, or when a component has no name."""
     if len(components) < 2:
         return None
@@ -1631,7 +1631,7 @@ def _zwitterion_drawn_name(ordered, named, mol, style: str) -> Optional[str]:
     is named once more as a fresh outermost naming (own memo scope) with that fallback off
     (``salts.NO_NEUTRAL_ZWITTERION_FALLBACK``): "Ionic centers in the same parent structure"
     (the Blue Book), zwitterionic compounds "are not considered as neutral compounds", and the mixture cites
-    the names of its components,:4667)."""
+    the names of its components."""
     from orthonym.assembly.fragment_naming import name_in_fresh_frame
     from orthonym.perception.ions import _has_true_zwitterion_character
     from .salts import NO_NEUTRAL_ZWITTERION_FALLBACK
@@ -1688,9 +1688,9 @@ def _large_plain_component(smi: str) -> bool:
     """A component over the fresh-frame cap without an exotic centre: the last producer retries it in the fresh frame
     (``_FRESH_FRAME.uncapped``) only once every other component of the mixture has a name. A part that only the
     top-level producers name ('O-[2,5-di(decyl)phenyl] phosphorodithioate', '[bis(3-methylphenyl)phosphanyl]
-    sulfanide') is "named as a compound of its own", the Blue Book), and a mixture with another part
+    sulfanide') is "named as a compound of its own" (the Blue Book), and a mixture with another part
     left unnamed spends no retry (2b plan, -complete.md: 29 of 420 rows slowed by more than 15 s without it).
-    Only for a mixture named by the outermost ``name`` (``name_scope_depth``): a producer that names the pieces of
+    Only for a mixture named by the outermost ``name()`` (``name_scope_depth``): a producer that names the pieces of
     one molecule as a mixture (the hydrazone cut of ``composer._name_oxime_or_hydrazone``) gets no such retry, and
     not after a part tripped a hang budget."""
     return _heavy_atoms(smi) > _FRESH_FRAME_MAX_HEAVY_ATOMS and not _has_exotic_centre(smi)
@@ -1756,7 +1756,7 @@ def _name_adduct_body(mol, canonical_smiles: Optional[str] = None,
                       general_fallback: bool = False,
                       allow_aromatic_general: bool = False,
                       general_fallback_unverified: bool = False) -> Optional[str]:
-    """Name an all-neutral multi-component input per, or None.
+    """Name an all-neutral multi-component input per or None.
 
     Fail-closed refusals (return None; the dispatch cascade then falls
     through to the honest 'unknown organic compound'):
@@ -1770,9 +1770,9 @@ def _name_adduct_body(mol, canonical_smiles: Optional[str] = None,
 
     : ``general_fallback`` / ``allow_aromatic_general`` (default False ->
     byte-identical PIN output) select the ``complete`` tier for the
-    per-component namer (see:func:`_name_component`), so a multi-fragment
+    per-component namer (see :func:`_name_component`), so a multi-fragment
     input whose only unnameable part was a general-engine-only component
-    (silyl-heteroarene, von-Baeyer polyene cage,...) is named under
+    (silyl-heteroarene, von-Baeyer polyene cage, ...) is named under
     ``complete`` instead of abstaining. All other scope (charge / single-atom /
     proportion assembly / ordering) is unchanged.
     """
@@ -1783,7 +1783,7 @@ def _name_adduct_body(mol, canonical_smiles: Optional[str] = None,
     if any(fm is None for fm in frag_mols.values()):
         return None
     # Breadth Job 2: the mixed organic-inorganic widening runs at the best-effort
-    # tier only, the Blue Book: no PIN for a mixed organic-inorganic
+    # tier only (the Blue Book: no PIN for a mixed organic-inorganic
     # adduct), and only for an assembly with an inorganic component: a metal atom,
     # or a charged component with one heavy atom (e.g. '[Cl-]', '[OH-]', '[NH4+]',
     # '[S-2]'), which the single-component pipeline names ('chloride',
@@ -1832,7 +1832,7 @@ def _name_adduct_body(mol, canonical_smiles: Optional[str] = None,
             return None
         if fm.GetNumAtoms() == 1 and fm.GetAtomWithIdx(0).GetSymbol() == 'H' and smi not in _hydrogens:
             # a hydrogen atom or ion is a component only through ``_hydrogen_components``: a hydride beside a metal the
-            # table does not admit to CARBANION_SALTS makes the assembly organometallic for that metal
+            # table does not admit to CARBANION_SALTS makes the assembly organometallic for that metal (
             # INTRODUCTION), and a stray hydrogen atom is no component of a adduct, although each has a name
             # alone ('hydride', 'hydrogen': rules.metal_atoms.lone_atom_name)
             return None

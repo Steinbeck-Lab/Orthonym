@@ -11,7 +11,7 @@ fused heterocycles and polycyclic compounds:
 - dodecahydro- (12 H added)
 - perhydro- (fully saturated, no locants needed)
 
-IUPAC 2013 Blue Book:
+IUPAC 2013 Blue Book
 "Prefixes 'dihydro', 'tetrahydro', etc. indicate the addition of hydrogen
 to specified positions of an otherwise unsaturated parent structure."
 
@@ -77,10 +77,10 @@ def detect_partial_saturation(
         - 'is_perhydro': True if fully saturated
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCCN2') # tetrahydroquinoline
+        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCCN2')  # tetrahydroquinoline
         >>> result = detect_partial_saturation(mol, 'c1ccc2ncccc2c1')
         >>> result['prefix']
-        'hexahydro' # 3 sp3 carbons * 2 = 6H
+        'hexahydro'  # 3 sp3 carbons * 2 = 6H
     """
     if mol is None:
         return None
@@ -192,7 +192,7 @@ def get_saturation_locants(
         Sorted list of locants for saturation prefix
 
     Examples:
-        >>> atom_to_locant = {0: 1, 1: 2, 2: 3, 3: 4,...}
+        >>> atom_to_locant = {0: 1, 1: 2, 2: 3, 3: 4, ...}
         >>> get_saturation_locants(mol, [0, 1, 2, 3], atom_to_locant)
         [1, 2, 3, 4]
     """
@@ -321,9 +321,9 @@ def analyze_saturation_for_naming(
         Formatted saturation prefix string, or None if no saturation
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCCN2') # tetrahydroquinoline
-        >>> parent = 'c1ccc2ncccc2c1' # quinoline
-        >>> atom_to_locant = {...} # IUPAC locant mapping
+        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCCN2')  # tetrahydroquinoline
+        >>> parent = 'c1ccc2ncccc2c1'  # quinoline
+        >>> atom_to_locant = {...}  # IUPAC locant mapping
         >>> analyze_saturation_for_naming(mol, parent, atom_to_locant)
         '1,2,3,4-tetrahydro'
     """
@@ -363,7 +363,7 @@ def _carbocyclic_mancude_parents_by_size(n_ring_atoms: int) -> Tuple[str, ...]:
 
     Returning every same-size candidate (e.g. naphthalene AND azulene at 10;
     anthracene AND phenanthrene at 14) is safe: the bond-order-agnostic
-    automorphism match in:func:`_match_mancude_parent_numbering` only succeeds
+    automorphism match in :func:`_match_mancude_parent_numbering` only succeeds
     for the parent whose *connectivity* matches, so a mismatched same-size
     parent is silently skipped (fail-closed — never a wrong parent guess).
     """
@@ -402,7 +402,7 @@ def _match_mancude_parent_numbering(
     the LOWEST locant set FIRST to the principal-characteristic-group ring atoms
     (``pcg_ring_atoms``, — the suffix outranks hydro), then to the
     hydro positions (the sp3 ring atoms), then to the residual ring double bonds
-    — IUPAC 2013 (c), (e).
+    — IUPAC 2013 (e).
 
     Returns ``(parent_name, {atom_idx: locant})`` for the winning numbering, or
     ``None`` if no candidate's skeleton matches the ring system exactly (fail
@@ -457,7 +457,7 @@ def _match_mancude_parent_numbering(
                 min(_locant_key(atom_to_locant[i]), _locant_key(atom_to_locant[j]))
                 for i, j in ring_double_bonds
             )
-            #: a ring principal-characteristic-group suffix takes the
+            # a ring principal-characteristic-group suffix takes the
             # lowest locant FIRST — before hydro and before detachable prefixes.
             if pcg_ring_atoms:
                 pcg_locs = sorted(
@@ -466,7 +466,7 @@ def _match_mancude_parent_numbering(
                 )
             else:
                 pcg_locs = []
-            # /: after PCG + hydro + ene, the detachable
+            # / after PCG + hydro + ene, the detachable
             # substituents take the lowest locants (breaks ties among equivalent
             # numberings, e.g. 5-methyl- vs 8-methyl-tetrahydronaphthalene).
             if substituent_ring_atoms:
@@ -484,7 +484,7 @@ def _match_mancude_parent_numbering(
     return best
 
 
-#: a ring carbon bearing an exocyclic -C(=O)OH is a ring
+# a ring carbon bearing an exocyclic -C(=O)OH is a ring
 # 'carboxylic acid' PCG. Named as the '-carboxylic acid' suffix on a
 # partially-saturated named-carbocycle parent; the acid carbon is exocyclic
 # (not a ring atom), so it never enters the ring numbering — the ring carbon it
@@ -512,17 +512,17 @@ def _partial_sat_pcg_ring_atoms(mol, fused_ring_atoms: Set[int]) -> Set[int]:
 # "(1) 5,6,7,8-tetrahydronaphthalen-2-ol (PIN)". The hydroxy oxygen is
 # exocyclic, so the ring carbon it hangs off is the locant-bearing atom.
 _RING_OH_SMARTS = Chem.MolFromSmarts('[#6;R][OX2H1]')
-# A PRIMARY amine (-NH2) on a ring carbon -> the '-amine' suffix /
+# A PRIMARY amine (-NH2) on a ring carbon -> the '-amine' suffix (/
 # -adjacent; `1,2,3,4-tetrahydronaphthalen-1-amine` is the PIN at
 # the Blue Book). Neutral, exactly two H, single bond.
 _RING_NH2_SMARTS = Chem.MolFromSmarts('[#6;R][NX3;H2;+0]')
-# A ring carbon bearing an exocyclic -O-OH -> the '-peroxol' suffix Hydroperoxides, the Blue Book;
-# '1,2,3,4-tetrahydronaphthalene-1-peroxol (PIN)',:27948). class 18: junior to the hydroxy compounds
+# A ring carbon bearing an exocyclic -O-OH -> the '-peroxol' suffix (Hydroperoxides, the Blue Book;
+# '1,2,3,4-tetrahydronaphthalene-1-peroxol (PIN)'). class 18: junior to the hydroxy compounds
 # (class 17) and senior to the amines (class 19).
 _RING_OOH_SMARTS = Chem.MolFromSmarts('[#6;R][OX2;+0][OX2H1;+0]')
 
 # Suffix spelling per PCG kind. The '-ol' form elides the parent's terminal 'e'
-# only when no multiplying prefix intervenes (a)): the Blue Book prints
+# only when no multiplying prefix intervenes: the Blue Book prints
 # BOTH `naphthalen-4a(2H)-ol (PIN)` and `naphthalene-4a,8a-diol (PIN)`
 # (the Blue Book).
 from .partial_sat_group_suffix import GROUP_SUFFIX, group_pcg_atoms  # noqa: E402
@@ -553,7 +553,7 @@ def _partial_sat_pcg_scoped(
     mol, fused_ring_atoms: Set[int]
 ) -> Tuple[Optional[str], Set[int]]:
     """The SENIOR ring principal-characteristic-group of a partially-saturated
-    fused carbocycle, as ``(kind, ring_atoms)`` — ``(None, set)`` when there
+    fused carbocycle, as ``(kind, ring_atoms)`` — ``(None, set())`` when there
     is none.
 
     ``kind`` is ``'carboxylic_acid'`` or ``'ol'``.
@@ -569,7 +569,7 @@ def _partial_sat_pcg_scoped(
     (``(1,2,3,4-tetrahydronaphthalen-2-yl)methanol``, not an ``-ol``).
 
     Single source of truth: both the numbering primitive (which must give the
-    PCG the lowest locants, and the assembler (which spells the
+    PCG the lowest locants) and the assembler (which spells the
     suffix) read this one answer, so the two can never disagree.
     """
     acid = _partial_sat_pcg_ring_atoms(mol, fused_ring_atoms)
@@ -586,7 +586,7 @@ def _partial_sat_pcg_scoped(
             ol_oxygens.add(oxygen)
     if not ol_ring:
         # No ring -OH: the next-junior scoped suffixes this path spells are the
-        # hydroperoxide and then the primary amine puts both below the
+        # hydroperoxide and then the primary amine (puts both below the
         # alcohols, so -ol above always wins when present).
         peroxol = _partial_sat_pcg_peroxol(mol, fused_ring_atoms)
         if peroxol[0]:
@@ -615,7 +615,7 @@ def _partial_sat_pcg_peroxol(
 ) -> Tuple[Optional[str], Set[int]]:
     """The '-peroxol' PCG of a partially-saturated fused carbocycle: ring carbons each bearing one
     exocyclic -O-OH. Scoped FAIL-CLOSED as the '-ol' path is: the only heteroatoms present are those oxygens, neutral
-    and non-radical, so the hydroperoxide is provably the senior characteristic group. ``(None, set)`` when it does
+    and non-radical, so the hydroperoxide is provably the senior characteristic group. ``(None, set())`` when it does
     not apply."""
     if _RING_OOH_SMARTS is None:
         return (None, set())
@@ -645,7 +645,7 @@ def _partial_sat_pcg_amine(
     alcohols/acids, both already handled above), one -NH2 per ring carbon,
     neutral non-radical. An -NH2 on an EXOCYCLIC carbon is out of scope (that
     carbon is the parent), and an N-substituted amine is deferred (v1 primary
-    only). ``(None, set)`` when it does not apply."""
+    only). ``(None, set())`` when it does not apply."""
     if _RING_NH2_SMARTS is None:
         return (None, set())
     am_ring: Set[int] = set()
@@ -719,7 +719,7 @@ def detect_carbocyclic_partial_saturation(
     3. Matching the ring system size and structure to known parents
     4. Computing the saturation prefix based on sp3 count
 
-    IUPAC 2013 Blue Book:
+    IUPAC 2013 Blue Book
     - tetrahydronaphthalene: 4 sp3 atoms = tetrahydro prefix
     - dihydronaphthalene: 2 sp3 atoms = dihydro prefix
     - decahydronaphthalene (decalin): all sp3 = perhydro or decahydro
@@ -743,15 +743,15 @@ def detect_carbocyclic_partial_saturation(
           consumers must inherit it rather than re-derive one.
         - 'pcg_kind': 'carboxylic_acid' | 'ol' | None — the senior ring
           principal characteristic group, which was given the lowest locants
-          (see:func:`_partial_sat_pcg`)
+          (see :func:`_partial_sat_pcg`)
         - 'pcg_ring_atoms': the ring atoms carrying it (empty when None)
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCCC2') # tetrahydronaphthalene
-        >>> ri = mol.GetRingInfo
-        >>> ring_atoms = set
-        >>> for ring in ri.AtomRings:
-        ... ring_atoms.update(ring)
+        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCCC2')  # tetrahydronaphthalene
+        >>> ri = mol.GetRingInfo()
+        >>> ring_atoms = set()
+        >>> for ring in ri.AtomRings():
+        ...     ring_atoms.update(ring)
         >>> result = detect_carbocyclic_partial_saturation(mol, ring_atoms)
         >>> result['prefix']
         'tetrahydro'
@@ -822,7 +822,7 @@ def detect_carbocyclic_partial_saturation(
             return None
 
     # Residual non-aromatic ring C=C double bonds — needed both to choose the
-    # lowest-locant numbering (e)) and to recognise full saturation.
+    # lowest-locant numbering and to recognise full saturation.
     ring_double_bonds: List[Tuple[int, int]] = []
     for bond in bonds_of(mol):
         if bond.GetBondType() != Chem.BondType.DOUBLE or bond.GetIsAromatic():
@@ -931,7 +931,7 @@ def _locant_key(loc: Union[int, str, Tuple[int, str]]) -> Tuple[int, str]:
 
 def _locant_display(loc: Union[int, str, Tuple[int, str]]) -> str:
     """Render a locant (int / ``(int, str)`` tuple / ``'4a'`` string) as the
-    string used in a name (``4a``, ``8a``, ``1``...)."""
+    string used in a name (``4a``, ``8a``, ``1`` ...)."""
     if isinstance(loc, tuple):
         return f"{loc[0]}{loc[1]}"
     return str(loc)
@@ -947,7 +947,7 @@ def name_hydrogenated_fused_carbocycle(mol: Chem.Mol) -> Optional[str]:
     (``decahydro``) name for any non-aromatic two-ring carbocycle, dropping the
     residual double bond and naming a different molecule.
 
-    Algorithm (IUPAC 2013:
+    Algorithm (IUPAC 2013):
       1. Require a two-ring, all-carbon, non-aromatic system with >= 1 residual
          ring double bond (fully-saturated systems are handled as ``perhydro``
          elsewhere -> return None here).
@@ -956,7 +956,7 @@ def name_hydrogenated_fused_carbocycle(mol: Chem.Mol) -> Optional[str]:
       3. Enumerate every automorphic numbering of the parent skeleton onto the
          molecule (bond-order-agnostic substructure match), and pick the one
          giving the LOWEST locant set to the ``hydro`` prefixes (the sp3 ring
-         atoms), then to the residual double bonds (e)(i)).
+         atoms), then to the residual double bonds ((i)).
       4. Emit ``<locants>-<count>hydro<parent>`` (e.g.
          ``1,2,3,4,4a,5,6,8a-octahydronaphthalene``).
 
@@ -1005,7 +1005,7 @@ def name_hydrogenated_fused_carbocycle(mol: Chem.Mol) -> Optional[str]:
     if not ring_double_bonds:
         return None
 
-    # Atom-conservation veto (R12,: this emitter produces only a bare
+    # Atom-conservation veto (R12): this emitter produces only a bare
     # `<locants>-<prefix><parent>` name with NO substituent slot, so any exocyclic
     # heavy-atom neighbour on a ring atom (e.g. the two ring-fusion -OH of
     # naphthalene-4a,8a-diol) would be silently DROPPED, naming a different
@@ -1067,7 +1067,7 @@ def name_hydrogenated_fused_carbocycle(mol: Chem.Mol) -> Optional[str]:
     n_canonical = canonical_mol.GetNumAtoms()
 
     # Choose the numbering minimizing (hydro-locant set, then residual-double-bond
-    # locant set) per (e)(i) (lowest locants to hydro prefixes + ene).
+    # locant set) per (i) (lowest locants to hydro prefixes + ene).
     best_key = None
     best_map: Optional[Dict[int, Any]] = None
     for match in matches:
@@ -1100,10 +1100,10 @@ def name_hydrogenated_fused_carbocycle(mol: Chem.Mol) -> Optional[str]:
 
 # =============================================================================
 # Added-indicated-hydrogen -ol / -amine suffix on a mancude naphthalene
-# / — the -ol/-amine sibling of name_cyclic_oxo_compound
+# (/) — the -ol/-amine sibling of name_cyclic_oxo_compound
 # =============================================================================
 
-# Suffix word by PCG kind + count. -ol/-amine are vowel-initial (a)
+# Suffix word by PCG kind + count. -ol/-amine are vowel-initial (
 # elides the parent's terminal 'e' at count 1); the multiplied 'di-/tri-' forms
 # are consonant-initial (keep it) — the two BB PINs are `naphthalen-4a(2H)-ol`
 # and `naphthalene-4a,8a-diol` (the Blue Book).
@@ -1115,7 +1115,7 @@ _ADDED_H_SUFFIX_WORDS: Dict[str, Dict[int, str]] = {
 
 def name_added_h_fused_carbocycle_suffix(mol: Chem.Mol) -> Optional[str]:
     """Name a mancude naphthalene bearing an -ol/-amine (di-) suffix that needs
-    'added indicated hydrogen' /, e.g. ``naphthalen-4a(2H)-ol``,
+    'added indicated hydrogen' (/), e.g. ``naphthalen-4a(2H)-ol``,
     ``naphthalen-4a(2H)-amine``, ``naphthalene-2,4a(2H)-diamine``,
     ``naphthalene-4a,8a-diol``.
 
@@ -1125,9 +1125,9 @@ def name_added_h_fused_carbocycle_suffix(mol: Chem.Mol) -> Optional[str]:
     OPSIN, so the round-trip gate cannot choose between them and this producer
     must spell the PIN directly.
 
-    This is the -ol/-amine sibling of:func:`name_cyclic_oxo_compound`: the -one
+    This is the -ol/-amine sibling of :func:`name_cyclic_oxo_compound`: the -one
     suffix carbon is sp2 (exocyclic C=O) whereas the -ol/-amine suffix carbon is
-    itself sp3, but the added-indicated-hydrogen mechanism max
+    itself sp3, but the added-indicated-hydrogen mechanism (max
     noncumulative double bonds; a pair of suffixes that removes a
     double bond needs no added H) is the same, so the maximum matching of the
     reduced ring atoms is reused.
@@ -1136,7 +1136,7 @@ def name_added_h_fused_carbocycle_suffix(mol: Chem.Mol) -> Optional[str]:
     no specified stereo, whose ring system is exactly the naphthalene skeleton
     (two ortho-fused 6-membered all-carbon rings, 10 atoms), NON-aromatic (an
     aromatic ring routes to the PAH partial-saturation path). The senior ring PCG
-    must be an -ol or -amine (via:func:`_partial_sat_pcg`, which already scopes
+    must be an -ol or -amine (via :func:`_partial_sat_pcg`, which already scopes
     fail-closed to molecules whose only heteroatoms are the suffix O/N). Every sp2
     ring atom must be covered by an intra-ring C=C (no exocyclic unsaturation),
     every suffix carbon must be sp3, and there must be NO hydro prefix (every
@@ -1144,7 +1144,7 @@ def name_added_h_fused_carbocycle_suffix(mol: Chem.Mol) -> Optional[str]:
     hydro-prefixed forms are a separate build.
 
     Numbering + added-indicated-H: the reduced (sp3) ring atoms are matched
-     adjacent pair = removed double bond -> no added H); an unmatched
+    (adjacent pair = removed double bond -> no added H); an unmatched
     reduced atom needs one added/indicated hydrogen, cited ``(nH)`` after the
     suffix locant(s), UNLESS it is a ring-fusion carbon already bearing the suffix
     (its hydrogen is consumed by the suffix and marked only by the suffix locant).
@@ -1189,7 +1189,7 @@ def name_added_h_fused_carbocycle_suffix(mol: Chem.Mol) -> Optional[str]:
         if atom.GetSymbol() != 'C' or atom.GetIsAromatic():
             return None
 
-    # The senior ring PCG must be an -ol or -amine /. The helper
+    # The senior ring PCG must be an -ol or -amine (/). The helper
     # scopes fail-closed to molecules whose only heteroatoms are the suffix O/N
     # (one per ring carbon, neutral non-radical), so the suffix choice is safe.
     pcg_kind, pcg_ring_atoms = _partial_sat_pcg(mol, ring_atoms)
@@ -1283,7 +1283,7 @@ def name_added_h_fused_carbocycle_suffix(mol: Chem.Mol) -> Optional[str]:
         for idx in ring_atoms
     }
 
-    # Adjacency among the reduced set (for the maximum matching,.
+    # Adjacency among the reduced set (for the maximum matching).
     sat_adj: Dict[int, Set[int]] = {i: set() for i in sp3_atoms}
     for bond in bonds_of(mol):
         i, j = bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()
@@ -1300,7 +1300,7 @@ def name_added_h_fused_carbocycle_suffix(mol: Chem.Mol) -> Optional[str]:
         if set(loc) != ring_atoms:
             continue
         # Maximum matching of the reduced ring atoms: matched adjacent pairs remove
-        # a ring double bond -> no added H); unmatched atoms each need
+        # a ring double bond (-> no added H); unmatched atoms each need
         # one added/indicated H.
         matched, unmatched = _max_oxo_matching(sat_adj, sp3_atoms, loc)
         # A matched (double-bond-removing) pair must be TWO suffix carbons; a
@@ -1334,7 +1334,7 @@ def name_added_h_fused_carbocycle_suffix(mol: Chem.Mol) -> Optional[str]:
     suffix_word = words.get(count) if words else None
     if suffix_word is None:
         return None
-    # (a): elide the parent's terminal 'e' only before a vowel-initial
+    # elide the parent's terminal 'e' only before a vowel-initial
     # suffix (single -ol/-amine); the multiplied di-/tri- forms keep it.
     stem = parent[:-1] if (parent.endswith('e') and suffix_word[0] in 'aeiou') else parent
     sloc = render_locants(_locant_display(x) for x in suffix_locs)
@@ -1348,7 +1348,7 @@ def name_added_h_fused_carbocycle_suffix(mol: Chem.Mol) -> Optional[str]:
 
 
 def name_hydro_fused_chalcogen_suffix(mol: Chem.Mol) -> Optional[str]:
-    """ (BB 27935): -OOH on an sp3 carbon of a partially saturated
+    """(the Blue Book): -OOH on an sp3 carbon of a partially saturated
     fused carbocycle -> '<hydro-parent>-<locant>-peroxol' (BB verbatim PIN:
     1,2,3,4-tetrahydronaphthalene-1-peroxol).
 
@@ -1397,14 +1397,14 @@ def name_hydro_fused_chalcogen_suffix(mol: Chem.Mol) -> Optional[str]:
 
 
 # =============================================================================
-# Added indicated hydrogen + ring-ketone suffix (d) /
+# Added indicated hydrogen + ring-ketone suffix (/)
 # =============================================================================
 
 
 def _ring_carbonyl_carbons(mol, ring_set: Set[int]) -> List[int]:
     """Ring carbons bearing an exocyclic ketone-type =O (suitable for an -one /
     -dione suffix). Covers ketone, lactam, and lactone carbonyls on mancude
-    rings — all named with the -one suffix per P-64.2.2.2."""
+    rings — all named with the -one suffix per."""
     out: List[int] = []
     for idx in ring_set:
         atom = mol.GetAtomWithIdx(idx)
@@ -1433,7 +1433,7 @@ def _ring_imine_carbons(mol, ring_set: Set[int],
     ``include_nsub=True`` an N-substituted imine (degree 2, =N-R where the single
     non-ring neighbour is a carbon substituent) also qualifies; the N-substituent
     is then rendered by the caller as an ``N``-locanted prefix
-    (``N1,N4-dimethylnaphthalene-1,4-diimine``, /. A charged
+    (``N1,N4-dimethylnaphthalene-1,4-diimine``, /). A charged
     =N(+) is out of scope in both modes (fail closed)."""
     out: List[int] = []
     for idx in ring_set:
@@ -1462,7 +1462,7 @@ def _ring_imine_carbons(mol, ring_set: Set[int],
 def _ring_chalcogenone_carbons(mol, ring_set: Set[int], symbol: str) -> List[int]:
     """: ring carbons bearing an exocyclic ketone-type ``=S``/``=Se``
     (thione / selone), the heavier-chalcogen analogues of the ``-one`` ketone
-    suffix chalcogen replacement; e.g. ``pyridine-2(1H)-thione``,
+    suffix (chalcogen replacement; e.g. ``pyridine-2(1H)-thione``,
     ``pyrimidine-2,4(1H,3H)-dithione``). Mirrors ``_ring_carbonyl_carbons``
     exactly but for ``symbol`` in {'S','Se'} (and 'O' for parity); the exocyclic
     chalcogen must be terminal (degree 1) so a RING sulfur (thiophene) or a
@@ -1534,7 +1534,7 @@ def _collect_subtree(mol, start: int, blocked: Set[int]) -> Set[int]:
 
 
 def _elide_terminal_e(stem: str) -> str:
-    """Elide a terminal 'e' before a vowel-initial suffix (a)): naphthalene
+    """Elide a terminal 'e' before a vowel-initial suffix: naphthalene
     -> naphthalen (before -one); kept before -dione/-trione (consonant)."""
     return stem[:-1] if stem.endswith('e') else stem
 
@@ -1641,9 +1641,9 @@ def _monocyclic_intrinsic_ih_oxo_parents(mol, ring_set):
     indicated-H positions of a 6-ring with the heteroatom at locant 1 are 2 and
     4 (positions 3/5 cannot carry two noncumulative double bonds; 6 ≡ 2), so two
     parent isomers per direction are offered. Returns
-    ``[(name, [(loc, {})], ih_locants),...]``; the carbonyl-at-indicated-H
-    constraint in:func:`name_cyclic_oxo_compound` selects the correct isomer
-    and ring direction. Returns ```` (fail-closed) for any other ring.
+    ``[(name, [(loc, {})], ih_locants), ...]``; the carbonyl-at-indicated-H
+    constraint in :func:`name_cyclic_oxo_compound` selects the correct isomer
+    and ring direction. Returns ``[]`` (fail-closed) for any other ring.
     """
     from .heterocycles import _macrocycle_ordered_ring
     if len(ring_set) != 6:
@@ -1675,9 +1675,9 @@ def _monocyclic_intrinsic_ih_oxo_parents(mol, ring_set):
 @lru_cache(maxsize=None)
 def _catalog_entry_is_mancude(smiles: str) -> bool:
     """True when the catalog structure ``smiles`` is a mancude ring system: it has the
-    maximum number of noncumulative ring double bonds its ring atoms allow,
+    maximum number of noncumulative ring double bonds its ring atoms allow (
     the Blue Book), at least one. Only a mancude parent can take a ketone by
-    substitution of its indicated hydrogen or by added hydrogen,:28410); a
+    substitution of its indicated hydrogen or by added hydrogen; a
     saturated entry ('quinolizidine') made 'quinolizidin-4-one' for 4H-quinolizin-4-one,
     and a ketone entry ('acridone', 'xanthine') has a ring atom with no ring double bond
     where its parent has one. The test is the engine's own mancude predicate
@@ -1741,7 +1741,7 @@ def _oxo_catalog_entry(cs, numbering):
             # atoms attached only by single ring bonds (not in a ring double
             # bond) that carry hydrogen. These sit on CARBON (1H-indene,
             # 2H-/4H-chromene) OR on NITROGEN (9H-purine, 1H-indole,
-            # 1H-benzimidazole, 9H-carbazole,...). Nitrogen was previously
+            # 1H-benzimidazole, 9H-carbazole, ...). Nitrogen was previously
             # excluded, so an N-indicated-H parent reported NO intrinsic IH; the
             # carbonyl-at-IH validity check below was then bypassed and the
             # catalog's baked-in tautomer label (e.g. "9H-") was emitted without
@@ -1771,7 +1771,7 @@ def _resolve_oxo_parent(mol, ring_atoms, monocyclic: Optional[bool] = None,
                         alternative_indicated_h: bool = False):
     """Resolve the mancude parent(s) of a ring-ketone's ring system.
 
-    Returns a list of ``(parent_name, [(locant_map, parentH_map),...], ih_locants)``
+    Returns a list of ``(parent_name, [(locant_map, parentH_map), ...], ih_locants)``
     candidates (empty list if none resolve). ``locant_map``: mol-atom -> IUPAC
     locant. ``ih_locants``: the set of locants carrying INTRINSIC indicated
     hydrogen in this parent (a >CH2 in the otherwise mancude system, e.g. {2} for
@@ -1785,7 +1785,7 @@ def _resolve_oxo_parent(mol, ring_atoms, monocyclic: Optional[bool] = None,
     ``alternative_indicated_h``: a fused catalog parent with ONE intrinsic
     indicated hydrogen is also offered with that hydrogen at every other
     peripheral carbon where the ring system stays mancude ('2H-indole' beside the
-    catalog's '1H-indole'), so a ketone there can take it,
+    catalog's '1H-indole'), so a ketone there can take it (
     :func:`_alternative_indicated_h_parents`).
     """
     from ..data.fused_heterocycles import FUSED_HETEROCYCLE_DATA
@@ -1856,7 +1856,7 @@ def _resolve_oxo_parent(mol, ring_atoms, monocyclic: Optional[bool] = None,
 
         def _hk(loc):
             # (the Blue Book): "The locant '1' is given to a
-            # heteroatom that occurs first in the seniority sequence... The
+            # heteroatom that occurs first in the seniority sequence ... The
             # numbering is then chosen to give lowest locants to heteroatoms
             # considered as a set" -- the senior heteroatom at 1 outranks the
             # lowest set ('1,3,4-oxadiazol-2(3H)-one', not a numbering with a
@@ -1888,7 +1888,7 @@ def _resolve_oxo_parent(mol, ring_atoms, monocyclic: Optional[bool] = None,
     # Only MANCUDE parents are valid oxo-parents: the ketone substitutes an
     # indicated-H >CH2 and the added-IH/hydro is computed RELATIVE to the mancude
     # ring. A SATURATED catalog entry (chromane, thiochromane, 2,3-dihydro-1-
-    # benzofuran,...) is NOT a mancude parent — matching it would make a fused
+    # benzofuran, ...) is NOT a mancude parent — matching it would make a fused
     # saturated ketone (chroman-4-one) inherit the saturated parent's hydro
     # pattern instead of re-deriving the lowest-locant form. Skip
     # any entry flagged saturated by its name ('hydro') or ring_system.
@@ -1953,18 +1953,18 @@ def _has_perfect_matching(mol, nodes) -> bool:
 def _alternative_indicated_h_parents(name, cmol, numbering, ih_locants):
     """The other single-indicated-hydrogen forms of a fused catalog parent.
 
-     (the Blue Book): "When there are an equal number of
-    indicated hydrogen atoms and principal characteristic groups..., the
+    (the Blue Book): "When there are an equal number of
+    indicated hydrogen atoms and principal characteristic groups ..., the
     indicated hydrogen atoms are placed at peripheral atoms that will accommodate
-    these principal characteristic groups... Locants for hydro prefixes are those
+    these principal characteristic groups ... Locants for hydro prefixes are those
     of the saturated positions" ('2-(1,3,4,5-tetrahydro-2H-2-benzazepin-2-yl)
-    ethan-1-ol (PIN)',:24774). The catalog holds one tautomer per ring system
+    ethan-1-ol (PIN)'). The catalog holds one tautomer per ring system
     ('1H-indole'); a ketone at C-2 needs '2H-indole' -> '1,3-dihydro-2H-indol-2-
     one'. Offered at a peripheral CARBON p (two ring bonds, a double-bond atom of
     the catalog form) when the ring system with p as its only sp3 atom still has
     a Kekule arrangement over every other double-bond atom, the catalog's own
     indicated-hydrogen atom included (it must be a C or N with two ring bonds).
-    Returns ``[(name, locant)]``;  for anything else."""
+    Returns ``[(name, locant)]``; [] for anything else."""
     import re as _re
     if len(ih_locants) != 1:
         return []
@@ -2046,7 +2046,7 @@ def _carries_ring_hydrogen(mol, idx: int, ring_set) -> bool:
     keeps a free valence after its bonds to the ring system. (the Blue Book)
     gives indicated hydrogen to a ring atom "with a bonding number of three or higher
     connected to adjacent ring atoms by single bonds only, and carrying one or more hydrogen
-    atoms", and (:24693) added hydrogen to "a ring atom that is attached to adjacent
+    atoms", and added hydrogen to "a ring atom that is attached to adjacent
     ring atoms by single bonds only". A neutral ring nitrogen with three ring bonds (the
     bridgehead of indolizine or quinolizine) carries no hydrogen in either form
     ('indolizin-3(2H)-one', not '...-3(2H,4H)-one'); a boron, silicon or phosphorus atom with
@@ -2063,25 +2063,25 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
                              pseudoketone_rings_equal: bool = False) -> Optional[str]:
     """Name an UNSUBSTITUTED cyclic ketone / dione on a mancude ring system,
     emitting the preferred IUPAC name with added indicated hydrogen and/or hydro
-    prefixes (IUPAC / / /.
+    prefixes (IUPAC / / /).
 
     Worked examples (all OPSIN-2.9.0 round-trip + Blue-Book verified):
-        ``O=c1cccc[nH]1`` -> ``pyridin-2(1H)-one``
-        ``O=c1ccc2ccccc2[nH]1`` -> ``quinolin-2(1H)-one``
-        ``O=c1c2ccccc2[nH]c2ccccc12`` -> ``acridin-9(10H)-one``
-        ``O=C1CC=Cc2ccccc21`` -> ``naphthalen-1(2H)-one``
-        ``O=C1CCCc2ccccc21`` -> ``3,4-dihydronaphthalen-1(2H)-one``
-        ``O=C1C=CC(=O)c2ccccc21`` -> ``naphthalene-1,4-dione`` (no added-H,
+        ``O=c1cccc[nH]1``              -> ``pyridin-2(1H)-one``
+        ``O=c1ccc2ccccc2[nH]1``        -> ``quinolin-2(1H)-one``
+        ``O=c1c2ccccc2[nH]c2ccccc12``  -> ``acridin-9(10H)-one``
+        ``O=C1CC=Cc2ccccc21``          -> ``naphthalen-1(2H)-one``
+        ``O=C1CCCc2ccccc21``           -> ``3,4-dihydronaphthalen-1(2H)-one``
+        ``O=C1C=CC(=O)c2ccccc21`` -> ``naphthalene-1,4-dione`` (no added-H)
         ``O=c1[nH]c(=O)c2ccccc2[nH]1`` -> ``quinazoline-2,4(1H,3H)-dione``
-        ``O=C1C=Cc2ccccc21`` -> ``1H-inden-1-one`` (intrinsic-IH parent)
-        ``O=C1CCc2ccccc21`` -> ``2,3-dihydro-1H-inden-1-one``
+        ``O=C1C=Cc2ccccc21``           -> ``1H-inden-1-one``           (intrinsic-IH parent)
+        ``O=C1CCc2ccccc21``            -> ``2,3-dihydro-1H-inden-1-one``
 
     Method: identify the mancude parent + numbering; the carbonyl C(s) take the
     -one/-dione suffix; ring atoms carrying an EXTRA hydrogen vs the mancude
     parent (an N-H or a >CH2) split, by a maximum matching of the ring graph,
     into hydro positions (matched pairs = reduced ring C=C) and added-indicated-H
     positions (unmatched, cited as ``(nH)`` after the suffix locant). Lowest
-    locants go to the suffix, then added-IH, then hydro /.
+    locants go to the suffix, then added-IH, then hydro (/).
 
     Tightly fail-closed (returns None — never a wrong name):
       * >= 1 ring carbonyl; UNSUBSTITUTED (ring + carbonyl O's only);
@@ -2108,9 +2108,9 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
     # connected by a single bond, sharing 0-1 atoms) is a SUBSTITUENT, not part of
     # the parent, so it must be excluded from ring_set (else _resolve_oxo_parent
     # can't match the parent skeleton, and the carbonyl/substituent split breaks).
-    # Suffix source: a ring exocyclic =O (ketone/lactam/lactone -one,
+    # Suffix source: a ring exocyclic =O (ketone/lactam/lactone -one)
     # OR, when there is NO ring =O anywhere, a ring exocyclic bare =NH (imine,
-    #. Imine is the LAST seniority class #52), so a
+    #). Imine is the LAST seniority class (#52), so a
     # ring bearing BOTH =O and =NH keeps the -one suffix + 'imino' prefix — that
     # path stays on the =O branch below and is byte-identical. The added-indicated-
     # hydrogen engine (matching + numbering + (nH) formatting) is suffix-agnostic.
@@ -2119,7 +2119,7 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
     suffix_hetero_name = 'oxo'
     all_carbonyls = set(_ring_carbonyl_carbons(mol, all_ring_atoms))
     if not all_carbonyls:
-        #: heavier-chalcogen ketone analogues replacement) — thione
+        #: heavier-chalcogen ketone analogues (replacement) — thione
         # (=S), then selone (=Se) — are senior to imine and take the -thione /
         # -selone suffix with the SAME added-indicated-H numbering as -one (the
         # engine is suffix-agnostic). Previously these fell through to the
@@ -2143,7 +2143,7 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
         all_carbonyls = set(_ring_imine_carbons(mol, all_ring_atoms))
         if not all_carbonyls:
             # N-substituted ring imine (=N-R), rendered with an N-locant prefix
-            # (N1,N4-dimethylnaphthalene-1,4-diimine, /. The
+            # (N1,N4-dimethylnaphthalene-1,4-diimine, /). The
             # quinoid-diimine mirror of the =O quinone path above; the -imine
             # suffix machinery is suffix-agnostic and the N-substituent(s) are
             # rendered after the base name below.
@@ -2167,7 +2167,7 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
     if pseudoketone_rings_equal:
         # (branch review fixes): among the ring systems that carry ring
         # carbonyls, the parent is the one with more of them, then the senior one
-        # by (the Blue Book-19417) -- not the first one met.
+        # by (the Blue Book) -- not the first one met.
         from .lactones import _ring_system_seniority_key
         _cands = []
         for _c in sorted(all_carbonyls):
@@ -2303,7 +2303,7 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
             return any(b.GetBondType() == Chem.BondType.DOUBLE
                        and b.GetOtherAtom(at).GetAtomicNum() not in (1, 6)
                        for b in at.GetBonds())
-        # Branch review fixes, the Blue Book): with
+        # Branch review fixes (the Blue Book): with
         # ``pseudoketone_rings_equal`` (the caller has found THIS ring system the
         # senior one) a ring carbonyl of another ring system -- a lactone, a lactam
         # or a ring ketone -- is a pseudoketone of the same class as the -one here,
@@ -2403,7 +2403,7 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
             adj[i].add(j)
             adj[j].add(i)
 
-    # (g) (the Blue Book): when every earlier criterion ties,
+    # (the Blue Book): when every earlier criterion ties,
     # "lowest locants for the substituent cited first as a prefix in the name".
     # Name each ring substituent once (its real prefix name, as cited) so the
     # numbering key below can end with (alpha key, locant) pairs -- without it a
@@ -2440,7 +2440,7 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
         parent_name, pairs, ih_locants = _cand[:3]
         # an alternative indicated-hydrogen tautomer ('2H-indole') exists only for
         # (as many indicated hydrogens as suffixes, all at them);
-        # with fewer, (1) (:24808) keeps the parent's own lowest-
+        # with fewer, keeps the parent's own lowest-
         # locant indicated hydrogen ('3,7-dihydro-1H-purine-2,6-dione', not
         # '2H-purine-2,6(1H,3H,7H)-dione')
         _alt_only_at_suffixes = len(_cand) > 3 and _cand[3]
@@ -2464,8 +2464,8 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
                 # double bonds) from the parent ring structure." A parent whose
                 # indicated hydrogen sits on a ring NITROGEN keeps it (the N-H or
                 # N-R of the molecule), and the suffixes take the other ring
-                # positions: '1H-pyrrole-2,5-dione (PIN)' (:33843), '1-hydroxy-
-                # 1H-pyrrole-2,5-dione (PIN)' (:29597). Only that case is named
+                # positions: '1H-pyrrole-2,5-dione (PIN)', '1-hydroxy-
+                # 1H-pyrrole-2,5-dione (PIN)'. Only that case is named
                 # here: every indicated-H atom is an N at a saturated position
                 # and NO other ring atom is saturated (no added indicated
                 # hydrogen, no hydro prefix); anything else stays declined.
@@ -2490,19 +2490,19 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
             else:
                 matched, unmatched = _max_oxo_matching(adj, sat, loc)
             added_ih, hydro = unmatched, matched
-            # Substituent locants are the LAST numbering criterion: after
+            # Substituent locants are the LAST numbering criterion (after
             # the suffix, added-IH and hydro).
             sub_ring = {i for i in ring_set
                         if any(nb.GetIdx() in substituent_atoms
                                for nb in mol.GetAtomWithIdx(i).GetNeighbors())}
-            # (4) (the Blue Book): "indicated hydrogen atoms
-            #... ha[ve] seniority over 'added indicated hydrogen' for lower
-            # locants", and (1) (:24808) puts the parent's indicated hydrogen at the
+            # (the Blue Book): "indicated hydrogen atoms
+            # ... ha[ve] seniority over 'added indicated hydrogen' for lower
+            # locants", and (1) puts the parent's indicated hydrogen at the
             # lowest locant consistent with the mancude system: so between two
             # tautomeric parents of one ring system the lower indicated-H locant
             # wins before added-indicated-H is compared ('1H-isoindole-1,3(2H)-
-            # dione (PIN)':33853 over '2H-isoindole-1,3-dione'; '1H-cyclopenta
-            # [a]naphthalene-1,2(3H)-dione (PIN) (not 3H-...-1,2-dione)':24822).
+            # dione (PIN)' over '2H-isoindole-1,3-dione'; '1H-cyclopenta
+            # [a]naphthalene-1,2(3H)-dione (PIN) (not 3H-...-1,2-dione)').
             # Empty for a fully mancude parent, so it never reorders those.
             key = (sorted(_locant_key(loc[c]) for c in carbonyls),
                    sorted(_locant_key(l) for l in ih_locants),
@@ -2526,7 +2526,7 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
         ih_str = '(' + render_locants(f"{_locant_display(loc[a])}H" for a in ih_sorted) + ')'
     else:
         ih_str = ''
-    # (a): elide terminal 'e' only before a vowel-initial suffix. For the
+    # elide terminal 'e' only before a vowel-initial suffix. For the
     # oxo table this is exactly the single-carbonyl '-one' case; for imine it is
     # single '-imine' (vowel-initial) but NOT '-diimine'/'-triimine' (consonant).
     elide = parent_name.endswith('e') and bool(suffix) and suffix[0] in 'aeiou'
@@ -2551,7 +2551,7 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
         from ..assembly.substituent_enumerator import name_substituent
         from ..assembly.naming_utils import get_multiplier_prefix, alpha_sort_key
         from collections import defaultdict
-        #: the N-locant carries a number only to distinguish among
+        # the N-locant carries a number only to distinguish among
         # several imine nitrogens (N1,N4-dimethyl...); a single imine N is cited
         # as the bare italic 'N' (N-methylnaphthalen-2(1H)-imine).
         number_n = len(carbonyls) >= 2
@@ -2567,7 +2567,7 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
             nlocs = sorted(by_name[nm], key=lambda s: _locant_key(s[1:]))
             from ..assembly.naming_utils import multiplied_component as _mc
             parts.append(render_locants(nlocs) + '-' + _mc(len(nlocs), nm, nm))
-        # (a) (the Blue Book): a hyphen separates the prefix from a
+        # (the Blue Book): a hyphen separates the prefix from a
         # DIGIT-initial parent ('N-methyl' + '1H-inden-1-imine' ->
         # 'N-methyl-1H-inden-1-imine'); no hyphen before a letter-initial parent
         # ('N1,N4-dimethyl' + 'naphthalene-1,4-diimine'). Mirrors the hydro render.
@@ -2601,38 +2601,38 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
 def oxo_prefix_parent_numberings(mol: Chem.Mol, ring_atoms) -> List[tuple]:
     """Parent hydrides for a ring system whose ring C=O is NOT the principal
     characteristic group, so the =O is an 'oxo' PREFIX (the prefix-mode sibling
-    of:func:`name_cyclic_oxo_compound`).
+    of :func:`name_cyclic_oxo_compound`).
 
-     "Prefix nomenclature" (the Blue Book): "After the
+    "Prefix nomenclature" (the Blue Book): "After the
     introduction of indicated and 'added indicated hydrogen' atoms, all
     substituent groups not expressed as suffixes are cited as prefixes". An oxo
     prefix substitutes the two hydrogen atoms of a saturated ring position, so
     every ring carbonyl carbon is a SATURATED position of the parent hydride,
     exactly like a ring >CH2 or >N-R: the parent's own indicated hydrogen
-     :24639, "in preferred IUPAC names indicated hydrogen must always
+    ("in preferred IUPAC names indicated hydrogen must always
     be cited") sits on one of them and the rest are hydro prefixes, cited in
     front of the parent. (PIN) examples: '9,10-dioxo-9,10-
-    dihydroanthracene-2-carboxylic acid' (:29471), '5,8-dioxo-5,6,7,8-
-    tetrahydronaphthalene-2-carboxylic acid' (:24890), '5-oxo-2,5-dihydrofuran-
-    2-carboxylic acid' (:29276), '1,3-dioxo-1,3-dihydro-2H-isoindole-2,5-diyl'
-    (:24868), '2,2-dimethyl-1,3-dioxo-2,3-dihydro-1H-isoindol-2-ium' (:41447),
-    '2-methyl-4-oxo-3,4-dihydro-1H-2-benzoselenopyran-2-ium-3-ide' (:42439).
+    dihydroanthracene-2-carboxylic acid', '5,8-dioxo-5,6,7,8-
+    tetrahydronaphthalene-2-carboxylic acid', '5-oxo-2,5-dihydrofuran-
+    2-carboxylic acid', '1,3-dioxo-1,3-dihydro-2H-isoindole-2,5-diyl'
+    , '2,2-dimethyl-1,3-dioxo-2,3-dihydro-1H-isoindol-2-ium',
+    '2-methyl-4-oxo-3,4-dihydro-1H-2-benzoselenopyran-2-ium-3-ide'.
 
-    Returns ``[(parent_name, locant_map, ih_atoms, hydro_atoms),...]`` -- one
-    entry per mancude parent and numbering the structure allows -- or ````
+    Returns ``[(parent_name, locant_map, ih_atoms, hydro_atoms), ...]`` -- one
+    entry per mancude parent and numbering the structure allows -- or ``[]``
     (fail closed). ``parent_name`` already carries the hydro prefixes and the
     indicated hydrogen ('3,4-dihydro-2H-1-benzopyran', '1,4-dihydroquinoline',
-    '4H-1-benzopyran'); the caller chooses the numbering (b) indicated
+    '4H-1-benzopyran'); the caller chooses the numbering (indicated
     hydrogen, (c) suffixes, (e) hydro prefixes, (f) detachable prefixes).
 
-    Scope (everything else returns ````): ``ring_atoms`` is one whole fused
+    Scope (everything else returns ``[]``): ``ring_atoms`` is one whole fused
     (or monocyclic) ring system bearing >=1 ring C=O; every ring atom is
     neutral; every saturated ring position is a C=O carbon, an sp3 carbon or a
     neutral single-bonded nitrogen (no =NR / =S / =CR2 on the ring); the
     mancude parent resolves (:func:`_resolve_oxo_parent`); the parent's
     indicated-hydrogen atoms are saturated in the molecule; the hydro count is
     even (a single left-over position needs 'added indicated hydrogen', which
-    only a suffix position may carry,.
+    only a suffix position may carry).
     """
     ring_set = set(ring_atoms)
     if not ring_set:
@@ -2710,8 +2710,8 @@ def name_ring_ketone_with_added_indicated_h(mol: Chem.Mol) -> Optional[str]:
 
 
 # =============================================================================
-# Hydro forms of an intrinsic-indicated-H mancude fused carbocycle /
-# — the suffix-free sibling of name_cyclic_oxo_compound
+# Hydro forms of an intrinsic-indicated-H mancude fused carbocycle (/
+#) — the suffix-free sibling of name_cyclic_oxo_compound
 # =============================================================================
 
 
@@ -2723,20 +2723,20 @@ def name_hydro_mancude_fused_carbocycle(mol: Chem.Mol) -> Optional[str]:
     Worked targets (all OPSIN-2.9.0 round-trip verified):
         ``c1ccc2c(c1)CCc1ccccc1C2`` -> ``10,11-dihydro-5H-dibenzo[a,d][7]annulene``
             (dibenzosuberane; the amitriptyline / nortriptyline / protriptyline core)
-        ``C1=Cc2ccccc2CCC1`` -> ``6,7-dihydro-5H-benzo[7]annulene``
-        ``c1ccc2c(c1)CCCCC2`` -> ``6,7,8,9-tetrahydro-5H-benzo[7]annulene``
+        ``C1=Cc2ccccc2CCC1``        -> ``6,7-dihydro-5H-benzo[7]annulene``
+        ``c1ccc2c(c1)CCCCC2``       -> ``6,7,8,9-tetrahydro-5H-benzo[7]annulene``
             (benzosuberane; the benzsuberone precursor)
 
-    This is the suffix-free sibling of:func:`name_cyclic_oxo_compound`: it
+    This is the suffix-free sibling of :func:`name_cyclic_oxo_compound`: it
     reuses the SAME mancude-parent resolution (:func:`_resolve_oxo_parent`), but
     with NO ring characteristic group. The added 'hydro' positions are the sp3
     ring carbons that are NOT the parent's intrinsic indicated hydrogen, cited by
-    lowest locants (b) then (e)) — they need not be an adjacent
+    lowest locants (then (e)) — they need not be an adjacent
     reduced-C=C pair, so no max-matching is used here. The mancude parent already
     spells its own intrinsic
     indicated hydrogen in its name (``5H-...``, (the Blue Book) /
-     (:3721)); this function prepends the detachable, nonalphabetized
-    ``x,y-dihydro`` hydro prefix / (:1682)), placed just before
+    ); this function prepends the detachable, nonalphabetized
+    ``x,y-dihydro`` hydro prefix (/), placed just before
     the indicated hydrogen and numbered by lowest locants AFTER it. Order:
     ``[hydro]-[indicated H]-[parent]``.
 
@@ -2844,8 +2844,8 @@ def name_hydro_mancude_fused_carbocycle(mol: Chem.Mol) -> Optional[str]:
     # are chosen directly by lowest-locant sets, NOT by a max-matching (which
     # only realises adjacent pairs and so mis-numbered the 1,4-type isomer).
     # NUMBERING (the Blue Book) assigns low locants in decreasing
-    # seniority: (b) indicated hydrogen for unsubstituted compounds (:3246) then
-    # (e)(i) 'hydro'/'dehydro' prefixes (:3288). So rank by (ih locants, hydro
+    # seniority: (b) indicated hydrogen for unsubstituted compounds then
+    # (e)(i) 'hydro'/'dehydro' prefixes. So rank by (ih locants, hydro
     # locants) and take the minimum.
     best = None
     for parent_name, pairs, ih_locants in candidates:

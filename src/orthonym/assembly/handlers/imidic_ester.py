@@ -1,9 +1,9 @@
 """Esters of imidic acids that the =NH oxygen-ester handler (``imidate``) does not own.
 
 IUPAC cite: "Esters of acids modified by functional replacement nomenclature",
- (the Blue Book-31999): 'methyl ethanimidate (PIN)', 'ethyl propanehydrazonate
+(the Blue Book): 'methyl ethanimidate (PIN)', 'ethyl propanehydrazonate
 (PIN)', 'methyl benzenecarboximidothioate (PIN)', 'ethyl N-sulfanylbenzenecarboximidothioate (PIN)';
- 'ethyl N,N-dimethylcarbamimidothioate (PIN)'. (the Blue Book):
+'ethyl N,N-dimethylcarbamimidothioate (PIN)'. (the Blue Book):
 imidic and hydrazonic acids follow the carboxylic acids in class 7a, so their esters are class 9, senior
 to every group that is not an acid, an anhydride or an ester.
 
@@ -17,7 +17,7 @@ Scope (anything else returns None and the old path runs unchanged, so no row los
 one acyclic ``R-C(=N-X)-Y-R'`` group, Y = O or S, no other principal group, a neutral molecule whose
 stereo elements (if any) all lie in the organyl group R' (it cites them, 'N-... (2S)-2-chloropropyl
 cyclohexanecarboximidothioate'); R = H, an acyclic carbon chain whose first carbon is saturated (its unsaturation is
-cited by 'ene'/'yne'; the chain is the longest,, an unsubstituted benzene ring, or any
+cited by 'ene'/'yne'; the chain is the longest), an unsubstituted benzene ring, or any
 other ring, whose stem is the name of its acid with '-ic acid' turned into '-ate' ('methyl cyclohexane-
 carboximidothioate', 'ethyl 4-chlorobenzene-1-carboximidothioate'; ``_stem_from_acid``), or, where the
 engine has no name for that acid (a heteroaromatic or fused ring), the name of the carboxylic acid with the
@@ -25,7 +25,7 @@ same ring and group position, whose '-carboxylic acid' becomes the suffix of the
 carboximidothioate'; ``_stem_from_carboxylic_acid``)
 (R = N gives the S-ester of carbamimidic acid); X = H, a carbon group, an alkoxy group (OR, cited as 'N-methoxy' like the
 'N-sulfanyl' of the book's example), NH2 (the O-ester hydrazonate), or
-OH "Carbohydroximic acids": 'N-hydroxyethanimidic acid (PIN)', so 'methyl
+OH ("Carbohydroximic acids": 'N-hydroxyethanimidic acid (PIN)', so 'methyl
 N-hydroxyethanimidate'). The =NH O-esters and the O-carbamimidates stay with ``imidate`` (priority
 2900). Registered at priority 90, ahead of ``oxime`` (100), ``hydrazone`` (200) and every handler
 listed above.
@@ -93,7 +93,7 @@ def _parts(mol: Any) -> Optional[Dict[str, Any]]:
     elif len(nx) == 1 and nx[0].GetSymbol() == "N" and nx[0].GetTotalNumHs() == 2 and nx[0].GetDegree() == 1:
         x = "N"
     elif len(nx) == 1 and nx[0].GetSymbol() == "O" and nx[0].GetTotalNumHs() == 1 and nx[0].GetDegree() == 1:
-        x = "O"                           # N-hydroxy "Carbohydroximic acids")
+        x = "O"                           # N-hydroxy ("Carbohydroximic acids")
     elif (len(nx) == 1 and nx[0].GetSymbol() == "O" and nx[0].GetTotalNumHs() == 0 and nx[0].GetDegree() == 2
           and nx[0].GetFormalCharge() == 0 and not nx[0].IsInRing()
           and any(m.GetSymbol() == "C"
@@ -169,10 +169,10 @@ def _name_acid_strict(acid_smiles: str) -> Optional[str]:
 def _stem_from_acid(mol: Any, c: int, y: int, alkyl: int, suffix: str) -> Optional[str]:
     """The '-ate' stem of a ring-stem imidic ester from the name of its acid.
 
-     "Esters of acids modified by functional replacement nomenclature" (the Blue Book),
-     (:31983): "names of esters are all derived from acids modified by functional replacement
-    whose substitutive names are systematically formed" ('methyl benzenecarboximidothioate (PIN)',:31997);
-     (:31663) "All preferred IUPAC names for esters are named by functional class nomenclature".
+    "Esters of acids modified by functional replacement nomenclature" (the Blue Book),
+    : "names of esters are all derived from acids modified by functional replacement
+    whose substitutive names are systematically formed" ('methyl benzenecarboximidothioate (PIN)');
+    "All preferred IUPAC names for esters are named by functional class nomenclature".
     The acid is the ester with its organyl group R' replaced by H; it is named by the strict PIN path
     ('4-chlorobenzene-1-carboximidothioic acid') and its '-ic acid' becomes '-ate'. None (the builder declines)
     when the organyl group is not a separate branch, when the molecule has a stereo element (the acid name
@@ -204,8 +204,8 @@ def _stem_from_acid(mol: Any, c: int, y: int, alkyl: int, suffix: str) -> Option
 def _stem_from_carboxylic_acid(mol: Any, p: Dict[str, Any], suffix: str) -> Optional[str]:
     """The '-ate' stem of a ring-stem imidic ester from the name of the carboxylic acid of the same ring.
 
-     "Imidic acids" / "Hydrazonic acids" (carboximidic and carbohydrazonic acids take the
-    place of the carboxylic acid on the same carbon of the same ring, and
+    "Imidic acids" / "Hydrazonic acids" (carboximidic and carbohydrazonic acids take the
+    place of the carboxylic acid on the same carbon of the same ring) and
     (the Blue Book): the ring, its prefixes and the position of the group are those of the acid
     'pyridine-4-carboxylic acid', and the suffix of the ester is '-carboximidothioate'
     ('methyl pyridine-4-carboximidothioate'). Used where the engine has no name for the imidic or hydrazonic acid
@@ -257,9 +257,9 @@ _PG_PHOSPHORUS_ESTER = ("phosphate_triester", "phosphate_diester", "phosphate_mo
 
 def imidic_ester_parent_expected(features: Any) -> bool:
     """True when the PIN of the molecule is the ester of an imidic or hydrazonic acid: one acyclic
-    ``R-C(=N-X)-Y-R'`` group and no group senior to it, the Blue Book, class 9; the
+    ``R-C(=N-X)-Y-R'`` group and no group senior to it (the Blue Book, class 9; the
     amides, nitriles, aldehydes, ketones, alcohols, amines and imines are junior to it). A name of such a molecule that cites the group as an imine ('1-(methylsulfanyl)-1-
-    (pyridin-4-yl)methanimine') is correct and is not the PIN,:31983)."""
+    (pyridin-4-yl)methanimine') is correct and is not the PIN."""
     from ...rules.seniority import SENIORITY_ORDER
 
     mol = getattr(features, "mol", None)
@@ -267,16 +267,16 @@ def imidic_ester_parent_expected(features: Any) -> bool:
     if mol is None or Chem.GetFormalCharge(mol) != 0 or len(mol.GetSubstructMatches(_IMIDIC_ESTER)) != 1:
         return False
     # the cascade has no class for the S-ester, so a group junior to the esters (amide, nitrile, aldehyde,
-    # ketone, alcohol,...) is what it reports for the molecule: the group senior to it is the ester. The esters
-    # of sulfonic and sulfinic acids are junior to it too: class 7a (:18172) puts the imidic acids of the
+    # ketone, alcohol, ...) is what it reports for the molecule: the group senior to it is the ester. The esters
+    # of sulfonic and sulfinic acids are junior to it too: class 7a puts the imidic acids of the
     # carboxylic acids before the sulfonic and the sulfinic acids, and the esters keep the order of their acids
-    # (ASSUMED: class 9 (:18182) states no order; classes 10 to 12 say "in the order of the corresponding acids")
+    # (ASSUMED: class 9 states no order; classes 10 to 12 say "in the order of the corresponding acids")
     return pg in _PG_OF_THE_C_N or (
         pg in SENIORITY_ORDER and SENIORITY_ORDER.index(pg) >= SENIORITY_ORDER.index("sulfonic_ester"))
 
 
 def _is_imidic_ester(features: Any) -> bool:
-    """Predicate (pure): one imidic ester group and no group senior to it, class 9)."""
+    """Predicate (pure): one imidic ester group and no group senior to it (class 9)."""
     if getattr(features, "principal_group", None) not in _PG_OF_THE_C_N + _PG_PHOSPHORUS_ESTER:
         return False
     return _parts(getattr(features, "mol", None)) is not None
@@ -285,7 +285,7 @@ def _is_imidic_ester(features: Any) -> bool:
 def _chain(mol: Any, start: int) -> Tuple[List[int], List[int], List[int]]:
     """The principal chain from ``start``: (atoms, double-bond locants, triple-bond locants).
 
-     "Greater number of skeletal atoms" first, then "Seniority of... the principal
+    "Greater number of skeletal atoms" first, then "Seniority of ... the principal
     chain": (a) the greater number of multiple bonds, (b) the greater number of double bonds
     , (j) the lower locants for 'ene' and 'yne' endings; what remains goes to
     the lowest substituent locants. The suffix sits at C-1, so criterion (h) never

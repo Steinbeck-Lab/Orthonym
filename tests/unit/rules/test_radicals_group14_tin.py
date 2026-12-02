@@ -9,15 +9,15 @@ skeletal chain ('3λ2-stannapentane'), which is general nomenclature only.
 
 Blue Book, 'Specific method and retained names' (the Blue Book): "A radical
 formally derived by the removal of two hydrogen atom from one skeletal atom of a mononuclear
-parent hydride of an element of Group 14,... is named by replacing the 'ane' ending of the
+parent hydride of an element of Group 14, ... is named by replacing the 'ane' ending of the
 systematic name of the parent hydride by the suffix '-ylidene' or '-diyl'. The suffix
 '-ylidyne' or '-triyl' is used to name radicals formally derived by the removal of three
-hydrogen atoms from a mononuclear parent hydride of an element of Group 14" (:40476); examples
+hydrogen atoms from a mononuclear parent hydride of an element of Group 14"; examples
 ':40484' 'silylidene (preselected name)', ':40490' 'benzylsilylidene (PIN)'.
-'Monovalent radicals' (:40412), (:40414): the same replacement by 'yl' for one
+'Monovalent radicals',: the same replacement by 'yl' for one
 hydrogen atom. The lambda form is general nomenclature only: 'The λ-convention'
-(:40560): "This method is only for general nomenclature" (:40562); 'dichloromethylidene (PIN)'
-(:40566). 'stannyl (preselected prefix)' (:38065), 'plumbyl (preselected prefix)' (:38069).
+: "This method is only for general nomenclature"; 'dichloromethylidene (PIN)'
+. 'stannyl (preselected prefix)', 'plumbyl (preselected prefix)'.
 
 Every expected name is read back by OPSIN to the input's full InChIKey and radical profile
 (``tests.support.rt_assert.name_is_rt_exact``).
@@ -69,7 +69,7 @@ def test_the_group14_radical_is_named_on_its_parent_hydride(smiles, pin):
 @pytest.mark.parametrize("smiles", ["CC[Sn]CC", "C[Pb]C", "Cl[Sn]Cl"])
 def test_the_lambda_chain_is_no_longer_the_name(smiles):
     """Before: the wider tiers named '3λ2-stannapentane' / '2λ2-plumbapropane' /
-    '1,1-dichloro-1-stannamethan-1-ylidene' (general nomenclature,:40562)."""
+    '1,1-dichloro-1-stannamethan-1-ylidene' (general nomenclature)."""
     for res in (name_default(smiles), name_breadth(smiles)):
         name = res.get("name") or ""
         assert "λ" not in name and "stannamethan" not in name and "stannapropan" not in name, res
@@ -86,7 +86,7 @@ def test_the_lambda_chain_is_no_longer_the_name(smiles):
     "C[Sn]C.CC(=O)O",
 ])
 def test_a_tin_piece_of_a_mixture_keeps_its_component_name(smiles):
-    """A mixture is named by its components, the Blue Book) and a radical word
+    """A mixture is named by its components (the Blue Book) and a radical word
     cannot stand in a multi-component name: OPSIN reads none of
     '3,5,5-trimethylhexanoic acid—dioctylstannylidene (2/1)'. These names exist at the breadth
     tier before the change and must keep existing (best-effort never goes down)."""
@@ -104,13 +104,13 @@ def test_the_tin_atom_of_a_phosphonate_is_the_parent_of_its_radical_name():
     opposite until UN lane R ("its neutral parent is the phosphonate, not 'stannane', so the '-ylidene'
     replacement of does not apply"); that premise reads the radical's parent off the neutral compound.
 
-     'SENIORITY OF RADICALS AND IONS' (the Blue Book): "As classes, radicals and ions are senior to
-    acids and other classes in the following order: (1) radicals; (2) anions; (3) cations.";
-    (:18162) "1 Radicals". A worked example of a radical that turns a suffix of the neutral compound into a prefix:
-    '2,5-dioxopyrrolidin-1-yl (PIN)' (:40645; the neutral compound is pyrrolidine-2,5-dione). The engine already
+    'SENIORITY OF RADICALS AND IONS' (the Blue Book): "As classes, radicals and ions are senior to
+    acids and other classes in the following order: (1) radicals; (2) anions; (3) cations."
+    "1 Radicals". A worked example of a radical that turns a suffix of the neutral compound into a prefix:
+    '2,5-dioxopyrrolidin-1-yl (PIN)' (the neutral compound is pyrrolidine-2,5-dione). The engine already
     does it for a carboxylic acid: '[CH2]CC(=O)O' is '2-carboxyethyl' (pin_verified on main), and a phosphonic
-    ester ranks below an acid. 'Specific method and retained names' (:40474) names the divalent
-    radical of a Group 14 mononuclear parent hydride by 'ylidene', 'benzylsilylidene (PIN)' (:40490).
+    ester ranks below an acid. 'Specific method and retained names' names the divalent
+    radical of a Group 14 mononuclear parent hydride by 'ylidene', 'benzylsilylidene (PIN)'.
 
     Verified: the new name reads back to the input (independent OPSIN call), and the old skeletal name
     '3,3-di[bis(1-methylethoxy)phosphoryl]-1-chloro-1-stannapropan-1-ylidene' is a replacement ('a') name.
@@ -119,8 +119,8 @@ def test_the_tin_atom_of_a_phosphonate_is_the_parent_of_its_radical_name():
     smiles = "CC(C)OP(=O)(C(C[Sn]Cl)P(=O)(OC(C)C)OC(C)C)OC(C)C"
     res = name_breadth(smiles)
     name = res.get("name")
-    # 'bis{...}', not 'di{...}': 'bis[(propan-2-yl)oxy]phosphoryl' is substituted (a);,
-    # the Blue Book, "For compound or complex substituent groups... 'bis', 'tris', 'tetrakis-'"), and the
+    # 'bis{...}', not 'di{...}': 'bis[(propan-2-yl)oxy]phosphoryl' is substituted (
+    # the Blue Book, "For compound or complex substituent groups ... 'bis', 'tris', 'tetrakis-'"), and the
     # compound prefix is then alphabetized at its first letter 'b', before 'chloro'.
     assert name == "(2,2-bis{bis[(propan-2-yl)oxy]phosphoryl}ethyl)(chloro)stannylidene", res
     assert res.get("tier") != "pin_verified", res
@@ -180,13 +180,13 @@ def test_the_gate_lets_through_only_a_neutral_single_tin_or_lead_radical_centre(
 
 
 def test_the_gate_applies_only_to_the_callers_whole_input(monkeypatch):
-    """A tin piece of a mixture is a component (a nested ``name``, the salt writer): the
+    """A tin piece of a mixture is a component (a nested ``name()``, the salt writer): the
     gate declines, as the radical name cannot join a multi-component name. The caller's
-    string is ``namer._caller_input`` while the outermost ``name`` runs; the depth of the
-    ``name`` stack does not tell (the default tier names the caller's molecule a second
+    string is ``namer._caller_input()`` while the outermost ``name()`` runs; the depth of the
+    ``name()`` stack does not tell (the default tier names the caller's molecule a second
     time one level down)."""
     import orthonym.namer as namer
-    assert _element("CC[Sn]CC") == "Sn"                    # no name running: the molecule given
+    assert _element("CC[Sn]CC") == "Sn"                    # no name() running: the molecule given
     monkeypatch.setattr(namer._CALLER_INPUT, "smiles", "CC[Sn]CC", raising=False)
     assert _element("CC[Sn]CC") == "Sn"                    # the caller's own molecule
     fn.enter_name_scope()

@@ -1,9 +1,9 @@
 """An amino acid, its anion and its ester are named by their systematic substitutive names (the PIN).
 
- INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the compounds in this
+INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the compounds in this
 Chapter", so 'L-alanine', 'glycinate' and 'methyl L-alaninate' are no PINs. "Systematic substitutive
-names" (:54247): "When not denoted by a retained name, amino acids receive systematic substitutive names constructed by
-applying the principles, rules and conventions of substitutive nomenclature"; Table 10.4 (:54186) prints that name
+names": "When not denoted by a retained name, amino acids receive systematic substitutive names constructed by
+applying the principles, rules and conventions of substitutive nomenclature"; Table 10.4 prints that name
 under each retained one ('2-aminopropanoic acid', 'aminoacetic acid'). The retained name stays the fallback of the
 wider tiers when no systematic name reads back.
 """
@@ -20,8 +20,8 @@ def _best_effort():
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("NCC(=O)O", "aminoacetic acid"),                                  # Table 10.4,:54202
-    ("C[C@H](N)C(=O)O", "(2S)-2-aminopropanoic acid"),                 # Table 10.4,:54192
+    ("NCC(=O)O", "aminoacetic acid"),                                  # Table 10.4
+    ("C[C@H](N)C(=O)O", "(2S)-2-aminopropanoic acid"),                 # Table 10.4
     ("C[C@@H](N)C(=O)O", "(2R)-2-aminopropanoic acid"),
     ("N[C@@H](CS)C(=O)O", "(2R)-2-amino-3-sulfanylpropanoic acid"),    # Table 10.4, cysteine
     ("N[C@@H](Cc1ccc(O)cc1)C(=O)O", "(2S)-2-amino-3-(4-hydroxyphenyl)propanoic acid"),
@@ -50,7 +50,7 @@ def test_a_trivial_name_of_the_tables_gives_way_to_the_pin(smiles, expected):
 ])
 def test_a_molecule_whose_pin_is_multiplicative_keeps_its_retained_name_below_the_pin(smiles, retained):
     # "Preferred IUPAC multiplicative names" (the Blue Book): the substitutive name of two identical
-    # halves is not the PIN, so it is not offered; the retained name is no PIN either,:50943)
+    # halves is not the PIN, so it is not offered; the retained name is no PIN either
     row = _best_effort().name_tiered(smiles)
     assert (row["name"], row["tier"]) == (retained, "systematic_verified")
     assert Orthonym().name_tiered(smiles)["limit_code"] == "NO_VERIFIED_PIN"
@@ -77,4 +77,4 @@ def test_the_offer_is_only_for_the_whole_molecule():
     from rdkit import Chem
 
     from orthonym.rules.amino_acids import systematic_amino_acid_name
-    assert systematic_amino_acid_name(Chem.MolFromSmiles("NCC(=O)O")) is None      # outside a name call
+    assert systematic_amino_acid_name(Chem.MolFromSmiles("NCC(=O)O")) is None      # outside a name() call

@@ -6,11 +6,11 @@ Book names both with plain CIP descriptors and a prefix:
 
 - "Relative configuration", (the Blue Book): "Relative configuration denoting
   diastereoisomers may be denoted by using the prefix 'rel' which is cited at the front of the name of one
-  enantiomer... This prefix 'rel' with plain stereodescriptors is preferred in preferred IUPAC names";
-  "rel-(1R,2S)-2-chlorocyclopentane-1-carboxylic acid (PIN)... [not rel-(1S,2R)-2-chlorocyclopentane-1-carboxylic
+  enantiomer ... This prefix 'rel' with plain stereodescriptors is preferred in preferred IUPAC names";
+  "rel-(1R,2S)-2-chlorocyclopentane-1-carboxylic acid (PIN) ... [not rel-(1S,2R)-2-chlorocyclopentane-1-carboxylic
   acid]".
-- "Racemates" (:45914, text:45916): "Racemates may be denoted by using the prefix 'rac' cited at the front of the name
-  of one enantiomer... This prefix 'rac' with plain stereodescriptors is preferred in preferred IUPAC names...
+- "Racemates" (text): "Racemates may be denoted by using the prefix 'rac' cited at the front of the name
+  of one enantiomer ... This prefix 'rac' with plain stereodescriptors is preferred in preferred IUPAC names ...
   When a racemate is described, the stereodescriptor, such as 'R' or 'RS', is cited for the chirality center having
   the lowest locant"; "rac-(2R,3R)-3-bromobutan-2-ol (PIN)", "rac-(2R)-2-bromobutane (PIN)".
 
@@ -31,8 +31,8 @@ starts with its descriptor block.
 
 When the name does not start with its descriptor block ('tert-butyl (2R,5S)-...', 'N-[(1R,2S)-...]'), the book's
 general form is used instead, at a call that is not PIN-only: every CIP descriptor of the name starred for an OR
-group, 'R*'/'S*', "the 'starred' stereodescriptors 'R*', 'S*'... that may be" used), or doubled for an
-AND group, 'RS'/'SR', "the stereodescriptors such as 'RS', 'SR', etc. that may be used in general
+group, 'R*'/'S*' ("the 'starred' stereodescriptors 'R*', 'S*' ... that may be" used), or doubled for an
+AND group, 'RS'/'SR' ("the stereodescriptors such as 'RS', 'SR', etc. that may be used in general
 nomenclature"), the first of them R. Only the descriptor blocks the descriptor check reads are rewritten
 (``rules.stereochemistry.locate_stereo_blocks``), and the name passes the same read-back. Such a name is not the
 PIN: it is labelled systematic_verified.
@@ -78,7 +78,7 @@ def _forms(smiles: str) -> Optional[Tuple[str, str, str]]:
             return None
         if any(a.GetChiralTag() not in _TETRAHEDRAL and a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED
                for a in mol.GetAtoms()):
-            return None                                   # square-planar, octahedral...: inverting a tag is no mirror
+            return None                                   # square-planar, octahedral ...: inverting a tag is no mirror
         centres = sorted(a.GetIdx() for a in mol.GetAtoms() if a.GetChiralTag() in _TETRAHEDRAL)
         if centres != members:
             return None
@@ -211,11 +211,11 @@ def general_form(name: str, prefix: str) -> Optional[str]:
 
 # ---- part 2: one AND or OR group beside absolute centres ---------------------------------------------------------
 #
-# (the Blue Book, example:45912): "In compounds containing chirality centers with known absolute configurations and a
+# (the Blue Book, example): "In compounds containing chirality centers with known absolute configurations and a
 # stereochemically unrelated set of chirality centers with known relative configuration, the 'R*' and 'S*' descriptors
 # must be used to designate the latter", "(1R*,3R*,5S*)-1-{[(2S)-butan-2-yl]oxy}-3-chloro-5-nitrocyclohexane (PIN)".
 # An OR group of two or more centres beside absolute ones is that set (PIN form); an AND group beside them is a mixture
-# of the two diastereomers, written with 'RS'/'SR' for its centres, general nomenclature, below the PIN). An
+# of the two diastereomers, written with 'RS'/'SR' for its centres (general nomenclature, below the PIN). An
 # OR group of one centre says nothing that a name can state (its configuration is not known): not built. The
 # descriptors to rewrite are found by the reading the descriptor check accepted
 # (validation.stereo_descriptors.stereo_block_units, per token), never from a locant read out of the string.
@@ -271,7 +271,7 @@ def _symmetric_member_sets(form: str, members) -> list:
 
 
 def _partial_forms(smiles: str):
-    """(prefix, [(SMILES, group atoms in that SMILES),...] for the drawn structure and the one with the group's centres
+    """(prefix, [(SMILES, group atoms in that SMILES), ...] for the drawn structure and the one with the group's centres
     inverted) for a string whose stereo is absolute centres plus exactly one AND or OR group, else None."""
     if not isinstance(smiles, str) or "|" not in smiles:
         return None
@@ -447,7 +447,7 @@ _ENTRY_METHODS = ("name", "name_tiered", "name_with_confidence", "name_with_tree
 
 
 def stereo_group_scope(fn):
-    """Wrap a public naming method: a string in scope is named by:func:`stereo_group_name`, any other string, and
+    """Wrap a public naming method: a string in scope is named by :func:`stereo_group_name`, any other string, and
     any case it does not build, as before (namer._enhanced_stereo_cleared_spelling leaves the group's configuration
     out)."""
     import functools

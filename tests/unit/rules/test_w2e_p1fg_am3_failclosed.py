@@ -1,9 +1,9 @@
-""" / geminal-diimidamide contract.
+"""/ geminal-diimidamide contract.
 
 W2E-D4 (2026-07-10): the per-group primed-N superscript locant subsystem
-(N''1-ethyl-N1,N1-dimethylcyclohexane-1,1-dicarboximidamide, BB 34236) is
+(N''1-ethyl-N1,N1-dimethylcyclohexane-1,1-dicarboximidamide, the Blue Book) is
 now BUILT — composer._assemble_geminal_dicarboximidamide_name. Priming
-order is load-bearing (BB 34405 N'''1 variant = a DIFFERENT molecule), so
+order is load-bearing (the Blue Book N'''1 variant = a DIFFERENT molecule), so
 the contract now asserts the EXACT correctly-primed PIN (previously this was
 a FAIL_CLOSED_KEEP asserting the subsystem was unbuilt).
 
@@ -20,7 +20,7 @@ class TestAM3GeminalAmidineFailClosed:
         # W2E-D4 BUILT: the N-ethyl (imino, group-2 -> N'') / N,N-dimethyl
         # (amino, group-1 -> N) decorations get per-group primed+superscript
         # italic-N locants (lowest-locant group assignment +
-        # alphanumerical citation. OPSIN-RT verified.
+        # alphanumerical citation). OPSIN-RT verified.
         n = name_compound("CCNC(=N)C1(C(=N)N(C)C)CCCCC1", style="pin")
         assert n == "N''1-ethyl-N1,N1-dimethylcyclohexane-1,1-dicarboximidamide"
 

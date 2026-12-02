@@ -106,5 +106,5 @@ WITNESSES: List[Witness] = [
 
 # Verified SPARE (pre-verify PASSED but strip->UNNAMEABLE, so NOT a clean M2.3
 # target — recorded for the audit trail, not part of the six):
-# CC[C@@H](CC(=O)N[C@H]1C[C@H](CNC(=O)[C@@H]2C[C@H](F)CN2C)C1)CC(F)(F)F
-# -> (3S)-3-ethyl-5,5,5-trifluoro-N-(trans-3-(((2S,4S)-4-fluoro-1-methylpyrrolidine-2-carboxamido)methyl)cyclobutyl)pentanamide
+#   CC[C@@H](CC(=O)N[C@H]1C[C@H](CNC(=O)[C@@H]2C[C@H](F)CN2C)C1)CC(F)(F)F
+#   -> (3S)-3-ethyl-5,5,5-trifluoro-N-(trans-3-(((2S,4S)-4-fluoro-1-methylpyrrolidine-2-carboxamido)methyl)cyclobutyl)pentanamide

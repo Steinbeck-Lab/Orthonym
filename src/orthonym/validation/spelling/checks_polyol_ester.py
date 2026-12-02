@@ -1,44 +1,44 @@
 """Spelling check of the esters of a single polyol: functional class multiplicative nomenclature, not acyloxy prefixes.
 
- "Polyesters formed from a single 'alcoholic' component" (the Blue Book ff.): "Esters derived
+"Polyesters formed from a single 'alcoholic' component" (the Blue Book): "Esters derived
 from a single 'polyhydroxylic' component are named by placing the name of the 'polyhydroxylic' component denoted
-by a multivalent organyl group... in front of the name(s) of the acid component". (:31819): "When
+by a multivalent organyl group ... in front of the name(s) of the acid component".: "When
 anions are identical functional class multiplicative nomenclature is used" ('propane-1,3-diyl bis(chloroacetate)
-(PIN)',:31825). "When anions are different, two methods are used:" (:31831): "Method (1) generates
+(PIN)'). "When anions are different, two methods are used:": "Method (1) generates
 preferred IUPAC names but names formed by using method (2) are acceptable in general nomenclature"; method (2)
-cites "all other ester groups... as prefixes in the name of the organyl group" ('(1) propane-1,2,3-triyl
+cites "all other ester groups ... as prefixes in the name of the organyl group" ('(1) propane-1,2,3-triyl
 2-acetate 1-hexadecanoate 3-[(9Z)-octadec-9-enoate] (PIN) (2) 2-(acetyloxy)-3-(hexadecanoyloxy)propyl
-(9Z)-octadec-9-enoate',:31846; '(1) 1,4-phenylene acetate dichloroacetate (PIN) (2) 4-(acetyloxy)phenyl
+(9Z)-octadec-9-enoate'; '(1) 1,4-phenylene acetate dichloroacetate (PIN) (2) 4-(acetyloxy)phenyl
 dichloroacetate').
 
 The rule is decided here only where it is the rule of the molecule, and no further:
 
 * the ester groups are the principal characteristic groups (no group senior to the esters, "SENIORITY ORDER FOR
-  CLASSES", Table 4.1,:18162: an ion, a radical, an acid, an anhydride);
+  CLASSES", Table 4.1,: an ion, a radical, an acid, an anhydride);
 * the molecule has **one** alcoholic component, which carries two or more ester groups: once the acyl-oxygen bonds of
   the ester groups are cut, one fragment holds the oxygen of every ester group of the molecule. Otherwise the
-  polyester has several alcoholic components and is named by (:31860 ff.), where the book's PINs cite
+  polyester has several alcoholic components and is named by, where the book's PINs cite
   acyloxy prefixes ('2-(acetyloxy)ethyl methyl butanedioate (PIN)', 'phenyl 3-(benzoyloxy)benzoate (PIN)');
 * the polyol is a multivalent organyl group of one parent: the carbons that carry the ester oxygens are all ring
-  atoms of one ring system (a steroid ring system is one parent, '5α-cholestane-3β,6α-diyl diacetate',:31979), or
+  atoms of one ring system (a steroid ring system is one parent, '5α-cholestane-3β,6α-diyl diacetate'), or
   all acyclic carbons on one chain. Oxygens on a ring and on its side chain, or on two rings, have no multivalent
   group of one parent ('2-[2-(acetyloxy)ethyl]phenyl acetate (PIN)', '6-[4-(acetyloxy)phenyl]pyridin-3-yl acetate
-  (PIN)',:31878-31897) -- unless the polyol is symmetrical (below).
+  (PIN)') -- unless the polyol is symmetrical (below).
 * the polyol of two or more parents is a multiplicative organyl group when its arms are identical and the anions are
   too (or the polyol is symmetrical, so that no anion needs a locant of the group to say where it stands): one unit of
   the polyol (a ring system, a ring assembly, a chain of carbon atoms, a hetero atom) is the central group, and what
-  hangs on it toward each ester oxygen is the same group in every branch. (:31815) "a multivalent
-  organyl group (alkyl, aryl, etc.)", "Preferred IUPAC multiplicative names" (:23178) conditions (1)-(3)
-  (identical linking bonds, symmetrically substituted arms, identical locants), (:5208) "Substitution,
+  hangs on it toward each ester oxygen is the same group in every branch. "a multivalent
+  organyl group (alkyl, aryl, etc.)", "Preferred IUPAC multiplicative names" conditions (1)-(3)
+  (identical linking bonds, symmetrically substituted arms, identical locants), "Substitution,
   expressed by prefixes or implied, is allowed on simple multiplicative groups, symmetrical or unsymmetrical" (the
-  central group may carry a chloro or methyl group of its own: '(4-chloro-1,3-phenylene)bis(methylene)'),
-  "Introduction" (2) (:5141) "A subset of functional class nomenclature in which the identical structural units are
-  linked by a di- or polyvalent nonacidic residue (this subset is only used to name esters...)":
-  '1,2-phenylenedi(propan-3,1-yl) diacetate [PIN; see (2) and ]' (:31829),
-  '2-[3-(formyloxy)propyl]cyclohexane-1,1-diyldi(propane-3,1-diyl) diacetate (PIN)' (:31878: three arms of one
+  central group may carry a chloro or methyl group of its own: '(4-chloro-1,3-phenylene)bis(methylene)')
+  "Introduction" (2) "A subset of functional class nomenclature in which the identical structural units are
+  linked by a di- or polyvalent nonacidic residue (this subset is only used to name esters ...)":
+  '1,2-phenylenedi(propan-3,1-yl) diacetate [PIN; see and ]',
+  '2-[3-(formyloxy)propyl]cyclohexane-1,1-diyldi(propane-3,1-diyl) diacetate (PIN)' (: three arms of one
   constitution on a ring, two acetates and a formate, which no locant of a multiplicative group places). When the arms
   or the anions differ so the group cannot say where each anion stands, the polyester is named by substitutive
-  nomenclature, (:31856): '2-{2-[(acetyloxy)methyl]phenyl}ethyl acetate (PIN)' (:31899).
+  nomenclature,: '2-{2-[(acetyloxy)methyl]phenyl}ethyl acetate (PIN)'.
 
 No naming code, no OPSIN: the structure and the words of the name.
 """
@@ -53,21 +53,21 @@ from .models import P10
 
 #: an ester group (acid centre, =O, ester O, alcohol C): a carboxylic ester R-C(=O)-O-C (R a carbon or the hydrogen of
 #: a formate; a carbonate or a carbamate has no carbon on its carbonyl carbon and is not one), or the ester of a
-#: sulfonic or sulfinic acid R-S(=O)x-O-C. names the esters of both alike,:31696: "an ester
-#: with the general structure R-CO-O-R′ or R-S(O)x-O-R′";,:31771: "This rule applies equally to
+#: sulfonic or sulfinic acid R-S(=O)x-O-C. names the esters of both alike (: "an ester
+#: with the general structure R-CO-O-R′ or R-S(O)x-O-R′";: "This rule applies equally to
 #: carboxylic, sulfonic, sulfinic, etc. acids"); a sulfonate matches once per =O, read once per ester O. The ester of
-#: the carboxylic acid on a ring nitrogen ('piperidine-1-carboxylate') is a carboxylic ester too (:24910
+#: the carboxylic acid on a ring nitrogen ('piperidine-1-carboxylate') is a carboxylic ester too (
 #: 'tetraazane-1-carboxylic acid (PIN) [... the carboxylic acid is senior to the carbonic acid derivative]'). The ester
-#: of a thiol (R-CO-S-C) counts as well: "Definitions" (:31649) "Esters derived from... chalcogen
-#: analogues of alcohols (thiols, selenols, tellurols)... are also included", and sets no oxygen-only
+#: of a thiol (R-CO-S-C) counts as well: "Definitions" "Esters derived from ... chalcogen
+#: analogues of alcohols (thiols, selenols, tellurols) ... are also included", and sets no oxygen-only
 #: condition; the book prints no method (1) name with an S end, so such a name is no PIN either (ruling 2026-11-07).
-#: (:18172) "Chalcogen analogues follow each of the corresponding oxygen acids" orders the anions of a
+#: "Chalcogen analogues follow each of the corresponding oxygen acids" orders the anions of a
 #: method (2) name; it does not take the S-ester out of the polyol
 _ESTER = Chem.MolFromSmarts(
     "[$([CX3;H1,$([CX3][#6])]),$([CX3;!R][N;R;X3]),$([SX4]([#6])(=[OX1])=[OX1]),$([SX3]([#6])=[OX1])]"
     "(=[OX1])[OX2,SX2][#6]")
 
-#: groups senior to the esters, Table 4.1): an ion (the nitro group and the N-oxide are no ion of the class), a
+#: groups senior to the esters (Table 4.1): an ion (the nitro group and the N-oxide are no ion of the class), a
 #: carboxylic, sulfur, phosphorus or boron acid group, an anhydride
 _SENIOR = tuple(Chem.MolFromSmarts(s) for s in (
     "[+,-;!$([N+]~[O-]);!$([O-]~[N+])]",
@@ -101,7 +101,7 @@ def _words(name):
 
 def _ring_systems(mol):
     """The ring systems of ``mol`` as atom sets: rings that share an atom (fused, spiro, bridged) are one system.
-    Rings joined by a bond, or by an atom between them, are two,, name each system as one
+    Rings joined by a bond, or by an atom between them, are two (name each system as one
     parent hydride; names the rings joined by single bonds as an assembly)."""
     systems = []
     for ring in mol.GetRingInfo().AtomRings():
@@ -156,7 +156,7 @@ def single_polyol_ester(mol):
     organyl group, '1,2-phenylenebis(methylene)', 'oxydi(ethane-2,1-diyl)'; ``count`` >= 2);
     ``"other"`` -- an alcoholic fragment holds two or more ester groups and the molecule is not that case
     (several alcoholic components, a polyol of unequal arms): the rule of the polyester is another one.
-    An ester linkage in a ring (a lactone) is left out: SENIORITY ORDER FOR CLASSES, Table 4.1 (:18182), "9
+    An ester linkage in a ring (a lactone) is left out: SENIORITY ORDER FOR CLASSES, Table 4.1, "9
     Esters (functional class names are given to noncyclic esters; lactones and other cyclic esters are named as
     heterocycles; see 16 below)"; the open-chain esters beside it are read as in any other molecule."""
     matches = mol.GetSubstructMatches(_ESTER)
@@ -193,11 +193,11 @@ def single_polyol_ester(mol):
 
 
 def polyol_group_kind(mol, cut_mol, polyol, carbons, oxygens, anions_identical) -> str:
-    """How the polyol of an alcoholic component is a multivalent organyl group "Polyesters formed from a
+    """How the polyol of an alcoholic component is a multivalent organyl group ("Polyesters formed from a
     single 'alcoholic' component", the Blue Book): ``"single"`` -- the carbons that carry the ester oxygens lie on
     one parent (a ring system, or one chain); ``"linked"`` -- the polyol is of more than one parent and is a
     multiplicative organyl group (one symmetry class of carbons, or identical arms under identical anions);
-    ``"other"`` -- it is neither, and the polyester is named by substitutive nomenclature, (:31856).
+    ``"other"`` -- it is neither, and the polyester is named by substitutive nomenclature,.
 
     ``mol`` is the molecule, ``cut_mol`` the molecule with the acid-oxygen bond of every ester group cut, ``polyol`` the
     atoms of the alcoholic fragment (the ester oxygens included), ``carbons`` the carbons that carry the ester oxygens,
@@ -223,9 +223,9 @@ def _one_symmetry_class(cut_mol, atoms) -> bool:
 
 def _units_of(cut_mol, polyol):
     """The units of the polyol of a polyester, as the list of their atom sets: a ring system, a ring
-    assembly (ring systems of one skeleton bonded directly by single bonds,, an unbranched chain of
+    assembly (ring systems of one skeleton bonded directly by single bonds), an unbranched chain of
     acyclic carbon atoms, a run of one hetero element, or one other atom. The simple groups of a multiplicative
-    group,:5208) and the components of a concatenated one,:5238). None when a
+    group and the components of a concatenated one. None when a
     chain of carbon atoms branches: a branched skeleton has no single choice of central group here."""
     cut_mol = Chem.Mol(cut_mol)
     cut_mol.UpdatePropertyCache(strict=False)
@@ -308,7 +308,7 @@ def _identical_arms(cut_mol, polyol, oxygens) -> bool:
     """True when one unit of the polyol (``_units_of``) is a central group whose branches toward the ester oxygens
     are identical: removing it leaves one piece per ester oxygen, each holding that one oxygen, all of one
     constitution (the linking bond and everything beyond it); pieces without an ester oxygen are substituents of the
-    central group, which (:5208) allows. The stereo layer is not read, as in
+    central group, which allows. The stereo layer is not read, as in
     :func:`_one_symmetry_class`: 'identical' is the constitution of the arms."""
     nodes = _units_of(cut_mol, set(polyol))
     if nodes is None or len(oxygens) < 2:
@@ -346,7 +346,7 @@ def _identical_arms(cut_mol, polyol, oxygens) -> bool:
 
 @register("P-65.6.3.3.3")
 def polyol_esters_by_acyloxy_prefixes(mol, name):
-    """Esters of a single polyol named by prefixes,:31819 ff.): the PIN names the polyol as a
+    """Esters of a single polyol named by prefixes: the PIN names the polyol as a
     multivalent organyl group before the anion names (functional class multiplicative nomenclature, for
     identical anions, method (1) of for different anions), and the other ester groups are no acyloxy
     prefixes of the alkyl word. PASS when the molecule has no single polyol ester or the name cites no acyloxy prefix

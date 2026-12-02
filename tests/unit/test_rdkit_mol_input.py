@@ -262,7 +262,7 @@ def test_mol_from_inchi_is_named_as_its_smiles(inchi):
 
 def test_piperazine_row_is_named_with_the_lower_locant_for_the_free_valence():
     """The Mol of the InChI (or of a SMILES written in another atom order) gets the
-    name of its SMILES, with the free valence locant 1 (c)), not
+    name of its SMILES, with the free valence locant 1, not
     '2-(1-cyclopentylpiperazin-4-yl)octan-1-amine'."""
     expected = "2-(4-cyclopentylpiperazin-1-yl)octan-1-amine"
     renumbered = ("C-1.C1-1.C1-1.C1-1.C1-1.C-2-3.C2-2.C3-3.C2-2.C1-1.C-4-5.C-6-7.C4-4."

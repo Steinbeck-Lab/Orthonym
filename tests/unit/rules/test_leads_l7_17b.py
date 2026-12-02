@@ -1,16 +1,16 @@
 """Leads program L7 / 17b: per-unit isotope descriptors in multiplied units.
 
- (heading ' NAMES', the Blue Book),:43718: the nuclide symbols,
+(heading 'NAMES', the Blue Book),: the nuclide symbols,
 "preceded by any necessary locant(s)", are inserted before the part of the compound that is
 isotopically substituted; for a multiplied substituent that is the substituent word, inside
-the multiplier's marks: '1,2-di[(13C)methyl]benzene (PIN)' (:43734,.
-(:43770): 'cyclohexane-1,1-di[(14C)carboxylic acid] (PIN)' (:43774). The descriptor is that of
+the multiplier's marks: '1,2-di[(13C)methyl]benzene (PIN)' ().
+: 'cyclohexane-1,1-di[(14C)carboxylic acid] (PIN)'. The descriptor is that of
 ONE unit: a hexadecanoyl has one C-1, so two [1-14C]hexadecanoyl groups are
 'bis[(1-14C)hexadecanoyloxy]', not the sum over both ('(1,1-14C2)hexadecanoyloxy').
 
- 'Omission of locants' (:44178): a locant is omitted only under (:44190,
-"only one atom of a given element") or (:44196, "all positions... completely
-isotopically substituted or modified in the same way"); (:44202): "Locants are not
+'Omission of locants': a locant is omitted only under (
+"only one atom of a given element") or ("all positions ... completely
+isotopically substituted or modified in the same way");: "Locants are not
 omitted when there is a possibility of isomers". So '(14C)methyl' (one carbon) and '(2H3)methyl'
 (fully labelled) cite no locant; '(1-13C)ethyl' and '(1-14C)hexadecanoyloxy' do.
 
@@ -39,7 +39,7 @@ UNIFORM = [
     ("[14CH3]OS(=O)(=O)O[14CH3]", "di[(14C)methyl] sulfate", "VAYGXNSJCAHWJZ-XPULMUKRSA-N"),
     ("C[13CH2]OC(=O)C(=O)O[13CH2]C", "di[(1-13C)ethyl] oxalate", None),
     ("c1ccc(C[13CH3])c(C[13CH3])c1", "1,2-di[(2-13C)ethyl]benzene", None),
-    #: the label at C-1 of the ethyl needs its locant ('(13C)ethyl' reads the same
+    # the label at C-1 of the ethyl needs its locant ('(13C)ethyl' reads the same
     # to OPSIN, which places an unlocanted label by default, and was the shipped spelling)
     ("c1ccc([13CH2]C)c([13CH2]C)c1", "1,2-di[(1-13C)ethyl]benzene", None),
     (
@@ -56,7 +56,7 @@ UNIFORM = [
 
 # Names that must not change: the Blue Book's own example and the caffeine row of ChEBI.
 CONTROLS = [
-    ("[13CH3]c1ccccc1[13CH3]", "1,2-di[(13C)methyl]benzene"),        # BB:43734 (PIN)
+    ("[13CH3]c1ccccc1[13CH3]", "1,2-di[(13C)methyl]benzene"),        # the Blue Book (PIN)
     (
         "[13CH3]n1c(=O)c2c(ncn2[13CH3])n([13CH3])c1=O",
         "1,3,7-tri[(13C)methyl]-3,7-dihydro-1H-purine-2,6-dione",
@@ -110,8 +110,8 @@ class TestPerUnitDescriptors:
     def test_dmf_d7_is_named_below_the_pin_with_the_count_shown(self):
         # Was 'stays abstained': OPSIN 2.9.0 cannot read the Blue Book spelling
         # 'N,N-di[(2H3)methyl](2H)formamide' (the count is omitted where one position holds one atom;
-        # NAMES,, the Blue Book: "When polysubstitution at a single position is
-        # possible, the number of atoms substituted is always specified as a right subscript...,
+        # NAMES, the Blue Book: "When polysubstitution at a single position is
+        # possible, the number of atoms substituted is always specified as a right subscript ...,
         # even in case of monosubstitution"), and no strategy of the decorator built another name.
         # The scope composer (rules/isotope_scopes.py) cites the count, '(2H1)formamide', which OPSIN
         # reads: the name is below the PIN, never a PIN. UNVERIFIED as a spelling (it is not the

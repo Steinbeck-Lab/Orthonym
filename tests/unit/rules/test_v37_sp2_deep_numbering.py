@@ -12,16 +12,16 @@ junction lands at the heteroatom-optimal locant instead of the lowest.
 
 SUCCESS BAR: PIN-spelling correctness + no regression (NOT new emits).
 
- (a project rule) re-VERIFIED on HEAD in fresh processes:
+(a project rule) re-VERIFIED on HEAD in fresh processes:
   * Witness 1's tricyclo cage `3-oxatricyclo[8.3.0.0^2,6]tridecane` numbers the
     spiro junction (orig atom 23) at locant 13 (the MAX in a 13-membered cage);
     the O sits at locant 3.
   * The same-descriptor candidate set offers spiro locants {3, 13}: the
     (spiro=3, O=13) candidate exists but the pre-fix criterion (heteroatom-set
     FIRST) picks (spiro=13, O=3).
- (the Blue Book:10289, PIN `2',12'-dioxaspiro[bicyclo[2.2.1]heptane-2,1'-
-cyclododecane]`, "the spiro atom... is given preference for low locant") and
-:10186 ("low locants are given to the spiro atom, THEN to the heteroatoms")
+(the Blue Book, PIN `2',12'-dioxaspiro[bicyclo[2.2.1]heptane-2,1'-
+cyclododecane]`, "the spiro atom ... is given preference for low locant") and
+("low locants are given to the spiro atom, THEN to the heteroatoms")
 mandate the (spiro=3, O=13) numbering -> `13-oxatricyclo[8.3.0.0^2,6]tridecane`.
 
 Both numberings describe the same molecule (renumbering only), so this is a pure
@@ -49,13 +49,13 @@ class TestWholeMoleculeUnaffectedControl:
     def test_whole_molecule_vonbaeyer_unaffected_control(self):
         # The control is unaffected by the SPIRO criterion (no spiro atom is passed). Its
         # descriptor moved for a different, deliberate reason: e3b71b4a9 (2026-09-01,
-        # " largest main bridge is the PIN") made the main-bridge selection take the
+        # "largest main bridge is the PIN") made the main-bridge selection take the
         # LARGEST bridge, where it took the shortest, so this cage's main bicycle is now
         # [15.3.2] (main bridge 2) instead of [9.9.1] (main bridge 1). "Selection of
         # the main ring" (the Blue Book) fixes the 20-atom main ring and
-        # "Selection of the main bridge" (:9603; paragraph:9605) takes "the bridge that
+        # "Selection of the main bridge" (paragraph) takes "the bridge that
         # includes as many of the atoms as possible that are not included in the main ring";
-        # symmetric division of the main ring,:9661) applies only after that.
+        # symmetric division of the main ring applies only after that.
         # Independent enumeration (networkx, not the code under test): the largest simple cycle
         # of this 25-atom graph has 20 atoms, there is exactly one, and the longest bridge of
         # atoms outside it has 2 atoms. Both descriptors read back to the input's full
@@ -75,7 +75,7 @@ class TestSpiroPriorityNumbering:
         res = _name_spiro_component(mol, set(W1_CAGE), W1_SPIRO)
         assert res is not None, "tricyclo+ spiro component should still name"
         name, a2l = res
-        #: spiro atom at the lowest achievable locant (3), NOT 13.
+        # spiro atom at the lowest achievable locant (3), NOT 13.
         assert a2l[W1_SPIRO] == 3, (name, a2l[W1_SPIRO])
         # descriptor unchanged; only the numbering (hence 'a'-prefix locant) moves
         assert name == "13-oxatricyclo[8.3.0.0^2,6]tridecane", name

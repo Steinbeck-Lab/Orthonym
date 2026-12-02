@@ -1,12 +1,12 @@
-"""Tests for amino acid naming .
+"""Tests for amino acid naming.
 
 Tests both trivial names for standard amino acids and systematic names
 for non-standard amino acids.
 
- a phase (change-asserted-value, stereo honesty): most SMILES below carry
+a phase (change-asserted-value, stereo honesty): most SMILES below carry
 NO wedge/parity at the alpha-carbon (CHI_UNSPECIFIED) -- a genuinely
 stereo-undefined structure. The bare retained name (e.g. 'alanine') is Table
-10.4's name for the DEFINED (L) configuration only: `## **** The
+10.4's name for the DEFINED (L) configuration only: `## The
 stereodescriptors 'D' and 'L'` (the Blue Book) -- "The stereodescriptor
 'xi' (Greek letter xi) indicates unknown configuration" -- and OPSIN's grammar
 always resolves a bare amino-acid retained name to that ONE defined
@@ -16,7 +16,7 @@ while OPSIN's parse of the bare name always has one (verified for asparagine:
 input `an InChIKey` vs OPSIN('asparagine')
 `an InChIKey` -- same skeleton, stereo layer present only on
 the wrong side). Each new expected value below is the Blue Book's OWN
-systematic name for that amino acid (Table 10.4, the Blue Book-54245)
+systematic name for that amino acid (Table 10.4, the Blue Book)
 and OPSIN-round-trips exactly to the stereo-free input (verified independently
 of this fix's code via `scripts/diagnose.py`). Mutation-tested via
 `scripts/an A/B check` against the pre-fix versions of
@@ -47,7 +47,7 @@ class TestAcidicAminoAcids:
     def test_asparagine(self):
         """Asparagine, stereo-UNDEFINED input: the systematic name (see module note).
 
-         a phase T5: same defect + fix as `test_peptides.py::
+        a phase T5: same defect + fix as `test_peptides.py::
         test_asparagine_not_misrouted`, whose docstring carries the full
         3-artifact change-asserted-value evidence (BB citation, InChIKey
         necessary-condition proof, an A/B check mutation test).
@@ -72,7 +72,7 @@ class TestBasicAminoAcids:
     def test_arginine(self):
         """Arginine, stereo-UNDEFINED input: the systematic name (see module note)."""
         result = name_compound("NC(CCCNC(N)=N)C(=O)O")
-        # (the Blue Book-34268): 'carbamimidoylamino (preferred prefix)'; 7. Prefixes (g) (:1700) 'guanidino' is no longer acceptable in PINs
+        # (the Blue Book): 'carbamimidoylamino (preferred prefix)'; 7. Prefixes (g) 'guanidino' is no longer acceptable in PINs
         assert result == "2-amino-5-(carbamimidoylamino)pentanoic acid"
 
     def test_histidine(self):
@@ -93,7 +93,7 @@ class TestNonStandardAminoAcids:
         to '2-aminopropanoic acid' -- which is ALANINE, a DIFFERENT MOLECULE. The
         shipped name is correct only because vetoes that candidate:
 
-            gate OFF -> '2-aminopropanoic acid' <- a different molecule
+            gate OFF -> '2-aminopropanoic acid'    <- a different molecule
             gate ON -> '(methylamino)acetic acid' <- suppressed the above
 
         That is the same shape as the trap documented in tests/conftest.py:313, and
@@ -108,21 +108,21 @@ class TestNonStandardAminoAcids:
         : was ``== "sarcosine"``. 'sarcosine' occurs NOWHERE in the Blue
         Book (grep validated against known positives -- 'glycine' 26 hits,
         'norvaline'/'norleucine' found), and it is absent from both retained tables,
-        10.4 and 10.5 (the Blue Book-:54245). "Systematic
-        substitutive names" (:54247), sentence:54251, governs: "When not denoted by
+        10.4 and 10.5 (the Blue Book). "Systematic
+        substitutive names", sentence, governs: "When not denoted by
         a retained name, amino acids receive systematic substitutive names
         constructed by applying the principles, rules and conventions of
-        substitutive nomenclature." The Blue Book gives the precedent at:54253 --
+        substitutive nomenclature." The Blue Book gives the precedent at --
         norvaline and norleucine take systematic names and "The names 'norvaline'
         and 'norleucine' are not recommended."
 
         On the UNLOCANTED form: acetic acid is a retained PIN parent that may be
         substituted -- "Retained names as preferred IUPAC names"
-        (:29715): "Only the following five carboxylic acids retained names and are
+        : "Only the following five carboxylic acids retained names and are
         also preferred IUPAC names. All can be functionalized, but only acetic acid,
         benzoic acid, and oxamic acid can be substituted according to ".
         The same rule prints its own substituted-acetic-acid example WITHOUT
-        locants: "H2N-CO-COOH oxamic acid (PIN) amino(oxo)acetic acid".
+        locants: "H2N-CO-COOH  oxamic acid (PIN)  amino(oxo)acetic acid".
         """
         result = name_compound("CNCC(=O)O")
         assert result == "(methylamino)acetic acid"
@@ -130,7 +130,7 @@ class TestNonStandardAminoAcids:
     def test_ornithine(self):
         """Ornithine: 2,5-diaminopentanoic acid.
 
-         a phase (C2b): the flat SMILES leaves the alpha-carbon stereocentre
+        a phase (C2b): the flat SMILES leaves the alpha-carbon stereocentre
         undefined. Bare 'ornithine' is config-implying (OPSIN parses it to the
         DEFINED L configuration, same as 'L-ornithine' -- probed 2026-08-16), so
         emitting it here would fabricate stereo the input never defined
@@ -245,7 +245,7 @@ class TestIntegrationWithNameCompound:
         assert name_compound("CC(=O)O") == "acetic acid"
         # Simple amine. Phase B (DD1 Fix 4 / H5): 'ethylamine' is a
         # general-nomenclature functional-class name; the PIN is the substitutive
-        # 'ethanamine'; ethane locant elided per.
+        # 'ethanamine' (ethane locant elided per).
         assert name_compound("CCN") == "ethanamine"
 
 
@@ -261,12 +261,12 @@ class TestOPSINSimpleGroupAminoAcids:
         simpleGroup integration is reached, which is what this test exists for.
 
         Why those 3 are withheld -- "Systematic substitutive names"
-        (the Blue Book), decisive sentence:54251: "When not denoted by a
+        (the Blue Book), decisive sentence: "When not denoted by a
         retained name, amino acids receive systematic substitutive names constructed
         by applying the principles, rules and conventions of substitutive
-        nomenclature." The retained sets are Tables 10.4/10.5 (:54186-:54245) and
+        nomenclature." The retained sets are Tables 10.4/10.5 and
         none of the three is in them. The Blue Book states the precedent itself at
-        :54253: norvaline and norleucine are likewise non-retained, take systematic
+        : norvaline and norleucine are likewise non-retained, take systematic
         names, and "The names 'norvaline' and 'norleucine' are not recommended."
 
         User decision A (2026-09-26): 2 more rows (alanopine, strombine) left this list.
@@ -388,7 +388,7 @@ class TestOPSINSimpleGroupAminoAcids:
     def test_abrine_in_data(self):
         """abrine should still be present in the expanded amino acid data.
 
-        : abrine is an adjudicated non-PIN,
+        : abrine is an adjudicated non-PIN (
         the Blue Book -- amino acids not in the retained Tables
         10.4/10.5 take systematic substitutive names), so it moved OUT of
         NON_STANDARD_AMINO_ACIDS and INTO GENERAL_ONLY_AMINO_ACIDS. The point of
@@ -406,10 +406,10 @@ class TestExpandedAminoAcidPipeline:
     """Test expanded amino acids through full naming pipeline (141-02 Task 2)."""
 
     def test_name_compound_new_amino_acid(self):
-        """OPSIN simpleGroup amino acid is reachable via name_compound.
+        """OPSIN simpleGroup amino acid is reachable via name_compound().
 
         : was ``assert "abrine" in result``. abrine is an adjudicated
-        non-PIN under (the Blue Book), decisive sentence:54251 --
+        non-PIN under (the Blue Book), decisive sentence --
         "When not denoted by a retained name, amino acids receive systematic
         substitutive names constructed by applying the principles, rules and
         conventions of substitutive nomenclature." It is in neither retained Table
@@ -424,11 +424,11 @@ class TestExpandedAminoAcidPipeline:
 
         Decision A part 2 (2026-09-27): was ``assert "creatine" in result``.
         'creatine' has 0 Blue Book hits and is in neither retained Table 10.4 nor
-        10.5; (the Blue Book), sentence:54251, sends it to its
+        10.5; (the Blue Book), sentence, sends it to its
         systematic substitutive name, and decision A (user, 2026-09-26) keeps
         retained names at the PIN tier only for amino acids whose nitrogen is
-        unsubstituted. 'carbamimidoylamino (preferred prefix)' (:34268); the second
-        N-substituent is enclosed and the first is not,:7272).
+        unsubstituted. 'carbamimidoylamino (preferred prefix)'; the second
+        N-substituent is enclosed and the first is not.
         """
         result = name_compound("CN(CC(=O)O)C(=N)N")
         assert result == "[carbamimidoyl(methyl)amino]acetic acid", result
@@ -436,9 +436,9 @@ class TestExpandedAminoAcidPipeline:
     def test_name_compound_taurine(self):
         """Taurine (sulfonic acid amino) is named systematically.
 
-        : was ``assert "taurine" in result.lower``. 'taurine' does not
+        : was ``assert "taurine" in result.lower()``. 'taurine' does not
         occur anywhere in the Blue Book, and (the Blue Book),
-        sentence:54251, sends amino acids that are not in the retained Tables
+        sentence, sends amino acids that are not in the retained Tables
         10.4/10.5 to systematic substitutive names. The molecule is still named --
         this is a demotion, not a coverage loss.
         """
@@ -474,7 +474,7 @@ class TestExpandedAminoAcidPipeline:
         undefined stereo, same as it now does for a STANDARD AA (see
         test_amino_acid_through_full_pipeline's alanine case).
 
-         a phase (C2b): this flat SMILES leaves the alpha-carbon
+        a phase (C2b): this flat SMILES leaves the alpha-carbon
         stereocentre undefined, so the NON_STANDARD-AA guard now uniformly
         applies -07's existing STANDARD-AA policy here too and defers to
         the systematic name (not a coverage loss -- still names the identical
@@ -502,12 +502,12 @@ class TestExpandedAminoAcidPipeline:
     def test_all_proteinogenic_via_name_compound(self):
         """All 20 proteinogenic amino acids work through full pipeline.
 
-         a phase T5: every SMILES here is stereo-UNDEFINED (glycine
+        a phase T5: every SMILES here is stereo-UNDEFINED (glycine
         excepted, achiral), so each now emits the systematic name (see module
         note) instead of the bare, implicit-L retained name.
         """
         proteinogenic = [
-            ("NCC(=O)O", "aminoacetic acid"),  # E-AA 2026-10-31::50943; Table 10.4:54202
+            ("NCC(=O)O", "aminoacetic acid"),  # E-AA 2026-10-31: Table 10.4
             ("CC(N)C(=O)O", "2-aminopropanoic acid"),
             ("CC(C)C(N)C(=O)O", "2-amino-3-methylbutanoic acid"),
             ("CC(C)CC(N)C(=O)O", "2-amino-4-methylpentanoic acid"),
@@ -522,7 +522,7 @@ class TestExpandedAminoAcidPipeline:
             ("NC(CC(N)=O)C(=O)O", "2,4-diamino-4-oxobutanoic acid"),
             ("NC(CCC(N)=O)C(=O)O", "2,5-diamino-5-oxopentanoic acid"),
             ("NCCCCC(N)C(=O)O", "2,6-diaminohexanoic acid"),
-            # (the Blue Book-34268): 'carbamimidoylamino (preferred prefix)'; 7. Prefixes (g) (:1700) 'guanidino' is no longer acceptable in PINs
+            # (the Blue Book): 'carbamimidoylamino (preferred prefix)'; 7. Prefixes (g) 'guanidino' is no longer acceptable in PINs
             ("NC(CCCNC(N)=N)C(=O)O", "2-amino-5-(carbamimidoylamino)pentanoic acid"),
             ("NC(Cc1cnc[nH]1)C(=O)O", "2-amino-3-(1H-imidazol-5-yl)propanoic acid"),
             ("NC(Cc1ccccc1)C(=O)O", "2-amino-3-phenylpropanoic acid"),

@@ -196,7 +196,7 @@ class TestSpecificCompounds:
 
 
 # =============================================================================
-# OPSIN Round-Trip Regression Tests (a phase-03,)
+# OPSIN Round-Trip Regression Tests (a phase-03)
 # =============================================================================
 
 import subprocess
@@ -221,7 +221,7 @@ _has_opsin = _opsin_jar is not None
 
 @pytest.mark.skipif(not _has_opsin, reason="OPSIN JAR not found")
 class TestStereoOpsinRoundtrip:
-    """OPSIN round-trip regression tests for stereo naming ."""
+    """OPSIN round-trip regression tests for stereo naming."""
 
     @pytest.mark.parametrize("smiles,expected_name", [
         ('C/C=C/C', '(2E)-but-2-ene'),

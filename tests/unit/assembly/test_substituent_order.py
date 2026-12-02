@@ -1,4 +1,4 @@
-""" substituent citation order on heterocyclic-ring prefixes.
+"""substituent citation order on heterocyclic-ring prefixes.
 
 Family A / Task A5 (v50): names the RIGHT molecule but cited the substituents
 in the WRONG order. Round-trip and both pass on these, so no gate sees
@@ -10,7 +10,7 @@ a compound substituent's internal locants. A prefix whose name begins with a
 locant digit (`(1,3-oxazol-5-yl)methyl` -> key `1,3-oxazol-5-ylmethyl`) then
 sorted ahead of every letter-initial prefix (`chloro`), because ASCII `'1'` (49)
 precedes `'c'` (99). (the Blue Book) orders **"Nonitalic Roman
-letters... first"**; a locant is only a tie-break. The site now sorts
+letters ... first"**; a locant is only a tie-break. The site now sorts
 via `prefix_citation_sort_key`, whose tier-1 key is letters-only.
 
 Each end-to-end case asserts the verbatim Blue-Book PIN string AND an OPSIN

@@ -1,14 +1,14 @@
 """W2F-P1 Tasks 4-5-7 — benzylic-ether classes.
 
-Symmetric class (Tasks 4-5): the PIN is MULTIPLICATIVE, BB 23180;
+Symmetric class (Tasks 4-5): the PIN is MULTIPLICATIVE (the Blue Book;
 research A corrects the brief) — new composite-bridge recognizer
 _try_chalcogenbis_methylene_bridge in rules/multiplicative.py:
--CH2-O-CH2- -> 'oxybis(methylene)', BB 5242 verbatim),
--CH2-S-CH2- -> 'sulfanediylbis(methylene)' family, BB 16256).
+-CH2-O-CH2- -> 'oxybis(methylene)' (the Blue Book verbatim),
+-CH2-S-CH2- -> 'sulfanediylbis(methylene)' (family, the Blue Book).
 
-Asymmetric sub-class (Task 7): (3) fails -> substitutive PIN with the
+Asymmetric sub-class (Task 7): fails -> substitutive PIN with the
 phenol (PCG) ring as parent; retained 'benzyloxy' is forbidden on a
-substituted ring in PINs, BB 16274).
+substituted ring in PINs (the Blue Book).
 
 All expected names OPSIN-2.9-verified in
 internal notes D.
@@ -37,7 +37,7 @@ class TestOxybisMethyleneBridge:
             "4,4'-[sulfanediylbis(methylene)]diphenol"
 
     def test_substituted_identical_units_bis(self):
-        # /: substituted identical units take bis(...)
+        # /substituted identical units take bis(...)
         assert name_compound("Cc1cc(COCc2cc(C)c(O)cc2)ccc1O") == \
             "4,4'-[oxybis(methylene)]bis(2-methylphenol)"
 
@@ -53,7 +53,7 @@ class TestOxybisMethyleneBridge:
 
 @pytest.mark.unit
 class TestBridgeFailClosed:
-    """Task 5: research §2.D fail-closed rows."""
+    """Task 5: research D fail-closed rows."""
 
     def test_unnameable_units_refuse(self):
         # boronic-acid units: the unit namer cannot produce them -> the
@@ -66,7 +66,7 @@ class TestBridgeFailClosed:
         # (canon-identical) so the identity test passes — the shared
         # _resolve_unit_and_assemble per-connection locant equality check
         # (multiplicative.py:1617-1620) is the LOAD-BEARING rejection
-        # condition (3): suffix locants must be identical).
+        # (condition (3): suffix locants must be identical).
         from orthonym.rules.multiplicative import (
             _try_chalcogenbis_methylene_bridge,
         )
@@ -83,7 +83,7 @@ class TestBridgeFailClosed:
 
 @pytest.mark.unit
 class TestBridgeDeterminism:
-    """Task 5: research §2.E protocol — 10+ random spellings, byte-identical.
+    """Task 5: research E protocol — 10+ random spellings, byte-identical.
 
     The recognizer sidesteps the symmetric parent choice entirely (units are
     canonicalized fragments; fixed try-chain order), so any spread here is a
@@ -105,7 +105,7 @@ class TestBridgeDeterminism:
 
 @pytest.mark.unit
 class TestAsymmetricSubstitutedBenzyloxy:
-    """Task 7: C2 — (3) fails (methoxy vs hydroxy) -> substitutive
+    """Task 7: C2 — fails (methoxy vs hydroxy) -> substitutive
     PIN, phenol parent (only ring with the -ol PCG); kills retained
     benzyloxy on the substituted ring."""
 
@@ -126,7 +126,7 @@ class TestAsymmetricSubstitutedBenzyloxy:
         # Lane DT5 (2026-11-01, change-asserted-value): the residual of w2f p1 Task 7 is gone. The writer for the phenol
         # ring did not take a fragment of more than ten atoms that holds a ring, so the molecule was declined; it takes
         # one when that ring bears the most principal groups (``ring_nitrogen_yl.ring_yl_branch_in_scope``): the
-        # phenol ring bears the only -OH, the Blue Book "The senior parent structure has the maximum
+        # phenol ring bears the only -OH (the Blue Book "The senior parent structure has the maximum
         # number of substituents corresponding to the principal characteristic group"). OPSIN 2.9.0 and main read the
         # name back to the full InChIKey; mutation: the size guard alone declines it again.
         from tests.support.rt_assert import name_is_rt_exact
@@ -138,7 +138,7 @@ class TestAsymmetricSubstitutedBenzyloxy:
     def test_benzyloxy_sibling_regression(self):
         # 'benzyloxy' is a concatenated (compound) prefix -- only the
         # contracted forms are simple (the Blue Book) -- so inside 'methyl'
-        # it takes its own marks, (:7232); BB 18116 '(benzyloxy)
+        # it takes its own marks; the Blue Book '(benzyloxy)
         # carbonyl (preferred prefix)' is that nesting. Gold W2F-P1-P01 corrected
         # in the same commit (TRIAGE g6 C15). OPSIN 2.9.0 full-key exact.
         assert name_compound("Oc1ccc(COCc2ccccc2)cc1") == \

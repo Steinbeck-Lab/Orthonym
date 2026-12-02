@@ -1,16 +1,16 @@
 """Two ortho-fused rings with a seven- or eight-membered ring are numbered and named as fused rings.
 
- (the Blue Book): the degree of hydrogenation is given by 'hydro' prefixes on the
-mancude parent, '6,7-dihydro-5H-benzo[7]annulene (PIN)' (:17032); (:12501) numbers the
+(the Blue Book): the degree of hydrogenation is given by 'hydro' prefixes on the
+mancude parent, '6,7-dihydro-5H-benzo[7]annulene (PIN)'; numbers the
 periphery. The fusion numbering placed rings on a lattice that holds no seven- or eight-membered ring,
 so '6,7,8,9-tetrahydro-5H-cyclohepta[b]pyridine' abstained at the PIN tier (best-effort spelled the
 saturated ring as indicated hydrogen, '5H,6H,7H,8H,9H-...', or fell back to a von Baeyer name). Two
 rings always lie in one horizontal row, so every orientation is allowed and the cascade
 picks the start (no lattice needed). The algorithmic namer also lacked the eight-membered carbocyclic
-attached component 'cycloocta'; 'dibenzo[4,5:6,7]cycloocta[1,2-c]furan (PIN)':13487).
+attached component 'cycloocta' ('dibenzo[4,5:6,7]cycloocta[1,2-c]furan (PIN)').
 
 An azole component the algorithmic namer spells without its bracketed locants is never a PIN
-,:11982: '[1,3]thiazole', not 'thiazole'), so '5,6,7,8-tetrahydro-4H-cyclohepta[d]thiazole'
+(: '[1,3]thiazole', not 'thiazole'), so '5,6,7,8-tetrahydro-4H-cyclohepta[d]thiazole'
 ships at best-effort only. Every name below reads back to the input's full InChIKey with OPSIN 2.9.0.
 """
 import random

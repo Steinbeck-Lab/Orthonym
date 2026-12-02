@@ -20,7 +20,7 @@ DEFAULT_TIER = "best-effort"
 
 
 def check_emit_tier(emit_tier: Optional[str]) -> Optional[str]:
-    """``emit_tier`` itself, or ValueError when it is not ``None`` or one of:data:`EMIT_TIERS`."""
+    """``emit_tier`` itself, or ValueError when it is not ``None`` or one of :data:`EMIT_TIERS`."""
     if emit_tier is not None and emit_tier not in EMIT_TIERS:
         raise ValueError(f"emit_tier must be None or one of {', '.join(EMIT_TIERS)}, got {emit_tier!r}")
     return emit_tier
@@ -34,10 +34,10 @@ def emit_tier_flags(emit_tier: str) -> dict:
 
     Invariant table (0-wrong-critical):
 
-      pin -> gf=F, gfu=F, aag=F (PIN-or-abstain: the default tier of releases up to 1.0.x)
-      valid -> gf=T, gfu=F, aag=F (round-trip-verified general-engine names)
-      complete -> gf=T, gfu=F, aag=T (round-trip-verified aggressive aromatic/hetero names)
-      best-effort -> gf=T, gfu=T, aag=T (complete's production plus the OPSIN-unverified opt-in)
+      pin         -> gf=F, gfu=F, aag=F   (PIN-or-abstain: the default tier of releases up to 1.0.x)
+      valid       -> gf=T, gfu=F, aag=F   (round-trip-verified general-engine names)
+      complete    -> gf=T, gfu=F, aag=T   (round-trip-verified aggressive aromatic/hetero names)
+      best-effort -> gf=T, gfu=T, aag=T   (complete's production plus the OPSIN-unverified opt-in)
 
     ``general_fallback_unverified`` (gfu) is the UNIQUE best-effort discriminator; ``allow_aromatic_general``
     (aag) is True for BOTH complete and best-effort, so best-effort candidate production is a superset of
@@ -79,7 +79,7 @@ def resolve_switches(style: str, emit_tier: Optional[str], general_fallback=None
     full_coverage)`` for a call of ``name_compound``.
 
     ``emit_tier`` None leaves the switches as given, except for the caller's own call (``own_call``: no
-    ``name`` runs above it) with none of them given, which is the default (:func:`default_flags`). A tier and
+    ``name()`` runs above it) with none of them given, which is the default (:func:`default_flags`). A tier and
     a switch given together is a ``ValueError``."""
     given = (general_fallback, general_fallback_unverified, allow_aromatic_general, full_coverage)
     if emit_tier is None:
@@ -97,8 +97,8 @@ def resolve_switches(style: str, emit_tier: Optional[str], general_fallback=None
 
 
 def tier_label_of(namer, name, smiles: str) -> Optional[str]:
-    """The tier label (``pin_verified``...) of the name a call of ``namer`` returned, or None for no name:
-    the row derived from the provenance of the call as ``name_tiered`` derives it right after ``name``."""
+    """The tier label (``pin_verified`` ...) of the name a call of ``namer`` returned, or None for no name:
+    the row derived from the provenance of the call as ``name_tiered`` derives it right after ``name()``."""
     from .errors import is_failure_name
     if not name or is_failure_name(name):
         return None

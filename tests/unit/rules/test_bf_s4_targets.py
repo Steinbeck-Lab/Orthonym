@@ -1,11 +1,11 @@
 """Slice S4 targets: the 4,5-epoxymorphinans named by their bridged fused PIN,
 '...-4,12-methano[1]benzofuro[3,2-e]isoquinoline...', at both tiers.
 
- (the Blue Book): "a 'systematic name' may be generated in accordance with Rules
-described in Chapters through... Preferred IUPAC names (PINs) are not identified for
-the compounds in this Chapter"; (:23816) "A bridged fused system... is used to
+(the Blue Book): "a 'systematic name' may be generated in accordance with Rules
+described in Chapters through ... Preferred IUPAC names (PINs) are not identified for
+the compounds in this Chapter"; "A bridged fused system ... is used to
 generate names for structures that cannot be named by normal fusion nomenclature";
- (:23843) "fused ring systems > bridged fused systems > non-fused bridged
+"fused ring systems > bridged fused systems > non-fused bridged
 systems". The parent is the rule-derived '[1]benzofuro[3,2-e]isoquinoline'
 (``bridged_fused_pin.derived_parents``). Every name was read back by OPSIN 2.9.0 to the
 input's full InChIKey; the test reads it back again (``name_is_rt_exact``)."""
@@ -26,8 +26,8 @@ PARENT_TARGETS = [
      f"3-methyl-2,3,4,4a,7,7a-hexahydro-1H-{_P}e-7,9-diol"),
     ("C1CC(C1)CN2CC[C@]34[C@@H]5[C@H](CC[C@]3([C@H]2CC6=C4C(=C(C=C6)O)O5)O)O",       # nalbuphine
      # slice S3: the one indicated hydrogen accommodates the 4a-ol on the fusion atom
-     #, the Blue Book; '...-octahydro-3aH-cyclopenta[a]pentalene-3a,4-diol
-     # (PIN)':24790)
+     # (the Blue Book; '...-octahydro-3aH-cyclopenta[a]pentalene-3a,4-diol
+     # (PIN)')
      f"(4R,4aS,7S,7aR,12bS)-3-(cyclobutylmethyl)-1,2,3,4,5,6,7,7a-octahydro-4aH-{_P}e-4a,7,9-triol"),
 ]
 

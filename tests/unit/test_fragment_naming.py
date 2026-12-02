@@ -2,7 +2,7 @@
 
 Tests the thread-safe visited-set cycle detection infrastructure in
 orthonym.assembly.fragment_naming. This module prevents infinite loops
-when fragment naming calls name_compound recursively.
+when fragment naming calls name_compound() recursively.
 """
 import threading
 
@@ -22,7 +22,7 @@ from orthonym.assembly.fragment_naming import (
 )
 
 
-#: these tests drive the fragment recursion outside a ``name`` scope (tests/conftest.py)
+#: these tests drive the fragment recursion outside a ``name()`` scope (tests/conftest.py)
 pytestmark = pytest.mark.usefixtures("reset_naming_state_after")
 
 
@@ -34,7 +34,7 @@ def _reset_fragment_guard():
     that calls ``start_naming_session`` without a matching ``end`` leaves it > 0),
     and a leaked non-zero depth makes the next test's ``start_naming_session``
     skip the depth-1 cache allocation, so ``_fragment_guard.cache`` stays ``None``
-    and the next ``cache[...] =...`` raises ``TypeError`` -- the compounding
+    and the next ``cache[...] = ...`` raises ``TypeError`` -- the compounding
     failure seen across TestSessionManagement in a group run.
     """
     _fragment_guard.visited = set()
@@ -57,18 +57,18 @@ class TestVisitedSetTracking:
         assert get_naming_depth() == 0
 
     def test_naming_depth_returns_visited_size(self):
-        """get_naming_depth returns the size of the visited set."""
+        """get_naming_depth() returns the size of the visited set."""
         visited = _get_visited()
         visited.add("AAA")
         visited.add("BBB")
         assert get_naming_depth() == 2
 
     def test_is_top_level_when_visited_empty(self):
-        """is_top_level_naming returns True when visited set is empty."""
+        """is_top_level_naming() returns True when visited set is empty."""
         assert is_top_level_naming()
 
     def test_not_top_level_when_visited_nonempty(self):
-        """is_top_level_naming returns False when visited set has entries."""
+        """is_top_level_naming() returns False when visited set has entries."""
         _get_visited().add("CCO")
         assert not is_top_level_naming()
 
@@ -200,13 +200,13 @@ class TestSessionManagement:
     """Test naming session start/end lifecycle."""
 
     def test_start_session_initializes_cache(self):
-        """start_naming_session should create a runtime cache."""
+        """start_naming_session() should create a runtime cache."""
         assert getattr(_fragment_guard, 'cache', None) is None
         start_naming_session()
         assert _fragment_guard.cache == {}
 
     def test_end_session_clears_cache(self):
-        """end_naming_session should clear the runtime cache."""
+        """end_naming_session() should clear the runtime cache."""
         start_naming_session()
         _fragment_guard.cache["test"] = "value"
         end_naming_session()

@@ -5,17 +5,17 @@ InChIKey cannot tell protonation isomers apart. Five names shipped at pin_verifi
 the '-ium' on the WRONG nitrogen, and every gate ('s full-key shortcut, the
 charged-router RT helpers, tests/support/rt_assert) accepted them:
 
-    C[NH2+]CCC(=O)NC 'N-methyl-3-(methylamino)propanamidium'
-    C[NH2+]CCC(=O)NCC 'N-ethyl-3-(methylamino)propanamidium'
-    C[NH2+]CCC#N '3-(methylamino)propanenitrilium'
-    C[NH+](C)CCN '2-(dimethylamino)ethan-1-aminium'
-    [NH3+]CC(=O)NCC(=O)O 'glycylglycinium'
+    C[NH2+]CCC(=O)NC      'N-methyl-3-(methylamino)propanamidium'
+    C[NH2+]CCC(=O)NCC     'N-ethyl-3-(methylamino)propanamidium'
+    C[NH2+]CCC#N          '3-(methylamino)propanenitrilium'
+    C[NH+](C)CCN          '2-(dimethylamino)ethan-1-aminium'
+    [NH3+]CC(=O)NCC(=O)O  'glycylglycinium'
 
- (the Blue Book) / Table 7.4 (:41417): 'amidium', 'nitrilium', 'aminium'
+(the Blue Book) / Table 7.4: 'amidium', 'nitrilium', 'aminium'
 are the cationic forms OF those suffix groups, so each name above denotes a protonation
 isomer of the input (independent OPSIN 2.9.0 parse, e.g. 'N-methyl-3-(methylamino)-
 propanamidium' -> CNCCC(=O)[NH2+]C). With the charge elsewhere the cation is the
-principal group, '6 Cations' before the neutral classes,:18169).
+principal group ('6 Cations' before the neutral classes).
 """
 import pytest
 
@@ -70,7 +70,7 @@ def test_same_species_is_ok(smiles, parsed):
 
 @pytest.mark.parametrize("smiles,parsed", [
     # a salt named as its neutral acid-base form, and a zwitterion named as the
-    # neutral amino acid:54518): not a protonation-SITE question
+    # neutral amino acid: not a protonation-SITE question
     ("C[NH3+].[Cl-]", "CN.Cl"),
     ("[NH3+]CC(=O)[O-]", "NCC(=O)O"),
     # no protonated heavy atom at all
@@ -153,7 +153,7 @@ def _std_key(smi):
 
 _WRONG_CHARGE_SITE = [
     # 'sodium 2-(carboxymethyl)benzoate' for the salt of the CH2 carboxylate
-    # method (1), the Blue Book: "the free acid is cited as a
+    # (method (1), the Blue Book: "the free acid is cited as a
     # prefix to the name of the anion"; the ring carboxylate is the anion here)
     ("O=C([O-])Cc1ccccc1C(=O)O.[Na+]", "C(=O)(O)CC1=C(C(=O)[O-])C=CC=C1.[Na+]"),
     # '2-(2-carboxyethyl)-4-methyl-5-propylfuran-3-carboxylate'
@@ -191,7 +191,7 @@ _SAME_SPECIES_CHARGED = [
     ("Cn1c[n+]([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c2[nH]cnc(=O)c21",
      "C[N+]1=CN([C@H]2[C@H](O)[C@H](O)[C@@H](CO)O2)C=2N=CN=C(C12)O"),
     # an inner-salt pair (NH3+ / COO-) drawn in its neutral form, the other
-    # carboxylate kept, the Blue Book)
+    # carboxylate kept (the Blue Book)
     ("[NH3+][C@@H](CCC(=O)N[C@@H](CSCCl)C(=O)NCC(=O)[O-])C(=O)[O-]",
      "N[C@@H](CCC(=O)N[C@H](C(=O)NCC(=O)[O-])CSCCl)C(=O)O"),
 ]
@@ -210,7 +210,7 @@ def test_tautomer_or_inner_salt_pair_is_not_a_mismatch(smiles, parsed):
     ("O=C([O-])Cc1ccccc1C(=O)O.[Na+]", "C(=O)(O)C1=C(C=CC=C1)CC(=O)[O-].[Na+]"),
     # the other resonance drawing of the ring cation, the hydron on the same N
     ("C[N+]1=CNc2ccccc21", "CN1C=[NH+]C2=C1C=CC=C2"),
-    # an acid salt drawn with a bare proton leaves the site open,
+    # an acid salt drawn with a bare proton leaves the site open (
     # the Blue Book "except when the structure of the acid salt is unknown")
     ("[Na+].[H+].[O-]C(=O)Cc1ccccc1C(=O)[O-]", "C(=O)([O-])CC1=C(C(=O)O)C=CC=C1.[Na+]"),
 ])
@@ -273,9 +273,9 @@ def test_wrong_charge_site_name_never_ships(smiles, old_name):
 # ---------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,parsed,verdict", [
-    # monosodium glutamate: the alpha pair drawn neutral is the amino acid...
+    # monosodium glutamate: the alpha pair drawn neutral is the amino acid ...
     ("[NH3+]C(CCC(=O)[O-])C(=O)[O-].[Na+]", "NC(CCC(=O)[O-])C(=O)O.[Na+]", "n/a"),
-    #... the ammonium paired with the side-chain carboxylate is another protomer
+    # ... the ammonium paired with the side-chain carboxylate is another protomer
     ("[NH3+]C(CCC(=O)[O-])C(=O)[O-].[Na+]", "NC(CCC(=O)O)C(=O)[O-].[Na+]", "mismatch"),
     # an arylammonium beside a sulfonate is not an amino-acid pair
     ("[NH3+]c1ccc(S(=O)(=O)[O-])cc1C(=O)[O-].[Na+]",
@@ -292,7 +292,7 @@ def test_only_the_amino_acid_zwitterion_pair_is_neutralised(smiles, parsed, verd
 # (the Blue Book): "Acid salts of di- and polynuclear noncarbon oxoacids are
 # named in the same way as neutral salts, the remaining acid hydrogen atom(s) being
 # indicated by the word 'hydrogen' (or 'dihydrogen', etc., as appropriate)";
-# (:31619) the acid salts of organic derivatives of polybasic
+# the acid salts of organic derivatives of polybasic
 # inorganic oxoacids by method (2). OPSIN reads each 'dihydrogen' name below with
 # both hydrons on one phosphorus (the parse strings are OPSIN 2.9.0's).
 # ---------------------------------------------------------------------------
@@ -335,7 +335,7 @@ def test_hydron_on_another_kind_of_centre_is_a_mismatch(smiles, parsed, name):
 
 @pytest.mark.parametrize("smiles,parsed,name", [
     # hydrons moved between two SEPARATE fragments: a double salt vs the acid plus
-    # the fully ionized salt,:36903, speaks of one di- or
+    # the fully ionized salt (speaks of one di- or
     # polynuclear acid)
     ("[Na+].[Na+].[Na+].OP(=O)(O)[O-].OP(=O)([O-])[O-]",
      "OP(=O)(O)O.[O-]P(=O)([O-])[O-].[Na+].[Na+].[Na+]",

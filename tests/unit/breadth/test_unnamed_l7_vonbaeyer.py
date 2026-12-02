@@ -4,8 +4,8 @@
 bridgehead paths and, for each disjoint pair, scanned all paths again for the main bridge.
 It now keeps path interiors as int bitmasks, finds a pair's main bridge in one pass over the
 candidates sorted once by length, and builds the canonical-rank tie key only for a candidate that
-ties or beats the incumbent on ring size, main bridge and balance,,
-. The change is for speed only, so these tests pin what must NOT move:
+ties or beats the incumbent on ring size, main bridge and balance (
+). The change is for speed only, so these tests pin what must NOT move:
 
 * the result (main ring, bridgehead pair, every oriented tied candidate in order) equals the
   algorithm as it was, kept below as ``_reference_find_main_ring_impl`` (tests only);
@@ -54,7 +54,7 @@ def _reference_find_main_ring_impl(
         adj[idx] = set(n.GetIdx() for n in atom.GetNeighbors() if n.GetIdx() in ring_atoms)
 
     adj_list = {idx: [n.GetIdx() for n in mol.GetAtomWithIdx(idx).GetNeighbors()]
-                for idx in ring_atoms}          # R2(c): GetNeighbors order, built once
+                for idx in ring_atoms}          # R2(c): GetNeighbors() order, built once
 
     # Spelling-invariant tie-break key: RDKit canonical atom ranks are
     # identical for every SMILES spelling of the same molecule. breakTies=
@@ -75,10 +75,10 @@ def _reference_find_main_ring_impl(
     best_bh_pair = None
     # Score tuple, compared with ">" (higher wins). Faithful to the
     # -> -> cascade:
-    # (ring_size, #: main ring includes max skeletal atoms
-    # main_bridge_len, #: main bridge as large as possible
-    # balance, #: main ring divided as symmetrically as possible
-    # tie_key) # deterministic canon-rank tie-break (lowest ranks win)
+    # (ring_size, # main ring includes max skeletal atoms
+    # main_bridge_len, # main bridge as large as possible
+    # balance, # main ring divided as symmetrically as possible
+    #    tie_key)              # deterministic canon-rank tie-break (lowest ranks win)
     best_score = None
     # Every decomposition tied at the top of the STRUCTURAL part of the score
     # (ring_size, main_bridge_len, balance). These all yield the same von
@@ -161,7 +161,7 @@ def _reference_find_main_ring_impl(
                 ring = p1 + p2[1:-1][::-1]
                 _consider(ring, bh1, bh2, len(p1) - 2, len(p2) - 2, 1)
 
-        # Case 3 /: a 2+-atom main bridge. Cases 1
+        # Case 3 (/): a 2+-atom main bridge. Cases 1
         # and 2 only ever offer a 0- or 1-atom main bridge, so a bridgehead
         # pair joined to the rest of the cage by a longer third path never had
         # its true, larger main bridge scored -- the ``main_bridge_len`` slot
@@ -169,8 +169,8 @@ def _reference_find_main_ring_impl(
         # as tricyclo[9.3.3.1^1,11] (the Blue Book) came out with a
         # non-preferred main bicycle. The three primary segments of the main
         # bicycle are three mutually interior-disjoint bh1->bh2 paths: the two
-        # longest form the main ring, largest ring), and the longest
-        # of the remaining disjoint paths is the main bridge, largest
+        # longest form the main ring (largest ring), and the longest
+        # of the remaining disjoint paths is the main bridge (largest
         # bridge). The (ring_size, main_bridge_len, balance) score then ranks
         # this faithfully against Cases 1/2, and among equal main bridges
         # prefers the more symmetric main-ring division. Cases
@@ -347,7 +347,7 @@ GOLD_VON_BAEYER = [
 
 @pytest.mark.parametrize("smiles", GOLD_VON_BAEYER)
 def test_main_ring_search_is_identical_on_gold_von_baeyer_molecules(smiles, units):
-    """/.4/.6.2.1: same main ring, bridgeheads, oriented tied candidates and units.
+    """same main ring, bridgeheads, oriented tied candidates and units.
 
     Both settings of the main-bridge preference (``_allow_multiatom_bridge``: ``analyze`` re-runs the
     cascade with it off when the preferred main bicycle cannot be numbered) and both return shapes."""
@@ -647,7 +647,7 @@ def test_budget_trips_at_the_units_the_pruned_search_charges(monkeypatch):
 # chains", (the Blue Book) "...must be used to generate preferred IUPAC names for acyclic
 # structures when four or more heterounits are present in an unbranched chain" -- the chain here has two (O, P)
 # -- and "Fundamental acyl groups for substituents derived from mononuclear noncarbon oxoacids"
-# (the Blue Book: 'phosphoryl', -P(O)<, "preselected prefixes"; its example in a PIN,:36335,
+# (the Blue Book: 'phosphoryl', -P(O)<, "preselected prefixes"; its example in a PIN,
 # "3-[(dimethoxyphosphoryl)sulfanyl]propanoic acid"). The old name is not wrong, only not the preferred form.
 PINNED_NAMES = {
     '157508500': (
@@ -690,7 +690,7 @@ def test_cluster_a_row_keeps_its_name(cid, monkeypatch):
 @pytest.mark.opsin_gate
 def test_cluster_a_row_136159023_is_named_as_a_phane_where_opsin_reads_phane():
     """Row 136159023 is a macrocycle of four benzene and four cyclohexane rings joined by chains, the benzene rings
-    attached at nonadjacent positions: a cyclophane "Preferred IUPAC names in phane nomenclature", (1),
+    attached at nonadjacent positions: a cyclophane ("Preferred IUPAC names in phane nomenclature", (1),
     the Blue Book), a name which OPSIN's main branch reads. The name is a phane name, read back to the input's
     full InChIKey."""
     from orthonym.namer import Orthonym

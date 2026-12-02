@@ -1,5 +1,5 @@
 """Zinc complexes named by their ligands: hydrogen on the metal, terminal ligands (hydroxy, oxo,
-sulfanylidene,...) and a charge number (``BONDED_NAMES`` of ``data/metal_scope.py``).
+sulfanylidene, ...) and a charge number (``BONDED_NAMES`` of ``data/metal_scope.py``).
 
 A drawing with ``Zn=O``, ``Zn=S``, a hydrogen on the zinc, a hydroxy ligand beside a Zn-C bond or a
 charged zinc has no ionic twin with its standard InChIKey (the key is blind to bonds from a metal, but
@@ -9,13 +9,13 @@ and the producer of organometallic names names the drawing as drawn.
 Blue Book: Compounds with at least one metal-carbon single bond (the Blue Book):
 "Compounds are named by citing the names of ligands, including hydrogen atom(s), in alphanumerical
 order, followed by the name of the metal. The presence of hydrogen attached to a metal atom must
-always be indicated by the prefix 'hydrido'"; Definitions of terms (:39767): "names for
+always be indicated by the prefix 'hydrido'"; Definitions of terms: "names for
 substituent groups as defined in Section can also be used as ligand names"; the examples of
- ('trichlorido(methyl)titanium', 'pentaammine(ethyl)osmium(1+)') cite the first ligand
+('trichlorido(methyl)titanium', 'pentaammine(ethyl)osmium(1+)') cite the first ligand
 without enclosing marks, each further one in parentheses, and end a charged complex in its charge
-number. No PIN: (:39753), "Coordination nomenclature is the primary nomenclature method
+number. No PIN:, "Coordination nomenclature is the primary nomenclature method
 used to name organometallic compounds containing elements of Groups 3 through 12", and
-PREFERRED IUPAC NAMES (:2056), which gives the label "PIN" to compounds of the listed elements with
+PREFERRED IUPAC NAMES, which gives the label "PIN" to compounds of the listed elements with
 a carbon atom, zinc not among them. Every name is read back by a fresh OPSIN call that does not go
 through the engine, to the full standard InChIKey of the drawing as written.
 """
@@ -95,7 +95,7 @@ def test_the_lithium_zincate_is_named_and_read_back():
 # ---- the class: one rule for every ligand of the table, for hydrogen and for the charge
 
 CLASS = [
-    ("C[ZnH]", "hydrido(methyl)zinc"),                  #: 'hydrido' for the hydrogen of the metal
+    ("C[ZnH]", "hydrido(methyl)zinc"),                  # 'hydrido' for the hydrogen of the metal
     ("[ZnH]O", "hydrido(hydroxy)zinc"),
     ("CC[Zn]S", "ethyl(sulfanyl)zinc"),
     ("CC[Zn]N", "amino(ethyl)zinc"),
@@ -193,7 +193,7 @@ def test_a_double_bond_to_an_atom_outside_the_table_is_no_ligand(smiles):
 
 
 #: an organic group joined to the metal by one double bond from a carbon or a nitrogen atom is a ligand since 2026-10-30:
-#: "names for substituent groups as defined in Section can also be used as ligand names" Definitions of
+#: "names for substituent groups as defined in Section can also be used as ligand names" (Definitions of
 #: terms, the Blue Book); the prefix of a group with a double bond at its free valence ends in 'ylidene',
 #: that of =NH is 'imino'
 MULTIPLY_BONDED = [("C=[Zn]", "methylidenezinc"), ("[Zn]=N", "iminozinc"), ("[Zn]=[NH]", "iminozinc")]
@@ -233,7 +233,7 @@ def test_the_label_predicate_covers_bonded_zinc_names_with_or_without_a_metal_ca
 
 def test_a_name_of_the_exact_structure_list_is_no_exception(monkeypatch):
     # changed asserted value (2026-11-02, user decision "decide what the Blue Book says", replacing the path label
-    # of 2026-09-30; was False): a list name is no PIN either INTRODUCTION, the Blue Book, "Preferred
+    # of 2026-09-30; was False): a list name is no PIN either (INTRODUCTION, the Blue Book, "Preferred
     # IUPAC names (PINs) are not identified for the compounds in this Chapter"), so the predicate does not read it
     import orthonym.namer as namer
     monkeypatch.setattr(namer, "_coordination_list_name", lambda smiles, name: True)
@@ -293,7 +293,7 @@ def test_other_metals_are_not_moved_by_the_ligand_producer(smiles):
 
 
 #: the drawings that the guard held for Cd, Hg, Ni, Cu, Fe, Co, Mn and Cr, named by their ligands since 2026-10-30: the
-#: ligands in alphanumerical order, then the metal Compounds with at least one metal-carbon single bond)
+#: ligands in alphanumerical order, then the metal (Compounds with at least one metal-carbon single bond)
 NOW_ADMITTED = [
     ("O=[Cd]", "oxocadmium"), ("[CdH2]", "dihydridocadmium"), ("CC[Cd]O", "ethyl(hydroxy)cadmium"),
     ("C[Cd]O", "hydroxy(methyl)cadmium"), ("CC[Ni]O", "ethyl(hydroxy)nickel"), ("O=[Ni]", "oxonickel"),

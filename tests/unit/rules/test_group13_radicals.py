@@ -3,10 +3,10 @@
 PubChem draws many aluminium, gallium and indium compounds with the metal short of its hydrogens (`CC/C=C/[Al]`).
 The heteroatom radical namer names such a centre on its parent hydride: 'Monovalent radicals'
 (the Blue Book), "named by adding the suffix 'yl' to the name of the parent hydride, eliding the final letter
-'e'", and 'General method' (:40498) for '-ylidene'; 'alumane', 'gallane', 'indigane' and 'thallane' are
-preselected names "PRESELECTED NAMES",:2062) with standard bonding number 3 "Standard bonding
-numbers", Table 1.3,:2746). The charged route let only a tin or lead centre reach that namer; a Group 13 centre now
-reaches it at the best-effort tier, for the caller's own input. No such name is a PIN,:2056).
+'e'", and 'General method' for '-ylidene'; 'alumane', 'gallane', 'indigane' and 'thallane' are
+preselected names ("PRESELECTED NAMES") with standard bonding number 3 ("Standard bonding
+numbers", Table 1.3). The charged route let only a tin or lead centre reach that namer; a Group 13 centre now
+reaches it at the best-effort tier, for the caller's own input. No such name is a PIN.
 """
 import pytest
 

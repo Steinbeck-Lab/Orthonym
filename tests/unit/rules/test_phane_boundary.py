@@ -1,9 +1,9 @@
-""" phane-vs-ring-assembly boundary (Wave-2 P2 Task 5).
+"""phane-vs-ring-assembly boundary (Wave-2 P2 Task 5).
 
 BB (the Blue Book): "Phane names are preferred IUPAC names
 rather than ring assembly names when seven or more rings or ring systems are
 present." Orthonym does NOT build the linear-phane amplification engine
-, >=7 nodes) in Wave-2 P2 — this guard fails closed so no WRONG phane
+(>=7 nodes) in Wave-2 P2 — this guard fails closed so no WRONG phane
 name is ever emitted. It also asserts the existing cyclophane API is
 untouched.
 """

@@ -2,7 +2,7 @@
 rules: name -> ``DerivedParent`` (the derivation, OPSIN input name, OPSIN SMILES, OPSIN
 locants in SMILES atom order).
 
- (the Blue Book): fused mancude systems "that have no accepted retained or
+(the Blue Book): fused mancude systems "that have no accepted retained or
 systematic name described in sections and are named by prefixing to the name
 of a component ring or ring system (the parent component) designations of the other
 component(s) (attached components)". ``parent_table.BB_PARENTS`` holds the names the book
@@ -16,32 +16,32 @@ ones, and ``tests/unit/rules/test_bf_s4_derived_parents.py`` checks each step ag
 entry and reads every entry back with OPSIN.
 
 '[1]benzofuro[3,2-e]isoquinoline' -- the fused parent of the 4,5-epoxymorphinans
-(morphine, codeine, thebaine, nalbuphine,...; their bridged fused name is
+(morphine, codeine, thebaine, nalbuphine, ...; their bridged fused name is
 '4,12-methano[1]benzofuro[3,2-e]isoquinoline'). Rings, with the morphinan atom labels of
- (the Blue Book): A = benzene (C1-C4, C11, C12), E = furan (O, C4, C12, C13,
+(the Blue Book): A = benzene (C1-C4, C11, C12), E = furan (O, C4, C12, C13,
 C5), C = C5-C8, C14, C13, D = C9, C14, C13, C15, C16, N17 (C10, the methano bridge, is not
 part of the parent).
 
-1. Components. (:12137) "If there is a choice for selecting the parent
-   component, the following criteria are considered, in order": (a) (:12139) "a component
+1. Components. "If there is a choice for selecting the parent
+   component, the following criteria are considered, in order": (a) "a component
    containing at least one of the heteroatoms occurring earlier in the following order:
-   N > F >... > O" -- the nitrogen components are pyridine (D) and the retained
+   N > F > ... > O" -- the nitrogen components are pyridine (D) and the retained
    isoquinoline (C + D; N17 is bonded to C9, which is bonded to the fusion atom C14, so
-   the nitrogen is at the 2-position: isoquinoline, not quinoline); (b) (:12163) "a
+   the nitrogen is at the 2-position: isoquinoline, not quinoline); (b) "a
    component containing the greater number of rings" -- isoquinoline. The benzene ring A
-   is fused only to the furan E, so A + E is one benzoheterocycle unit, (:13437)
+   is fused only to the furan E, so A + E is one benzoheterocycle unit
    "Heterobicyclic compounds consisting of a heteromonocycle fused to a benzene ring in
-   which the benzene ring is not part of a system having a retained name... are treated
-   as a single component unit (a 'benzoheterocycle'...). They may be treated as a parent
-   component or an attached component", named '1-benzofuran (PIN)' (:11827).
-2. Prefix. (:11907) "Locants that describe structural features of components,
+   which the benzene ring is not part of a system having a retained name ... are treated
+   as a single component unit (a 'benzoheterocycle' ...). They may be treated as a parent
+   component or an attached component", named '1-benzofuran (PIN)'.
+2. Prefix. "Locants that describe structural features of components,
    such as positions of heteroatoms, are kept with the name of the component and are
    enclosed within square brackets"; the book's '[1]benzopyrano[2,3-c]pyrrole (PIN)'
-   (:12157) spells a benzoheterocycle prefix so: '[1]benzofuro'. No elision of the final
-   'o' (Note:11909).
-3. Descriptor. (:11911) "each peripheral side of the parent component...
+   spells a benzoheterocycle prefix so: '[1]benzofuro'. No elision of the final
+   'o' (Note).
+3. Descriptor. "each peripheral side of the parent component ...
    using the italic letters a, b, c, etc., beginning with a for the side numbered '1,2',
-   b for '2,3' etc..... These numbers are chosen to be as low as is consistent with the
+   b for '2,3' etc.. ... These numbers are chosen to be as low as is consistent with the
    numbering of the compound and their order conforms to the direction of lettering of
    the parent component". Isoquinoline 1 (C9), 2 (N17), 3 (C16), 4 (C15), 4a (C13), 5
    (C5), 6, 7, 8 (C6, C7, C8), 8a (C14): sides a 1-2, b 2-3, c 3-4, d 4-4a, e 4a-5. The
@@ -49,21 +49,21 @@ part of the parent).
    the direction of lettering (4a -> 5) the attached locants are '3,2': '[3,2-e]'. The
    attached locants 3 and 2 are nonfusion atoms of 1-benzofuran, and no locant of the
    parent component is cited: side e (4a-5) is a peripheral side of isoquinoline, lettered
-   as:11911 letters "each peripheral side of the parent component (including sides whose
+   as letters "each peripheral side of the parent component (including sides whose
    locants are distinguished by letters, for example, 2a,3a)". The fusion atom C13
    (isoquinoline 4a) then carries four ring bonds, as naphthalene 8a does in
-   'naphtho[1,8a-b]azirine (PIN)',:14007,:14011); the book prints another
-   fused PIN with such an atom, 'cyclopenta[1,2-b:5,1-b']difuran (PIN)' (:13401).
-4. Orientation. (a) (:12083) "maximum number of rings in a horizontal row"
-   with "vertical common bonds... always those furthest apart" (:12085): ring C cannot
+   'naphtho[1,8a-b]azirine (PIN)'; the book prints another
+   fused PIN with such an atom, 'cyclopenta[1,2-b:5,1-b']difuran (PIN)'.
+4. Orientation. "maximum number of rings in a horizontal row"
+   with "vertical common bonds ... always those furthest apart": ring C cannot
    be the middle of a row (its two fusion bonds, to E and to D, share C13); the furan E
    can (its two fusion bonds are not adjacent), so A-E-C is the row (3 rings, the
-   maximum). (b) (:12093) "maximum number of rings in upper right quadrant": D is fused
+   maximum). (b) "maximum number of rings in upper right quadrant": D is fused
    on the C13-C14 side of C next to the C/E bond, so with C at the right end and D above
    the row D lies in the upper right quadrant; the mirror images put D in the upper left
    or below. One orientation.
-5. Numbering. (:12501) "The numbering of peripheral atoms in the preferred
-   orientation starts from the uppermost ring... from the nonfused atom most
+5. Numbering. "The numbering of peripheral atoms in the preferred
+   orientation starts from the uppermost ring ... from the nonfused atom most
    counterclockwise in the ring selected and proceeds in a clockwise direction around the
    system, including fusion heteroatoms but not fusion carbon atoms. Each fusion carbon
    atom is given the same number as the immediately preceding nonfusion skeletal atom,
@@ -72,13 +72,13 @@ part of the parent).
    8 (O), 8a (C4), 9, 10, 11 (C3, C2, C1), 12 (C11), 12a (C12), 12b (C13). Heteroatoms at
    3 and 8. OPSIN 2.9.0 numbers the name the same way (the entry's locants are its
    ``$_AV`` output).
-6. Bridges on this parent. (a) (:14261) "contain the maximum number of
-   rings", (b) (:14271) "include the maximum number of skeletal atoms": removing C10
+6. Bridges on this parent. "contain the maximum number of
+   rings", (b) "include the maximum number of skeletal atoms": removing C10
    leaves this 17-atom four-ring parent; removing -CH2-CH2-N< (C15, C16, N17) leaves
    phenanthro[4,5-bcd]furan (15 atoms) and loses (b); removing the oxygen leaves rings
-   B, C, D sharing the bond C13-C14, not a fused parent. (:14181) bridge
-   locants in numerical order: C10 joins 4 (C9) and 12 (C11): '4,12-methano';
-   (:14403) "Bridge atoms are numbered continuing from the highest locant of the fused
+   B, C, D sharing the bond C13-C14, not a fused parent. bridge
+   locants in numerical order: C10 joins 4 (C9) and 12 (C11): '4,12-methano'
+   "Bridge atoms are numbered continuing from the highest locant of the fused
    ring system": C10 is 13.
 """
 from typing import Dict, NamedTuple, Tuple

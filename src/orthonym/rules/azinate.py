@@ -1,9 +1,9 @@
 """The azinate anion: '{ethylidene}azinate' for CH3-CH=N(O)O-, 'methylazinate' for CH3-NH(O)O-.
 
- "aci-Nitro compounds" (the Blue Book): "Compounds containing the group =N(O)OH are named as
-derivatives of azinic acid, H2N(O)-OH, a preselected name" (:25969): 'ethylideneazinic acid (PIN)' (:25973), as in
- "aci-Nitro compounds" (:36564, 'methylideneazinic acid (PIN)',:36570). The anion of the acid is named with
-the ending 'ate' "Anions derived from acids",:40953,,:40955: the 'ic acid' ending of
+"aci-Nitro compounds" (the Blue Book): "Compounds containing the group =N(O)OH are named as
+derivatives of azinic acid, H2N(O)-OH, a preselected name": 'ethylideneazinic acid (PIN)', as in
+"aci-Nitro compounds" ('methylideneazinic acid (PIN)'). The anion of the acid is named with
+the ending 'ate' ("Anions derived from acids",: the 'ic acid' ending of
 the acid name is replaced by 'ate'), the groups on its nitrogen atom being prefixes: an '-ylidene' for the double bond
 of an aci-nitro group (R2C=N(O)O-), an '-yl' for a single one (R-NH(O)O-, R2N(O)O-). The Blue Book gives no example
 of the anion, so the name is recorded as not the PIN.

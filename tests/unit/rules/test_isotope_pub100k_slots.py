@@ -1,15 +1,15 @@
-""": two isotope name shapes the decorator had no place for (PubChem rows that abstained).
+"""two isotope name shapes the decorator had no place for (PubChem rows that abstained).
 
 Cited rules (the Blue Book, with their section headings):
 
-* (heading NAMES,:43718): the descriptor is inserted "before the part of the compound
+* (heading NAMES): the descriptor is inserted "before the part of the compound
   that is isotopically substituted"; after the closing mark of a prefix, the part is the fused parent:
   '2-(propan-2-yl)(7-3H)[1,3]thiazolo[4,5-c]pyridine' (the shape of '...3-(2H3)methyl(1-2H1)pentane
-  (PIN)',:43722).
-* 'Different isotopic modifications on otherwise identical substituents' (:43756): "they are
+  (PIN)').
+* 'Different isotopic modifications on otherwise identical substituents': "they are
   cited separately. The isotopically modified substituent is preferred alphabetically to the unmodified
-  substituent" (:43758); the alkyl words of a functional-class ester are cited apart as in 'ethyl methyl
-  butanedioate (PIN)' (:31669): '(2H1)methyl methyl sulfate'. (:44190): no locant for the one
+  substituent"; the alkyl words of a functional-class ester are cited apart as in 'ethyl methyl
+  butanedioate (PIN)': '(2H1)methyl methyl sulfate'.: no locant for the one
   carbon of a methyl.
 """
 import pytest
@@ -30,9 +30,9 @@ def _unlabelled_tier(smiles):
 
 
 @pytest.mark.parametrize("smiles, name", [
-    #: the slot before a fused parent that follows a bracketed prefix
+    # the slot before a fused parent that follows a bracketed prefix
     ("[3H]C1=CN=CC2=C1SC(=N2)C(C)C", "2-(propan-2-yl)(7-3H)[1,3]thiazolo[4,5-c]pyridine"),
-    #: one labelled copy of the multiplied word of a functional-class name
+    # one labelled copy of the multiplied word of a functional-class name
     ("[2H]COS(=O)(=O)OC", "(2H1)methyl methyl sulfate"),
     ("[2H]C([2H])([2H])OP(=O)(OC)OC", "(2H3)methyl dimethyl phosphate"),
 ])

@@ -41,12 +41,12 @@ def _name_fragment_with_fallback(smiles: str):
     """Name a fragment: recursive naming first, pipeline-only fallback, then
     a T4/general-engine best-effort rescue (a phase).
 
-    Per: When name_fragment_recursively returns None (depth/cycle limit hit),
-    fall back to name_pipeline_only instead of aborting the entire decomposition.
-    name_pipeline_only uses the full IUPAC pipeline without triggering decomposition
+    Per: When name_fragment_recursively() returns None (depth/cycle limit hit),
+    fall back to name_pipeline_only() instead of aborting the entire decomposition.
+    name_pipeline_only() uses the full IUPAC pipeline without triggering decomposition
     recursion, preserving all substituents.
 
-     a phase (internal notes): when BOTH
+    a phase (internal notes): when BOTH
     PIN-tier attempts above fail, retry the fragment through a fresh best-effort
     (T4) namer before giving up (`_name_fragment_t4_rescue`). This rung is
     strictly SCOPED to run only after a PIN failure -- a fragment that already
@@ -87,7 +87,7 @@ def _name_fragment_with_fallback(smiles: str):
 def _name_fragment_t4_rescue(smiles: str) -> Optional[str]:
     """Best-effort (T4/general-engine) rescue for a fragment PIN could not name.
 
-     a phase (internal notes, secondary
+    a phase (internal notes, secondary
     lever): every fragment named during decomposition previously went through
     ``name_pipeline_only``, whose fresh ``Orthonym`` defaults
     ``general_fallback=False`` (``namer.py:2047``) -- so the T4/general-engine
@@ -99,20 +99,20 @@ def _name_fragment_t4_rescue(smiles: str) -> Optional[str]:
     fixes.
 
     Calls ``Orthonym._try_general_engine_recovery`` DIRECTLY (not a fresh
-    ``.name``/``_name_impl`` pass) inside ``isolated_naming_session`` --
+    ``.name()``/``_name_impl`` pass) inside ``isolated_naming_session()`` --
     the SAME mechanism ``namer.py``'s own recovery lane uses (see
     ``fragment_naming.isolated_naming_session``'s own docstring) to give the
     call the full depth-0 recursion budget AND to satisfy
-    ``is_top_level_naming``, which gates that recovery lane -- without the
+    ``is_top_level_naming()``, which gates that recovery lane -- without the
     isolated session this fragment is nested (non-zero fragment-naming depth),
     so the lane declines unconditionally regardless of these flags.
 
     Calling ``_try_general_engine_recovery`` directly (per its own docstring:
     "Re-perceives, runs the general engine, and re-applies the SAME E1 +
-     gates to the emission. Returns a verified name or None") is
+    gates to the emission. Returns a verified name or None") is
     deliberate rather than re-running the fragment through a fresh
-    ``Orthonym.name``: that method is ALSO the entry point for PIN naming
-    AND decomposition, so a plain ``.name`` call would redundantly redo the
+    ``Orthonym.name()``: that method is ALSO the entry point for PIN naming
+    AND decomposition, so a plain ``.name()`` call would redundantly redo the
     PIN attempt this function's callers already made, and -- because
     decomposition is not skipped on that path -- risks re-decomposing the
     fragment into its own sub-fragments, each of which could again fail and
@@ -293,7 +293,7 @@ _RETAINED_CORE_NAMES = frozenset({
     'flavone', 'chromone', 'coumarin', 'pteridine', 'phenazine',
     'carbazole', 'phenanthridine',
     #: the PIN forms carry the [b,d] fusion descriptor; the exact
-    # match at:377/:425 needs them so a >25-heavy-atom core still passes the
+    # match at needs them so a >25-heavy-atom core still passes the
     # quality gate. Bare forms kept (harmless) for any legacy path.
     'dibenzo[b,d]furan', 'dibenzo[b,d]thiophene',
     'dibenzofuran', 'dibenzothiophene',
@@ -308,7 +308,7 @@ _RETAINED_CORE_NAMES = frozenset({
 
 # Recognized ring-system name tokens. Names containing any of these tokens
 # are considered structurally informative even without digits/hyphens.
-# Used to bypass the no-digits/no-hyphens rejection in _name_quality_is_acceptable.
+# Used to bypass the no-digits/no-hyphens rejection in _name_quality_is_acceptable().
 _RING_SYSTEM_TOKENS = frozenset({
     'pyridine', 'pyrimidine', 'pyrazine', 'pyridazine',
     'benzene', 'toluene', 'naphthalene', 'anthracene', 'phenanthrene',
@@ -329,8 +329,8 @@ _RING_SYSTEM_TOKENS = frozenset({
 
 # Token mapping: what name tokens indicate each bond type.
 # Amide tokens include acyl prefixes (anoyl, enoyl, oyl)
-# since N-acyl naming IS amide naming (IUPAC.
-# Moved to module level from _name_quality_is_acceptable for testability.
+# since N-acyl naming IS amide naming (IUPAC).
+# Moved to module level from _name_quality_is_acceptable() for testability.
 _BOND_TYPE_TOKENS = {
     "ester": {"ester", "oate", "ate", "oyloxy",
               "acetyloxy", "benzoyloxy", "acetyl",
@@ -460,7 +460,7 @@ def _name_is_proven_complete(name: str, mol) -> bool:
     2. **It answers CONSTITUTION, not PIN-preference.** A True here means "the
        same atoms, bonded the same way" and nothing more -- OPSIN proves a name
        VALID, never PREFERRED (the contributor guide). ``ethyl stearate`` is proven
-       complete by this function and is NOT the PIN (``the Blue Book``
+       complete by this function and is NOT the PIN (the Blue Book
        puts ``(PIN)`` on ``octadecanoic acid``). That is acceptable *here* only
        because this predicate's question is "should we DECOMPOSE this
        molecule?", and decomposition cannot fix a non-preferred name -- it
@@ -489,7 +489,7 @@ _UNASKED = object()
 def name_constitution_verdict(name: str, mol) -> Optional[bool]:
     """Does *name* denote exactly *mol*'s constitution, as OPSIN reads it? Three answers, not two:
 
-    * ``True``: OPSIN reads the name as the constitution of *mol* (the oracle of:func:`_name_is_proven_complete`);
+    * ``True``: OPSIN reads the name as the constitution of *mol* (the oracle of :func:`_name_is_proven_complete`);
     * ``False``: OPSIN was asked and the name is not that of *mol*: it reads it as another constitution, or reads it as
       no structure (a name no structure stands behind cannot be shipped, so it is no good name of *mol*; that answer is
       not cached);
@@ -497,7 +497,7 @@ def name_constitution_verdict(name: str, mol) -> Optional[bool]:
       (``ORTHONYM_DECOMP_COVERAGE_ORACLE=0``), a run that gave no answer (a timeout of the JVM, a Java-side error: a
       property of the host, and a verdict that moved with the load of a host would make the name of a molecule
       load-dependent), no InChI to compare, an exception. A caller that REJECTS names on ``False`` keeps the name on
-      ``None`` (a name that cannot be judged is not a wrong one);:func:`_name_is_proven_complete`, which only rescues,
+      ``None`` (a name that cannot be judged is not a wrong one); :func:`_name_is_proven_complete`, which only rescues,
       reads ``None`` as not proven.
 
     OPSIN is asked once for each (name, molecule) pair."""
@@ -644,7 +644,7 @@ def _name_covers_molecule(name: str, mol) -> bool:
 def _amine_acyl_ambiguous(amine_smiles: str) -> bool:
     """True when a bare ``N-<acyl>-`` float onto this amine fragment is AMBIGUOUS.
 
-     task 24 (acylspy). The float prepends ``N-`` to the amine PARENT name without
+    task 24 (acylspy). The float prepends ``N-`` to the amine PARENT name without
     saying WHICH nitrogen carries the acyl. If the amine fragment has >=2 ACYLATABLE
     nitrogens (an N bearing >=1 hydrogen, i.e. one that could accept the acyl), the
     name denotes >=2 distinct molecules -- OPSIN resolves it to one by its own rule, so
@@ -682,7 +682,7 @@ def _amine_acyl_ambiguous(amine_smiles: str) -> bool:
 #: and appended here, so the caller that opened the scope
 #: (routing.dispatch_table._handle_peptide) can tell that its systematic attempt failed
 #: because of this gate and fall back to the demoted float. The scope changes what the
-#: naming path returns, so the nested memo keys carry ``nacyl_float_refusing``.
+#: naming path returns, so the nested memo keys carry ``nacyl_float_refusing()``.
 _NACYL_FLOAT_REFUSALS: "contextvars.ContextVar[Optional[list]]" = contextvars.ContextVar(
     "orthonym_nonsuffix_nacyl_float_refusals", default=None)
 
@@ -714,13 +714,13 @@ def _nacyl_float_n_is_suffix_nitrogen(amine_smiles: str,
     alpha-amino N of 'glycine' or '(2S)-2-aminopropanoic acid', whose acid is the
     principal characteristic group -- or is a ring atom that carries a numerical
     locant ('pyrrolidine-2-carboxylic acid', N = 1). There the float is not the PIN:
-     "Substituents of the types -NH-CO-R and -NH-SO2-R" (the Blue Book
-    :32991) names -NH-CO-R (1) as an 'amido' prefix and (2) as an 'acylamino' prefix,
-    and "Method (1) generates preferred IUPAC names." (:32998); an N-substituted glycine
+    "Substituents of the types -NH-CO-R and -NH-SO2-R" (the Blue Book
+    ) names -NH-CO-R (1) as an 'amido' prefix and (2) as an 'acylamino' prefix,
+    and "Method (1) generates preferred IUPAC names."; an N-substituted glycine
     is printed on the acetic acid parent, "[(methanesulfinothioyl)amino]acetic acid
-    (PIN)" (:33213). User decision A (2026-09-26): retained amino-acid names stay at the
+    (PIN)". User decision A (2026-09-26): retained amino-acid names stay at the
     PIN tier only when the nitrogen is unsubstituted; the N-substituted retained name is
-    general nomenclature,:54480;:50943 identifies no PIN there).
+    general nomenclature (identifies no PIN there).
 
     The acylated nitrogen is the fragment's only acylatable one: the float runs only
     after ``_amine_acyl_ambiguous`` found at most one (an H-bearing or aromatic N), and
@@ -757,8 +757,8 @@ _AMINO_PREFIX_RE = re.compile(r"(?<![A-Za-z])amino")
 def _acylamino_prefix(acid_name: str) -> Optional[str]:
     """The method-(1) acylamino prefix of the acyl group of ``acid_name`` ('acetic acid' ->
     'acetamido'): "a prefix formed by changing the final letter e in the complete name of the
-    amide to o" 'Substituents of the types -NH-CO-R and -NH-SO2-R',
-    the Blue Book). A compound prefix is enclosed,:7232). None when the acid
+    amide to o" ('Substituents of the types -NH-CO-R and -NH-SO2-R',
+    the Blue Book). A compound prefix is enclosed. None when the acid
     has no simple amide name."""
     from .fragment_assembly import _acid_to_amide
     from ..assembly.naming_utils import enclose_if_compound
@@ -788,12 +788,12 @@ def nacyl_float_as_acylamino(amine_smiles: Optional[str], amine_name: Optional[s
     PREFIX of the amine parent ('(2R)-2-acetamido-...propanoic acid'), in place of the bare
     'N-<acyl>' float onto a nitrogen that is not a suffix nitrogen.
 
-     (the Blue Book): "When a group having preference for citation as a
-    principal characteristic group is present, the group R-CO-NH-... is named... (1)
+    (the Blue Book): "When a group having preference for citation as a
+    principal characteristic group is present, the group R-CO-NH- ... is named ... (1)
     substitutively, by using a prefix formed by changing the final letter e in the complete name
-    of the amide to o... Method (1) generates preferred IUPAC names." (:32998). The float
+    of the amide to o ... Method (1) generates preferred IUPAC names.". The float
     cites the acyl group in front of the whole name ('N-acetyl(2R)-2-amino-...') and leaves the
-    stereodescriptor of the parent after it, which 'Naming of stereoisomers' (:44643)
+    stereodescriptor of the parent after it, which 'Naming of stereoisomers'
     puts "at the front of the complete name when related to the parent structure".
 
     The amine fragment's name cites its nitrogen as an 'amino' prefix; the acylamino prefix
@@ -819,7 +819,7 @@ def nacyl_float_as_acylamino(amine_smiles: Optional[str], amine_name: Optional[s
         if (n.IsInRing() or n.GetIsAromatic() or n.GetDegree() != 1 or n.GetTotalNumHs() != 2
                 or n.GetFormalCharge() or n.GetIsotope() or n.GetNumRadicalElectrons()):
             return None
-        # the premise of: "When a group having preference for citation as a principal
+        # the premise of "When a group having preference for citation as a principal
         # characteristic group is present" -- a group senior to the amide (an acid, an ester) is
         # the principal group of the amine parent. Where the parent's own class is junior to the
         # amide (an alcohol, an amine, a ketone: an amino sugar, a ceramide) the amide is the
@@ -841,7 +841,7 @@ def nacyl_float_as_acylamino(amine_smiles: Optional[str], amine_name: Optional[s
             # registered spelling checks can see it: the prefix takes the place of 'amino' in
             # the name, so a prefix that now sorts out of its alphanumerical place, or a
             # parent whose principal class is junior to the amide that the prefix expresses
-            #: the amide is the suffix there, 'N-[...]acetamide'), is not a conversion
+            # (the amide is the suffix there, 'N-[...]acetamide'), is not a conversion
             if _round_trips_to(parent_smiles, candidate) and not check_pin_spelling(
                     parent, candidate):
                 proven.append(candidate)
@@ -860,12 +860,12 @@ def _nacyl_float_on_systematic_amino_acid(amine_smiles: str, amine_name: Optiona
     acid whose amine name is systematic ('(2S)-2-amino-3-methylbutanoic acid',
     '(2R)-pyrrolidine-2-carboxylic acid').
 
-     Derivatives formed by substitution (the Blue Book): "Retained names are used
+    Derivatives formed by substitution (the Blue Book): "Retained names are used
     to indicate carbon, nitrogen, oxygen and sulfur substitution", so the locant N cites the
     nitrogen of a retained name ('N-(glycylglutamyl)glycine'). A systematic name cites that
     nitrogen as the prefix 'amino' or by the numerical locant of the ring ('2-[(acyl)amino]',
     '1-(acyl)pyrrolidine-2-carboxylic acid'; Systematic substitutive names,
-    :54247), where N designates nothing."""
+    ), where N designates nothing."""
     from ..data.amino_acids import is_retained_amino_acid_name
     if not amine_name or is_retained_amino_acid_name(amine_name):
         return False
@@ -920,7 +920,7 @@ def gate_nonsuffix_nacyl_float(amine_smiles: Optional[str],
     if amine_name and side_get(_T4_RESCUED_NAMES, amine_name):
         # the name of the amine is the best-effort rescue's ('(9Z)-1-{[...-2-amino-...]oxy}-1-oxooctadec-9-ene': the
         # ester of the amine fragment as an oxo-alkane): it cites the nitrogen inside a substituent, so a bare locant N
-        # in front of it designates no nitrogen of its parent "Position of locants"; the Blue Book)
+        # in front of it designates no nitrogen of its parent ("Position of locants"; the Blue Book)
         return None
     record_non_pin_fragment(float_name)
     return float_name
@@ -929,18 +929,18 @@ def gate_nonsuffix_nacyl_float(amine_smiles: Optional[str],
 def _amide_reference_tokens(name: str = "") -> str:
     """The name tokens (a regex alternation) that count as one reference to an amide bond in the
     multi-amide check of ``_name_quality_is_acceptable``. The PIN tier spells C6H5-NH- 'anilino'
-    , the Blue Book: "The prefix name 'anilino' is retained as the preferred
+    (the Blue Book: "The prefix name 'anilino' is retained as the preferred
     prefix"), so there it counts; the wider tiers keep the count they had, as a name that cites it
     there comes from a general producer this check refused.
 
-    In the name of a carbamate or carbamothioate ESTER (``name`` ends in the word) 'carbamoyl',
+    In the name of a carbamate or carbamothioate ESTER (``name`` ends in the word) 'carbamoyl' (
     the Blue Book: the prefix of carbamic acid, H2N-CO-) is the group of an amide bond of the R or N group
     ('{[2-(1H-indol-3-yl)ethyl]carbamoyl}furan'): the ester's own carbonyl is no amide bond of the molecule, so every
     carbamoyl of its name stands for one. That name carries none of the other tokens and was refused, which handed
     the molecule to the decomposition producer. Elsewhere the token stays uncounted: the name of an acylurea
     ('N-carbamoylacetamide') cites the carbonyl of the urea as carbamoyl, a count this check never made."""
     from ..rules.pin_vocabulary import at_pin_tier
-    tokens = "carbohydrazide|hydrazide|hydrazid|amino|amido|amide|acetamid|formamid|oxamoyl"   # 'oxamoyl' (H2N-CO-CO-,:17784) cites one amide
+    tokens = "carbohydrazide|hydrazide|hydrazid|amino|amido|amide|acetamid|formamid|oxamoyl"   # 'oxamoyl' (H2N-CO-CO-) cites one amide
     if name.rstrip().endswith(("carbamate", "carbamothioate", "carbamodithioate")):
         tokens += "|carbamoyl(?!amino|oxy)"
     return tokens + ("|anilino" if at_pin_tier() else "")
@@ -1106,7 +1106,7 @@ def _name_quality_is_acceptable(name: str, mol) -> bool:
         if distinct_amide_carbonyls >= 2:
             # Count how many amide-related patterns the name captures.
             # Each named amide bond should produce "amino", "amido", "amide", "acetamid",
-            # "formamid" (the PIN tier also "anilino",, or similar.
+            # "formamid" (the PIN tier also "anilino"), or similar.
             # Multiplier prefixes (di-, tri-, tetra-) before amide tokens
             # indicate multiple groups, so count them accordingly.
             _MULT_MAP = {'di': 2, 'tri': 3, 'tetra': 4, 'penta': 5}
@@ -1272,7 +1272,7 @@ def _name_quality_is_acceptable(name: str, mol) -> bool:
     # entered ZERO times. Neither of the two tests that name this block reach
     # it either -- test_quality_gate.py:360 is rejected earlier by the
     # `len(name) < heavy_atoms // 2` guard (its own comment concedes this) and
-    #:331 by the chars/HA reject. So this block has no test coverage and
+    # by the chars/HA reject. So this block has no test coverage and
     # no observed execution.
     # NOT removed: a reachable window exists (ratio in [0.65, 0.8) for
     # 15 < HA <= 30), so unlike the 0.45 test deleted above it is not provably
@@ -1622,7 +1622,7 @@ def _select_best_bond(mol, bonds: List[Dict]) -> Dict:
 
     Args:
         mol: RDKit Mol object.
-        bonds: List of bond info dicts from find_cleavable_bonds.
+        bonds: List of bond info dicts from find_cleavable_bonds().
 
     Returns:
         The single best bond dict to cleave.
@@ -1647,7 +1647,7 @@ def _select_best_bond(mol, bonds: List[Dict]) -> Dict:
                     return bond  # Sugar bond takes priority
 
     # Sort: first by type priority, then among esters by the seniority of the ester the name is built on
-    # "Polyester names formed by using substitutive nomenclature, and/or multiplicative
+    # ("Polyester names formed by using substitutive nomenclature, and/or multiplicative
     # nomenclature, and functional class nomenclature", the Blue Book; ring before chain), then by
     # balance (smaller = better)
     from .tied_splits import ester_split_rank
@@ -1658,7 +1658,7 @@ def _select_best_bond(mol, bonds: List[Dict]) -> Dict:
 
     # (Diacylamines): (R-CO)2NH is named as the N-acyl derivative of the
     # SENIOR primary amide -- 'N-acetylbenzamide (PIN)', NOT 'N-benzoylacetamide'. The
-    # balance heuristic above has no seniority / awareness and can pick the
+    # balance heuristic above has no seniority (/) awareness and can pick the
     # MORE senior acid as the cleaved (-> N-acyl prefix) side, inverting the parent.
     # When the balance winner is itself one of two amide bonds sharing the same amine
     # nitrogen (a true diacylamide sibling pair), re-pick to cleave the LESS senior
@@ -1692,7 +1692,7 @@ def _select_best_bond(mol, bonds: List[Dict]) -> Dict:
     # ester components are expressed as prefixes by substitutive nomenclature";
     # 'methyl 2-chloro-5-[3-(ethoxycarbonyl)phenoxy]benzoate (PIN) (not ethyl
     # 3-[4-chloro-3-(methoxycarbonyl)phenoxy]benzoate; the parent structure of the
-    # PIN has more substituents)' (:31813), the rule of. Among ester bonds
+    # PIN has more substituents)', the rule of. Among ester bonds
     # whose acid components sit on ring systems of one skeleton (no choice),
     # the cleaved ester is the one whose ring carries more substituents; the
     # balance order above decides only what this leaves tied.
@@ -1755,7 +1755,7 @@ def _ester_acyl_ring(mol, acyl_c: int):
 
 def _ester_peers_by_parent_substituents(mol, bonds, best):
     """The ester bonds whose acid ring has the most substituents,
-    among those on a ring of the same skeleton as ``best``'s;  when ``best``
+    among those on a ring of the same skeleton as ``best``'s; [] when ``best``
     already has the most or no such comparison applies."""
     try:
         ref = _ester_acyl_ring(mol, best["acid_atom"])
@@ -1788,7 +1788,7 @@ def _ester_peers_by_parent_substituents(mol, bonds, best):
 # Single-bond decomposition helper
 # ---------------------------------------------------------------------------
 
-#: (the Blue Book '7 Acids',:18182 '9 Esters',:18184 '11 Amides'):
+#: (the Blue Book '7 Acids', '9 Esters', '11 Amides'):
 #: the class a split's functional-class or amide assembly expresses as the principal
 #: characteristic group of the whole name, as its most senior member in
 #: ``rules.seniority.SENIORITY_ORDER``.
@@ -1804,7 +1804,7 @@ _SPLIT_EXPRESSED_CLASS = {
 def _molecule_principal_group(mol, exclude_atoms=frozenset()) -> Optional[str]:
     """The principal characteristic group of ``mol``, leaving out acid derivatives whose
     linkage lies in a ring: class 9 "lactones and other cyclic esters are named as
-    heterocycles" (the Blue Book), class 11 likewise for cyclic amides (:18184), so a
+    heterocycles" (the Blue Book), class 11 likewise for cyclic amides, so a
     lactone or a lactam is never the senior class that rules out a split. Groups holding
     an atom of ``exclude_atoms`` (the carbonyl carbon of the group a split cuts) are left
     out too: the cut group is the split's own, not a class elsewhere in the molecule."""
@@ -1843,7 +1843,7 @@ def _split_parent_is_junior(mol, expressed: Optional[str], exclude_atoms=frozens
     the substitutive pipeline names the molecule."""
     if not expressed:
         return False
-    # classes 1-6 (radicals, ions, zwitterions;:18158-:18168) are senior to every
+    # classes 1-6 (radicals, ions, zwitterions) are senior to every
     # suffix class, and the group perception does not rank them: a charged molecule
     # is not judged here. (Judged, quick-wins Q6: a split of a charged molecule can be
     # right -- the amide split of an N-acyl glycinate names the anion parent,
@@ -1860,8 +1860,8 @@ def _split_parent_is_junior(mol, expressed: Optional[str], exclude_atoms=frozens
 
 def _split_parent_amide_is_junior(mol, bond: Dict, fragment_names: Dict, amine_is_parent: Optional[bool] = None) -> bool:
     """True when the amide split ``bond`` names the molecule on an amide parent that another amide of the molecule
-    outranks: puts the amides in one class (Table 4.1,:18158), so the parent among them is the senior parent
-    structure of,, and (``rules.amide_parent``), and a name that cites the senior
+    outranks: puts the amides in one class (Table 4.1), so the parent among them is the senior parent
+    structure of and (``rules.amide_parent``), and a name that cites the senior
     amide as a prefix ('N-cyclopropyl-2-[2-(N-methylpropanamido)propanamido]acetamide' for a molecule whose propanamide
     chains outrank the acetamide) is not the PIN. The parent of a split is the amide of the cut bond when the amine is
     cited as an N-substituent, and the principal amide of the amine fragment when the acyl floats onto it
@@ -1892,8 +1892,8 @@ def _split_parent_amide_is_junior(mol, bond: Dict, fragment_names: Dict, amine_i
         return False
 
 
-#: subtypes of one class ranked together class 11 "Amides [in the order of the
-#: corresponding acids...]",:18184; the alcohols and the amines are one class each)
+#: subtypes of one class ranked together (class 11 "Amides [in the order of the
+#: corresponding acids ...]"; the alcohols and the amines are one class each)
 _P41_SAME_CLASS = (
     ("primary_amide", "secondary_amide", "tertiary_amide"),
     ("primary_sulfonamide", "secondary_sulfonamide", "tertiary_sulfonamide"),
@@ -2040,14 +2040,14 @@ def _split_named(mol, bond: Dict, style: str = "pin") -> Optional[str]:
 def _try_single_bond_decompose(mol, bond: Dict, style: str = "pin") -> Optional[str]:
     """Attempt decomposition using a single bond.
 
-    Extracted from try_decompose Steps 4-8. Contains the full
+    Extracted from try_decompose() Steps 4-8. Contains the full
     cleave-cap-name-assemble pipeline for one bond. Handles all 8
     bond types: ester, amide, phosphodiester, thioester, glycosidic,
     sulfonamide, carbamate, ether.
 
     Args:
         mol: RDKit Mol object to decompose.
-        bond: Bond info dict from find_cleavable_bonds.
+        bond: Bond info dict from find_cleavable_bonds().
         style: Naming style ("pin" for preferred IUPAC names).
 
     Returns:
@@ -2123,7 +2123,7 @@ def _try_single_bond_decompose(mol, bond: Dict, style: str = "pin") -> Optional[
         fragment_smiles[frag["side"]] = frag["smiles"]
 
     # --- Seniority-based substitutive assembly for swapped-role bonds ---
-    # When _maybe_swap_parent_roles detected that the non-acid fragment
+    # When _maybe_swap_parent_roles() detected that the non-acid fragment
     # is the correct parent (roles_swapped=True), attempt substitutive
     # naming: acid fragment becomes a prefix on the larger parent fragment.
     # The acid_atom/alkyl_atom in the bond dict are NOT swapped -- only the
@@ -2223,7 +2223,7 @@ def _try_single_bond_decompose(mol, bond: Dict, style: str = "pin") -> Optional[
         except Exception:
             pass  # Any failure: fall through to normal assembly
 
-    #: a functional-class / amide assembly cites the bond's class as the
+    # a functional-class / amide assembly cites the bond's class as the
     # principal group of the whole name; decline it when the molecule holds a senior
     # class elsewhere (an acid beside an amide or an ester). The amide assembler cites
     # the amide only for a simple amine ('N-methyl...amide'); otherwise it floats the
@@ -2259,7 +2259,7 @@ def _try_single_bond_decompose(mol, bond: Dict, style: str = "pin") -> Optional[
         if _split_key is not None:
             _memo.side_put("unproven_split", _split_key, True)
     if bond["type"] == "ester" and _assembled:
-        # Branch review fixes, the Blue Book;:18875):
+        # Branch review fixes (the Blue Book):
         # when another ester group shares this ester's acid parent the molecule is
         # an ester of ONE polyacid, and 'methyl 4-amino-3-(methoxycarbonyl)pent-3-
         # enoate' (the functional-class ester of one group, the other cited as a
@@ -2283,8 +2283,8 @@ def _try_single_bond_decompose(mol, bond: Dict, style: str = "pin") -> Optional[
     if bond["type"] in ("sulfonamide", "amide") and _assembled:
         # User ruling D3 (2026-10-02): a C-substituent of a one-carbon sulfonamide
         # cites '1-' when it could stand on the nitrogen, or an N-substituent on the
-        # carbon, the Blue Book; '(1-cyclohexylmethanesulfonamido)acetic
-        # acid',:33024). A sulfonamide parent is assembled here from a fragment name
+        # carbon (the Blue Book; '(1-cyclohexylmethanesulfonamido)acetic
+        # acid'). A sulfonamide parent is assembled here from a fragment name
         # (its acid's, or the amine fragment an N-acyl group floats onto), which cannot
         # carry that locant, so the name is labelled below the PIN.
         try:
@@ -2371,7 +2371,7 @@ def _try_multi_bond_decompose(
 
     Cleaves all provided bonds at once, names each fragment, and assembles
     a multi-component name. Currently supports ester bonds (polyester naming
-    per IUPAC. Other bond types fall through to None.
+    per IUPAC). Other bond types fall through to None.
 
     Args:
         mol: RDKit Mol object to decompose.
@@ -2480,7 +2480,7 @@ def _try_multi_bond_decompose(
     if len(named_fragments) < 2:
         return None  # Not enough fragments to assemble
 
-    #: the same class check as the single-bond split, for the functional-class
+    # the same class check as the single-bond split, for the functional-class
     # polyester (the polyamide assembler names an amine core with N-acyl prefixes)
     if bond_type == "ester" and _split_parent_is_junior(
             mol, "ester", {b.get("acid_atom") for b in bonds}):
@@ -2523,7 +2523,7 @@ def _try_iterative_mixed_decompose(
     glycoside-ester hybrids.
 
     Algorithm:
-    1. Initial cleavage with _select_best_bond
+    1. Initial cleavage with _select_best_bond()
     2. For each fragment with HA > 30 that still contains cleavable bonds
        of a DIFFERENT type, cleave the best sub-bond
     3. Maximum MAX_DECOMP_LEVELS levels (iterative, not recursive)
@@ -2663,7 +2663,7 @@ def _try_iterative_mixed_decompose(
     if len(named_fragments) < 2:
         return None  # Not enough fragments to assemble
 
-    # Bond-type-aware assembly : route fragment pairs through
+    # Bond-type-aware assembly: route fragment pairs through
     # bond-type-specific assemblers instead of naive space-join
     from .fragment_assembly import _assemble_by_bond_type
 
@@ -2682,7 +2682,7 @@ def _try_iterative_mixed_decompose(
     if not assembled:
         return None
 
-    # Token validation : reject if assembly lost a fragment
+    # Token validation: reject if assembly lost a fragment
     fragment_names = [name for _, name in named_fragments]
     if not _validate_assembly_tokens(assembled, fragment_names):
         return None  # Assembly lost a fragment -- reject
@@ -2785,8 +2785,8 @@ def try_decompose(mol, style: str = "pin") -> Optional[str]:
         return None  # Performance guard: too complex for decomposition
 
     # Step 2: Get existing pipeline name via systematic-only path.
-    # name_pipeline_only skips decomposition, so it cannot recurse back
-    # into try_decompose. No cache isolation needed.
+    # name_pipeline_only() skips decomposition, so it cannot recurse back
+    # into try_decompose(). No cache isolation needed.
     # If this SMILES is already in the visited set (being named up the
     # call stack), skip the probe — the caller already determined the
     # assembled name was inadequate, so proceed directly to decomposition.
@@ -2799,7 +2799,7 @@ def try_decompose(mol, style: str = "pin") -> Optional[str]:
         # Return None to let the caller's assembly pipeline handle naming
         # instead of decomposing (which would produce garbled results).
         return None
-    existing_name = probe_name(existing_smiles, style)      #: an ester as a prefix is no name here
+    existing_name = probe_name(existing_smiles, style)      # an ester as a prefix is no name here
 
     # Step 3: Quality gate -- only decompose if existing name is poor
     quality_ok = existing_name and _name_quality_is_acceptable(existing_name, mol)
@@ -2876,7 +2876,7 @@ def try_decompose(mol, style: str = "pin") -> Optional[str]:
         if not _existing_is_preferred_to(existing_name, single_result, mol):
             return single_result
 
-    # MULTI-BOND RETRY : try alternative bonds
+    # MULTI-BOND RETRY: try alternative bonds
     tried_indices = {best_bond["bond_idx"]}
     for bond in bonds:
         if bond["bond_idx"] in tried_indices:
@@ -2972,16 +2972,16 @@ def try_decompose(mol, style: str = "pin") -> Optional[str]:
     # chance to return. The decision to PREFER the weave candidate over
     # whatever `single_result` already holds is never a heuristic quality
     # check -- it is a full OPSIN round-trip on BOTH candidates. So:
-    # - a `single_result` that is ALREADY correct (round-trips) is kept
-    # UNCHANGED -- the weaver is not even consulted for a preference,
-    # zero regression risk on any molecule this function already names
-    # correctly.
-    # - only when `single_result` does NOT round-trip (None, or the exact
+    #   - a `single_result` that is ALREADY correct (round-trips) is kept
+    #     UNCHANGED -- the weaver is not even consulted for a preference,
+    #     zero regression risk on any molecule this function already names
+    #     correctly.
+    #   - only when `single_result` does NOT round-trip (None, or the exact
     # "complete name for a smaller/different molecule" shape the trace
-    # traced) does a weave candidate get a chance, and even then ONLY if
-    # IT independently round-trips (`weave_is_verified`, Part C -- the
-    # atom-complete-or-abstain guard). A weave candidate that fails to
-    # verify is discarded; the function falls through unchanged.
+    #     traced) does a weave candidate get a chance, and even then ONLY if
+    #     IT independently round-trips (`weave_is_verified`, Part C -- the
+    #     atom-complete-or-abstain guard). A weave candidate that fails to
+    #     verify is discarded; the function falls through unchanged.
     # Symmetric with site 1 (above): protect a round-tripping `existing_name`
     # from being replaced too, not just `single_result` -- otherwise a
     # correct-but-heuristically-"too short" existing_name could be swapped

@@ -1,4 +1,4 @@
-"""a phase BBR-GATE — RED gold-target tripwire  + gate-policy tests.
+"""a phase BBR-GATE — RED gold-target tripwire + gate-policy tests.
 
 internal notes ///. The OPSIN-parse validity gate currently
 suppresses IUPAC-correct stereo names that OPSIN's generation-side grammar
@@ -24,7 +24,7 @@ against the real OPSIN oracle in audit Dim-08 §C). Plan 04's fix is precisely:
 NO band-aids: the SHIPPED name keeps its stereo; the fix is a gate POLICY change
 (decide on WHERE OPSIN fails), not string post-processing.
 
-Gold row: O[C@H]1CC[C@@H](O)CC1 -> (1s,4s)-cyclohexane-1,4-diol /
+Gold row: O[C@H]1CC[C@@H](O)CC1 -> (1s,4s)-cyclohexane-1,4-diol (/)
 """
 
 import pytest
@@ -37,7 +37,7 @@ from orthonym import Orthonym
 # as not the PIN is declined at the default tier with NO_VERIFIED_PIN; for the
 # molecules below the test asserts that decline, the strict path's name and label,
 # and the same name at the best-effort tier (tests/support/default_tier.py).
-#... whose best-effort name is another one (it reads back exactly)
+# ... whose best-effort name is another one (it reads back exactly)
 
 
 def _simulated_opsin_status(name: str) -> str:
@@ -55,7 +55,7 @@ def _simulated_opsin_status(name: str) -> str:
 def gate_enabled_real_policy(monkeypatch):
     """Re-enable the production validity gate (conftest disables it suite-wide)
     and force the JAR-present probe True + a deterministic OPSIN status that
-    matches the real oracle for the DEF-9 case. This makes the gate's POLICY the
+    matches the real oracle for the case. This makes the gate's POLICY the
     thing under test — exactly what Plan 04 changes."""
     import orthonym.namer as namer
 

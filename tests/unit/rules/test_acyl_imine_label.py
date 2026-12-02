@@ -1,4 +1,4 @@
-"""An N-acyl or N-sulfonyl imine is an N-substituted amide, the Blue Book): the 'acylimino' and
+"""An N-acyl or N-sulfonyl imine is an N-substituted amide (the Blue Book): the 'acylimino' and
 'sulfonylimino' prefixes are used only "When a group having preference for citation as a principal characteristic group is
 present" ('methyl 4-[(methanesulfonyl)imino]cyclohexane-1-carboxylate (PIN)'). A name on an imine or ketone parent is then
 correct but no PIN (validation/spelling/checks_parent.py, principal_class_check).
@@ -22,7 +22,7 @@ def test_a_name_on_a_junior_parent_is_flagged(smiles, name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("CS(=O)(=O)N=C1CCC(CC1)C(=O)OC", "methyl 4-[(methanesulfonyl)imino]cyclohexane-1-carboxylate"),   #:33054
+    ("CS(=O)(=O)N=C1CCC(CC1)C(=O)OC", "methyl 4-[(methanesulfonyl)imino]cyclohexane-1-carboxylate"),   #
     ("C1=CC=C(C=C1)CS(=O)(=O)/N=C/C2=CC=CC=C2", "N-[(E)-benzylidene]-1-phenylmethanesulfonamide"),
     ("CC(=O)N=C(C)c1ccccc1", "N-(1-phenylethylidene)acetamide"),
     ("CC(=O)N/N=C/c1ccccc1", "N'-benzylideneacetohydrazide"),                 # a hydrazone, not an N-acyl imine

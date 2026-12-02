@@ -1,14 +1,14 @@
-"""v50 Task A4 — multiplicative-vs-substitutive spelling /.
+"""v50 Task A4 — multiplicative-vs-substitutive spelling (/).
 
 These pin the Blue-Book (PIN) spelling for right-molecule names the engine
 already emits, in BOTH directions of the multiplicative/substitutive choice:
 
-  * (c): a multiplied unit whose name begins with a skeletal
-    replacement ('a') prefix ('aza', 'oxa',...) takes 'bis'/'tris' with
+  * a multiplied unit whose name begins with a skeletal
+    replacement ('a') prefix ('aza', 'oxa', ...) takes 'bis'/'tris' with
     enclosing marks and its heteroatom locant, because 'di<a>...' reads as a
     replacement-atom count (the Blue Book '1,1'-methylenebis(1-azacyclododecane)';
     the Blue Book 'bis(azacyclododecane)' not 'diazacyclododecane').
-  *: a =S/=O bridging two BARE ring parent hydrides (no principal
+  * a =S/=O bridging two BARE ring parent hydrides (no principal
     characteristic group) is the thione/ketone principal characteristic group,
     so the parent is methanethione/methanone (substitutive), NOT a
     'carbonothioyl'/'carbonyl' multiplicative bridge
@@ -37,7 +37,7 @@ def _roundtrips(name, smi):
 
 @pytest.mark.unit
 class TestP1636cSkeletalReplacementUnit:
-    """(c): bis + enclosure + heteroatom locant for 'a'-prefix units."""
+    """bis + enclosure + heteroatom locant for 'a'-prefix units."""
 
     def test_methylenebis_azacyclododecane(self):
         smi = "C1CCCCCN(CN2CCCCCCCCCCC2)CCCCC1"
@@ -48,7 +48,7 @@ class TestP1636cSkeletalReplacementUnit:
 
 @pytest.mark.unit
 class TestP6461ThioneKetoneParent:
-    """: =S/=O over BARE rings is the thione/ketone parent (substitutive).
+    """=S/=O over BARE rings is the thione/ketone parent (substitutive).
 
     C-attached bare rings already reach the substitutive ketone/thione namer.
     """
@@ -58,7 +58,7 @@ class TestP6461ThioneKetoneParent:
         smi = "S=C(c1nccn1C)c1nccn1C"
         # 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value:
         # cites indicated hydrogen for the mancude parent whatever sits on the pyrrole-type atom; a substituent group keeps it: "(1H-indol-1-yl)acetic acid (PIN)" (the Blue Book). OPSIN RT exact.
-        # (c) "any component which is substituted automatically requires use of the
+        # "any component which is substituted automatically requires use of the
         # multiplicative forms 'bis', 'tris', etc." (the Blue Book): '1-methyl-1H-imidazol-2-yl'
         # is a substituted prefix, so 'bis' (the book's PIN '(2,2-dimethylpropyl)bis(2-methylprop-2-en-1-yl)azane',
         # the Blue Book). OPSIN 2.9.0 reads this name to the input InChIKey.
@@ -66,7 +66,7 @@ class TestP6461ThioneKetoneParent:
 
     def test_di_imidazol_1_yl_methanethione(self):
         # (the Blue Book) 'di(1H-imidazol-1-yl)methanethione (PIN)';
-        # (:23309): the thione bridge is the parent. Built by
+        #: the thione bridge is the parent. Built by
         # rules/multiplicative.py:_bridge_ketone_parent_name (PIN class program,
         # Task 10).
         smi = "S=C(n1ccnc1)n1ccnc1"
@@ -75,9 +75,9 @@ class TestP6461ThioneKetoneParent:
 
 @pytest.mark.unit
 class TestP68PnictogenMultiplicative:
-    """: >=2 identical bare pnictogen hydrides on a central
+    """>=2 identical bare pnictogen hydrides on a central
     skeleton -> multiplicative (central-diyl)bis/tris(phosphane/arsane), because
-    an all-carbon chain cannot be a multiplied parent (b))."""
+    an all-carbon chain cannot be a multiplied parent."""
 
     def test_butane_triyl_tris_phosphane(self):
         smi = "PCCC(P)CP"

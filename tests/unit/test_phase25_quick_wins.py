@@ -3,7 +3,7 @@ from orthonym import name_compound
 
 
 class TestQW01MultiplierPrefixFix:
-    """: get_multiplier_prefix missing-arg fixes."""
+    """: get_multiplier_prefix() missing-arg fixes."""
 
     def test_biphenyl_ether_no_typeerror(self):
         """Biphenyl ether should produce valid name, not TypeError."""

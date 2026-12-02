@@ -5,7 +5,7 @@ Each row produces:
 - Tier-A test: name_compound(smiles, style='pin') == expected_name_pin
 - Tier-B test: OPSIN parse + InChI L1 connectivity match (when opsin_parse_status == 'parse_ok')
 
- anchor: Tier-B pass rate target is >= 90% of the parseable subset.
+anchor: Tier-B pass rate target is >= 90% of the parseable subset.
 
 Honest-fail-on-data per internal notes: NO @pytest.mark.xfail; failures are
 HONEST FAILURES that flip the verification doc to PASS-WITH-CAVEATS and
@@ -90,10 +90,10 @@ _PHASE_163_1_BACKLOG_TIER_B = _PHASE_163_1_BACKLOG_TIER_A
 # ethanimidate'. PIN per R14: "Preferred names of imidic acids are those derived
 # from systematic substitutive preferred IUPAC names of carboxylic acids."
 # the Blue Book ("The use of systematic substitutive names for imidic acids is a change
-# for formic acid, acetic acid, benzoic acid, and oxalic acid.":29986); "methyl ethanimidate
-# (PIN) methyl acetimidate":31993. OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
+# for formic acid, acetic acid, benzoic acid, and oxalic acid."); "methyl ethanimidate
+# (PIN) methyl acetimidate". OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
 # FRN- expected name is 'methyl benzenecarboximidate' (fix a performance pass; was 'methyl
-# benzimidate'): same rule, "benzenecarboximidic acid (PIN) benzimidic acid":30000.
+# benzimidate'): same rule, "benzenecarboximidic acid (PIN) benzimidic acid".
 # OPSIN 2.9.0 full-InChIKey RT exact (batch call outside the engine).
 @pytest.mark.integration
 @pytest.mark.parametrize("row", TIER_A_PARAMS)
@@ -196,7 +196,7 @@ def _inchi_l1_connectivity(smiles):
 def test_tier_b_opsin_round_trip(row):
     """Tier-B: OPSIN parse(actual_pin) -> InChI L1 == InChI L1(canonical_smiles).
 
-     anchor: this test parametrized over parse_ok subset.
+    anchor: this test parametrized over parse_ok subset.
 
     Honest-fail-on-data: a failure reports the fixture; aggregate Tier-B
     pass rate measured in internal notes

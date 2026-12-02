@@ -1,4 +1,4 @@
-""" lipid backbone-aware Form-B assembler (a phase, -01).
+"""lipid backbone-aware Form-B assembler (a phase, -01).
 
 Consumes the structured ``BackboneMatch`` from ``perception.lipids.detect_lipid_backbone``
 and builds the fully systematic substitutive / functional-class (Form B) name — the
@@ -90,9 +90,9 @@ def _isolated_acid_smiles_uncached(mol, carbonyl_idx: int, ester_o_idx: int,
     return None
 
 
-#: the nesting of:func:`_name_fragment` in one naming: an acyl group whose acid carries an ester of its own (an
+#: the nesting of :func:`_name_fragment` in one naming: an acyl group whose acid carries an ester of its own (an
 #: estolide) is named at depth 2, and the acyl group of a linear oligoester of a hydroxy acid is named inside the acyl
-#: group it is the acid of (the 3-hydroxybutanoate pentamer of milestone1500 names its acids down to depth 3,
+#: group it is the acid of (the 3-hydroxybutanoate pentamer of milestone1500 names its acids down to depth 3
 #: "3-(benzoyloxy)propanoic acid (PIN)"; with 2 the inner acid fell to the general engine and the name to
 #: systematic_verified). Deeper probes add time on branched polyesters (an octaester siloxane cage, PubChem CID 152882583:
 #: 131 s with 3, 160 s with 5) and are not made.
@@ -125,7 +125,7 @@ def _name_fragment(smiles: Optional[str]) -> Optional[str]:
 
 
 def _name_fragment_once(smiles: str) -> Optional[str]:
-    """The body of:func:`_name_fragment`."""
+    """The body of :func:`_name_fragment`."""
     from orthonym import name_compound  # lazy: re-entrant on a non-lipid fragment
     from ..assembly.nested_memo import ambient_naming_state, cached_nested_call
     from ..metrics.provenance import (get_provenance, record_non_pin_fragment,
@@ -176,7 +176,7 @@ def _site_acid_is_polycarboxylic(mol, carbonyl_idx: int, ester_o_idx: int) -> bo
     ('butanedioic acid', 'cyclohexane-1,4-dicarboxylic acid') or puts the suffix on
     whichever carboxy group ranks senior, which need not be the ester site ('4-
     (carboxymethyl)benzoic acid' for either site). Its '-oyl' form then names the
-    acyl group left by removing the -OH from EACH carboxy group,
+    acyl group left by removing the -OH from EACH carboxy group (
     the Blue Book, 'butanedioyl' is divalent) or the wrong carbonyl, never
     the monovalent acyl of this one site."""
     smi = _isolated_acid_smiles(mol, carbonyl_idx, ester_o_idx)
@@ -191,9 +191,9 @@ def _polycarboxylic_site_acyl(mol, carbonyl_idx: int, ester_o_idx: int) -> Optio
     Named through the site's carboxylate anion, the method (1) form
     that carries the '-oate' suffix on the anionic carboxy group and cites the
     free ones as 'carboxy' ('ammonium 3-carboxypropanoate (PIN)',
-    the Blue Book; 'potassium 6-carboxyhexanoate (PIN)',:31602); '-oate' /
-    '-carboxylate' then become '-oyl' / '-carbonyl':30607,
-     :30624).
+    the Blue Book; 'potassium 6-carboxyhexanoate (PIN)'); '-oate' /
+    '-carboxylate' then become '-oyl' / '-carbonyl' (
+    ).
 
     The engine's anion name is checked for WHERE it puts the charge: its own
     verification is the InChIKey, which does not locate the charge among the
@@ -211,8 +211,8 @@ def _polycarboxylic_site_acyl(mol, carbonyl_idx: int, ester_o_idx: int) -> Optio
     such stereo in situ instead.
 
     HOOC-CO- is 'oxalo': "The prefix 'oxalo' is recommended as the preferred
-    prefix for -CO-CO-OH", the Blue Book), 'oxalooxy
-    (preferred prefix)' (:30540)."""
+    prefix for -CO-CO-OH" (the Blue Book), 'oxalooxy
+    (preferred prefix)'."""
     neutral = _isolated_acid_smiles(mol, carbonyl_idx, ester_o_idx)
     neutral_mol = Chem.MolFromSmiles(neutral) if neutral else None
     if neutral_mol is not None and Chem.MolToSmiles(neutral_mol) == "O=C(O)C(=O)O":
@@ -286,8 +286,8 @@ def _acid_to_acyl_form(acid_name: str) -> Optional[str]:
     # (the Blue Book): "Acyl groups derived from an acid named
     # by means of the suffix 'carboxylic acid' are named by changing the
     # 'carboxylic acid' suffix to the suffix 'carbonyl'", 'cyclohexanecarbonyl
-    # (preferred prefix)' (:30628), '3-[(pyridine-3-carbonyl)oxy]propanoic acid
-    # (PIN)' (:31723). The generic '-ic' -> '-yl' step below would spell
+    # (preferred prefix)', '3-[(pyridine-3-carbonyl)oxy]propanoic acid
+    # (PIN)'. The generic '-ic' -> '-yl' step below would spell
     # 'cyclohexanecarboxylyl', which OPSIN 2.9.0 does not parse.
     if s.endswith("carboxylic"):
         return s[:-len("carboxylic")] + "carbonyl"
@@ -304,18 +304,18 @@ def _acylate_for_site(mol, site) -> Optional[str]:
     acid hydrogen, so the name would be the name of an anion. Partial esters of
     polybasic acids and their salts (the Blue Book): the acid group is the senior class, "(1)
     substitutively on the basis of the anion, the free acid group(s) and the ester group(s) being
-    cited as prefixes" (:31937), "Method (1) generates preferred IUPAC names" (:31941), and
-    Acid esters of organic acids (:40993): "Preferred IUPAC names of acid esters of 'organic acids'...
-    are formed substitutively (see rather than by the method of 'hydrogen salts'"
-    ('5-carboxypentanoate (PIN)',:40997). The glyceride assembler has no such form, and the caller
+    cited as prefixes", "Method (1) generates preferred IUPAC names", and
+    Acid esters of organic acids: "Preferred IUPAC names of acid esters of 'organic acids' ...
+    are formed substitutively rather than by the method of 'hydrogen salts'"
+    ('5-carboxypentanoate (PIN)'). The glyceride assembler has no such form, and the caller
     defers to the substitutive pipeline."""
     if _site_acid_is_polycarboxylic(mol, site[1], site[2]):
         return None
     # None as well for the site of a polyacid whose other carboxy group is an ester too (glycerol 2,3-dihydroxypropyl
     # ethyl butanedioate): 'ethyl butanedioate 2,3-dihydroxypropyl' cannot be the name of a molecule that is an ester of
-    # one polyacid, whose PIN names the organyl groups in front of the acid component, "Fully
+    # one polyacid, whose PIN names the organyl groups in front of the acid component ("Fully
     # esterified acids derived from a single acid are systematically named by placing the name(s) of the hydroxylic
-    # component... in front of the name of the acid component"; 'ethyl methyl butanedioate (PIN)'). The caller defers
+    # component ... in front of the name of the acid component"; 'ethyl methyl butanedioate (PIN)'). The caller defers
     # to the ester family, which builds it.
     from .esters import ester_shares_its_acid_with_another_ester
     if ester_shares_its_acid_with_another_ester(mol, site[1]):
@@ -344,15 +344,15 @@ def _acyloxy_for_site(mol, site, carboxy_prefixed_polyacid: bool = False) -> Opt
     from ..assembly.prefix_derivation import built, with_derivation
     acyl = with_derivation(acyl, acyl_derivation(
         mol, site[1], acyl_side_atoms(mol, site[1], site[2])))
-    #: a compound acyl is cited inside its own marks with 'oxy' outside,
-    # '4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl...' (the Blue Book),
-    # '3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)' (:31723); a simple acyl
-    # stays bare, '3-(benzoyloxy)propanoic acid (PIN)' (:31711). So
+    # a compound acyl is cited inside its own marks with 'oxy' outside,
+    # '4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl ...' (the Blue Book),
+    # '3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)'; a simple acyl
+    # stays bare, '3-(benzoyloxy)propanoic acid (PIN)'. So
     # '(4-hydroxybenzoyl)oxy', never '4-hydroxybenzoyloxy'.
     from ..assembly.substituent_enumerator import cite_organyl_in_composed_prefix
     cited = cite_organyl_in_composed_prefix(acyl)
     # (the Blue Book): an acyl-oxy prefix is compound,
-    # '2-(acetyloxy)ethane-1-sulfonic acid (PIN)' (:31713), 'bis(acetyloxy)' (:32382)
+    # '2-(acetyloxy)ethane-1-sulfonic acid (PIN)', 'bis(acetyloxy)'
     return built(f"{cited}oxy", substituted=True, enclosed=True) if cited else None
 
 
@@ -360,10 +360,10 @@ def _anion_is_substituted(mol, site) -> bool:
     """Whether the anion of an acyl site names a SUBSTITUTED acid anion ('chloroacetate',
     'methylcarbamate', 'hydroxyacetate', '2-methylpropanoate'), read from the atoms of the acyl group.
 
-     (the Blue Book): "Multiplicative prefixes 'di', 'tri', etc. are used when anions
+    (the Blue Book): "Multiplicative prefixes 'di', 'tri', etc. are used when anions
     are unsubstituted; when substituted, prefixes 'bis', 'tris', etc." ('propane-1,3-diyl
-    bis(chloroacetate) (PIN)',:31825). The acyl group is read as ``assembly.book_prefixes.acyl_derivation``
-    reads it for the acyloxy prefix (c),:7035: R carries an atom outside the unbranched chain or
+    bis(chloroacetate) (PIN)'). The acyl group is read as ``assembly.book_prefixes.acyl_derivation``
+    reads it for the acyloxy prefix (: R carries an atom outside the unbranched chain or
     the ring system of the acid); an acid whose R is one heteroatom ('carbamate' H2N-CO-,
     'carbonochloridate' Cl-CO-) is no substituted acid: 'dicarbamate'."""
     from ..assembly.book_prefixes import acyl_derivation, acyl_side_atoms
@@ -381,7 +381,7 @@ def _multiplied_acylate(acylate: str, count: int, substituted: bool = False) -> 
     if count == 1:
         return acylate
     if substituted:
-        #: 'bis(chloroacetate)', with the enclosing marks of (:7232) after 'bis'
+        # 'bis(chloroacetate)', with the enclosing marks of after 'bis'
         from ..data.multipliers import COMPLEX_MULTIPLIERS
         return f"{COMPLEX_MULTIPLIERS[count]}{apply_enclosing_marks(acylate, -1)}"
     mult = get_multiplier_prefix(count, acylate)
@@ -410,10 +410,10 @@ def _glyceride_numbering(mol, match, acylate_of=None):
 
     ``acylate_of`` (acyl atom -> anion name), given when the anions differ: with the
     ester locant set tied, the anion cited first in the name (alphanumerical order,
-     method (1), the Blue Book) takes the lowest locants, as a
-    prefix cited first does (g),:3307): 'propane-1,2,3-triyl 1,2-diacetate
-    3-propanoate (PIN)' (:31840), '... 2-acetate 1-hexadecanoate 3-[(9Z)-octadec-9-
-    enoate] (PIN)' (:31846)."""
+    method (1), the Blue Book) takes the lowest locants, as a
+    prefix cited first does: 'propane-1,2,3-triyl 1,2-diacetate
+    3-propanoate (PIN)', '... 2-acetate 1-hexadecanoate 3-[(9Z)-octadec-9-
+    enoate] (PIN)'."""
     core = match.core_atoms
     central = _central_carbon(mol, core)
     terminals = [c for c in core if c != central]
@@ -480,7 +480,7 @@ def _assemble_glyceride(mol, match, style) -> Optional[str]:
     # --- ester suffix ---
     acylates = [acylate_by_loc[loc] for loc in acyl_locants]
     if len(set(acylates)) != 1 and n_acyl > 1:
-        # W3-P07 method (1), the PIN): DIFFERENT anions are cited
+        # W3-P07 (method (1), the PIN): DIFFERENT anions are cited
         # in alphanumerical order, EACH preceded by its attachment locant(s); a
         # multiplicative prefix (di/tri) denotes a multiplicity of identical
         # anions — 'propane-1,2,3-triyl 1,3-diacetate 2-propanoate'. This clean
@@ -507,9 +507,9 @@ def _assemble_glyceride(mol, match, style) -> Optional[str]:
                 # A single anion that carries its own stereodescriptor is enclosed
                 # after its locant, the mark escalating past the descriptor's
                 # parentheses: 'propane-1,2,3-triyl 2-acetate 1-hexadecanoate
-                # 3-[(9Z)-octadec-9-enoate] (PIN)',
+                # 3-[(9Z)-octadec-9-enoate] (PIN)' (
                 # the Blue Book). Was '3-(11Z)-octadec-11-enoate' (TRIAGE g5 C12).
-                # So is one that starts with a locant of its own: (:7255)
+                # So is one that starts with a locant of its own:
                 # "Parentheses are used around simple substituent prefixes [...] to separate
                 # locants of the same type referring to different structural elements"; the
                 # attachment locant and the first locant of '18-methylnonadecanoate' are such
@@ -529,7 +529,7 @@ def _assemble_glyceride(mol, match, style) -> Optional[str]:
 
     # --- stereo: backbone C-2 R/S (acyl-chain E/Z already inside the acylate strings;
     # sugar stereo inside 'beta-D-...'). Build the descriptor directly from the
-    # authoritative {central: 2} locant map  and prepend it; the coarse
+    # authoritative {central: 2} locant map and prepend it; the coarse
     # needs_stereo_injection gate is bypassed because the backbone descriptor is
     # absent from the assembled name even when sugar/acyl descriptors are present. ---
     descriptors = collect_stereodescriptors(mol, {central: 2}, include_near_parent_ez=False)
@@ -567,7 +567,7 @@ _HEAD_GROUP_ALKOXY = {
 def _phosphoryloxy_of_structure(mol, site) -> Optional[str]:
     """The phosphoryloxy prefix of a phospho head named from its structure, its parts in alphanumerical order
     : '(hydroxy{[(1S,2R,3R,4S,5S,6R)-2,3,4,5,6-pentahydroxycyclohexyl]oxy}phosphoryl)oxy', the form of
-     "Phosphatidylinositols" (the Blue Book, '(2R)-3-[(hydroxy{[(1s,2R,3R,4s,5S,6S)-2,3,4,5,6-
+    "Phosphatidylinositols" (the Blue Book, '(2R)-3-[(hydroxy{[(1s,2R,3R,4s,5S,6S)-2,3,4,5,6-
     pentahydroxycyclohexyl]oxy}phosphoryl)oxy]propane-1,2-diyl dihexadecanoate'). The fourth oxygen of the phosphorus is
     'hydroxy' (-OH); None for anything else."""
     from ..assembly.naming_utils import alpha_sort_key
@@ -598,7 +598,7 @@ def _phosphoryloxy_of_structure(mol, site) -> Optional[str]:
 def _build_glycerol_prefixes(num, oh_atoms, glyco_atoms, atom_site, phospho_atoms=(), mol=None) -> Optional[str]:
     """Build the detachable-prefix string (hydroxy / glycosyloxy / phosphoryloxy)
     preceding the attachment. Returns None if a phospho head group is unrecognized
-    in the substitutive (neutral) regime (honest-gate,)."""
+    in the substitutive (neutral) regime (honest-gate)."""
     subs = []  # (alpha_key, rendered)
     if oh_atoms:
         locs = sorted(num[a] for a in oh_atoms)
@@ -621,9 +621,9 @@ def _build_glycerol_prefixes(num, oh_atoms, glyco_atoms, atom_site, phospho_atom
         head_alkoxy = _HEAD_GROUP_ALKOXY.get(head_desc)
         if head_alkoxy is None:
             return None  # neutral substitutive form not RT-verified for this head → defer
-        # nesting ORDER (BB 7444; escalation, BB 7509) under the marks requirement (BB 7232): {[(<head-alkoxy>)hydroxyphosphoryl]oxy}
+        # nesting ORDER (the Blue Book; escalation the Blue Book) under the marks requirement (the Blue Book): {[(<head-alkoxy>)hydroxyphosphoryl]oxy}
         rendered = f"{num[a]}-{{[({head_alkoxy})hydroxyphosphoryl]oxy}}"
-        #: a composed prefix sorts at the first letter of its COMPLETE
+        # a composed prefix sorts at the first letter of its COMPLETE
         # name ('aminoethoxy...'), not at 'phosphoryl'.
         from ..assembly.naming_utils import alpha_sort_key as _ask
         subs.append((_ask(f"[({head_alkoxy})hydroxyphosphoryl]oxy"), rendered))
@@ -640,7 +640,7 @@ def _build_glycerol_prefixes(num, oh_atoms, glyco_atoms, atom_site, phospho_atom
 # Phospholipid assembler — functional-class phosphate diester
 # --------------------------------------------------------------------------- #
 # Cationic head groups that use the functional-class "phosphate" (zwitterion) form.
-# Neutral heads (ethanolamine,...) route to the substitutive 'hydroxyphosphoryl-oxy'
+# Neutral heads (ethanolamine, ...) route to the substitutive 'hydroxyphosphoryl-oxy'
 # form instead (see _build_glycerol_prefixes / _HEAD_GROUP_ALKOXY).
 _HEAD_GROUP_ALKYL = {
     "choline": "2-(trimethylazaniumyl)ethyl",
@@ -727,7 +727,7 @@ def _assemble_phospholipid(mol, match, style) -> Optional[str]:
     head_desc = atom_site[phospho_atom][3]
 
     # Cationic head (choline): the internal N+/[O-] zwitterion is captured by the
-    # functional-class "phosphate" form. Neutral heads (ethanolamine,...) need
+    # functional-class "phosphate" form. Neutral heads (ethanolamine, ...) need
     # the substitutive 'hydroxyphosphoryl-oxy' prefix form → route to the glyceride
     # assembler (phospho handled as a C-3 prefix). RESOLVED: OPSIN's functional-class
     # "phosphate" yields the anionic/zwitterion form (matches PC, not neutral PE).
@@ -742,7 +742,7 @@ def _assemble_phospholipid(mol, match, style) -> Optional[str]:
             if glyceryl is None:
                 return None
             return f"{glyceryl} dihydrogen phosphate"
-        # SL: a neutral organic head (serine -> phosphatidylserine,
+        # SL: a neutral organic head (serine -> phosphatidylserine)
         # named FROM STRUCTURE via the structure-loss-free substituent namer ->
         # functional-class hydrogen-phosphate diester '<glyceryl> <head> hydrogen
         # phosphate'. inositol (stereo-entangled ring head), ethanolamine/glycerol
@@ -751,7 +751,7 @@ def _assemble_phospholipid(mol, match, style) -> Optional[str]:
         if head_desc not in ("choline", "ethanolamine", "glycerol", "inositol"):
             # W8-P7c.3: phosphatidylserine's PIN is on the L-serine
             # parent (the serine carboxylic acid outranks the phosphorus oxoacid,
-            # -> O-{[<glyceryl-propoxy>]hydroxyphosphoryl}-<L|D>-serine, NOT
+            #) -> O-{[<glyceryl-propoxy>]hydroxyphosphoryl}-<L|D>-serine, NOT
             # the phosphate-ester-parent fallback below. The head-config + form are
             # fixed by a HARD OPSIN round-trip (opsin_parse fails-CLOSED without
             # Java -> the input falls through to the valid phosphate-ester form).
@@ -788,7 +788,7 @@ def _assemble_phospholipid(mol, match, style) -> Optional[str]:
     if head_desc == "choline":
         # The choline head '2-(trimethylazaniumyl)ethyl' cites a carbon-substituted
         # N+ as azaniumyl; its PIN form is '2-(N,N-dimethylmethanaminiumyl)ethyl'
-        # method (1),; prints no PIN for the
+        # (method (1), prints no PIN for the
         # zwitterion), which OPSIN 2.9.0 cannot read -- the same rule and the same
         # label as every other such prefix (``cation_to_prefix`` spells the PIN
         # form where the OPSIN in use reads it).
@@ -822,7 +822,7 @@ def _diacyl_glyceryl(mol, match, central, phospho_atom, acyl_atoms, atom_site) -
     else:
         parts = sorted(((l, acyloxy_by_loc[l]) for l in acyl_locs), key=lambda t: _alpha_key(t[1]))
         # marks at each prefix's own depth (the Blue Book), and
-        # (b) (:6944): a hyphen after the closing mark when a locant
+        #: a hyphen after the closing mark when a locant
         # follows -- '3-(hexadecanoyloxy)-2-{...}propyl', never '...oxy)2-[...'.
         gly_subs = "-".join(
             f"{l}-{apply_enclosing_marks(ax, -1)}" for l, ax in parts

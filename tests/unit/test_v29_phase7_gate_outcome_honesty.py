@@ -3,7 +3,7 @@
 Before this task ``name_tiered`` computed
 
     gate_active = (not self._disable_opsin_validity_gate
-                   and _validity_gate_jar_present)
+                   and _validity_gate_jar_present())
     opsin = "verified" if gate_active else "unverified"
     if opsin == "verified": gates.append("")
 
@@ -33,22 +33,22 @@ from orthonym.metrics import provenance as pv
 #
 # Re-derived at HEAD 2026-10-09 (the 2026-08 probes had gone stale): the three original
 # fixtures no longer leave through these exits.
-# CC=C.C=C.[Ti+2] declines now (d961ed8b9: the atom-conservation veto on the
-# organometallic-additive carve-out; its old name, '(η²-ethene)(η³-prop-2-en-1-yl)
-# titanium', named a different molecule: η³-prop-2-en-1-yl is the C3H5 allyl
-# ligand, the input holds neutral propene C3H6), so it ships no name;
-# C[C@@H]1C[C@H]1CO and C/C(=C\C1C=CC=C1)/C(=O)O round-trip with their stereo intact now,
-# so they report a full ``self_consistency_verified``.
+#   CC=C.C=C.[Ti+2]        declines now (d961ed8b9: the atom-conservation veto on the
+#                          organometallic-additive carve-out; its old name, '(η²-ethene)(η³-prop-2-en-1-yl)
+#                          titanium', named a different molecule: η³-prop-2-en-1-yl is the C3H5 allyl
+#                          ligand, the input holds neutral propene C3H6), so it ships no name;
+#   C[C@@H]1C[C@H]1CO and C/C(=C\C1C=CC=C1)/C(=O)O   round-trip with their stereo intact now,
+#                          so they report a full ``self_consistency_verified``.
 # Replacements, measured with the gate on:
-# NP(=O)(O)OP(N)(=O)O -> '1,3-diamidodiphosphoric acid', exit `_POLYACID_PREFIX_DERIVATIVE_PIN_RE`
-# (OPSIN puts both amido groups on one P atom). It replaced
+#   NP(=O)(O)OP(N)(=O)O     -> '1,3-diamidodiphosphoric acid', exit `_POLYACID_PREFIX_DERIVATIVE_PIN_RE`
+#                              (OPSIN puts both amido groups on one P atom). It replaced
 # C=C.C=C.[Ni] on 2026-11-01, whose eta name no longer ships.
-# O[C@H]1CC[C@@H](O)CC1 -> '(1s,4s)-cyclohexane-1,4-diol', exit BBR-GATE stereo carve-out
+#   O[C@H]1CC[C@@H](O)CC1   -> '(1s,4s)-cyclohexane-1,4-diol', exit BBR-GATE stereo carve-out
 # (the verbatim Blue Book PIN, "Achiral cyclic compounds",
 # the Blue Book 'cis-cyclohexane-1,4-diol'; OPSIN has no r/s grammar)
-# C[C@H]1CC[C@@H](C)CC1 -> '(1s,4s)-1,4-dimethylcyclohexane', the same exit
+#   C[C@H]1CC[C@@H](C)CC1   -> '(1s,4s)-1,4-dimethylcyclohexane', the same exit
 # Since 2026-11-02 the polyacid witness is declined at the default tier (a carbon-free name is a preselected name,
-# never a PIN: PREFERRED IUPAC NAMES, the Blue Book,:2058; user decision "decide what the Blue Book
+# never a PIN: PREFERRED IUPAC NAMES, the Blue Book; user decision "decide what the Blue Book
 # says"), so its gate outcome is read with the default tier's emission rule switched off (``_strict``): the gate
 # runs and records exactly as before, only the emission is withheld.
 CARBON_FREE_WITNESS = "NP(=O)(O)OP(N)(=O)O"
@@ -142,7 +142,7 @@ def test_carveout_reports_its_slug():
     """`NP(=O)(O)OP(N)(=O)O` hits the polyacid prefix-derivative carve-out: OPSIN reads
     '1,3-diamidodiphosphoric acid' with both amido groups on one P atom, so the name ships on its
     construction with the carve-out label, never a bare. (The former probe `C=C.C=C.[Ni]` no longer
-    ships its eta name at the PIN tier, user decision 2026-11-01:, the Blue Book.)"""
+    ships its eta name at the PIN tier, user decision 2026-11-01: the Blue Book.)"""
     row = _tiered(Orthonym(), CARBON_FREE_WITNESS)
     assert row["name"] == "1,3-diamidodiphosphoric acid"
     assert row["gate_outcome"] == "carveout:polyacid_prefix_derivative"
@@ -169,17 +169,17 @@ def test_gate_disabled_never_reports_verified():
 
 # The leak-sensitive probe PAIR, measured at. Both ship the exact
 # same string, and that collision is the point — see the test below.
-# `CN(C)[Cl+][O-]` the gate SUPPRESSES the candidate to the descriptive fallback
-# and records `suppressed` FOR 'unknown organic compound'. The producer of the amides of the
-# halogen acids names it 'dimethylchlorous amide', which OPSIN reads to the hypervalent drawing
-# 'CN(C)Cl=O' that RDKit cannot read, so the name cannot be verified. (Replaces `CN(C=O)Br`,
-# which is now named 'N-bromo-N-methylformamide', and before it `[C-]#[O+]`, which the default
-# tier declines before the gate runs, so it records `not_run`; re-measured with the gate on.)
-# the C16H8 PAH ships 'unknown organic compound' having reached NO
-# gate-recording branch at all, so its honest outcome is
-# `not_run`. (5 of 60 pubchem_2000 rows land here; no EMITTED
-# row does — a descriptive-fallback abstain is the realistic
-# shape of "the gate was never invoked".)
+#   `CN(C)[Cl+][O-]`  the gate SUPPRESSES the candidate to the descriptive fallback
+#                and records `suppressed` FOR 'unknown organic compound'. The producer of the amides of the
+#                halogen acids names it 'dimethylchlorous amide', which OPSIN reads to the hypervalent drawing
+#                'CN(C)Cl=O' that RDKit cannot read, so the name cannot be verified. (Replaces `CN(C=O)Br`,
+#                which is now named 'N-bromo-N-methylformamide', and before it `[C-]#[O+]`, which the default
+#                tier declines before the gate runs, so it records `not_run`; re-measured with the gate on.)
+#   the C16H8 PAH ships 'unknown organic compound' having reached NO
+#                gate-recording branch at all, so its honest outcome is
+#                `not_run`. (5 of 60 pubchem_2000 rows land here; no EMITTED
+#                row does — a descriptive-fallback abstain is the realistic
+#                shape of "the gate was never invoked".)
 LEAK_PROBE_RECORDS = "CN(C)[Cl+][O-]"
 LEAK_PROBE_NO_GATE = "C1=CC2=CC3=CC4=CC=CC5=C4C3=C2C1=C5"
 
@@ -232,9 +232,9 @@ def test_stale_outcome_cannot_leak_onto_a_molecule_the_gate_never_saw():
     nm = Orthonym()
 
     # (a) The recorder molecule records an outcome, and records it FOR the
-    # string it ships. Asserted, not assumed: if a future change breaks
-    # the collision the failure lands HERE with a clear message rather
-    # than silently turning this test back into a tautology.
+    #     string it ships. Asserted, not assumed: if a future change breaks
+    #     the collision the failure lands HERE with a clear message rather
+    #     than silently turning this test back into a tautology.
     recorder = nm.name_tiered(LEAK_PROBE_RECORDS)
     live = pv.get_provenance()
     assert live["gate_outcome"] == pv.GATE_OUTCOME_SUPPRESSED, (
@@ -246,7 +246,7 @@ def test_stale_outcome_cannot_leak_onto_a_molecule_the_gate_never_saw():
         "the leak")
 
     # (b) The second molecule reaches NO gate-recording branch, and ships the
-    # SAME string, so the name guard cannot fire.
+    #     SAME string, so the name guard cannot fire.
     ungated = nm.name_tiered(LEAK_PROBE_NO_GATE)
     assert ungated["name"] == recorder["name"], (
         f"probe pair broken: {LEAK_PROBE_NO_GATE} must ship the same string "
@@ -254,7 +254,7 @@ def test_stale_outcome_cannot_leak_onto_a_molecule_the_gate_never_saw():
         f"neutralised; got {ungated['name']!r} — pick a new pair")
 
     # (c) THE LEAK-SENSITIVE ASSERTION. Fails as `suppressed != not_run` if
-    # the reset is removed.
+    #     the reset is removed.
     assert ungated["gate_outcome"] == pv.GATE_OUTCOME_NOT_RUN, (
         f"stale gate outcome leaked onto the next molecule: expected "
         f"{pv.GATE_OUTCOME_NOT_RUN!r}, got {ungated['gate_outcome']!r} — "
@@ -262,7 +262,7 @@ def test_stale_outcome_cannot_leak_onto_a_molecule_the_gate_never_saw():
     assert "self_consistency" not in ungated["gates_passed"]
 
     # (d) The reverse order must not leak either: the recorder still reports
-    # its own outcome after the ungated molecule left `not_run` behind.
+    #     its own outcome after the ungated molecule left `not_run` behind.
     again = nm.name_tiered(LEAK_PROBE_RECORDS)
     assert again["gate_outcome"] == pv.GATE_OUTCOME_SUPPRESSED
 

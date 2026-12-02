@@ -3,16 +3,16 @@
 1. A general spelling the writers can give is never labelled the PIN
    (``rules.pin_vocabulary.non_pin_vocabulary``):
    * (the Blue Book) 'benzoyl (preferred prefix) benzenecarbonyl
-     oxo(phenyl)methyl'; (:30628) 'cyclohexanecarbonyl (preferred prefix)
+     oxo(phenyl)methyl'; 'cyclohexanecarbonyl (preferred prefix)
      cyclohexylcarbonyl cyclohexyl(oxo)methyl';
-   * (:30624) with 'pyrrolidine-1-carboxylic acid (PIN)' (:29892): the
+   * with 'pyrrolidine-1-carboxylic acid (PIN)': the
      preferred prefix is '<ring>-<n>-carbonyl', not '(azetidin-1-yl)carbonyl';
-   * (:32991-:33007): the amido prefix ('cyclohexanecarboxamido') in a PIN;
-   * (:24412,:24414) 'tert-butyl', 'benzyl'; (:24591) 'benzyloxy'
+   * the amido prefix ('cyclohexanecarboxamido') in a PIN;
+   * 'tert-butyl', 'benzyl'; 'benzyloxy'
      (preferred prefixes).
 2. A book spelling never costs a name: when a molecule named with the book spellings is
    left without a verified name and a book spelling was used, ``Orthonym.name`` and
-   ``Orthonym.name_tiered`` name it again with ``book_prefixes.mechanical_forms``.
+   ``Orthonym.name_tiered`` name it again with ``book_prefixes.mechanical_forms()``.
 """
 import pytest
 from rdkit import Chem
@@ -31,11 +31,11 @@ from tests.support.rt_assert import name_is_rt_exact
     "1-[(4-chlorophenyl)methoxy]-4-nitrobenzene",
     "2-({[(9H-fluoren-9-yl)methoxy]carbonyl}amino)benzoic acid",
     "(methoxycarbonyl)amino",
-    "2-[(methylcarbamoyl)amino]naphthalene-1-carboxylic acid",    # PIN,:33354
+    "2-[(methylcarbamoyl)amino]naphthalene-1-carboxylic acid",    # PIN
     "4-(azetidine-1-carbonyl)benzoic acid",
     "cyclohexanecarbonyl",
     "1,1'-[(phenylmethylene)bis(sulfanediylmethylene)]dibenzene",  # a BB PIN string
-    "[(4-chlorophenyl)methylidene]amino",                          # substituted,
+    "[(4-chlorophenyl)methylidene]amino",                          # substituted
     "diphenylmethyl",
     "cyclohexanecarboxamido",
 ])
@@ -129,8 +129,8 @@ def test_the_mechanical_forms_switch_every_writer_back():
 
 
 # --- the retry itself: when it runs and when it must not ----------------------------------
-# ``Orthonym._name_with_book_retry(run)`` calls ``run`` (one outermost ``name`` call)
-# once, and a second time inside ``mechanical_forms`` when it retries. A fake run records
+# ``Orthonym._name_with_book_retry(run)`` calls ``run()`` (one outermost ``name()`` call)
+# once, and a second time inside ``mechanical_forms()`` when it retries. A fake run records
 # whether it ran with the book spellings (True) or the mechanical ones (False).
 
 def _fake_run(result_for):
@@ -216,7 +216,7 @@ def test_name_tiered_retries_a_lost_name_at_the_wider_tiers(monkeypatch, tier, r
 
 
 def test_a_top_level_name_runs_its_body_at_depth_one(monkeypatch):
-    """The PIN tier's promotion re-run requires ``name_scope_depth == 1`` in the body
+    """The PIN tier's promotion re-run requires ``name_scope_depth() == 1`` in the body
     of the caller's call (``Orthonym._pin_promotion_eligible``); the retry must not nest
     the body one level deeper."""
     from orthonym.assembly import fragment_naming as fn

@@ -9,33 +9,33 @@ spellings), and in a symmetric ring ('3,5' of a pyridinium, '3,5' of an N,N-dime
 1,3-dimethylimidazolium) the default tier declined 150 of 1,750 spellings. The record that opened this item read
 the output as "S before R" (57 of 57 rows): every one of its SMILES wrote the S side chain first.
 
-What the Blue Book decides (every line opened in ``the Blue Book Blue Book``):
+What the Blue Book decides (every line opened in the Blue Book):
 
-* ``### **** NUMBERING`` (:3219), clause (j) (:3346): "When there is a choice for lower locants related to
+* ``### NUMBERING``, clause (j): "When there is a choice for lower locants related to
   the presence of stereogenic centers or stereoisomers, the lower locant is assigned to CIP stereodescriptors
   *Z*, *R*, *M*, and *r* (pseudoasymmetry) that are preferred to *E*, *S*, *P*, and *s*, respectively". Its
   examples reach the descriptors INSIDE a prefix: '1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)'
-  (:3399); '1-[(1r,4r)-4-methylcyclohexyl]-2-[(1s,4s)-4-methylcyclohexyl]ethane-1,1,2,2-tetracarbonitrile (PIN)'
-  (:3409, "the substituent denoted by the 'r' stereodescriptor receives the lowest locant, '1'"). So a ring
+  ; '1-[(1r,4r)-4-methylcyclohexyl]-2-[(1s,4s)-4-methylcyclohexyl]ethane-1,1,2,2-tetracarbonitrile (PIN)'
+  ("the substituent denoted by the 'r' stereodescriptor receives the lowest locant, '1'"). So a ring
   whose numbering is free ('3,5', '2,6', '4,5' of the symmetric rings below) is numbered with the R prefix at the
   lower locant, and the tie key of the zwitterion emitter (``ring_numbering_tie_key``: (g) then (j)) now decides it
-  in these producers too. Clause (g) (:3307, "lowest locants for the substituent cited first as a prefix in the
+  in these producers too. Clause (g) ("lowest locants for the substituent cited first as a prefix in the
   name"; '1-methyl-4-nitronaphthalene (PIN)') is part of that key, so a ring whose two different prefixes tie on
   (f) is numbered by (g) and no longer by the canonical rank (the ``G`` table).
-* ``### **** ALPHANUMERICAL ORDER`` (:3436),:3446: "In these subsections the principles of alphanumerical
+* ``### ALPHANUMERICAL ORDER``,: "In these subsections the principles of alphanumerical
   order do not include Greek letters (except in conjunctive names) or isotopic or stereochemical descriptors."
-  The two prefixes tie on it; the Blue Book orders them with ``****`` (:22603): "When names based on
+  The two prefixes tie on it; the Blue Book orders them with ````: "When names based on
   alphanumerical order and isotopic descriptors are the same, further choice depends on the alphabetic order of
   the stereochemical descriptors 'R' and 'S'" ('1-[(1R)-1-bromoethyl]-1-[(1S)-1-bromoethyl]cyclopentane (PIN)',
-  :22609;:22589 "the configurational symbols are compared and 'R' precedes 'S'").
+  ; "the configurational symbols are compared and 'R' precedes 'S'").
 
 What it does NOT decide, and what is ASSUMED: the order of citation of two such prefixes when the numbering is
 FIXED and the R prefix stands at the HIGHER locant (``FIXED_HIGHER`` below: 'pyridin-1-ium' 2,4 with S at 2 and R
-at 4). and:22589 read "when the alphanumerical order is the same", and (:22236, "Then, if
+at 4). and read "when the alphanumerical order is the same", and ("Then, if
 still there is a choice, numerical locants are considered in the order of their appearance in the name") makes
-'2-[S]-4-[R]' earlier than '4-[R]-2-[S]'; against that, the verbatim PIN of ``### ****`` (:45465)
+'2-[S]-4-[R]' earlier than '4-[R]-2-[S]'; against that, the verbatim PIN of ``### ``
 '(2R,3s,4S,6R)-2,6-dichloro-5-[(1R)-1-chloroethyl]-3-[(1S)-1-chloroethyl]heptan-4-ol (PIN)' cites R first at the
-higher locant, while ```` Example 2 (:45437) '5-[(2E)-but-2-en-1-yl]-9-[(2Z)-but-2-en-1-yl]trideca-2,5,8,11-
+higher locant, while Example 2 '5-[(2E)-but-2-en-1-yl]-9-[(2Z)-but-2-en-1-yl]trideca-2,5,8,11-
 tetraen-7-ol (PIN)' cites E first at the lower one. The tests pin R first, as ``prefix_citation_sort_key`` tier 3
 does for the neutral-ring producers and as ``emit_zwitterion_ring_carboxylate`` already did
 ('(3R,5S)-5-[(1R)-...]-3-[(1S)-...]piperidin-1-ium-4-carboxylate', test_ring_zwitterion_stereo.py), so that one
@@ -59,7 +59,7 @@ from tests.support.read_back import same_hydron_sites
 
 pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
 
-# (j): the numbering is free, the R prefix takes the lower locant (and is cited first)
+# the numbering is free, the R prefix takes the lower locant (and is cited first)
 FREE = [
     (('C[n+]1cc([C@H](C)O)cc([C@@H](C)O)c1', 'C[C@H](O)c1cc([C@@H](C)O)c[n+](C)c1', '[C@H](c1c[n+](cc(c1)[C@H](O)C)C)(O)C'),
      "3-[(1R)-1-hydroxyethyl]-5-[(1S)-1-hydroxyethyl]-1-methylpyridin-1-ium"),
@@ -129,7 +129,7 @@ FIXED_HIGHER = [
      "1-methyl-4-[(1Z)-prop-1-en-1-yl]-2-[(1E)-prop-1-en-1-yl]pyridin-1-ium"),
 ]
 
-# (g): two different prefixes tie on (f); the one cited first takes the lower locant (no stereo, or one centre)
+# two different prefixes tie on (f); the one cited first takes the lower locant (no stereo, or one centre)
 G = [
     (('Cc1cc(Cl)c[n+](C)c1', 'Cc1cc(c[n+](C)c1)Cl', 'Cc1c[n+](C)cc(Cl)c1'),
      "3-chloro-1,5-dimethylpyridin-1-ium"),
@@ -175,7 +175,7 @@ def _cited_locants(name):
 
 @pytest.mark.parametrize("spellings,name", FREE, ids=[n for _, n in FREE])
 def test_free_numbering_gives_the_r_prefix_the_lower_locant(spellings, name):
-    """ (j),:3346 and the example:3399: the ring's numbering is a choice, and R takes the lower locant."""
+    """and the example: the ring's numbering is a choice, and R takes the lower locant."""
     locants = _cited_locants(name)
     assert len(locants) == 2 and locants == sorted(locants), name
     _named_in_every_spelling(spellings, name)
@@ -198,7 +198,7 @@ def test_fixed_numbering_r_prefix_at_the_higher_locant_is_cited_first_assumed(sp
 
 @pytest.mark.parametrize("spellings,name", G, ids=[n for _, n in G])
 def test_prefix_cited_first_takes_the_lower_locant_where_the_ring_numbering_is_open(spellings, name):
-    """ (g),:3307: 'chloro' is cited before 'methyl', so it takes the lower of the two open locants."""
+    """: 'chloro' is cited before 'methyl', so it takes the lower of the two open locants."""
     _named_in_every_spelling(spellings, name)
 
 

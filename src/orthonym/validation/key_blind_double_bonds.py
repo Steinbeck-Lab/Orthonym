@@ -3,7 +3,7 @@
 The standard InChI leaves out the configuration of some double bonds whose atoms take part in a mobile-hydrogen
 group (an amidine C=N, for example), so the two configurations share one key:
 
-    C/C(N)=N/C vs C/C(N)=N\\C ((Z)- and (E)-N'-methylethanimidamide)
+    C/C(N)=N/C  vs  C/C(N)=N\\C      ((Z)- and (E)-N'-methylethanimidamide)
 
 and a name with the wrong descriptor passes every gate that accepts a name on full-key equality alone, as it would
 pass with the wrong hydrogens of a hypervalent halogen (``key_blind_hydrogens``) or the wrong site of a hydron
@@ -14,11 +14,11 @@ InChI leaves out, and the OPSIN parse is the same constitution drawn the same wa
 stereo), the two canonical isomeric SMILES must be equal too. A parse drawn as another tautomer, or a molecule with
 no such bond, is never rejected by it ('n/a'), so a correct name is never lost to a drawing difference. A parse
 that carries no configuration on those bonds is an omission ('omission'), not another molecule: the name ships, labelled
-below the PIN (``namer._record_key_blind_omission``,: a PIN cites each stereogenic unit); only the opposite
+below the PIN (``namer._record_key_blind_omission``, a PIN cites each stereogenic unit); only the opposite
 configuration ('mismatch') refuses it.
 
 The C=N of a hydroximic acid has its own verdict, ``rules.hydroximic_acids.cn_configuration_verdict``, which refuses an
-omitted descriptor too: that producer builds PINs, and a PIN states every stereogenic unit,:44718). The two
+omitted descriptor too: that producer builds PINs, and a PIN states every stereogenic unit. The two
 verdicts stay apart because their answers to an omission differ.
 """
 from typing import Optional

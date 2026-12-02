@@ -1,31 +1,31 @@
-"""§ (the Blue Book) — the locant of a lone substitution on a symmetric parent.
+"""§(the Blue Book) — the locant of a lone substitution on a symmetric parent.
 
- Phase C Task 3. Covers the rule verbatim::
+Phase C Task 3. Covers the rule verbatim::
 
     "The locant is omitted in monosubstituted symmetrical parent hydrides or parent
      compounds where there is only one kind of substitutable hydrogen."
 
-and its five printed positives (``:2943`` ``methylurea``, ``:2945``
-``chlorodisiloxane``, ``:2947`` ``chlorocoronene``, ``:2949``
-``pyrazinecarboxylic acid``, ``:2951`` ``chloropropanedioic acid``) — note that
+and its five printed positives ( ``methylurea``
+``chlorodisiloxane````chlorocoronene``
+``pyrazinecarboxylic acid````chloropropanedioic acid``) — note that
 ``pyrazinecarboxylic acid`` is a **suffix** substitution and ``chloropropanedioic
 acid`` a **prefix** one, which is why the licence is wired at two joins.
 
 ★ THE BOUNDARY THIS WHOLE TASK TURNS ON — and why the predicate tests below are the
 real guard rather than a formality. Two rows sit in the example block of a DIFFERENT
-sub-rule, § (``:2877``), and read as a flat contradiction::
+sub-rule, §(), and read as a flat contradiction::
 
-    :2883 HOOC-CH2-CH(Cl)-COOH chlorobutanedioic acid (PIN) locant OMITTED
-    :2887 H2N-CO-CH(CH3)-CO-NH2 2-methylpropanediamide (PIN) locant KEPT
+    HOOC-CH2-CH(Cl)-COOH chlorobutanedioic acid (PIN) locant OMITTED
+    H2N-CO-CH(CH3)-CO-NH2 2-methylpropanediamide (PIN) locant KEPT
 
-They are reconciled by splitting the two rules: ** withdraws only the
+They are reconciled by splitting the two rules: withdraws only the
 TERMINAL (suffix) locants** — that is what makes both of them ``-dioic acid`` /
 ``-diamide`` rather than ``-1,4-dioic acid`` / ``-1,3-diamide``, and it says nothing
-about substituent locants — and ** then decides the substituent locant** on
+about substituent locants — and then decides the substituent locant** on
 the substitutable-hydrogen test. Propanedioic acid's two acid O-H are on a chalcogen
-and are NOT substitutable (``:3007``), leaving C2 as the only kind, so the licence
+and are NOT substitutable, leaving C2 as the only kind, so the licence
 fires. Propane**diamide** has C2 *and* two amide N-H, which are neither chalcogen nor
-formyl H and therefore DO count, giving two kinds, so it is denied. ``:2889``
+formyl H and therefore DO count, giving two kinds, so it is denied.
 ``N1,N3-dimethylpropanediamide (PIN)`` proves independently that an amide N-H is
 substitutable. Nothing about chain length; nothing about the substituent.
 
@@ -63,7 +63,7 @@ def _atoms_except(mol, *symbols):
 
 
 # --------------------------------------------------------------------------- #
-# 1. THE PREDICATE — the C4 pair, and the orbit boundary either side of it #
+# 1. THE PREDICATE — the C4 pair, and the orbit boundary either side of it     #
 # --------------------------------------------------------------------------- #
 @pytest.mark.parametrize(
     "smiles,label,expected",
@@ -73,18 +73,18 @@ def _atoms_except(mol, *symbols):
         ("NC(=O)C(C)C(=O)N", "2-methylpropanediamide — C2, CH3 and N-H", False),
         # The undecorated diamide, so the denial cannot be blamed on the methyl.
         ("NC(=O)CC(=O)N", "propanediamide — C2 AND amide N-H = two kinds", False),
-        #:2883 — equivalent by symmetry rather than by being a lone position.
+        # — equivalent by symmetry rather than by being a lone position.
         ("OC(=O)CCC(=O)O", "butanedioic acid — C2/C3 one orbit", True),
         # ★ The next homologue DENIES, and no rule about diacids says so: pentanedioic
         # acid's C2/C4 are one orbit but C3 is another. This is the row that proves the
         # predicate is measuring orbits and not "is a diacid".
         ("OC(=O)CCCC(=O)O", "pentanedioic acid — C2/C4 vs C3 = two orbits", False),
-        #:2949's parent hydride, and the three rings it must be distinguished from.
+        # 's parent hydride, and the three rings it must be distinguished from.
         ("c1cnccn1", "pyrazine — four equivalent CH", True),
         ("c1ccncc1", "pyridine — C2/C6, C3/C5, C4 = three orbits", False),
         ("C1CCNCC1", "piperidine — N-H, C2/C6, C3/C5, C4 = four orbits", False),
         ("C1CNCCN1", "piperazine — N-H and CH2 = two orbits", False),
-        #:2943's parent compound.
+        # 's parent compound.
         ("NC(=O)N", "urea — two equivalent NH2", True),
         # Carbocyclic controls.
         ("C1CCCCC1", "cyclohexane", True),
@@ -92,7 +92,7 @@ def _atoms_except(mol, *symbols):
         # An all-chalcogen parent has NO substitutable hydrogen at all, so the licence
         # denies by construction. ⚠ Do not "fix" this to make `methyltrisulfane` work:
         # the chalcogen exclusion is load-bearing for `chloropropanedioic acid` above,
-        # and trisulfane is licensed by, a different (unimplemented) rule.
+        # and trisulfane is licensed by a different (unimplemented) rule.
         ("SSS", "trisulfane — every H on sulfur", False),
     ],
 )
@@ -101,7 +101,7 @@ def test_l3_orbit_predicate(smiles, label, expected):
 
 
 # --------------------------------------------------------------------------- #
-# 2. "MONOSUBSTITUTED" IS PROVEN STRUCTURALLY, NOT ASSUMED #
+# 2. "MONOSUBSTITUTED" IS PROVEN STRUCTURALLY, NOT ASSUMED                     #
 # --------------------------------------------------------------------------- #
 def test_one_substituent_removed_counts_components_not_atoms():
     """Three fluorines are THREE substituents, not one — the shape that would
@@ -122,7 +122,7 @@ def test_one_substituent_removed_rejects_nothing_and_everything():
 
 
 def test_one_substituent_removed_rejects_a_doubly_bonded_group():
-    """A group attached twice is a fused/bridging unit, which:2939 does not licence.
+    """A group attached twice is a fused/bridging unit, which does not licence.
     Cyclohexane fused to the chain would present TWO attachment bonds."""
     m = _mol("O=C(O)C1CCC(C(=O)O)CC1")
     ring = set(m.GetRingInfo().AtomRings()[0])
@@ -195,7 +195,7 @@ def test_licence_declines_on_each_essential_locant_route(kwargs, why):
 
 
 def test_licence_declines_inside_forced_locant_scope():
-    """ as an ambient scope. The positive above is re-asserted OUTSIDE the
+    """as an ambient scope. The positive above is re-asserted OUTSIDE the
     scope in the same test so a broken licence cannot make this vacuously green."""
     m, parent = _acid_licence()
     call = dict(prefix_locants=[2], suffix_locants=[],
@@ -206,10 +206,10 @@ def test_licence_declines_inside_forced_locant_scope():
 
 
 def test_licence_declines_inside_isotopic_naming_scope():
-    """⚠ ``locants_are_forced`` ALONE IS NOT ENOUGH — measured in Task 5a, where the
+    """⚠ ``locants_are_forced()`` ALONE IS NOT ENOUGH — measured in Task 5a, where the
     isotope decorator enters the forced scope only conditionally and a licence wired on
     the forced flag alone emptied a scope that still carried a ``(13C1)`` descriptor
-    , ``:44180``). This licence empties its scope of ALL locants, so it must
+    . This licence empties its scope of ALL locants, so it must
     decline on the weaker declaration too."""
     m, parent = _acid_licence()
     call = dict(prefix_locants=[2], suffix_locants=[],
@@ -233,7 +233,7 @@ def test_core_licence_requires_exactly_one_substitution(n_subs):
         parent_cites_locants=False, stereo_text="", has_indicated_h=False,
         has_isotope=False,
     ) is False
-    #...and the same call with n_substitutions=1 DOES fire, so the above is not
+    # ...and the same call with n_substitutions=1 DOES fire, so the above is not
     # vacuously green.
     assert l3_monosubstituted_locant_omitted(
         parent, n_substitutions=1, prefix_locants=[2], suffix_locants=[],
@@ -273,28 +273,28 @@ def test_licence_declines_when_the_parent_is_the_wrong_atom_set():
 
 
 # --------------------------------------------------------------------------- #
-# 4. END TO END — the three targets, across BOTH joins #
+# 4. END TO END — the three targets, across BOTH joins                        #
 # --------------------------------------------------------------------------- #
 @pytest.mark.parametrize(
     "smiles,expected,citation",
     [
-        # Ring-SUFFIX join (rules/heterocycles.py).:2949 verbatim.
+        # Ring-SUFFIX join (rules/heterocycles.py). verbatim.
         ("OC(=O)c1cnccn1", "pyrazinecarboxylic acid", ":2949"),
-        # Substituent-PREFIX join (assembly/handlers/_handler_shared.py).:2951 verbatim.
+        # Substituent-PREFIX join (assembly/handlers/_handler_shared.py). verbatim.
         ("OC(=O)C(Cl)C(=O)O", "chloropropanedioic acid", ":2951"),
-        #:2883 verbatim — L1 takes the suffix locants, L3 the substituent one.
+        # verbatim — L1 takes the suffix locants, L3 the substituent one.
         ("OC(=O)CC(Cl)C(=O)O", "chlorobutanedioic acid", ":2883"),
-        # Fused-PAH PREFIX join (rules/polycyclics.py).:2947 verbatim — coronene's
-        # twelve CH are ONE orbit .
+        # Fused-PAH PREFIX join (rules/polycyclics.py). verbatim — coronene's
+        # twelve CH are ONE orbit.
         ("Clc1cc2ccc3ccc4ccc5ccc6ccc1c1c2c3c4c5c61", "chlorocoronene", ":2947"),
-        # Retained-parent urea join (assembly/composer.py).:2943 verbatim — urea's
+        # Retained-parent urea join (assembly/composer.py). verbatim — urea's
         # four N-H are ONE orbit, so the monosubstituted italic-N locant is omitted
-        # . NOT the chalcogen analogues -> see the negatives below.
+        #. NOT the chalcogen analogues -> see the negatives below.
         ("CNC(=O)N", "methylurea", ":2943"),
     ],
 )
 def test_targets(namer, smiles, expected, citation):
-    """The WHOLE name is asserted (session invariant 11). Four times in v29 a change
+    """The WHOLE name is asserted (session a project rule). Four times in a change
     that stopped a bad path emitted something WORSE — a dropped atom, a lost pair of
     enclosing marks — and only a whole-string assertion can see that."""
     assert namer.name(smiles) == expected
@@ -325,11 +325,11 @@ def test_class_generalises(namer, smiles, expected, why):
         # the ring and does not restore the ring-suffix locant the licence omits.
         # The Blue Book's own PINs with an N-locant on a one-position ring keep the
         # ring locant omitted: '*N*'-ethyl-*N*-methylbenzenecarboximidamide (PIN)'
-        # (the Blue Book), '*N*-hydroxycyclohexanecarboxamide (PIN)' (:30150,
-        #:32827), '*N*-methylbenzamide (PIN)' (:32792); with 'pyrazinecarboxylic
-        # acid (PIN)':2939,:2949) the N-substituted pyrazine names
+        # (the Blue Book), '*N*-hydroxycyclohexanecarboxamide (PIN)' (
+        #), '*N*-methylbenzamide (PIN)'; with 'pyrazinecarboxylic
+        # acid (PIN)' the N-substituted pyrazine names
         # follow ('pyrazinecarboxamide' -> 'N-methylpyrazinecarboxamide').
-        # (:2869) restores the locants of the unit whose locant is essential; the
+        # restores the locants of the unit whose locant is essential; the
         # N-locant is cited for the amide nitrogen, not for a ring position.
         ("CNc1cnccn1", "N-methylpyrazinamine"),
         ("CN(C)c1cnccn1", "N,N-dimethylpyrazinamine"),
@@ -356,7 +356,7 @@ def test_an_n_locant_keeps_the_ring_suffix_locant_omitted(namer, smiles, expecte
         ("ClCCC(=O)O", "3-chloropropanoic acid", "ditto"),
         ("OC(=O)C(Cl)C(Cl)C(=O)O", "2,3-dichlorobutanedioic acid",
          "TWO substituents — not 'monosubstituted'"),
-        # --- the ring boundary,:34728 vs:34730 ---
+        # --- the ring boundary, vs ---
         ("OC(=O)C1CCCCC1", "cyclohexanecarboxylic acid",
          "already correct via P-14.3.4.2(c); the in-handler control"),
         ("N#CC1CCCCC1", "cyclohexanecarbonitrile", ":34728 carbocycle omits"),
@@ -368,8 +368,8 @@ def test_an_n_locant_keeps_the_ring_suffix_locant_omitted(namer, smiles, expecte
          "heteroatom locant set in the parent name"),
         ("OC(=O)c1ncncn1", "1,3,5-triazine-2-carboxylic acid", "ditto"),
         ("OC(=O)c1cc[nH]c1", "1H-pyrrole-3-carboxylic acid", "indicated hydrogen"),
-        # --- urea OMITS (see the positives above,:2943); its CHALCOGEN analogues
-        # and its disubstituted forms KEEP the letter locant ---
+        # --- urea OMITS (see the positives above); its CHALCOGEN analogues
+        #     and its disubstituted forms KEEP the letter locant ---
         ("NC(=O)N", "urea", "the retained parent"),
         ("CNC(=S)N", "N-methylthiourea",
          "chalcogen analogue keeps its letter locant — P-66.1.6.1.3.1, :33451 "
@@ -396,9 +396,9 @@ def test_an_n_locant_keeps_the_ring_suffix_locant_omitted(namer, smiles, expecte
         ("CCO", "ethanol", "P-14.3.4.2(a)"),
         # --- not this task: L4 owns the polysulfanes ---
         # SHIPPED by Task 11 (2026-07-30): L4 is implemented and this row is now
-        # BB 39335's verbatim PIN. It stays in THIS file's negative list because
+        # the Blue Book's verbatim PIN. It stays in THIS file's negative list because
         # the point it makes is unchanged -- L3 must not be widened to reach it,
-        # and no L3 change may alter it. (:3007's chalcogen carve-out still makes
+        # and no L3 change may alter it. ('s chalcogen carve-out still makes
         # trisulfane's substitutable set EMPTY, so all of L3/L5/L6 deny here.)
         ("CSSS", "methyltrisulfane",
          "licensed by P-14.3.4.4, NOT by L3: every H is on a chalcogen, so "
@@ -423,8 +423,8 @@ def test_negatives_unchanged(namer, smiles, expected, why):
 # substitutable heteroatom-H: N=C(N)NC(N)=O was mis-named `carbamimidoylurea`.
 # Carbamimidoyl (H2N-C(=NH)-) bears an imino and an amino N-H, which are a SECOND
 # kind of substitutable hydrogen, so the locant MUST be cited — the Blue Book verbatim
-# `N-carbamimidoylurea (PIN)` (also `N-carbamimidoylformamide`:34290,
-# `N-carbamimidoylacetamide`:34294). The omit rows are re-asserted alongside the
+# `N-carbamimidoylurea (PIN)` (also `N-carbamimidoylformamide`,
+# `N-carbamimidoylacetamide`). The omit rows are re-asserted alongside the
 # keep row so the keep assertion is not vacuously green (session a project rule).
 @pytest.mark.parametrize(
     "smiles,expected,why",
@@ -445,12 +445,12 @@ def test_urea_locant_kept_when_substituent_has_heteroatom_h(namer, smiles, expec
 
 
 # --------------------------------------------------------------------------- #
-# 6. THE MANDATORY NEGATIVE, now nameable: the locant survives #
+# 6. THE MANDATORY NEGATIVE, now nameable: the locant survives                 #
 # --------------------------------------------------------------------------- #
 # Was a strict xfail ('unknown organic compound': the chain-diamide handler named
 # the bare 'propanediamide' and the round trip refused it). The handler now leaves
 # a carbon-substituted diamide to the general path, and the locant SURVIVES:
-# '2-methylpropanediamide (PIN)', the Blue Book). An L3 wiring
+# '2-methylpropanediamide (PIN)' (the Blue Book). An L3 wiring
 # that over-strips would emit 'methylpropanediamide' here.
 def test_2_methylpropanediamide_keeps_its_locant_when_it_becomes_nameable(namer):
     assert namer.name("NC(=O)C(C)C(=O)N") == "2-methylpropanediamide"

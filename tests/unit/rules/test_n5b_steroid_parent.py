@@ -2,9 +2,9 @@
 
 'cyclopenta[a]phenanthrene' is the fused parent of the steroid skeleton:
 (the Blue Book) names a fused system "by prefixing to the name of a component ring or ring
-system (the parent component) designations of the other component(s)"; (b) (:12163)
+system (the parent component) designations of the other component(s)"
 "a component containing the greater number of rings" makes phenanthrene the parent component;
- (:12493) "Anthracene, phenanthrene, acridine, carbazole, xanthene and its chalcogen
+"Anthracene, phenanthrene, acridine, carbazole, xanthene and its chalcogen
 analogues, purine, and cyclopenta[a]phenanthrene are exceptions; traditional numberings are
 retained", which numbers the fusion carbon atoms 5, 8, 9, 10, 13 and 14 like the others."""
 import pytest
@@ -66,9 +66,9 @@ def test_hydro_state_marks_the_fusion_carbons_by_structure():
 
 @pytest.mark.opsin_gate
 def test_the_mancude_steroid_ring_system_takes_its_fusion_pin():
-    """The fully unsaturated ring system is '15H-cyclopenta[a]phenanthrene', its indicated
-    hydrogen by, the Blue Book), a PIN; 'gona-1(10),2,4,6,8(14),9(11),12,16-octaene'
-    names it on a Chapter stereoparent, which has no PIN:50943)."""
+    """The fully unsaturated ring system is '15H-cyclopenta[a]phenanthrene' (its indicated
+    hydrogen by the Blue Book), a PIN; 'gona-1(10),2,4,6,8(14),9(11),12,16-octaene'
+    names it on a Chapter stereoparent, which has no PIN."""
     from tests.support.pin_tiers import tier_row
     from tests.support.rt_assert import assert_full_rt
     smiles = "C1=Cc2ccc3c(ccc4ccccc43)c2C1"

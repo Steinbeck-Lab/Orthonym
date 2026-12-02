@@ -6,9 +6,9 @@ body of the adduct naming refused such a name before ``readable_component_order`
 ('pentan-1-ol—...—methanol—boranuidyl—magnesium(2+) (1/1/1/1/1/2/1)' fails, '...—magnesium(2+)—boranuidyl' reads):
 its read-back check accepts the order twins of ``validation.twin_spellings.component_order_twins`` only up to
 ``_MAX_ROTATED`` (6) components, so a mixture of seven or more parts with one boranyl or ylidene part was named
-nowhere. The order of the components of an adduct name carries no structure "Organic
-adducts", the Blue Book), and an adduct name with a radical component is no PIN "General organic
-method for naming Lewis adducts",:37556, "these 'adduct names' are not PINs"), so the moved name is recorded below
+nowhere. The order of the components of an adduct name carries no structure ("Organic
+adducts", the Blue Book), and an adduct name with a radical component is no PIN ("General organic
+method for naming Lewis adducts", "these 'adduct names' are not PINs"), so the moved name is recorded below
 the PIN label. It ships only when OPSIN reads it back to exactly the drawn structure (``_parse_reproduces_depiction``).
 Only where the OPSIN in use reads adducts with a radical component (``opsin_capabilities.radical_adduct_enabled``).
 """

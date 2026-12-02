@@ -24,16 +24,16 @@ THREE categories per RESEARCH triage taxonomy:
    IUPAC name (e.g., `pyrazolo[...]pyridine` → base is pyridine), NOT
    by which ring contains locant 1. RESEARCH case 3: "Genuine
    .3 vs catalog policy divergence"..3 implementation is
-   CORRECT per V18 Appendix A.6 + IUPAC; the test predicate
+   CORRECT per V18 Appendix A.6 + IUPAC the test predicate
    is mismatched for these systems.
 
 2. **3-ring fused systems** (16 entries, e.g. `9H-carbazole`,
    `acridine`, `9H-xanthene`, `phenoxazine`):.3 correctly selects
    the middle heterocyclic ring as base, but IUPAC peripheral numbering
    places locant 1 on a peripheral carbocyclic ring atom. RESEARCH
-    anticipates this: "For 3-ring fused systems, the 'components'
+   anticipates this: "For 3-ring fused systems, the 'components'
    can be either (A) 3 SSSR rings, or (B) 2 macro-components... per
-    lock: SSSR rings only." The 3-SSSR-ring decomposition is
+   lock: SSSR rings only." The 3-SSSR-ring decomposition is
    correct; the locant-1 predicate is unreliable for 3+ ring systems.
 
 3. **Single-component catalog entries** (rare, mostly skipped by

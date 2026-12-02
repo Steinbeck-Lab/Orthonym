@@ -7,7 +7,7 @@ generalized primitive ``apply_ion_suffix_to_name``.
 Every assertion carries the verbatim Blue Book authority that governs the
 transform (USER DIRECTIVE: every charged sub-class transform is cross-checked
 against the Blue Book rule, with the citation in the test). Worked targets come
-from 169.6-AUDIT-CHOKEPOINT.md / and the verbatim / extractions in
+from 169.6-AUDIT-CHOKEPOINT.md / and the verbatim /extractions in
 internal notes
 
 Covered:
@@ -40,23 +40,23 @@ pytestmark = pytest.mark.unit
 # ===========================================================================
 
 class TestCorrectedAnionMapEntries:
-    """Audit §4.1: amide-family anions take the anionic-parent-hydride form."""
+    """Audit: amide-family anions take the anionic-parent-hydride form."""
 
     def test_amide_no_longer_maps_to_amidate(self):
-        """: CH3-CO-NH(-) -> acetylazanide (anionic parent hydride),
+        """CH3-CO-NH(-) -> acetylazanide (anionic parent hydride),
         NOT a suffix -ate. The wrong 'amide->amidate' entry was removed; the
         generic anion seam now returns '' so route_charged falls through."""
         assert "amide" not in _ANION_SUFFIX_MAP
         assert apply_ion_suffix_to_name("acetamide", -1) == ""
 
     def test_carboxamide_no_longer_maps_to_carboxamidate(self):
-        """P-72.2.2.2.4: 'Suffixes such as ... carboxamidide are not
+        """'Suffixes such as ... carboxamidide are not
         recommended' — the carboxamide->carboxamidate entry was removed."""
         assert "carboxamide" not in _ANION_SUFFIX_MAP
         assert apply_ion_suffix_to_name("cyclohexanecarboxamide", -1) == ""
 
     def test_carbonitrile_no_longer_maps_to_carbonitrilate(self):
-        """: nitrile anions are named on the anionic parent hydride,
+        """nitrile anions are named on the anionic parent hydride,
         NOT a suffix -ate. The carbonitrile->carbonitrilate entry was removed."""
         assert "carbonitrile" not in _ANION_SUFFIX_MAP
         assert apply_ion_suffix_to_name("benzenecarbonitrile", -1) == ""
@@ -68,16 +68,16 @@ class TestCorrectedAnionMapEntries:
         assert out.text == "amide"
 
     def test_carboxylic_acid_to_carboxylate_still_correct(self):
-        """P-72.2.2.2.1.1: carboxylic acid->carboxylate is CORRECT and STAYS —
-        it was never in the FIX set (audit §4.1 note)."""
+        """carboxylic acid->carboxylate is CORRECT and STAYS —
+        it was never in the FIX set (the audit note)."""
         assert _ANION_SUFFIX_MAP.get("carboxylic acid") == "carboxylate"
 
 
 class TestCorrectedCationMapEntries:
-    """Audit §4.1: protonated alcohol is oxidanium-based, not -olium."""
+    """Audit: protonated alcohol is oxidanium-based, not -olium."""
 
     def test_ol_no_longer_maps_to_olium(self):
-        """: a protonated alcohol is named on the oxidanium parent
+        """a protonated alcohol is named on the oxidanium parent
         cation (e.g. ethylideneoxidanium), NOT a bogus -olium suffix. The wrong
         'ol->olium' entry was removed."""
         assert "ol" not in _CATION_SUFFIX_MAP
@@ -89,7 +89,7 @@ class TestCorrectedCationMapEntries:
 
 class TestAddedAnionMapEntries:
     def test_ous_acid_to_ite(self):
-        """P-72.2.2.2.1.1: "the 'ic acid' or 'ous acid' ending ... by 'ate' or
+        """"the 'ic acid' or 'ous acid' ending ... by 'ate' or
         'ite', respectively" — the -ous-acid anion takes -ite."""
         assert _ANION_SUFFIX_MAP.get("ous acid") == "ite"
 
@@ -112,7 +112,7 @@ class TestAddedCationMapEntries:
         assert _CATION_SUFFIX_MAP.get(neutral) == cationic
 
     def test_amine_to_aminium_retained(self):
-        """ WAY1 / Table 7.4: protonated amine -> -aminium (the PIN);
+        """WAY1 / Table 7.4: protonated amine -> -aminium (the PIN);
         this pre-existing entry stays."""
         assert _CATION_SUFFIX_MAP.get("amine") == "aminium"
 
@@ -123,32 +123,32 @@ class TestAddedCationMapEntries:
 
 class TestClassKeyedCarbenium:
     def test_methane_to_methylium(self):
-        """: 'replacing the ane ending... by the suffix ylium'.
+        """'replacing the ane ending ... by the suffix ylium'.
         CH3+ -> methylium (PIN). "carbenium" is NOT a substitutive PIN."""
         assert apply_ion_suffix_to_name("methane", 1, cation_class="ylium") == "methylium"
 
     def test_ethane_to_ethylium(self):
-        """: ethane -> ethylium (ane->ylium)."""
+        """ethane -> ethylium (ane->ylium)."""
         assert apply_ion_suffix_to_name("ethane", 1, cation_class="ylium") == "ethylium"
 
     def test_propane_to_propylium(self):
-        """: propane -> propylium (the verbatim example, detail)."""
+        """propane -> propylium (the verbatim example, detail)."""
         assert apply_ion_suffix_to_name("propane", 1, cation_class="ylium") == "propylium"
 
     def test_cyclobutane_to_cyclobutylium(self):
-        """: saturated monocyclic hydride cyclobutane -> cyclobutylium
+        """saturated monocyclic hydride cyclobutane -> cyclobutylium
         (the verbatim example)."""
         assert apply_ion_suffix_to_name("cyclobutane", 1, cation_class="ylium") == "cyclobutylium"
 
 
 class TestClassKeyedAcylium:
     def test_butanoic_acid_to_butanoylium(self):
-        """: 'replacing the oic acid... ending by the suffix oylium'.
+        """'replacing the oic acid ... ending by the suffix oylium'.
         Operates on the ACID name (internal notes)."""
         assert apply_ion_suffix_to_name("butanoic acid", 1, cation_class="acylium") == "butanoylium"
 
     def test_cyclohexanecarboxylic_acid_to_cyclohexanecarbonylium(self):
-        """: 'the carboxylic acid ending by carbonylium'.
+        """'the carboxylic acid ending by carbonylium'.
         cyclohexanecarboxylic acid -> cyclohexanecarbonylium (verbatim example)."""
         assert apply_ion_suffix_to_name(
             "cyclohexanecarboxylic acid", 1, cation_class="acylium"
@@ -157,12 +157,12 @@ class TestClassKeyedAcylium:
 
 class TestClassKeyedDiazonium:
     def test_benzene_to_benzenediazonium(self):
-        """: 'using the suffix diazonium' — append to the hydride name
+        """'using the suffix diazonium' — append to the hydride name
         (no elision; consonant-initial). benzene -> benzenediazonium."""
         assert apply_ion_suffix_to_name("benzene", 1, cation_class="diazonium") == "benzenediazonium"
 
     def test_methane_to_methanediazonium(self):
-        """: CH3-N2+ -> methanediazonium (PIN; verbatim example, no
+        """CH3-N2+ -> methanediazonium (PIN; verbatim example, no
         e-elision because 'diazonium' begins with a consonant)."""
         assert apply_ion_suffix_to_name("methane", 1, cation_class="diazonium") == "methanediazonium"
 
@@ -175,7 +175,7 @@ class TestGuard1AllowedSuffixes:
     def test_sulfonate_stem_cannot_mis_fire_to_olate(self):
         """GUARD 1 (the heptanolate-dead proof): a name ending '...sulfonic acid'
         with allowed_suffixes={'ol'} returns '' — it can NEVER produce -olate.
-         (acid anions->-ate) vs (hydroxy anions->-olate):
+        (acid anions->-ate) vs (hydroxy anions->-olate):
         the seam is purely textual, so the per-class subset must gate it."""
         assert apply_ion_suffix_to_name(
             "hexane-1-sulfonic acid", -1, allowed_suffixes=frozenset({"ol"})
@@ -195,11 +195,11 @@ class TestGuard1AllowedSuffixes:
 
 class TestAnionPathUnchanged:
     def test_butanoic_acid_to_butanoate(self):
-        """: oic acid->oate (the canonical carboxylate transform)."""
+        """oic acid->oate (the canonical carboxylate transform)."""
         assert apply_ion_suffix_to_name("butanoic acid", -1) == "butanoate"
 
     def test_ol_to_olate(self):
-        """: -ol->-olate (alkoxide). Unchanged generic-path behavior."""
+        """-ol->-olate (alkoxide). Unchanged generic-path behavior."""
         assert apply_ion_suffix_to_name("butan-1-ol", -1) == "butan-1-olate"
 
     def test_back_compat_wrapper_matches_primitive(self):

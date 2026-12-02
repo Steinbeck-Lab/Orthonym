@@ -66,7 +66,7 @@ def name_acid_halide(
 
     pool = get_current_pool()
     pool.add(halide_name, "acid_halide", features)
-    # composer.py:923 inline: _inject_stereo_if_missing(features, pool.best.name, atom_to_locant=None)
+    # composer.py:923 inline: _inject_stereo_if_missing(features, pool.best().name, atom_to_locant=None)
     final_name = _inject_stereo_if_missing(
         features, pool.best().name, atom_to_locant=None,
         parent_scope=_scope_out.get('parent_scope'),

@@ -1,10 +1,10 @@
-"""Spelling check: a thiol, hydroperoxide, alcohol or ketone cited only as a prefix in a name with no suffix
-(registered with:func:`orthonym.validation.pin_spelling.register`).
+"""Spelling check a thiol, hydroperoxide, alcohol or ketone cited only as a prefix in a name with no suffix
+(registered with :func:`orthonym.validation.pin_spelling.register`).
 
- (the Blue Book-18191): "16 Ketones", "17 Hydroxy compounds and chalcogen analogues", "18 Hydroperoxides
-(peroxols)" are classes expressed as suffixes, and (:18875): "The senior parent structure has the maximum number of
-substituents corresponding to the principal characteristic group (suffix)" -- 'cyclohexanethiol (PIN)' (:2917),
-'ethaneperoxol (PIN)' (:24316), '1,2,3,4-tetrahydronaphthalene-1-peroxol (PIN)' (:27948). So when such a group is the senior
+(the Blue Book): "16 Ketones", "17 Hydroxy compounds and chalcogen analogues", "18 Hydroperoxides
+(peroxols)" are classes expressed as suffixes, and: "The senior parent structure has the maximum number of
+substituents corresponding to the principal characteristic group (suffix)" -- 'cyclohexanethiol (PIN)',
+'ethaneperoxol (PIN)', '1,2,3,4-tetrahydronaphthalene-1-peroxol (PIN)'. So when such a group is the senior
 class, a name that ends in a bare parent hydride and cites the group as 'sulfanyl', 'hydroperoxy', 'hydroxy' or 'oxo'
 ('1-methyl-2-sulfanyl-4,5-dihydro-1H-imidazole', PIN '1-methyl-4,5-dihydro-1H-imidazole-2-thiol') is correct but no PIN.
 
@@ -27,9 +27,9 @@ _TRIGGERS = tuple(Chem.MolFromSmarts(s) for s in (
     '[#6][OX2][OX2H1]',                                     # hydroperoxides
     '[#6;!$([#6]=[O,S,N]);!$([#6]#*)][OX2H1]',             # alcohols and phenols
     '[#6][CX3](=O)[#6]',                                    # ketones
-    '[#6][CX3;!R](=[O,S])[#7;R]',                           # an acyl on a ring N: a pseudoketone,:33125)
+    '[#6][CX3;!R](=[O,S])[#7;R]',                           # an acyl on a ring N: a pseudoketone
     # a ring C=O/C=S on a ring heteroatom (lactam, lactone, cyclic carbonate, heterone) and a thioketone: class 16,
-    # 'piperidin-2-one (PIN)',:28267), 'azepane-2-thione (PIN)',:29551)
+    # 'piperidin-2-one (PIN)', 'azepane-2-thione (PIN)'
     '[#6X3;R](=[O,S,Se,Te])@[!#6;R]', '[#6][CX3](=[S,Se,Te])[#6]',   # (aromatic c(=O|S) too)
 ))
 _SENIOR_OR_OTHER = tuple(Chem.MolFromSmarts(s) for s in (

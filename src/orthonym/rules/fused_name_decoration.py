@@ -2,8 +2,8 @@
 
 Shared by the two-component ortho-fusion producer (``fused_rings._try_algorithmic_fusion_name``) and the
 peri-fusion producer (``peri_fusion``): given the parent name of the mancude ring system and its atom -> locant map
-(and, for a substituted system, its substituents), it adds the indicated or added hydrogen,
-, the lambda tokens and the substituents, through the assembler of the catalogue path.
+(and, for a substituted system, its substituents), it adds the indicated or added hydrogen (
+), the lambda tokens and the substituents, through the assembler of the catalogue path.
 """
 
 
@@ -48,16 +48,16 @@ def decorate_fused_name(mol, ring_atom_set, name, atom_to_locant, substituents, 
                 mol, ring_atom_set, atom_to_locant, has_substituents)
     if skeleton_matched:
         # The descriptor was accepted on the skeleton alone: ship only with the
-        # established indicated hydrogen cited,:14607), never bare.
+        # established indicated hydrogen cited, never bare.
         _ih = _mancude_indicated_h_locants(
             mol, ring_atom_set, atom_to_locant, has_substituents)
         if not _ih or list(indicated_h) != list(_ih):
             return None
 
-    #: lambda (nonstandard bonding number) tokens follow the
+    # lambda (nonstandard bonding number) tokens follow the
     # atom's fused-system locant and are cited at the beginning of the name,
     # after any indicated hydrogen (monocyclic precedent 1H-1lambda4-thiophene,
-    #. Fail-closed: a lambda atom without a determinate NUMERIC
+    #). Fail-closed: a lambda atom without a determinate NUMERIC
     # fused locant (or on skeletal carbon) invalidates the whole name -- the
     # lambda-less name would denote a DIFFERENT molecule.
     name, lam_prefix = fused_lambda_name_and_prefix(name, mol, ring_atom_set, atom_to_locant)
@@ -68,9 +68,9 @@ def decorate_fused_name(mol, ring_atom_set, name, atom_to_locant, substituents, 
         h_parts = render_locants(str(loc) + 'H' for loc in indicated_h)
         name = f"{h_parts}-{lam_prefix}{name}"
         # (the Blue Book): indicated hydrogen tells apart the
-        # isomers of the MANCUDE parent; (:17026): the degree of
+        # isomers of the MANCUDE parent;: the degree of
         # hydrogenation is given by 'hydro' prefixes ('6,7-dihydro-5H-benzo[7]annulene
-        # (PIN)',:17032). More indicated hydrogen than the mancude parent takes
+        # (PIN)'). More indicated hydrogen than the mancude parent takes
         # ('5H,6H,7H,8H,9H-cyclohepta[b]pyridine', '1H,2H,3H-benzo[d]imidazole') is
         # a saturated region spelled as indicated hydrogen: valid, never the PIN.
         if len(indicated_h) > _mancude_indicated_h_count(mol, ring_atom_set):

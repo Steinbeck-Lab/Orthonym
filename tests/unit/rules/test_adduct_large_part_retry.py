@@ -1,7 +1,7 @@
 """A large mixture part that only the top-level producers name is named as a compound of its own, once every other
 part has a name.
 
- "Mixed organic – inorganic adducts" (the Blue Book): "names are formed by citing the names of individual
+"Mixed organic – inorganic adducts" (the Blue Book): "names are formed by citing the names of individual
 compounds". The last mixture producer puts such a part aside and retries it in the fresh frame only when no other
 part is left unnamed (``rules.adducts._component_adduct_words_and_name``), so no large retry is spent on a mixture
 that cannot be named anyway.
@@ -30,7 +30,7 @@ def test_a_large_part_only_the_top_level_names(smiles, name):
 
 
 def test_no_retry_for_the_pieces_of_one_molecule(monkeypatch):
-    """The hydrazone cut names two pieces of one molecule as a mixture in a nested ``name``: no large retry there,
+    """The hydrazone cut names two pieces of one molecule as a mixture in a nested ``name()``: no large retry there,
     so that producer keeps declining and the molecule keeps its name."""
     from orthonym.rules import adducts
     seen = []

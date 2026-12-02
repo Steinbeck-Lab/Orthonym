@@ -1,6 +1,6 @@
 """Unit tests for the chalcogen-chain parent-hydride namer (a phase).
 
-: a homogeneous O/S/Se/Te chain -> ``<multiplier><stem>`` (dioxidane,
+a homogeneous O/S/Se/Te chain -> ``<multiplier><stem>`` (dioxidane,
 trisulfane, …). Carbon substitution admitted only for >=3 chalcogens (sulfides /
 disulfides are a distinct functional class). Fail-closed everywhere else.
 """
@@ -32,13 +32,13 @@ class TestBareChains:
 
 class TestCarbonSubstituted:
     @pytest.mark.parametrize("smiles,expected", [
-        # (BB 2953) licenses the omission; every row of this producer's
+        # (the Blue Book) licenses the omission; every row of this producer's
         # own Blue Book example block is locant-free. Corrected
         # 2026-07-30 (Task 11) -- these two used to assert `1-methyltrisulfane`
-        # and `1,3-dimethyltrisulfane`, both of which BB 39335/39339 contradict
+        # and `1,3-dimethyltrisulfane`, both of which the Blue Book contradict
         # verbatim.
-        ("CSSS", "methyltrisulfane"),            # BB 39335 verbatim (PIN)
-        ("CSSSC", "dimethyltrisulfane"),         # BB 39339 verbatim (PIN)
+        ("CSSS", "methyltrisulfane"),            # the Blue Book verbatim (PIN)
+        ("CSSSC", "dimethyltrisulfane"),         # the Blue Book verbatim (PIN)
     ])
     def test_terminal_organyl_min_three(self, smiles, expected):
         assert _name(smiles) == expected

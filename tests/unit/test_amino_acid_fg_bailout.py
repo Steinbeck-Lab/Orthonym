@@ -1,7 +1,7 @@
 """
-Tests for amino acid FG detection bailout .
+Tests for amino acid FG detection bailout.
 
-When _name_amino_acid_systematic encounters additional functional groups
+When _name_amino_acid_systematic() encounters additional functional groups
 (hydroxy, thiol, halogen, etc.) beyond amino + acid, it should bail out
 (return None) so the general polyfunctional pipeline handles them correctly.
 """
@@ -51,16 +51,16 @@ class TestAminoAcidFGBailout:
         smiles = "NCC(=O)O"
         result = name_compound(smiles)
         assert result is not None, "Should produce a name"
-        # E-AA (2026-10-31): the systematic name,:50943; Table 10.4:54202 'aminoacetic acid'
+        # E-AA (2026-10-31): the systematic name, Table 10.4 'aminoacetic acid'
         assert result == "aminoacetic acid", f"got: {result}"
 
     def test_alanine_trivial_name_preserved(self):
         """Alanine naming, non-stereo input, unaffected by bailout logic.
 
-         a phase (change-asserted-value, was `== "alanine"`): the input
+        a phase (change-asserted-value, was `== "alanine"`): the input
         is stereo-UNDEFINED at the alpha-carbon, so the retained (implicit-L)
         name is no longer emitted -- see `test_amino_acids.py`'s module
-        docstring for the full evidence (BB, InChIKey proof,
+        docstring for the full evidence (BB InChIKey proof,
         an A/B check mutation test). This test's own purpose (bailout logic does
         not swallow alanine) is preserved -- the result is still a name, not None.
         """

@@ -13,7 +13,7 @@ from orthonym.namer import name_compound
 def opsin_parse(name: str) -> str | None:
     """Parse IUPAC name through OPSIN, return SMILES or None.
 
-    a phase cleanup: routed through `_find_opsin_jar` (a phase
+    a phase cleanup: routed through `_find_opsin_jar()` (a phase
     canonical helper). The hardcoded `opsin-cli-2.8.0-...jar` was dead
     since the project upgraded to opsin-cli-2.9.0.
     """
@@ -152,7 +152,7 @@ class TestReplacementPrefixOPSINRoundTrip:
 
 @pytest.mark.integration
 class TestLargeRingChainPrefix:
-    """: Verify get_chain_prefix produces correct names for large rings."""
+    """: Verify get_chain_prefix() produces correct names for large rings."""
 
     def test_cyclononadecane(self):
         """19-membered ring produces correct name."""

@@ -38,7 +38,7 @@ class TestRenderLocants:
         assert render_locants(tokens) == "4a,2H,N1,1',5'"
 
     def test_items_that_are_not_text_are_written_with_str(self):
-        """``",".join(...)`` of the same list raises ``TypeError``; the function writes each item with ``str``."""
+        """``",".join(...)`` of the same list raises ``TypeError``; the function writes each item with ``str()``."""
         items = [1, None, 2.5]
         assert render_locants(items) == ",".join(str(x) for x in items) == "1,None,2.5"
 

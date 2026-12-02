@@ -1,7 +1,7 @@
 """The default tier's names of the fused parents the Blue Book prints with an interior-atom locant.
 
-``data.fused_interior_pins`` holds the printed parents ('1,3a^1,4,9-tetraazaphenalene',,
-the Blue Book,:14491). A molecule whose whole ring system is one of them, with exocyclic
+``data.fused_interior_pins`` holds the printed parents ('1,3a^1,4,9-tetraazaphenalene',
+the Blue Book). A molecule whose whole ring system is one of them, with exocyclic
 substituents only, is named on that parent: the atoms take the numbering of the entry (the parents have
 no symmetry that leaves their heteroatoms in place, so the numbering is fixed by the entry) and the
 substituents are named by the producers of the fused catalogue. Only the default tier reads the table

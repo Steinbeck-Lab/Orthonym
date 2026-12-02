@@ -17,7 +17,7 @@ from orthonym.namer import name_compound
 from orthonym.rules.natural_products import name_natural_product
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
 
@@ -54,8 +54,8 @@ class TestMorphinanE2E:
         assert "17-methyl" in result
         assert "morphin" in result
         # fix a performance pass (wp6-tests), change-asserted-value (was '-7-en-'): the 'e'
-        # of 'ene' is elided only before a vowel, (a) (the Blue Book),
-        # and '-diol' begins with 'd': 'undeca-2,9-diene-4,8-diol (PIN)' (:3403). Full
+        # of 'ene' is elided only before a vowel, (the Blue Book),
+        # and '-diol' begins with 'd': 'undeca-2,9-diene-4,8-diol (PIN)'. Full
         # name '(5R,6S,9S,13S,14S)-4,5-epoxy-17-methylmorphin-7-ene-3,6-diol', OPSIN
         # 2.9.0 full-InChIKey exact (an InChIKey).
         assert "-7-ene-3,6-diol" in result
@@ -153,14 +153,14 @@ class TestAlkaloidCIRegression:
     def test_ci008_epoxycholestane(self):
         """ci-008: the 16,22-epoxy bridge makes the cholestane skeleton furostan.
 
-         fix a performance pass (wp6-tests), change-asserted-value (was '16,22-epoxy' +
+        fix a performance pass (wp6-tests), change-asserted-value (was '16,22-epoxy' +
         'cholestane' in the name): the ring-E ether is the Table 10.1 stereoparent
         'furostan', (the Blue Book "Semisystematic names of
-        recommended parent structures are listed in Table 10.1"; furostan at:51409),
+        recommended parent structures are listed in Table 10.1"; furostan at),
         kept at the PIN tier by the controller ruling on stereoparents
         (TRIAGE.md 'Controller rulings'); OPSIN 2.9.0 full-InChIKey exact
         (an InChIKey). Open (recorded in internal notes
-        wp6): the input leaves C-5 undefined, and (:51047) says "with a
+        wp6): the input leaves C-5 undefined, and says "with a
         steroid the stereochemistry at 'C-5', when relevant, is indicated by α, β or
         ξ", i.e. '5ξ-furostan'; OPSIN 2.9.0 reads the bare name with C-5 undefined, so
         the round trip cannot tell the two apart."""
@@ -178,10 +178,10 @@ class TestAlkaloidCIRegression:
         NP name '(3R,...,20R)-3,7,15-trihydroxycholan-24-one', which dropped the
         ester's O-methyl (OPSIN: C24H40O4; the input is C25H42O5).
         (the Blue Book): every substituent is cited. The NP producer now
-        declines, and no NP-parent name is a PIN,:50943), so the PIN tier
+        declines, and no NP-parent name is a PIN, so the PIN tier
         fails closed (it already did in production). The tier contract holds
         with the gate ON, and the test's intent is checked on the best-effort
-        name, which cites the ester as 'methyl...pentanoate', never 'methoxy'.
+        name, which cites the ester as 'methyl ...pentanoate', never 'methoxy'.
         """
         from tests.support.rt_assert import assert_tier_contract
         # m16_HA30: cholane with methyl ester at C-24

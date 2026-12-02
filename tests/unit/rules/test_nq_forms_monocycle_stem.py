@@ -1,6 +1,6 @@
 """Lane L2 proper fix: the monocycle form builds its parent from the structure and its own
-numbering; it does not read the shared namer's output, the Blue Book;
-,:8470)."""
+numbering; it does not read the shared namer's output (the Blue Book;
+)."""
 import pytest
 from rdkit import Chem
 

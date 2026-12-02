@@ -1,16 +1,16 @@
 """Lane DT5: the ring-system ladder of the PIN path (fusion -> bridged fusion -> von Baeyer).
 
-Blue Book (VERIFIED, ``the Blue Book Blue Book``):
+Blue Book (VERIFIED, the Blue Book):
 
-* ``### **** Five-membered ring requirement`` (:23706): "Fusion nomenclature gives preferred IUPAC
-  names only to compounds having at least two rings of at least five or more members.... When fusion names
-  are not allowed, unsaturated von Baeyer ring system names are preferred IUPAC names (see."
+* ``### Five-membered ring requirement``: "Fusion nomenclature gives preferred IUPAC
+  names only to compounds having at least two rings of at least five or more members. ... When fusion names
+  are not allowed, unsaturated von Baeyer ring system names are preferred IUPAC names."
   ('bicyclo[4.2.0]octa-1,3,5,7-tetraene (PIN)', 'bicyclo[4.1.0]hepta-1,3,5-triene (PIN)'.)
-* ``### **** Fusion names composed of first- and higher-order attached components`` (:12718): the
+* ``### Fusion names composed of first- and higher-order attached components``: the
   locants of second-order attached components are primed. A three- or four-membered ring is an attached
-  component like any other (``cyclopropa[de]anthracene (PIN)``:12525, ``cyclobuta[1,7]indeno[5,6-b]
-  naphthalene (PIN)``:14513); only asks for two rings of five or more members in the system.
-* ``## **** Preferred IUPAC names in phane nomenclature`` (:23824, example:23883): "the bridged fused
+  component like any other (``cyclopropa[de]anthracene (PIN)``, ``cyclobuta[1,7]indeno[5,6-b]
+  naphthalene (PIN)``); only asks for two rings of five or more members in the system.
+* ``## Preferred IUPAC names in phane nomenclature`` (example): "the bridged fused
   ring name is preferred to the von Baeyer name".
 
 Each expected name is read back by OPSIN to the full InChIKey of its molecule (``name_is_rt_exact``, an
@@ -54,7 +54,7 @@ def test_a_three_membered_ring_is_a_second_order_component(smiles, name):
 
 
 # A bridged fused system whose fused parent has a three-membered second-order component: the PIN is the bridged fused
-# name, the Blue Book: "No mancude ring, so a phane name is not allowed; the bridged fused ring
+# name (the Blue Book: "No mancude ring, so a phane name is not allowed; the bridged fused ring
 # name is preferred to the von Baeyer name"), no longer the von Baeyer name the row was declined with.
 BRIDGED_WITH_SMALL_RING = [
     ('CC1(C)C(O)C(O)CC2(C)C1CCC13CC(CCC21)C1(C)OC31',
@@ -93,7 +93,7 @@ def test_the_von_baeyer_rung_names_a_system_fusion_nomenclature_may_not_name(smi
 
 
 def test_fusion_name_not_allowed_is_the_five_membered_ring_requirement():
-    """: fewer than two rings of five or more members. Three- and four-membered rings fused to one
+    """fewer than two rings of five or more members. Three- and four-membered rings fused to one
     ring of five or more are the class; two rings of six are not."""
     def not_allowed(smiles):
         return ring_ladder.fusion_name_not_allowed(Chem.MolFromSmiles(smiles))

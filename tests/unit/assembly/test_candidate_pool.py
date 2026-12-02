@@ -35,7 +35,7 @@ from orthonym.namer import MolecularFeatures
 # ---------------------------------------------------------------------------
 
 def _make_features(smiles, functional_groups=None, principal_group=None, **extra):
-    """Create a minimal MolecularFeatures for testing pool.add.
+    """Create a minimal MolecularFeatures for testing pool.add().
 
     ``extra`` sets further attributes by name, as
     tests/unit/rules/test_coverage_gating_expansion.py does.
@@ -137,7 +137,7 @@ class TestHandlerPolicy:
         assert HANDLER_POLICIES[handler_id].priority == HANDLER_PRIORITY[handler_id]
 
     def test_handler_policies_excludes_ion_classes(self):
-        """Test 19: salt/ion/radical/simple_molecule excluded per RESEARCH §9.2 + ISS-001."""
+        """Test 19: salt/ion/radical/simple_molecule excluded per RESEARCH +."""
         for excluded in ('salt', 'ion', 'radical', 'simple_molecule'):
             assert excluded not in HANDLER_POLICIES, \
                 f"{excluded!r} should NOT be in HANDLER_POLICIES (different naming semantics)"
@@ -161,9 +161,9 @@ class TestCandidatePoolInit:
 
 class TestCandidatePoolSelection:
     def test_pool_first_applicable_returns_first_added(self):
-        """Test 9: best returns the first-added candidate regardless of confidence."""
+        """Test 9: best() returns the first-added candidate regardless of confidence."""
         pool = CandidatePool()
-        # Add three candidates manually (bypassing add to control confidence)
+        # Add three candidates manually (bypassing add() to control confidence)
         c1 = CandidateName(name="ethanol", handler='chain', confidence=0.4)
         c2 = CandidateName(name="ethyl alcohol", handler='chain', confidence=0.9)
         c3 = CandidateName(name="hydroxyethane", handler='chain', confidence=0.7)
@@ -172,7 +172,7 @@ class TestCandidatePoolSelection:
         assert best is c1, "best() returns the first-added candidate (not the highest confidence)"
 
     def test_pool_best_empty_returns_none(self):
-        """pool.best with no candidates returns None."""
+        """pool.best() with no candidates returns None."""
         pool = CandidatePool()
         assert pool.best() is None
 
@@ -185,14 +185,14 @@ class TestCandidatePoolSelection:
         assert pool.best() is c1
 
     def test_best_returns_direct_return_winner_else_first(self):
-        """best returns the candidate of the first direct_return handler when
+        """best() returns the candidate of the first direct_return handler when
         one was added, otherwise the first candidate added.
 
-        Built through add on the real molecules, so the ratio floor does not
+        Built through add() on the real molecules, so the ratio floor does not
         void the names. Hexahelicene is named twice: by complex_ring
         (direct_return False) and then by polycyclic (direct_return True); the
-        pool holds both and best is the polycyclic candidate. Ethanol is named
-        by chain and then by complex_ring (neither direct_return): best is the
+        pool holds both and best() is the polycyclic candidate. Ethanol is named
+        by chain and then by complex_ring (neither direct_return): best() is the
         first.
         """
         assert HANDLER_POLICIES['complex_ring'].direct_return is False
@@ -218,12 +218,12 @@ class TestCandidatePoolSelection:
 
 
 # ---------------------------------------------------------------------------
-# CandidatePool.add — gate behavior + post-hoc parent_atom_indices
+# CandidatePool.add() — gate behavior + post-hoc parent_atom_indices
 # ---------------------------------------------------------------------------
 
 class TestCandidatePoolAdd:
     def test_pool_add_returns_candidate_for_non_gated_handler(self):
-        """pool.add with non-Tier-B handler stores and returns candidate."""
+        """pool.add() with non-Tier-B handler stores and returns candidate."""
         features = _make_features("CCO")
         pool = CandidatePool()
         cand = pool.add("ethanol", "chain", features)
@@ -251,7 +251,7 @@ class TestCandidatePoolAdd:
         assert len(pool.all_candidates()) == 1
 
     def test_ratio_floor_and_tier_b_gate_void_a_candidate(self):
-        """add returns None, and stores nothing, when the ratio floor or the
+        """add() returns None, and stores nothing, when the ratio floor or the
         confidence gate of a ring_b handler rejects the candidate.
 
         A 30-carbon chain with a principal alcohol group and a very short name:
@@ -297,7 +297,7 @@ class TestCandidatePoolAdd:
 
 class TestPoolLifecycle:
     def test_clear_pool_resets(self):
-        """Test 14: clear_pool resets thread-local state."""
+        """Test 14: clear_pool() resets thread-local state."""
         features = _make_features("CCO")
         clear_pool()
         pool = get_current_pool()
@@ -308,7 +308,7 @@ class TestPoolLifecycle:
         assert len(new_pool.all_candidates()) == 0
 
     def test_get_current_pool_lazy_init(self):
-        """get_current_pool creates pool on first access in a fresh thread."""
+        """get_current_pool() creates pool on first access in a fresh thread."""
         # Reset by deleting the attribute (simulates fresh thread)
         if hasattr(_pool_store, 'pool'):
             delattr(_pool_store, 'pool')
@@ -346,7 +346,7 @@ class TestPoolLifecycle:
 
 class TestModuleLevelImportBinding:
     def test_module_level_parent_correctness_binding_exists(self):
-        """Test 21 (ISS-005 REGRESSION): ParentCorrectnessScorer is bound at
+        """Test 21 (REGRESSION): ParentCorrectnessScorer is bound at
         MODULE LEVEL via try/except ImportError. Either the class or None
         — both indicate the binding lives at module scope (not per-call)."""
         assert hasattr(cp_module, 'ParentCorrectnessScorer'), \

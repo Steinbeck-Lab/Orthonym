@@ -22,7 +22,7 @@ engine lever (28 rows). All 7 witnesses below are drawn from that measured set,
 not invented.
 
 ⚠ Every test below is marked ``opsin_gate``. ``tests/conftest.py`` disables the
-OPSIN self-consistency/validity gate  suite-wide by DEFAULT so most
+OPSIN self-consistency/validity gate suite-wide by DEFAULT so most
 tests can assert raw generator output cheaply -- but that makes "PIN default
 still abstains" and "best-effort now names it" claims meaningless without the
 gate, because gate-OFF ships whatever a recovery-lane candidate happens to
@@ -88,7 +88,7 @@ DEFAULT_STILL_ABSTAINS = [
 # Breadth job 1: row 126 left DEFAULT_STILL_ABSTAINS. The PIN tier's re-run with
 # the promoted ring-substituent producers (rules.pin_vocabulary.promote_at_pin_tier)
 # now names it; the name ships only after its own round trip and carries no non-PIN
-# token. /: {N,N,N'} is the lower urea locant set.
+# token. / {N,N,N'} is the lower urea locant set.
 DEFAULT_NOW_NAMED = [
     ("COc1ccc(C2Oc3cccc(OC(F)F)c3-c3ccc(NC(=O)N(C)C)cc32)cc1OC",            # row 126
      "N'-[1-(difluoromethoxy)-6-(3,4-dimethoxyphenyl)-6H-dibenzo[b,d]pyran-8-yl]"
@@ -164,7 +164,7 @@ def test_default_tier_now_names_through_the_pin_rerun(pin_eng, smi, expected):
     from orthonym.validation.opsin_roundtrip import opsin_roundtrip_check
     row = _dt_obj_row(pin_eng, smi)
     assert row["name"] == expected, row
-    # PB lane R (T3): the fused core is named by the fusion form, the Blue Book) through
+    # PB lane R (T3): the fused core is named by the fusion form (the Blue Book) through
     # ``assembly.strict_ring_prefix``, so no breadth piece is kept and the name keeps its certification
     assert row["tier"] == "pin_verified" and row["is_pin"], row
     assert opsin_roundtrip_check(smi, row["name"])["passed"], row
@@ -244,7 +244,7 @@ def test_m4_fold_besteffort_roundtrips(eng, tag, smi):
 # only ONE ring system can be the parent, so the OTHER MUST be named as a
 # substituent -- and is therefore the smallest construction that isolates
 # the mechanism. Verified via `scripts/an A/B check
-# src/orthonym/assembly/substituent_enumerator.py --...`: HEAD (A)
+# src/orthonym/assembly/substituent_enumerator.py -- ...`: HEAD (A)
 # abstains (`unknown organic compound`) on both; the working tree (B) names
 # both and both round-trip (OPSIN InChI match True).
 TASK2_ROUTED_WITNESSES = [
@@ -315,7 +315,7 @@ def test_task2_route_declines_on_ring_cutting_extraction():
 
 def test_task2_route_declines_on_noncarbon_attach():
     """Fail-closed guard: OH-capping a non-carbon attach atom would change
-    the fragment's chemistry (N-OH is a hydroxylamine, O-OH a peroxide,...),
+    the fragment's chemistry (N-OH is a hydroxylamine, O-OH a peroxide, ...),
     so the route must decline rather than risk naming a different molecule.
     Reproduces pubchem10k row 8's NITROGEN-attach candidate (attach atom 14,
     a clean single-external-bond, non-ring-cutting extraction -- otherwise a

@@ -1,6 +1,6 @@
 """Wave2 — SKELETAL_SUFFIX_PGS extension + constitution-conservation guard.
 
-Three coupled root-cause fixes / /:
+Three coupled root-cause fixes (/ /):
 
 1. SKELETAL parent selection: -ol/-thiol/-selenol/-tellurol/-amine/-imine
    decorate a skeletal atom — no exocyclic-carbon suffix form exists (unlike
@@ -25,9 +25,9 @@ Three coupled root-cause fixes / /:
 3. Locant hygiene: a mononuclear (1-atom) chain parent takes no substituent
    locants (phenylmethanol, NOT 1-phenylmethanol; Rule 1 through
    format_substituent_prefix) -- unless the principal group still holds a
-   substitutable hydrogen, the Blue Book, "Locants are required
+   substitutable hydrogen (the Blue Book, "Locants are required
    for related compounds where additional substitutable positions are available";
-   '1-hydrazinylmethanamine (PIN)',:38535), so the amine and the imine cite '1-'
+   '1-hydrazinylmethanamine (PIN)'), so the amine and the imine cite '1-'
    ('1-phenylmethanamine'; PIN class program Task 11); a SUBSTITUTED 2-carbon parent CITES the suffix
    locant on the generic path ('1-cyclohexylethan-1-imine',
    '2-chloroethane-1-selenol' — parallel to the dedicated -ol handler's
@@ -73,10 +73,10 @@ class TestRingParentGuards:
         ("OC(=O)C1CCCCC1", "cyclohexanecarboxylic acid"),
         ("O=CC1CCCCC1", "cyclohexanecarbaldehyde"),
         # Phase C tranche A: these three are MONOsubstituted homogeneous
-        # monocycles, so (c) (``the Blue Book``, "The locant '1' is
-        # omitted:... (c) in monosubstituted homogeneous monocyclic rings") licenses
-        # the omission -- ``:2917`` prints ``cyclohexanethiol`` as the rule's own
-        # example and ``:26854``/``:14916`` print ``cyclopentanol``/``cyclohexanone``.
+        # monocycles, so (the Blue Book, "The locant '1' is
+        # omitted: ... (c) in monosubstituted homogeneous monocyclic rings") licenses
+        # the omission -- prints ``cyclohexanethiol`` as the rule's own
+        # example and print ``cyclopentanol``/``cyclohexanone``.
         # The rows BELOW keep their locants because a ring bearing a suffix AND a
         # substituent is not monosubstituted in that sense. Updated from
         # ``cyclohexan-1-ol``/``-1-amine``, which the licence makes non-PINs.
@@ -94,8 +94,8 @@ class TestRingParentGuards:
         ("CC1CCC(N)CC1", "4-methylcyclohexan-1-amine"),
         ("SC1CCCC1C", "2-methylcyclopentane-1-thiol"),
         # N-substituents hang off the nitrogen, so the ring is monosubstituted
-        # and the locant '1' is omitted (c) the Blue Book;
-        # '*N*-butylcyclopropanamine (PIN)':26292,.
+        # and the locant '1' is omitted (the Blue Book;
+        # '*N*-butylcyclopropanamine (PIN)').
         ("CNC1CCCCC1", "N-methylcyclohexanamine"),
     ])
     def test_ring_parent_holds(self, smiles, expected):
@@ -122,7 +122,7 @@ class TestRingParentGuards:
 
 @pytest.mark.unit
 class TestSuffixLocantOnSubstitutedParent:
-    """: substituents force the suffix locant back on the generic
+    """substituents force the suffix locant back on the generic
     path; bare symmetric parents still elide."""
 
     @pytest.mark.parametrize("smiles,expected", [
@@ -150,7 +150,7 @@ class TestSuffixLocantOnSubstitutedParent:
 
 @pytest.mark.unit
 class TestMononuclearParentLocants:
-    """ Rule 1: a 1-atom parent takes no substituent locants."""
+    """Rule 1: a 1-atom parent takes no substituent locants."""
 
     def test_tetrabromomethane_control(self):
         assert name_compound("BrC(Br)(Br)Br") == "tetrabromomethane"

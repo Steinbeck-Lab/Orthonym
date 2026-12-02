@@ -1,27 +1,27 @@
 """The book's names for a single ring of ten or fewer members, with their numbering.
 
-The best-effort writers (``terminal_ring``, ``terminal_fragment``, the floor in
+The best-effort writers (``terminal_ring````terminal_fragment``, the floor in
 ``assembly/universal_substituent``) used to spell every ring of ten or fewer members by
 skeletal replacement ('1-azacyclobutan-1-yl', '1,3-diazacyclopenta-2,4-dien-1-yl') and a
 benzene ring as 'cyclohexa-1,3,5-trien-1-yl'. Neither is a book spelling:
 
-* (the Blue Book): "Benzene is the retained name for C6H6";
-  (:16290): 'phenyl' is a preferred prefix, fully substitutable.
-* (:8482): heteromonocycles with up to and including ten ring members are named
-  by the extended Hantzsch-Widman system; (:23682) makes those names (and the
-  retained names of Tables 2.2 and 2.3) the PINs. 'azetidine (PIN)' (:8402).
-* (1) (:15813) and (c) (:2913): 'cyclopropyl', never 'cyclopropan-1-yl'.
+* (the Blue Book): "Benzene is the retained name for C6H6"
+  : 'phenyl' is a preferred prefix, fully substitutable.
+* heteromonocycles with up to and including ten ring members are named
+  by the extended Hantzsch-Widman system; makes those names (and the
+  retained names of Tables 2.2 and 2.3) the PINs. 'azetidine (PIN)'.
+* and: 'cyclopropyl', never 'cyclopropan-1-yl'.
 
 ``monocycle_form`` returns the book's parent name of one ring and the numbering it is
 spelled in, so a writer can place its substituent locants on it. The numbering follows
- (:3219) and (:8284): the most senior heteroatom (O > S > Se > Te > N >
+and: the most senior heteroatom (O > S > Se > Te > N >
 P > As > Sb > Bi > Si > Ge > Sn > Pb > B) gets locant 1, then lowest locants to the
-heteroatoms as a set and in seniority order, then to indicated hydrogen (b),
- :8318), then to the free valence (c)), then to the prefixes
+heteroatoms as a set and in seniority order, then to indicated hydrogen (
+), then to the free valence, then to the prefixes (
 (f)); a canonical-rank tie-break makes the result independent of input atom order.
 
 The parent name of a heteromonocycle is built from the ring skeleton and this form's own
-numbering: the retained name Tables 2.2, 2.3), when one applies and its fixed
+numbering: the retained name (Tables 2.2, 2.3), when one applies and its fixed
 numbering matches this ring's, else the Hantzsch-Widman name (``heterocycles.build_hw_name``)
 on this form's own heteroatom locants. No namer's output is parsed. Out of scope (``None``): charged
 (an 'ium' nitrogen only for a caller that passes ``allow_cation`` and expresses the charge)
@@ -40,7 +40,7 @@ from rdkit import Chem
 
 __all__ = ["MonocycleForm", "aromatic_view", "branch_carriers", "monocycle_form"]
 
-#: (:8284) seniority, Hantzsch-Widman elements of Table 2.4 that this module
+#: seniority, Hantzsch-Widman elements of Table 2.4 that this module
 #: names (Al, Ga, In, Tl are left to the caller).
 _SENIORITY = ("O", "S", "Se", "Te", "N", "P", "As", "Sb", "Bi", "Si", "Ge", "Sn", "Pb", "B")
 _RANK = {el: i for i, el in enumerate(_SENIORITY)}
@@ -49,10 +49,10 @@ _RANK = {el: i for i, el in enumerate(_SENIORITY)}
 _BONDING = {"O": 2, "S": 2, "Se": 2, "Te": 2, "N": 3, "P": 3, "As": 3, "Sb": 3, "Bi": 3,
             "Si": 4, "Ge": 4, "Sn": 4, "Pb": 4, "B": 3}
 
-#: retained names Tables 2.2, 2.3), and the Hantzsch-Widman names whose locants
+#: retained names (Tables 2.2, 2.3), and the Hantzsch-Widman names whose locants
 #: omits, that cite no heteroatom locant: locant -> element of their fixed
 #: numbering. A name outside this table and without a
-#: locant list must hold exactly one heteroatom:8468, locant '1').
+#: locant list must hold exactly one heteroatom (locant '1').
 _RETAINED_HETERO_LOCANTS = {
     "pyridine": {1: "N"}, "pyrimidine": {1: "N", 3: "N"}, "pyrazine": {1: "N", 4: "N"},
     "pyridazine": {1: "N", 2: "N"}, "pyrrole": {1: "N"}, "imidazole": {1: "N", 3: "N"},
@@ -66,7 +66,7 @@ _RETAINED_HETERO_LOCANTS = {
     "telluropyran": {1: "Te"},
     # Hantzsch-Widman names whose heteroatom locants (the Blue Book)
     # omits, no isomer being possible: '1H-tetrazole (PIN) (not 1H-1,2,3,4-tetrazole)'
-    # (:2989)
+    #
     "tetrazole": {1: "N", 2: "N", 3: "N", 4: "N"},
     "pentazole": {1: "N", 2: "N", 3: "N", 4: "N", 5: "N"},
 }
@@ -74,9 +74,9 @@ _RETAINED_HETERO_LOCANTS = {
 class MonocycleForm:
     """One ring spelled by its book name.
 
-    ``parent`` the parent hydride name ('benzene', '1H-imidazole', 'piperidine').
-    ``numbering`` ring atom index -> locant, the numbering ``parent`` is spelled in.
-    ``kind`` 'benzene', 'cycloalkane' or 'heteromonocycle'.
+    ``parent``     the parent hydride name ('benzene', '1H-imidazole', 'piperidine').
+    ``numbering``  ring atom index -> locant, the numbering ``parent`` is spelled in.
+    ``kind``       'benzene', 'cycloalkane' or 'heteromonocycle'.
     """
 
     parent: str
@@ -90,9 +90,9 @@ class MonocycleForm:
     fv_has_hydrogen: bool = True
 
     def cites_locant(self, free_valence_locant: Optional[int] = None) -> bool:
-        """The parent or its prefix at ``free_valence_locant`` cites a locant,
+        """The parent or its prefix at ``free_valence_locant`` cites a locant (
         the Blue Book): a heteromonocycle whose parent cites one (indicated hydrogen,
-        a hydro prefix, or heteroatom locants that are not omitted,, or any
+        a hydro prefix, or heteroatom locants that are not omitted), or any
         prefix with a free valence off locant 1."""
         if self.kind != "heteromonocycle":
             return False
@@ -101,9 +101,9 @@ class MonocycleForm:
     def prefix(self, free_valence_atom: int, bond_order: int = 1) -> Optional[str]:
         """The substituent prefix with the free valence at ``free_valence_atom``.
 
-        'phenyl':16290), 'cyclopropyl' / 'cyclohexylidene' (1)
-        :15813), 'pyridin-2-yl' / 'piperidin-4-ylidene' / '1H-imidazol-1-yl' (2)
-        :15814: the final 'e' of the parent is elided before 'y', the locant is cited)."""
+        'phenyl', 'cyclopropyl' / 'cyclohexylidene' (
+        ), 'pyridin-2-yl' / 'piperidin-4-ylidene' / '1H-imidazol-1-yl' (
+        : the final 'e' of the parent is elided before 'y', the locant is cited)."""
         return self.prefix_at_locant(self.numbering.get(free_valence_atom), bond_order)
 
     def prefix_at_locant(self, loc: Optional[int], bond_order: int = 1) -> Optional[str]:
@@ -121,8 +121,8 @@ class MonocycleForm:
         if loc == self.fv_hydro_locant and (bond_order == 2 or not self.fv_has_hydrogen):
             # (the Blue Book): "When no hydrogen atoms are present or when
             # an 'ylidene' type substituent group is needed, it is necessary to use 'added
-            # [indicated] hydrogen'"; 'pyridin-1(4H)-yl (preferred prefix)' (:16079),
-            # (:24703). This spelling uses hydro prefixes instead: valid, not the PIN.
+            # [indicated] hydrogen'"; 'pyridin-1(4H)-yl (preferred prefix)'
+            #. This spelling uses hydro prefixes instead: valid, not the PIN.
             from ..metrics.provenance import record_non_pin_fragment, record_non_pin_label
             record_non_pin_label(out, rule="P-58.2.2.2",
                                  detail="hydro prefixes where added hydrogen is required")
@@ -186,9 +186,9 @@ def _canonical_ranks(mol):
 def _split_hydro(locants, ih_locant=None):
     """Indicated hydrogen and hydro prefixes for the sp3 positions ``locants`` of a ring
     whose mancude parent the name cites: an odd count leaves one indicated hydrogen, at
-    the lowest locant (b), the Blue Book), or at ``ih_locant``, the atom of
+    the lowest locant (the Blue Book), or at ``ih_locant``, the atom of
     a free valence that takes it (``free_valence_carries_indicated_hydrogen``); the rest
-    pair up as hydro prefixes / (e))."""
+    pair up as hydro prefixes (/)."""
     s = sorted(locants)
     if len(s) % 2:
         if ih_locant is not None and ih_locant in s:
@@ -198,19 +198,19 @@ def _split_hydro(locants, ih_locant=None):
 
 
 def free_valence_carries_indicated_hydrogen(state, free_valence_atom) -> bool:
-    """ (the Blue Book): "When there are an equal number of indicated
+    """(the Blue Book): "When there are an equal number of indicated
     hydrogen atoms and principal characteristic groups or free valences to be
     accommodated, the indicated hydrogen atoms are placed at peripheral atoms that will
     accommodate these principal characteristic groups or free valences" -- the free
-    valence is put on the mancude parent before the hydro prefixes Example 5,
-    :25462-:25477, 'Parent hydride with free valence 2H-isoindol-2-yl' ->
+    valence is put on the mancude parent before the hydro prefixes (Example 5,
+    , 'Parent hydride with free valence 2H-isoindol-2-yl' ->
     '1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl (preferred prefix)'; '2-(1,3,4,5-tetrahydro-
-    2H-2-benzazepin-2-yl)ethan-1-ol (PIN)',:24774). True when the atom of the free valence
+    2H-2-benzazepin-2-yl)ethan-1-ol (PIN)'). True when the atom of the free valence
     has no hydrogen in the mancude parent (a ring nitrogen with two ring bonds,
     ``bridged_fused_pin.hydro.lacks_hydrogen``) and the parent allows indicated hydrogen
     there (``state`` is a ``ring_hydrogen`` state). A ring carbon keeps a hydrogen in the
     mancude parent and needs none: '2,3-dihydro-1H-inden-2-yl (preferred prefix)'
-    (:17374), '3,4-dihydro-1H-2-benzopyran-3-yl' (:17412)."""
+    , '3,4-dihydro-1H-2-benzopyran-3-yl'."""
     from .bridged_fused_pin import hydro
     return (state is not None and free_valence_atom is not None
             and hydro.lacks_hydrogen(state, free_valence_atom, 1)
@@ -237,7 +237,7 @@ def _numbering(mol, order, hetero, sp3_atoms, free_valence_atom, branch_atoms,
         for direction in (1, -1):
             a2p = {order[(start + direction * p) % n]: p + 1 for p in range(n)}
             first = order[start]
-            #: locant 1 goes to a heteroatom of the most senior element
+            # locant 1 goes to a heteroatom of the most senior element
             first_ok = 0 if senior is None or (
                 first in hetero and _RANK[mol.GetAtomWithIdx(first).GetSymbol()] == senior) else 1
             het_set = tuple(sorted(a2p[a] for a in hetero))
@@ -247,19 +247,19 @@ def _numbering(mol, order, hetero, sp3_atoms, free_valence_atom, branch_atoms,
                                      a2p.get(ih_atom) if ih_atom is not None else None)
             # "CATIONIC PREFIX NAMES" (1) (the Blue Book, method (1) leads to
             # preferred names): "Where there is a choice for numbering, free valences receive
-            # lowest possible locants"; '4,4-dimethylpiperazin-4-ium-1-ylium (PIN)' (:42205).
-            # Then (:42219): low locants for the skeletal cationic centres.
+            # lowest possible locants"; '4,4-dimethylpiperazin-4-ium-1-ylium (PIN)'.
+            # Then: low locants for the skeletal cationic centres.
             chg = tuple(sorted(a2p[a] for a in cationic))
             fv = a2p[free_valence_atom] if free_valence_atom in a2p else 0
-            # (c): the free valences of a polyvalent group as a SET get the lowest locants
+            # the free valences of a polyvalent group as a SET get the lowest locants
             fvs = tuple(sorted(a2p[a] for a in free_valences if a in a2p))
             br = tuple(sorted(a2p[a] for a in branch_atoms if a in a2p))
             tie = tuple(ranks[order[(start + direction * p) % n]] for p in range(n))
-            # (g) (the Blue Book, section:3219 " NUMBERING"): "lowest locants for
+            # (the Blue Book, section "NUMBERING"): "lowest locants for
             # the substituent cited first as a prefix in the name", the prefixes in alphanumerical
             # order. ``branch_names`` is parallel to ``branch_atoms``.
             g = tuple(tuple(sorted(a2p[a] for a in atoms)) for atoms in by_name.values())
-            # (a) heteroatoms, (b) indicated hydrogen, (c) free valence,
+            # heteroatoms, (b) indicated hydrogen, (c) free valence,
             # (e) hydro prefixes, (f) detachable prefixes, (g) the prefix cited first
             key = (first_ok, het_set, sen, ih, fv, fvs, chg, hydro, br, g, tie)
             if best_key is None or key < best_key:
@@ -295,15 +295,15 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
     """The book's name and numbering of the single ring ``ring_atoms``, or ``None``.
 
     ``branch_atoms`` lists the ring atoms that carry a substituent prefix, once per prefix
-     (f) lowest locants). ``free_valence_atom`` is the ring atom of the free valence
+    (lowest locants). ``free_valence_atom`` is the ring atom of the free valence
     of a substituent prefix, ``None`` for a parent. ``free_valences`` are the ring atoms that
-    hold a free valence of a polyvalent group ('benzene-1,4-diyl',: each carries one
-    radical electron in ``mol`` and the locants of the set are the lowest (c)).
+    hold a free valence of a polyvalent group ('benzene-1,4-diyl'): each carries one
+    radical electron in ``mol`` and the locants of the set are the lowest.
 
     ``allow_lambda`` spells a saturated ring whose heteroatoms of other bonding numbers are chalcogens that no other
-    heteroatom of the ring repeats, by the lambda convention in the Hantzsch-Widman name,
+    heteroatom of the ring repeats, by the lambda convention in the Hantzsch-Widman name (
     "a lambda-bearing ring cites its locants"): '1,2λ6-oxathiolan-3-yl' for the sultone ring, its oxo groups cited by the
-    caller "Preferred IUPAC names for heteromonocyclic rings with no more than ten ring members are
+    caller ("Preferred IUPAC names for heteromonocyclic rings with no more than ten ring members are
     Hantzsch-Widman names"). The heteroatom locants are then fixed by the seniority of the elements, whichever atom
     carries the lambda (an element the ring has once)."""
     ring = list(ring_atoms)
@@ -352,7 +352,7 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
     # a ring C=O (or C=S, C=N) of a mancude ring leaves that atom without a ring double bond:
     # it takes indicated hydrogen or a hydro prefix and the caller cites the 'oxo' prefix
     # ('2-oxo-2H-pyran-5-yl', '6-oxo-1,6-dihydropyridin-3-yl'; the Blue Book,
-    #:43483)
+    #)
     exo_multiple = aromatic and any(_exocyclic_multiple(mol, a, ring_set) for a in ring)
     ring_bonds = [mol.GetBondBetweenAtoms(order[i], order[(i + 1) % len(order)])
                   for i in range(len(order))]
@@ -380,11 +380,11 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
     dbl = _ring_double_bond_atoms(mol, ring_set)
     if dbl is None:
         return None
-    # (:8318): after the mancude double bonds are placed, a ring atom of
+    #: after the mancude double bonds are placed, a ring atom of
     # bonding number three or more joined to its ring neighbours by single bonds only is
     # an indicated-hydrogen position; in a partly hydrogenated ring the further such atoms
     # take hydro prefixes. A saturated ring has its own Hantzsch-Widman
-    # name ('oxolane', and none of these.
+    # name ('oxolane') and none of these.
     sp3 = [] if saturated else [
         a for a in ring if a not in dbl
         and _BONDING.get(mol.GetAtomWithIdx(a).GetSymbol(), 4) >= 3]
@@ -405,7 +405,7 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
         if retained in _RETAINED_HETERO_LOCANTS:
             stem = retained
         else:
-            # (with:8470) on this form's own locants
+            # (with) on this form's own locants
             stem = build_hw_name(sorted(het.items()), len(ring), saturated, not saturated,
                                  lambda_by_locant={numbering[a]: n for a, n in lam.items()} or None)
             if stem and not saturated:
@@ -425,7 +425,7 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
     if ih:
         parent = f"{ih[0]}H-{parent}"
     if hydro:
-        #: a hyphen before a locant, none before a letter
+        # a hyphen before a locant, none before a letter
         glue = "-" if parent[:1].isdigit() else ""
         parent = (f"{','.join(str(x) for x in hydro)}-{_HYDRO_MULT[len(hydro)]}hydro"
                   f"{glue}{parent}")
@@ -472,7 +472,7 @@ def aromatic_view(mol):
 
 
 def branch_carriers(mol, ring_atoms, free_valence_atom=None, within=None):
-    """One entry per substituent prefix on each ring atom (f)): every heavy
+    """One entry per substituent prefix on each ring atom: every heavy
     neighbour outside the ring (inside ``within`` when given), less the parent bond of
     the free-valence atom when ``within`` is not given."""
     ring = set(ring_atoms)

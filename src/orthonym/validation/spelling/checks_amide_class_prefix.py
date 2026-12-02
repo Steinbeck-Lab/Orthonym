@@ -1,12 +1,12 @@
-"""Spelling check /: an amide-class group (amide, thioamide, amidine, sulfonamide) cited only as a
-prefix in a name with no suffix (registered with:func:`orthonym.validation.pin_spelling.register`).
+"""Spelling check / an amide-class group (amide, thioamide, amidine, sulfonamide) cited only as a
+prefix in a name with no suffix (registered with :func:`orthonym.validation.pin_spelling.register`).
 
- (the Blue Book): "11 Amides" (thioamides, the imidamides or amidines, and the amides of sulfonic acids
+(the Blue Book): "11 Amides" (thioamides, the imidamides or amidines, and the amides of sulfonic acids
 rank with them). The prefixes 'carbamoyl', 'carbamothioyl', 'carbamimidoyl' and 'sulfamoyl' are used only "In the presence of
-a function having priority for citation as suffix" "Names of substituent groups derived from chalcogen
-derivatives of amides",:33196; "Substituents of the types -SO2-NH2, -SO-NH2...",:32971); 'benzenecarbothioamide
-(PIN)' (:33155), 'pyrrolidine-1-sulfonamide (PIN)' (:32758), 'piperidine-1-carboxamide (PIN)' (:32685); amidines on a ring or a
-heteroatom take the 'carboximidamide' suffix,:34200). So a single-word name that ends in a bare parent hydride and
+a function having priority for citation as suffix" ("Names of substituent groups derived from chalcogen
+derivatives of amides"; "Substituents of the types -SO2-NH2, -SO-NH2 ..."); 'benzenecarbothioamide
+(PIN)', 'pyrrolidine-1-sulfonamide (PIN)', 'piperidine-1-carboxamide (PIN)'; amidines on a ring or a
+heteroatom take the 'carboximidamide' suffix. So a single-word name that ends in a bare parent hydride and
 cites such a group as a prefix ('(dimethylcarbamothioyl)benzene', '1-ethyl-4-(sulfamoylmethyl)benzene',
 '4-carbamimidoylmorpholine') is correct but no PIN.
 
@@ -30,9 +30,9 @@ _TRIGGERS = tuple(Chem.MolFromSmarts(s) for s in (
 ))
 _SENIOR = tuple(Chem.MolFromSmarts(s) for s in (
     '[CX3](=[O,S,Se])[OX2H1,SX2H1,SeX2H1]',               # carboxylic and chalcogen acids
-    '[!#6;!#1;!#7](=O)[OX2H1,SX2H1]',                     # acids of S, P, As, B,...
+    '[!#6;!#1;!#7](=O)[OX2H1,SX2H1]',                     # acids of S, P, As, B, ...
     '[CX3](=[O,S,Se])[O,S,Se;X2][!#1]',                    # esters, anhydrides, thiurams, peroxy esters (O/S/Se on C)
-    '[!#6;!#1;!#7](=O)[OX2][#6]',                         # esters of noncarbon oxoacids (sulfamates, phosphates,...)
+    '[!#6;!#1;!#7](=O)[OX2][#6]',                         # esters of noncarbon oxoacids (sulfamates, phosphates, ...)
     '[CX3](=[O,S])[F,Cl,Br,I]', '[!#6;!#1](=O)[F,Cl,Br,I]',   # acyl, sulfonyl, sulfinyl, phosphoryl halides
     '[CX3](=[O,S])[$(N=[N+]=[N-]),$(C#N),$(N=C=[O,S])]',   # acyl pseudohalides (azide, cyanide, isocyanate)
 ))

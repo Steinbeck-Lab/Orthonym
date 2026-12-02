@@ -76,17 +76,17 @@ class TestReplacementTerms:
 class TestPinTrigger:
     """The PIN trigger `_qualifies_for_pin_skeletal_replacement(backbone, mol)`.
 
-     fix a performance pass (change-asserted-value): the trigger now counts
-    heterounits. Blue Book 2013, `## **** Skeletal replacement ('a')
+    fix a performance pass (change-asserted-value): the trigger now counts
+    heterounits. Blue Book 2013, `## Skeletal replacement ('a')
     nomenclature in acyclic chains`, (the Blue Book):
     "Skeletal replacement ('a') nomenclature rather than substitutive or
     multiplicative names must be used to generate preferred IUPAC names for
     acyclic structures when four or more heterounits are present in a
-    unbranched chain containing at least one carbon atom...". A heterounit is
+    unbranched chain containing at least one carbon atom ...". A heterounit is
     "a set of heteroatoms having a name of its own such as, -SS-,
     disulfanediyl; -SiH2-O-SiH2-, disiloxane-1,3-diyl; -SOS-, dithioxanediyl"
-    (:23350). Boundary rows: "(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)"
-    (:27756, three O) vs "(4) 2,5,8,11-tetraoxadodecane (PIN)" (:27762). The
+    . Boundary rows: "(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)"
+    (three O) vs "(4) 2,5,8,11-tetraoxadodecane (PIN)". The
     old labels ('>=3-mixed-kind' for CSCNCOC, 'single-hetero-long-chain' for
     CCCOCCCC) had no Blue Book basis. Code-level mutation: against the
     task-start src these rows fail.
@@ -105,7 +105,7 @@ class TestPinTrigger:
         ("CSSCCOCCOCCOC", list(range(13)), True, ">=4-heterounits"),
         # -SiH2-O-SiH2- is ONE heterounit (disiloxane-1,3-diyl): 1 + 3 O = 4
         ("C[SiH2]O[SiH2]CCOCCOCCOC", list(range(13)), True, ">=4-heterounits"),
-        # -SSS-: "trisulfane... is not allowed to be a heterounit" (:23385)
+        # -SSS-: "trisulfane ... is not allowed to be a heterounit"
         ("CCSSSCC", list(range(7)), False, "heterounits-not-countable"),
     ])
     def test_branch_assignment(self, smiles, backbone_indices, expected_qualifies, expected_branch):
@@ -126,7 +126,7 @@ class TestPinTriggerEndToEnd:
 
     @pytest.mark.parametrize("smiles,expected_name", [
         ("COCOCOCOC", "2,4,6,8-tetraoxanonane"),
-        ("COCCOCCOCCOC", "2,5,8,11-tetraoxadodecane"),       # BB:27762
+        ("COCCOCCOCCOC", "2,5,8,11-tetraoxadodecane"),       # the Blue Book
         ("OCCOCCOCCOCCOCC", "3,6,9,12-tetraoxatetradecan-1-ol"),
     ])
     def test_accepts(self, smiles, expected_name):
@@ -139,7 +139,7 @@ class TestPinTriggerEndToEnd:
         "CCC",     # no heteroatoms
         "CCCCC",   # no heteroatoms (longer)
         # fix a performance pass: fewer than four heterounits -> substitutive PIN
-        #,:23348). Was '3,6-dioxaoctan-1-ol', '2,5,8-trioxanonane',
+        #. Was '3,6-dioxaoctan-1-ol', '2,5,8-trioxanonane',
         # '4-thiaheptane', '2,5-dithiahexane'.
         "OCCOCCOCC",
         "COCCOCCOC",
@@ -160,13 +160,13 @@ class TestPinTriggerEndToEnd:
 class TestUnsaturatedCyclicReplacement:
     """Test unsaturated large heterocyclic ring replacement naming.
 
-     (``the Blue Book``) fixes the boundary by RING SIZE, not by
+    (the Blue Book) fixes the boundary by RING SIZE, not by
     saturation: "Mancude and saturated heteromonocyclic compounds with up to
     and including ten ring members are named by the extended Hantzsch-Widman
-    system (see. For monocyclic rings with eleven and more ring
-    members, skeletal replacement ('a') nomenclature (see is used".
+    system. For monocyclic rings with eleven and more ring
+    members, skeletal replacement ('a') nomenclature is used".
 
-    These cases therefore use 11-membered rings. The 7- and 8-membered
+    These cases therefore use 11-membered rings.  The 7- and 8-membered
     versions they used to assert belong to Hantzsch-Widman and are covered by
     ``test_hw_vs_replacement_boundary.py``.
     """
@@ -188,7 +188,7 @@ class TestUnsaturatedCyclicReplacement:
         assert 'ene' in result
 
     def test_unsaturated_seven_and_eight_rings_decline(self):
-        """: <=10 ring members are Hantzsch-Widman territory.
+        """<=10 ring members are Hantzsch-Widman territory.
 
         These four used to be asserted as replacement names; the expectation
         was recorded from observed output and carried no Blue Book citation.
@@ -201,7 +201,7 @@ class TestUnsaturatedCyclicReplacement:
 
     def test_saturated_still_works(self):
         """C6b: a saturated 2-heteroatom 9-ring now takes the Hantzsch-Widman
-        PIN (1,4-dioxonane,, so skeletal replacement DECLINES.
+        PIN (1,4-dioxonane), so skeletal replacement DECLINES.
         Unsaturated medium heterorings decline too -- makes the
         boundary ring size alone, not saturation.
         """
@@ -221,7 +221,7 @@ class TestUnsaturatedCyclicReplacement:
         """Name should not have double vowels at prefix-suffix junction.
 
         Moved from an 8-membered ring (now Hantzsch-Widman territory, see
-         to an 11-membered one, where the replacement builder that
+        ) to an 11-membered one, where the replacement builder that
         this elision property belongs to still runs.
         """
         mol = Chem.MolFromSmiles('O1CCCCCCCC=CC1')  # 11-member, O, 1 DB
@@ -234,13 +234,13 @@ class TestUnsaturatedCyclicReplacement:
 
 @pytest.mark.unit
 class TestMonocyclicSeniorHeteroatomAtLocantOne:
-    """: senior heteroatom takes locant '1' (ring rule, not set-first).
+    """senior heteroatom takes locant '1' (ring rule, not set-first).
 
     Section "Heteromonocyclic hydrides named by skeletal replacement
-    ('a') nomenclature", subsection "Numbering",
-    (``the Blue Book``): "the locant '1' is given to the heteroatom first
-    cited in the order of seniority... The direction of numbering is then
-    chosen to give lower locants to the heteroatoms as a set... and then, if
+    ('a') nomenclature", subsection "Numbering"
+    (the Blue Book): "the locant '1' is given to the heteroatom first
+    cited in the order of seniority ... The direction of numbering is then
+    chosen to give lower locants to the heteroatoms as a set ... and then, if
     necessary, according to the order of seniority."
 
     So for a MONOCYCLIC replacement ring, locant '1' to the most-senior
@@ -256,13 +256,13 @@ class TestMonocyclicSeniorHeteroatomAtLocantOne:
          "1,7-dioxa-3,5-dithia-4-stannacycloundecane"),
         ("O1CCS[SnH2]SCCOCC1",
          "1,9-dioxa-4,6-dithia-5-stannacycloundecane"),
-        # BB verbatim example, (``the Blue Book``). O senior
-        # over N and Si. (was 2-oxa-1-aza-6-silacyclotetradecane)
+        # BB verbatim example, (the Blue Book). O senior
+        # over N and Si.  (was 2-oxa-1-aza-6-silacyclotetradecane)
         ("C1CCCC[SiH2]CCCONCCC1",
          "1-oxa-2-aza-11-silacyclotetradecane"),
-        # BB verbatim example, (``the Blue Book``),
+        # BB verbatim example, (the Blue Book),
         # unsaturated: O senior over Se and N; ene locants are the LAST
-        # criterion. (was 4-oxa-1-selena-7-azacyclotrideca-2,5,8,10,12-pentaene)
+        # criterion.  (was 4-oxa-1-selena-7-azacyclotrideca-2,5,8,10,12-pentaene)
         ("O1C=C[Se]C=CC=CC=CNC=C1",
          "1-oxa-4-selena-11-azacyclotrideca-2,5,7,9,12-pentaene"),
     ])
@@ -272,7 +272,7 @@ class TestMonocyclicSeniorHeteroatomAtLocantOne:
 
     @pytest.mark.parametrize("smiles,expected", [
         # Senior heteroatom ALREADY at locant 1 -> UNCHANGED by the fix.
-        # BB verbatim, (``the Blue Book``): S senior over Se.
+        # BB verbatim, (the Blue Book): S senior over Se.
         ("S1CCC[Se]CCCCCCC1", "1-thia-5-selenacyclododecane"),
         # Single kind of heteroatom: lowest set already puts an
         # O at locant 1.
@@ -297,17 +297,17 @@ class TestDioxaChains:
     """Test replacement naming for chains with embedded oxygen atoms."""
 
     def test_dioxahexane(self):
-        """R4 / /: COCCOC has 2 embedded O-ethers, no terminal -ol.
+        """R4 / / COCCOC has 2 embedded O-ethers, no terminal -ol.
         The substitutive PIN is '1,2-dimethoxyethane', so try_skeletal_replacement_name
-        returns None (hands off to the substitutive namer). Updated from the old
+        returns None (hands off to the substitutive namer).  Updated from the old
         '2,5-dioxahexane' assertion which was pre-R4 behaviour."""
         mol = Chem.MolFromSmiles('COCCOC')
         assert try_skeletal_replacement_name(mol) is None
 
     def test_dioxaoctane(self):
-        """R4 / /: CCOCCOCC has 2 embedded O-ethers, no terminal -ol.
+        """R4 / / CCOCCOCC has 2 embedded O-ethers, no terminal -ol.
         The substitutive PIN is '1,2-diethoxyethane', so try_skeletal_replacement_name
-        returns None. Updated from the old '3,6-dioxaoctane' assertion (pre-R4)."""
+        returns None.  Updated from the old '3,6-dioxaoctane' assertion (pre-R4)."""
         mol = Chem.MolFromSmiles('CCOCCOCC')
         assert try_skeletal_replacement_name(mol) is None
 
@@ -315,7 +315,7 @@ class TestDioxaChains:
         """COCCOCCOC: three heterounits -> no skeletal name (fix a performance pass; was
         '2,5,8-trioxanonane'). (the Blue Book): skeletal replacement names are PINs only "when
         four or more heterounits are present in a unbranched chain"; "(1) 1-methoxy-2-(2-
-        methoxyethoxy)ethane (PIN)" (:27756) for three ether O. OPSIN 2.9.0 full-InChIKey
+        methoxyethoxy)ethane (PIN)" for three ether O. OPSIN 2.9.0 full-InChIKey
         round trip of the new name: exact."""
         mol = Chem.MolFromSmiles('COCCOCCOC')
         assert try_skeletal_replacement_name(mol) is None
@@ -325,7 +325,7 @@ class TestDioxaChains:
         """CCOCCOCCOCC: three heterounits -> substitutive (fix a performance pass; was
         '3,6,9-trioxaundecane'). (the Blue Book): skeletal replacement names are PINs only "when
         four or more heterounits are present in a unbranched chain"; "(1) 1-methoxy-2-(2-
-        methoxyethoxy)ethane (PIN)" (:27756) for three ether O. OPSIN 2.9.0 full-InChIKey
+        methoxyethoxy)ethane (PIN)" for three ether O. OPSIN 2.9.0 full-InChIKey
         round trip of the new name: exact."""
         mol = Chem.MolFromSmiles('CCOCCOCCOCC')
         assert try_skeletal_replacement_name(mol) is None
@@ -341,7 +341,7 @@ class TestAzaChains:
     """Test replacement naming for chains with embedded nitrogen atoms."""
 
     def test_azahexane(self):
-        """: acyclic amine N bonded only to C → substitutive preferred.
+        """acyclic amine N bonded only to C → substitutive preferred.
         CCNCCC: the amine gate (Gate 2c) returns None so skeletal replacement
         does NOT produce '3-azahexane'; the substitutive handler gives
         'N-ethylpropan-1-amine' instead (tested in test_v37_sp1_compound_substituent.py::TestControlsUnchanged)."""
@@ -349,7 +349,7 @@ class TestAzaChains:
         assert try_skeletal_replacement_name(mol) is None
 
     def test_diazaheptane(self):
-        """: acyclic N–C–N chain still blocked by amine gate (Gate 2c).
+        """acyclic N–C–N chain still blocked by amine gate (Gate 2c).
         CNCCNCC: both N atoms are bonded only to C → Gate 2c fires → None.
         The substitutive multi-amine form is not yet implemented (fail-closed)."""
         mol = Chem.MolFromSmiles('CNCCNCC')
@@ -372,7 +372,7 @@ class TestThiaChains:
     def test_dithiahexane(self):
         """CSCCSC: two heterounits -> no skeletal name (fix a performance pass; was
         '2,5-dithiahexane'). (the Blue Book) needs four
-        heterounits; the O analog is '1,2-dimethoxyethane (PIN)' (:27754)."""
+        heterounits; the O analog is '1,2-dimethoxyethane (PIN)'."""
         mol = Chem.MolFromSmiles('CSCCSC')
         assert try_skeletal_replacement_name(mol) is None
 
@@ -386,7 +386,7 @@ class TestMixedHeteroatomChains:
     """Test replacement naming for chains with different heteroatom types."""
 
     def test_oxa_aza_octane(self):
-        """P-62.2.2: mixed oxa+aza chain — amine gate (Gate 2c) blocks skeletal replacement.
+        """mixed oxa+aza chain — amine gate (Gate 2c) blocks skeletal replacement.
         COCCNCCC: the N is bonded only to C atoms → Gate 2c fires → None.
         The skeletal '2-oxa-5-azaoctane' is NOT the PIN; a substitutive
         mixed-heteroatom form is not yet assembled (fail-closed → None)."""
@@ -486,32 +486,32 @@ class TestEndToEnd:
     """Test skeletal replacement via the full name_compound pipeline."""
 
     def test_dioxahexane_e2e(self):
-        """R4 / /: COCCOC (2 embedded O-ethers, no -ol suffix) is
+        """R4 / / COCCOC (2 embedded O-ethers, no -ol suffix) is
         named substitutively as '1,2-dimethoxyethane', NOT skeletal '2,5-dioxahexane'.
         Updated from pre-R4 assertion."""
         assert name_compound('COCCOC') == '1,2-dimethoxyethane'
 
     def test_dioxaoctane_e2e(self):
-        """R4 / /: CCOCCOCC (2 embedded O-ethers, no -ol suffix) is
+        """R4 / / CCOCCOCC (2 embedded O-ethers, no -ol suffix) is
         named substitutively as '1,2-diethoxyethane', NOT skeletal '3,6-dioxaoctane'.
         Updated from pre-R4 assertion."""
         assert name_compound('CCOCCOCC') == '1,2-diethoxyethane'
 
     def test_trioxanonane_e2e(self):
         """name_compound('COCCOCCOC') -> '1-methoxy-2-(2-methoxyethoxy)ethane' (PIN,
-         fix a performance pass; was '2,5,8-trioxanonane'). (the Blue Book): skeletal replacement names are PINs only "when
+        fix a performance pass; was '2,5,8-trioxanonane'). (the Blue Book): skeletal replacement names are PINs only "when
         four or more heterounits are present in a unbranched chain"; "(1) 1-methoxy-2-(2-
-        methoxyethoxy)ethane (PIN)" (:27756) for three ether O. OPSIN 2.9.0 full-InChIKey
+        methoxyethoxy)ethane (PIN)" for three ether O. OPSIN 2.9.0 full-InChIKey
         round trip of the new name: exact."""
         assert name_compound('COCCOCCOC') == '1-methoxy-2-(2-methoxyethoxy)ethane'
 
     @pytest.mark.opsin_gate
     def test_mixed_oxa_aza_e2e(self):
-        """: COCCNCCC = CH3-O-CH2CH2-NH-CH2CH2CH3; PIN is
+        """COCCNCCC = CH3-O-CH2CH2-NH-CH2CH2CH3; PIN is
         N-(2-methoxyethyl)propan-1-amine. Amine Gate 2c correctly blocks the
         skeletal '2-oxa-5-azaoctane'; the substitutive handler names it.
 
-         (2026-08-25) change-asserted-value: RESOLVED. The
+        (2026-08-25) change-asserted-value: RESOLVED. The
         compound-substituent atom-drop is fixed at its on-path source
         (composer._walk_amine_n_substituents no longer applies the carbon-only
         get_alkyl_name to a heteroatom-bearing N-substituent fragment; it routes
@@ -533,7 +533,7 @@ class TestEndToEnd:
         """name_compound('CSCCSC') -> '1,2-bis(methylsulfanyl)ethane' (fix a performance pass;
         was '2,5-dithiahexane'). (the Blue Book): two heterounits
         are below the four the 'a' name needs; the sulfide analog of '1,2-
-        dimethoxyethane (PIN)' (:27754), 'bis' for the compound prefix methylsulfanyl
+        dimethoxyethane (PIN)', 'bis' for the compound prefix methylsulfanyl
         . OPSIN 2.9.0 full-InChIKey round trip: exact."""
         assert name_compound('CSCCSC') == '1,2-bis(methylsulfanyl)ethane'
 
@@ -568,7 +568,7 @@ class TestCyclicReplacement:
         ("O1CCOCCOCCOCC1", "1,4,7,10-tetraoxacyclododecane", 12),
         # Corpus fixtures (the audit rows 3-6)
         ("C1CNCCNCCCNCCNC1", "1,4,8,11-tetraazacyclotetradecane", 14),
-        #: positional tie -> low locants to the SENIOR element (O),
+        # positional tie -> low locants to the SENIOR element (O),
         # and 'a' prefixes cited in seniority order (oxa before aza) — the
         # Kryptofix-22 PIN, not the former '1,10-diaza-4,7,13,16-tetraoxa-'.
         ("C1COCCOCCNCCOCCOCCN1",
@@ -622,7 +622,7 @@ class TestCyclicReplacement:
 
 @pytest.mark.unit
 class TestTerminalGroup14Gate:
-    """ a phase, E2-owned terminal-atom gate): a TERMINAL Group-14
+    """ a phase (E2-owned terminal-atom gate): a TERMINAL Group-14
     backbone atom (Si/Ge/Sn/Pb) is NOT a skeletal-replacement chain atom — it
     would be silently counted as a carbon of the alkane stem (structure loss).
     Fail-closed; INTERIOR Group-14 atoms and ether/replacement chains are
@@ -641,8 +641,8 @@ class TestTerminalGroup14Gate:
         # INTERIOR Group-14 stays a skeletal replacement (terminal atoms are C).
         ("C[SiH2]CC[SiH2]CC[SiH2]CC[SiH2]C", "2,5,8,11-tetrasiladodecane"),
         # An ether chain with four heterounits stays a skeletal replacement name
-        # (fix a performance pass: was the 3-O COCCOCCOC, now substitutive by,
-        # the Blue Book; "(4) 2,5,8,11-tetraoxadodecane (PIN)":27762).
+        # (fix a performance pass: was the 3-O COCCOCCOC, now substitutive by
+        # the Blue Book; "(4) 2,5,8,11-tetraoxadodecane (PIN)").
         ("COCCOCCOCCOC", "2,5,8,11-tetraoxadodecane"),
     ])
     def test_interior_and_ether_unaffected(self, smiles, expected):
@@ -653,9 +653,9 @@ class TestTerminalGroup14Gate:
 @pytest.mark.unit
 class TestBelowThresholdLambdaChainGeneralTier:
     """ fix a performance pass: a chain below four heterounits is not an 'a' PIN
-    , the Blue Book), so the skeletal-replacement producer declines
+    (the Blue Book), so the skeletal-replacement producer declines
     it. The lambda chain ('9λ2-stannaheptadecane') that the best-effort tier then
-    kept is general nomenclature only 'The λ-convention', the Blue Book:
+    kept is general nomenclature only ('The λ-convention', the Blue Book:
     "This method is only for general nomenclature").
 
     Leads program 2026-10-09, item 31 (change-asserted-value): RDKit gives the
@@ -664,13 +664,13 @@ class TestBelowThresholdLambdaChainGeneralTier:
     hydride of a radical: 'Specific method and retained names'
     (the Blue Book): "A radical formally derived by the removal of two hydrogen
     atom from one skeletal atom of a mononuclear parent hydride of an element of Group
-    14... is named by replacing the 'ane' ending of the systematic name of the parent
-    hydride by the suffix '-ylidene'" (:40476)... "Systematic names are the preferred
-    IUPAC names." ('benzylsilylidene (PIN)':40490; the λ form is the second name of
-    'dichloromethylidene (PIN)',:40566). The route that names silicon and germanium
+    14 ... is named by replacing the 'ane' ending of the systematic name of the parent
+    hydride by the suffix '-ylidene'" ... "Systematic names are the preferred
+    IUPAC names." ('benzylsilylidene (PIN)'; the λ form is the second name of
+    'dichloromethylidene (PIN)'). The route that names silicon and germanium
     this way now names tin and lead (``charged_router.route_charged``): both rows are
     pin_verified at every tier, OPSIN 2.9.0 full-InChIKey and radical-profile exact
-    (fresh java run, ``-r``: an InChIKey, an InChIKey).
+    (fresh java run``-r``: an InChIKey, an InChIKey).
     The old expectations ('9λ2-stannaheptadecane', '4λ2-stannaheptane', general names)
     are replaced. Mutation check: ``charged_router._group14_metal_radical_element``
     returning None brings the λ chain back and fails these rows. Breadth never
@@ -697,36 +697,36 @@ class TestBelowThresholdLambdaChainGeneralTier:
 
 @pytest.mark.unit
 class TestSameElementDichalcogenHeterounit:
-    """ fix a performance pass (BB-measure losses /. A same-element
+    """ fix a performance pass (BB-measure losses /). A same-element
     chalcogen pair is ONE heterounit -- ('## Skeletal
     replacement ('a') nomenclature in acyclic chains', the Blue Book): "A
     heterounit is a set of heteroatoms having a name of its own such as, -SS-,
     disulfanediyl" -- and ('## Peroxides, disulfides,
-    diselenides, and ditellurides',:27854) method (4), skeletal replacement,
+    diselenides, and ditellurides') method (4), skeletal replacement,
     "generate[s] preferred IUPAC names when the conditions for their use are
-    satisfied" (:27866), with the worked PINs "(4) 2,4,5,8,11-pentathiadodecane
-    (PIN)" (:27894) and "(3) 2,4,5,8-tetrathia-11-selenadodecane (PIN)" (:27927),
+    satisfied", with the worked PINs "(4) 2,4,5,8,11-pentathiadodecane
+    (PIN)" and "(3) 2,4,5,8-tetrathia-11-selenadodecane (PIN)",
     each four heterounits with -SS- counted once. The classic path used to veto
     every chalcogen-chalcogen bond, so the chain stopped at the first S and the
     engine shipped '1-(methylsulfanyl)-2-({2-[(methylsulfanyl)methylsulfanyl
     sulfanyl]ethyl}sulfanyl)ethane' once 5620d69f2 let that name round-trip.
     Below four heterounits the substitutive name stays the PIN: "(1)
-    (methyldisulfanyl)methane (PIN)" (:27874)."""
+    (methyldisulfanyl)methane (PIN)"."""
 
     @pytest.mark.parametrize("smiles,expected", [
-        # BB:27894 and:27927, both SMILES orientations (determinism).
+        # the Blue Book and, both SMILES orientations (determinism).
         ("CSCCSCCSSCSC", "2,4,5,8,11-pentathiadodecane"),
         ("CSCSSCCSCCSC", "2,4,5,8,11-pentathiadodecane"),
         ("CSCSSCCSCC[Se]C", "2,4,5,8-tetrathia-11-selenadodecane"),
         ("C[Se]CCSCCSSCSC", "2,4,5,8-tetrathia-11-selenadodecane"),
-        # The peroxide analogue covers R-OO-R' too): four heterounits.
+        # The peroxide analogue (covers R-OO-R' too): four heterounits.
         ("COCCOCCOOCCOC", "2,5,6,9,12-pentaoxatridecane"),
     ])
     def test_four_heterounits_across_a_dichalcogen_pair(self, smiles, expected):
         assert try_skeletal_replacement_name(Chem.MolFromSmiles(smiles)) == expected
 
     @pytest.mark.parametrize("smiles", [
-        "CSSC",        # 1 unit: '(methyldisulfanyl)methane (PIN)':27874
+        "CSSC",        # 1 unit: '(methyldisulfanyl)methane (PIN)'
         "CSCCSSC",     # 2 units: '1-(methyldisulfanyl)-2-(methylsulfanyl)ethane'
         "CSCSSCSC",    # 3 units (S, SS, S): substitutive
         "COCCOOCCOC",  # 3 units (O, OO, O): substitutive
@@ -751,12 +751,12 @@ class TestSameElementDichalcogenHeterounit:
 
 @pytest.mark.unit
 class TestOlChainsAreNumberedFromTheHeteroatoms:
-    """ /: an 'a' chain is numbered from the heteroatoms; the
-    -ol suffix decides only when the heteroatom locant sets tie (a)
-    before (c), the Blue Book; 'a' heterounit count:23352)."""
+    """/ an 'a' chain is numbered from the heteroatoms; the
+    -ol suffix decides only when the heteroatom locant sets tie (
+    before (c), the Blue Book; 'a' heterounit count)."""
 
     @pytest.mark.parametrize("smiles,expected", [
-        # (a) before (c),:3219;:23352
+        # before (c)
         ("OCCOCCOCCOCCOC", "2,5,8,11-tetraoxatridecan-13-ol"),
         ("COCCOCCOCCOCCOCCOCCO", "2,5,8,11,14,17-hexaoxanonadecan-19-ol"),
         # sets tie: suffix decides (unchanged)

@@ -1,6 +1,6 @@
 """A carbenium on a fused ring system outside the numbering tables is named through its '-yl' group: '-ylium'.
 
-: a cation formed by loss of a hydride takes the suffix 'ylium' on the parent hydride, as 'yl' names
+a cation formed by loss of a hydride takes the suffix 'ylium' on the parent hydride, as 'yl' names
 the group of the same atom ('9H-fluoren-9-ylium'). The localized fused form is the PIN form of
 ('1-methyl-5H-cyclohepta[b]pyridin-1-ium-5-ylium (PIN)', the Blue Book). The wider tiers ask for the fusion
 prefix before their von Baeyer cage namer: (the Blue Book) a fusion name, not von Baeyer, for a
@@ -39,7 +39,7 @@ def test_table_cations_unchanged():
 
 @pytest.mark.parametrize("smiles", ["C1=C[C+]2C=CC=CC2C=C1", "C1=C[C+]2C=c3ccccc3=CC2=CC1"])
 def test_a_fusion_atom_cation_is_not_named_through_a_hydro_yl_group(smiles):
-    """: the cation at a fusion atom of a mancude ring takes added hydrogen, 'naphthalen-4a(8aH)-ylium',
+    """the cation at a fusion atom of a mancude ring takes added hydrogen, 'naphthalen-4a(8aH)-ylium',
     where its '-yl' group takes hydro prefixes, '4a,8a-dihydronaphthalen-4a-yl'; the '-ylium' is not built from it."""
     for tier in ("pin", "best-effort"):
         row = Orthonym(style="pin", **_emit_tier_flags(tier)).name_tiered(smiles)

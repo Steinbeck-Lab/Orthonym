@@ -7,36 +7,36 @@ parent, had no parent name in the builder, so the fused-guanidine rows below (th
 imidazoline, i.e. epinastine and its two enantiomers, and an imidazo-pyrido-pyrimidine) were named
 only by the von Baeyer fallback and the default tier declined them.
 
-Blue Book (VERIFIED, ``the Blue Book Blue Book``):
+Blue Book (VERIFIED, the Blue Book):
 
-* Constructing polycomponent fusion names (:12706): "When several nonidentical components
+* Constructing polycomponent fusion names: "When several nonidentical components
   must be considered, one, and only one, can be the parent component. All other components are
   attached components. A component attached directly to the parent component is called a
   'first-order attached component'."
-* Order of seniority for selecting parent components (:12956), (b) (:12970) the
-  location that needs no attached component higher than first-order, (c) (:12976) "the location that
-  results in the maximum number of first-order attached components", (d) (:12984) "a location that
+* Order of seniority for selecting parent components, (b) the
+  location that needs no attached component higher than first-order, (c) "the location that
+  results in the maximum number of first-order attached components", (d) "a location that
   permits the expression of the maximum number of identical attached components with multiplicative
   prefixes".
-* Order of citation of fusion prefixes, (:13040): "All attached
-  components are cited in front of the parent component... If there are two or more different
+* Order of citation of fusion prefixes,: "All attached
+  components are cited in front of the parent component ... If there are two or more different
   components, or sets of components, attached to a lower order component, they are cited in
-  alphabetical order" ('furo[3,2-b]thieno[2,3-e]pyridine (PIN)',:13044); the multiplying prefix
-  is not part of the alphabetical order:12909): 'dibenzo' before 'imidazo'.
-* Order of seniority of locants (letters and numbers) (:13076): (a) "parent component
-  letters as a set" (:13080; 'furo[3,2-h]pyrrolo[3,4-a]carbazole (PIN)',:13086, is declined by the
+  alphabetical order" ('furo[3,2-b]thieno[2,3-e]pyridine (PIN)'); the multiplying prefix
+  is not part of the alphabetical order: 'dibenzo' before 'imidazo'.
+* Order of seniority of locants (letters and numbers): (a) "parent component
+  letters as a set" ('furo[3,2-h]pyrrolo[3,4-a]carbazole (PIN)', is declined by the
   multiparent guard, see the decline rows), (b) "Parent component letters in order of citation"
-  (:13088, 'furo[3,4-b]thieno[2,3-e]pyrazine (PIN)',:13094).
-* Identical attached components (:13467): "Two or more components that are identical and
-  both fused to a parent component are indicated by the use of multiplying prefixes... If
-  abbreviated sets of locants are used, the letters are separated by a comma... the locants of the
-  second component are primed": 'difuro[3,2-b:3',4'-e]pyridine (PIN)' (:13479), 'dibenzo[c,e]oxepine
-  (PIN)' (:13481).
-* Heteromonocyclic rings fused to a benzene ring (:13437): a benzo heterocycle is one
-  component "However, this approach is not used if it disrupts a multiparent system... or the use
-  of multiplicative prefixes (see ": two benzene rings on one azepine are 'dibenzo', one
+  ('furo[3,4-b]thieno[2,3-e]pyrazine (PIN)').
+* Identical attached components: "Two or more components that are identical and
+  both fused to a parent component are indicated by the use of multiplying prefixes ... If
+  abbreviated sets of locants are used, the letters are separated by a comma ... the locants of the
+  second component are primed": 'difuro[3,2-b:3',4'-e]pyridine (PIN)', 'dibenzo[c,e]oxepine
+  (PIN)'.
+* Heteromonocyclic rings fused to a benzene ring: a benzo heterocycle is one
+  component "However, this approach is not used if it disrupts a multiparent system ... or the use
+  of multiplicative prefixes ": two benzene rings on one azepine are 'dibenzo', one
   benzene ring is the benzo name (``hetero_fusion``).
-* (:13451) "A multiparent name is preferred to a fused ring system, when there is a
+* "A multiparent name is preferred to a fused ring system, when there is a
   choice."
 """
 import pytest
@@ -60,13 +60,13 @@ def _skeleton(smiles):
 #: names the book prints in PIN-marked (or PIN-listed) examples of the class, on OPSIN 2.9.0's
 #: structure of the name; the comment is the line of the Blue Book that prints it
 BOOK_POLY_NAMES = [
-    ('O1C=CC2=NC3=C(C=C21)SC=C3', 'furo[3,2-b]thieno[2,3-e]pyridine'),  #:13044
-    ('S1C=CC=2C1=NC=1C(N2)=COC1', 'furo[3,4-b]thieno[2,3-e]pyrazine'),  #:13094
-    ('O1CC=CC2=C1C=1C(=NC2)C=COC1', "dipyrano[4,3-b:2',3'-d]pyridine"),  #:13098
-    ('O1NC=C2C1=C1N(C=C2)C=CO1', '[1,2]oxazolo[5,4-c][1,3]oxazolo[3,2-a]pyridine'),  #:13074
-    ('O1C=CC2=NC=3C(C=C21)=COC3', "difuro[3,2-b:3',4'-e]pyridine"),  #:13479
-    ('C1=CC=CC2=COC=C3C(=C21)C=CC=C3', 'dibenzo[c,e]oxepine'),  #:13481
-    ('C1=CC=CC2OC=C3C(=C21)C=CC=C3', 'dibenzo[b,d]pyran'),  #:13463
+    ('O1C=CC2=NC3=C(C=C21)SC=C3', 'furo[3,2-b]thieno[2,3-e]pyridine'),  #
+    ('S1C=CC=2C1=NC=1C(N2)=COC1', 'furo[3,4-b]thieno[2,3-e]pyrazine'),  #
+    ('O1CC=CC2=C1C=1C(=NC2)C=COC1', "dipyrano[4,3-b:2',3'-d]pyridine"),  #
+    ('O1NC=C2C1=C1N(C=C2)C=CO1', '[1,2]oxazolo[5,4-c][1,3]oxazolo[3,2-a]pyridine'),  #
+    ('O1C=CC2=NC=3C(C=C21)=COC3', "difuro[3,2-b:3',4'-e]pyridine"),  #
+    ('C1=CC=CC2=COC=C3C(=C21)C=CC=C3', 'dibenzo[c,e]oxepine'),  #
+    ('C1=CC=CC2OC=C3C(=C21)C=CC=C3', 'dibenzo[b,d]pyran'),  #
 ]
 
 
@@ -80,12 +80,12 @@ EPINASTINE_SKELETON = "C1=NCC2c3ccccc3Cc3ccccc3N12"
 
 
 def test_two_benzo_prefixes_and_an_imidazo_prefix_on_azepine():
-    """ (:13467) 'dibenzo' for the two identical benzene rings, (:13040)
+    """() 'dibenzo' for the two identical benzene rings
     alphabetical citation ('benzo' before 'imidazo', the multiplying prefix not counted)."""
     assert _poly_fusion().rule_name(_skeleton(EPINASTINE_SKELETON)) == "dibenzo[c,f]imidazo[1,5-a]azepine"
 
 
-#: three identical attached components on one parent: skeleton, name. (:13467) "To
+#: three identical attached components on one parent: skeleton, name. "To
 #: distinguish between two or more components of the same order, the locants of the second component
 #: are primed (or double primed if the first is primed, etc.), the third double primed, and so on":
 #: the second set takes one prime, the third two. The benzo row is the carbo case (letters only, no
@@ -99,7 +99,7 @@ THREE_IDENTICAL_COMPONENTS = [
 
 @pytest.mark.parametrize("smiles,name", THREE_IDENTICAL_COMPONENTS)
 def test_the_third_identical_hetero_component_takes_two_primes(smiles, name):
-    """ Identical attached components (:13467): the i-th identical component's locants carry
+    """Identical attached components: the i-th identical component's locants carry
     i primes. The old spelling gave the third component one prime ('2',3'-f'), a name that repeats the
     second component's locant set and that the rule does not give. The name is also read back by OPSIN
     2.9.0 to the skeleton it was built from."""
@@ -120,7 +120,7 @@ def test_the_third_identical_hetero_component_takes_two_primes(smiles, name):
 #: third component's locants took two primes (OPSIN 2.9.0 did not read the one-prime spelling, so the
 #: verified name was never offered). The mancude oxepine row carries no hydro prefix; ASSUMED (the book
 #: prints no trifuro name): the indicated hydrogen and hydro prefix spelling of the other two rows is the
-#: builder's own:24633), checked here by the OPSIN read-back to the full InChIKey.
+#: builder's own, checked here by the OPSIN read-back to the full InChIKey.
 THREE_COMPONENT_MOLECULES = [
     ("c1cc2c(o1)Oc1ccoc1-c1ccoc1-2", "trifuro[2,3-b:2',3'-d:2'',3''-f]oxepine"),
     ("C1=C2C(=c3ccoc3=Nc3ccoc32)OC1", "2H-trifuro[2,3-b:2',3'-d:2'',3''-f]azepine"),
@@ -145,7 +145,7 @@ def test_the_parent_chain_reaches_the_polycomponent_producer():
     ("furo[3,2-g]dipyrano[2,3-b:3',4',5'-de]quinoline", "peri-fusion, an atom in three rings (:13058)"),
     ("benzo[1,2-b:4,5-b']difuran", "a multiparent name (P-25.3.5.3 :13451)"),
     ("dipyrido[3,2-b:2',3'-e]pyridine", "the parent's ring repeated: a multiparent reading (P-25.3.7 :13530)"),
-    # the book prints this PIN (:13086) but a pyrrole ring of the parent (carbazole) repeats the
+    # the book prints this PIN but a pyrrole ring of the parent (carbazole) repeats the
     # attached pyrrolo: the conservative multiparent guard (``hetero_fusion._multi``, the one the
     # two-component producer applies) declines it; a decline never emits a wrong name
     ("furo[3,2-h]pyrrolo[3,4-a]carbazole", "multiparent guard, the book's own PIN left declined"),
@@ -162,7 +162,7 @@ def test_names_outside_the_class_are_declined(name, why):
 
 
 def test_one_benzene_ring_is_left_to_the_benzo_name():
-    """ (:13437): one benzene ring on a heteromonocycle of five or more members is a benzo
+    """(): one benzene ring on a heteromonocycle of five or more members is a benzo
     name, built by ``hetero_fusion``; the polycomponent producer does not name that reading."""
     key = _skeleton("C1C=NC=2N1C1=C(C=CC2)C=CC=C1")      # imidazo[1,2-a][1]benzazepine
     assert _poly_fusion().rule_name(key) is None
@@ -170,10 +170,10 @@ def test_one_benzene_ring_is_left_to_the_benzo_name():
 
 
 #: smiles, PIN. The epinastine rows (3-amino-hydro-dibenzo[c,f]imidazo[1,5-a]azepine): the parent by
-#: /, the indicated hydrogen and hydro prefixes as the builder spells them
-#: 'Indicated hydrogen, added indicated hydrogen and hydro prefixes':24633), '-amine':26168) for the ring -NH2 of the guanidine carbon
+#: / the indicated hydrogen and hydro prefixes as the builder spells them
+#: ('Indicated hydrogen, added indicated hydrogen and hydro prefixes'), '-amine' for the ring -NH2 of the guanidine carbon
 #: (``seniority.ring_skeleton_units_resolved``). The last row: the parent imidazo[1,2-a]pyrido[3,4-e]
-#: pyrimidine with the letters a,e, the lower set (a):13080; b,d is the other numbering),
+#: pyrimidine with the letters a,e, the lower set (b,d is the other numbering),
 #: and the ketone as '-5(1H)-one'. ASSUMED (the book prints none of the four): the hydrogenation spelling.
 PIN_ROWS = [
     ("NC1=NCC2c3ccccc3Cc3ccccc3N12", "9,13b-dihydro-1H-dibenzo[c,f]imidazo[1,5-a]azepin-3-amine"),
@@ -208,8 +208,8 @@ def test_a_natural_product_parent_takes_the_bridged_fused_pin_once_the_builder_n
     ':57147 sparteine (named systematically by CAS)'). Its ring system, 7,14-methanodipyrido[1,2-a:1',2'-e]
     [1,5]diazocine, had no builder parent (three components) and the natural-product route kept the parent
     name; ``poly_fusion`` names the fused parent (two identical attached components on a diazocine parent,
-     :13467), and the route offers the builder's name first, as it does for the seven gold rows
-    of commit 6e2f89fdd (kaurane, gibbane,...). (:50943): "Preferred IUPAC names (PINs) are not
+    ), and the route offers the builder's name first, as it does for the seven gold rows
+    of commit 6e2f89fdd (kaurane, gibbane, ...).: "Preferred IUPAC names (PINs) are not
     identified for the compounds in this Chapter", so the book is silent; ASSUMED: that commit's policy
     (the systematic name is the PIN where the strict path builds it and OPSIN reads it back) carries over.
     The mutation check is the same test run on the START code (the name there is 'sparteine')."""

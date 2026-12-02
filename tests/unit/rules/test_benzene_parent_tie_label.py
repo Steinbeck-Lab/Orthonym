@@ -30,7 +30,7 @@ def test_a_choice_the_criteria_confirm_keeps_the_pin(smiles):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("Cc1ccc(COc2ccccc2)cc1", "1-methyl-4-(phenoxymethyl)benzene"),   # more prefixes decide (:21618)
+    ("Cc1ccc(COc2ccccc2)cc1", "1-methyl-4-(phenoxymethyl)benzene"),   # more prefixes decide
     ("Clc1ccc(Oc2ccc(Cl)cc2)cc1", "1,1'-oxybis(4-chlorobenzene)"),     # identical rings: multiplicative
 ])
 def test_decided_choices_keep_their_name(smiles, name):

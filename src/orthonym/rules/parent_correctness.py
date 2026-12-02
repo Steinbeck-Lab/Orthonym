@@ -6,7 +6,7 @@ so the factor is computed and logged but does NOT influence selection
 (byte-identical safe by IEEE 754 + Python 3.7+ dict-order). a phase
 raises the weight after 80/20 train/test calibration to activate it.
 
-REFERENCE SOURCE (, locked in 145.1-internal notes):
+REFERENCE SOURCE (locked in 145.1-internal notes):
     OPSIN round-trip of the reference name. The only non-circular option:
     - Option A (chosen): OPSIN parses the reference name -> reference SMILES.
       OPSIN is the inverse of Orthonym; reference names from ChEBI / PubChem
@@ -16,24 +16,24 @@ REFERENCE SOURCE (, locked in 145.1-internal notes):
     - Option C (rejected -- too narrow): hand-curated parent map covers only
       the 500-compound opsin_selftest corpus.
 
-EXTRACTION PIPELINE (, -- locked from RESEARCH):
+EXTRACTION PIPELINE (-- locked from RESEARCH):
     E1: regex parent-token + OPSIN re-parse + RDKit substructure match +
         canonical-rank tiebreak. Pure Python + subprocess + RDKit;
         no Java<->Python bridge dependency. Verified on 6/9 test cases;
         remaining 3 fall back to 0.5 (no-decision = safe).
 
-THREAD-LOCAL I/O (, locked):
-    Module-level _pc_context = threading.local mirrors the established
+THREAD-LOCAL I/O (locked):
+    Module-level _pc_context = threading.local() mirrors the established
     coverage_scoring._confidence_store pattern at coverage_scoring.py:404.
     Benchmark runners call set_reference_name(name) BEFORE orthonym.name(smiles).
     Production callers (no reference set) immediately return 0.5 with zero
     OPSIN cost.
 
 INVARIANT (security threat T-145.1-01 mitigation):
-    Production code path NEVER invokes OPSIN subprocess. Scorer.score
+    Production code path NEVER invokes OPSIN subprocess. Scorer.score()
     short-circuits to 0.5 when _pc_context.reference_name is None
     (the production default). OPSIN is invoked ONLY in benchmark mode
-    when set_reference_name has been explicitly called by the
+    when set_reference_name() has been explicitly called by the
     benchmark runner.
 
 FAILURE MODES (RESEARCH -- all return 0.5 no-decision):
@@ -87,7 +87,7 @@ def set_reference_name(name: Optional[str]) -> None:
     """Set the reference IUPAC name for the current naming call.
 
     Call BEFORE orthonym.name(smiles) in benchmark runs. Pass None to clear.
-    Production callers (orthonym.name in REPL/library use) MUST NOT call
+    Production callers (orthonym.name() in REPL/library use) MUST NOT call
     this -- leaving _pc_context.reference_name unset preserves byte-identical
     confidence values and avoids OPSIN subprocess cost.
     """
@@ -136,7 +136,7 @@ _LOCANT_PREFIX_RE = re.compile(r'^\d+[a-z]?,?(\d+[a-z]?,?)*-?')
 def _extract_parent_token(name: Optional[str]) -> Optional[str]:
     """Extract the parent-hydride token from an IUPAC name.
 
-    Heuristic : the parent token starts after the LAST top-level
+    Heuristic: the parent token starts after the LAST top-level
     closing parenthesis (substituents are bracketed; parent is unbracketed
     at the end of the name). Strips leading locant clusters.
 
@@ -149,7 +149,7 @@ def _extract_parent_token(name: Optional[str]) -> Optional[str]:
         "3-(2-methoxyethyl)hexan-1-ol" -> "hexan-1-ol"
         "4-(4-chlorophenyl)butan-2-one" -> "butan-2-one"
         "benzene-1,2-diol" -> "benzene-1,2-diol"
-        "1H-indole" -> "indole" (1H- stripped)
+        "1H-indole" -> "indole"  (1H- stripped)
         "2-methylpropanal" -> "methylpropanal" (no parens -- heuristic fails;
                               caller should treat as no-decision via OPSIN
                               re-parse downstream)
@@ -179,7 +179,7 @@ def opsin_reference_mol(ref_name: str) -> Optional[Any]:
     the per-node scorer parses the reference name ONCE per compound, then
     does RDKit fragment-submol matching per node (NOT one OPSIN call per
     node). Returns None on any OPSIN/parse failure (mirrors _opsin_to_smi's
-    caught-exception contract at:135-137). Reference names come from
+    caught-exception contract at). Reference names come from
     trusted corpora; OPSIN runs on STDIN (no shell), OPSIN_TIMEOUT=10.0.
     """
     smi = _opsin_to_smi(ref_name)
@@ -257,13 +257,13 @@ class ParentCorrectnessScorer:
     """Computes the parent_correctness factor for a candidate name.
 
     Returns:
-      1.0 if candidate's parent atoms match OPSIN-extracted reference parent
-      0.0 if mismatch
-      0.5 on no-decision (any failure mode -- see module docstring)
+      1.0  if candidate's parent atoms match OPSIN-extracted reference parent
+      0.0  if mismatch
+      0.5  on no-decision (any failure mode -- see module docstring)
 
     Production callers (no _pc_context.reference_name set) immediately
     return 0.5 with zero OPSIN cost. Benchmark runners that have called
-    set_reference_name pay one OPSIN parse per scored candidate.
+    set_reference_name() pay one OPSIN parse per scored candidate.
     """
 
     @staticmethod

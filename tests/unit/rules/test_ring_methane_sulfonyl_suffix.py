@@ -1,6 +1,6 @@
 """A sulfonic or sulfinic acid or amide on a one-carbon chain that bears a ring: 'phenylmethanesulfonic acid'.
 
- (the Blue Book) puts the sulfonic acids in class 7a and the amides in class 11, senior to
+(the Blue Book) puts the sulfonic acids in class 7a and the amides in class 11, senior to
 the hydrocarbon ring, and gives the parent to the structure that holds the principal group: the CH2
 bonded to the sulfur, not the ring, since the suffix of these acids is bonded straight to a skeletal
 carbon (benzenesulfonic acid has the sulfur on the ring; here it is not). The one-carbon chain was dropped
@@ -8,9 +8,9 @@ for the ring ('methylcyclohexanesulfonic acid', '(sulfamoylmethyl)benzene', pin_
 parent-selection pre-empt knew only the skeletal -ol/-amine suffixes.
 
 Locants: licences (the unsubstituted acid cites none, 'phenylmethanesulfonic acid'; a sulfonamide
-cites '1-', as the book does for '1-hydrazinylmethanamine (PIN)':38535 and
-'(1-cyclohexylmethanesulfonamido)acetic acid':33024). The sulfonyl PREFIX is 'phenylmethanesulfonyl'
-; '1-methyl-4-[(R)-phenyl(18O1)methanesulfonyl]benzene (PIN)':46030).
+cites '1-', as the book does for '1-hydrazinylmethanamine (PIN)' and
+'(1-cyclohexylmethanesulfonamido)acetic acid'). The sulfonyl PREFIX is 'phenylmethanesulfonyl'
+('1-methyl-4-[(R)-phenyl(18O1)methanesulfonyl]benzene (PIN)').
 """
 import pytest
 from rdkit import Chem
@@ -30,7 +30,7 @@ ROWS = [
     ("OS(=O)Cc1ccccc1", "phenylmethanesulfinic acid"),
     ("O=S(=O)(N)Cc1ccccc1", "1-phenylmethanesulfonamide"),
     ("O=S(=O)(N)CC1CCCCC1", "1-cyclohexylmethanesulfonamide"),
-    # N-substituted: the N locant and the ring locant stand in one alphanumerical list (:32879,:32881)
+    # N-substituted: the N locant and the ring locant stand in one alphanumerical list
     ("CNS(=O)(=O)Cc1ccccc1", "N-methyl-1-phenylmethanesulfonamide"),
     ("CN(C)S(=O)(=O)Cc1ccccc1", "N,N-dimethyl-1-phenylmethanesulfonamide"),
     ("CCN(C)S(=O)(=O)Cc1ccccc1", "N-ethyl-N-methyl-1-phenylmethanesulfonamide"),
@@ -57,7 +57,7 @@ def test_the_sulfonamido_prefix_is_method_1_with_locant_1(namer):
     # '[(cyclohexylmethanesulfonyl)amino]acetic acid' would be the general-nomenclature method (2)
     row = namer.name_tiered("OC(=O)CNS(=O)(=O)CC1CCCCC1")
     assert row["name"] == "(1-cyclohexylmethanesulfonamido)acetic acid" and row["tier"] == "pin_verified", row
-    assert namer.name("OC(=O)CCNS(=O)(=O)C") == "3-(methanesulfonamido)propanoic acid"      #:33019
+    assert namer.name("OC(=O)CCNS(=O)(=O)C") == "3-(methanesulfonamido)propanoic acid"      #
 
 
 def test_the_sulfonyl_prefix_is_the_methanesulfonyl_form(namer):

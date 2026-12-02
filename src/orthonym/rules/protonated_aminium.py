@@ -1,10 +1,10 @@
 """The '-aminium' name of a protonated chain amine beside a senior neutral group ('1-carboxyethan-1-aminium').
 
- (the Blue Book-18170) ranks '6 Cations' before '7 Acids', so a cation is the principal
-characteristic group and a carboxylic acid the 'carboxy' prefix:29910, '4-carboxy-1-methylpyridin-1-ium
-chloride (PIN)':29914); the cation is named from the largest neutral parent, the amine, by Table 7.4 'amine ->
-aminium':41415, method (1):41431; '3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium bromide (PIN)'
-:31709). The quaternary nitrogen has this name already (``ions.name_quaternary_aminium``); this is the same mechanism
+(the Blue Book) ranks '6 Cations' before '7 Acids', so a cation is the principal
+characteristic group and a carboxylic acid the 'carboxy' prefix ('4-carboxy-1-methylpyridin-1-ium
+chloride (PIN)'); the cation is named from the largest neutral parent, the amine, by Table 7.4 'amine ->
+aminium' (method (1); '3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium bromide (PIN)'
+). The quaternary nitrogen has this name already (``ions.name_quaternary_aminium``); this is the same mechanism
 for a nitrogen that carries hydrogen (-NH3+, -NH2R+, -NHR2+): the amine group is injected as the principal group, the
 neutral amine name is assembled and 'ium' added. An -NH3+ and an aryl nitrogen ('4-carboxyanilinium') are named by the
 pipeline with the amine forced as the principal group (``_reentry_aminium``). A ring nitrogen, a nitrogen on two aryl
@@ -39,7 +39,7 @@ def name_protonated_aminium(mol, cation_site: Dict) -> str:
         # ('[(1S)-1-azaniumylethyl]phosphonate'); an aminium-principal name has no acid suffix left to ionize
         return ''
     if any(_has_hetero_double_bond(nb) for nb in nbrs):
-        return ''   # an N-acyl cation is an amidium ('N-methylacetamidium',:41443), no aminium
+        return ''   # an N-acyl cation is an amidium ('N-methylacetamidium'), no aminium
     n_aryl = sum(1 for nb in nbrs if nb.GetIsAromatic())
     if n_aryl > 1:
         return ''
@@ -70,7 +70,7 @@ def name_protonated_aminium(mol, cation_site: Dict) -> str:
             return ''
         on_chain = [i for i, c in enumerate(chain) if c in carbon_neighbors]
         if len(on_chain) == 1 and on_chain[0] == len(chain) - 1 and len(chain) >= 2:
-            chain.reverse()          # (c): the N-bearing carbon is C1 (as in name_quaternary_aminium)
+            chain.reverse()          # the N-bearing carbon is C1 (as in name_quaternary_aminium)
             features.principal_chain = chain
             features.atom_to_locant = build_atom_to_locant(chain)
         off_chain = [c for c in carbon_neighbors if c not in set(chain)]
@@ -89,7 +89,7 @@ def _reentry_aminium(mol, n_idx: int, fg: str) -> str:
     A primary amine has no N-substituent, so ``_assemble_amine_name`` has nothing to build, and that assembler builds
     no ring parent; the neutral amine is named instead by the pipeline with the amine ``fg`` forced as the principal
     group, the retained-name and amino-acid routes left out (they name the molecule on the acid: 'alanine', 'benzoic
-    acid'), and 'ium' added ('aniline -> anilinium',:41415). Declined when the molecule holds a second amine
+    acid'), and 'ium' added ('aniline -> anilinium'). Declined when the molecule holds a second amine
     nitrogen: the forced suffix would then be 'diamine', which names two cationic centres."""
     from rdkit import Chem
     try:

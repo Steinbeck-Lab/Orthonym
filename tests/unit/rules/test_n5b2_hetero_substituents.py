@@ -1,7 +1,7 @@
 """A fused ring system with ring heteroatoms as a '-yl' prefix (lane N5b step 2).
 
- (the Blue Book): free-valence locants are "as low as is consistent with any
-established numbering of the parent hydride"; (:23710) gives the ring system its fusion
+(the Blue Book): free-valence locants are "as low as is consistent with any
+established numbering of the parent hydride"; gives the ring system its fusion
 name, so the prefix is never a von Baeyer one. A ring nitrogen with indicated or added hydrogen
 (or a hydro prefix) could stand for either tautomer in the InChI, so ``_substituent_name`` reads
 the prefix back through OPSIN with its free valence capped by a hydrogen atom and requires the

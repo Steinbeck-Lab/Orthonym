@@ -16,10 +16,10 @@ Mechanism (REUSED, not re-invented — RESEARCH §Don't-Hand-Roll):
     (``parent_correctness._pc_context``). Production (no reference set) -> ``{}``
     with ZERO OPSIN cost -> byte-identical (SCORE-05).
   - Coarse nodes (``is_coarse_node``, single source of truth) are OMITTED
-    from the score dict : they carry no scoreable substrings; the
+    from the score dict: they carry no scoreable substrings; the
     aggregate confidence is retained for them.
 
-POST-HOC contract (, audit §POST-HOC Byte-Identical Contract): the
+POST-HOC contract (audit §POST-HOC Byte-Identical Contract): the
 ``node_scores`` dict is attached on ``CandidateName`` AFTER ``compute_confidence``
 returns; it NEVER feeds back into ``confidence``.
 
@@ -49,7 +49,7 @@ class NodeScores:
 
     parent_score: float       # node's parent atom set vs reference parent
     locant_score: float       # node's locants vs reference numbering
-    substituent_score: float  # do node.prefixes subtrees match (binary)
+    substituent_score: float  # do node.prefixes[] subtrees match (binary)
 
 
 def _ref_locant_set(ref_name: str) -> set:
@@ -91,14 +91,14 @@ def _candidate_parent_atoms(node: "NameTreeNode", mol: Any) -> Optional[set]:
 
 
 class PerNodeScorer:
-    """Attributes per-node parent/locant/substituent scores off the IR ."""
+    """Attributes per-node parent/locant/substituent scores off the IR."""
 
     @staticmethod
     def score_tree(tree: "NameTreeNode", mol: Any) -> Dict[int, NodeScores]:
         """Return ``{id(node): NodeScores}`` for each STRUCTURED node, or ``{}``.
 
         ``{}`` is returned when: no reference name is set (production
-        byte-identical guard, zero OPSIN cost), the root is coarse , or
+        byte-identical guard, zero OPSIN cost), the root is coarse, or
         the reference name does not OPSIN-parse (no-decision).
         """
         # Lazy import to avoid any assembly<->rules import-cycle at module load.
@@ -185,7 +185,7 @@ _NO_DECISION = NodeScores(0.5, 0.5, 0.5)
 
 
 def _scores_from(node_scores, tree) -> NodeScores:
-    """Aggregate an explicit ``(node_scores, tree)`` pair into comparison-level NodeScores .
+    """Aggregate an explicit ``(node_scores, tree)`` pair into comparison-level NodeScores.
 
     a phase STAGE B: extracted from ``_candidate_scores`` so the Stage-B selector can build a
     comparison key from ``(node_scores_rewritten, tree_rewritten)`` WITHOUT mutating
@@ -205,7 +205,7 @@ def _scores_from(node_scores, tree) -> NodeScores:
 
 
 def _candidate_scores(cand: Any) -> NodeScores:
-    """Aggregate a candidate's tree into comparison-level NodeScores .
+    """Aggregate a candidate's tree into comparison-level NodeScores.
 
     ``parent_score`` and ``substituent_score`` are read from the ROOT node (the
     main parent + whether its immediate substituents match). ``locant_score``
@@ -242,15 +242,15 @@ def compare_by_node_scores(a: Any, b: Any) -> int:
     priority order ``parent_score -> locant_score -> substituent_score``. At
     the first key where they differ, the HIGHER score wins. Returns:
 
-        -1 a is better
-        +1 b is better
-         0 full per-substring tie -> caller defers to the aggregate
+        -1  a is better
+        +1  b is better
+         0  full per-substring tie -> caller defers to the aggregate
             (``select_best_candidate``), a STRICT refinement.
 
     This is NOT a weighted sum (the anti-pattern this phase exists to kill — a
     high ``substituent_score`` must never mask a zero ``parent_score``; the
     parent must be right before locants matter, mirroring IUPAC
-    first-point-of-difference, Blue Book. Pure function: no OPSIN, no
+    first-point-of-difference, Blue Book). Pure function: no OPSIN, no
     mutation, deterministic.
     """
     return compare_scores(_candidate_scores(a), _candidate_scores(b))

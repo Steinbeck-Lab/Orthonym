@@ -1,7 +1,7 @@
 """A suffix on the ring nitrogen of an azine takes added hydrogen.
 
-IUPAC 2013 (the Blue Book) and: 'quinoline-1(2H)-carboxylic acid (PIN)' (:24701,:29894),
-'pyridin-1(2H)-yl (preferred prefix)' (:24703).
+IUPAC 2013 (the Blue Book) and 'quinoline-1(2H)-carboxylic acid (PIN)',
+'pyridin-1(2H)-yl (preferred prefix)'.
 """
 
 import pytest

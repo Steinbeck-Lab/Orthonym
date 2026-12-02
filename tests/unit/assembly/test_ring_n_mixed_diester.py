@@ -1,9 +1,9 @@
 """A ring-nitrogen carboxylic ester and a carboxylic ester on the same ring are the mixed diester of one diacid
 (2026-11-09).
 
-'pyrrolidine-1,2-dicarboxylic acid' is one acid, 'pyrrolidine-1-carboxylic acid (PIN)'), so its two esters
-are named on it with organyl locants, the Blue Book, '1,1-diethyl 3-methyl
-butane-1,1,3-tricarboxylate (PIN)':31783). The PIN tier declined these Boc amino-acid esters.
+'pyrrolidine-1,2-dicarboxylic acid' is one acid ('pyrrolidine-1-carboxylic acid (PIN)'), so its two esters
+are named on it with organyl locants (the Blue Book, '1,1-diethyl 3-methyl
+butane-1,1,3-tricarboxylate (PIN)'). The PIN tier declined these Boc amino-acid esters.
 """
 import pytest
 
@@ -33,8 +33,8 @@ def test_ring_n_mixed_diester(smiles, name):
     ("O=C(OCC1c2ccccc2-c2ccccc21)N1CCC[C@H]1C(=O)OC", "1-[(9H-fluoren-9-yl)methyl] 2-methyl (2S)-pyrrolidine-1,2-dicarboxylate"),
 ])
 def test_a_compound_organyl_behind_its_locant_is_enclosed(smiles, name):
-    """ (the Blue Book): a compound prefix is enclosed, also behind an organyl locant (review 2026-11-09:
-    '2-methyl 1-propan-2-yl...' shipped as a PIN)."""
+    """(the Blue Book): a compound prefix is enclosed, also behind an organyl locant (review 2026-11-09:
+    '2-methyl 1-propan-2-yl ...' shipped as a PIN)."""
     row = Orthonym().name_tiered(smiles)
     assert (row["name"], row["tier"]) == (name, "pin_verified")
 

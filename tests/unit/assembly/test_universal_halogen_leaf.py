@@ -7,9 +7,9 @@ universal best-effort core's chain-spine walk (``_tree_neighbors`` /
 chain-continuation atom, so a fluoroalkyl branch was absorbed into the parent
 skeleton -- a PHANTOM extra carbon plus a dropped halogen:
 
-    ``c1ccccc1C(F)F`` (CHF2, difluoromethyl) -> ``1-fluoroethan-1-yl...`` WRONG
-    ``c1ccccc1C(F)(F)F`` (CF3) -> ``1,1-difluoroethan-1-yl`` WRONG
-    ``CCC(F)F`` / ``CC(F)(F)F`` -> None (whole molecule voids)
+    ``c1ccccc1C(F)F``   (CHF2, difluoromethyl) -> ``1-fluoroethan-1-yl...``  WRONG
+    ``c1ccccc1C(F)(F)F`` (CF3)                  -> ``1,1-difluoroethan-1-yl`` WRONG
+    ``CCC(F)F`` / ``CC(F)(F)F``                  -> None (whole molecule voids)
 
 A halogen is monovalent: it is ALWAYS a terminal substituent and NEVER a
 skeletal chain/replacement atom, so it must be excluded from the chain-spine
@@ -55,7 +55,7 @@ def test_difluoromethyl_on_ring_roundtrips():
     r, verified = _name_and_verify("c1ccccc1C(F)F")
     assert verified == r.name, f"{r.name!r} did not round-trip"
     # roadmap N5f: a methyl group is 'difluoromethyl', never 'difluoromethan-1-yl'
-    # (a), the Blue Book; (1),:15813)
+    # (the Blue Book)
     assert "difluoromethyl" in r.name, f"CHF2 mis-rendered: {r.name!r}"
     assert "fluoroethan" not in r.name, f"phantom carbon leaked: {r.name!r}"
 

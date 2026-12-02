@@ -4,17 +4,17 @@ PIN tier) with an independent full-InChIKey OPSIN round trip.
 
 Blue Book basis per group:
 - ring-attached imidic acid on benzene: (the Blue Book,
-  'benzenecarboximidic acid (PIN)':30000); with other substituents the group
+  'benzenecarboximidic acid (PIN)'); with other substituents the group
   keeps '-1-': '2-(propanimidoylselanyl)benzene-1-carboximidic acid (PIN)'
-  (:32013); demoted: '4-(C-hydroxycarbonimidoyl)benzoic acid (PIN)' (:30033).
-- branched unsaturated substituent chains: (:15800), (b)
-  (:20916), (:21033); parent by (:18875).
-- ring branch on a chain substituent: (:15800), (:3477),
-   (:7444); one-atom terminal hetero prefixes: Appendix 2 (:56167,
-  :55458,:56799).
+  ; demoted: '4-(C-hydroxycarbonimidoyl)benzoic acid (PIN)'.
+- branched unsaturated substituent chains:
+  ; parent by.
+- ring branch on a chain substituent:,
+  ; one-atom terminal hetero prefixes: Appendix 2 (
+  ).
 - 2-component fusion names of an N-H system whose bare name OPSIN reads with a
-  different indicated hydrogen: descriptor (:11911); indicated
-  hydrogen cited, (:14607). The standard InChIKey does not place
+  different indicated hydrogen: descriptor; indicated
+  hydrogen cited,. The standard InChIKey does not place
   a mobile hydrogen, so these rows also compare canonical SMILES.
 """
 import pytest
@@ -38,9 +38,9 @@ PIN_NAMES = [
 
 HYDROXYALKENYL_NAMES = [
     # g2 G2-C8: branched unsaturated substituent chain, numbered from the free
-    # valence; longest chain first, then more multiple bonds
-    # (b):20916,:21033); the ring with more -OH is the parent
-    #:18875).
+    # valence; longest chain first, then more multiple bonds (
+    # (b)); the ring with more -OH is the parent
+    #.
     ("CC(C)(O)/C=C/c1cc(O)ccc1O",
      "2-[(1E)-3-hydroxy-3-methylbut-1-en-1-yl]benzene-1,4-diol"),
     ("CC(C)(O)/C=C/c1ccc(O)cc1", "4-[(1E)-3-hydroxy-3-methylbut-1-en-1-yl]phenol"),
@@ -49,7 +49,7 @@ HYDROXYALKENYL_NAMES = [
     ("CC(C)(O)/C=C/C=C/c1ccc(O)cc1",
      "4-[(1E,3E)-5-hydroxy-5-methylhexa-1,3-dien-1-yl]phenol"),
     ("C=C(C)C(O)c1ccc(O)cc1", "4-(1-hydroxy-2-methylprop-2-en-1-yl)phenol"),
-    # the chain stereocentre keeps its locant,:44643)
+    # the chain stereocentre keeps its locant
     ("C=C[C@](C)(O)CCc1ccc(O)cc1", "4-[(3R)-3-hydroxy-3-methylpent-4-en-1-yl]phenol"),
 ]
 
@@ -68,8 +68,8 @@ RING_BRANCH_NAMES = [
     ("OC(=O)CCC(CC(O)c1ccccn1)C(=O)O",
      "2-[2-hydroxy-2-(pyridin-2-yl)ethyl]pentanedioic acid"),
     # g5 C11 PAH_08: a one-atom terminal hetero substituent on the complex-ring
-    # path is its preferred prefix (Appendix 2,:56167 hydroxy,:55458 amino,
-    #:56799 sulfanyl)
+    # path is its preferred prefix (Appendix 2, hydroxy, amino,
+    # sulfanyl)
     ("CC(C)[C@H]1CC[C@@H](CO)c2c(O)cc(C(=O)O)cc21",
      "(5R,8R)-4-hydroxy-5-(hydroxymethyl)-8-(propan-2-yl)-5,6,7,8-"
      "tetrahydronaphthalene-2-carboxylic acid"),
@@ -81,7 +81,7 @@ RING_BRANCH_NAMES = [
 
 INTERNAL_AND_MARKS_NAMES = [
     # g5 C11 Aminobenzoic_35: internal free valence on a linear FG chain, free
-    # valence lowest; inner mark escalation:7444)
+    # valence lowest; inner mark escalation
     ("CC(=O)[C@@H](C)Nc1ccccc1C(=O)O", "2-{[(2R)-3-oxobutan-2-yl]amino}benzoic acid"),
     ("CC(=O)C(C)Nc1ccccc1C(=O)O", "2-[(3-oxobutan-2-yl)amino]benzoic acid"),
     ("OC(=O)c1ccc(C(C)C(C)=O)cc1", "4-(3-oxobutan-2-yl)benzoic acid"),
@@ -94,8 +94,8 @@ INTERNAL_AND_MARKS_NAMES = [
     ("CC1=CC=C(C=C1)CN2C3=CC=CC=C3[C@@](C2=O)(CC(=O)C4=C(C=C(C=C4)C)C)O",
      "(3R)-3-[2-(2,4-dimethylphenyl)-2-oxoethyl]-3-hydroxy-1-[(4-methylphenyl)"
      "methyl]-1,3-dihydro-2H-indol-2-one"),
-    # one-carbon substituent: descriptor without locant:45031,
-    #:44643)
+    # one-carbon substituent: descriptor without locant (
+    #)
     ("OC(=O)c1ccc([C@H](O)Cl)cc1", "4-[(R)-chloro(hydroxy)methyl]benzoic acid"),
     ("O=c1ccoc([C@H](O)c2ccccc2)c1", "2-[(R)-hydroxy(phenyl)methyl]-4H-pyran-4-one"),
     ("OC(=O)c1ccc([C@@H](O)c2ccccc2)cc1", "4-[(S)-hydroxy(phenyl)methyl]benzoic acid"),
@@ -103,7 +103,7 @@ INTERNAL_AND_MARKS_NAMES = [
 
 SATURATED_CHALCOGEN_RING_NAMES = [
     # g3 C17b rt75_170: decorated saturated chalcogen heteromonocycles take the
-    # Hantzsch-Widman stem:8224), heteroatoms lowest then the
+    # Hantzsch-Widman stem, heteroatoms lowest then the
     # free valence
     ("C=C[C@](C)(O)CCC=C(C)CCC1OC(C)(C)OC1(C)C",
      "(3R)-3,7-dimethyl-9-(2,2,5,5-tetramethyl-1,3-dioxolan-4-yl)nona-1,6-dien-3-ol"),
@@ -139,7 +139,7 @@ def test_pin_name(smiles, expected):
 
 
 def test_imidic_acid_never_outranks_a_thioic_s_acid():
-    """A carbothioic S-acid is senior to an imidic acid; SENIORITY_ORDER
+    """A carbothioic S-acid is senior to an imidic acid (SENIORITY_ORDER
     rank 2 vs 11) though the benzene suffix list does not rank it: the thioic
     acid stays the suffix and the imidic acid is the 'C-hydroxycarbonimidoyl'
     prefix, as before the imidic acid had a suffix form on benzene."""
@@ -185,7 +185,7 @@ def test_dihydro_pyrrolopyrrole_is_not_named_bare():
 def test_oxo_on_free_valence_acyl_form_is_not_labelled_pin(smi):
     """A '1-oxo...yl' / '...oxomethyl' acyl spelling (oxo on the free-valence
     carbon with another group) is not the PIN -- the acyl/carbamoyl prefix is
-    , -- so the name ships below pin_verified (honest
+    -- so the name ships below pin_verified (honest
     demotion; these two m1500 rows were pin_verified before j6) and still
     round-trips."""
     r = Orthonym().name_tiered(smi)
@@ -204,7 +204,7 @@ def test_oxo_on_free_valence_acyl_form_is_not_labelled_pin(smi):
 ])
 def test_ring_branch_does_not_preempt_multiplicative(smiles):
     """A ring branch that would make the molecule a multiplicative candidate
-    (identical units, is not named by the ring-branch producer: the
+    (identical units) is not named by the ring-branch producer: the
     PIN tier must not ship a substitutive '(...-phenylethyl)benzene' /
     '...(phenyl)methyl]benzene' / '4-[2-(4-carboxyphenyl)-2-oxoethyl]benzoic
     acid' at pin_verified (without the guard: '(1-chloro-2-phenylethyl)
@@ -306,9 +306,9 @@ def _perm(n, seed):
 
 _NAMED_AT_THE_PIN = {
     "NC1CCc2ccc(O)cc2C1": "7-amino-5,6,7,8-tetrahydronaphthalen-2-ol",
-    # The partly saturated producer now declines a principal group it cannot write as a suffix,
+    # The partly saturated producer now declines a principal group it cannot write as a suffix (
     # the Blue Book), so the suffix producer names these with the PINs listed below; the suffix takes the
-    # lowest locant before the hydro prefixes,:24890).
+    # lowest locant before the hydro prefixes.
     "NC(=O)C1CCc2cc(O)ccc2C1": "6-hydroxy-1,2,3,4-tetrahydronaphthalene-2-carboxamide",
     "NC(=O)C1CCc2ccccc2C1": "1,2,3,4-tetrahydronaphthalene-2-carboxamide",
     "N#CC1CCc2ccccc2C1": "1,2,3,4-tetrahydronaphthalene-2-carbonitrile",
@@ -323,7 +323,7 @@ _NAMED_AT_THE_PIN = {
 ])
 def test_no_suffix_less_name_at_pin_verified(smiles):
     """A suffix-capable principal characteristic group is never cited only as a
-    prefix at pin_verified,: Step 0a declines a one-atom -OH /
+    prefix at pin_verified: Step 0a declines a one-atom -OH /
     -NH2 of the principal class, and the partially saturated carbocycle path
     records its suffix-less names non-PIN. Whatever ships round-trips."""
     r = Orthonym().name_tiered(smiles)
@@ -333,7 +333,7 @@ def test_no_suffix_less_name_at_pin_verified(smiles):
         # the hydroxy-aminotetralin is now named with its PIN: the -ol suffix, the amine a prefix. The
         # tetralin-class veto used to suppress it (partial_sat_sp3_substituent_drop answered "dropped" for
         # every name when the hydro-fused producer refused). change-asserted-value:
-        # (the Blue Book) class 17 hydroxy compounds before class 19 amines, (:24221)
+        # (the Blue Book) class 17 hydroxy compounds before class 19 amines
         # hydro prefixes; independent check = the read-back below; mutation =
         # tests/unit/perception/test_partial_sat_veto_scope.py.
         assert (r["name"], r["tier"]) == (_NAMED_AT_THE_PIN[smiles], "pin_verified"), r

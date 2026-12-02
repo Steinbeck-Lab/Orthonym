@@ -1,6 +1,6 @@
 """Radical ions from mononuclear ionic parent hydrides.
 
-the Blue Book-43422: the ionic parent hydride's name + 'yl'/'ylidene', "with
+the Blue Book: the ionic parent hydride's name + 'yl'/'ylidene', "with
 elision of the final letter 'e'". '-ylium' cations are NOT radical ions even
 though RDKit counts their empty orbital as two radical electrons; they keep their
 names (user decision Q2 = A: a separate build).
@@ -38,7 +38,7 @@ def _carbon_free(smiles):
 def _name(smiles):
     # a carbon-free radical ion has a preselected name at most, so the default tier declines it (user decision
     # 2026-11-02; PREFERRED IUPAC NAMES, the Blue Book: the label 'PIN' goes to names of compounds "that
-    # also contain at least one carbon atom in their structure";:2058): the strict path's row is asserted
+    # also contain at least one carbon atom in their structure"): the strict path's row is asserted
     if (smiles in DEFAULT_TIER_DECLINES or _carbon_free(smiles)) and default_tier_rule_applies():
         return declined_pin_row(smiles)
     with jvm_slots(1, purpose="test-radical-b11"):
@@ -47,11 +47,11 @@ def _name(smiles):
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", [
-    ("C[B-](C)C", "trimethylboranuidyl"),                    # (PIN):43430
-    ("COC(=O)[C-]", "(methoxycarbonyl)methanidylidene"),      # (PIN):43439
-    ("[CH2+]", "methyliumyl"),                                # (PIN):43443
-    ("CCC[OH+]", "propyloxidaniumyl"),                        # (PIN):43515
-    ("CC(=O)[N-]", "acetylazanidyl"),                         # (PIN):43517
+    ("C[B-](C)C", "trimethylboranuidyl"),                    # (PIN)
+    ("COC(=O)[C-]", "(methoxycarbonyl)methanidylidene"),      # (PIN)
+    ("[CH2+]", "methyliumyl"),                                # (PIN)
+    ("CCC[OH+]", "propyloxidaniumyl"),                        # (PIN)
+    ("CC(=O)[N-]", "acetylazanidyl"),                         # (PIN)
 ])
 def test_radical_ion(smiles, expected):
     row = _name(smiles)
@@ -59,8 +59,8 @@ def test_radical_ion(smiles, expected):
     assert same_canonical_smiles(expected, smiles)
 
 
-# 'azanidyl' is the preselected name (:43426): a carbon-free compound has a
-# preselected name at most, the Blue Book;:2062).
+# 'azanidyl' is the preselected name: a carbon-free compound has a
+# preselected name at most (the Blue Book).
 @pytest.mark.opsin_gate
 def test_carbon_free_radical_ion_is_a_preselected_name():
     # Changed asserted label (2026-11-02, user decision "decide what the Blue Book says",
@@ -73,12 +73,12 @@ def test_carbon_free_radical_ion_is_a_preselected_name():
 
 # "RADICAL IONS DERIVED FROM PARENT HYDRIDES" (the Blue Book): a radical ion is the 'yl' of its ionic
 # parent hydride, which holds the atom's bonds, hydrogens and radical electrons together. A sulfur or selenium cation
-# with four bonds and a radical electron is the 'yl' of λ4-sulfanium "Nonstandard bonding numbers",:2756;
+# with four bonds and a radical electron is the 'yl' of λ4-sulfanium ("Nonstandard bonding numbers";
 # "General rule for systematically naming cationic centers in parent hydrides", 'tetrafluoro(methyl)-
-# λ4-sulfanium (PIN)',:41384); 'tetramethylsulfaniumyl' is the 'yl' of
+# λ4-sulfanium (PIN)'); 'tetramethylsulfaniumyl' is the 'yl' of
 # sulfanium, which has two hydrogens to substitute. A phosphorus anion with three bonds and a radical electron is the
-# 'yl' of phosphanuide "Anions formed by addition of hydride ions", '(CH3)4P- tetramethylphosphanuide (PIN)
-# tetramethyl-λ5-phosphanide',:41106), not of phosphanide.
+# 'yl' of phosphanuide ("Anions formed by addition of hydride ions", '(CH3)4P- tetramethylphosphanuide (PIN)
+# tetramethyl-λ5-phosphanide'), not of phosphanide.
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", [
     ("C[S+](C)(C)C", "tetramethyl-λ4-sulfaniumyl"),
@@ -116,19 +116,19 @@ def test_radical_ion_parent_hydride(smiles, expected):
 
 
 # "Radical ions on ionic suffix groups" (the Blue Book): "When ions
-# may be named by using modified suffixes (see and, the
+# may be named by using modified suffixes (see and), the
 # suffixes denoting radical centers are added to the name of the cationic or anionic
-# parent hydride" -- 'benzenaminiumyl (PIN)' (:43501), 'methanaminidyl (PIN)' (:43503),
-# 'methanaminiumyl (PIN)' (:17608); an acyl group on N+ gives an amide cation
-# (Table 7.4:41421 'amidium'). The round-trip parser reads none of those PINs, so they
+# parent hydride" -- 'benzenaminiumyl (PIN)', 'methanaminidyl (PIN)',
+# 'methanaminiumyl (PIN)'; an acyl group on N+ gives an amide cation
+# (Table 7.4 'amidium'). The round-trip parser reads none of those PINs, so they
 # cannot be verified: the verified azanium/azanide name ships, never as pin_verified.
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", [
-    ("C[NH2+]", "methylazaniumyl"),          # PIN methanaminiumyl (:17608)
-    ("[NH2+]c1ccccc1", "phenylazaniumyl"),   # PIN benzenaminiumyl (:43501)
+    ("C[NH2+]", "methylazaniumyl"),          # PIN methanaminiumyl
+    ("[NH2+]c1ccccc1", "phenylazaniumyl"),   # PIN benzenaminiumyl
     ("C[N+](C)C", "trimethylazaniumyl"),     # PIN N,N-dimethylmethanaminiumyl
     ("CC(=O)[NH2+]", "acetylazaniumyl"),     # amidium-based PIN (Table 7.4)
-    ("C[N-]", "methylazanidyl"),             # PIN methanaminidyl (:43503)
+    ("C[N-]", "methylazanidyl"),             # PIN methanaminidyl
 ])
 def test_suffix_parent_radical_ion_is_not_pin_verified(smiles, expected):
     row = _name(smiles)

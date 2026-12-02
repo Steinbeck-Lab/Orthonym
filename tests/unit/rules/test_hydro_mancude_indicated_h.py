@@ -1,35 +1,35 @@
-""" hydro prefixes on mancude HW heteromonocycles whose PARENT itself
-requires indicated hydrogen (4H-1,3-oxazine, 2H-pyran, 2H-pyrrole,...).
+"""hydro prefixes on mancude HW heteromonocycles whose PARENT itself
+requires indicated hydrogen (4H-1,3-oxazine, 2H-pyran, 2H-pyrrole, ...).
 
 Governing rules (all opened, heading + decisive sentence):
 
-* ** "NAMES MODIFIED BY 'HYDRO' AND 'DEHYDRO' PREFIXES"**
-  (``the Blue Book``), sentence ``:24167`` -- "When along with the endings
+* "NAMES MODIFIED BY 'HYDRO' AND 'DEHYDRO' PREFIXES"**
+  (the Blue Book), sentence -- "When along with the endings
   'ene' and 'yne' they are used to modify parent hydrides, they are regulated by
   the principle of lowest locants, in accord with the numbering of the parent
   hydride and *after priority has been given to indicated hydrogen*, added
   indicated hydrogen, and suffixes, when present, as specified in the general
   rules for numbering."
-* ** "Hantzsch-Widman heteromonocycles"** (``:24170``), sentence
-  ``:24171`` -- "'Hydro' prefixes added to names of fully unsaturated
+* "Hantzsch-Widman heteromonocycles"**, sentence
+  -- "'Hydro' prefixes added to names of fully unsaturated
   Hantzsch-Widman rings lead to preferred IUPAC names for partially unsaturated
   rings."
-* ** "NUMBERING"** (``:3219``) -- decreasing seniority for low locants:
-  (a) fixed numbering ``:3225``; **(b) indicated hydrogen** ``:3246``;
+* "NUMBERING"** -- decreasing seniority for low locants:
+  (a) fixed numbering; **(b) indicated hydrogen**;
   (c) suffixes; (d) added indicated hydrogen; **(e)(i) hydro/dehydro prefixes**
-  ``:3287``. Indicated hydrogen therefore outranks the hydro prefixes.
-* ** "Indicated hydrogen"** (``:3557``), decisive sentence ``:3721`` --
-  "In general nomenclature, indicated hydrogen may be omitted... However, in a
+  . Indicated hydrogen therefore outranks the hydro prefixes.
+* "Indicated hydrogen"**, decisive sentence --
+  "In general nomenclature, indicated hydrogen may be omitted ... However, in a
   preferred IUPAC name a locant and the symbol '*H*' must be cited."
-* **** (``:17311``) -- "For heteromonocyclic parent hydrides, when there
+* -- "For heteromonocyclic parent hydrides, when there
   is a choice heteroatoms have the lower possible locants, then indicated
   hydrogen atoms, followed by free valence suffixes and finally 'hydro'
-  prefixes." Its example ``3,4-dihydro-2H-pyran-3-yl (preferred prefix)``
-  (``:17317``) fixes the *spelling*: hydro locants, then the indicated-hydrogen
+  prefixes."  Its example ``3,4-dihydro-2H-pyran-3-yl (preferred prefix)``
+  fixes the *spelling*: hydro locants, then the indicated-hydrogen
   term, then the stem.
 
 The defect these tests lock down: the ring was emitted as its MANCUDE parent
-(``1,3-oxazine``), which is a different molecule -- two hydrogens fewer. That is
+(``1,3-oxazine``), which is a different molecule -- two hydrogens fewer.  That is
 a formula change, not a spelling slip.
 """
 
@@ -66,22 +66,22 @@ FAMILY = [
 ]
 
 # Rows quoted VERBATIM from the Blue Book, section "General
-# methodology" (``the Blue Book``). ``2,7-dihydro-1H-azepine`` (``:16903``)
+# methodology" (the Blue Book). ``2,7-dihydro-1H-azepine``
 # is the boundary row that refutes the naive "hydro = the parent's double-bonded
 # atoms that lost their bond" model: 1H-azepine is unsaturated at 2-3/4-5/6-7
-# but this molecule is unsaturated at 3-4/5-6. If the implementation ever
+# but this molecule is unsaturated at 3-4/5-6.  If the implementation ever
 # regresses to that model, this row goes red first.
 BLUEBOOK_VERBATIM = [
-    ("N1=CCCCC=C1", "4,5-dihydro-3H-azepine"),        # BB:16888
-    ("N1CC=CC=CC1", "2,7-dihydro-1H-azepine"),        # BB:16903
-    ("S1C=CNCCC1", "4,5,6,7-tetrahydro-1,4-thiazepine"),  # BB:16901
-    ("P1CCC=C1", "2,3-dihydro-1H-phosphole"),         # BB:16905
-    ("C1CC=NC1", "3,4-dihydro-2H-pyrrole"),           # BB:16896
-    ("C1C=CC=CN1", "1,2-dihydropyridine"),            # BB:16899
+    ("N1=CCCCC=C1", "4,5-dihydro-3H-azepine"),        # the Blue Book
+    ("N1CC=CC=CC1", "2,7-dihydro-1H-azepine"),        # the Blue Book
+    ("S1C=CNCCC1", "4,5,6,7-tetrahydro-1,4-thiazepine"),  # the Blue Book
+    ("P1CCC=C1", "2,3-dihydro-1H-phosphole"),         # the Blue Book
+    ("C1CC=NC1", "3,4-dihydro-2H-pyrrole"),           # the Blue Book
+    ("C1C=CC=CN1", "1,2-dihydropyridine"),            # the Blue Book
 ]
 
 # Parents that need NO indicated hydrogen but whose HW name is digit-initial --
-# the same code path, previously refused by a 'parent_name[:1].isdigit' gate.
+# the same code path, previously refused by a 'parent_name[:1].isdigit()' gate.
 FAMILY_NO_IH = [
     ("O1CCOC=C1", "2,3-dihydro-1,4-dioxine"),
 ]
@@ -124,7 +124,7 @@ def test_controls_unchanged(smiles, expected):
 
 @pytest.mark.parametrize("smiles,expected", FAMILY + FAMILY_NO_IH)
 def test_emitted_name_preserves_molecular_formula(smiles, expected):
-    """The defect was a two-hydrogen drop. A hydro name must describe a ring
+    """The defect was a two-hydrogen drop.  A hydro name must describe a ring
     with the SAME formula as the input ring, so assert the formula directly
     rather than trusting the string."""
     mol = Chem.MolFromSmiles(smiles)
@@ -156,8 +156,8 @@ def test_fails_closed_on_exocyclic_double_bond():
 #
 # The four guards below are unreachable THROUGH ``name_heterocycle`` because the
 # retained-name lookup (``data/retained_names.py``) and the upstream
-# "fully saturated -> return None" check short-circuit first. Mutation testing
-# proved it: mutating each guard left the black-box tests entirely green. They
+# "fully saturated -> return None" check short-circuit first.  Mutation testing
+# proved it: mutating each guard left the black-box tests entirely green.  They
 # are therefore exercised directly on ``_mancude_hydro_name`` /
 # ``_ring_perfect_matchings``.
 # ---------------------------------------------------------------------------
@@ -176,10 +176,10 @@ def _ring_only(smiles):
 
 def test_exocyclic_double_bond_refused_whitebox():
     """``C1NOC(=O)C=N1`` is a corpus row (benchmarks) whose ring carbon carries
-    an exocyclic C=O. That carbon has no ring double bond, so without the
+    an exocyclic C=O.  That carbon has no ring double bond, so without the
     exocyclic gate it would be miscounted as a hydro position and the ring would
-    be named ``3,6-dihydro-2H-1,2,4-oxadiazine`` -- a wrong molecule. The
-    exocyclic carbon belongs to a suffix 'added indicated hydrogen'),
+    be named ``3,6-dihydro-2H-1,2,4-oxadiazine`` -- a wrong molecule.  The
+    exocyclic carbon belongs to a suffix ('added indicated hydrogen'),
     not to a hydro prefix."""
     mol, ring = _ring_only("C1NOC(=O)C=N1")
     assert _mancude_hydro_name(mol, ring) is None
@@ -204,8 +204,8 @@ def test_ring_perfect_matchings_contract():
     """The two structure proofs both rest on this helper.
 
     A full even cycle admits TWO perfect matchings -- which is exactly why the
-    reconstruction proof demands uniqueness before trusting a placement. A path
-    admits one. A vertex set with an isolated member admits none, which is how
+    reconstruction proof demands uniqueness before trusting a placement.  A path
+    admits one.  A vertex set with an isolated member admits none, which is how
     an illegitimate indicated-hydrogen position is rejected."""
     eligible6 = [True] * 6
     assert len(_ring_perfect_matchings(6, set(range(6)), eligible6)) == 2
@@ -222,25 +222,25 @@ def test_ring_perfect_matchings_contract():
 # ---------------------------------------------------------------------------
 # (the Blue Book) states the complete cascade verbatim:
 # "When heteroatoms of different kinds are present, the locant '1' is given to
-# the heteroatom first cited in the order of seniority given above. The
+# the heteroatom first cited in the order of seniority given above.  The
 # direction of numbering is then chosen to give lower locants to the heteroatoms
 # as a set without regard to the kind of heteroatom, and then, if necessary,
-# according to the order of seniority above. Low locants are assigned first to
-# the heteroatoms and then to unsaturated sites. When required, locants for
+# according to the order of seniority above.  Low locants are assigned first to
+# the heteroatoms and then to unsaturated sites.  When required, locants for
 # indicated hydrogen atoms are assigned in accordance with."
 # (":8284") gives the same first two criteria for Hantzsch-Widman
 # rings specifically.
 #
-# Senior-at-1 outranks the lowest locant set. These N-O-N / N-S-N rings are the
+# Senior-at-1 outranks the lowest locant set.  These N-O-N / N-S-N rings are the
 # discriminating case: the heteroatoms are contiguous, so numbering from a ring
-# N gives the set {1,2,3} while numbering from the ring O gives {1,2,5}. The
+# N gives the set {1,2,3} while numbering from the ring O gives {1,2,5}.  The
 # set rule alone would pick {1,2,3} and produce '...-2,1,3-oxadiazole'; the Blue
 # Book names this ring system 1,2,5-oxadiazole (":14717", formerly furazan).
 #
 # All three rows below were found by exhaustively enumerating every 5-, 6- and
 # 7-membered ring over {C,N,O,S} (12,923 rings) and comparing against mutants;
 # they are the falsifiers for the numbering cascade, the indicated-hydrogen
-# validity check and the reconstruction proof. Each is OPSIN round-tripped.
+# validity check and the reconstruction proof.  Each is OPSIN round-tripped.
 # ---------------------------------------------------------------------------
 
 P22_2_2_1_3_ROWS = [
@@ -283,9 +283,9 @@ def test_hydro_never_lands_on_a_ring_oxygen():
 
 
 def test_indicated_hydrogen_position_5_is_structurally_invalid():
-    """For 1,3-oxazine (O1, N3) the saturated positions are 4, 5 and 6. Putting
+    """For 1,3-oxazine (O1, N3) the saturated positions are 4, 5 and 6.  Putting
     the indicated hydrogen at 5 isolates C6 -- its only other neighbour is the
-    ring O -- so no mancude parent exists and '5H' must never be chosen. This
+    ring O -- so no mancude parent exists and '5H' must never be chosen.  This
     is what forces ``4H`` rather than a bare lowest-locant pick over {4,5,6}."""
     eligible = [False, True, True, True, True, True]  # position 0 = O1
     # removing position 4 (locant 5) leaves C6 isolated -> no mancude parent

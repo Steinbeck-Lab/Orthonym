@@ -2,7 +2,7 @@
 
 WHAT BROKE, AND WHY THE GATE WAS THE ONLY THING THAT SAW IT
 ----------------------------------------------------------
- added `is_substituted_substituent(prefix_form)` as a third disjunct to
+added `is_substituted_substituent(prefix_form)` as a third disjunct to
 the ENCLOSURE decision in `polyfunctional.format_fg_prefix`, so that enclosing
 marks would stop being held by the multiplier WORD (the real I13 defect:
 `1,3-bis(phosphonooxy)propan-2-ol` had collapsed to `1,3-diphosphonooxypropan-2-ol`).
@@ -14,14 +14,14 @@ deliberately looks THROUGH enclosing marks — `naming_utils.py`:
     # A fully enclosed token is a single component: decide on its interior
     # (`(2-chloroethyl)` is substituted, `(propan-2-yl)` is not).
     if _is_fully_enclosed(work):
-        return is_substituted_substituent(work[1:-1],...)
+        return is_substituted_substituent(work[1:-1], ...)
 
 so `is_substituted_substituent('(dimethylamino)')` is `True`. Callers legitimately
 pre-enclose (`polyfunctional.py:1693` passes `f"({_oxa}imino)"` verbatim), and the
 result was a second enclosure plus a lost hyphen:
 
-    methyl 4-(dimethylamino)-4-(ethylimino)butanoate <- gold, and correct
-    methyl 4-[(dimethylamino)]4-[(ethylimino)]butanoate <- shipped at 64af6b2f
+    methyl 4-(dimethylamino)-4-(ethylimino)butanoate      <- gold, and correct
+    methyl 4-[(dimethylamino)]4-[(ethylimino)]butanoate   <- shipped at 64af6b2f
 
 Four gold TARGET rows regressed (gate `target_passes` 1641 -> 1637). **Every one of
 the four still round-trips through OPSIN cleanly**, which is exactly why no RT-based
@@ -37,20 +37,20 @@ double-enclosure at all, on the escalated prefix the module's own comment
 documents (`polyfunctional.py:407`, `'[(methylcarbamoyl)amino]'`, W2F-P6):
 
     _join_prefixes(['2-[(methylcarbamoyl)amino]', '4-methyl'])
-        -> '2-[(methylcarbamoyl)amino]4-methyl' (no hyphen)
+        -> '2-[(methylcarbamoyl)amino]4-methyl'      (no hyphen)
 
 Both are pinned here so neither can regress silently again.
 
 BLUE BOOK
 ---------
-`****` (the Blue Book), verbatim: "*Parentheses are used around
-compound (see and complex (see prefixes; after the
+`` (the Blue Book), verbatim: "*Parentheses are used around
+compound and complex prefixes; after the
 multiplicative prefixes 'bis', 'tris', etc.*" — a requirement already SATISFIED by
 the marks the caller supplied.
 
-`### **** Multiple types of enclosing marks` (:7444), verbatim at:7446:
+`### Multiple types of enclosing marks`, verbatim at:
 "*When multiple types of enclosing marks are required, the nesting order is as
-follows: {[({})]}, etc.*" — a further type is taken only when one is
+follows: {[({[( )]})]}, etc.*" — a further type is taken only when one is
 REQUIRED, so a prefix already carrying its outermost marks does not take another.
 
 (The section heading is "Multiple types of enclosing marks". An earlier draft of

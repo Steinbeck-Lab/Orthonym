@@ -1,5 +1,5 @@
-"""The head locants of a multiplicative name number the multiplied parent unit "Multiplicative name
-formation", the Blue Book (a); '2,2'-{oxybis[(1E)-ethene-2,1-diyl-4,1-phenylene]}dipropanoic acid (PIN)',:50799).
+"""The head locants of a multiplicative name number the multiplied parent unit ("Multiplicative name
+formation", the Blue Book (a); '2,2'-{oxybis[(1E)-ethene-2,1-diyl-4,1-phenylene]}dipropanoic acid (PIN)').
 A locant higher than the chain parent's length belongs to a ring prefix, so the name is no PIN
 (validation/spelling/checks_multiplied_locants.py).
 """

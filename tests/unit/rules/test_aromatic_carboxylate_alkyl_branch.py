@@ -6,8 +6,8 @@ substituent is a plain n-alkyl.
 tier declined sodium 4-isopropylbenzoate although its acid, '4-(propan-2-yl)benzoic acid', is
 named. A branched or unsaturated substituent now leaves the handler to the neutral-acid route,
 which names it ('4-(propan-2-yl)benzoate'; propan-2-yl is the preferred prefix of the isopropyl
-group,, the Blue Book,:15946; '2-methylpropyl (preferred prefix) (not isobutyl)',
-:16412). Benzoic acid is the retained parent,:29717).
+group, the Blue Book; '2-methylpropyl (preferred prefix) (not isobutyl)',
+). Benzoic acid is the retained parent.
 """
 import pytest
 

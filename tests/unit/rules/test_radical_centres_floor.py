@@ -5,19 +5,19 @@ OPSIN (``-r``) reads it back to the same graph, radical placement included
 (``validation.radical_identity``). Three rules decide how a centre is carried.
 
 * A divalent or trivalent centre is cited by the lambda convention, "The λ-convention"
-  (the Blue Book, sentence:40562): "Divalent and trivalent radical centers in a parent hydride formally
+  (the Blue Book, sentence): "Divalent and trivalent radical centers in a parent hydride formally
   derived by the removal of two or three hydrogen atoms from the same skeletal atom in its standard valence state
-  may be described by the λ-convention (see. Locants for the radical centers are followed by the symbol
+  may be described by the λ-convention. Locants for the radical centers are followed by the symbol
   λ^n, where 'n' is the bonding number of the skeletal atom. This method is only for general nomenclature."
   So the names below are labelled ``systematic_verified`` and never ``pin_verified``.
 * A monovalent centre has no lambda (the same sentence names two and three removed hydrogens only): it is the free
   valence of the parent. "CHOICE OF PARENT RADICAL" (the Blue Book), criterion (a): the "Parent with
   the maximum number of radical centers of any kind in a single parent structure"; "Multiple radical
-  centers (polyradicals)" (:40524): the suffix 'yl' for each monovalent centre with the numerical prefixes
+  centers (polyradicals)": the suffix 'yl' for each monovalent centre with the numerical prefixes
   ('propane-1,2,3-triyl').
-* A monovalent centre that no one parent carries has no name here (the book's 'ylo',, the Blue Book, is
+* A monovalent centre that no one parent carries has no name here (the book's 'ylo', the Blue Book, is
   not read by OPSIN), and the molecule keeps its abstention: never 'λ3-silyl' for a monovalent centre. Centres in
-  separate identical parts of a molecule are the exception, ``assembly/radical_assembly.py`` "ASSEMBLIES OF
+  separate identical parts of a molecule are the exception``assembly/radical_assembly.py`` ("ASSEMBLIES OF
   PARENT RADICALS", the Blue Book): two dimethylsilyl radicals on one benzene ring are '(benzene-1,2-diyl)bis(dimethylsilyl)',
   which this test used to list as declined (the ring atoms between the two centres are not a chain,
   and puts the centres on ONE parent; covers radical centres "located in different parts of the structure").
@@ -55,9 +55,9 @@ LAMBDA_ROWS = [
     # atom of the chain, which cites no lambda on a carbon atom
     ("[CH]P([CH])CP([CH])CP([CH])CP([CH])[CH]", "1,1,3,5,7,7-hexa(λ2-methyl)-1,3,5,7-tetraphosphaheptane"),
     ("C=C([CH])COCC(=O)OC([CH])([CH])[CH]", "2-(λ2-methyl)-3-{2-oxo-2-[tri(λ2-methyl)methoxy]ethoxy}prop-1-ene"),
-    # a skeletal centre: the symbol follows the locant of the atom, the Blue Book)
+    # a skeletal centre: the symbol follows the locant of the atom (the Blue Book)
     ("C1CC[Si]CC1C[B]", "3-[(λ1-boranyl)methyl]-1λ2-silacyclohexane"),
-    # one monovalent centre (the free valence: the parent hydride radical 'silyl',, the Blue Book)
+    # one monovalent centre (the free valence: the parent hydride radical 'silyl', the Blue Book)
     # and one trivalent one (lambda) in one name
     ("CC[Si](C)CC[Si]", "ethyl(methyl)[2-(λ1-silyl)ethyl]silyl"),
     # the monovalent centre is an amino nitrogen: its group closes the free valence, the boron is cited inside it
@@ -120,7 +120,7 @@ def test_a_monovalent_centre_no_parent_carries_is_not_named_with_a_lambda(smiles
     ("[Si]C", 0, 1),           # silicon, one bond, three electrons
     ("Cl[C]Cl", 1, 2),         # 'dichloro-λ2-methane'
     ("c1ccccc1[N]", 6, 1),     # 'phenyl-λ1-azane'
-    ("C[Si](C)C", 1, None),    # monovalent: no lambda licenses two and three removed hydrogens)
+    ("C[Si](C)C", 1, None),    # monovalent: no lambda (licenses two and three removed hydrogens)
     ("[CH3]", 0, None),
     ("[B-](C)(C)C", 0, None),  # no radical
 ])

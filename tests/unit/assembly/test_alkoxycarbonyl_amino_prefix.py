@@ -1,6 +1,6 @@
 """C4d — the chalcogen-rooted acyl-amino prefix class, ``R-X-CO-NH-``.
 
-A carbamate (Boc, Cbz, Fmoc, methoxycarbonyl,...) is an ester of carbamic
+A carbamate (Boc, Cbz, Fmoc, methoxycarbonyl, ...) is an ester of carbamic
 acid, not an acyl of a carboxylic acid, so no CARBON COUNT can describe it.
 Both count-based emitters proved it: one stops at the heteroatom and counts only
 the carbonyl carbon, so it returned 1 for a true formyl ``H-CO-NH-`` AND for
@@ -11,19 +11,19 @@ the organyl beyond it, spelling ``CH3-S-CO-NH-`` 'ethanoylamino'.
 The Blue Book builds the prefix by CONCATENATION onto the
 chalcogen-group prefix:
 
-  BB 18116 -CO-O-CH2-C6H5 (benzyloxy)carbonyl (preferred prefix)
-  BB 18128 CH3-CO-S-CO- (acetylsulfanyl)carbonyl (preferred prefix)
-  BB 31698 names -CO-OR' 'alkoxycarbonyl'
+  the Blue Book -CO-O-CH2-C6H5 (benzyloxy)carbonyl (preferred prefix)
+  the Blue Book CH3-CO-S-CO- (acetylsulfanyl)carbonyl (preferred prefix)
+  the Blue Book names -CO-OR' 'alkoxycarbonyl'
 
 Bare-vs-marked is the / simple-vs-compound split: the
-retained contractions are SIMPLE (BB 27667), so *tert*-butoxy concatenates bare
-(BB 54417 ``N2-(tert-butoxycarbonyl)-L-lysine``) while the concatenated
-``benzyloxy`` is COMPOUND (BB 27633) and takes marks (BB 54422
+retained contractions are SIMPLE (the Blue Book), so *tert*-butoxy concatenates bare
+(the Blue Book ``N2-(tert-butoxycarbonyl)-L-lysine``) while the concatenated
+``benzyloxy`` is COMPOUND (the Blue Book) and takes marks (the Blue Book
 ``N5-acetyl-N2-[(benzyloxy)carbonyl]-L-glutamine``); both.
 
-``amino`` is the morpheme (BB 26314), and the assembled shape is the
-Blue Book's own (BB 33213 ``[(methanesulfinothioyl)amino]acetic acid (PIN)``).
-Parent selection is / (BB 30676): "A carboxylic acid named by
+``amino`` is the morpheme (the Blue Book), and the assembled shape is the
+Blue Book's own (the Blue Book ``[(methanesulfinothioyl)amino]acetic acid (PIN)``).
+Parent selection is / (the Blue Book): "A carboxylic acid named by
 means of a suffix is senior to a derivative of carbonic acid formed by
 functional replacement", so the acid is the parent and the carbamate is the
 prefix.
@@ -73,19 +73,19 @@ class TestPrimitiveMorphology:
     """The prefix core, straight from the primitive."""
 
     @pytest.mark.parametrize("smiles,expected", [
-        # BB 54417: tert-butoxy is a SIMPLE retained prefix -> concatenates bare.
+        # the Blue Book: tert-butoxy is a SIMPLE retained prefix -> concatenates bare.
         ("OC(=O)CNC(=O)OC(C)(C)C", "(tert-butoxycarbonyl)amino"),
-        # BB 56312 methoxycarbonyl*, BB 56003 ethoxycarbonyl* -- also simple.
+        # the Blue Book methoxycarbonyl*, the Blue Book ethoxycarbonyl* -- also simple.
         ("OC(=O)CNC(=O)OC", "(methoxycarbonyl)amino"),
         ("OC(=O)CNC(=O)OCC", "(ethoxycarbonyl)amino"),
-        # BB 18116/54422: benzyloxy is COMPOUND -> keeps its own marks, and the
-        # outer pair escalates  ->  per.
+        # the Blue Book: benzyloxy is COMPOUND -> keeps its own marks, and the
+        # outer pair escalates ( ) -> [ ] per.
         ("OC(=O)CNC(=O)OCc1ccccc1", "[(benzyloxy)carbonyl]amino"),
         # A locant-bearing free valence keeps the alkyl whole inside marks
-        #, BB 27683 '(propan-2-yl)oxy'), and the outer pair
-        # escalates a second step  ->  -> { }.
+        # (the Blue Book '(propan-2-yl)oxy'), and the outer pair
+        # escalates a second step ( ) -> [ ] -> { }.
         ("CC(C)OC(=O)NCC(=O)O", "{[(propan-2-yl)oxy]carbonyl}amino"),
-        # BB 18128: the sulfur analogue takes marks round the sulfanyl.
+        # the Blue Book: the sulfur analogue takes marks round the sulfanyl.
         ("CSC(=O)NCC(=O)O", "[(methylsulfanyl)carbonyl]amino"),
     ])
     def test_core(self, smiles, expected):
@@ -93,7 +93,7 @@ class TestPrimitiveMorphology:
 
     def test_tert_butoxy_is_never_spelled_butoxy(self):
         """The old count read 4 carbons and produced n-'butoxy' -- a DIFFERENT
-        group. tert-Butoxy must survive as itself (BB 27679, 'not
+        group. tert-Butoxy must survive as itself (the Blue Book, 'not
         tert-butyloxy')."""
         core = _core_for("OC(=O)CNC(=O)OC(C)(C)C")
         assert "tert-butoxy" in core
@@ -111,8 +111,8 @@ class TestPrimitiveFailsClosed:
     unspellable member must fail closed -- never fall through to a count."""
 
     @pytest.mark.parametrize("smiles", [
-        "CC(=O)NCC(=O)O",       # acetyl -- a carbon acyl
-        "O=CNCC(=O)O",          # formyl -- the case the count got RIGHT
+        "CC(=O)NCC(=O)O",       # acetyl  -- a carbon acyl
+        "O=CNCC(=O)O",          # formyl  -- the case the count got RIGHT
         "CCC(=O)NCC(=O)O",      # propanoyl
         "c1ccccc1C(=O)NCC(=O)O",  # benzoyl -- a ring acyl
     ])
@@ -193,9 +193,9 @@ class TestSecondEmitterPath:
     @pytest.mark.parametrize("smiles,amido,count_spelling", [
         # isobutyryl -- a count says 4 carbons = n-butyryl
         ("CC(C)C(=O)NC", "2-methylpropanamido", "butanoylamino"),
-        # acryloyl -- a count erases the double bond
+        # acryloyl   -- a count erases the double bond
         ("C=CC(=O)NC", "prop-2-enamido", "propanoylamino"),
-        # pivaloyl -- a count says 5 carbons = n-pentanoyl
+        # pivaloyl   -- a count says 5 carbons = n-pentanoyl
         ("CC(C)(C)C(=O)NC", "2,2-dimethylpropanamido", "pentanoylamino"),
     ])
     def test_count_refuses_what_it_cannot_spell(self, smiles, amido, count_spelling):
@@ -203,8 +203,8 @@ class TestSecondEmitterPath:
         'methanoylamino' for groups that contain no formyl at all.
 
         Decision A part 2 (2026-09-27): was ``is None``. The acid-recursive method
-        (1) amido prefix, the Blue Book, "Method (1) generates
-        preferred IUPAC names.":32998) now runs BEFORE the count and names these
+        (1) amido prefix (the Blue Book, "Method (1) generates
+        preferred IUPAC names.") now runs BEFORE the count and names these
         acyls from their structure; the count still never runs on them. OPSIN 2.9.0
         full-InChIKey exact on '(2-methylpropanamido)acetic acid',
         '(prop-2-enamido)acetic acid', '(2,2-dimethylpropanamido)acetic acid'."""
@@ -235,19 +235,19 @@ class TestAlkoxyBranchIsPerceivedNotCounted:
         return _alkoxy_name_for_branch(mol, r, {n, c, od, o})
 
     @pytest.mark.parametrize("smiles,expected,was", [
-        # BB 27679 'tert-butoxy (preferred prefix)', explicitly not
+        # the Blue Book 'tert-butoxy (preferred prefix)', explicitly not
         # 'tert-butyloxy'. The count read 4 carbons and said n-'butoxy'.
         ("OC(=O)CNC(=O)OC(C)(C)C", "tert-butoxy", "butoxy"),
         # A ring is not a chain: the count read 7 carbons and said 'heptyloxy'.
         ("OC(=O)CNC(=O)OCc1ccccc1", "benzyloxy", "heptyloxy"),
-        # BB 27683 '(propan-2-yl)oxy'; the count said n-'propoxy'.
+        # the Blue Book '(propan-2-yl)oxy'; the count said n-'propoxy'.
         ("CC(C)OC(=O)NCC(=O)O", "(propan-2-yl)oxy", "propoxy"),
         # A double bond is not optional: the count said saturated 'propoxy'.
         ("C=CCOC(=O)NCCC(=O)O", "(prop-2-en-1-yl)oxy", "propoxy"),
-        # BB 17796 / BB 24567 'phenoxy (preferred prefix)'; count said
+        # the Blue Book 'phenoxy (preferred prefix)'; count said
         # 'hexyloxy', and a naive concatenation would say 'phenyloxy'.
         ("OC(=O)CNC(=O)Oc1ccccc1", "phenoxy", "hexyloxy"),
-        # BB 27687 '2-methylpropoxy (preferred prefix) (not isobutoxy)'.
+        # the Blue Book '2-methylpropoxy (preferred prefix) (not isobutoxy)'.
         ("CC(C)COC(=O)NCC(=O)O", "2-methylpropoxy", "butoxy"),
         # The one the count got right, and only by coincidence.
         ("OC(=O)CNC(=O)OC", "methoxy", "methoxy"),
@@ -264,7 +264,7 @@ class TestWholeName:
     """End-to-end: the emitted name, which is what actually ships."""
 
     @pytest.mark.parametrize("smiles,expected", [
-        # Boc-glycine. BB 33213 gives this exact '[(acyl)amino]acetic acid'
+        # Boc-glycine. the Blue Book gives this exact '[(acyl)amino]acetic acid'
         # shape as a PIN, and uses 'acetic acid' as the parent for
         # N-substituted glycine.
         ("OC(=O)CNC(=O)OC(C)(C)C",
@@ -281,16 +281,16 @@ class TestWholeName:
         ("OC(=O)CNC(=O)OC", "[(methoxycarbonyl)amino]acetic acid"),
         ("OC(=O)CNC(=O)OCC", "[(ethoxycarbonyl)amino]acetic acid"),
         # An alcohol does not take the prefix: "SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1 ranks class 9
-        # "Esters" (:18182) above class 17 "Hydroxy compounds" (:18190), so the carbamate is the parent word and the hydroxy
-        # group the prefix: the exemplar of is '2-hydroxypropyl (2-aminoethyl)carbamate (PIN)' (:30766). (This row
+        # "Esters" above class 17 "Hydroxy compounds", so the carbamate is the parent word and the hydroxy
+        # group the prefix: the exemplar of is '2-hydroxypropyl (2-aminoethyl)carbamate (PIN)'. (This row
         # asserted '2-[(tert-butoxycarbonyl)amino]ethan-1-ol', which names the alcohol as the parent.)
         ("CC(C)(C)OC(=O)NCCO",
          "tert-butyl (2-hydroxyethyl)carbamate"),
-        # The sulfur analogue, end to end (BB 18128 '(acetylsulfanyl)carbonyl').
+        # The sulfur analogue, end to end (the Blue Book '(acetylsulfanyl)carbonyl').
         ("CSC(=O)NCC(=O)O",
          "{[(methylsulfanyl)carbonyl]amino}acetic acid"),
         # An N-substituted carbamate cites both branches through the shared
-        # assembler method (2), BB 33042).
+        # assembler (method (2), the Blue Book).
         ("CCOC(=O)N(CC)CC(=O)O",
          "[(ethoxycarbonyl)(ethyl)amino]acetic acid"),
     ])
@@ -312,8 +312,8 @@ class TestWholeName:
                 assert lie not in low, f"{smiles} -> {low}"
 
     def test_n_substituted_carbamate_keeps_its_branch(self):
-        """An N-substituted carbamate cites both N-substituents
-        method (2), BB 33042 '2-[methyl(propanoyl)amino]benzene-1-sulfonic
+        """An N-substituted carbamate cites both N-substituents (
+        method (2), the Blue Book '2-[methyl(propanoyl)amino]benzene-1-sulfonic
         acid'). Failing closed here is NOT safe: the caller then DROPS the whole
         branch and still emits, which turned this molecule into a bare
         '3-fluoropropanoic acid'."""
@@ -335,7 +335,7 @@ class TestWholeName:
 
     @pytest.mark.parametrize("smiles", [
         "CC(C)C(=O)NCC(=O)O",   # isobutyryl: count says 'butanoyl' (n-butyryl)
-        "C=CC(=O)NCC(=O)O",     # acryloyl: count says 'propanoyl' (saturated)
+        "C=CC(=O)NCC(=O)O",     # acryloyl:   count says 'propanoyl' (saturated)
         "CC(C)(C)C(=O)NCC(=O)O",  # pivaloyl: count says 'pentanoyl'
     ])
     def test_count_path_refuses_acyls_it_cannot_describe(self, smiles):

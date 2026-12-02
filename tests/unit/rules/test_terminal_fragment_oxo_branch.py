@@ -3,8 +3,8 @@
 `(1-oxamethyl)` is a wrong-molecule construction, and the mechanism is exact rather than
 suspected. Asked what it denotes, OPSIN answers:
 
-    (1-oxamethyl)benzene -> OC1=CC=CC=C1 i.e. PHENOL
-    (2-(1-oxamethyl)butyl)benzene -> OC(CC1=CC=CC=C1)CC i.e. a secondary ALCOHOL
+    (1-oxamethyl)benzene            -> OC1=CC=CC=C1          i.e. PHENOL
+    (2-(1-oxamethyl)butyl)benzene   -> OC(CC1=CC=CC=C1)CC    i.e. a secondary ALCOHOL
 
 So `1-oxamethyl` denotes `-OH`. Emitting it for `=O` loses the double bond *and* the
 carbon, turning a ketone into an alcohol.
@@ -13,11 +13,11 @@ carbon, turning a ketone into an alcohol.
 (`:381`), so a lone `=O` came back as a one-atom oxa-replacement chain. Measured, the
 construction is wrong wherever it appears and right nowhere:
 
-    -CH2C(=O)CH2CH3 -> 2-(1-oxamethyl)butyl WRONG
-    -CH2CH2COOH -> 3-(1-oxamethyl)-4-oxabutyl WRONG
-    -CH2C(=O)CH3 -> 2-methyl-3-oxaprop-2-en-1-yl RT-EXACT (O in the BACKBONE)
-    -CH2CHO -> 3-oxaprop-2-en-1-yl RT-EXACT (O in the BACKBONE)
-    -CH2CH(OH)CH3 -> 2-methyl-3-oxapropyl RT-EXACT (O in the BACKBONE)
+    -CH2C(=O)CH2CH3  -> 2-(1-oxamethyl)butyl              WRONG
+    -CH2CH2COOH      -> 3-(1-oxamethyl)-4-oxabutyl        WRONG
+    -CH2C(=O)CH3     -> 2-methyl-3-oxaprop-2-en-1-yl      RT-EXACT  (O in the BACKBONE)
+    -CH2CHO          -> 3-oxaprop-2-en-1-yl               RT-EXACT  (O in the BACKBONE)
+    -CH2CH(OH)CH3    -> 2-methyl-3-oxapropyl              RT-EXACT  (O in the BACKBONE)
 
 ⇒ The module's *chain* handling is sound; only its *branch* handling was not. The four
 backbone cases must not regress — they are pinned below, because a fix aimed at the branch
@@ -65,10 +65,10 @@ def test_mid_chain_ketone_branch_is_oxo_not_oxamethyl():
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # Roadmap N5c: the chain ends on carbon, the Blue Book "The chain must
-    # be terminated by a C atom or..."), the oxygen is a prefix: 'acetonyl = 2-oxopropyl*'
-    # (Appendix 2,:55429); the 'amino-oxo' pattern of '2-anilino-2-oxoethyl (preferred
-    # prefix)' (:24603)
+    # Roadmap N5c: the chain ends on carbon (the Blue Book "The chain must
+    # be terminated by a C atom or ..."), the oxygen is a prefix: 'acetonyl = 2-oxopropyl*'
+    # (Appendix 2); the 'amino-oxo' pattern of '2-anilino-2-oxoethyl (preferred
+    # prefix)'
     ("c1ccccc1CC=O", "2-oxoethyl"),
     ("c1ccccc1CC(C)=O", "2-oxopropyl"),
     ("c1ccccc1CC(O)C", "2-hydroxypropyl"),

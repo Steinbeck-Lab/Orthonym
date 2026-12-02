@@ -1,14 +1,14 @@
 """Assemblies of identical parent radicals, the candidate of the radical floor for centres in separate parts of a molecule.
 
 ``assembly/radical_floor.py`` names several monovalent radical centres as the free valences of ONE parent (a ring
-system or an acyclic chain that holds them all,, ``universal_substituent.name_universal_polyradical``). A
+system or an acyclic chain that holds them all``universal_substituent.name_universal_polyradical``). A
 molecule whose centres sit in different parts of the structure has no such parent. When those parts are identical
 and joined by one linker that the floor can name as a polyvalent group, the book names the molecule as an
 assembly of identical units, "ASSEMBLIES OF PARENT RADICALS" (the Blue Book): "Polyradicals with
 radical centers identically derived from the same parent hydride or the same characteristic group (except for
-polyacyl or polyamide radicals described in and, respectively) but located in different parts of
+polyacyl or polyamide radicals described in and respectively) but located in different parts of
 the structure are named, if possible, according to the principles for nomenclature of assemblies of identical
-units linked by multivalent substituents (see." Its examples are '(naphthalene-2,6-diyl)bis(disulfanyl)
+units linked by multivalent substituents." Its examples are '(naphthalene-2,6-diyl)bis(disulfanyl)
 (PIN)', '(2,4-dimethylpentane-2,4-diyl)bis(oxyl) (PIN)' and '(cyclobutane-1,3-diyl)bis(peroxyl) (PIN)' (with
 'bis(oxidanyl)' and 'bis(dioxidanyl)' as the second spelling).
 
@@ -18,9 +18,9 @@ k identical units, each holding the radical centres that no bridge separates, an
 the units were bonded to (``universal_substituent.name_universal_polyradical``), so it must be one ring system or one
 acyclic chain that holds every one of those atoms. A single ring that holds them is spelled by its book name, numbered
 with the free valences as a set (``_BOOK_RING_FREE_VALENCES``, ``rules.monocycle_forms``: 'benzene-1,2-diyl',
-'4H-imidazole-2,5-diyl', 'piperidine-4,1-diyl', / /, never by skeletal replacement
+'4H-imidazole-2,5-diyl', 'piperidine-4,1-diyl', / /), never by skeletal replacement
 ('cyclohexa-1,3,5-triene', '1-azacyclohexane'); when the units are bonded through one-atom divalent groups the host is named
-with its valences on the atoms of the groups and those cited after it ('ethane-1,2-diylbis(oxy)',, which is tried
+with its valences on the atoms of the groups and those cited after it ('ethane-1,2-diylbis(oxy)'), which is tried
 before the linker as one chain with its heteroatoms. The unit is named as a parent radical, in either of two forms:
 
 * the radical of the part with the bond to the linker closed by a hydrogen: the radical of the parent hydride of its atom with
@@ -28,7 +28,7 @@ before the linker as one chain with its heteroatoms. The unit is named as a pare
   element, ``rules.radicals._parent_hydride_radical_name``);
 * when the centre is a bare atom bonded to a ring or chain that carries the bond to the linker, that group as a
   divalent substituent of the radical of the atom: '(2,2,6,6-tetramethylpiperidine-4,1-diyl)oxyl', the first locant
-  being the atom bonded to the linker, a divalent group cited before the group it is bonded to).
+  being the atom bonded to the linker (a divalent group cited before the group it is bonded to).
 
 The names are offers of the radical offer (``assembly/radical_offer.py``): inside
 ``read_back_policy.radical_last_resort`` only, and each ships only when OPSIN ``-r`` reads it back to the input's full
@@ -57,14 +57,14 @@ _NOT_SKELETAL = frozenset({1, 9, 17, 35, 53})
 #: the radicals of a homonuclear two-atom parent hydride (HOO., HSS.): 'Chalcogen analogues' (the Blue Book) and the
 #: examples of ('(cyclobutane-1,3-diyl)bis(peroxyl)', '(naphthalene-2,6-diyl)bis(disulfanyl)'), by atomic number
 _TWO_ATOM_RADICALS = {8: ("peroxyl", "dioxidanyl"), 16: ("disulfanyl",), 34: ("diselanyl",)}
-#: the radicals of the parent hydride of one atom that take no hydrogen of their own: 'oxyl' and 'oxidanyl',, the
-#: others from ``rules.radicals._parent_hydride_radical_name`` ('azanyl', 'boranyl', 'silyl',...)
+#: the radicals of the parent hydride of one atom that take no hydrogen of their own: 'oxyl' and 'oxidanyl', the
+#: others from ``rules.radicals._parent_hydride_radical_name`` ('azanyl', 'boranyl', 'silyl', ...)
 _OXYL = ("oxyl", "oxidanyl")
 
 
 def _one_atom_radical_terms(symbol: str) -> Tuple[str, ...]:
     """The names of the radical of the parent hydride of the element ``symbol`` (a neutral atom that holds one radical
-    electron and the hydrogens it has), or ."""
+    electron and the hydrogens it has), or ()."""
     from ..rules.radicals import _parent_hydride_radical_name
     if symbol == "O":
         return _OXYL
@@ -74,7 +74,7 @@ def _one_atom_radical_terms(symbol: str) -> Tuple[str, ...]:
 
 def _bare_parent_radicals() -> frozenset:
     """The unit names that are a parent hydride radical and nothing else: they take 'bis' and never 'di' ('dioxyl' reads as
-    the O-O of a peroxide, 'disilyl' as Si-Si; the book writes 'bis(oxyl)', 'bis(disulfanyl)',, the Blue Book)."""
+    the O-O of a peroxide, 'disilyl' as Si-Si; the book writes 'bis(oxyl)', 'bis(disulfanyl)', the Blue Book)."""
     from ..rules.radicals import _ELIDE_E_HYDRIDE_RADICAL, _GROUP14_HYDRIDE_RADICAL
     elements = set(_ELIDE_E_HYDRIDE_RADICAL) | set(_GROUP14_HYDRIDE_RADICAL) | {"O"}
     terms = {t for e in elements for t in _one_atom_radical_terms(e)}
@@ -308,7 +308,7 @@ def _parent_radical_names(mol, atoms: FrozenSet[int], root: int, centre: int, ac
     closed by a hydrogen on ``root``):
 
     * a heteroatom that is the root and the centre is the radical of its own parent hydride, every group on it a prefix:
-      'oxyl', 'azanyl', 'dimethylsilyl', 'methylboranyl', the Blue Book; ``rules.radicals``
+      'oxyl', 'azanyl', 'dimethylsilyl', 'methylboranyl' (the Blue Book``rules.radicals``
       ``_parent_hydride_radical_name``, the prefixes named by the floor);
     * the radical of a homonuclear two-atom hydride, the centre bonded to the root: 'peroxyl', 'disulfanyl';
     * else the floor's name of the radical when it is the radical of a parent hydride ('benzyl', 'cyclohexyl')."""
@@ -354,7 +354,7 @@ def _unit_forms(mol, split: UnitSplit, book_forms: bool, acyloxy_leaf: bool) -> 
 
 
 def _spacer_name(atom) -> Optional[str]:
-    """The name of the bare atom ``atom`` as a divalent group that joins a linker's host to a unit
+    """The name of the bare atom ``atom`` as a divalent group that joins a linker's host to a unit (
     'benzene-1,4-diylbis(oxy)'): the chalcogens by the components of ``rules.multiplicative_general._CHALCOGEN_COMPONENT``
     ('oxy', 'sulfanediyl', 'selanediyl'), NH and CH2 by the single-atom bridges of ``rules.multiplicative``
     ('azanediyl', 'methylene'); None for any other atom."""
@@ -386,8 +386,8 @@ def _spacers(mol, split: UnitSplit) -> Optional[Tuple[str, List[int]]]:
 
 def _assembly_linker_name(mol, atoms: FrozenSet[int], sites: List[int]) -> Optional[str]:
     """The name of the linker ``atoms`` when it is one ring assembly and nothing else (identical ring systems joined
-    directly by single bonds, with one free valence on each ring system at ``sites``: '[1,1'-biphenyl]-3,3'-diyl'
-    (``rules.ring_assemblies.name_ring_assembly_polyvalent_prefix``, numbered by ``### ****``, the Blue Book),
+    directly by single bonds) with one free valence on each ring system at ``sites``: '[1,1'-biphenyl]-3,3'-diyl'
+    (``rules.ring_assemblies.name_ring_assembly_polyvalent_prefix``, numbered by ``### ``, the Blue Book),
     or None. The parent that ``_holds`` asks for is one ring system; an assembly is several."""
     from ..rules.multiplicative_general import _ring_systems
     from ..rules.ring_assemblies import detect_ring_assembly, name_ring_assembly_polyvalent_prefix
@@ -403,7 +403,7 @@ def _assembly_linker_name(mol, atoms: FrozenSet[int], sites: List[int]) -> Optio
 def _linker_name(mol, split: UnitSplit, book_forms: bool, acyloxy_leaf: bool) -> Iterator[str]:
     """The names of the linker, the book's spelling of its parent first: when the units are bonded through one-atom divalent
     groups, the host named with the free valences on the atoms of the groups, the groups cited after it
-    ('cyclohexane-1,4-diylbis(methylene)',, as the multiplicative names of the book cite them); then the linker as the
+    ('cyclohexane-1,4-diylbis(methylene)', as the multiplicative names of the book cite them); then the linker as the
     one polyvalent group whose free valences are the atoms the units were bonded to."""
     anchors = [u.anchor for u in split.units]
     plans = []
@@ -427,7 +427,7 @@ def _linker_name(mol, split: UnitSplit, book_forms: bool, acyloxy_leaf: bool) ->
 def _multiplied_units(unit: str, count: int) -> List[str]:
     """The unit multiplied ``count`` times: in the form of ('dimethyl', 'bis(disulfanyl)', 'bis[...]') and with
     'bis' for the units that 'di' leaves open ('dioxyl' reads as the O-O of a peroxide; the book writes 'bis(oxyl)',
-    , the Blue Book)."""
+    the Blue Book)."""
     from .naming_utils import enclose_if_compound, multiplied_component
     bis = f"{_MULTIPLIERS[count]}{apply_enclosing_marks(unit, -1)}"
     if unit in _bare_parent_radicals():

@@ -106,11 +106,11 @@ GPI_FAILING_FRAGMENT = (
 # 4-yl)nona-1,6-dien-3-ol', RT-exact (measured 2026-09-25). It is the canary
 # call 171 molecule of TRIAGE.md " known cases".
 # Suite fix j6 (TRIAGE g3 C17b): that producer now exists for saturated
-# chalcogen heteromonocycles (Hantzsch-Widman stem,, so both PIN
+# chalcogen heteromonocycles (Hantzsch-Widman stem), so both PIN
 # rungs name the dioxolane row RT-exact and it no longer anchors anything. The
 # anchor was the PAH_10 hexahydronaphthalene. N5b (2026-10-08): the fusion
-# name of a carbon-only ortho-fused system is the PIN "Five-membered
-# ring requirement", the Blue Book-23710; hydro prefixes, and
+# name of a carbon-only ortho-fused system is the PIN ("Five-membered
+# ring requirement", the Blue Book; hydro prefixes), and
 # both PIN rungs now name PAH_10 '5,8a-dimethyl-2-(prop-1-en-2-yl)-1,2,3,7,8,8a-
 # hexahydronaphthalene' (RT-exact; HYDRO_FUSED_FRAGMENT below). The anchor is now
 # a stereo-free 3-acetoxy-androstane-17-ol: both PIN rungs decline (no producer
@@ -119,7 +119,7 @@ GPI_FAILING_FRAGMENT = (
 # (measured 2026-10-08).
 # L4 (2026-10-09): the ester producer names the ester of an alcohol whose name cannot
 # carry the group word ('...-diol' here) from the alcohol's STRUCTURE
-# (``fragment_assembly._alcohol_structural_group``;, the Blue Book "All
+# (``fragment_assembly._alcohol_structural_group``; the Blue Book "All
 # preferred IUPAC names for esters are named by functional class nomenclature"), so the
 # acetoxy-hydroxy anchor is now named by the strict rungs too, as '14-hydroxy-2,15-
 # dimethyltetracyclo[8.7.0.0^2,7.0^11,15]heptadecan-5-yl acetate' (RT-exact; a von Baeyer
@@ -128,7 +128,7 @@ GPI_FAILING_FRAGMENT = (
 # skeleton, which both PIN rungs still decline and the rung names '14-acetyl-5-hydroxy-
 # 2,15-dimethyltetracyclo[8.7.0.0^2,7.0^11,15]heptadecane', RT-exact (measured 2026-10-09).
 # DT4 F2b (2026-11-01): a fused ring system with its own substituents is now a '-yl' prefix
-# (``bridged_fused_pin.build_fused_decorated_substituent``;,, so both PIN
+# (``bridged_fused_pin.build_fused_decorated_substituent``), so both PIN
 # rungs name that skeleton (STEROID_PREFIX_FRAGMENT below, RT-exact). The anchor is re-pointed
 # to its 3-[(2S)-butan-2-yl]oxy ether: a stereocentre on the substituent side outside the ring
 # system, which that builder declines, so both PIN rungs decline and the rung names it
@@ -280,7 +280,7 @@ class TestT4RescueMechanism:
 
         # (a) the GPI fragment, the hydro-naphthalene and the steroid ketone are now
         # PIN-nameable on both rungs, RT-exact (the last two by fusion nomenclature,
-        #.
+        #).
         for rung in (name_fragment_recursively, name_pipeline_only):
             got = rung(GPI_FAILING_FRAGMENT)
             assert got and not is_failure_name(got), (rung.__name__, got)
@@ -349,10 +349,10 @@ class TestT4RescueMechanism:
         OPSIN parses to C38H75N2O31PS, the input is C38H71N2O28PS (TRIAGE
         got_rt=wrong). Blue Book: separate words in a name are the class term
         of a functional class name (GLOSSARY, "Functional class nomenclature",
-        BB:1816: "the principal characteristic group is expressed as a class
-        term... written as a separate word or words"), and even separate
-        molecular entities are joined by em dashes with a ratio
-        "Organic adducts", BB:4651). A blank-joined list of four component
+        the Blue Book: "the principal characteristic group is expressed as a class
+        term ... written as a separate word or words"), and even separate
+        molecular entities are joined by em dashes with a ratio (
+        "Organic adducts", the Blue Book). A blank-joined list of four component
         names is neither. The glue is gone (`fragment_assembly.
         _assemble_by_bond_type` and this function's two fallbacks now decline),
         so the flat assembler voids the candidate; weaving a ring-hub star into

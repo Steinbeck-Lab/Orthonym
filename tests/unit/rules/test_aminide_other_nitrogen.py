@@ -1,11 +1,11 @@
 """A single amine anion whose neutral parent names another nitrogen is named on the anion itself.
 
 The charged route names the neutral molecule and converts the parent's own 'amine' suffix to 'aminide'
-, the Blue Book). When the molecule has a second amine group the neutral parent can be
+(the Blue Book). When the molecule has a second amine group the neutral parent can be
 the one the anion is not on (the tie of two amine suffixes is decided by the substituents, not by the
 charge): the 'aminide' then charges the wrong nitrogen, a different molecule. The anion is then named as the
-azanide of its substituent group,:41069 'acetylazanide (PIN)'; the group cites no locant,
-, which is read back to the full InChIKey like the other routes.
+azanide of its substituent group ('acetylazanide (PIN)'; the group cites no locant,
+), which is read back to the full InChIKey like the other routes.
 """
 import pytest
 
@@ -32,7 +32,7 @@ def test_the_aminide_stays_where_the_anion_is_the_parent_amine():
 
 
 # the label: (the Blue Book) gives the PIN of an amine anion with the suffix 'aminide'; the azanide
-# of its groups is not the PIN ('acetylazanide (PIN)',,:41069, is the anion of an amide)
+# of its groups is not the PIN ('acetylazanide (PIN)', is the anion of an amide)
 from tests.support.pin_tiers import name_default  # noqa: E402
 
 
@@ -58,7 +58,7 @@ def test_symmetric_diamine_anion_keeps_its_aminide(smiles, expected):
         assert res["name"] == expected and res["tier"] == "pin_verified", res
 
 
-# (b) simple groups cited twice take 'di', compound groups 'bis',:4857;
+# simple groups cited twice take 'di', compound groups 'bis' ()
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", [
     ("NCC[N-]CCN", "bis(2-aminoethyl)azanide"),
@@ -70,13 +70,13 @@ def test_an_arm_cited_twice_takes_its_multiplier(smiles, expected):
     res = name_best_effort(smiles)
     assert res["name"] == expected, res
     assert name_is_rt_exact(expected, smiles)
-    #... and it is the azanide of an amine, not the PIN: the suffix 'aminide' gives the PIN of an amine anion
-    # "Anions derived from amines and imines", the Blue Book)
+    # ... and it is the azanide of an amine, not the PIN: the suffix 'aminide' gives the PIN of an amine anion
+    # ("Anions derived from amines and imines", the Blue Book)
     assert res["tier"] != "pin_verified", res
     assert name_default(smiles).get("tier") != "pin_verified"
 
 
-# the aminide is built where the parent is a ring of one kind of position (no locant for the suffix,
+# the aminide is built where the parent is a ring of one kind of position (no locant for the suffix)
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", [
     ("c1ccccc1[N-]c1ccccc1", "N-phenylbenzenaminide"),
@@ -91,8 +91,8 @@ def test_secondary_amine_anion_on_a_ring_is_the_aminide(smiles, expected):
 
 
 # (the Blue Book): 'acetylazanide (PIN)', the anion of an amide: its azanide stays the PIN.
-# (:7272): on a mononuclear parent "the first cited substituent never has enclosing marks unless it includes
-# a locant", the later ones are enclosed: 'acetyl(methyl)chloranium (PIN)' (:41488), so 'acetyl(methyl)azanide' and not
+#: on a mononuclear parent "the first cited substituent never has enclosing marks unless it includes
+# a locant", the later ones are enclosed: 'acetyl(methyl)chloranium (PIN)', so 'acetyl(methyl)azanide' and not
 # '(acetyl)(methyl)azanide' (the value of this row before the fix round of lane ION; it fails on that code)
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", [

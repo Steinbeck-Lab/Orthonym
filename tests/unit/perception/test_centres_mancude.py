@@ -1,6 +1,6 @@
 """Ring atoms the centres labeller must not average, and the string it is given.
 
- "Mancude rings and ring systems" (the Blue Book): "Mancude rings, i.e.,
+"Mancude rings and ring systems" (the Blue Book): "Mancude rings, i.e.,
 rings or ring systems having the maximum number of noncumulative double bonds, are treated
 as Kekulé structures. For mancude heterocycles, each duplicate atom is given an atomic
 number that is the mean of what it would have if the double bonds were located at each of

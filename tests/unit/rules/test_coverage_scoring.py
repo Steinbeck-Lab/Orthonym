@@ -207,7 +207,7 @@ def test_thread_local_store_clear():
     assert result['name'] == ''
     # C4: was `== 0.0`. An empty store measured NOTHING, so it now reports
     # confidence=None / verification='unverified' rather than 0.0 -- which was
-    # a fabricated FAIL, just as the old name_with_confidence 1.0 was a
+    # a fabricated FAIL, just as the old name_with_confidence() 1.0 was a
     # fabricated PASS. The project invariant admits no verdict either way on
     # insufficient evidence. Contract locked by
     # tests/unit/test_coverage_contract.py.
@@ -297,7 +297,7 @@ def test_candidate_name_default_factory_unchanged():
 
 
 # ---------------------------------------------------------------------------
-# a phase: FACTOR_WEIGHTS extension + byte-identical proof (,)
+# a phase: FACTOR_WEIGHTS extension + byte-identical proof ()
 # ---------------------------------------------------------------------------
 
 def test_factor_weights_includes_parent_correctness():
@@ -339,7 +339,7 @@ def test_factor_weights_existing_values_unchanged():
     a phase -a.1 update: the 'ratio' factor is demoted to 0.0 because
     it has zero IUPAC Blue Book justification (name-length/HA is a heuristic,
     not a naming rule). Byte-identical preserved via position-based
-    pool.best selection. The other three weights remain at their a phase
+    pool.best() selection. The other three weights remain at their a phase
     calibration values until a phase recalibrates.
     """
     from orthonym.assembly.coverage_scoring import FACTOR_WEIGHTS

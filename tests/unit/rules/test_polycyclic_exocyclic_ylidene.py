@@ -56,7 +56,7 @@ ACCEPTANCE_SMILES = (
 # The bridged fused PIN on the benzo[a]azulene parent since bridged fused S2b,
 # the name tests/unit/rules/test_bf_s2b_targets.py pins for the same molecule: a bridged
 # fused system is senior to a von Baeyer system (the Blue Book), with 'hydro'
-# prefixes,:24221). The exocyclic =CH2 is still named (8-methylidene). Was
+# prefixes. The exocyclic =CH2 is still named (8-methylidene). Was
 # '(1R,2S,3S,4R,8S,9S,12R)-2-formyl-4,8-dimethyl-13-methylidenetetracyclo
 # [10.2.1.0^1,9.0^3,8]pentadecane-4-carboxylic acid'.
 ACCEPTANCE_TARGET = (

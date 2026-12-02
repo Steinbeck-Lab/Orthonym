@@ -1,8 +1,8 @@
 """The numbering of a von Baeyer cage with several detachable prefixes (large-polycycle plan, Task 3a).
 
- NUMBERING (the Blue Book): (f) "detachable alphabetized prefixes, all considered together
-in a series of increasing numerical order" (:3300) and then (g) "lowest locants for the substituent cited
-first as a prefix in the name" (:3307), with ``1-methyl-4-nitronaphthalene (PIN) (not
+NUMBERING (the Blue Book): (f) "detachable alphabetized prefixes, all considered together
+in a series of increasing numerical order" and then (g) "lowest locants for the substituent cited
+first as a prefix in the name", with ``1-methyl-4-nitronaphthalene (PIN) (not
 4-methyl-1-nitronaphthalene)``. The prefixes are cited in alphanumerical order. The numbering
 criteria of a cage stopped at (f), so a cage whose numberings tied there took the numbering the input
 atom order produced: ``ClC1C2C(Br)C3C1C3C2`` was ``3-bromo-5-chloro...`` or ``5-bromo-3-chloro...``
@@ -86,7 +86,7 @@ def _ring_system_of(mol, atom_idx):
 def test_the_free_valence_of_a_cage_named_as_a_substituent_takes_the_lowest_locant():
     """A cage named AS a substituent of the rest of the molecule: its neighbour outside the group is
     the parent, so the ring atom bonded to it takes the lowest locant together with the other suffixes
-     (c), the Blue Book "principal characteristic groups and free valences (suffixes)"),
+    (the Blue Book "principal characteristic groups and free valences (suffixes)"),
     and it is not a prefix cited at (g). 7,9-Dioxabicyclo[4.3.0]nona-1,3,5-triene with a methoxy group
     and the phenyl parent: the free valence is 3 and the methoxy 4 (the numbering that cites the methoxy
     prefix first at the lowest locant would give the free valence 4)."""
@@ -111,7 +111,7 @@ def test_the_free_valence_of_a_cage_named_as_a_substituent_takes_the_lowest_loca
 
 @pytest.mark.unit
 def test_symmetric_halves_keep_their_stereodescriptors_and_the_z_takes_the_lower_locant():
-    """ (j) (the Blue Book): "the lower locant is assigned to CIP stereodescriptors Z, R, M, and
+    """(the Blue Book): "the lower locant is assigned to CIP stereodescriptors Z, R, M, and
     r (pseudoasymmetry) that are preferred to E, S, P, and s", with ``(2Z,5E)-hepta-2,5-dienedioic acid
     (PIN)`` (the chain is numbered by assigning the low locant to the 'Z' double bond). The two halves of
     this bicyclo[3.3.0]octadiene are equivalent, one hydrazinylidene Z and one E, so the name is one of
@@ -123,9 +123,9 @@ def test_symmetric_halves_keep_their_stereodescriptors_and_the_z_takes_the_lower
     # fusable ring system (two five-membered rings), and the best-effort writers now take its parent from the tables of
     # the PIN fusion lane (``fused_forms._printed_parents``). (1) "Five-membered ring requirement"
     # (the Blue Book): "Fusion nomenclature gives preferred IUPAC names only to compounds having at least two
-    # rings of at least five or more members"; the book prints 'pentalene (PIN)' (:11459). (2) OPSIN 2.9.0 reads the name
+    # rings of at least five or more members"; the book prints 'pentalene (PIN)'. (2) OPSIN 2.9.0 reads the name
     # to the input's full InChIKey, and the property of this test still holds for it: one name for every spelling, the
-    # Z descriptor at the lower locant (2Z, 5E). (3) mutation: with ``_printed_parents`` returning  the von Baeyer name
+    # Z descriptor at the lower locant (2Z, 5E). (3) mutation: with ``_printed_parents`` returning [] the von Baeyer name
     # returns and this assertion fails. Open: the numbering of a fused parent ranks (c), (e), (f) and then the canonical
     # atom order, not (j); that the Z takes the lower locant here is measured over these spellings, not derived.
     assert names == {"(2Z,5E)-2,5-bis(acetylhydrazinylidene)-1,2,4,5-tetrahydropentalene"}, names
@@ -133,7 +133,7 @@ def test_symmetric_halves_keep_their_stereodescriptors_and_the_z_takes_the_lower
 
 @pytest.mark.unit
 def test_a_macrocyclic_cage_cites_the_ethyl_at_its_lowest_locant():
-    """ (g) (the Blue Book, section `` NUMBERING``): of two numberings whose prefix locant
+    """(the Blue Book, section ``NUMBERING``): of two numberings whose prefix locant
     sets tie, the one that gives the lowest locant to the prefix cited first. The tetrolide has one ethyl and
     seven methyls, the prefix locant sets of the two numberings are both {2,5,11,14,20,23,29,32}, and the
     ethyl is cited first, so it takes 5, not 32. Both names read back exactly (OPSIN 2.9.0), so only
@@ -151,7 +151,7 @@ def test_a_macrocyclic_cage_cites_the_ethyl_at_its_lowest_locant():
     ("[2H]C1C2CC3C1C3C2Cl", "3-chloro(5-2H1)tricyclo[2.2.1.0^2,6]heptane"),
 ])
 def test_an_isotopically_modified_atom_takes_the_lowest_locant_the_prefixes_leave(smiles, expected):
-    """ (i) (the Blue Book, section `` NUMBERING``), after the prefixes (f), (g): isotopically
+    """(the Blue Book, section ``NUMBERING``), after the prefixes (f), (g): isotopically
     modified atoms take the lowest locants, with ``(2S,4R)-(4-2H1,2-3H1)pentane (PIN)``. The two numberings
     of the deuterated cage tie on everything before (i); the chloro cage is settled by (g) first, so the
     deuterium takes 5. Both numberings of each name read back to the input (OPSIN 2.9.0). This pins the
@@ -163,7 +163,7 @@ def test_an_isotopically_modified_atom_takes_the_lowest_locant_the_prefixes_leav
 
 @pytest.mark.unit
 def test_a_nonstandard_valence_atom_takes_the_lower_locant_before_the_stereodescriptors():
-    """ (h) (the Blue Book, section `` NUMBERING``): of the numberings that tie on the
+    """(the Blue Book, section ``NUMBERING``): of the numberings that tie on the
     heteroatoms and the prefixes, "the one in a nonstandard valence state is assigned the lower locant". The
     two lambda3 tellurium atoms of this heptatellura cage are bonded to each other, so they take 1 and 2."""
     from rdkit import Chem
@@ -171,7 +171,7 @@ def test_a_nonstandard_valence_atom_takes_the_lower_locant_before_the_stereodesc
     from orthonym.rules.polycyclic import VonBaeyerAnalyzer
     from orthonym.rules.ring_replacement import build_replacement_prefix
     # the 'a' prefix of the primitive: the PIN wrapper ``get_heteroatom_replacement_prefix`` refuses a cage of
-    # one noncarbon element, whose preselected name has no prefix, the Blue Book)
+    # one noncarbon element, whose preselected name has no prefix (the Blue Book)
     for spelling in spellings("[TeH]1[Te][TeH]2[Te][Te][Te]1[Te]2", 12):
         mol = Chem.MolFromSmiles(spelling)
         ring_atoms = {i for ring in mol.GetRingInfo().AtomRings() for i in ring}
@@ -189,9 +189,9 @@ DICATION = "C1=Cc2[nH+]c1c(-c1ccccc1)c1ccc([nH]1)c(-c1ccccc1)c1[nH+]c(c(-c3ccccc
     (DICATION, "-21,23-diium"),
 ])
 def test_the_ionic_centres_take_the_lowest_locants_before_the_unsaturation(smiles, ending):
-    """ Ionic centers in the same parent structure (the Blue Book): "Where there is a choice, lowest locants are given to
+    """Ionic centers in the same parent structure (the Blue Book): "Where there is a choice, lowest locants are given to
     the ionic centers in the following order, listed in decreasing order of seniority: 'uide' ('uida'), 'ide'
-    ('ida'), 'ylium' ('ylia'), and 'ium' ('onia')"; the ionic suffixes are suffixes, which (c)
+    ('ida'), 'ylium' ('ylia'), and 'ium' ('onia')"; the ionic suffixes are suffixes, which
     (the Blue Book) ranks above the 'ene' endings of (e). The four nitrogen atoms of a porphyrin are 21 to
     24 in every numbering of its cage, and the anionic centre takes 21, the cationic one the lowest left
     (the numbering followed the unsaturation and the input atom order before, ``-24-ium-22-ide``). Both names
@@ -203,7 +203,7 @@ def test_the_ionic_centres_take_the_lowest_locants_before_the_unsaturation(smile
 
 @pytest.mark.unit
 def test_an_aromatic_branch_of_a_kekulized_cage_is_cited_under_its_own_name():
-    """ (alphanumerical order is that of the complete prefix name): the cage is analysed on a kekulized
+    """(alphanumerical order is that of the complete prefix name): the cage is analysed on a kekulized
     copy, where a phenyl branch is a cyclohexatrienyl one, cited under ``c`` and ahead of an ``e`` prefix, so the
     numbering gave the lowest locant to the wrong one of phenyl and isocyanato (``p`` and ``i``) of a porphyrin
     (``tests/unit/routing/test_porphyrin_route.py``, the isocyanato row)."""
@@ -220,7 +220,7 @@ def test_an_aromatic_branch_of_a_kekulized_cage_is_cited_under_its_own_name():
 
 @pytest.mark.unit
 def test_numberings_the_ranked_criteria_leave_apart_keep_the_analysis_choice():
-    """ UNBRANCHED POLYSPIRO RING SYSTEMS WITH DIFFERENT RING COMPONENTS ONE BEING A POLYCYCLIC RING
+    """UNBRANCHED POLYSPIRO RING SYSTEMS WITH DIFFERENT RING COMPONENTS ONE BEING A POLYCYCLIC RING
     SYSTEM (the Blue Book): ``7'-azadispiro[fluorene-9,2'-bicyclo[2.2.1]heptane-5',1''-indene] (PIN)``,
     the spiro atom shared with the first cited component takes 2'. The two numberings of the bicycloheptane
     component put the two spiro atoms at {2,5} and {5,2}: they are not an automorphism apart, and none of

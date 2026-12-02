@@ -1,32 +1,32 @@
 """a phase-03.. unit tests for ring assemblies size 3+.
 
 Covers:
-- TestIdentity : n-way signature identity already structurally enforced
+- TestIdentity: n-way signature identity already structurally enforced
   in detect_ring_assembly:185 (existing). New tests verify the contract for
   3+ component cases (terphenyl/quaterphenyl) and rejection cases
   (mixed phenyl-pyridyl chain).
-- TestTopology : NEW _check_path_topology helper rejects branched
+- TestTopology: NEW _check_path_topology helper rejects branched
   arrangements (1,3,5-triphenylbenzene, central degree=3) and accepts
   linear chains (terphenyl, quaterphenyl). 4'-methylbiphenyl is the
   canary control (RESEARCH Pitfall 4).
-- TestPrimedLocants (,,): primed-locant emission via
+- TestPrimedLocants (): primed-locant emission via
   _format_prime; Blue Book form is primary; carat is opt-in
   fallback only and never emitted by default.
-- TestMultiplierClosed : ASSEMBLY_MULTIPLIERS table closed at
+- TestMultiplierClosed: ASSEMBLY_MULTIPLIERS table closed at
   deci(10); size-11 returns None.
-- TestConnectionLocant : per-ring own IUPAC numbering used for
+- TestConnectionLocant: per-ring own IUPAC numbering used for
   connection locant; heterocycles via heteroatom priority; carbocyclics
   numbered relative to inter-ring bonds.
-- TestLowestLocantTiebreak : symmetric assemblies pick lowest set
+- TestLowestLocantTiebreak: symmetric assemblies pick lowest set
   per first-point-of-difference using compare_locant_sets.
 - TestSupplierCoverageInvariant: cascade-step-6 supplier returns None
   on partial coverage (Pitfall 7); full coverage on complete cases.
 - TestNoParallelComparator (/): grep-style lock that no
   ``def _compare_locant*`` is introduced in ring_assemblies.py.
-- TestRoundTripViaOPSIN : OPSIN parses every Blue-Book/literature
+- TestRoundTripViaOPSIN: OPSIN parses every Blue-Book/literature
   fixture name back to the expected SMILES with InChI L1 match.
 
-Source: 151-internal notes,,,,,,,,
+Source: 151-internal notes,
         ,.
 Source: https://iupac.qmul.ac.uk/BlueBook/P2.html.
 Source: internal notes §"OPSIN Compatibility Evidence" (12 names).
@@ -53,7 +53,7 @@ from orthonym.rules import ring_assemblies as ra
 from orthonym.rules.ring_assemblies import _check_path_topology, get_ring_assembly_iupac_locants
 
 
-# OPSIN oracle . The jar lives at the worktree root via symlink to
+# OPSIN oracle. The jar lives at the worktree root via symlink to
 # parent project's jar. Path resolution depth is parents[3] for tests/unit/rules/.
 _OPSIN_JAR = jar_or_none()
 
@@ -200,7 +200,7 @@ class TestTopology:
 
 
 # ============================================================================
-# TestPrimedLocants (,,)
+# TestPrimedLocants ()
 # ============================================================================
 class TestPrimedLocants:
     """: primed-locant primary; carat opt-in only."""
@@ -220,7 +220,7 @@ class TestPrimedLocants:
     @pytest.mark.unit
     def test_terphenyl_emits_primed_locant_form(self):
         """: name_compound emits 1,1':4',1''-terphenyl, NOT carat. With an OPSIN that reads composite locants the
-        name is the PIN with composite locants, the Blue Book), whose superscripts the caret
+        name is the PIN with composite locants (the Blue Book), whose superscripts the caret
         writes (``rules.composite_assembly``)."""
         from orthonym import name_compound
         name = name_compound("c1ccc(-c2ccc(-c3ccccc3)cc2)cc1")
@@ -263,7 +263,7 @@ class TestMultiplierClosed:
     @pytest.mark.unit
     def test_size_13_returns_none(self):
         """Table stops at dodeci(12); count 13+ has no OPSIN-verifiable affix
-        here ->.get->None decline (fail closed)."""
+        here -> .get->None decline (fail closed)."""
         assert ra.ASSEMBLY_MULTIPLIERS.get(13) is None
 
     @pytest.mark.unit
@@ -449,7 +449,7 @@ class TestCyclicRejectionWR02:
         cyclic_connections = [
             (0, 6, 0, 1),   # system 0 - system 1
             (5, 12, 1, 2),  # system 1 - system 2
-            (11, 1, 2, 0),  # system 2 - system 0 (closes the cycle)
+            (11, 1, 2, 0),  # system 2 - system 0  (closes the cycle)
         ]
         assert _check_path_topology(3, cyclic_connections) is False
 

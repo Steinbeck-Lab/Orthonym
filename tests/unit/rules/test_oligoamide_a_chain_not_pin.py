@@ -1,10 +1,10 @@
 """An amide nitrogen is a skeletal atom of an 'a' chain when a group senior to amides is the principal group.
 
-## **** Skeletal replacement ('a') nomenclature in acyclic chains (the Blue Book), (:23348):
+## Skeletal replacement ('a') nomenclature in acyclic chains (the Blue Book),:
 "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative names must be used to generate
 preferred IUPAC names for acyclic structures when four or more heterounits are present in a unbranched chain
 containing at least one carbon atom and when none of the heteroatoms constitute all or part of the principal
-characteristic group of the compound." (:23405,:23428): 'methyl 7,14,21,28-tetraacetamido-2,9,16,23-
+characteristic group of the compound.": 'methyl 7,14,21,28-tetraacetamido-2,9,16,23-
 tetraoxo-3,10,17,24-tetraazatriacontan-30-oate (PIN; an ester is senior to an amide or a ketone)'. Orthonym builds no
 such 'a' name; the substitutive name was labelled pin_verified and is now below the PIN (the reader,
 validation/spelling/checks_skeletal_chain.py). Three amide nitrogens, or amides that are the principal group, or a
@@ -37,8 +37,8 @@ def test_amide_chain_applies(smiles):
     "CC(=O)NCC(=O)NCC(=O)NCC(=O)NCC(N)=O",        # amides are the principal group
     "CNC(=O)NCC(=O)NCC(=O)NCC(=O)NCC(=O)O",       # the first N is a urea nitrogen, three amide N remain
     "CC(C)(C)OC(=O)NCC(=O)NCC(=O)NCC(=O)OC",      # a carbamate nitrogen is not a plain amide nitrogen
-    # two acid groups at the chain end: the diacid is the parent, the Blue Book) and its junction N
-    # or O is no chain atom,:23430), so three units remain
+    # two acid groups at the chain end: the diacid is the parent (the Blue Book) and its junction N
+    # or O is no chain atom, so three units remain
     "CC(=O)NCC(=O)NCC(=O)NCC(=O)NC(CC(=O)O)C(=O)O",
     "CC(=O)NCC(=O)NCC(=O)NCC(=O)NC(CCC(=O)O)C(=O)O",
     "CC(=O)NCC(=O)NCC(=O)NCC(=O)NC(C(=O)O)C(=O)O",
@@ -79,7 +79,7 @@ def test_three_amide_nitrogens_keep_the_pin():
 
 @pytest.mark.parametrize("smiles,applies", [
     # a ring as a prefix leaves the 'a' PIN of the chain ('4-cyclohexyl-8-methyl-4-oxo-3,5-dioxa-8-thia-
-    # 4λ5-phosphatetradecan-8-ium iodide (PIN)',, the Blue Book); a ring nitrogen (proline) ends a chain
+    # 4λ5-phosphatetradecan-8-ium iodide (PIN)', the Blue Book); a ring nitrogen (proline) ends a chain
     ("CC(=O)NCC(=O)NCC(=O)NCC(=O)NCC(=O)Oc1ccccc1", True),
     ("C[C@H]([C@@H](C(=O)N[C@@H](CO)C(=O)N[C@@H]([C@@H](C)O)C(=O)N[C@@H](CC(C)C)C(=O)N[C@@H]([C@@H](C)O)C(=O)O)"
      "NC(=O)[C@@H]1CCCN1C(=O)[C@H](CC(C)C)N)O", True),
@@ -94,10 +94,10 @@ def test_ring_bearing_chain(smiles, applies):
 
 
 @pytest.mark.parametrize("smiles", [
-    # a lactone is a pseudoketone below the amides class 9, the Blue Book): the amide stays principal
+    # a lactone is a pseudoketone below the amides (class 9, the Blue Book): the amide stays principal
     "CC(=O)NCCOCCOCCOCC1CCOC1=O",
     "CC(=O)NCCOCCOCCOCCC1CCC(=O)O1",
-    # an acid on a ring branch is not read as a chain-end group may make the ring the parent)
+    # an acid on a ring branch is not read as a chain-end group (may make the ring the parent)
     "CC(=O)NCC(=O)NCC(=O)NCC(=O)NCc1ccc(CC(=O)O)cc1",
 ])
 def test_lactone_or_ring_acid_is_not_read(smiles):
@@ -106,9 +106,9 @@ def test_lactone_or_ring_acid_is_not_read(smiles):
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,name", [
-    # no name of these is the PIN; (:50943) leaves the choice between the two others open. A chain
-    # of retained residues takes the peptide name,:54698), a capped or non-standard one the substitutive
-    # name,:54251) -- the Blue Book reading the user asked for, 2026-11-22
+    # no name of these is the PIN; leaves the choice between the two others open. A chain
+    # of retained residues takes the peptide name, a capped or non-standard one the substitutive
+    # name -- the Blue Book reading the user asked for, 2026-11-22
     # (an Asp side chain in mid-chain, outside the vocabulary of the 'a' writer: the chain that holds both acids leaves
     # the N-terminal residues as a prefix with amide nitrogens, which the writer does not build, so no PIN is built.
     # The Ile and Gln rows that stood here take their 'a' PIN now: tests/unit/rules/test_oligoamide_a_side_chains.py)

@@ -6,10 +6,10 @@ heterocycles (xanthene, phenothiazine, phenoxazine, thianthrene) to the fused
 naming path instead of the polycyclic-bridged or sulfide naming paths.
 
 Requirements tested:
--: Xanthene named as '9H-xanthene' (not tricyclo[...])
--: Phenothiazine named as '10H-phenothiazine' (not sulfide)
--: Phenoxazine named as '10H-phenoxazine' (not tricyclo[...])
--: Thianthrene named as 'thianthrene' (not sulfide)
+- Xanthene named as '9H-xanthene' (not tricyclo[...])
+- Phenothiazine named as '10H-phenothiazine' (not sulfide)
+- Phenoxazine named as '10H-phenoxazine' (not tricyclo[...])
+- Thianthrene named as 'thianthrene' (not sulfide)
 - a phase Plan 02: Canary regression tests for all 7 tricyclic + 4 bicyclic compounds
 """
 
@@ -85,13 +85,13 @@ class TestThioetherGuardDoesNotAffectRealSulfides:
 
     A real acyclic sulfide must still be NAMED (not lost to the fused-heterocycle
     guard). Since the sulfanyl-vs-sulfide slice, the PIN is the SUBSTITUTIVE
-    "(R'-sulfanyl)RH" method 1, the Blue Book), not the functional-class
+    "(R'-sulfanyl)RH" (method 1, the Blue Book), not the functional-class
     "R R' sulfide" (method 2) — so these assert the substitutive PIN.
     """
 
     @pytest.mark.integration
     def test_diethyl_sulfide_still_works(self):
-        """CCSCC must still be named — now (ethylsulfanyl)ethane (PIN, P-63.2.5)."""
+        """CCSCC must still be named — now (ethylsulfanyl)ethane (PIN)."""
         result = name_compound('CCSCC')
         assert result == '(ethylsulfanyl)ethane', (
             f"Diethyl sulfide lost/mis-named: got '{result}'"

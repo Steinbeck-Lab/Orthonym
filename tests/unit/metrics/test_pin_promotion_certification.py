@@ -91,7 +91,7 @@ def test_clear_provenance_starts_the_next_molecule_clean():
 
 
 def test_the_replay_memo_carries_the_record():
-    # nested_memo._VARS keys must equal get_provenance keys; the record is an accumulator
+    # nested_memo._VARS keys must equal get_provenance() keys; the record is an accumulator
     assert set(nested_memo._VARS) == set(pv.get_provenance())
     assert "breadth_promoted_names" in nested_memo._ACCUMULATORS
 

@@ -1,15 +1,15 @@
 """The mono-anion of an acid whose carboxylate is the acetate of 'X-CH2-COO(-)' (X = O, S, N)
 (``rules.acid_salt_anions.name_acetate_acid_salt_anion``).
 
- "Acid salts of polybasic organic acids are named in two ways" (the Blue Book), method (1)
-(:31593): "by substitutive nomenclature in which the free acid is cited as a prefix to the name of the anion", and
-:31596 "Method (1) generates preferred IUPAC names, except when the structure of the acid salt is unknown"; method (2)
-(:31594) is the neutral-salt form with the word 'hydrogen'. The anion is senior to the acid,:18167) and
- (:41261) takes the parent with the anionic centre; with the atom X ending the chain, that parent is the acetate.
+"Acid salts of polybasic organic acids are named in two ways" (the Blue Book), method (1)
+: "by substitutive nomenclature in which the free acid is cited as a prefix to the name of the anion", and
+"Method (1) generates preferred IUPAC names, except when the structure of the acid salt is unknown"; method (2)
+is the neutral-salt form with the word 'hydrogen'. The anion is senior to the acid and
+takes the parent with the anionic centre; with the atom X ending the chain, that parent is the acetate.
 The fully ionised name ('2,2',2''-nitrilotriacetate') has more charges than the input and was the name the anion route gave.
 
 The name is a PIN (the maintainers' ruling of 2026-11-01): multiplicative nomenclature is out because an 'ate' and an
-'ic acid' are two parents condition (3),:23184), so the free acid is a 'carboxymethyl' prefix of the acetate.
+'ic acid' are two parents (condition (3)), so the free acid is a 'carboxymethyl' prefix of the acetate.
 
 Every name is read back by an independent OPSIN call (the full standard InChIKey).
 """

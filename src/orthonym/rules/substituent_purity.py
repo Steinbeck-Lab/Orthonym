@@ -1,7 +1,7 @@
 """Organyl substituent-prefix naming for the parent-hydride / oxoacid namers.
 
 Single source of truth for the question "is this substituent an organyl that can
-be cited as a detachable prefix, and if so what is its prefix name?". Used by
+be cited as a detachable prefix, and if so what is its prefix name?".  Used by
 the oxoacids (phosphonic / arsonic / stibonic …), the mononuclear
 hydrides (arsane / stibane / silane), the chalcogen chains, the
 polyazanes and their siblings.
@@ -9,16 +9,16 @@ polyazanes and their siblings.
 Two functions, deliberately not interchangeable:
 
 ``organyl_prefix_name``
-    The NAMING primitive. Delegates to the audited shared chokepoint
+    The NAMING primitive.  Delegates to the audited shared chokepoint
     ``assembly.substituent_enumerator.name_substituent`` — the same 5-tier
     cascade every ``general_engine`` locus uses — behind a strict acceptance
     filter, so a fragment the general machinery can already name honestly is no
     longer refused by a private approximation of it.
 
 ``is_simple_unbranched_organyl``
-    A narrow ROUTING predicate. True only for the small class the retired
+    A narrow ROUTING predicate.  True only for the small class the retired
     private walker accepted (unbranched alkyl attached at a terminus, or
-    phenyl/naphthyl). Kept for the one call site that uses the guard to choose
+    phenyl/naphthyl).  Kept for the one call site that uses the guard to choose
     *which producer* handles a fragment rather than to name it: widening a
     routing test silently changes which handler claims a molecule.
 
@@ -26,11 +26,11 @@ Two functions, deliberately not interchangeable:
 the stereo-expression obligation), also used by ``rules.centre_ligands``, which names the ligands of a
 -uide or -onium centre through the same chokepoint without the carbon/halogen element bound.
 
-There is deliberately no third, deprecated entry point. ``pure_organyl_prefix_name``
+There is deliberately no third, deprecated entry point.  ``pure_organyl_prefix_name``
 existed only as a shim while the nine families migrated (a phase); all 23 of
 its call sites now use one of the two functions above, so it was deleted rather
 than left with zero callers -- a zero-caller shim is how the next session acquires
-new ones. ``_narrow_walk_name`` stays private and backs only the predicate.
+new ones.  ``_narrow_walk_name`` stays private and backs only the predicate.
 
 What this module used to be, and why it changed
 -----------------------------------------------
@@ -38,7 +38,7 @@ It used to wrap ``rules.phosphorus._characterize_substituent``, which follows
 ONLY the carbon skeleton and therefore (a) silently DROPS a hanging heteroatom
 (2-hydroxyethyl -> "ethyl"), (b) cannot tell propan-1-yl from propan-2-yl
 (isopropyl -> "propyl"), and (c) miscounts a ring or benzyl as a linear alkyl
-(cyclohexyl -> "hexyl", benzyl -> "heptyl"). A purity walk here rejected every
+(cyclohexyl -> "hexyl", benzyl -> "heptyl").  A purity walk here rejected every
 one of those, so the guard was correct — but the four refusals were artefacts of
 the walker, not of nomenclature, and they fail-closed nine families at once.
 The chokepoint has no such artefacts (it spells ``benzyl``, ``cyclohexylmethyl``,
@@ -47,7 +47,7 @@ The chokepoint has no such artefacts (it spells ``benzyl``, ``cyclohexylmethyl``
 The bounded element set (and the reason for it)
 ----------------------------------------------------
 ``organyl_prefix_name`` accepts a fragment built only from **carbon, hydrogen and
-halogen**, and fail-closes on every other element. This is a nomenclature
+halogen**, and fail-closes on every other element.  This is a nomenclature
 constraint, not a walker artefact:
 
 * lets the *principal characteristic group*, not the hub, decide the parent.
@@ -57,8 +57,8 @@ constraint, not a walker artefact:
   not ``(2-hydroxyethyl)hydrazine``, and ``HOOC-CH2-P(=O)(OH)2`` puts the
   carboxylic acid (senior inside class 7) in the suffix.
 * A hydrocarbon fragment has no characteristic group at all, and the halogens
-  are cited *only* as prefixes, Table 28), so neither can ever displace the
-  hub's principal group. Widening to them is therefore safe at every call site
+  are cited *only* as prefixes (Table 28), so neither can ever displace the
+  hub's principal group.  Widening to them is therefore safe at every call site
   without a per-family seniority argument.
 
 Extending the class to heteroatom organyls needs that per-family seniority
@@ -72,7 +72,7 @@ reads only **atom** ``_CIPCode`` — never **bond** ``_CIPCode``, as its own sib
 states verbatim at ``substituent_naming.py:150-152``. So ``C/C=C/[AsH2]`` and
 ``C/C=C\\[AsH2]`` — two different compounds — both came back ``prop-1-en-1-yl``
 and both shipped ``(prop-1-en-1-yl)arsane``. Nothing downstream could catch it:
- compares the InChIKey **skeleton** block, which excludes stereochemistry
+compares the InChIKey **skeleton** block, which excludes stereochemistry
 by construction, and ``namer._final_stereo_check``'s backstop is log-only for
 these handlers (it printed the correct diagnosis and returned the name anyway).
 
@@ -105,7 +105,7 @@ logger = logging.getLogger(__name__)
 # demand a suffix and can never outrank the hub's principal characteristic group.
 _PREFIX_ONLY_ELEMENTS = frozenset({'F', 'Cl', 'Br', 'I', 'At'})
 
-# Rejected chokepoint answers. A space means a multi-word functional-class name
+# Rejected chokepoint answers.  A space means a multi-word functional-class name
 # leaked out where a single prefix TOKEN is required; the refusal sentinels
 # themselves are recognised by the shared ``errors.is_refusal_sentinel``.
 #
@@ -121,7 +121,7 @@ def _fragment_atoms(mol, start_idx: int, exclude_idx: int,
     only boundary, or None when the fragment leaves the C/H/halogen class.
 
     Also fail-closes on a charged or radical atom: an ion and a radical are
-    SENIOR classes in, so such a fragment is not a plain detachable prefix.
+    SENIOR classes in so such a fragment is not a plain detachable prefix.
 
     ``any_element`` lifts the element bound, for a caller that has shown on the whole
     molecule that no group of the fragment outranks the hub (see ``organyl_prefix_name``).
@@ -167,7 +167,7 @@ def organyl_prefix_name(mol, start_idx: int, exclude_idx: int,
     module's docstring declines. It is for the caller that has compared the classes
     of the WHOLE molecule and shown that no group of the fragment outranks the hub:
     ``rules.polyazane`` for a hydrazine that is the parent hydride
-    (``validation.spelling.polyazane_parent``,. The attachment atom is still a
+    (``validation.spelling.polyazane_parent``). The attachment atom is still a
     carbon, and the stereo-expression obligation below still holds.
 
     ``start_idx`` is FRAGMENT-side and ``exclude_idx`` is its parent-side
@@ -214,10 +214,10 @@ def _is_single_prefix_token(name) -> bool:
 
 def _accepted_prefix_token(mol, frag, name) -> Optional[str]:
     """``name`` when it is usable as ONE detachable prefix token for the fragment ``frag``
-    (a list of atom indices), else None: the acceptance filter of:func:`organyl_prefix_name`,
+    (a list of atom indices), else None: the acceptance filter of :func:`organyl_prefix_name`,
     shared with the namers that call the chokepoint for a fragment of another element class
     (``rules.centre_ligands``: the ligands of a -uide or -onium centre, where the anion or cation
-    is senior to every group a ligand carries,, so a heteroatom in a ligand never displaces
+    is senior to every group a ligand carries, so a heteroatom in a ligand never displaces
     the centre).
 
     Pure: no mol mutation.
@@ -312,7 +312,7 @@ def is_simple_unbranched_organyl(mol, start_idx: int, exclude_idx: int) -> bool:
     """True iff the substituent is an unbranched alkyl attached at a terminus, or
     a phenyl/naphthyl aryl — the narrow class the retired walker accepted.
 
-    A ROUTING predicate, not a namer. Used where the answer selects a different
+    A ROUTING predicate, not a namer.  Used where the answer selects a different
     producer (the contracted alkoxy-prefix builder), whose behaviour on
     ring-bearing, branched or unsaturated input is not established; widening the
     test there would change which producer claims a molecule rather than fix a

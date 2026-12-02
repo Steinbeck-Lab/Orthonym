@@ -1,21 +1,21 @@
-""" phane seniority inside the bridged fused builder (``selection.phane_reading``).
+"""phane seniority inside the bridged fused builder (``selection.phane_reading``).
 
- (1) (the Blue Book): "cyclophanes are cyclic phane structures containing one
+(the Blue Book): "cyclophanes are cyclic phane structures containing one
 or more rings or ring systems, at least one ring or ring system of which must be a mancude
-system attached to adjacent atoms or chains at nonadjacent ring positions";
-(:23843): "cyclic phane systems > fused ring systems > bridged fused systems > non-fused bridged
-systems";:23895 '(I) 3,7-dithia-1(1,7),5(7,1)-dinaphthalenacyclooctaphane (PIN; a phane name)
+system attached to adjacent atoms or chains at nonadjacent ring positions"
+: "cyclic phane systems > fused ring systems > bridged fused systems > non-fused bridged
+systems"; '(I) 3,7-dithia-1(1,7),5(7,1)-dinaphthalenacyclooctaphane (PIN; a phane name)
 (II) 5,7,14,16-tetrahydro-1,17:8,10-diethenodibenzo[c,j][1,8]dithiacyclotetradecine (a bridged
-fused ring name)',:23897 "A phane name is senior to a bridged fused ring name."
+fused ring name)', "A phane name is senior to a bridged fused ring name."
 
 The builder declines a reading that cuts a mancude ring of the compound (an aromatic ring, or a
 ring every atom of which that can carry a double bond carries a ring double bond, but for one
-indicated hydrogen when their number is odd::3557) into a carbon bridge while the
+indicated hydrogen when their number is odd:) into a carbon bridge while the
 ring system also holds atoms that lie in no mancude ring (the chains). The book's
-bridged fused PINs that a literal reading of (1) would call cyclophanes keep their
-names: their chains are the bridges (1,4-ethanonaphthalene:14407, 9,10-ethanoanthracene
-:14183), their heteroatom bridge closes a furan (:14189,:14587), or every atom of the ring
-system carries a ring double bond (:14277 (I); the gate's W2E-P5BR-2)."""
+bridged fused PINs that a literal reading of would call cyclophanes keep their
+names: their chains are the bridges (1,4-ethanonaphthalene, 9,10-ethanoanthracene
+), their heteroatom bridge closes a furan, or every atom of the ring
+system carries a ring double bond ((I); the gate's W2E-P5BR-2)."""
 import pytest
 from rdkit import Chem
 
@@ -27,14 +27,14 @@ from orthonym.rules.bridged_fused_pin import selection
 from tests.support.opsin_marks import release_opsin_only
 from tests.support.rt_assert import name_is_rt_exact
 
-#::23895: the one fused reading's parent, dibenzo[c,j][1,8]dithiacyclotetradecine, is printed
+#:: the one fused reading's parent, dibenzo[c,j][1,8]dithiacyclotetradecine, is printed
 #: only in the non-PIN name (II), so no table names it; the test supplies a name to reach the
 #: check
 BOOK_PHANE = "C1SCc2ccc3cccc(CSCc4ccc5cccc1c5c4)c3c2"
 
-#: a naphthalene joined at its 1,4-positions by a saturated chain: (b) (:14271)
+#: a naphthalene joined at its 1,4-positions by a saturated chain:
 #: picks the benzo[n]annulene parent with the naphthalene's C2=C3 as an etheno bridge, the
-#: reading (II) of:23895 makes; the base shipped the first two pin_verified
+#: reading (II) of makes; the base shipped the first two pin_verified
 CHAIN_LINKED = [
     ("c1ccc2c3ccc(c2c1)CCC3", "7,8-dihydro-6H-5,9-ethenobenzo[7]annulene"),
     ("c1ccc2c3ccc(c2c1)CCCC3", "6,7,8,9-tetrahydro-5,10-ethenobenzo[8]annulene"),
@@ -44,7 +44,7 @@ CHAIN_LINKED = [
 
 #: the same shape on a mancude unit RDKit does not perceive as aromatic (4n pi electrons): a
 #: heptalene joined at its 1,4-positions by a saturated chain, and the
-#: eight-membered ring of benzo[8]annulene (:2662) joined across its 5,8-positions; the
+#: eight-membered ring of benzo[8]annulene joined across its 5,8-positions; the
 #: builder read each with the unit's C=C as an etheno bridge before the mancude test, and the
 #: S2b branch shipped the second column pin_verified
 MANCUDE_NOT_AROMATIC = [
@@ -65,21 +65,21 @@ INDICATED_HYDROGEN_UNIT = [
     ("c1ccc2c(c1)N1C=CC(=C2)CCC1", "3,4-dihydro-2H-1,5-etheno-1-benzazocine"),
 ]
 
-#: rows whose book name is a bridged fused PIN although a literal reading of (1)
+#: rows whose book name is a bridged fused PIN although a literal reading of
 #: makes them cyclophanes (a mancude system joined at nonadjacent positions), and the gate's
 #: W2E-P5BR-2; the builder must name each, with its phane check silent
 KEEP = [
-    ("c1ccc2c3ccc(c2c1)CC3", "1,4-ethanonaphthalene"),                            #:14407
-    ("c1ccc2c3c4ccccc4c(c2c1)CC3", "9,10-ethanoanthracene"),                      #:14183
-    ("C1=C2CC(=C1)c1cc3c4ccc(c3cc12)CC4", "1,4-ethano-5,8-methanoanthracene"),    #:14235
-    ("c1ccc2c3cc(cc2c1)C3", "1,3-methanonaphthalene"),                            #:19863
-    ("c1cc2c3ccn2Cc1c3", "1,5-methanoindole"),                                    #:14253
-    ("C1=CC2=C3C=c4ccc(o4)=CC3=C1C2", "6,9-epoxy-1,4-methanobenzo[8]annulene"),   #:14189
-    ("C1=CC23CCC2(C=C1)c1ccc3o1", "1,4-epoxy-4a,8a-ethanonaphthalene"),           #:14587
-    ("c1c2cc3cc4c5ccc(o5)c4cc3c1C2", "5,8-epoxy-1,3-methanoanthracene"),          #:14229
-    ("c1ccc2c3ccc(o3)c2c1", "1,4-epoxynaphthalene"),                              #:14227
+    ("c1ccc2c3ccc(c2c1)CC3", "1,4-ethanonaphthalene"),                            #
+    ("c1ccc2c3c4ccccc4c(c2c1)CC3", "9,10-ethanoanthracene"),                      #
+    ("C1=C2CC(=C1)c1cc3c4ccc(c3cc12)CC4", "1,4-ethano-5,8-methanoanthracene"),    #
+    ("c1ccc2c3cc(cc2c1)C3", "1,3-methanonaphthalene"),                            #
+    ("c1cc2c3ccn2Cc1c3", "1,5-methanoindole"),                                    #
+    ("C1=CC2=C3C=c4ccc(o4)=CC3=C1C2", "6,9-epoxy-1,4-methanobenzo[8]annulene"),   #
+    ("C1=CC23CCC2(C=C1)c1ccc3o1", "1,4-epoxy-4a,8a-ethanonaphthalene"),           #
+    ("c1c2cc3cc4c5ccc(o5)c4cc3c1C2", "5,8-epoxy-1,3-methanoanthracene"),          #
+    ("c1ccc2c3ccc(o3)c2c1", "1,4-epoxynaphthalene"),                              #
     ("C1=CC2=C3N=Cc4cc5ccc6cc5cc4C(=CC3=C1C2)CCCCC6",
-     "1,4-methano-10,13-pentanonaphtho[2,3-c][1]benzazocine"),                   #:19904
+     "1,4-methano-10,13-pentanonaphtho[2,3-c][1]benzazocine"),                   #
     ("C12=CC=C(C3=CC=CC=C13)C=CC=C2", "5,10-ethenobenzo[8]annulene"),             # W2E-P5BR-2
 ]
 
@@ -135,7 +135,7 @@ def test_bridged_fused_pins_keep_their_names(smiles, name):
 
 
 def test_only_carbon_bridge_atoms_count():
-    # 1,4-epoxy-4a,8a-ethanonaphthalene (:14587): the epoxy oxygen lies in the furan ring of
+    # 1,4-epoxy-4a,8a-ethanonaphthalene: the epoxy oxygen lies in the furan ring of
     # the formal parent, and the ethano carbons carry no ring double bond; were the oxygen a
     # carbon atom, the check would fire
     mol = Chem.MolFromSmiles("C1=CC23CCC2(C=C1)c1ccc3o1")
@@ -148,7 +148,7 @@ def test_only_carbon_bridge_atoms_count():
 
 def test_a_mancude_polycycle_without_a_chain_keeps_its_name():
     # W2E-P5BR-2: the etheno bridge is two aromatic carbon atoms, and every ring atom carries
-    # a ring double bond (the clause that keeps:14277 (I) a bridged fused PIN)
+    # a ring double bond (the clause that keeps (I) a bridged fused PIN)
     mol = Chem.MolFromSmiles("C12=CC=C(C3=CC=CC=C13)C=CC=C2")
     options = bfp._options(mol, selection.ring_system(mol))
     assert any(mol.GetAtomWithIdx(a).GetIsAromatic()
@@ -158,7 +158,7 @@ def test_a_mancude_polycycle_without_a_chain_keeps_its_name():
 
 @pytest.mark.parametrize("smiles,earlier_name", MANCUDE_NOT_AROMATIC)
 def test_a_mancude_ring_rdkit_does_not_call_aromatic_is_a_phane_unit_too(smiles, earlier_name):
-    # (1) (:23828) asks for "a mancude system"; the bridge carbon atoms of the
+    # asks for "a mancude system"; the bridge carbon atoms of the
     # reading are not aromatic for RDKit, and each lies in a ring of the input every atom of
     # which carries a ring double bond
     mol = Chem.MolFromSmiles(smiles)
@@ -174,7 +174,7 @@ def test_a_mancude_ring_rdkit_does_not_call_aromatic_is_a_phane_unit_too(smiles,
 
 
 def test_a_ring_with_a_saturated_atom_is_not_mancude():
-    # 1,4-ethanonaphthalene (:14407): the ethano carbons lie only in rings that also hold the
+    # 1,4-ethanonaphthalene: the ethano carbons lie only in rings that also hold the
     # bridgeheads' neighbours without a ring double bond (the ethano carbons themselves)
     mol = Chem.MolFromSmiles("c1ccc2c3ccc(c2c1)CC3")
     options = bfp._options(mol, selection.ring_system(mol))
@@ -198,7 +198,7 @@ def test_the_engine_ships_no_bridged_fused_name_for_a_non_aromatic_mancude_cyclo
 
 @pytest.mark.parametrize("smiles,earlier_name", INDICATED_HYDROGEN_UNIT)
 def test_a_mancude_ring_with_an_indicated_hydrogen_is_a_phane_unit_too(smiles, earlier_name):
-    # (:3557): a mancude ring may have "positions where no multiple bond is
+    #: a mancude ring may have "positions where no multiple bond is
     # attached"; the bridge carbon atoms carry a ring double bond and lie in a ring whose only
     # atom without one is that indicated hydrogen, and the chain lies in no mancude ring
     mol = Chem.MolFromSmiles(smiles)
@@ -230,7 +230,7 @@ def test_the_engine_ships_no_bridged_fused_name_for_an_indicated_hydrogen_cyclop
 
 
 def test_an_indicated_hydrogen_bridge_atom_is_not_a_cut_ring():
-    # '4,7-methanocyclopenta[a]indene (PIN)' (:19829): the two five-membered rings the methano
+    # '4,7-methanocyclopenta[a]indene (PIN)': the two five-membered rings the methano
     # bridge closes are mancude with the methano carbon as their only atom without a ring
     # double bond, so that carbon is their indicated hydrogen, not part of a ring the reading
     # cuts; and no atom of the ring system lies outside a mancude ring

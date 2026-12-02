@@ -1,6 +1,6 @@
 """A molecule with an amide (or a pseudoketone: a ring-N acyl group, a lactam) is never named on an amine parent
-, the Blue Book: amides class 11, pseudoketones 16, amines 19; "Anilides",:32849;
- "'Hidden' amides",:33125, '1-(piperidin-1-yl)ethan-1-one (PIN)',:33129). The spelling check
+(the Blue Book: amides class 11, pseudoketones 16, amines 19; "Anilides";
+"'Hidden' amides", '1-(piperidin-1-yl)ethan-1-one (PIN)'). The spelling check
 (validation/spelling/checks_amine_beside_amide.py) lowers the label of such a name; the name is kept. A sulfonyl on a
 ring N and a sultam are left alone.
 """

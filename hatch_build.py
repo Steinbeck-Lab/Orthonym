@@ -1,6 +1,6 @@
 """Install-time prefetch of the pinned OPSIN and centres jars.
 
-Runs when the wheel is built (``pip install.`` and ``pip install -e.``). It
+Runs when the wheel is built (``pip install .`` and ``pip install -e .``). It
 downloads both jars from their official releases into the user cache and checks
 their. The jars are NOT added to the wheel, so no build output ever
 redistributes them.

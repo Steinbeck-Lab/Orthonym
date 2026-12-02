@@ -2,15 +2,15 @@
 
 The isotope decorator names the unlabelled mixture and places the nuclide descriptors in that name; when no
 placement reads back, the input used to be declined. Each component is a compound of its own whose name the mixture
-name cites "Mixed organic - inorganic adducts", the Blue Book: "names are formed by citing the names of
+name cites ("Mixed organic - inorganic adducts", the Blue Book: "names are formed by citing the names of
 individual compounds, connected by long (em) dashes"), and a labelled component alone takes its descriptor before
-"the part of the compound that is isotopically substituted" "Isotopically substituted compounds"). The
+"the part of the compound that is isotopically substituted" ("Isotopically substituted compounds"). The
 best-effort tier now names such a mixture from the names of its components alone, read back with every label; the
 other tiers keep their names, and the name carries no PIN label.
 
 Since 2026-11-17 (user decision, the slow PubChem rows) the best-effort tier names a labelled mixture of three or more
 parts that is no salt part by part FIRST: the decorator's search over the whole joined name took the whole time limit
-on them. A salt keeps the decorator first ('potassium (18F)fluoranide',, and so does a mixture of two; a
+on them. A salt keeps the decorator first ('potassium (18F)fluoranide'), and so does a mixture of two; a
 mixture whose labelled parts are PINs alone asks the PIN tier, so a PIN it names is kept.
 """
 import pytest
@@ -127,7 +127,7 @@ _THREE = "CCO.CC(=O)O.[2H]c1ncc[nH]1"
 @pytest.mark.parametrize("first", [True, False])
 def test_the_route_runs_first_on_a_mixture_of_three(monkeypatch, first):
     """Mutation: with the route taken out of first place it is not called (the decorator names the mixture); either
-    way the PIN tier gives the same PIN (the components in the order that does not see a label,."""
+    way the PIN tier gives the same PIN (the components in the order that does not see a label)."""
     calls = []
     real = isotope_components.labelled_parts_adduct_name
     monkeypatch.setattr(isotope_components, "labelled_parts_adduct_name",
@@ -140,14 +140,14 @@ def test_the_route_runs_first_on_a_mixture_of_three(monkeypatch, first):
 
 
 def test_water_beside_a_labelled_part_is_no_pin():
-    """: 'water' carries no PIN label (its use as a preferred name is deferred), so the PIN tier is not asked
+    """'water' carries no PIN label (its use as a preferred name is deferred), so the PIN tier is not asked
     for a mixture whose name cites it (the decorator's naming of the whole mixture loses that record)."""
     row = _best_effort().name_tiered("CCO.O.[2H]C([2H])([2H])N")
     assert (row["name"], row["tier"]) == ("ethanol—(2H3)methanamine—water (1/1/1)", "systematic_verified")
 
 
 def test_a_labelled_component_sorts_as_its_skeleton():
-    """ "Alphanumerical order" (the Blue Book): the order "do[es] not include... isotopic or
+    """ "Alphanumerical order" (the Blue Book): the order "do[es] not include ... isotopic or
     stereochemical descriptors"."""
     from orthonym.rules.adducts import component_sort_key
     assert component_sort_key("[2H]c1ccccc1C(=O)O")[:-1] == component_sort_key("c1ccccc1C(=O)O")[:-1]

@@ -1,13 +1,13 @@
 """The multiplier of a prefix on a chain substituent: 'bis' where 'di' would name another group.
 
- (the Blue Book, "The prefixes 'bis', 'tris', 'tetrakis', etc. are also used to
-avoid ambiguity:") (a) "before a mononuclear subset of a polynyclear acyclic structure" (:7136):
-"bis(sulfanyl) (preferred prefix; defines two –SH groups, see; whereas disulfanyl
-defines the –SSH group; see " (:7140), with the Note "And similarly for the analogous
-Se, Te, N, P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga, In, and Tl groups" (:7146); '3,4-bis
-(sulfanyl)butanoic acid (PIN)' (:27601). (:7104) (a): 'bis' multiplies compound or
+(the Blue Book, "The prefixes 'bis', 'tris', 'tetrakis', etc. are also used to
+avoid ambiguity:") (a) "before a mononuclear subset of a polynyclear acyclic structure":
+"bis(sulfanyl) (preferred prefix; defines two –SH groups, see whereas disulfanyl
+defines the –SSH group; see)", with the Note "And similarly for the analogous
+Se, Te, N, P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga, In, and Tl groups"; '3,4-bis
+(sulfanyl)butanoic acid (PIN)'. (a): 'bis' multiplies compound or
 complex (substituted) prefixes, 'bis(dimethylamino) (preferred prefix)'. (###
-GENERAL METHODOLOGY,:17954): "... to distinguish between two simple prefixes and those
+GENERAL METHODOLOGY): "... to distinguish between two simple prefixes and those
 including a basic multiplying term, for example disulfanyl, '–SSH', and bis(sulfanyl), two –SH
 groups."
 

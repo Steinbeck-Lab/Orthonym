@@ -1,6 +1,6 @@
 """The carbon-count alkyl name only for the shape it names (``assembly.straight_alkyl``).
 
- (1) (the Blue Book): 'methyl', 'ethyl',..., 'heptyl' are the prefixes of an unbranched saturated chain
+(the Blue Book): 'methyl', 'ethyl', ..., 'heptyl' are the prefixes of an unbranched saturated chain
 whose free valence is at an end carbon. The producers that named an unnamed branch by its count of carbons gave
 '4-heptylcyclohexane-1-carboxylic acid' for the phenylcarbamoyl branch -C(=O)NHC6H5 (seven carbons) and 'heptyl'
 for a 4-methylphenyl ring. Over 7,701 molecules (a dev split, dev2000, druglike2000, the Blue Book oracle; PIN and

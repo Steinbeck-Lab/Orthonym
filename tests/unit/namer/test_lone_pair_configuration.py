@@ -11,7 +11,7 @@ OPSIN's SMILES writer treat the lone pair as an implicit hydrogen. When RDKit mi
 input and OPSIN's SMILES alike, the round trip passes for a name of the other stereoisomer:
 '[S@@](C)(=O)c1ccccc1' shipped '(R)-(methanesulfinyl)benzene' (pin_verified) although
 the input, read with the lone pair as an implicit hydrogen, is the (S) enantiomer --
-'(S)-(methanesulfinyl)benzene (PIN)' (the Blue Book,. The exit check now
+'(S)-(methanesulfinyl)benzene (PIN)' (the Blue Book). The exit check now
 withdraws such a name (``namer._lone_pair_configuration_verified``): CDK's labels of the
 input as written and of OPSIN's own SMILES of the name must agree on every compared centre.
 
@@ -76,7 +76,7 @@ AZIRIDINE_NAME = ("methyl (1R,2R)-1-{[5-(2,2-difluoro-2H-1,3-benzodioxol-4-yl)"
                   "-2-fluorophenyl]methyl}aziridine-2-carboxylate")
 AZIRIDINE_FIRST_NAME = ("methyl (1S,2R)-1-{[5-(2,2-difluoro-2H-1,3-benzodioxol-4-yl)"
                         "-2-fluorophenyl]methyl}aziridine-2-carboxylate")
-# A sulfinate ester (PubChem 500k) whose name is built from a nested name of the acid,
+# A sulfinate ester (PubChem 500k) whose name is built from a nested name() of the acid,
 # a SMILES RDKit wrote: only the caller's string is checked.
 SULFINATE_ROW = "CCCCCCC#CCO[S@](=O)c1ccc(C)cc1"
 SULFINATE_NAME = "non-2-yn-1-yl (S)-4-methylbenzene-1-sulfinate"
@@ -157,9 +157,9 @@ def test_p_ring_row_misread_on_both_sides_keeps_its_name():
     res = _dt_row(P_RING_ROW)
     assert res.get("name") == P_RING_NAME
     assert_full_rt(res.get("name"), P_RING_ROW)
-    # RDKit misreads the input (its key is not OPSIN's own key of the right name)...
+    # RDKit misreads the input (its key is not OPSIN's own key of the right name) ...
     assert _rdkit_key(P_RING_ROW) != _opsin_own_stdinchikey(P_RING_NAME)
-    #... and OPSIN's SMILES of it alike, so the round trip passes; CDK agrees the name
+    # ... and OPSIN's SMILES of it alike, so the round trip passes; CDK agrees the name
     # is the input's configuration.
     assert namer._lone_pair_configuration_verified(P_RING_NAME, P_RING_ROW) is True
 

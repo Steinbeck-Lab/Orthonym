@@ -1,7 +1,7 @@
 """ — compound-substituent enumeration: fail closed, never drop.
 
 Root-cause class: an N-substituent fragment that carries a non-carbon heavy atom
-(an ether O, a thioether S, a halogen,...) was named purely by CARBON COUNT via
+(an ether O, a thioether S, a halogen, ...) was named purely by CARBON COUNT via
 ``naming_utils.get_alkyl_name(cc)`` inside ``composer._walk_amine_n_substituents``,
 which SILENTLY DROPS the heteroatom. For ``COCCNCCC`` the N-substituent
 ``-CH2CH2-O-CH3`` (2-methoxyethyl) collapsed to ``propyl`` (O dropped, its two

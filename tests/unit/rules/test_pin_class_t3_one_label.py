@@ -1,8 +1,8 @@
 """PIN class program, Task 3: one name, one label at both tiers (a declined charged route).
 
- "Peroxides, disulfides, diselenides, and ditellurides" (the Blue Book):
-"Method (1), substitutive nomenclature, gives preferred IUPAC names" (:27866);
-'1-[(propan-2-yl)diselanyl]propane (PIN)' (:27876). The default tier ships it at
+"Peroxides, disulfides, diselenides, and ditellurides" (the Blue Book):
+"Method (1), substitutive nomenclature, gives preferred IUPAC names";
+'1-[(propan-2-yl)diselanyl]propane (PIN)'. The default tier ships it at
 pin_verified. The best-effort tier built the same string on the same path and labelled
 it systematic_verified, source general_engine: naming the prefix, the radical
 'CC(C)[Se][Se]' entered the charged route (``rules/charged_router.py:route_charged``),
@@ -12,9 +12,9 @@ and recorded it as the producer; the route then declined ('') and the radical na
 record of the discarded re-entry stayed on the call. A declined charged route now
 leaves the producer record as it found it.
 
- (:31619): "Preferred IUPAC names of acid salts of organic derivatives of
+: "Preferred IUPAC names of acid salts of organic derivatives of
 polybasic inorganic oxoacids (including carbonic) are named by method (2)";
-'potassium hydrogen methylphosphonate (PIN)' (:31625). Already pin_verified at both
+'potassium hydrogen methylphosphonate (PIN)'. Already pin_verified at both
 tiers at the task's base (protection).
 """
 import pytest
@@ -25,11 +25,11 @@ from tests.support.pin_tiers import assert_pin_at_both_tiers
 pytestmark = pytest.mark.opsin_gate
 
 PIN_ROWS = [
-    ("CCC[Se][Se]C(C)C", "1-[(propan-2-yl)diselanyl]propane"),           #:27876
+    ("CCC[Se][Se]C(C)C", "1-[(propan-2-yl)diselanyl]propane"),           #
 ]
 
 CONTROL_ROWS = [
-    ("CP(=O)([O-])O.[K+]", "potassium hydrogen methylphosphonate"),      #:31625
+    ("CP(=O)([O-])O.[K+]", "potassium hydrogen methylphosphonate"),      #
 ]
 
 

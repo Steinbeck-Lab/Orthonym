@@ -9,7 +9,7 @@ Handles naming of:
 - Oxyl radicals: -oxyl suffix (methoxyl, phenoxyl)
 
 IUPAC 2013 References:
--: Radical nomenclature
+- Radical nomenclature
 
 Key naming patterns:
 - Monovalent alkyl radicals: alkane - H -> alkyl (methyl, ethyl)
@@ -64,11 +64,11 @@ RETAINED_RADICALS = {
     # Trivalent radicals
     '[CH]': 'methylidyne',
 
-    # Aryl radicals. (1) (the Blue Book): "the preferred IUPAC name
+    # Aryl radicals. (the Blue Book): "the preferred IUPAC name
     # for a radical may not be the same as the preferred prefix" -- its own
-    # examples are '2-methylpropan-2-yl (PIN)' not tert-butyl (:40453),
-    # 'benzene-1,4-diyl (PIN)' not 1,4-phenylene (:40540), and the cation
-    # 'benzenylium (PIN)' not phenylium (:41537). The book prints no C6H5. or
+    # examples are '2-methylpropan-2-yl (PIN)' not tert-butyl,
+    # 'benzene-1,4-diyl (PIN)' not 1,4-phenylene, and the cation
+    # 'benzenylium (PIN)' not phenylium. The book prints no C6H5. or
     # C6H5CH2. radical; by that pattern they are benzenyl and phenylmethyl
     # (user decision Q1 = A, 2026-09-25).
     '[c]1ccccc1': 'benzenyl',
@@ -82,7 +82,7 @@ RETAINED_RADICALS = {
 
     # Oxyl radicals (oxygen-centered). (the Blue Book): "The
     # names methoxyl, ethoxyl, propoxyl, butoxyl, tert-butoxyl, phenoxyl, and
-    # aminoxyl... are retained and are preferred IUPAC names" -- a closed list.
+    # aminoxyl ... are retained and are preferred IUPAC names" -- a closed list.
     'C[O]': 'methoxyl',
     'CC[O]': 'ethoxyl',
     'CCC[O]': 'propoxyl',
@@ -90,7 +90,7 @@ RETAINED_RADICALS = {
     'CC(C)(C)[O]': 'tert-butoxyl',
     '[O]c1ccccc1': 'phenoxyl',
     # (the Blue Book): "the IUPAC preferred name for HO. is
-    # 'hydroxyl'... and... for HOO. is 'hydroperoxyl'" (not to be substituted).
+    # 'hydroxyl' ... and ... for HOO. is 'hydroperoxyl'" (not to be substituted).
     '[OH]': 'hydroxyl',
     '[O]O': 'hydroperoxyl',
 }
@@ -239,7 +239,7 @@ def _is_carboxyl_carbon(mol, idx: int, from_idx: int) -> bool:
 
 
 def _name_carboxy_alkyl_radical(mol, radical_idx: int) -> Optional[str]:
-    """ cls 1: the radical (free valence) is the MOST senior
+    """cls 1: the radical (free valence) is the MOST senior
     class, senior to a carboxylic acid. A monovalent alkyl radical whose linear
     carbon chain (starting at the free valence = C-1) terminates in a
     carboxylic-acid carbon names the chain as the -yl parent and cites the acid
@@ -427,8 +427,8 @@ def _is_plain_alkyl_radical_fragment(mol, radical_idx: int, attach_idx: int) -> 
     """True iff the R group of an aliphatic R-O. radical is a BARE, LINEAR,
     SATURATED hydrocarbon chain rooted AT ``attach_idx`` -- the exact shape
     the existing retained '-oxyl' contraction (methoxyl/ethoxyl/propoxyl/
-    .../hexoxyl) was already built for (BB /: 'methoxyl,
-    ethoxyl, propoxyl, butoxyl, *tert*-butoxyl, phenoxyl... are retained and
+    .../hexoxyl) was already built for (BB /'methoxyl,
+    ethoxyl, propoxyl, butoxyl, *tert*-butoxyl, phenoxyl ... are retained and
     are preferred IUPAC names' -- a FIXED short list of straight-chain/simple
     contractions, not a licence to count carbons on ANY hydrocarbon shape).
 
@@ -473,7 +473,7 @@ def _is_plain_alkyl_radical_fragment(mol, radical_idx: int, attach_idx: int) -> 
 
 
 def _name_oxyl_parent_group(mol, radical_idx: int, attach_idx: int) -> str:
-    """Name the R group of an R-O. oxyl radical as a substituent -yl
+    """Name the R group of an R-O. oxyl radical as a substituent (-yl
     prefix), via the project's existing recursive substituent-naming
     chokepoint ``name_substituent_fragment`` -- the SAME pipeline other rule
     modules use to name an R group hanging off an excluded heteroatom (e.g.
@@ -566,11 +566,11 @@ _ACYL_HETERO = {'O', 'S', 'Se', 'Te', 'N'}
 
 def _aminoxyl_prefix_string(prefixes: List[str]) -> str:
     """The substituent prefixes of a substituted aminoxyl, as in the Blue Book's
-    'bis(chloromethyl)aminoxyl (PIN)', the Blue Book):
-    alphanumerical order, ``alpha_sort_key``), 'di'/'bis' multiplying
-    prefixes /: 'bis' and enclosing marks for a compound
+    'bis(chloromethyl)aminoxyl (PIN)' (the Blue Book):
+    alphanumerical order (``alpha_sort_key``), 'di'/'bis' multiplying
+    prefixes (/'bis' and enclosing marks for a compound
     prefix), a hyphen between a simple multiplier and an italicized
-    structural prefix (b), decided by the shared
+    structural prefix (decided by the shared
     naming_utils.multiplier_needs_hyphen), and enclosing marks around
     every prefix after the first so that 'methyl(phenyl)' cannot be read as
     one prefix."""
@@ -629,7 +629,7 @@ def _n_substituent_prefix(mol, frag: List[int], attach_idx: int, general: bool):
 def _fragment_parent_name(mol, frag: List[int], attach_idx: int) -> str:
     """The name of the fragment as a neutral parent: every bond from
     ``attach_idx`` to an atom outside ``frag`` becomes a hydrogen."""
-    import re as _re  # noqa: F401 (kept local; this module imports lazily)
+    import re as _re  # noqa: F401  (kept local; this module imports lazily)
     work = Chem.RWMol(mol)
     keep = set(frag)
     try:
@@ -648,8 +648,8 @@ def _fragment_parent_name(mol, frag: List[int], attach_idx: int) -> str:
 
 
 def _indicated_h_kept(mol, frag: List[int], attach_idx: int, prefix: str) -> bool:
-    """: a substituent prefix of a ring that needs indicated
-    hydrogen cites it -- '(1H-indol-1-yl)acetic acid (PIN)' (the Blue Book.
+    """a substituent prefix of a ring that needs indicated
+    hydrogen cites it -- '(1H-indol-1-yl)acetic acid (PIN)' (the Blue Book).
     The shared prefix namer can drop it ('pyrrol-1-yl' for 1H-pyrrol-1-yl), so a
     prefix whose parent's own name carries indicated hydrogen must carry one
     too; otherwise it is not a PIN-route prefix."""
@@ -659,22 +659,22 @@ def _indicated_h_kept(mol, frag: List[int], attach_idx: int, prefix: str) -> boo
 
 
 def _name_n_oxyl_radical(mol, radical_idx: int, n_atom) -> str:
-    """: name an N-oxyl (aminoxyl) radical R2N-O. -- the free valence
+    """name an N-oxyl (aminoxyl) radical R2N-O. -- the free valence
     on an oxygen whose only neighbour is a neutral, saturated amine nitrogen.
 
-    VERIFIED, (the Blue Book-40705): the radical is named
+    VERIFIED, (the Blue Book): the radical is named
     '(1) additively, using the term oxyl', and "Method (1) generates preferred
     IUPAC names"; 'aminoxyl' (H2N-O.) is a retained contraction of aminooxyl
-    (:40681,:40699), and its substituted form is the PIN
-    '(ClCH2)2N-O. bis(chloromethyl)aminoxyl (PIN)' (:40703). So:
+    , and its substituted form is the PIN
+    '(ClCH2)2N-O. bis(chloromethyl)aminoxyl (PIN)'. So:
       - H2N-O.: 'aminoxyl';
       - an acyclic N with carbon substituents: '<prefixes>aminoxyl';
       - a ring N: method (1), the ring-N substituent prefix + 'oxyl', e.g.
         '(2,2,6,6-tetramethylpiperidin-1-yl)oxyl', enclosed as a compound
         prefix like '(chloroacetyl)oxyl (PIN)'.
     Ruling: the CATION example '(CH3)2N-O+ N-methylmethanaminoxylium
-    (PIN)' (:41652) uses an amine parent instead; for radicals the radical
-    section's own example (:40703) governs.
+    (PIN)' uses an amine parent instead; for radicals the radical
+    section's own example governs.
 
     Prefixes come from the PIN route first; a prefix only the wider route can
     build is used only at a general tier and demotes the name out of
@@ -730,11 +730,11 @@ def _name_n_oxyl_radical(mol, radical_idx: int, n_atom) -> str:
 
 
 def _acyl_from_acid_name(acid: str) -> str:
-    """The acyl group name of an acid name,,: the
+    """The acyl group name of an acid name: the
     shared converter (which also owns 'carbamic acid' -> 'carbamoyl' and
     'butanimidic acid' -> 'butanimidoyl (PIN)') plus the forms it leaves to
     this radical context -- 'dimethylphosphinic acid' -> 'dimethylphosphinoyl
-    (PIN)', the Blue Book-40610), and a thioic acid ->
+    (PIN)' (the Blue Book), and a thioic acid ->
     '...thioyl' ('ethanethioyl (PIN)'). '' if the name is not an acid name."""
     import re
     if not acid:
@@ -800,9 +800,9 @@ def _name_acyl_radical_from_acid(mol, idx: int) -> str:
 
 
 def _name_acyl_oxyl_radical(mol, radical_idx: int, attach_idx: int) -> str:
-    """ method (1) for R-CO-O.: the acyl group name + 'oxyl', e.g.
+    """method (1) for R-CO-O.: the acyl group name + 'oxyl', e.g.
     '(chloroacetyl)oxyl (PIN)', 'butanoyloxyl (PIN)' (the Blue Book,
-    :40711). The acyl name comes from the acid R-CO-OH; strict round trip."""
+    ). The acyl name comes from the acid R-CO-OH; strict round trip."""
     if not _is_acyl_atom(mol, attach_idx, exclude=radical_idx):
         return ''
     acyl = _acyl_from_acid_name(_acid_name_with_oh_at(mol, radical_idx))
@@ -903,10 +903,10 @@ _CHALCOGEN_RADICAL = {'S': 'sulfanyl', 'Se': 'selanyl', 'Te': 'tellanyl'}
 
 
 def _name_chalcogen_radical(mol, idx: int) -> str:
-    """ chalcogen analogues (the Blue Book): "named on the basis of
+    """chalcogen analogues (the Blue Book): "named on the basis of
     preselected parent radical names, such as 'sulfanyl', 'selanyl',
-    'disulfanyl'": 'phenylsulfanyl (PIN)' (:40727), 'CH3-Se. methylselanyl (PIN)'
-    (:40733), 'tert-butyldisulfanyl (PIN)' (:40737), and with an acyl group
+    'disulfanyl'": 'phenylsulfanyl (PIN)', 'CH3-Se. methylselanyl (PIN)'
+    , 'tert-butyldisulfanyl (PIN)', and with an acyl group
     '(chloroethanethioyl)sulfanyl'. A monovalent, neutral S/Se/Te radical with
     one carbon (or one same-element chalcogen, then carbon) neighbour."""
     x = mol.GetAtomWithIdx(idx)
@@ -961,7 +961,7 @@ def _name_ring_n_radical(mol, idx: int) -> str:
     """A radical on a ring nitrogen or boron that carries no H: named as the
     ring's N-yl substituent group, e.g. '2,5-dioxopyrrolidin-1-yl (PIN)'
     (the Blue Book), piperidin-1-yl, 9H-carbazol-9-yl; a ring boron the same way
-    ('4H-1,2,4-diazaborol-4-yl'): the free valence is the senior class,
+    ('4H-1,2,4-diazaborol-4-yl'): the free valence is the senior class (
     the Blue Book), so every group on the ring system is a prefix."""
     n = mol.GetAtomWithIdx(idx)
     if (n.GetSymbol() not in ('N', 'B') or n.GetNumRadicalElectrons() != 1 or n.GetFormalCharge()
@@ -985,10 +985,10 @@ def _name_ring_carbene(mol, idx: int) -> str:
     return _ship(mol, prefix, wide) if prefix and prefix.endswith('ylidene') else ''
 
 
-# Contracted preferred prefixes that are NOT '<parent hydride>yl'. (1):
+# Contracted preferred prefixes that are NOT '<parent hydride>yl'.
 # "the preferred IUPAC name for a radical may not be the same as the preferred
 # prefix" (the Blue Book) -- e.g. (CH3)3C. is '2-methylpropan-2-yl (PIN)'
-# (:40453), not 'tert-butyl'. A radical whose placeholder prefix ends in one of
+#, not 'tert-butyl'. A radical whose placeholder prefix ends in one of
 # these is left to the other producers; the phenyl/benzyl choice is open
 # question Q1 of the radical brief.
 _CONTRACTED_PREFIX_ENDINGS = (
@@ -999,11 +999,11 @@ _CONTRACTED_PREFIX_ENDINGS = (
 
 
 def _name_carbon_radical(mol, idx: int) -> str:
-    """: a monovalent carbon radical formed by removing one H is named
+    """a monovalent carbon radical formed by removing one H is named
     like the substituent group of the whole molecule attached at the radical
     carbon, e.g. naphthalen-2-yl (PIN, the Blue Book), pyridin-4-yl,
-    cyclohexa-2,4-dien-1-yl, 1-carboxyethyl and 2-hydroxyethyl: every
-    characteristic group is cited as a prefix,:40526), cyanomethyl. Skips acyl
+    cyclohexa-2,4-dien-1-yl, 1-carboxyethyl and 2-hydroxyethyl (every
+    characteristic group is cited as a prefix), cyanomethyl. Skips acyl
     radicals (named from their acid) and names that end in a contracted prefix."""
     c = mol.GetAtomWithIdx(idx)
     if (c.GetSymbol() != 'C' or c.GetNumRadicalElectrons() != 1 or c.GetFormalCharge()
@@ -1019,8 +1019,8 @@ def _name_carbon_radical(mol, idx: int) -> str:
         # with the substituent prefix: (the Blue Book) "named by
         # adding the suffix 'yl' to the name of the parent hydride, eliding the final
         # letter 'e'", so C6H5* is 'benzenyl'; the cation in the same table is
-        # 'phenyl cation... benzenylium (PIN)' (:41537). 'phenyl' (preferred prefix,
-        #:24450) is the substituent-prefix form. The numbering is phenyl's
+        # 'phenyl cation ... benzenylium (PIN)'. 'phenyl' (preferred prefix,
+        #) is the substituent-prefix form. The numbering is phenyl's
         # (attachment at 1); with a substituent every locant is cited:
         # 4-methylbenzen-1-yl.
         base = prefix[:-len('phenyl')]
@@ -1040,14 +1040,14 @@ def _name_carbon_radical(mol, idx: int) -> str:
     return _ship(mol, prefix, wide)
 
 
-# === MULTI-CENTRE RADICALS,, ===
+# === MULTI-CENTRE RADICALS ===
 
 _SIMPLE_MULT = multiplier_table(4)
 
 
 def _ring_polyvalent_name(frag, centers: List[int]) -> str:
     """'<ring>-<locants>-diyl' for k monovalent centres on an UNSUBSTITUTED
-    carbocyclic monocycle (cyclopropane... or benzene), locants as low as
+    carbocyclic monocycle (cyclopropane ... or benzene), locants as low as
     possible over every numbering of the ring, e.g. 'benzene-1,4-diyl
     (PIN)' (the Blue Book), 'cyclopropane-1,2-diyl'. '' otherwise
     (substituted, hetero, fused or partly unsaturated rings are not built here)."""
@@ -1120,11 +1120,11 @@ def _terminal_radical_group(mol, idx: int):
 
 
 def _name_multiplied_terminal_radicals(mol, sites) -> str:
-    """: identical terminal radical groups on a multivalent central group
+    """identical terminal radical groups on a multivalent central group
     are named multiplicatively: '(cyclopropane-1,2-diyl)dimethyl (PIN)',
     '(2,4-dimethylpentane-2,4-diyl)bis(oxyl) (PIN)', '(cyclobutane-1,3-diyl)
     bis(peroxyl) (PIN)', '(naphthalene-2,6-diyl)bis(disulfanyl) (PIN)'
-    (the Blue Book-40751): 'di' before 'methyl', 'bis(...)' before the
+    (the Blue Book): 'di' before 'methyl', 'bis(...)' before the
     compound radical terms."""
     groups = [_terminal_radical_group(mol, s['atom_idx']) for s in sites]
     if any(g is None for g in groups) or len({g[0] for g in groups}) != 1:
@@ -1164,9 +1164,9 @@ def _name_multiplied_terminal_radicals(mol, sites) -> str:
 
 
 def _name_multi_acyl_radical(mol, sites) -> str:
-    """ with several acyl radical centres: named from the polyacid,
+    """with several acyl radical centres: named from the polyacid,
     'benzene-1,4-dicarbonyl (PIN)', 'benzene-1,4-disulfinyl (PIN)'
-    (the Blue Book-40618)."""
+    (the Blue Book)."""
     idxs = [s['atom_idx'] for s in sites]
     if any(mol.GetAtomWithIdx(i).GetNumRadicalElectrons() != 1 or mol.GetAtomWithIdx(i).GetFormalCharge()
            or not _is_acyl_atom(mol, i) for i in idxs):
@@ -1208,12 +1208,12 @@ def _central_acyl(acyl: str) -> str:
 
 def _name_multiplied_acyloxyl_radicals(mol, sites) -> str:
     """ "ASSEMBLIES OF PARENT RADICALS" (the Blue Book) for acyloxyl centres, R(-CO-O.)n: the units are
-    'oxyl' as in 'butanoyloxyl (PIN)',:40718), the central group is the polyacyl group of the polyacid,
-    'benzene-1,4-dicarbonyl (PIN)',:40618): '(benzene-1,4-dicarbonyl)bis(oxyl)', 'butanedioylbis(oxyl)'.
+    'oxyl' as in 'butanoyloxyl (PIN)', the central group is the polyacyl group of the polyacid,
+    'benzene-1,4-dicarbonyl (PIN)': '(benzene-1,4-dicarbonyl)bis(oxyl)', 'butanedioylbis(oxyl)'.
     The central group is enclosed when it is a compound prefix or carries a substituent prefix, as the book encloses
-    '(chloroacetyl)oxyl (PIN)',:40677; the example is:40694, in the section ``### **** Polyamine,
+    '(chloroacetyl)oxyl (PIN)' (the example is, in the section ``### Polyamine,
     polyimine and polyamide radicals`` of the OCR): '(dimethylpropanedioyl)bis(oxyl)'. An unsubstituted chain polyacyl
-    group stays bare, as 'butanedioylbis(oxy-2,1-phenylene)' (:31805, ``## **** Polyester names formed by
+    group stays bare, as 'butanedioylbis(oxy-2,1-phenylene)' (``## Polyester names formed by
     multiplicative nomenclature``): 'butanedioylbis(oxyl)'."""
     idxs = [s['atom_idx'] for s in sites]
     for i in idxs:
@@ -1244,9 +1244,9 @@ def _name_multiplied_acyloxyl_radicals(mol, sites) -> str:
 
 
 def _name_multiplied_amidyl_iminyl(mol, sites) -> str:
-    """: compound suffixes on a polyamide / polyimine parent take 'bis'
+    """compound suffixes on a polyamide / polyimine parent take 'bis'
     and enclosing marks: 'methanebis(iminyl) (PIN)', 'benzene-1,2-bis(carbox-
-    amidyl) (PIN)', 'butanebis(amidyl) (PIN)' (the Blue Book-40670). Each
+    amidyl) (PIN)', 'butanebis(amidyl) (PIN)' (the Blue Book). Each
     centre is a monovalent N whose parent is the N-H form of an amide or imine."""
     idxs = [s['atom_idx'] for s in sites]
     k = len(idxs)
@@ -1292,13 +1292,13 @@ def _name_multicentre_radical(mol, sites) -> str:
 
 def _name_nitrene(mol, idx: int) -> str:
     """Nitrenes R-N: (a neutral N with two radical electrons and one heavy
-    neighbour), / /:
+    neighbour), / /
       - on a hydrazine N: '(CH3)2N-N: dimethylhydrazinylidene (PIN)'
         (the Blue Book) -- the parent hydride hydrazine + 'ylidene';
-      - on an imidoyl carbon: '(N-methylethanimidoyl)azanylidene (PIN)' (:43362),
+      - on an imidoyl carbon: '(N-methylethanimidoyl)azanylidene (PIN)',
         the acyl group from its acid;
       - otherwise the PIN is an '-aminylidene' / '-amidylidene' name
-        ('benzenaminylidene (PIN)':40570, 'acetamidylidene (PIN)':40649) that
+        ('benzenaminylidene (PIN)', 'acetamidylidene (PIN)') that
         OPSIN cannot parse, so the PIN tier gives no name and a general tier ships
         the parseable '<R>azanylidene' (method (2)) with a non-PIN label."""
     n = mol.GetAtomWithIdx(idx)
@@ -1370,8 +1370,8 @@ def _acid_name_with_oh_at_nitrene(mol, idx: int) -> str:
 _IONIC_ONLY_HYDRIDES = {'O': 'oxidane', 'Cl': 'chlorane', 'Br': 'bromane', 'I': 'iodane'}
 
 
-#: the centres (element, charge) whose radical ions this producer names at the PIN tiers,; silicon and
-#: germanium anions of,:43424-:43430), each by the ionic parent hydride of the bonds it holds
+#: the centres (element, charge) whose radical ions this producer names at the PIN tiers (silicon and
+#: germanium anions of), each by the ionic parent hydride of the bonds it holds
 #: (``radical_ion_parent_hydride``). Tin and lead are metals of data/metal_scope.py, handed on first. The radical offer
 #: (``assembly/radical_ion.py``) names more centres by the same ``ionic_parent_hydride``, at a general tier only.
 _PIN_RADICAL_ION_CENTRES = frozenset({
@@ -1380,12 +1380,12 @@ _PIN_RADICAL_ION_CENTRES = frozenset({
 
 
 def ionic_parent_hydride(atom, bonding_number: int) -> str:
-    """The ionic parent hydride, the Blue Book-43422,, that the charged ``atom`` is a
+    """The ionic parent hydride (the Blue Book) that the charged ``atom`` is a
     radical centre of, or ''. ``bonding_number`` is the bonds the atom holds, its hydrogens and its radical electrons
     together, against the standard bonding number of its hydride: an anion that holds one more is the 'uide' of the
     hydride ('boranuide', 'iodanuide'), one that holds one less its 'ide' ('azanide', 'silanide'); a cation that holds
     one more is its 'ium' ('azanium', 'oxidanium'), one that holds one less its 'ylium' ('methylium', 'silylium',
-    'azanylium'). The name keeps the final 'e' of an 'ide' or 'uide' (the caller elides it before 'yl',."""
+    'azanylium'). The name keeps the final 'e' of an 'ide' or 'uide' (the caller elides it before 'yl')."""
     symbol, charge = atom.GetSymbol(), atom.GetFormalCharge()
     hydride = (_GROUP14_HYDRIDE_RADICAL.get(symbol) or _ELIDE_E_HYDRIDE_RADICAL.get(symbol)
                or _IONIC_ONLY_HYDRIDES.get(symbol))
@@ -1405,13 +1405,13 @@ def ionic_parent_hydride(atom, bonding_number: int) -> str:
 
 
 def radical_ion_parent_hydride(atom) -> str:
-    """The ionic parent hydride of the radical ion ``atom`` (P-75.2 "RADICAL IONS DERIVED FROM PARENT HYDRIDES",
-    BlueBookV2.md:43422: the radical ion is named by adding 'yl' to the name of its ionic parent hydride), or ''.
+    """The ionic parent hydride of the radical ion ``atom`` ("RADICAL IONS DERIVED FROM PARENT HYDRIDES",
+    the Blue Book: the radical ion is named by adding 'yl' to the name of its ionic parent hydride), or ''.
     The λ of a hydride with a nonstandard bonding number is not part of it (``lambda_ion_name`` cites it).
 
     The hydride holds the atom's bonds, hydrogens and radical electrons together (``ionic_parent_hydride``): a
     phosphorus anion with three bonds and a radical electron is the 'yl' of phosphanuide ('tetramethylphosphanuide
-    (PIN)', P-72.3 "Anions formed by addition of hydride ions", :41106), not of phosphanide, which has one hydrogen
+    (PIN)', "Anions formed by addition of hydride ions"), not of phosphanide, which has one hydrogen
     left to substitute. An atom that holds more than any ion of its standard hydride is the 'ium' or 'uide' of the
     λn hydride (``lambda_convention.ionic_lambda``): a sulfur cation with four bonds and a radical electron is the
     'yl' of λ4-sulfanium, 'tetramethyl-λ4-sulfaniumyl'."""
@@ -1431,8 +1431,8 @@ def _name_mononuclear_radical_ion(mol) -> str:
     """ "Radical ions derived from parent hydrides" (the Blue Book-
     43422): the ionic parent hydride's name + 'yl'/'ylidene', "with elision of
     the final letter 'e'", substituents as prefixes: trimethylboranuidyl (PIN,
-    :43430), (methoxycarbonyl)methanidylidene (PIN,:43439), methyliumyl (PIN,
-    :43443), propyloxidaniumyl (PIN,:43515), acetylazanidyl (PIN,:43517).
+    ), (methoxycarbonyl)methanidylidene (PIN), methyliumyl (PIN,
+    ), propyloxidaniumyl (PIN), acetylazanidyl (PIN).
     Scope: one fragment, exactly one charged atom, which also carries the only
     radical electrons (1 or 2); a carbon centre only when no substituent is a
     plain carbon group (a carbon chain would be the parent instead)."""
@@ -1479,7 +1479,7 @@ def _name_mononuclear_radical_ion(mol) -> str:
         if not prefix or wide:
             return ''
         prefixes.append(prefix)
-    # The prefixes are assembled as the mononuclear hydrides assemble theirs, the Blue Book),
+    # The prefixes are assembled as the mononuclear hydrides assemble theirs (the Blue Book),
     # which alone nests the enclosing marks of a compound prefix: '[(5R)-5-(methoxymethyl)pyrrolidin-3-yl]
     # (methyl)silanidyl', not '((5R)-5-...)(methyl)...'.
     block = _build_mixed_substituent_string(prefixes) if prefixes else ''
@@ -1493,19 +1493,19 @@ def _n_radical_ion_has_suffix_parent(mol, x) -> bool:
     """True when the PIN of this N radical ion is built on a SUFFIX-derived ion,
     so the azanium/azanide name above is valid but not the PIN.
 
-     "Radical ions on ionic suffix groups" (the Blue Book,:43497):
+    "Radical ions on ionic suffix groups" (the Blue Book):
     "When ions may be named by using modified suffixes (see and
-    , the suffixes denoting radical centers are added to the name of
-    the cationic or anionic parent hydride": 'benzenaminiumyl (PIN)' (:43501),
-    'methanaminidyl (PIN)' (:43503), and 'methanaminiumyl (PIN)' (:17608).
+    ), the suffixes denoting radical centers are added to the name of
+    the cationic or anionic parent hydride": 'benzenaminiumyl (PIN)',
+    'methanaminidyl (PIN)', and 'methanaminiumyl (PIN)'.
     A carbon group on N+ makes an amine (or, for an acyl group, an amide: Table
-    7.4:41421 'amidium') cation, and a non-acyl carbon group on N- an amine anion
-     :41049 'aminide'). Those '-aminiumyl'/'-aminidyl' PINs cannot be
+    7.4 'amidium') cation, and a non-acyl carbon group on N- an amine anion
+    ('aminide'). Those '-aminiumyl'/'-aminidyl' PINs cannot be
     verified (the round-trip parser reads none of them), so the verified azanium
     name ships at a general tier. An acyl group on N- stays the PIN: 'amidide' is
-    not recommended:41071) and the Blue Book names CH3-CO-N(.-)
-    'acetylazanidyl (PIN)':43517). H-only N ('azanidyl (preselected
-    name)',:43426) and the other elements have no suffix-derived ion here."""
+    not recommended and the Blue Book names CH3-CO-N(.-)
+    'acetylazanidyl (PIN)'. H-only N ('azanidyl (preselected
+    name)') and the other elements have no suffix-derived ion here."""
     if x.GetSymbol() != 'N' or not x.GetDegree():
         return False
     if x.GetFormalCharge() > 0:
@@ -1538,8 +1538,8 @@ _METHANE_RADICAL = {1: 'methyl', 2: 'methylidene', 3: 'methylidyne'}
 def _name_methane_centred_radical(mol, idx: int) -> str:
     """A carbon radical centre all of whose neighbours are ring atoms: the
     parent is methane (no chain can extend through it), the ring groups are
-    prefixes, the suffix is methyl / methylidene / methylidyne,
-    : 'diphenylmethylidene (PIN)' (the Blue Book,
+    prefixes, the suffix is methyl / methylidene / methylidyne (
+    ): 'diphenylmethylidene (PIN)' (the Blue Book),
     triphenylmethyl, cyclohexyl(phenyl)methyl."""
     c = mol.GetAtomWithIdx(idx)
     suffix = _METHANE_RADICAL.get(c.GetNumRadicalElectrons())
@@ -1557,7 +1557,7 @@ def _name_methane_centred_radical(mol, idx: int) -> str:
     return _ship(mol, _aminoxyl_prefix_string(prefixes) + suffix, False)
 
 
-# Unbranched homogeneous heteroatom chains: 2 -> hydrazine/disilane...
+# Unbranched homogeneous heteroatom chains: 2 -> hydrazine/disilane ...
 _HOMOGENEOUS_STEM = {'Si': 'silane', 'Ge': 'germane', 'Sn': 'stannane', 'P': 'phosphane',
                      'S': 'sulfane', 'N': 'azane'}
 
@@ -1565,8 +1565,8 @@ _HOMOGENEOUS_STEM = {'Si': 'silane', 'Ge': 'germane', 'Sn': 'stannane', 'P': 'ph
 def _name_homogeneous_chain_radical(mol, sites) -> str:
     """Radical centres (one electron each) on an UNSUBSTITUTED, unbranched chain
     of one heteroatom kind, named from the parent hydride with the lowest
-    locants for the free valences,: 'trisilan-2-yl (PIN)',
-    'hydrazine-1,2-diyl (PIN)' (the Blue Book,."""
+    locants for the free valences: 'trisilan-2-yl (PIN)',
+    'hydrazine-1,2-diyl (PIN)' (the Blue Book)."""
     atoms = list(mol.GetAtoms())
     el = atoms[0].GetSymbol()
     if (len(atoms) < 2 or any(a.GetSymbol() != el for a in atoms) or el not in _HOMOGENEOUS_STEM
@@ -1601,7 +1601,7 @@ def _name_homogeneous_chain_radical(mol, sites) -> str:
 
 
 def _compose_oxyl_name(mol, parent: str, additive_suffix: str, systematic_suffix: str) -> str:
-    """ (VERIFIED, the Blue Book-40709): a radical formed by
+    """(VERIFIED, the Blue Book): a radical formed by
     removing the hydrogen of a hydroxy/peroxy characteristic group is named
     in TWO ways -- (1) additively, ``R`` + 'oxyl'/'peroxyl' (e.g.
     '(chloroacetyl)oxyl (PIN)', 'hexanoylperoxyl (PIN)', 'butanoyloxyl
@@ -1628,12 +1628,12 @@ def _compose_oxyl_name(mol, parent: str, additive_suffix: str, systematic_suffix
 
 
 def _name_peroxyl_radical(mol, radical_idx: int, bridge_o_idx: int) -> str:
-    """: name an R-O-O. peroxyl radical. ``bridge_o_idx`` is the
+    """name an R-O-O. peroxyl radical. ``bridge_o_idx`` is the
     peroxide oxygen bonded to the radical oxygen; its remaining heavy
     neighbour (excluding the radical O) is the R group's attachment point,
     named through the SAME substituent-naming chokepoint the plain oxyl
     branch above uses (``name_substituent_fragment``) so a compound R
-    (branched, substituted, aromatic,...) is never dropped. Composes via
+    (branched, substituted, aromatic, ...) is never dropped. Composes via
     ``_compose_oxyl_name`` (method (1) 'R + peroxyl', PIN, tried first;
     method (2) '(R)dioxidanyl' as a verified fallback) -- VERIFIED -r
     round-trip witnesses: 'methylperoxyl' for ``[O]OC``, 'tert-butylperoxyl'
@@ -1768,7 +1768,7 @@ def name_oxyl_radical(mol, radical_site: Dict[str, Any]) -> str:
     if _is_plain_alkyl_radical_fragment(mol, radical_idx, attach_idx):
         carbon_count = _count_chain_carbons(mol, attach_idx, {radical_idx})
 
-        # The retained contractions are a CLOSED list,:40681):
+        # The retained contractions are a CLOSED list:
         # a longer chain takes method (1), '<R>oxyl' ('pentyloxyl'), below.
         ALKOXY_NAMES = {
             1: 'methoxyl',
@@ -1840,7 +1840,7 @@ def name_aryl_radical(mol, radical_site: Dict[str, Any]) -> str:
         >>> name_aryl_radical(mol, sites[0])
         'phenyl'
     """
-    # Only exact C6H5. is named here (1): 'benzenyl', see
+    # Only exact C6H5. is named here ('benzenyl', see
     # RETAINED_RADICALS). Counting aromatic carbons named a tolyl radical
     # 'phenyl' and naphthalen-2-yl 'naphthyl' -- wrong molecules only the gate
     # stopped; ring radicals are named by _name_carbon_radical instead.
@@ -1849,36 +1849,36 @@ def name_aryl_radical(mol, radical_site: Dict[str, Any]) -> str:
     return ''
 
 
-# === HETEROATOM-CENTRED RADICALS / / / ===
+# === HETEROATOM-CENTRED RADICALS (/ / /) ===
 #
 # The carbon chokepoint (charged_router.route_charged) names a parent hydride by
 # neutralize -> re-enter -> _apply_radical_suffix, which drops the whole 'ane'
 # ending (methane->methyl, silane->silyl). That contraction is the rule
 # and is correct ONLY for Group-14 mononuclear hydrides / acyclic-hydrocarbon
 # termini / monocyclic saturated hydrocarbon rings. For a NON-Group-14 heteroatom
-# parent hydride (azane, sulfane, borane,...) the general method elides
+# parent hydride (azane, sulfane, borane, ...) the general method elides
 # ONLY the final 'e' (azane->azanyl, sulfane->sulfanyl, borane->boranyl) — so the
 # chokepoint produced the WRONG 'azyl'/'sulfyl'/'boryl'. These namers own the
 # heteroatom cases with the correct, element-keyed contraction and fail closed
 # ('' -> the caller's carbon path) for everything else.
 
-# /: Group-14 mononuclear parent hydrides -> drop 'ane'.
+# / Group-14 mononuclear parent hydrides -> drop 'ane'.
 _GROUP14_HYDRIDE_RADICAL = {
     'C': 'methane', 'Si': 'silane', 'Ge': 'germane', 'Sn': 'stannane', 'Pb': 'plumbane',
 }
-# /: non-Group-14 heteroatom parent hydrides -> elide 'e' only.
+# / non-Group-14 heteroatom parent hydrides -> elide 'e' only.
 _ELIDE_E_HYDRIDE_RADICAL = {
     'N': 'azane', 'P': 'phosphane', 'As': 'arsane', 'Sb': 'stibane', 'Bi': 'bismuthane',
     'S': 'sulfane', 'Se': 'selane', 'Te': 'tellane',
     'B': 'borane', 'Al': 'alumane', 'Ga': 'gallane', 'In': 'indigane', 'Tl': 'thallane',
 }
 _RADICAL_SUFFIX_BY_NE = {1: 'yl', 2: 'ylidene', 3: 'ylidyne'}
-#: multiplying prefixes 'bis'/'tris'/... precede compound suffixes.
+# multiplying prefixes 'bis'/'tris'/... precede compound suffixes.
 _COMPOUND_MULTIPLIER = multiplier_table(4, kind='complex')
 
 
 def _parent_hydride_radical_name(element: str, n_electrons: int) -> str:
-    """/.2 + /.2: name a MONONUCLEAR heteroatom radical from its
+    """+ name a MONONUCLEAR heteroatom radical from its
     element's parent-hydride name. Group-14 (silane/germane) drop the whole 'ane';
     non-Group-14 (azane/sulfane/borane) elide only the final 'e'.
     -> azanyl, azanylidene, sulfanyl, boranyl, silyl, germyl. '' if unmapped.
@@ -1913,10 +1913,10 @@ def _reenter_neutral_name(mol) -> str:
 
 
 def _name_amine_family_radical(mol, radical_site: Dict[str, Any]) -> str:
-    """P-71.3.2 (Table 7.2): a radical on a substituted amine / imine / amide N is
+    """(Table 7.2): a radical on a substituted amine / imine / amide N is
     named with the compound suffix -aminyl / -iminyl / -amidyl on the NEUTRAL parent
     name (the N as its principal characteristic group). The cumulative radical
-    suffix is appended by eliding the parent name's final 'e' (P-70.3.3.2.1):
+    suffix is appended by eliding the parent name's final 'e':
       methanamine -> methanaminyl, propan-1-imine -> propan-1-iminyl,
       formamide -> formamidyl.
     Fail-closed ('') when the neutral parent does NOT name the N as a suffix
@@ -1940,7 +1940,7 @@ def _name_amine_family_radical(mol, radical_site: Dict[str, Any]) -> str:
     neutral = _reenter_neutral_name(wm)
     if not neutral:
         return ''
-    # (the Blue Book): 'benzenaminyl (PIN)... (not anilino)'. The
+    # (the Blue Book): 'benzenaminyl (PIN) ... (not anilino)'. The
     # retained parent 'aniline' denotes exactly 'benzenamine', which carries the
     # -amine suffix the radical suffix needs; the result is still verified by
     # the strict round trip below / at the gate.
@@ -1950,7 +1950,7 @@ def _name_amine_family_radical(mol, radical_site: Dict[str, Any]) -> str:
     for base in ('carboxamide', 'amide', 'imine', 'amine'):
         if neutral.endswith(base):
             name = neutral[:-1] + cum
-            #: on an =N. radical the N carries no substitutable H, so the
+            # on an =N. radical the N carries no substitutable H, so the
             # substituent locants on the sole heteroatom centre drop, as in
             # '(CH3)3P=N. trimethyl-lambda5-phosphaniminyl (PIN)' (the Blue Book)
             # and the iminide anion (charged_router._iminide_omit_locants). Kept
@@ -1968,13 +1968,13 @@ def _name_amine_family_radical(mol, radical_site: Dict[str, Any]) -> str:
 
 
 def _name_multiplicative_amine_radical(mol, radical_sites: List[Dict[str, Any]]) -> str:
-    """P-71.3.3 method (1): poly-amine radicals named as
+    """method (1): poly-amine radicals named as
     (central-multivalent-group)bis/tris(aminyl). Scope (tight, fail-closed): >=2
     monovalent radical centres, each a nitrogen bearing exactly one carbon neighbour
     (a primary-amine -NH.) on a shared acyclic all-carbon central skeleton, all
-    identically derived. -> [NH]CC[NH] (ethane-1,2-diyl)bis(aminyl) (BB 40660, PIN).
+    identically derived. -> [NH]CC[NH] (ethane-1,2-diyl)bis(aminyl) (the Blue Book, PIN).
 
-    Per P-71.3.3 the parent radical in multiplicative nomenclature is 'azanyl'
+    Per the parent radical in multiplicative nomenclature is 'azanyl'
     (method 2); method (1) — the PIN — uses the reserved suffix 'aminyl'."""
     centers_c: List[int] = []
     for s in radical_sites:
@@ -2026,7 +2026,7 @@ def _name_multiplicative_amine_radical(mol, radical_sites: List[Dict[str, Any]])
 # Elements whose substituted radical centre is named on its own mononuclear parent hydride radical
 # (boranyl, silyl, germyl, stannyl, plumbyl, alumanyl, gallanyl, phosphanyl, arsanyl, stibanyl), each with
 # its standard bonding number, which the centre's bonds, hydrogens and unpaired electrons must add up to.
-# 'Standard bonding numbers' (the Blue Book), Table 1.3 (:2746): 3 for B, Al, Ga, 4 for Si, Ge,
+# 'Standard bonding numbers' (the Blue Book), Table 1.3: 3 for B, Al, Ga, 4 for Si, Ge,
 # Sn, Pb, 3 for P, As, Sb. (RDKit's default valence is no substitute: it is 2 for Sn and Pb.)
 # "Standard bonding numbers", Table 1.3 (the Blue Book): 3 for B, Al, Ga, In, Tl.
 _STANDARD_BONDING_NUMBER = {
@@ -2051,13 +2051,13 @@ def _centre_extends_to_chain(atom) -> bool:
     """True when the radical centre is a skeletal atom of an acyclic parent hydride of more than one atom of
     its own element: a neighbour of the same element (Si-Si, B-B), or one atom of another skeletal heteroatom
     between two of them (Si-O-Si, B-N-B). 'Heterogeneous parent hydrides composed of alternating
-    heteroatoms' (the Blue Book, paragraph:8016): "an unbranched chain of alternating atoms terminated
-    by two identical atoms", 'disiloxane (preselected name, ' (:7631); 'Mononuclear and
-    acyclic parent hydrides' (:38010): 'tridecastannane', 'docosasiloxane' (:38017-38023). The free valence
+    heteroatoms' (the Blue Book, paragraph): "an unbranched chain of alternating atoms terminated
+    by two identical atoms", 'disiloxane (preselected name)'; 'Mononuclear and
+    acyclic parent hydrides': 'tridecastannane', 'docosasiloxane'. The free valence
     then sits on a chain parent ('disilanyl', 'trisilan-2-yl', 'disiloxanyl'), a name the mononuclear
     construction would spell 'silylsilyl' and label as a preferred one. A neighbour of another element makes no
-    chain: 'Compounds with groups of higher seniority' (:37465), '(difluoroboranyl)tri(methyl)silane
-    (PIN) (Si is senior to B)' (:37520), the boron on one silicon."""
+    chain: 'Compounds with groups of higher seniority', '(difluoroboranyl)tri(methyl)silane
+    (PIN) (Si is senior to B)', the boron on one silicon."""
     centre = atom.GetIdx()
     element = atom.GetSymbol()
     for nb in atom.GetNeighbors():
@@ -2072,21 +2072,21 @@ def _centre_extends_to_chain(atom) -> bool:
 
 def _name_substituted_centre_radical(mol, site: Dict[str, Any]) -> str:
     """A radical centre that is a substituted B, Al, Ga, Si, Ge, Sn, Pb, P, As or Sb is the PARENT of its own
-    name -- the mononuclear parent hydride radical ('boranyl', 'boranylidene', 'silyl', 'silylidyne',...)
+    name -- the mononuclear parent hydride radical ('boranyl', 'boranylidene', 'silyl', 'silylidyne', ...)
     -- and every heavy group on it is a detachable prefix: 'methyl(phenyl)boranyl',
     '(oxolan-2-yl)boranylidene', '[(4E)-hex-4-en-1-yl][(9E)-undec-9-enoyl]boranyl'.
 
     Group 14 (Si, Ge, Sn, Pb): (the Blue Book), "A radical formally derived by the removal of
-    one hydrogen atom from a mononuclear parent hydride of an element of Group 14... is named by replacing
+    one hydrogen atom from a mononuclear parent hydride of an element of Group 14 ... is named by replacing
     the 'ane' ending of the systematic name of the parent hydride by 'yl'"; 'Specific method and
-    retained names' (:40474) is the same with '-ylidene' and '-ylidyne' ('benzylsilylidene (PIN)',:40490).
-    B, Al, Ga, P, As, Sb: 'Monovalent radicals' (:40426), "A radical formally derived by the removal
+    retained names' is the same with '-ylidene' and '-ylidyne' ('benzylsilylidene (PIN)').
+    B, Al, Ga, P, As, Sb: 'Monovalent radicals', "A radical formally derived by the removal
     of one hydrogen atom from any position of a parent hydride, or a modified parent hydride other than those
-    described by... is named by adding the suffix 'yl' to the name of the parent hydride, eliding
-    the final letter 'e'"; its example 'tert-butoxytri(phenyl)-λ5-phosphanyl (PIN)' (:40442) is a substituted
-    mononuclear parent hydride radical; 'General method' (:40498) is the same with 'ylidene' and
+    described by ... is named by adding the suffix 'yl' to the name of the parent hydride, eliding
+    the final letter 'e'"; its example 'tert-butoxytri(phenyl)-λ5-phosphanyl (PIN)' is a substituted
+    mononuclear parent hydride radical; 'General method' is the same with 'ylidene' and
     'ylidyne'. The free valence is the most senior class: 'SENIORITY ORDER FOR CLASSES', Table 4.1
-    (:18162), "1 Radicals". A group a suffix would otherwise express (an acyl group, an oxo or carboxy group)
+    , "1 Radicals". A group a suffix would otherwise express (an acyl group, an oxo or carboxy group)
     therefore stays a prefix, and the name is no longer a suffix on the name of the neutral compound, whose
     parent is a ring or a chain and not the centre ('2-boranyloxolane' has no radical ending that fits).
 
@@ -2101,7 +2101,7 @@ def _name_substituted_centre_radical(mol, site: Dict[str, Any]) -> str:
     first one the strict radical read-back accepts is the name (``_ship``); a name no read-back
     accepts is never returned, whatever tier asked for it. A ligand that states a stereodescriptor keeps
     the name out of the PIN tier (``_ship``, brief item B10). It names only the radical molecule the outermost
-    ``name`` call was given, never a fragment a nested frame derives from another input
+    ``name()`` call was given, never a fragment a nested frame derives from another input
     (``universal_halane.names_the_input``)."""
     idx = site['atom_idx']
     n_e = site['n_electrons']
@@ -2114,8 +2114,8 @@ def _name_substituted_centre_radical(mol, site: Dict[str, Any]) -> str:
         return ''
     heavy = [nb for nb in atom.GetNeighbors() if nb.GetAtomicNum() > 1]
     bonding = atom.GetDegree() + atom.GetTotalNumHs() + n_e
-    # 'Monovalent radicals' (the Blue Book), 'tert-butoxytri(phenyl)-λ5-phosphanyl (PIN)' (:40442):
-    # a Group 15 centre with bonding number 5 is the λ5 parent hydride radical "Nonstandard bonding
+    # 'Monovalent radicals' (the Blue Book), 'tert-butoxytri(phenyl)-λ5-phosphanyl (PIN)':
+    # a Group 15 centre with bonding number 5 is the λ5 parent hydride radical ("Nonstandard bonding
     # numbers"). Built by the all-organic program, so it is never labelled a PIN here (``_ship`` demotes it).
     lambda5 = element in _LAMBDA5_ELEMENTS and bonding == 5
     if lambda5:
@@ -2127,7 +2127,7 @@ def _name_substituted_centre_radical(mol, site: Dict[str, Any]) -> str:
         return ''
     # The engine names a substituent group, or a capped fragment, by sending the fragment through this radical
     # namer; the name of a nested frame is a prefix of the outer name, and its label would lift the whole name
-    # ('[dimethyl(nitro)silyl]methane' for trimethyl(nitro)silane). Only the molecule the outermost name call
+    # ('[dimethyl(nitro)silyl]methane' for trimethyl(nitro)silane). Only the molecule the outermost name() call
     # was asked to name is named here.
     from ..assembly.universal_halane import names_the_input
     if not names_the_input(mol):
@@ -2158,10 +2158,10 @@ _LAMBDA5_ELEMENTS = frozenset({'P', 'As', 'Sb'})
 
 
 def _name_chalcogen_centre_radical(mol, idx: int) -> str:
-    """A monovalent S, Se or Te radical whose one group:func:`_name_chalcogen_radical` does not name (a nitrile
+    """A monovalent S, Se or Te radical whose one group :func:`_name_chalcogen_radical` does not name (a nitrile
     carbon, an amidine carbon, a nitrogen) named as a substituted mononuclear centre: (the Blue Book)
     "named on the basis of preselected parent radical names, such as 'sulfanyl', 'selanyl'", with its group a
-    prefix from the trusted ligand namer (``rules.centre_ligands``), as:func:`_name_substituted_centre_radical`
+    prefix from the trusted ligand namer (``rules.centre_ligands``), as :func:`_name_substituted_centre_radical`
     names a Group 13-15 centre. Built by the all-organic program: shipped by the strict radical read-back and never
     as a PIN."""
     atom = mol.GetAtomWithIdx(idx)
@@ -2191,16 +2191,16 @@ def _name_chalcogen_centre_radical(mol, idx: int) -> str:
 
 def _name_gem_centre_radicals(mol, sites: List[Dict[str, Any]]) -> str:
     """Two identical one-bond parent radicals on ONE carbon -- ``[B]C([B])(R)R'``, each a boranylidene (or
-    silylidyne, phosphanylidene,...) whose only bond is to that carbon -- are an assembly of parent
+    silylidyne, phosphanylidene, ...) whose only bond is to that carbon -- are an assembly of parent
     radicals joined by a divalent group: "ASSEMBLIES OF PARENT RADICALS" (the Blue Book),
-    "Polyradicals with radical centers identically derived from the same parent hydride... but located in
+    "Polyradicals with radical centers identically derived from the same parent hydride ... but located in
     different parts of the structure are named, if possible, according to the principles for nomenclature of
-    assemblies of identical units linked by multivalent substituents (see ": '(naphthalene-2,6-diyl)
-    bis(disulfanyl) (PIN)' (:40747). The linking group here is one carbon with two free valences, which is
-    'methylene' and not 'methanediyl' "Retained prefixes that are preferred prefixes",:16270:
-    "The names 'methanediyl' and 'benzene-1,2-diyl' are not recommended in place of 'methylene'",:16282;
-    ,:5207: 'chloromethylene (preferred prefix; a compound multiplicative group)',:5214), and
-    its groups are cited as the groups of a mononuclear hydride are,:7272). The multiplied
+    assemblies of identical units linked by multivalent substituents ": '(naphthalene-2,6-diyl)
+    bis(disulfanyl) (PIN)'. The linking group here is one carbon with two free valences, which is
+    'methylene' and not 'methanediyl' ("Retained prefixes that are preferred prefixes",:
+    "The names 'methanediyl' and 'benzene-1,2-diyl' are not recommended in place of 'methylene'";
+    : 'chloromethylene (preferred prefix; a compound multiplicative group)'), and
+    its groups are cited as the groups of a mononuclear hydride are. The multiplied
     unit is the parent radical itself, '(hydroxymethylene)bis(boranylidene)'.
 
     Scope (fail closed): exactly two centres of one element and one radical count, each neutral, in no ring,
@@ -2209,7 +2209,7 @@ def _name_gem_centre_radicals(mol, sites: List[Dict[str, Any]]) -> str:
     declines: the chain would be the parent of the linking group ('2,2-difluoro-1-hydroxyethane-1,1-diyl'),
     which this construction does not build. The ligands come from ``rules.centre_ligands`` (the
     substituent-prefix namer; the two centres are skipped as the multiplied parents), and the name ships
-    only if the strict radical read-back accepts it (``_ship``). Only the molecule the outermost ``name``
+    only if the strict radical read-back accepts it (``_ship``). Only the molecule the outermost ``name()``
     call was given is named (``universal_halane.names_the_input``)."""
     if len(sites) != 2 or len({s['element'] for s in sites}) != 1 or len({s['n_electrons'] for s in sites}) != 1:
         return ''
@@ -2249,7 +2249,7 @@ def _name_gem_centre_radicals(mol, sites: List[Dict[str, Any]]) -> str:
         descriptor = bool(_LIGAND_DESCRIPTOR.search(candidate))
         if descriptor and not _tier_is_general():
             continue
-        # Labelled below pin_verified: the book's assemblies of parent radicals (:40747) join units through a
+        # Labelled below pin_verified: the book's assemblies of parent radicals join units through a
         # ring or a chain, and none of its examples is a methylene-linked pair, so the name is in the form the
         # rule gives but its preferred status is not certified here.
         shipped = _ship(mol, candidate, True)
@@ -2265,7 +2265,7 @@ def name_heteroatom_radical(mol, radical_sites: List[Dict[str, Any]],
     contraction):
 
       * / mononuclear parent-hydride radicals — azanyl,
-        azanylidene, sulfanyl, boranyl, silyl, germyl,...
+        azanylidene, sulfanyl, boranyl, silyl, germyl, ...
       * amine / imine / amide compound-suffix radicals — methanaminyl,
         propan-1-iminyl, formamidyl.
       * multiplicative poly-amine radicals — (ethane-1,2-diyl)bis(aminyl).
@@ -2294,7 +2294,7 @@ def name_heteroatom_radical(mol, radical_sites: List[Dict[str, Any]],
     if not heavy_nbrs and mol.GetNumHeavyAtoms() == 1:
         # The element name ignores the hydrogen count and isotopes ([15NH2] would be 'azanyl'): the strict
         # round trip decides. The hydride-ion namer reads the hydrogen count, so a nonstandard bonding number
-        # gets its lambda descriptor ([SH3] 'λ4-sulfanyl',, not the 'sulfanyl' of HS.
+        # gets its lambda descriptor ([SH3] 'λ4-sulfanyl'), not the 'sulfanyl' of HS.
         from .hydride_ions import name_hydride_ion
         return _ship(mol, name_hydride_ion(mol) or _parent_hydride_radical_name(element, site['n_electrons']),
                      False)
@@ -2358,7 +2358,7 @@ def name_radical(mol, style: str = 'pin') -> str:
         site = sites[0]
         info = classify_radical(mol, site)
         subtype = info['subtype']
-        #: an acyl radical (C, P, S... with a double bond to a
+        # an acyl radical (C, P, S ... with a double bond to a
         # chalcogen or N) is named from its acid; the older producers below
         # remain the fallback.
         acyl = _name_acyl_radical_from_acid(mol, site['atom_idx'])
@@ -2408,7 +2408,7 @@ def name_radical(mol, style: str = 'pin') -> str:
     if multi:
         return multi
 
-    # Multiple radicals: delegate to route_charged multi-site free-valence
+    # Multiple radicals: delegate to route_charged (multi-site free-valence
     # namer). No first-site oxyl/acyl shortcut — it produced structure-dropping names
     # (e.g. [O]CC[O] -> 'ethoxyl') that only suppressed. Fail closed on ''.
     from .charged_router import route_charged

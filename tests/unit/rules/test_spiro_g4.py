@@ -1,8 +1,8 @@
-""" Phase G4 — spiro polycyclic cluster (, /.
+""" Phase G4 — spiro polycyclic cluster (/).
 
 Rule-family (A8) tests for the three shipped G4 sub-classes:
 
-  Build 1 heteroatom multiplier cap -> `hexaoxa` not the malformed `6-oxa`
+  Build 1  heteroatom multiplier cap   -> `hexaoxa` not the malformed `6-oxa`
   Build 2 lambda-convention for non-standard-valence ring atoms
   Build 3 alphanumerical component order for mixed spiro-fused
 
@@ -144,8 +144,8 @@ class TestSpirobiBuiltP24_3:
         """Spiro is benzylic (locant 1) in one half, the middle carbon (2') in the
         other -> 1,2' (NOT 1,1').
 
-         Phase C: the bracket now holds the MANCUDE component and the
-        saturation is hoisted outside it, the Blue Book) -- the retained
+        Phase C: the bracket now holds the MANCUDE component and the
+        saturation is hoisted outside it (the Blue Book) -- the retained
         ``spirobi[indane]`` form is not a PIN because (the Blue Book)
         excludes 'indane'. Hydro locants are derived against the ASSEMBLED
         mancude skeleton, so they are 2,3 / 1',3' and are cited in
@@ -170,7 +170,7 @@ class TestSpirobiBuiltP24_3:
 @pytest.mark.unit
 class TestSpiroVonBaeyerP24_5:
     """ a phase(c): monospiro systems with >=1 von Baeyer (bridged) cage
-    component component-name form, or spirobi for two identical
+    component (component-name form, or spirobi for two identical
     cages). Built by ``name_spiro_vonbaeyer`` via a robust atom-based
     separation-atom finder that handles a cage-bridge spiro atom sitting in >2
     SSSR rings (where ``get_spiro_atoms`` fails). The von Baeyer component is
@@ -268,7 +268,7 @@ class TestSpiroPAHFluoreneP24_5:
         assert name_compound("O1c2ccccc2Oc2ccccc21") == "oxanthrene"
         # Bare xanthene / fluorene keep their catalog names.
         assert name_compound("c1ccc2c(c1)Cc1ccccc1O2") == "9H-xanthene"
-        # (the Blue Book-11400): '(9H-isomer shown; the PIN is 9H-fluorene)'
+        # (the Blue Book): '(9H-isomer shown; the PIN is 9H-fluorene)'
         assert name_compound("c1ccc2c(c1)Cc3ccccc3-2") == "9H-fluorene"
 
     def test_spirobifluorene_determinism(self):

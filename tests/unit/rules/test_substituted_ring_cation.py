@@ -1,4 +1,4 @@
-""" / — SUBSTITUTED aromatic-N+ ring cations (a phase).
+"""/ — SUBSTITUTED aromatic-N+ ring cations (a phase).
 
 `rules/ions.py::_emit_ring_cumulative_suffix`'s DEMOTE branch (a 0-H ring
 cation whose centre cannot be neutralized in place, e.g. an N-substituted
@@ -16,7 +16,7 @@ built for ``emit_zwitterion_ring_carboxylate`` (``ions.py:3058``) --
 ``_p74_bare_ring_stem`` -- instead of the old severed-fragment naming. ONE
 numbering, taken over the untouched original mol/ring_system, now covers
 BOTH the centre's own exocyclic substituent(s) and any OTHER ring
-substituent (phenyl / halo /...), each cited as an ordinary ring-substituent
+substituent (phenyl / halo / ...), each cited as an ordinary ring-substituent
 prefix at its own locant. No new locant assembler was written.
 
 Scope: substituents ``name_substituent``/``_p74_ring_substituent_prefix`` CAN
@@ -81,7 +81,7 @@ def test_substituted_aromatic_ring_cation_rt_verified(namer, smiles, expected):
     # The bare N-substituted monocycle (no other ring substituent).
     ("C[n+]1ccccc1", "1-methylpyridin-1-ium"),
     # A quaternary ring N+ carrying TWO of its own substituents (no other
-    # ring substituent) --, gold-oracle row.
+    # ring substituent) -- gold-oracle row.
     ("C[N+]1(C)CCCCC1", "1,1-dimethylpiperidin-1-ium"),
     # The bare fused-ring cation (quinolinium) -- proves the
     # `_ring_iupac_locants` fallback path is unchanged for the ALREADY-working
@@ -123,7 +123,7 @@ def test_nmn_shape_is_named_with_its_phosphate_kept(namer):
     so the row moved from the fail-closed list to this positive test (a breadth gain, not
     a loosened check: a name that dropped the phosphate would fail the round trip).
     The molecule is named by substitutive nomenclature over the whole graph; the
-    specialised nucleotide retained-name system / is not used."""
+    specialised nucleotide retained-name system (/) is not used."""
     from tests.support.rt_assert import name_is_rt_exact
     smiles = "NC(=O)c1ccc[n+](c1)C1OC(COP(=O)(O)O)C(O)C1O"
     name = namer.name(smiles)

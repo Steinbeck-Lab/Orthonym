@@ -5,7 +5,7 @@ RDKit reads a lone-pair stereocentre written first in a SMILES string unlike an 
 hydrogen in that position; OpenSMILES, CDK (the ``centres`` labeller) and OPSIN treat the lone
 pair like an implicit hydrogen (Daylight SMILES theory: "If the central carbon is first in the
 SMILES, the implicit hydrogen is taken to be the 'from' atom"; the RDKit Book: missing ligands
-"in SMILES... are treated the same as implicit hydrogens"). So '[S@](=O)(C)CC' is (S) by the
+"in SMILES ... are treated the same as implicit hydrogens"). So '[S@](=O)(C)CC' is (S) by the
 standard reading and (R) for RDKit. The exit check of 96c536927 withdrew RDKit's (R) name, so
 such a string was not named. The engine now names the standard reading
 (``namer._lone_pair_standard_spelling``): '(S)-(methanesulfinyl)ethane', the form

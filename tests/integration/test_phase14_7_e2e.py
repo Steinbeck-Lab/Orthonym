@@ -60,8 +60,8 @@ class TestMonocyclicLactones:
 # (under 'Definitions', the Blue Book): "All preferred
 # IUPAC names for esters are named by functional class nomenclature." The ring is the
 # 'alcoholic' component, cited as the organyl group (cf. '6-[4-(acetyloxy)phenyl]pyridin-3-yl
-# acetate (PIN)',:31895); the acyloxy prefix is reserved for esters cited as prefixes,
-# when a senior group is present,:31696), so the earlier acyloxy-on-ring
+# acetate (PIN)'); the acyloxy prefix is reserved for esters cited as prefixes,
+# when a senior group is present, so the earlier acyloxy-on-ring
 # names ('acetyloxycyclohexane', 'acetyloxybenzene') are not preferred names.
 
 

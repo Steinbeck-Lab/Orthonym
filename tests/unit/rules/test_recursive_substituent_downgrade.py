@@ -137,8 +137,8 @@ def test_composed_prefix_has_no_stray_hyphen_before_stem(opsin_proof):
     prefix = name_substituent(mol, set(range(mol.GetNumAtoms())), 0,
                               allow_mancude=True)
     assert prefix and "-pentyl" not in prefix and prefix.endswith("pentyl"), prefix
-    # the carboxamide carbon ends the chain as 'amino' + 'oxo',
-    # the Blue Book; the '2-anilino-2-oxoethyl (preferred prefix)' pattern,:24603)
+    # the carboxamide carbon ends the chain as 'amino' + 'oxo' (
+    # the Blue Book; the '2-anilino-2-oxoethyl (preferred prefix)' pattern)
     assert prefix == "(4S)-4,5-diamino-2-methyl-5-oxopentyl", prefix
 
 

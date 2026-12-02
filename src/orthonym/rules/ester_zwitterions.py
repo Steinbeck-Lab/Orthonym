@@ -1,17 +1,17 @@
 """The zwitterion of a phosphoric diester: ``R-O-P(=O)(O-)-O-R'`` with the cation in one of the groups.
 
- "Acid esters of organic acids" (the Blue Book): "Preferred IUPAC names of acid esters of
+"Acid esters of organic acids" (the Blue Book): "Preferred IUPAC names of acid esters of
 inorganic acids as discussed in are formed by the method of 'hydrogen salts'"; the anion of a diester is the
 name of the diester without 'hydrogen' ('diethyl phosphate'), which ``phosphorus.name_phosphate_ester_anion`` builds for
 a molecule whose only charge is the anion. "Anionic and cationic centers on different parent structures"
-(:42462): the anion is the parent and the cationic part is cited as a prefix to it, here inside the name of the group that
+: the anion is the parent and the cationic part is cited as a prefix to it, here inside the name of the group that
 holds it: '3-(icosanoyloxy)-2-hydroxypropyl 2-(trimethylazaniumyl)ethyl phosphate', the phosphatidylcholines and
-sphingomyelins "Phosphatidylcholines",:55164).
+sphingomyelins ("Phosphatidylcholines").
 
 The groups are the ester words of the functional class name, each named by the substituent namer with its cation in
 place (``phosphorus._p_ester_owner_group``) and cited in alphanumerical order with the multipliers of
-``phosphorus._assemble_p_owner_text``,. The label stays below the PIN: the book's PIN of a quaternary
-ammonium prefix is '-aminiumyl',:42296; '(N,N-dimethylmethanaminiumyl)acetate (PIN)',:42473), which OPSIN reads
+``phosphorus._assemble_p_owner_text``. The label stays below the PIN: the book's PIN of a quaternary
+ammonium prefix is '-aminiumyl' ('(N,N-dimethylmethanaminiumyl)acetate (PIN)'), which OPSIN reads
 in no version, so the name with the 'azaniumyl' prefix is a general name and the substituent namer records it as such.
 A decline returns ''; the atom coverage is checked here and the whole name is read back to the full InChIKey here too
 (``charged_router._full_inchikey_rt_ok``: charges and protonation site), since the route that calls the builder
@@ -68,10 +68,10 @@ def phosphodiester_zwitterion_name(mol, cation_idx: int, central_idx: int, ester
 def phosphonate_zwitterion_name(mol, cation_idx: int, central_idx: int, ester_o: int, carbon_idx: int) -> str:
     """'<group> <R>phosphonate' of a phosphonic monoester R-P(=O)(O-)-O-R' whose cation is in the ester group R', or ''.
 
-    The anion of the monoester is the name of the ester without 'hydrogen' ('ethyl methylphosphonate',
-    "Esters", the Blue Book; the C-substituent of phosphonic acid is a prefix, 'methylphosphonic acid',;
-    the cation is cited as a prefix inside the ester group, as in:func:`phosphodiester_zwitterion_name`,
-    :42462). Below the PIN for the same reason as there."""
+    The anion of the monoester is the name of the ester without 'hydrogen' ('ethyl methylphosphonate'
+    "Esters", the Blue Book; the C-substituent of phosphonic acid is a prefix, 'methylphosphonic acid');
+    the cation is cited as a prefix inside the ester group, as in :func:`phosphodiester_zwitterion_name` (
+    ). Below the PIN for the same reason as there."""
     from ..assembly.naming_utils import enclose_if_compound
     from ..assembly.substituent_enumerator import name_substituent
     from .phosphorus import _p_ester_owner_group

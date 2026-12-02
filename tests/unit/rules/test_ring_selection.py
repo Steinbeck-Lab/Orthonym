@@ -24,7 +24,7 @@ from orthonym.perception.rings import get_ring_systems
 
 
 class TestPrincipalGroupBearingRing:
-    """: the senior parent bears the principal characteristic group,
+    """the senior parent bears the principal characteristic group,
     BEFORE the ring-type hierarchy is applied as a tiebreaker.
 
     ``ring_system_score`` sees only the ring atoms, so it cannot honour.
@@ -74,7 +74,7 @@ class TestPrincipalGroupBearingRing:
 
 
 class TestClassifyRingSystemType:
-    """Tests for classify_ring_system_type -- type hierarchy."""
+    """Tests for classify_ring_system_type() -- type hierarchy."""
 
     def test_spiro_undecane(self):
         """Spiro[5.5]undecane should be classified as SPIRO."""
@@ -158,7 +158,7 @@ class TestClassifyRingSystemType:
 
 
 class TestRingSystemScore:
-    """Tests for ring_system_score -- general criteria."""
+    """Tests for ring_system_score() -- general criteria."""
 
     def test_heterocyclic_over_carbocyclic(self):
         """Heterocyclic ring system should score more senior than carbocyclic
@@ -169,7 +169,7 @@ class TestRingSystemScore:
         rs_benzene = get_ring_systems(mol_benzene)
         score_pyridine = ring_system_score(mol_pyridine, rs_pyridine[0])
         score_benzene = ring_system_score(mol_benzene, rs_benzene[0])
-        # Lower score = more senior (min selects most senior)
+        # Lower score = more senior (min() selects most senior)
         assert score_pyridine < score_benzene
 
     def test_nitrogen_over_oxygen_heterocycle(self):
@@ -206,7 +206,7 @@ class TestRingSystemScore:
         assert score_7 < score_6
 
     def test_monocyclic_heterocycle_beats_fused_carbocycle(self):
-        """(a): A monocyclic heterocycle (pyridine) should beat a fused
+        """A monocyclic heterocycle (pyridine) should beat a fused
         carbocycle (naphthalene). General criteria (heterocyclic preferred)
         must dominate over type hierarchy (fused > monocyclic)."""
         mol_pyridine = Chem.MolFromSmiles("c1ccncc1")
@@ -223,7 +223,7 @@ class TestRingSystemScore:
         )
 
     def test_two_monocyclic_same_type_larger_wins(self):
-        """(e): Among same-type carbocycles, larger one wins."""
+        """Among same-type carbocycles, larger one wins."""
         mol_7 = Chem.MolFromSmiles("C1CCCCCC1")  # cycloheptane
         mol_5 = Chem.MolFromSmiles("C1CCCC1")    # cyclopentane
         rs_7 = get_ring_systems(mol_7)
@@ -233,7 +233,7 @@ class TestRingSystemScore:
         assert score_7 < score_5
 
     def test_n_containing_beats_o_containing_same_type(self):
-        """(b): N-containing heterocycle beats O-containing."""
+        """N-containing heterocycle beats O-containing."""
         mol_n = Chem.MolFromSmiles("C1CCNCC1")  # piperidine
         mol_o = Chem.MolFromSmiles("C1CCOCC1")  # oxane
         rs_n = get_ring_systems(mol_n)
@@ -257,7 +257,7 @@ class TestRingSystemScore:
 
 
 class TestSelectPrincipalRingSystem:
-    """Tests for select_principal_ring_system."""
+    """Tests for select_principal_ring_system()."""
 
     def test_single_ring_system(self):
         """Molecule with one ring system returns that system's atoms."""

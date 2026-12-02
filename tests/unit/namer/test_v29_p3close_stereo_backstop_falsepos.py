@@ -7,13 +7,13 @@ names that are configurationally COMPLETE.
 
 Root cause: `needs_stereo_injection`'s descriptor vocabulary is `{R,S,r,s,E,Z}`
 inside parentheses, plus `alpha|beta-D/L-` (the ANOMERIC sugar form only) and a
-bare `D-`/`L-` token. The Blue Book's PIN descriptor vocabulary is wider —
-`## **** Stereodescriptors used in the nomenclature of natural
+bare `D-`/`L-` token.  The Blue Book's PIN descriptor vocabulary is wider —
+`## Stereodescriptors used in the nomenclature of natural
 products` (`the Blue Book`), items at `:44628-44632`, additionally
 legitimises italic cyclitol/carbohydrate prefixes and, item (iii), "*the
-stereodescriptors 'alpha', 'beta'... to describe the absolute configuration of
-alkaloids, terpenes and terpenoids, steroids*". On top of that,
-`### ****` (`:51047`) makes a stereoparent's own name carry its
+stereodescriptors 'alpha', 'beta' ... to describe the absolute configuration of
+alkaloids, terpenes and terpenoids, steroids*".  On top of that,
+`### ` (`:51047`) makes a stereoparent's own name carry its
 skeleton's configuration.
 
 So four channels express configuration invisibly to the counter, and the
@@ -61,7 +61,7 @@ INOSITOLS = [
     "epi-inositol", "allo-inositol", "cis-inositol",
 ]
 
-# Family 3 — retained nucleosides/nucleotides /.
+# Family 3 — retained nucleosides/nucleotides (/).
 NUCLEOSIDES = [
     "adenosine", "inosine",
     "5'-adenylic acid", "5'-inosinic acid",
@@ -74,7 +74,7 @@ NUCLEOSIDES = [
     "adenosine 5'-acetate",
 ]
 
-# Family 5 — stereoparent hydrides / /.
+# Family 5 — stereoparent hydrides (/ /).
 STEREOPARENTS = [
     "trichothecane", "taxane", "ursane", "oleanane", "lupane", "hopane",
     "tropane", "yohimban", "vincane", "strychnidine", "stigmastane",
@@ -92,51 +92,51 @@ SPHINGOIDS = ["sphinganine"]
 
 @pytest.mark.parametrize("name", STEROID_ALPHA_BETA)
 def test_steroid_alpha_beta_names_already_carry_descriptors(name):
-    """: a locant-prefixed alpha/beta IS a stereodescriptor."""
+    """a locant-prefixed alpha/beta IS a stereodescriptor."""
     assert _stereo_is_implied_by_name(name) is True
 
 
 @pytest.mark.parametrize("name", INOSITOLS)
 def test_inositol_prefix_is_the_descriptor(name):
-    """: "Names denoted by the prefixes are preferred"."""
+    """"Names denoted by the prefixes are preferred"."""
     assert _stereo_is_implied_by_name(name) is True
 
 
 @pytest.mark.parametrize("name", NUCLEOSIDES)
 def test_retained_nucleoside_stereo_is_implied(name):
-    """ /: retained names, BB examples descriptor-free."""
+    """/ retained names, BB examples descriptor-free."""
     assert _stereo_is_implied_by_name(name) is True
 
 
 @pytest.mark.parametrize("name", STEREOPARENTS)
 def test_stereoparent_name_carries_its_configuration(name):
-    """: "...usually implies the absolute configuration of all
-    chirality centers... without further specification"."""
+    """"...usually implies the absolute configuration of all
+    chirality centers ... without further specification"."""
     assert _stereo_is_implied_by_name(name) is True
 
 
 @pytest.mark.parametrize("name", SPHINGOIDS)
 def test_sphinganine_is_implied_by_definition(name):
-    """: the retained name is for the amino alcohol "having the
+    """the retained name is for the amino alcohol "having the
     described absolute configuration"."""
     assert _stereo_is_implied_by_name(name) is True
 
 
 # ---------------------------------------------------------------------------
 # The NEGATIVE half — this is what makes the exemption a claim and not a mute
-# button. A too-broad exemption would silence a REAL stereo gap.
+# button.  A too-broad exemption would silence a REAL stereo gap.
 # ---------------------------------------------------------------------------
 
-# The free amino acids: the warning here is TRUE. `` (:54291)
+# The free amino acids: the warning here is TRUE. ``
 # requires the alpha-carbon configuration to be designated D or L; ``
-# (:54715) scopes L-omission to PEPTIDES only; and Table 10.4 pairs each
-# retained name with a `rel-` (RELATIVE) systematic equivalent (:54204,:54211),
-# so the bare name is not enantiospecific. Deliberately NOT exempted.
+# scopes L-omission to PEPTIDES only; and Table 10.4 pairs each
+# retained name with a `rel-` (RELATIVE) systematic equivalent,
+# so the bare name is not enantiospecific.  Deliberately NOT exempted.
 # -CLEANUP: the last two were written HYPHENATED here. That spelling never
-# shipped -- settled on the FUSED form that `## **** Use of
-# the prefix 'allo'` (:54320) writes (`allothreonine`), and the hyphenated italic
-# `*allo*-` in the Blue Book is a CARBOHYDRATE/cyclitol prefix (:53011,:53021,
-#:54890), a different device. The assertion below passes either way -- both forms
+# shipped -- settled on the FUSED form that `## Use of
+# the prefix 'allo'` writes (`allothreonine`), and the hyphenated italic
+# `*allo*-` in the Blue Book is a CARBOHYDRATE/cyclitol prefix (
+#), a different device. The assertion below passes either way -- both forms
 # are correctly un-exempt -- so nothing caught the drift; it is corrected because a
 # stale string in a test reads as a claim about what the system emits.
 #
@@ -179,9 +179,9 @@ def test_alpha_beta_needs_a_locant_to_count_as_a_descriptor():
     must not buy an exemption.
 
     ⚠ -FINAL: `betaine` and `alphaprodine` do NOT pin what this test's name
-    claims. Both are rejected by the trailing `\\b`, not by the `\\d+`, so
+    claims.  Both are rejected by the trailing `\\b`, not by the `\\d+`, so
     mutating `\\d+(?:alpha|beta|xi)\\b` to `(?:alpha|beta|xi)\\b` left all 92
-    tests green. `N-acetylalpha-neuraminic acid` -- a name the build really
+    tests green.  `N-acetylalpha-neuraminic acid` -- a name the build really
     emits -- is the row that pins the locant, because `alpha` there IS followed by
     a word boundary.
     """
@@ -199,12 +199,12 @@ def test_alpha_beta_needs_a_locant_to_count_as_a_descriptor():
 #
 # Three over-broadening mutations previously survived all 92 tests of this file:
 #
-# M1 `\d+(?:alpha|beta|xi)\b` -> `(?:alpha|beta|xi)\b` 92 passed
-# M2 `'sphing' in name` -> `'sph' in name` 92 passed
-# M5 append `'itol','neuraminic'` to the nucleoside stems 92 passed
+#   M1  `\d+(?:alpha|beta|xi)\b` -> `(?:alpha|beta|xi)\b`      92 passed
+#   M2  `'sphing' in name`       -> `'sph' in name`            92 passed
+#   M5  append `'itol','neuraminic'` to the nucleoside stems   92 passed
 #
 # M5 silenced verbatim the three names the change designates must stay VISIBLE,
-# and none of the three appeared anywhere in the file. They do now.
+# and none of the three appeared anywhere in the file.  They do now.
 # ---------------------------------------------------------------------------
 
 KEPT_VISIBLE = [
@@ -212,10 +212,10 @@ KEPT_VISIBLE = [
     # governing rule, so "no Blue Book text found" was wrong; either way the name
     # carries no configurational descriptor and must keep warning.
     "xylitol",
-    # `## **** The stereodescriptors 'D' and 'L'` (:54291) requires the
+    # `## The stereodescriptors 'D' and 'L'` requires the
     # alpha-carbon configuration to be designated on a free amino acid, and the
     # neuraminic acids are not peptides, so 's omission licence
-    # (:54715) does not reach them.
+    # does not reach them.
     "N-acetylneuraminic acid",
     "N-glycolylneuraminic acid",
 ]
@@ -223,7 +223,7 @@ KEPT_VISIBLE = [
 
 @pytest.mark.parametrize("name", KEPT_VISIBLE)
 def test_the_kept_visible_names_are_never_exempted(name):
-    """M5 KILLER. These three are the names the change says must stay visible."""
+    """M5 KILLER.  These three are the names the change says must stay visible."""
     assert _stereo_is_implied_by_name(name) is False, (
         f"{name!r} must keep warning; exempting it silences a real gap and is "
         f"exactly what an over-broad stem list does"
@@ -239,10 +239,10 @@ def test_the_sphingoid_leg_is_anchored_to_the_retained_name():
     for n in ("2-aminoethylphosphonic acid", "triphosphane",
               "phosphanyl", "phosphonooxyacetic acid"):
         assert _stereo_is_implied_by_name(n) is False, n
-    #...while the two spellings the Blue Book retains still are.
+    # ...while the two spellings the Blue Book retains still are.
     assert _stereo_is_implied_by_name("sphinganine") is True
     assert _stereo_is_implied_by_name("(4E)-sphing-4-enine") is True
-    #...and a sphingoid-ADJACENT non-Blue-Book name is not names
+    # ...and a sphingoid-ADJACENT non-Blue-Book name is not (names
     # `sphinganine`; `sphingosine` is "not a Blue Book name" per the project's
     # own `data/natural_products.py` comment).
     assert _stereo_is_implied_by_name("sphingomyelin") is False
@@ -255,14 +255,14 @@ def test_the_steroid_leg_requires_a_stereoparent_not_just_a_descriptor():
     anywhere in it.
     """
     assert _stereo_is_implied_by_name("3β-hydroxyoctadecanoic acid") is False
-    #...while the real steroid derivatives stay exempt.
+    # ...while the real steroid derivatives stay exempt.
     for n in ("5α-cholestan-3β-ol",
               "cholest-5-en-3β-yl 2-hydroxypropanoate"):
         assert _stereo_is_implied_by_name(n) is True, n
-    # M1 KILLER on the steroid leg. `****` gives the descriptor form
+    # M1 KILLER on the steroid leg. `` gives the descriptor form
     # WITH a locant (`3β`, `5α`); an unlocanted `beta-` designates no
     # centre, so a steroid carrying one is not self-describing and must keep
-    # warning. Under the locant-free mutation this is exempted.
+    # warning.  Under the locant-free mutation this is exempted.
     assert _stereo_is_implied_by_name("beta-cholestan-3-ol") is False, (
         "an unlocanted 'beta-' is not the P-101.2.6 descriptor form even on a "
         "genuine steroid stem"
@@ -277,7 +277,7 @@ def test_the_steroid_stem_must_start_at_a_token_boundary():
     spurious hit across 1963 gold + pack + table names.
     """
     assert _stereo_is_implied_by_name("1,6-anhydro-β-D-altropyranose") is False
-    #...and the genuine tropane stem still matches at a boundary.
+    # ...and the genuine tropane stem still matches at a boundary.
     assert _stereo_is_implied_by_name("tropan-3β-ol") is True
 
 
@@ -300,7 +300,7 @@ def test_the_nucleoside_leg_is_derived_from_the_producer_table():
     )
     # anchored, so an unrelated longer word is not swallowed...
     assert _stereo_is_implied_by_name("uridinelike-compound") is False
-    #...but an acylated derivative still is (BB:54981
+    # ...but an acylated derivative still is (the Blue Book
     # `2',3',5'-tri-O-acetyladenosine`).
     assert _stereo_is_implied_by_name("2',3',5'-tri-O-acetyladenosine") is True
 
@@ -350,7 +350,7 @@ def test_backstop_log_does_not_truncate_the_name(caplog):
 
     The certified gate log carries
     `'3β-hydroxy-5α-androstan-17β-yl hydrogen '` — 49 characters and
-    a dangling word. A diagnostic that mangles its own subject wastes every
+    a dangling word.  A diagnostic that mangles its own subject wastes every
     reader's time, and it silently corrupted the distinct-name census (the
     truncated pair collapses two different sulfate esters onto one string).
     """

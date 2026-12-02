@@ -6,7 +6,7 @@ def ring_branch_atoms(mol, ring_atoms, chain_set) -> set:
 
     It is the atom set of the group a ring prefix names (``substituent_atoms`` of ``terminal_ring_name``): the bond to the chain is
     its free valence, and the groups on the ring are its prefixes. NAMING OF STEREOISOMERS (the Blue Book), second
-    paragraph (:44643): "When they relate to substituent groups, they are cited at the front of the corresponding prefix": the same
+    paragraph: "When they relate to substituent groups, they are cited at the front of the corresponding prefix": the same
     branch gives ``ring_yl_attachment_descriptor`` its stereocentre."""
     branch = set(ring_atoms)
     stack = list(ring_atoms)

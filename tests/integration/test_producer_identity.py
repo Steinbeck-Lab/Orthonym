@@ -1,8 +1,8 @@
 """The ``producer`` key is the only thing the record adds to a row.
 
 ``Orthonym.name_tiered`` opens a per-call record of which code built the name (``metrics.producer_trail``)
-and reads it for the ``producer`` key. Nothing the record does may change a name, a tier, a label or any
-other field of the row, or a decision of the substituent-fragment memo. Each case is one molecule of
+and reads it for the ``producer`` key.  Nothing the record does may change a name, a tier, a label or any
+other field of the row, or a decision of the substituent-fragment memo.  Each case is one molecule of
 ``tests/fixtures/producer_identity_rows.jsonl`` (SMILES only: the 22 hand-picked rows that cover every
 family of producer, then every fifth row of the dev set):
 
@@ -41,8 +41,8 @@ ROWS = [json.loads(line)["smiles"] for line in FIXTURE.read_text().splitlines() 
 TIERS = ("pin", "best-effort")
 
 PUBLIC_IDENTITY = 22        # the hand-picked rows, which cover every family of producer
-PUBLIC_MEMO = 22            # of the rows 0, 3, 6,...
-PUBLIC_STABILITY = 40       # of the rows 0, 4, 8,...
+PUBLIC_MEMO = 22            # of the rows 0, 3, 6, ...
+PUBLIC_STABILITY = 40       # of the rows 0, 4, 8, ...
 HEAVY_ATOMS = 80            # a molecule this large (the cobalamins) takes about 20 s at best-effort
 
 
@@ -102,7 +102,7 @@ class _Counter:
 @pytest.mark.parametrize("smiles", _cases(list(enumerate(ROWS))[::3], PUBLIC_MEMO))
 def test_memo_decisions_are_equal(monkeypatch, smiles):
     # The record writes no provenance variable (tests/unit/metrics/test_producer_trail_static.py), so the
-    # fragment memo stores and replays the same calls. A seam that read or wrote a provenance variable
+    # fragment memo stores and replays the same calls.  A seam that read or wrote a provenance variable
     # inside a fragment naming would make a storable call unstorable and raise this count.
     counter = _Counter(monkeypatch)
     for tier in TIERS:

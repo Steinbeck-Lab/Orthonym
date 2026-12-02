@@ -44,12 +44,12 @@ from tests.support.opsin_marks import by_aminiumyl
 # and the same name at the best-effort tier (tests/support/default_tier.py).
 DEFAULT_TIER_DECLINES = frozenset({
     # the zwitterion arms of the acid-salt branch (merged after the rule): the
-    # 'azaniumyl' of a carbon-substituted N+ is recorded as not the PIN,
+    # 'azaniumyl' of a carbon-substituted N+ is recorded as not the PIN (
     # the Blue Book '(N,N-dimethylmethanaminiumyl)acetate (PIN)')
     "C[NH+](C)CC(CC(=O)[O-])C(=O)[O-]",
     "NC(N)=[NH+]CC(CC(=O)[O-])C(=O)[O-]",
 })
-#... whose best-effort name is another one (it reads back exactly)
+# ... whose best-effort name is another one (it reads back exactly)
 # Leads item 29: 'NC(N)=[NH+]CC(CC(=O)[O-])C(=O)[O-]' and '[NH2+]=C(N)NCC(CC(=O)[O-])C(=O)[O-]' are
 # one species (the +1 on either of the three guanidinium nitrogens, one standard InChIKey). The
 # strict path names the first '2-[(diaminomethylideneazaniumyl)methyl]butanedioate' and the second
@@ -113,7 +113,7 @@ def test_carboxylate_betaine_unchanged(namer):
 def test_l_carnitine_is_no_pin_and_takes_the_composed_name(namer):
     # 'carnitine' has 0 Blue Book hits and the PIN tier verifies no name for the L zwitterion
     # (tests/unit/rules/test_decision_a_n_substituted_amino_acids.py); the best-effort tier gives the
-    # name with the cation prefix among the parent's prefixes the Blue Book).
+    # name with the cation prefix among the parent's prefixes (the Blue Book).
     from tests.support.pin_tiers import tier_row
     smiles = "C[N+](C)(C)C[C@H](O)CC(=O)[O-]"
     assert _dt_obj_row(namer, smiles)["is_pin"] is False
@@ -125,7 +125,7 @@ def test_l_carnitine_is_no_pin_and_takes_the_composed_name(namer):
 def test_l_serine_zwitterion_is_the_azaniumyl_name(namer):
     # Single-anion protonated-amine zwitterion (len(anions) == 1, unaffected by the multi-anion branch above).
     # "Zwitterionic amino acids are named in two ways" (the Blue Book): method (1), the cationic
-    # prefix on the anionic parent,:42473; example:54561 'azaniumylacetate').:50943 gives no PIN
+    # prefix on the anionic parent (example 'azaniumylacetate'). gives no PIN
     # in Chapter for the retained 'serine', which names the neutral acid (ruling R6, RULINGS-ANION.md). OPSIN
     # reads (2S)-2-azaniumyl-3-hydroxypropanoate to the input's full InChIKey.
     from orthonym.cli import _emit_tier_flags
@@ -149,8 +149,8 @@ def test_phase3_choline_sulfate_unchanged(namer):
 
 @pytest.mark.opsin_gate
 def test_phase3_bis_quaternary_ammonium_unchanged(namer):
-    # /: the substitutive '-bis(aminium)' name is the PIN
-    # (the Blue Book,:42160-42162,:42366); the multiplicative
+    # / the substitutive '-bis(aminium)' name is the PIN
+    # (the Blue Book); the multiplicative
     # 'hexane-1,6-diylbis(trimethylazanium)' is its general-tier fallback.
     assert _dt_obj_name(namer, "C[N+](C)(C)CCCCCC[N+](C)(C)C") == \
         "N1,N1,N1,N6,N6,N6-hexamethylhexane-1,6-bis(aminium)"
@@ -198,7 +198,7 @@ def test_two_cations_build_bis_azaniumyl(namer):
 
 def test_ring_cation_declines_the_new_branch_directly():
     # Unit-level (no JVM needed): a ring-borne cation must be declined by
-    # _name_polyacid_zwitterion itself is out of scope here), not
+    # _name_polyacid_zwitterion itself (is out of scope here), not
     # silently accepted with a wrong locant/prefix.
     from rdkit import Chem
     from orthonym.perception.ions import get_ion_sites
@@ -217,7 +217,7 @@ def test_ring_cation_declines_the_new_branch_directly():
 @pytest.mark.opsin_gate
 def test_tricarboxylate_parent_cites_the_locant(namer):
     # Finding B: a 3-carboxylate parent (`propane-1,2,3-tricarboxylic acid`
-    # -- is named `...tricarboxylate` by `name_carboxylate_anion`,
+    # --) is named `...tricarboxylate` by `name_carboxylate_anion`,
     # which `_parent_has_chain_locants` does NOT recognize (only
     # anoate/enoate/ynoate/dioate). The cation sits on C2 (locant 2, NOT the
     # licensed-omission position), so shipping the prefix unlocanted would
@@ -230,7 +230,7 @@ def test_tricarboxylate_parent_cites_the_locant(namer):
     # then takes it: it names the neutral acid, whose locants are its own
     # (the citric-acid pattern, the Blue Book "2-hydroxypropane-1,2,3-
     # tricarboxylic acid (PIN)"), and re-expresses 'amino' as 'azaniumyl'
-    #,:1779 (e): the anion is the parent, the cation a prefix).
+    # ((e): the anion is the parent, the cation a prefix).
     from rdkit import Chem
     from rdkit.Chem import inchi
     from tests.support.jars import jar_or_skip
@@ -300,8 +300,8 @@ def test_multi_branch_onium_atom_drop_declines_directly():
 # prefix on the parent chain and a parent without prefixes of its own: severing
 # only the N of [NH3+]CH2- on butanedioate left 'methylbutanedioic acid' and gave
 # '3-azaniumylmethylbutanedioate' (a compound prefix without its enclosing marks,
-#, and the locant of the arm's carbon). BB::42366 "3-(azaniumylmethyl)-
-# pentane-1,5-bis(aminium) (PIN)";:42360 "[6-(trimethylazaniumyl)hexyl]";:16280
+# and the locant of the arm's carbon). BB: "3-(azaniumylmethyl)-
+# pentane-1,5-bis(aminium) (PIN)"; "[6-(trimethylazaniumyl)hexyl]"
 # "2-[(4-bromophenyl)methyl]pyridine (PIN)".
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smi,expected", [
@@ -343,9 +343,9 @@ def test_sever_path_declines_an_arm_or_a_prefixed_parent(smi):
 @pytest.mark.opsin_gate
 def test_amidinium_arm_is_named_below_the_pin():
     """An amidinium N+ on an arm: the onium composer encloses the compound
-    N-substituent ('(diaminomethylidene)azaniumyl',, the Blue Book "Parentheses are used
-    around compound... prefixes"; '(diaminomethylidene)amino (preferred prefix)',:17838, and
-    '4-[(diaminomethylidene)amino]butanoic acid (PIN)',:34282) and the arm with it, so the name ships
+    N-substituent ('(diaminomethylidene)azaniumyl', the Blue Book "Parentheses are used
+    around compound ... prefixes"; '(diaminomethylidene)amino (preferred prefix)', and
+    '4-[(diaminomethylidene)amino]butanoic acid (PIN)') and the arm with it, so the name ships
     labelled below the PIN, with the arm enclosed and the chain atom's locant."""
     from rdkit import Chem
     from rdkit.Chem import inchi

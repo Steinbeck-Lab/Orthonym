@@ -1,11 +1,11 @@
 """The skeletal replacement ('a') PIN of an acyclic chain: without a principal characteristic group, or with -ol, -thiol
 or -amine groups on the chain carbons.
 
-``## **** Skeletal replacement ('a') nomenclature in acyclic chains`` (the Blue Book),
-(:23348): "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative names must be used to
+``## Skeletal replacement ('a') nomenclature in acyclic chains`` (the Blue Book)
+: "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative names must be used to
 generate preferred IUPAC names for acyclic structures when four or more heterounits are present in a unbranched
 chain containing at least one carbon atom and when none of the heteroatoms constitute all or part of the principal
-characteristic group of the compound." (:23352): the heteroatoms make a new parent hydride "whose
+characteristic group of the compound.": the heteroatoms make a new parent hydride "whose
 numbering is fixed"; "Suffixes, endings, and prefixes are added in accordance with this fixed numbering."
 
 The builder reads the structure with its own vocabulary, closed on purpose (anything outside it returns None, so the
@@ -14,40 +14,40 @@ legacy path in ``skeletal_replacement`` and then the substitutive namers see the
 * the molecule: one acyclic fragment of at most 120 heavy atoms, neutral, without isotopes, radicals or stereo,
   atoms C, F, Cl, Br, I and the replacement elements E = O, S, Se, Te, N, P, Si, Ge, B, at least four of E (not
   counting an OH, SH or NH2 on a carbon, which is a group, not a chain atom), multiple bonds only between carbons;
-* the chain: a path of neutral carbons and E atoms of standard valence, ending in C or in P, Si, Ge, B,
-  :6465;,:23430), with no two adjacent heteroatoms (one heteroatom is then one heterounit) and at least
+* the chain: a path of neutral carbons and E atoms of standard valence, ending in C or in P, Si, Ge, B (
+  ), with no two adjacent heteroatoms (one heteroatom is then one heterounit) and at least
   four of them; every other part of the molecule hangs on it as a halogen on a carbon, an unbranched alkyl,
-  propan-2-yl,:15935), tert-butyl,:24412), or as an OH, SH or NH2 on a carbon;
-* the principal group is the most senior of the OH, SH and NH2 groups,:18162, classes 17 and 19;
-  ,:18875): every group of that kind is the suffix (``-ol``, ``-thiol``, ``-amine``,,:23405: the
+  propan-2-yl, tert-butyl, or as an OH, SH or NH2 on a carbon;
+* the principal group is the most senior of the OH, SH and NH2 groups (classes 17 and 19;
+  ): every group of that kind is the suffix (``-ol````-thiol````-amine``,: the
   same number of groups as in the substitutive name) and a junior group is a prefix (``sulfanyl``, ``amino``). A
   chain with a suffix group has no multiple bond;
 * a chain nitrogen is the principal amine, not a skeletal atom, when no OH or SH group is on the chain, unless the
   amine groups are exactly two NH2, one on each end atom of the chain, and every chain nitrogen has two neighbours
-   Polyamines,:26324, ``3,6,9,12-tetraazatetradecane-1,14-diamine (PIN)``,:26400); any other such chain
+  (Polyamines``3,6,9,12-tetraazatetradecane-1,14-diamine (PIN)``); any other such chain
   is left to the substitutive namers;
 * the one nitrogen of a molecule without OH, SH or NH2 groups, bonded by single bonds to carbons only, whose other
   neighbours carry alkyl parts of the kinds above, is the principal amine NHR or NR2 on the chain carbon: the suffix
-  ``-amine`` with ``N``-prefixes, never a skeletal atom: none of the chain heteroatoms is part of the
+  ``-amine`` with ``N``-prefixes, never a skeletal atom (none of the chain heteroatoms is part of the
   principal characteristic group; ``4-ethoxy-N,N,N-trimethyl-3,5,8-trioxa-4-phosphadecan-10-aminium (PIN)``,
-  :23379). An alkyl name used both on the chain and on the nitrogen declines (the order of the mixed locants is not
+  ). An alkyl name used both on the chain and on the nitrogen declines (the order of the mixed locants is not
   built).
 
-The principal chain is chosen by ``### **** SENIORITY ORDER FOR PARENT STRUCTURES``,:18875, the
-greater number of principal groups, which comes before the criteria of chains) and then ``## **** SENIORITY OF
-ACYCLIC CHAINS (THE PRINCIPAL CHAIN)`` (:20916): the greater number of heteroatoms, then of skeletal atoms, then of the
-most senior heteroatom in the order O > S > Se > Te > N > P > Si > Ge > B:20930,:20938,
-:21002). Chains that tie are all named; they must give one name, or the molecule is declined (the criteria of
+The principal chain is chosen by ``### SENIORITY ORDER FOR PARENT STRUCTURES`` (the
+greater number of principal groups, which comes before the criteria of chains) and then ``## SENIORITY OF
+ACYCLIC CHAINS (THE PRINCIPAL CHAIN)``: the greater number of heteroatoms, then of skeletal atoms, then of the
+most senior heteroatom in the order O > S > Se > Te > N > P > Si > Ge > B (
+). Chains that tie are all named; they must give one name, or the molecule is declined (the criteria of
 are not built). A chain that this module does not name (a part hangs on it outside the vocabulary, or the N policy
 refuses it) still takes part: when it ranks as high as the best chain that can be named, the molecule is declined,
 because a shorter chain is not the principal one.
 
-The numbering follows ``### **** NUMBERING`` (:3219) and Numbering of heteroacyclic parent
-hydrides, (:6476), "a lower set of locants to heteroatoms considered together as a set without regard
+The numbering follows ``### NUMBERING`` and Numbering of heteroacyclic parent
+hydrides, "a lower set of locants to heteroatoms considered together as a set without regard
 to kind, and then, if there is a choice, to heteroatoms cited first in the seniority order": the lowest heteroatom
-locants, then those of O, S, Se, Te, N, P, Si, Ge, B in turn, then the suffix groups (c),,:23352:
+locants, then those of O, S, Se, Te, N, P, Si, Ge, B in turn, then the suffix groups (:
 "Suffixes, endings, and prefixes are added in accordance with this fixed numbering"), then the multiple bonds
-,:6502: all together, then the double bonds), then all prefixes together, then the prefix cited first in
+(: all together, then the double bonds), then all prefixes together, then the prefix cited first in
 alphanumerical order. The name is ``<prefixes>-<'a' prefixes><parent>``, the prefixes in alphanumerical order.
 """
 from __future__ import annotations
@@ -65,16 +65,16 @@ from .skeletal_replacement import _A_CITATION_INDEX, REPLACEMENT_TERMS, _build_r
 
 #: the cap on the molecule the builder handles (heavy atoms)
 _MAX_HEAVY_ATOMS = 120
-#: heterounits of the chain,:23348)
+#: heterounits of the chain
 _MIN_HETEROATOMS = 4
-#: the replacement elements of the chain, and the order of their seniority,:21002;
+#: the replacement elements of the chain, and the order of their seniority ()
 _E = frozenset(REPLACEMENT_TERMS) & frozenset({"O", "S", "Se", "Te", "N", "P", "Si", "Ge", "B"})
 _E_ORDER = tuple(sorted(_E, key=_A_CITATION_INDEX.__getitem__))
-#: a heteroatom that may end a chain,:6465)
+#: a heteroatom that may end a chain
 _END_HETERO = frozenset({"P", "Si", "Ge", "B"})
 _HALOGEN_PREFIX = {"F": "fluoro", "Cl": "chloro", "Br": "bromo", "I": "iodo"}
 #: the groups OH, SH, NH2 on a chain carbon by their atom: (suffix, prefix); the order of the kinds is their
-#: seniority,:18162, classes 17 and 19)
+#: seniority (classes 17 and 19)
 _SUFFIX = {"O": ("ol", "hydroxy"), "S": ("thiol", "sulfanyl"), "N": ("amine", "amino")}
 _ALLOWED_ATOMS = frozenset({"C"}) | frozenset(_HALOGEN_PREFIX) | _E
 
@@ -175,7 +175,7 @@ def _in_scope(mol: Optional[Chem.Mol]) -> bool:
 # --- the chains ------------------------------------------------------------------------------------------------
 
 def _chain_atoms_ok(mol: Chem.Mol, chain: List[int]) -> bool:
-    """ /: carbons and E atoms of standard valence, no two heteroatoms adjacent, the ends C or
+    """/ carbons and E atoms of standard valence, no two heteroatoms adjacent, the ends C or
     P, Si, Ge, B (whether a nitrogen may stay in the chain is decided by ``_suffix_ok``)."""
     previous_hetero = False
     for place, idx in enumerate(chain):
@@ -190,8 +190,8 @@ def _chain_atoms_ok(mol: Chem.Mol, chain: List[int]) -> bool:
 
 
 def _alkyl_name(mol: Chem.Mol, root: int, part: List[int]) -> Optional[str]:
-    """The prefix name of a saturated all-carbon part hanging by ``root``: unbranched ('methyl', 'ethyl',...),
-    'propan-2-yl',:15935) or 'tert-butyl',:24412); None for any other part."""
+    """The prefix name of a saturated all-carbon part hanging by ``root``: unbranched ('methyl', 'ethyl', ...),
+    'propan-2-yl' or 'tert-butyl'; None for any other part."""
     members = set(part)
     for idx in part:
         atom = mol.GetAtomWithIdx(idx)
@@ -248,7 +248,7 @@ def _pendant(mol: Chem.Mol, attach: int, root: int, chain: set) -> Optional[_Pen
 
 def _principal_kind(pendants) -> Optional[str]:
     """The kind of the principal group (S2): the most senior of the leaf groups on the chain, "O", "S" or "N", or
-    None when the chain carries none,:18162: hydroxy compounds, chalcogen analogues, then amines)."""
+    None when the chain carries none (: hydroxy compounds, chalcogen analogues, then amines)."""
     kinds = {p.text for p in pendants if p.kind == "leaf"}
     return next((kind for kind in _SUFFIX if kind in kinds), None)
 
@@ -256,7 +256,7 @@ def _principal_kind(pendants) -> Optional[str]:
 def _suffix_ok(mol: Chem.Mol, cand: _Candidate) -> bool:
     """S2 and the unsaturation rule. Without a principal group a chain nitrogen is the principal amine, so the chain
     is refused. With -ol or -thiol a chain nitrogen is a skeletal atom. With -amine it is one only in the polyamine
-    of (:26324, ':26400'): two NH2, one on each end of the chain, and every chain nitrogen of degree two;
+    of (':26400'): two NH2, one on each end of the chain, and every chain nitrogen of degree two;
     -amine allows one NH2 per carbon and at most two. A suffix group and a multiple bond are not combined."""
     chain, pendants = cand.chain, cand.pendants
     kind = _principal_kind(pendants)
@@ -335,7 +335,7 @@ def _candidates(mol: Optional[Chem.Mol]) -> List[_Candidate]:
 
 
 def _molecule_principal_kind(mol: Chem.Mol) -> Optional[str]:
-    """The kind of the most senior OH, SH or NH2 group of the whole molecule,:18162), or None."""
+    """The kind of the most senior OH, SH or NH2 group of the whole molecule, or None."""
     kinds = {a.GetSymbol() for a in mol.GetAtoms() if _leaf(a)}
     if _amine_nitrogen(mol) is not None:
         kinds.add("N")
@@ -343,9 +343,9 @@ def _molecule_principal_kind(mol: Chem.Mol) -> Optional[str]:
 
 
 def _rank(mol: Chem.Mol, cand: _Candidate) -> tuple:
-    """Larger is better. (:18875), which comes before: the number of principal groups on the carbons of
-    the chain. Then (:20916): the number of heteroatoms (a,:20930), of skeletal atoms (b,:20938), then the
-    number of each heteroatom in the order O, S, Se, Te, N, P, Si, Ge, B (c,:21002)."""
+    """Larger is better., which comes before the number of principal groups on the carbons of
+    the chain. Then: the number of heteroatoms (a), of skeletal atoms (b), then the
+    number of each heteroatom in the order O, S, Se, Te, N, P, Si, Ge, B (c)."""
     members = set(cand.chain)
     kind = _molecule_principal_kind(mol)
     amine = _amine_nitrogen(mol)
@@ -381,9 +381,9 @@ def _number(mol: Chem.Mol, cand: _Candidate, chain: Tuple[int, ...]) -> _Numbere
 
 
 def _key(num: _Numbered) -> tuple:
-    """The numbering criteria of (:3219) and (:6476), in order, the lowest first: the heteroatom
-    locants as a set, those of each element in the order of seniority, the suffix groups (c)), the multiple
-    bonds together, the double bonds, all the prefixes together, the prefix cited first (g))."""
+    """The numbering criteria of and, in order, the lowest first: the heteroatom
+    locants as a set, those of each element in the order of seniority, the suffix groups, the multiple
+    bonds together, the double bonds, all the prefixes together, the prefix cited first."""
     first = min((name for _, name in num.prefixes), key=_cite_key, default=None)
     return (
         tuple(loc for loc, _ in num.hetero),
@@ -397,9 +397,9 @@ def _key(num: _Numbered) -> tuple:
 
 
 def _text(length: int, num: _Numbered) -> Optional[str]:
-    """``<prefixes>-<'a' prefixes><parent>``,:23352), the prefixes in alphanumerical order, the
+    """``<prefixes>-<'a' prefixes><parent>``, the prefixes in alphanumerical order, the
     ``N``-prefixes of the amine among them (``N,N-dimethyl``); the parent carries the suffix groups
-    (``tetradecane-1,14-diol``,,:23405). None when an alkyl name is both on the chain and on N."""
+    (``tetradecane-1,14-diol``). None when an alkyl name is both on the chain and on N."""
     by_name: Dict[str, list] = {}
     for loc, name in num.prefixes:
         by_name.setdefault(name, []).append(loc)
@@ -427,7 +427,7 @@ def _numbered_name(mol: Chem.Mol, cand: _Candidate) -> Optional[str]:
 
 
 def name_a_chain(mol: Optional[Chem.Mol]) -> Optional[str]:
-    """The 'a' PIN of an acyclic chain,:23348) whose principal group, if any, is -ol, -thiol or -amine,
+    """The 'a' PIN of an acyclic chain whose principal group, if any, is -ol, -thiol or -amine,
     or None when the molecule is outside the vocabulary of this module or the chains that tie give two names."""
     if note_onium_a_chain(mol):
         return None
@@ -469,16 +469,16 @@ def note_onium_a_chain(mol: Optional[Chem.Mol]) -> bool:
     """True, after recording the substitutive names of the molecule below the PIN, when the molecule is a cation whose
     PIN is a skeletal replacement ('a') name this module does not build.
 
-    ``### **** SKELETAL REPLACEMENT ('a') NOMENCLATURE FOR CATIONS`` (the Blue Book): method (1), "name the
+    ``### SKELETAL REPLACEMENT ('a') NOMENCLATURE FOR CATIONS`` (the Blue Book): method (1), "name the
     compound using neutral skeletal replacement ('a') prefixes and then describe the cationic centers by the appropriate
-    suffix 'ium'": ``3,12-dimethyl-6,9-dioxa-3,12-dithiatetradecane-3,12-diium (PIN)`` (:41785), not the substitutive
-    ``1,2-bis{2-[ethyl(methyl)sulfaniumyl]ethoxy}ethane``. The chain holds four heterounits,:23348) when an
+    suffix 'ium'": ``3,12-dimethyl-6,9-dioxa-3,12-dithiatetradecane-3,12-diium (PIN)``, not the substitutive
+    ``1,2-bis{2-[ethyl(methyl)sulfaniumyl]ethoxy}ethane``. The chain holds four heterounits when an
     onium centre of sulfur, selenium, tellurium, phosphorus or arsenic with carbon neighbours only counts as one. An
-    aminium nitrogen is the principal characteristic group and no skeletal atom (:41775, '2-ethoxy-N-{2-[(2-ethoxyethyl)
+    aminium nitrogen is the principal characteristic group and no skeletal atom ('2-ethoxy-N-{2-[(2-ethoxyethyl)
     (methyl)sulfaniumyl]ethyl}-N,N-dimethylethanaminium (PIN)', "does not have four heterounits"), and so is the amine
     nitrogen of the neutral compound the cation is named from: a molecule with a nitrogen atom is left alone. The scope is the whole molecule named at the top level: one acyclic fragment, the
     atoms of this module, every other atom neutral, single bonds at every heteroatom; the chain is a path between two
-    end atoms (C, or P, Si, Ge, B,:6465) with no two adjacent heteroatoms, an onium centre on it and four
+    end atoms (C, or P, Si, Ge, B) with no two adjacent heteroatoms, an onium centre on it and four
     heteroatoms in all."""
     from ..assembly.fragment_naming import is_top_level_naming
     if mol is None or mol.GetNumHeavyAtoms() > 60 or not is_top_level_naming():
@@ -514,10 +514,10 @@ def note_onium_a_chain(mol: Optional[Chem.Mol]) -> bool:
 #
 # (the Blue Book): "The same number of characteristic groups that would be expressed as suffixes in
 # substitutive names must be present in skeletal replacement ('a') names": 'methyl 7,14,21,28-tetraacetamido-2,9,16,23-
-# tetraoxo-3,10,17,24-tetraazatriacontan-30-oate (PIN; an ester is senior to an amide or a ketone)' (:23428). With a
+# tetraoxo-3,10,17,24-tetraazatriacontan-30-oate (PIN; an ester is senior to an amide or a ketone)'. With a
 # carboxylic acid or its ester as the principal group, an amide nitrogen of the chain is a skeletal atom and its C=O an
-# 'oxo' prefix; the acid carbons end the chain and carry the suffix on the fixed numbering,:6496;
-#:29860 "locants are used when hydrocarbon chains are modified by skeletal replacement"). Vocabulary of this
+# 'oxo' prefix; the acid carbons end the chain and carry the suffix on the fixed numbering (
+# "locants are used when hydrocarbon chains are modified by skeletal replacement"). Vocabulary of this
 # first step: one acyclic neutral fragment without stereo; on the chain carbons =O ('oxo'), OH, SH, NH2, halogens, the
 # alkyl parts of ``_alkyl_name`` and an unbranched acylamino group ('acetamido'); one or two acid groups, all free or
 # all esters of one alkyl. Anything else declines (None).
@@ -599,7 +599,7 @@ def _guanidine_n(mol: Chem.Mol, idx: int) -> bool:
     (the Blue Book) '9-imino-2,8,10,16-tetraazaheptadecanediimidamide (PIN)' puts the nitrogens beside a C=NH
     carbon in the chain. A chain through it ends at the guanidine carbon with 'amino' and 'imino' prefixes; drawn as
     -N=C(NH2)2 the N=C bond would stand in the chain and need an 'ene' term, which this writer does not build, so that
-    chain declines when it ranks first,:20916) and never wins unseen."""
+    chain declines when it ranks first and never wins unseen."""
     atom = mol.GetAtomWithIdx(idx)
     if atom.GetSymbol() != "N" or atom.GetDegree() != 2 or atom.IsInRing() or atom.GetFormalCharge():
         return False
@@ -618,7 +618,7 @@ def _skeletal(mol: Chem.Mol, idx: int) -> bool:
 
 
 def _acylamino_name(mol: Chem.Mol, root: int, part: List[int]) -> Optional[str]:
-    """'formamido', 'acetamido', 'propanamido',... for -NH-CO-R with R an unbranched saturated alkyl
+    """'formamido', 'acetamido', 'propanamido', ... for -NH-CO-R with R an unbranched saturated alkyl (
     method (1), the Blue Book "Method (1) generates preferred IUPAC names"); None otherwise. ``part`` is the whole
     branch from the nitrogen ``root``: the nitrogen, the C=O carbon, its oxygen and the alkyl carbons only."""
     n = mol.GetAtomWithIdx(root)
@@ -650,7 +650,7 @@ def _acyl_pendant(mol: Chem.Mol, attach: int, root: int, chain: set, acid: set) 
         return None
     if bond == _DOUBLE:
         if on_carbon and atom.GetSymbol() == "N" and atom.GetDegree() == 1 and _guanidine_carbon(mol, attach):
-            # the guanidine carbon that ends a chain through an Arg side chain: its =NH is 'imino',
+            # the guanidine carbon that ends a chain through an Arg side chain: its =NH is 'imino' (
             # the Blue Book, '9-imino-2,8,10,16-tetraazaheptadecanediimidamide (PIN)')
             return "imino"
         return "oxo" if on_carbon and atom.GetSymbol() == "O" and atom.GetDegree() == 1 else None
@@ -668,7 +668,7 @@ def _acyl_pendant(mol: Chem.Mol, attach: int, root: int, chain: set, acid: set) 
             return named
         if _amide_n(mol, root) and not any(i in acid for i in part):
             # a substituted acylamino group ('2-aminoacetamido', the N-terminal residue beside a chain through an Arg
-            # side chain): the complete name of the amide with its final 'e' changed to 'o' method (1),
+            # side chain): the complete name of the amide with its final 'e' changed to 'o' (method (1),
             # the Blue Book), read back by OPSIN; None when its part holds a second amide nitrogen
             from ..assembly.n_acyl_amido import decorated_n_acyl_amido_prefix
             named = decorated_n_acyl_amido_prefix(mol, part)
@@ -685,7 +685,7 @@ def _shared_prefix_name(mol: Chem.Mol, attach: int, root: int, part: List[int], 
     from the shared substituent namer, when the part holds no acid group or amide (whose principal-group status the
     chain is built on); None otherwise. The ring of such a part is no chain atom (the chain uses acyclic atoms)."""
     # a terminal NH2 of an amide (the carbamoyl end of an Asn or Gln side chain, '2-amino-2-oxoethyl') is no
-    # skeletal amide nitrogen: it ends no chain, the chain ends are carbons)
+    # skeletal amide nitrogen: it ends no chain (the chain ends are carbons)
     # an acylamino group on the chain carbon ('2-aminoacetamido', method (1), the Blue Book): its
     # nitrogen is the attachment atom and the one amide nitrogen of the part, so no chain of the structure runs on
     # through a second amide inside it
@@ -730,7 +730,7 @@ def _guanidine_alkyl(mol: Chem.Mol, root: int, part: List[int]) -> Optional[str]
         return None
     # (the Blue Book): 'carbamimidoylamino (preferred prefix)' for H2N-C(=NH)-NH- and
     # '(diaminomethylidene)amino (preferred prefix)' for (H2N)2C=N- ('4-[(diaminomethylidene)amino]butanoic acid
-    # (PIN)',:34282): the tautomer as drawn
+    # (PIN)'): the tautomer as drawn
     if kinds == [(False, 1), (False, 2), (True, 1)]:
         group = "(carbamimidoylamino)"
     elif kinds == [(False, 2), (False, 2), (True, 0)]:
@@ -760,8 +760,8 @@ def _acyl_in_scope(mol: Optional[Chem.Mol]) -> bool:
             return False
         # a C=O is a suffix or an 'oxo' group; a C=N stands in a prefix (the guanidine of an Arg side chain,
         # '3-(carbamimidoylamino)propyl'): its atoms are no chain atoms (``_skeletal``) and a chain carbon that carries
-        # one declines in ``_acyl_pendant``; a multiple bond between carbons needs ene/yne terms,
-        #:6502), which this step does not build
+        # one declines in ``_acyl_pendant``; a multiple bond between carbons needs ene/yne terms (
+        #), which this step does not build
         if kind != _SINGLE and not (
                 kind == _DOUBLE and {bond.GetBeginAtom().GetSymbol(), bond.GetEndAtom().GetSymbol()} in ({"C", "O"},
                                                                                                         {"C", "N"})):
@@ -834,7 +834,7 @@ def _name_acyl_a_chain(mol: Optional[Chem.Mol]) -> Optional[str]:
             pendants, known, covered = [], True, set(members)
             for a, b in zip(chain, chain[1:]):
                 kind = mol.GetBondBetweenAtoms(a, b).GetBondType()
-                # a double bond in the chain is cited by an 'ene' ending (e)); this writer reads one kind, the
+                # a double bond in the chain is cited by an 'ene' ending; this writer reads one kind, the
                 # N=C bond of a guanidine drawn -N=C(NH2)2 at the end of a chain through an Arg side chain
                 if kind != _SINGLE and not (kind == _DOUBLE and (_guanidine_carbon(mol, a) or _guanidine_carbon(mol, b))):
                     known = False
@@ -863,8 +863,8 @@ def _name_acyl_a_chain(mol: Optional[Chem.Mol]) -> Optional[str]:
         return None
     top = max(rank for rank, *_ in scored)
     best = [s for s in scored if s[0] == top]
-    # then: the chain holds every acid group and four heterounits; a tie with a chain outside the
-    # vocabulary declines,:23348)
+    # then the chain holds every acid group and four heterounits; a tie with a chain outside the
+    # vocabulary declines
     if top[0] != len(ends) or top[1] < _MIN_HETEROATOMS or not all(known for _, known, _, _ in best):
         return None
     names = {_acyl_numbered_name(mol, chain, pendants, ends, ester, {i: stereo[i] for i in chain if i in stereo})
@@ -880,7 +880,7 @@ def _pendant_with_stereo(mol, root, members, name, stereo, covered) -> Optional[
     """``name`` with the CIP descriptor of its stereocentre when the prefix holds one (an Ile or Thr side chain:
     '(2S)-butan-2-yl', '(1R)-1-hydroxyethyl'), else ``name``; None when the prefix holds a centre this step does not
     place: more than one, one that is not the attachment atom, or one in a ring. The descriptor is the label of the
-    centre in the whole molecule, cited with the locant of the prefix, the Blue Book;
+    centre in the whole molecule, cited with the locant of the prefix (the Blue Book
     descriptors of a substituent group precede its name inside its enclosing marks). Adds the centre to ``covered``."""
     part = _part_from(mol, root, members)
     centres = [i for i in part if i in stereo]
@@ -907,8 +907,8 @@ def _pendant_with_stereo(mol, root, members, name, stereo, covered) -> Optional[
 
 
 def _acyl_numbered_name(mol, chain, pendants, ends, ester, stereo=None) -> Optional[str]:
-    """The name of the chain on its preferred orientation heteroatoms first,:6476; then the suffix,
-    ; then the prefixes, (f), (g)); a tie that gives two names declines."""
+    """The name of the chain on its preferred orientation (heteroatoms first; then the suffix,
+    then the prefixes, (g)); a tie that gives two names declines."""
     stereo = stereo or {}
     if any(idx not in chain for idx in stereo):
         return None                             # a stereocentre off the chain (in a prefix) is not cited here
@@ -919,7 +919,7 @@ def _acyl_numbered_name(mol, chain, pendants, ends, ester, stereo=None) -> Optio
                        if mol.GetAtomWithIdx(i).GetSymbol() in _E)
         suffix = tuple(sorted(locant[i] for i in oriented if i in ends))
         # the 'ene' of a double bond in the chain: its lower locant, after the heteroatoms and the suffix and before the
-        # prefixes 'NUMBERING', criterion (e)(i), the Blue Book: 'low locants are given to... 'ene' and
+        # prefixes ('NUMBERING', criterion (e)(i), the Blue Book: 'low locants are given to ... 'ene' and
         # 'yne' endings')
         enes = tuple(sorted(min(locant[a], locant[b]) for a, b in zip(oriented, oriented[1:])
                             if mol.GetBondBetweenAtoms(a, b).GetBondType() == _DOUBLE))
@@ -929,7 +929,7 @@ def _acyl_numbered_name(mol, chain, pendants, ends, ester, stereo=None) -> Optio
                tuple(tuple(loc for loc, el in hetero if el == element) for element in _E_ORDER),
                suffix, enes, tuple(loc for loc, _ in prefixes), tuple(loc for loc, name in prefixes if name == first))
         descriptors = tuple(sorted((locant[idx], label) for idx, label in stereo.items()))
-        # (j) (the Blue Book): last, "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r"
+        # (the Blue Book): last, "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r"
         key = key + (tuple(loc for loc, label in descriptors if label == "R"),)
         fits.append((key, hetero, suffix, prefixes, descriptors, enes))
     best = min(fit[0] for fit in fits)
@@ -940,8 +940,8 @@ def _acyl_numbered_name(mol, chain, pendants, ends, ester, stereo=None) -> Optio
 
 def _acyl_cited(name: str, locs: List[int]) -> str:
     """A prefix with its locants and multiplier. Three or more acylamino groups take the basic multiplier, as the book
-    prints them ('7,14,21,28-tetraacetamido',:23428); two keep 'bis' (``format_substituent_prefix``), since
-    'diacetamido' names (CH3-CO)2N-:33107, '... (not diacetamido)')."""
+    prints them ('7,14,21,28-tetraacetamido'); two keep 'bis' (``format_substituent_prefix``), since
+    'diacetamido' names (CH3-CO)2N- ('... (not diacetamido)')."""
     if name.endswith("amido") and len(locs) >= 3:
         from ..assembly.naming_utils import simple_multiplier_word
         from ..data.locant_text import render_locants
@@ -965,9 +965,9 @@ def _acyl_text(length, hetero, suffix, prefixes, ester, descriptors=(), enes=())
         text = f"({render_locants(f'{loc}{label}' for loc, label in descriptors)})-{text}"
     if not ester:
         return text
-    # the ester: the alkyl word of the alcohol part, then the anion of the acid,:31663)
+    # the ester: the alkyl word of the alcohol part, then the anion of the acid
     anion = text[:-len(word)] + ("dioate" if len(suffix) == 2 else "oate")
     if len(suffix) == 2:
-        # 'di-tert-butyl' (:25717), 'di(propan-2-yl)' (:36921), 'dimethyl': the shared multiplier of a prefix name
+        # 'di-tert-butyl', 'di(propan-2-yl)', 'dimethyl': the shared multiplier of a prefix name
         ester = format_substituent_prefix(ester, [], 2)
     return f"{ester} {anion}"

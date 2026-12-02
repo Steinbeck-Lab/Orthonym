@@ -8,7 +8,7 @@ Covers (all expected names OPSIN-RT verified against the evidence SMILES):
                   structure-dropping '1,1'-oxydibromobenzene' class.
   * composite CH2-SiH2-CH2 bridge (silanediylbis(methylene)).
   * / two-carbon triyl central unit over three identical ring
-          parents (ethane/ethene-1,1,2-triyl).
+    parents (ethane/ethene-1,1,2-triyl).
   * methylenebis(disilane) + phosphanetriyltriacetic acid
                   (BB verbatim).
   * [azanediylbis(methylene)]bis(phosphonic acid) (BB verbatim).
@@ -32,7 +32,7 @@ class TestHeterocycleUnits:
 
 @pytest.mark.unit
 class TestAttachmentAnchoredUnits:
-    """: units without a PG anchor are renumbered relative to the
+    """units without a PG anchor are renumbered relative to the
     bridge attachment; the free-fragment name silently dropped the
     substituent position before (wrong-name class, RT-gate-masked)."""
 
@@ -63,8 +63,8 @@ class TestAttachmentAnchoredUnits:
 
     def test_substituent_outside_the_anchored_table(self):
         # CF3 is outside the anchored table; the general detector names the
-        # unit from its structure (PIN class program Task 10;,
-        # the Blue Book, '1,1'-oxybis(4-bromobenzene) (PIN)':6185) --
+        # unit from its structure (PIN class program Task 10;
+        # the Blue Book, '1,1'-oxybis(4-bromobenzene) (PIN)') --
         # never a locant-dropping name.
         assert (_mult("FC(F)(F)c1ccc(Oc2ccc(C(F)(F)F)cc2)cc1")
                 == "1,1'-oxybis[4-(trifluoromethyl)benzene]")
@@ -108,13 +108,13 @@ class TestAcyclicBridges:
 @pytest.mark.unit
 class TestDeclineRowsStayClosed:
     def test_stereo_differing_units_decline(self):
-        #: units differing in R/S are NOT identical -> multiplicative
+        # units differing in R/S are NOT identical -> multiplicative
         # must decline (canonical SMILES carry the stereo tags).
         assert _mult(
             "C[C@@H](CC)c1ccc(Sc2ccc(cc2)[C@H](C)CC)cc1") is None
 
     def test_asymmetric_bridge_positions_decline(self):
-        #: 1,3- vs 1,2-attachment fragments differ -> decline.
+        # 1,3- vs 1,2-attachment fragments differ -> decline.
         assert _mult("OC(=O)C1CCCC(CC2CCCCC2C(=O)O)C1") is None
 
 

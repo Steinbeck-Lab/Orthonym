@@ -59,7 +59,7 @@ _TIER_CONTRACT = {
     # fusion name, (the Blue Book) "Preferred IUPAC names for
     # the partially saturated and fully saturated compounds are formed by using
     # 'hydro' prefixes" ("decahydronaphthalene (PIN) bicyclo[4.4.0]decane",
-    #:24233), so the von Baeyer name is not the PIN. The PIN tier has no
+    #), so the von Baeyer name is not the PIN. The PIN tier has no
     # producer for it and fails closed; best-effort names it RT-exact. Before
     # the whole-ring-system guard (the Blue Book) the PIN tier shipped
     # '1-henicosylhydroxy-4,4-dimethyloxocyclohexane-1-carboxylic acid'
@@ -70,12 +70,12 @@ _TIER_CONTRACT = {
     # The old expectation '6-hydroxyisoindoline-1,3-dione' drops the
     # 2-(2,6-dioxopiperidin-3-yl) group (a different molecule), and so did the
     # gate-off PIN name '5-hydroxy-2,3-dihydro-1H-isoindole-1,3-dione' until the
-    # fused-catalog path failed closed on an unnameable branch,
+    # fused-catalog path failed closed on an unnameable branch (
     # the Blue Book). The PIN tier has no producer for the decorated
     # saturated heteroring prefix '2,6-dioxopiperidin-3-yl' and fails closed;
     # best-effort names it RT-exact
     # ('2-(2,6-dioxopiperidin-3-yl)-5-hydroxy-2,3-dihydro-1H-isoindole-1,3-dione',
-    # not the PIN spelling: BB:33853 '2-phenyl-1H-isoindole-1,3(2H)-dione (PIN)').
+    # not the PIN spelling: the Blue Book '2-phenyl-1H-isoindole-1,3(2H)-dione (PIN)').
     "O=C1CCC(N2C(=O)c3ccc(O)cc3C2=O)C(=O)N1":
         "no PIN producer for the 2,6-dioxopiperidin-3-yl prefix",
     # steroid-prefix-hyphen (TRIAGE row 93): a 4-carboxy-4-methyl ergostane-type
@@ -85,7 +85,7 @@ _TIER_CONTRACT = {
     # C-12, the ring double bond is 9(11), the side-chain one 24(28), and the
     # 4-carboxy group is missing. That gate-off name comes from the NP scaffold
     # producer, whose completeness invariant runs only for conjugates (a named
-    # residual in TRIAGE.md, Task 4); with the gate ON it is voided. (:50943):
+    # residual in TRIAGE.md, Task 4); with the gate ON it is voided.:
     # "Preferred IUPAC names (PINs) are not identified for the compounds in this
     # Chapter", and the semisystematic ergostane name cannot be built here, so the
     # PIN tier fails closed; best-effort names it RT-exact (a von Baeyer name).
@@ -95,7 +95,7 @@ _TIER_CONTRACT = {
     # expectation '2,3-dimethylphenol' names a different molecule (TRIAGE
     # expected_rt wrong). A fused benzodioxinone carrying an oxiranyl group that
     # bears a partially hydrogenated naphthalenyl: the PIN needs fusion parents
-    # and a hydro-fusion prefix, the Blue Book) that the PIN
+    # and a hydro-fusion prefix (the Blue Book) that the PIN
     # tier cannot build, so it fails closed; best-effort is RT-exact.
     "Cc1c(O)cc2c(c1C)C(=O)O[C@@H]([C@@]1([C@@H]3CC=C4CCC[C@H](C)[C@@]4(C)C3)CO1)O2":
         "fused bicycles: PIN needs fusion / hydro-fusion names (P-54.4.3.1)",
@@ -114,7 +114,7 @@ _TIER_CONTRACT = {
 # failures plan Task 5, TRIAGE rows 89, 90, 101, 102. Both skeletons contain an
 # ortho-fused pair of six-membered rings, so their PIN is a (hydro) bridged fused
 # name, not von Baeyer: (the Blue Book) "the bridged fused ring
-# name is preferred to the von Baeyer name", and (:19532) ranks
+# name is preferred to the von Baeyer name", and ranks
 # "(d) bridged fused ring system" above "(e) nonfused bridged ring system". The
 # PIN tier still labels the von Baeyer name a PIN; large-polycycle Task 6a refuses it
 # there and routes the class to the hydro-fusion producers. The rows are
@@ -123,7 +123,7 @@ _TIER_CONTRACT = {
 # (test_large_polycycle_blocked_rows_best_effort_rt_exact below, not xfail).
 #
 # Lane DT5 (2026-11-01, change-asserted-value): the one blocked row XPASSed. A three-membered ring is a
-# second-order fusion component now, the Blue Book; asks only for two rings of five
+# second-order fusion component now (the Blue Book; asks only for two rings of five
 # or more members), so the row has its bridged fused PIN, '4,4,7a,10a-tetramethyltetradecahydro-1b,10-methano
 # naphtho[2',1':3,4]cyclohepta[1,2-b]oxirene-5,6-diol' (OPSIN 2.9.0 and main read it back to the full InChIKey;
 # tests/unit/rules/test_dt5_ring_ladder.py), and the two tables below pin it.
@@ -190,10 +190,10 @@ ROUNDTRIP_VERIFIED = [
     # PIN (no plan ruling; derived from the quoted rule): "Substitutive nomenclature, prefix mode" "Hydroxy groups are indicated by the
     # prefix 'hydroxy' when: (1) a group having priority for citation as the principal
     # characteristic group is present; or (2) a hydroxy group cannot be denoted by a suffix."
-    # the Blue Book-27260 -- neither holds for an -OH on the parent chain, and
+    # the Blue Book -- neither holds for an -OH on the parent chain, and
     # "The senior parent structure has the maximum number of substituents corresponding to
-    # the principal characteristic group (suffix)" (:18875); cf.
-    # "3-(1-hydroxycyclohexyl)propane-1,2-diol (PIN)":27268. OPSIN RT exact (TRIAGE.csv;
+    # the principal characteristic group (suffix)"; cf.
+    # "3-(1-hydroxycyclohexyl)propane-1,2-diol (PIN)". OPSIN RT exact (TRIAGE.csv;
     # re-checked in Task 7/8).
     ("CCCCCCCCCCCCCCCCCCOCC(O)CO", "3-(octadecyloxy)propane-1,2-diol"),
     ("CC/C(C)=C\\CC/C(C)=C/CC(C)C(C)CC=O", "(6E,10Z)-3,4,7,11-tetramethyltrideca-6,10-dienal"),
@@ -204,25 +204,25 @@ ROUNDTRIP_VERIFIED = [
     # PIN (no plan ruling; derived from the quoted rule): "Substitutive nomenclature, prefix mode" "Hydroxy groups are indicated by the
     # prefix 'hydroxy' when: (1) a group having priority for citation as the principal
     # characteristic group is present; or (2) a hydroxy group cannot be denoted by a suffix."
-    # the Blue Book-27260 -- neither holds for an -OH on the parent chain, and
+    # the Blue Book -- neither holds for an -OH on the parent chain, and
     # "The senior parent structure has the maximum number of substituents corresponding to
-    # the principal characteristic group (suffix)" (:18875); the Blue Book's
-    # own systematic form "(2S,3R,4E)-2-aminooctadec-4-ene-1,3-diol":55235.
+    # the principal characteristic group (suffix)"; the Blue Book's
+    # own systematic form "(2S,3R,4E)-2-aminooctadec-4-ene-1,3-diol".
     # OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
     ("CCCCCCCCCCCCCC=CC(O)C(N)CO", "2-aminooctadec-4-ene-1,3-diol"),
     # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE row 95) change-asserted-value:
-    # every -OH is the principal characteristic group:18875, maximum number of
-    # principal groups), and "NUMBERING" (:3219) gives "(c) principal characteristic
-    # groups and free valences (suffixes)" (:3256) low locants before "(e) saturation/
-    # unsaturation" (:3288): {1,3,14} < {1,12,14}. OPSIN RT exact.
+    # every -OH is the principal characteristic group (maximum number of
+    # principal groups), and "NUMBERING" gives "(c) principal characteristic
+    # groups and free valences (suffixes)" low locants before "(e) saturation/
+    # unsaturation": {1,3,14} < {1,12,14}. OPSIN RT exact.
     ("OC/C=C/C#CC#C/C=C/C=C/C(O)CCO", "(4E,6E,12E)-tetradeca-4,6,12-trien-8,10-diyne-1,3,14-triol"),
     # PIN (no plan ruling; derived from the quoted rule): "Substitutive nomenclature, prefix mode" "Hydroxy groups are indicated by the
     # prefix 'hydroxy' when: (1) a group having priority for citation as the principal
     # characteristic group is present; or (2) a hydroxy group cannot be denoted by a suffix."
-    # the Blue Book-27260 -- neither holds for an -OH on the parent chain, and
+    # the Blue Book -- neither holds for an -OH on the parent chain, and
     # "The senior parent structure has the maximum number of substituents corresponding to
-    # the principal characteristic group (suffix)" (:18875); cf.
-    # "(2S,3S)-2-aminooctadecane-1,3-diol":55239. OPSIN RT exact (TRIAGE.csv;
+    # the principal characteristic group (suffix)"; cf.
+    # "(2S,3S)-2-aminooctadecane-1,3-diol". OPSIN RT exact (TRIAGE.csv;
     # re-checked in Task 7/8).
     ("CCCCCCCCCCCCCCC(O)[C@@H](O)[C@@H](N)CO", "(2S,3S)-2-aminooctadecane-1,3,4-triol"),
     (
@@ -238,36 +238,36 @@ ROUNDTRIP_VERIFIED = [
     # cannot be expressed as suffixes, or when the –NH2 group is not the principal
     # characteristic group, the prefix 'amino' is used in preferred IUPAC names."
     # the Blue Book -- neither holds, so both -NH2 are the suffix; cf.
-    # "3,3′-dimethyl[1,1′-biphenyl]-4,4′-diamine (PIN)":26344; suffix locants {1,3} first, then methyl 4
-    # (c), (f)). OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
+    # "3,3′-dimethyl[1,1′-biphenyl]-4,4′-diamine (PIN)"; suffix locants {1,3} first, then methyl 4
+    # ((f)). OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
     ("Cc1ccc(N)cc1N", "4-methylbenzene-1,3-diamine"),
     ("OCc1ccc(O)cc1", "4-(hydroxymethyl)phenol"),  #: phenol suffix routing
     # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE row 98) change-asserted-value:
-    # both amino N are the principal group (benzene-1,4-diamine parent,, and
-    # (:7739) differentiates the N atoms of a diamine by superscript parent
-    # locants ("N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine (PIN)":26404). OPSIN RT exact.
+    # both amino N are the principal group (benzene-1,4-diamine parent), and
+    # differentiates the N atoms of a diamine by superscript parent
+    # locants ("N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine (PIN)"). OPSIN RT exact.
     ("CN(C)c1ccc(N)cc1", "N1,N1-dimethylbenzene-1,4-diamine"),
 
-    # Fused aromatic — a phase Plan 02 Task 03: (a) cascade unblock.
+    # Fused aromatic — a phase Plan 02 Task 03: cascade unblock.
     # Pre-148 ring-as-parent (`3-carboxymethyl-5-chloro-1H-indole`) placed acid
-    # PG on ring-substituent prefix violation); post-148 cascade picks
+    # PG on ring-substituent prefix (violation); post-148 cascade picks
     # chain (acid PG); indole rendered as `1H-indol-3-yl` substituent.
     # Acceptable churn — new name OPSIN-roundtrip-verified.
     # PIN per R3: "Retained names as preferred IUPAC names" "Only the following five carboxylic acids
     # retained names and are also preferred IUPAC names. All can be functionalized, but only
     # acetic acid, benzoic acid, and oxamic acid can be substituted" the Blue Book,
-    # "acetic acid (PIN) ethanoic acid":29725; "All locants are omitted for parent
-    # compounds when all substitutable hydrogen atoms have the same locant.":3031;
-    # "(1H-indol-1-yl)acetic acid (PIN)":2039. OPSIN RT exact (TRIAGE.csv; re-checked in
+    # "acetic acid (PIN) ethanoic acid"; "All locants are omitted for parent
+    # compounds when all substitutable hydrogen atoms have the same locant.";
+    # "(1H-indol-1-yl)acetic acid (PIN)". OPSIN RT exact (TRIAGE.csv; re-checked in
     # Task 7/8).
-    ("O=C(O)Cc1c[nH]c2ccc(Cl)cc12", "(5-chloro-1H-indol-3-yl)acetic acid"),  # (a) chain wins (acid PG)
+    ("O=C(O)Cc1c[nH]c2ccc(Cl)cc12", "(5-chloro-1H-indol-3-yl)acetic acid"),  # chain wins (acid PG)
 
     # Heterocyclic
     # PIN (no plan ruling for the stem; derived from the quoted rules): "The
     # stem 'irine' is used in place of 'irene' for rings only containing nitrogen
-    # heteroatoms; otherwise the stem 'irene' is used." the Blue Book:
-    # "used as follows to generate preferred IUPAC names":8384); the '1H' per R1:
-    # "in preferred IUPAC names indicated hydrogen must always be cited":24639. OPSIN RT
+    # heteroatoms; otherwise the stem 'irene' is used." the Blue Book (
+    # "used as follows to generate preferred IUPAC names"); the '1H' per R1:
+    # "in preferred IUPAC names indicated hydrogen must always be cited". OPSIN RT
     # exact (TRIAGE.csv; re-checked in Task 7/8).
     ("C1=CN1", "1H-azirine"),
 
@@ -287,16 +287,16 @@ ROUNDTRIP_VERIFIED = [
 
     # Steroid (natural product; the stereoparent implies the descriptors)
     # Controller ruling (plan 'Controller rulings'; TRIAGE.md): a stereoparent name is
-    # kept at the PIN tier when it round-trips exactly "Preferred IUPAC names (PINs)
+    # kept at the PIN tier when it round-trips exactly ("Preferred IUPAC names (PINs)
     # are not identified for the compounds in this Chapter." the Blue Book).
     # "Stereochemical configuration of parent structures" "The name of a
     # fundamental parent structure usually implies the absolute configuration of all
-    # chirality centers... without further specification.":51047. Reasoning-backed (no
+    # chirality centers ... without further specification.". Reasoning-backed (no
     # plan ruling R-n). OPSIN RT exact, full InChIKey (TRIAGE.csv; re-checked in Task 7/8).
     (
         "CC(C)C(=O)CC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CCC4=CCCC[C@]4(C)[C@H]3CC[C@]12C",
         # NPL 2026-11-01: INTRODUCTION (the Blue Book) "PINs are not identified for the compounds in this
-        # Chapter": the route offers the systematic name of Chapters to (:50943); the name below is
+        # Chapter": the route offers the systematic name of Chapters to; the name below is
         # read back by OPSIN 2.9.0 to the full InChIKey (this table's round trip asserts it).
         "(6R)-6-[(8S,9S,10R,13R,14S,17R)-10,13-dimethyl-2,3,6,7,8,9,10,11,12,13,14,15,16,17-tetradecahydro-1H-"
         "cyclopenta[a]phenanthren-17-yl]-2-methylheptan-3-one",
@@ -323,8 +323,8 @@ CORE_NAMING = [
     # Retained names are general-nomenclature only; the PINs are systematic.
     # PIN per R2: (under "Retained names") "The following names are
     # retained but only for general nomenclature and only when unsubstituted."
-    # the Blue Book; "ethylene glycol ethane-1,2-diol (PIN)":26774; "glycerol
-    # propane-1,2,3-triol (PIN)":26776. OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
+    # the Blue Book; "ethylene glycol ethane-1,2-diol (PIN)"; "glycerol
+    # propane-1,2,3-triol (PIN)". OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
     ("OCCO", "ethane-1,2-diol"),
 ]
 # The other rows of this table were exact duplicates of rows of other tests and were
@@ -383,7 +383,7 @@ class TestCoreNamingRegression:
 class TestNamingNeverCrashes:
     """Smoke tests for compounds that previously caused crashes.
 
-    These don't check exact names, just that name_compound returns
+    These don't check exact names, just that name_compound() returns
     a string without raising an exception.
     """
 
@@ -453,7 +453,7 @@ PHASE22_PEPTIDE_ROUNDTRIP = [
     ("N[C@@H](C)C(=O)N[C@@H](C)C(=O)O",
      "(2S)-2-[(2S)-2-aminopropanamido]propanoic acid"),
     ("N[C@@H](C)C(=O)NCC(=O)O", "[(2S)-2-aminopropanamido]acetic acid"),
-    # Tripeptide. j7 (TRIAGE g3 C05 / g5 C15): a tripeptide now takes the substitutive PIN, the nested amido prefix built from the substitutive name of its dipeptide acid fragment method (1), the Blue Book; controller ruling: peptide names are not PINs,:50943). OPSIN 2.9.0 full-InChIKey exact.
+    # Tripeptide. j7 (TRIAGE g3 C05 / g5 C15): a tripeptide now takes the substitutive PIN, the nested amido prefix built from the substitutive name of its dipeptide acid fragment (method (1), the Blue Book; controller ruling: peptide names are not PINs). OPSIN 2.9.0 full-InChIKey exact.
     (
         "NCC(=O)N[C@@H](C)C(=O)N[C@@H](CC(C)C)C(=O)O",
         "(2S)-2-[(2S)-2-(2-aminoacetamido)propanamido]-4-methylpentanoic acid",
@@ -482,7 +482,7 @@ PHASE22_NP_ESTER_PARSE = [
 class TestPhase22PeptideRoundTrip:
     """OPSIN round-trip tests for peptide names (a phase).
 
-    Validates that peptide names generated by name_compound parse
+    Validates that peptide names generated by name_compound() parse
     through OPSIN back to the exact original canonical SMILES.
     """
 
@@ -622,7 +622,7 @@ class TestPhase22NPEsterRoundTrip:
 
 PHASE24_WAVE2_FIXES = [
     # Group C: Naming crash fixes
-    # C1: Ring assembly get_multiplier_prefix TypeError fix
+    # C1: Ring assembly get_multiplier_prefix() TypeError fix
     (
         "COc1cc(-c2ccc(O)c(CC=C(C)C)c2)c(OC)c(O)c1-c1ccc(O)c(O)c1",
         None,  # Just verify no crash, name is complex
@@ -631,13 +631,13 @@ PHASE24_WAVE2_FIXES = [
     # C2: Dicarboxylate anion -> neutralize-then-name
     (
         "O=C([O-])CC=CC(=O)C(=O)[O-]",
-        "2-oxohex-3-enedioate",  #: deprotonated [O-] -> -oate
+        "2-oxohex-3-enedioate",  # deprotonated [O-] -> -oate
         "dicarboxylate-neutralize",
     ),
     # C3: Dicarboxylate anion with stereo -> neutralize-then-name
     (
         "O=C([O-])C(=O)C[C@H](O)C(=O)[O-]",
-        "(2S)-2-hydroxy-4-oxopentanedioate",  #: deprotonated [O-] -> -oate
+        "(2S)-2-hydroxy-4-oxopentanedioate",  # deprotonated [O-] -> -oate
         "dicarboxylate-stereo-neutralize",
     ),
 
@@ -647,10 +647,10 @@ PHASE24_WAVE2_FIXES = [
         "CC(C)[C@@H]1CC[C@H](C)CCC[C@H](C)CC1",
         # 2026-09-25 (pre-existing-failures plan, Task 4 continuation; controller
         # ruling): the PIN tier ships the gold np_stereoparent name 'germacrane'
-        # (gold row P14C-, "(c)"; BB:51413), by design
+        # (gold row P14C-, "(c)"; the Blue Book), by design
         # although OPSIN 2.9.0 cannot parse it. The old '(1S,4s,7R)-4-isopropyl-
         # 1,7-dimethylcyclodecane' was neither that nor the systematic spelling
-        # ('propan-2-yl'; (j):3346 gives R the lower locant). The
+        # ('propan-2-yl'; gives R the lower locant). The
         # best-effort systematic name is checked in test_pseudoasymmetric_best_effort.
         "germacrane",
         "stereo-lowercase-pseudoasymmetric",
@@ -727,13 +727,13 @@ PHASE24_PARSE_FIXES = [
         "4-(hydroxymethyl)phenol",  #: phenol suffix routing
         "bracket-hydroxymethyl-benzene",
     ),
-    # A3: (a) chain-as-parent on indole (a phase Plan 02 Task 03)
+    # A3: chain-as-parent on indole (a phase Plan 02 Task 03)
     # Pre-148 was `3-carboxymethyl-5-chloro-1H-indole` (ring-as-parent w/
     # acid prefix; violation); post-148 cascade picks chain (acid
     # PG); OPSIN-roundtrip-verified.
     (
         "OC(=O)Cc1c[nH]c2ccc(Cl)cc12",
-        "(5-chloro-1H-indol-3-yl)acetic acid",  # (a) chain wins (acid PG); retained acetic, no locant
+        "(5-chloro-1H-indol-3-yl)acetic acid",  # chain wins (acid PG); retained acetic, no locant
         "bracket-carboxymethyl-indole",
     ),
 
@@ -749,11 +749,11 @@ PHASE24_PARSE_FIXES = [
     (
         "Cc1ccc(O[C@H]2O[C@@H](C(=O)O)C(O)[C@@H](O)C2O)c(O)c1",
         # PIN (no plan ruling; derived from the quoted rules): "SENIORITY ORDER FOR CLASSES"
-        # (the Blue Book) ranks "7 Acids" (:18170) above "17 Hydroxy compounds" (:18190), so
-        # the carboxylic acid is the suffix and every -OH a prefix "(1) a group having
-        # priority for citation as the principal characteristic group is present":27259); oxane
+        # (the Blue Book) ranks "7 Acids" above "17 Hydroxy compounds", so
+        # the carboxylic acid is the suffix and every -OH a prefix ("(1) a group having
+        # priority for citation as the principal characteristic group is present"); oxane
         # O1, COOH at C2; "The name of a prefix for a substituent is considered to begin
-        # with the first letter of its complete name.":3477 ('hydroxy' before 'hydroxymethylphenoxy').
+        # with the first letter of its complete name." ('hydroxy' before 'hydroxymethylphenoxy').
         # The old value named a different molecule (TRIAGE expected_rt 'wrong'). OPSIN RT exact,
         # full InChIKey (TRIAGE.csv; re-checked in Task 7/8).
         "(2R,4R,6R)-3,4,5-trihydroxy-6-(2-hydroxy-4-methylphenoxy)oxane-2-carboxylic acid",
@@ -762,7 +762,7 @@ PHASE24_PARSE_FIXES = [
     # B4: Complex ether chain -> decoxy (was bare "oxy")
     (
         "C=CCN(C)CCCCCCOc1ccc(C(=O)c2ccc(Br)cc2)c(F)c1",
-        # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE rows 76/84) change-asserted-value:: a compound acyl/organyl is cited inside its own marks with "oxy" outside ("4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl..." the Blue Book, "4-[(4-carboxycyclohexyl)oxy]":23198); nesting "{[({})]}" (:7446); alphanumerical order by the complete name (:3477) and (g) lowest locants to the prefix cited first (:3307). The old value named a different molecule. OPSIN RT exact.
+        # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE rows 76/84) change-asserted-value: a compound acyl/organyl is cited inside its own marks with "oxy" outside ("4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl ..." the Blue Book, "4-[(4-carboxycyclohexyl)oxy]"); nesting "{[({[( )]})]}" (); alphanumerical order by the complete name () and lowest locants to the prefix cited first (). The old value named a different molecule. OPSIN RT exact.
         "(4-bromophenyl)[2-fluoro-4-({6-[methyl(prop-2-en-1-yl)amino]hexyl}oxy)phenyl]methanone",
         "oxy-complex-ether-decoxy",
     ),
@@ -778,9 +778,9 @@ PHASE24_PARSE_FIXES = [
         "COc1cc(OC)c2c(=O)c3c(O)cc(C)cc3oc2c1",
         # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE row 78, R18)
         # change-asserted-value: (the Blue Book) names the ketone
-        # on the PIN parent xanthene (:11634), '9H-xanthen-9-one', not 'xanthone';
+        # on the PIN parent xanthene, '9H-xanthen-9-one', not 'xanthone';
         # the locant sets {1,3,6,8} tie, so "(g) lowest locants for the
-        # substituent cited first as a prefix in the name" (:3307) gives hydroxy 1.
+        # substituent cited first as a prefix in the name" gives hydroxy 1.
         # OPSIN RT exact.
         "1-hydroxy-6,8-dimethoxy-3-methyl-9H-xanthen-9-one",
         "oxy-fused-ring-phenoxy",
@@ -799,11 +799,11 @@ class TestPseudoasymmetricBestEffort:
     pseudoasymmetric descriptor, so the systematic name
     '(1R,4s,7S)-1,7-dimethyl-4-(propan-2-yl)cyclodecane' cannot round-trip (since
     594f8a788, 2026-09-25, the general tiers abstained). 'germacrane' is a name of
-    the natural-product list, matched by the exact structure, Table 10.1
+    the natural-product list, matched by the exact structure (Table 10.1
     (c) terpenes, the Blue Book); the paper's run emitted it
     at best-effort, labelled pin_verified. User decision 2026-09-30: the list names
     OPSIN cannot read are emitted at the wider tiers again, labelled pin_verified
-    (verified 'identity'), with the deviation from (:50943) recorded in
+    (verified 'identity'), with the deviation from recorded in
     TRIAGE."""
 
     @pytest.mark.integration
@@ -811,11 +811,11 @@ class TestPseudoasymmetricBestEffort:
     def test_pseudoasymmetric_best_effort(self):
         smiles = "CC(C)[C@@H]1CC[C@H](C)CCC[C@H](C)CC1"
         be = tier_row(smiles, "best-effort")
-        # 2026-11-01 (changed asserted value; advisor ruling, internal notes): was 'germacrane' at best-effort. The default tier ships the systematic name through its stereo-layer carve-out, and a name of the PIN path outranks a list name OPSIN cannot read INTRODUCTION, the Blue Book; user decision 2026-10-31, systematic name first). A name still ships at every tier (user decision 2026-09-30).
+        # 2026-11-01 (changed asserted value; advisor ruling, internal notes): was 'germacrane' at best-effort. The default tier ships the systematic name through its stereo-layer carve-out, and a name of the PIN path outranks a list name OPSIN cannot read (INTRODUCTION, the Blue Book; user decision 2026-10-31, systematic name first). A name still ships at every tier (user decision 2026-09-30).
         assert be["name"] == "(1R,4s,7S)-1,7-dimethyl-4-(propan-2-yl)cyclodecane", be
         assert be["tier"] == "pin_unverified" and be["is_pin"] is False, be
         return
-        # INTRODUCTION (the Blue Book, sentence:50943): "Preferred IUPAC names (PINs) are not identified fo
+        # INTRODUCTION (the Blue Book, sentence): "Preferred IUPAC names (PINs) are not identified fo
         # r the compounds in this Chapter." Lead decision 2026-10-17 (the user delegated it to the Blue Book) replaced the 2026-09-30 (c) label for the exact-match list: systematic_verified, verified 'identity'.
         assert be["tier"] == "systematic_verified" and be["verified"] == "identity", be
 
@@ -873,14 +873,14 @@ PHASE24_PARSE_FIXES_ROUNDTRIP = [
     # RT3: tetradecoxy parses in OPSIN (was bare "oxy" - OPSIN failed)
     (
         "O=C(O)c1cc(O)c(O)c(OC(=O)c2cc(O)c(O)c(OC(=O)c3cc(O)c(O)c(O)c3)c2)c1",
-        # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE rows 79/86) change-asserted-value:: a compound acyl/organyl is cited inside its own marks with "oxy" outside ("4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl..." the Blue Book, "4-[(4-carboxycyclohexyl)oxy]":23198); nesting "{[({})]}" (:7446); alphanumerical order by the complete name (:3477) and (g) lowest locants to the prefix cited first (:3307). The old value named a different molecule. OPSIN RT exact.
+        # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE rows 79/86) change-asserted-value: a compound acyl/organyl is cited inside its own marks with "oxy" outside ("4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl ..." the Blue Book, "4-[(4-carboxycyclohexyl)oxy]"); nesting "{[({[( )]})]}" (); alphanumerical order by the complete name () and lowest locants to the prefix cited first (). The old value named a different molecule. OPSIN RT exact.
         "3-({3,4-dihydroxy-5-[(3,4,5-trihydroxybenzoyl)oxy]benzoyl}oxy)-4,5-dihydroxybenzoic acid",
         "rt-tetradecoxy-galloyl",
     ),
     # RT4: decoxy parses in OPSIN (was bare "oxy" - OPSIN failed)
     (
         "C=CCN(C)CCCCCCOc1ccc(C(=O)c2ccc(Br)cc2)c(F)c1",
-        # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE rows 76/84) change-asserted-value:: a compound acyl/organyl is cited inside its own marks with "oxy" outside ("4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl..." the Blue Book, "4-[(4-carboxycyclohexyl)oxy]":23198); nesting "{[({})]}" (:7446); alphanumerical order by the complete name (:3477) and (g) lowest locants to the prefix cited first (:3307). The old value named a different molecule. OPSIN RT exact.
+        # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE rows 76/84) change-asserted-value: a compound acyl/organyl is cited inside its own marks with "oxy" outside ("4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl ..." the Blue Book, "4-[(4-carboxycyclohexyl)oxy]"); nesting "{[({[( )]})]}" (); alphanumerical order by the complete name () and lowest locants to the prefix cited first (). The old value named a different molecule. OPSIN RT exact.
         "(4-bromophenyl)[2-fluoro-4-({6-[methyl(prop-2-en-1-yl)amino]hexyl}oxy)phenyl]methanone",
         "rt-decoxy-complex-ether",
     ),
@@ -890,10 +890,10 @@ PHASE24_PARSE_FIXES_ROUNDTRIP = [
         # PIN (no plan ruling; derived from the quoted rules): "Hydroxy groups are indicated
         # by the prefix 'hydroxy' when: (1) a group having priority for citation as the principal
         # characteristic group is present; or (2) a hydroxy group cannot be denoted by a suffix."
-        # the Blue Book-27260 -- neither holds; "The senior parent structure has the
+        # the Blue Book -- neither holds; "The senior parent structure has the
         # maximum number of substituents corresponding to the principal characteristic group
-        # (suffix)" (:18875), so the -OH carbon is the parent (methanol); cf.
-        # "cyclopropyl(phenyl)methanol (PIN)":7302. OPSIN RT exact (TRIAGE.csv; re-checked in
+        # (suffix)", so the -OH carbon is the parent (methanol); cf.
+        # "cyclopropyl(phenyl)methanol (PIN)". OPSIN RT exact (TRIAGE.csv; re-checked in
         # Task 7/8).
         "(4-chlorophenyl)methanol",
         "rt-chloro-hydroxymethyl",
@@ -978,12 +978,12 @@ PHASE24_RT_ANALYSIS = [
     # --- Carboxylate ion naming (neutralize-then-name) ---
     (
         "O=C([O-])[C@@H](O)[C@H](O)[C@H](O)[C@@H](O)C(=O)[O-]",
-        "(2R,3S,4R,5S)-2,3,4,5-tetrahydroxyhexanedioate",  #: [O-] -> -oate
+        "(2R,3S,4R,5S)-2,3,4,5-tetrahydroxyhexanedioate",  # [O-] -> -oate
         "glucarate-neutralization",
     ),
     (
         "N[C@@H](CC(=O)O)C(=O)N[C@@H](CO)C(=O)N[C@@H](CO)C(=O)O",
-        # (the Blue Book) gives the peptide name no PIN; the substitutive name is the PIN,:32920)
+        # (the Blue Book) gives the peptide name no PIN; the substitutive name is the PIN
         "(3S)-3-amino-4-{[(2S)-1-{[(1S)-1-carboxy-2-hydroxyethyl]amino}-3-hydroxy-1-oxopropan-2-yl]amino}-4-oxobutanoic"
         " acid",
         "peptide-asp-ser-ser",

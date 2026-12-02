@@ -26,9 +26,9 @@ RETAINED_NAMES = {
     "CC(C)c1ccccc1": "cumene",  # isopropylbenzene
     # "Parent hydrocarbons having retained names" (the Blue Book):
     # "Toluene and xylene are preferred IUPAC names, but are not freely
-    # substitutable" (:8089); "xylene (1,2-, 1,3-, and 1,4-isomers, PINs) (no
-    # substitution)" (:8097); "Cyclic hydrocarbons" (:25669): '1,2-xylene (PIN)'
-    # (:25699). The three unsubstituted isomers are exact-SMILES keys like toluene, so a
+    # substitutable"; "xylene (1,2-, 1,3-, and 1,4-isomers, PINs) (no
+    # substitution)"; "Cyclic hydrocarbons": '1,2-xylene (PIN)'
+    #. The three unsubstituted isomers are exact-SMILES keys like toluene, so a
     # substituted xylene keeps its benzene parent ('1-chloro-2,3-dimethylbenzene').
     "Cc1ccccc1C": "1,2-xylene",
     "Cc1cccc(C)c1": "1,3-xylene",
@@ -86,51 +86,51 @@ RETAINED_NAMES = {
     # === KETONES ===
     # NOTE: acetone removed -- IUPAC 2013 PIN is "propan-2-one"
     #: `chalcone` is the ONE retained ketone name that is a PIN.
-    # (the Blue Book), under `### **** Retained names`:
-    # "The name 'chalcone' is the only retained name as a preferred IUPAC name
-    # and is limited to ring substitution only by characteristic groups lower
-    # than 'ketone'. Chalcone refers only to the trans- or (E)- stereoisomer."
-    # The (PIN) line follows at:28299 -- `chalcone (PIN) (2E)-1,3-diphenyl-
-    # prop-2-en-1-one`. (:28307) then closes the GENERAL-only ketone
-    # list and ends "Substitutive names, systematically constructed, are the
-    # preferred IUPAC names for ketones" -- which is why acetophenone and
-    # benzophenone below are `_PIN_DENY_HC`-demoted to general-only while this
-    # row is not.
+    # (the Blue Book), under `### Retained names`:
+    #   "The name 'chalcone' is the only retained name as a preferred IUPAC name
+    #   and is limited to ring substitution only by characteristic groups lower
+    #   than 'ketone'. Chalcone refers only to the trans- or (E)- stereoisomer."
+    # The (PIN) line follows at -- `chalcone (PIN) (2E)-1,3-diphenyl-
+    # prop-2-en-1-one`. then closes the GENERAL-only ketone
+    #   list and ends "Substitutive names, systematically constructed, are the
+    #   preferred IUPAC names for ketones" -- which is why acetophenone and
+    #   benzophenone below are `_PIN_DENY_HC`-demoted to general-only while this
+    #   row is not.
     #
-    # The key is the ISOMERIC canonical SMILES (`_name_impl` builds its lookup
-    # key with `Chem.MolToSmiles(mol, canonical=True)`, isomeric by default), so
-    # this single row enforces ALL THREE limits the rule imposes, exactly rather
-    # than approximately:
-    # (1) (E) only -- the (Z) isomer canonicalises to
-    # `O=C(/C=C\c1ccccc1)c1ccccc1` and the stereo-
-    # UNSPECIFIED molecule to `O=C(C=Cc1ccccc1)c1ccccc1`;
-    # three distinct keys, so neither can match.
-    # (2) ring substitution only, by groups junior to ketone, and
-    # (3) no chain substitution
-    # -- ANY substituent changes the whole-molecule key, so
-    # the BB's own worked counter-example
-    # `2',4'-dihydroxychalcone-4-carboxamide` (:28305,
-    # "(not...)"; also in bluebook_not_names.py:171) is
-    # structurally unreachable from here.
+    #   The key is the ISOMERIC canonical SMILES (`_name_impl` builds its lookup
+    #   key with `Chem.MolToSmiles(mol, canonical=True)`, isomeric by default), so
+    #   this single row enforces ALL THREE limits the rule imposes, exactly rather
+    #   than approximately:
+    #     (1) (E) only      -- the (Z) isomer canonicalises to
+    #                          `O=C(/C=C\c1ccccc1)c1ccccc1` and the stereo-
+    #                          UNSPECIFIED molecule to `O=C(C=Cc1ccccc1)c1ccccc1`;
+    #                          three distinct keys, so neither can match.
+    #     (2) ring substitution only, by groups junior to ketone, and
+    #     (3) no chain substitution
+    #                       -- ANY substituent changes the whole-molecule key, so
+    #                          the BB's own worked counter-example
+    # `2',4'-dihydroxychalcone-4-carboxamide` (
+    #                          "(not ...)"; also in bluebook_not_names.py:171) is
+    #                          structurally unreachable from here.
     #
-    # SCOPE: substituted chalcones that ARE PINs (e.g. `2',4'-dihydroxy-3,3'-
-    # dimethoxychalcone`,:28303) are deliberately NOT emitted -- they need
-    # primed-locant machinery across two rings plus a ketone-seniority test, and
-    # a wrong construction would ship a WRONG name where falling through ships
-    # the valid systematic one. Fail-open to systematic is the safe direction.
+    #   SCOPE: substituted chalcones that ARE PINs (e.g. `2',4'-dihydroxy-3,3'-
+    # dimethoxychalcone`) are deliberately NOT emitted -- they need
+    #   primed-locant machinery across two rings plus a ketone-seniority test, and
+    #   a wrong construction would ship a WRONG name where falling through ships
+    #   the valid systematic one. Fail-open to systematic is the safe direction.
     #
-    # NB the OPSIN import surface already carries this exact SMILES key as the
-    # STEM `chalcon` (no trailing 'e'); it never promoted because
-    # `_is_complete_name('chalcon')` is False. Hand-curated wins the merge
-    # (`ALL_RETAINED_NAMES = {**_OPSIN_NAMES, **_HAND_CURATED_GATED}`), so this
-    # row is what ships. OPSIN 2.9.0 parses `chalcone` -> InChIKey
+    #   NB the OPSIN import surface already carries this exact SMILES key as the
+    #   STEM `chalcon` (no trailing 'e'); it never promoted because
+    #   `_is_complete_name('chalcon')` is False. Hand-curated wins the merge
+    #   (`ALL_RETAINED_NAMES = {**_OPSIN_NAMES, **_HAND_CURATED_GATED}`), so this
+    #   row is what ships. OPSIN 2.9.0 parses `chalcone` -> InChIKey
     # an InChIKey, identical to the input's (round-trip verified).
     "O=C(/C=C/c1ccccc1)c1ccccc1": "chalcone",
     "CC(=O)c1ccccc1": "acetophenone",
     "O=C(c1ccccc1)c1ccccc1": "benzophenone",
 
     # === AMINES ===
-    # /: methylamine / ethylamine / trimethylamine /
+    # / methylamine / ethylamine / trimethylamine /
     # triethylamine are GENERAL-nomenclature functional-class names, NOT PINs.
     # The PINs are the substitutive forms (methanamine, ethanamine,
     # N,N-dimethylmethanamine, N,N-diethylethanamine), which the systematic
@@ -153,13 +153,13 @@ RETAINED_NAMES = {
     # Azoles carry a leading indicated hydrogen in the PIN: the
     # NH is the indicated-H position, cited as 1H-. Each SMILES key fixes a
     # specific tautomer, so the indicated-H locant is determined per key
-    # (all OPSIN-2.9.0 round-trip verified,).
+    # (all OPSIN-2.9.0 round-trip verified).
     "c1cc[nH]c1": "1H-pyrrole",
     "c1c[nH]cn1": "1H-imidazole",
     "c1cnc[nH]1": "1H-imidazole",
     "c1cn[nH]c1": "1H-pyrazole",   # Canonical SMILES for pyrazole
     "c1cc[nH]n1": "1H-pyrazole",   # Alternate input form
-    "c1cocn1": "1,3-oxazole",   # HW-locant PIN /; 'oxazole' is general-only
+    "c1cocn1": "1,3-oxazole",   # HW-locant PIN (/); 'oxazole' is general-only
     "c1cnco1": "1,3-oxazole",   # Alternate input form
     "c1cnoc1": "1,2-oxazole",   # PIN (was 'isoxazole')
     "c1ccno1": "1,2-oxazole",   # Alternate input form
@@ -180,7 +180,7 @@ RETAINED_NAMES = {
     # (PIN)`. Hand-curated wins the merge, so this row is what ships.
     "c1nc[nH]n1": "1H-1,2,4-triazole",
     # 5-membered heteroarenes with THREE heteroatoms (>=1 N): Hantzsch-Widman
-    # PINs; furazan is general-only, PIN = 1,2,5-oxadiazole per
+    # PINs (furazan is general-only, PIN = 1,2,5-oxadiazole per
     # / the Blue Book). No indicated H (all ring N are
     # pyridine-type). Each key is canonical(OPSIN(name)) => bare name AND the
     # free-valence substituent locant round-trip (T2, OPSIN-RT verified).
@@ -221,7 +221,7 @@ RETAINED_NAMES = {
     # (19) says "the PIN is 1H-indole" (the Blue Book); (the Blue Book) "in a preferred
     # IUPAC name a locant and the symbol 'H' must be cited"; (the Blue Book) "all
     # indicated hydrogen atoms must be cited". The table spelling is a listing spelling,
-    # by analogy with the note of the seniority lists Note 1, the Blue Book
+    # by analogy with the note of the seniority lists (Note 1, the Blue Book
     # "Indicated hydrogen atoms are not shown in this kind of listing"). The As/P atom
     # keeps the locant of the indole N (1) or isoindole N (2).
     "C1=Cc2ccccc2[AsH]1": "1H-arsindole",       # the Blue Book
@@ -236,8 +236,8 @@ RETAINED_NAMES = {
     # indicated H to be cited. The bare "phosphinolizine (PIN)" in Table 2.9 is
     # shorthand (as "quinolizine (PIN)" is). OPSIN parses 4H-phosphinolizine to the
     # identical structure (RT-verified). a review.
-    "C1=CCP2C=CC=CC2=C1": "4H-phosphinolizine",  # the Blue Book / the Blue Book (6+6 quinolizine analogue)
-    "c1ccc2[nH]cnc2c1": "1H-1,3-benzimidazole",  # (the Blue Book): "for preferred IUPAC names locants must be cited";:37665
+    "C1=CCP2C=CC=CC2=C1": "4H-phosphinolizine",  # the Blue Book (6+6 quinolizine analogue)
+    "c1ccc2[nH]cnc2c1": "1H-1,3-benzimidazole",  # (the Blue Book): "for preferred IUPAC names locants must be cited"
     # (the Blue Book) "for preferred IUPAC names locants must be
     # cited": the (PIN) example prints "1-benzofuran (PIN) benzofuran" -- the bare
     # stem is a retained general name, the PIN carries the O locant. The FUSED
@@ -245,13 +245,13 @@ RETAINED_NAMES = {
     # the ALL_RETAINED_NAMES merge, so the bare-parent PIN is fixed here.
     "c1ccc2occc2c1": "1-benzofuran",
     # the Blue Book "(2,1-benzothiazole is senior to 1-benzothiophene)"
-    # confirms the PIN stem is '1-benzothiophene' locant citation).
+    # confirms the PIN stem is '1-benzothiophene' (locant citation).
     "c1ccc2sccc2c1": "1-benzothiophene",
     "c1cnc2ccccc2n1": "quinazoline",
     "c1ccc2nccnc2c1": "quinoxaline",
     "c1ncnc2[nH]cnc12": "7H-purine",  # 7H-purine is IUPAC 2013 PIN
 
-    # === RETAINED TRICYCLIC RING PARENTS / ===
+    # === RETAINED TRICYCLIC RING PARENTS (/) ===
     # As/Sb/P/Se fused-ring heterocycles are organic ring nomenclature and
     # ARE IN SCOPE (out-of-scope is organometallics only). Bare parents; the
     # name-only ALL_RETAINED_NAMES path preempts the errors.py "<metal> compound
@@ -270,14 +270,14 @@ RETAINED_NAMES = {
     "c1ccc2c(c1)Oc1ccccc1S2": "phenoxathiine",         # the Blue Book phenoxathiine (PIN)
     "c1ccc2c(c1)Oc1ccccc1[Se]2": "phenoxaselenine",    # the Blue Book phenoxaselenine (PIN)
     # The 4 X-H (P/As/Sb) tricyclics carry a saturated X-H at ring position 10: the
-    # mancude parent needs one indicated hydrogen there, the Blue Book).
+    # mancude parent needs one indicated hydrogen there (the Blue Book).
     # The BB lists them as "<name> (PIN, 10H-isomer shown)" (the Blue Book)
     # beside "the PIN is 10H-phenoxazine" for the N analogue (the Blue Book). The PIN cites
     # it: (the Blue Book) "in a preferred IUPAC name a locant and the symbol 'H' must
     # be cited"; (the Blue Book) "all indicated hydrogen atoms must be cited";
     # (the Blue Book) "in preferred IUPAC names indicated hydrogen must always be
     # cited when present in the corresponding structure". The bare spelling is a listing
-    # spelling, by analogy with the note of the seniority lists Note 1,
+    # spelling, by analogy with the note of the seniority lists (Note 1,
     # the Blue Book "Indicated hydrogen atoms are not shown in this kind of listing").
     # (phenoxaselenine/phenoxathiine have divalent Se/S = no H.)
     "c1ccc2c(c1)Oc1ccccc1P2": "10H-phenoxaphosphinine",    # the Blue Book
@@ -293,8 +293,8 @@ RETAINED_NAMES = {
     # No rows for the two mono-ene dihydropyrans ('3,4-dihydro-2H-pyran',
     # '3,6-dihydro-2H-pyran'): their hydro locants depend on the numbering the
     # ring takes, and a fixed-locant row cannot follow it. (the Blue Book,
-    # 'NUMBERING') gives the principal characteristic group (c,:3256) a lower locant
-    # than hydro/'ene' (e,:3289), so a ring that bears a suffix is numbered from that
+    # 'NUMBERING') gives the principal characteristic group (c) a lower locant
+    # than hydro/'ene' (e), so a ring that bears a suffix is numbered from that
     # group and its hydro prefixes follow ('5,6-dihydro-2H-pyran-3-carboxylic acid', not
     # '3,6-dihydro-2H-pyran-3-carboxylic acid' = OPSIN's O=C(O)C1C=CCOC1). The rows
     # returned the bare-ring locants for every substituted dihydropyran, bypassing
@@ -337,7 +337,7 @@ RETAINED_NAMES = {
     "CC(=O)N": "acetamide",
     "CC(N)=O": "acetamide",  # canonical form of CC(=O)N
 
-    # === HYDRAZIDES: retained acyl-stem + hydrazide) ===
+    # === HYDRAZIDES (retained acyl-stem + hydrazide) ===
     # C1: formic acid -> formohydrazide (H-C(=O)-NH-NH2)
     "NNC=O": "formohydrazide",
     # C2: acetic acid -> acetohydrazide (CH3-C(=O)-NH-NH2)
@@ -345,7 +345,7 @@ RETAINED_NAMES = {
     # Aromatic: benzoic acid -> benzohydrazide (C6H5-C(=O)-NH-NH2)
     "NNC(=O)c1ccccc1": "benzohydrazide",
     # C2 diacid: oxalic acid -> oxalohydrazide (H2N-NH-CO-CO-NH-NH2). One of the
-    # five retained hydrazide PINs, the Blue Book "acetohydrazide (PIN)
+    # five retained hydrazide PINs (the Blue Book "acetohydrazide (PIN)
     # benzohydrazide (PIN) oxalohydrazide (PIN)"); the systematic form is
     # 'ethanedihydrazide'. Oxalic acid has no substitutable position, so only the
     # bare molecule is in scope -> exact-SMILES retained key.
@@ -378,17 +378,17 @@ RETAINED_NAMES = {
     # denying the trivial name ALONE does not fail closed here -- it unmasks
     # pre-existing generators that emit a WRONG name, several of which silently
     # DROP atoms. Measured, deny-only, before these rows were added:
-    # N=C=N -> "methane" (loses N2!)
-    # [C-]#[N+]O -> "methane" (loses N,O!)
-    # NC(=S)SC(N)=S -> "methanamine" (loses most of it!)
-    # OCC(CO)(CO)CO -> "2,2-di(hydroxymethyl)propane-1,2,3-triol"
-    # (a 5-OH structure)
-    # CC(=O)N(C(C)=O)C(C)=O -> "N-acetyl-1-acetamidoethan-1-imide"
-    # N=C(N)NC(=N)NC(=N)N -> "N-guanidinomethaniminylguanidine"
-    # N=C(N)S -> "sulfanylmethanimidamide" (right structure,
-    # not the PIN)
-    # NC(=S)SSC(N)=S -> "1-aminosulfanylidenemethyldisulfanyl
-    # disulfanediylmethanamine"
+    #     N=C=N                  -> "methane"                       (loses N2!)
+    #     [C-]#[N+]O             -> "methane"                       (loses N,O!)
+    #     NC(=S)SC(N)=S          -> "methanamine"                   (loses most of it!)
+    #     OCC(CO)(CO)CO          -> "2,2-di(hydroxymethyl)propane-1,2,3-triol"
+    #                                                               (a 5-OH structure)
+    #     CC(=O)N(C(C)=O)C(C)=O  -> "N-acetyl-1-acetamidoethan-1-imide"
+    #     N=C(N)NC(=N)NC(=N)N    -> "N-guanidinomethaniminylguanidine"
+    #     N=C(N)S                -> "sulfanylmethanimidamide"  (right structure,
+    #                                                            not the PIN)
+    #     NC(=S)SSC(N)=S         -> "1-aminosulfanylidenemethyldisulfanyl
+    #                                 disulfanediylmethanamine"
     # So a deny-only change would have replaced 8 deprecated names with 8 names
     # that are worse. Supplying the PIN word-form is the root-cause fix; the
     # underlying generator defects are logged separately as their own work items.
@@ -407,8 +407,8 @@ RETAINED_NAMES = {
     # -- the Blue Book 'carbamimidothioic acid (PIN)' / '(not
     # isothiourea)'; the Blue Book 'H2N-C(=NH)-SH carbamimidothioic acid (PIN)'.
     "N=C(N)S": "carbamimidothioic acid",
-    # "Cyanic acid" (the Blue Book): NC-SH 'thiocyanic acid (PIN) carbononitridothioic acid' (:30987);
-    # functional replacement by -S-, -Se-, -Te- is expressed by the replacement prefix (:30981)
+    # "Cyanic acid" (the Blue Book): NC-SH 'thiocyanic acid (PIN) carbononitridothioic acid';
+    # functional replacement by -S-, -Se-, -Te- is expressed by the replacement prefix
     "N#CS": "thiocyanic acid",
     "N#C[SeH]": "selenocyanic acid",
     "N#C[TeH]": "tellurocyanic acid",
@@ -419,7 +419,7 @@ RETAINED_NAMES = {
     # (not 'thiuram disulfide')".
     "NC(=S)SSC(N)=S": "2-dithioperoxy-1,3-dithiodicarbonic diamide",
     # -- the Blue Book 'The names biguanide, triguanide, etc., are no
-    # longer recommended... named systematically as the diamides of
+    # longer recommended ... named systematically as the diamides of
     # imidodicarbonimidic acid, diimidotricarbonimidic acid, and
     # triimidotetracarbonimidic acid.' triguanide is n=3. The sibling n=2
     # (N=C(N)NC(=N)N) already emits 'imidodicarbonimidic diamide' unaided, which
@@ -434,7 +434,7 @@ RETAINED_NAMES = {
     # different structure, so this row is a correctness fix and not cosmetic.
     "OCC(CO)(CO)CO": "2,2-bis(hydroxymethyl)propane-1,3-diol",
     # -- the Blue Book 'The name carbodiimide, for HN=C=NH, is retained but
-    # only for general nomenclature... The systematic name, methanediimine, is
+    # only for general nomenclature ... The systematic name, methanediimine, is
     # the preferred IUPAC name.'
     "N=C=N": "methanediimine",
 
@@ -469,11 +469,11 @@ RETAINED_NAMES = {
     "CCOC(C)=O": "ethyl acetate",
     "COC(C)=O": "methyl acetate",
     "CC#N": "acetonitrile",
-    # (the Blue Book): 'dimethylformamide (PIN)' (:32782) --
+    # (the Blue Book): 'dimethylformamide (PIN)' --
     # formamide's substitutable hydrogens are its two N-H (a C-substituted formamide
     # is named on another parent: 'carbonochloridic amide (PIN) (not
-    # 1-chloroformamide)',:32707), so complete substitution in the same way omits
-    # the N locants,:3007).
+    # 1-chloroformamide)'), so complete substitution in the same way omits
+    # the N locants.
     "CN(C)C=O": "dimethylformamide",
 
     # === SULFUR COMPOUNDS (a phase) ===
@@ -514,12 +514,12 @@ RETAINED_NAMES = {
     "CP(C)(=O)O": "dimethylphosphinic acid",
     "CCP(=O)(O)CC": "diethylphosphinic acid",
     # Phosphate esters (functional class naming).
-    # Mono-/di-ester rows for methyl/ethyl were REMOVED here : "methyl
+    # Mono-/di-ester rows for methyl/ethyl were REMOVED here: "methyl
     # phosphate"/"dimethyl phosphate"/"ethyl phosphate"/"diethyl phosphate"
     # denote the ANION (OPSIN parses them back to the deprotonated dianion),
     # not the neutral acid-ester SMILES these rows were keyed on. The neutral
     # forms need the free -OH cited ("methyl dihydrogen phosphate", "dimethyl
-    # hydrogen phosphate",...) which `rules/phosphorus.py::name_phosphate_ester`
+    # hydrogen phosphate", ...) which `rules/phosphorus.py::name_phosphate_ester`
     # already produces correctly (per-OH protonation word derived from the
     # structure) once dispatch is no longer shadowed by this table. The
     # tri-ester rows below are correct as-is (0 free -OH -> no protonation word).
@@ -528,7 +528,7 @@ RETAINED_NAMES = {
 
     # === RETAINED NITROGEN COMPOUNDS ===
     "NC(N)=O": "urea",
-    # Wave-2 completion /: thiourea is the retained
+    # Wave-2 completion (/): thiourea is the retained
     # functional-parent PIN for the standalone NC(=S)N (thio-analogue of urea).
     # The thiourea-as-substituent prefix 'carbamothioylamino' is separate.
     "NC(N)=S": "thiourea",
@@ -537,9 +537,9 @@ RETAINED_NAMES = {
     # [nH]1[nH][nH][nH][nH]1, distinct from 1H-pentazole; exact-SMILES lookup.
     "[nH]1[nH][nH][nH][nH]1": "pentazolidine",
     "N=C(N)N": "guanidine",
-    # Wave2 /: formazan HN=N-CH=N-NH2 is the
+    # Wave2 (/): formazan HN=N-CH=N-NH2 is the
     # retained PIN (fully substitutable; substituted formazans + the
-    # formazan-N-yl prefixes are a deferred follow-on,. The
+    # formazan-N-yl prefixes are a deferred follow-on). The
     # systematic fall-through emitted the RT-correct but non-PIN functional-
     # class name '1-diazenylmethanal hydrazone'.
     "N=NC=NN": "formazan",
@@ -547,7 +547,7 @@ RETAINED_NAMES = {
     # === OTHER COMMON COMPOUNDS ===
     "O": "water",
     "N": "ammonia",
-    # Wave2 /: bare H2N-OH — retained parent
+    # Wave2 (/): bare H2N-OH — retained parent
     # hydride 'hydroxylamine'. The perception SMARTS requires a C on N (the
     # handler names substituted forms), so the bare parent fell through to
     # 'unknown'. Exact-SMILES match, same tier as water/ammonia.
@@ -604,7 +604,7 @@ RETAINED_NAMES = {
     # (no wedge/parity), this flat entry matched FIRST and silently emitted the
     # bare retained name (e.g. `NC(CC(N)=O)C(=O)O` -> "asparagine"), which
     # OPSIN parses back to the L stereoisomer -- a stereo the input never
-    # defined (full RT-fail). `## **** The stereodescriptors 'D' and 'L'`
+    # defined (full RT-fail). `## The stereodescriptors 'D' and 'L'`
     # (the Blue Book): "The stereodescriptor 'xi' (Greek letter xi)
     # indicates unknown configuration" -- so an unresolved centre must never
     # be spelled with the plain (implicit-L) name. `data.amino_acids.
@@ -635,7 +635,7 @@ RETAINED_NAMES = {
     # It WAS live: C1CCN2CCCCC2C1 emitted "decahydroisoquinoline". Deleted rather
     # than re-keyed to the true structure, because adding a NEW retained-name
     # emission is a separate decision (the 2013 PIN would carry the full hydro
-    # locant set, and this change must not smuggle one in.
+    # locant set) and this change must not smuggle one in.
 
     # === FATTY ACIDS (a phase expansion) ===
     "CCCCC(=O)O": "pentanoic acid",
@@ -657,30 +657,30 @@ RETAINED_NAMES = {
     # below with them. Two independent reasons, either sufficient:
     #
     # 1. NOT BLUE BOOK NAMES. All three occur **0** times in the Blue Book under a
-    # markup/OCR-tolerant search whose known-positive control passes in the same
-    # run (acetic acid 178, benzoic acid 185, but-2-enoic acid 4). Their PIN
-    # status is therefore unestablished -- the same ground on which `isobutyric
-    # acid`, `isovaleric acid`, `pivalic acid` and `pinacolone` were removed
-    # above. And the replacement is not merely systematic, it is marked PIN
-    # verbatim: "but-2-enoic acid (PIN)".
-    # 2. EACH OVER-ASSERTS DOUBLE-BOND GEOMETRY THE KEY LEAVES UNDEFINED. The keys
-    # `CC=CC(=O)O` / `CC=CC=CC(=O)O` / `CC=CC=O` specify no geometry, while
-    # crotonic acid IS (E)-but-2-enoic acid (the Z isomer is isocrotonic acid)
-    # and sorbic acid IS (2E,4E). So the name named a stereoisomer the input
+    #     markup/OCR-tolerant search whose known-positive control passes in the same
+    #     run (acetic acid 178, benzoic acid 185, but-2-enoic acid 4). Their PIN
+    #     status is therefore unestablished -- the same ground on which `isobutyric
+    #     acid`, `isovaleric acid`, `pivalic acid` and `pinacolone` were removed
+    #     above. And the replacement is not merely systematic, it is marked PIN
+    #     verbatim: "but-2-enoic acid (PIN)".
+    #  2. EACH OVER-ASSERTS DOUBLE-BOND GEOMETRY THE KEY LEAVES UNDEFINED. The keys
+    #     `CC=CC(=O)O` / `CC=CC=CC(=O)O` / `CC=CC=O` specify no geometry, while
+    #     crotonic acid IS (E)-but-2-enoic acid (the Z isomer is isocrotonic acid)
+    #     and sorbic acid IS (2E,4E). So the name named a stereoisomer the input
     # never claimed -- invisible to, which compares the InChIKey
-    # skeleton block and is stereo-insensitive by design.
+    #     skeleton block and is stereo-insensitive by design.
     #
     # Measured at 27160d6a: all three now emit the PIN and round-trip EXACTLY to the
     # input (but-2-enoic acid, hexa-2,4-dienoic acid, but-2-enal); +3 round-trip, 0
     # lost, and 0 gold-oracle rows assert any of the three names.
     #
     # ⚠ DO NOT extend this deletion to the 19 unqualified amino-acid entries
-    # (alanine, leucine, isoleucine, threonine,...). They look identical to a
+    # (alanine, leucine, isoleucine, threonine, ...). They look identical to a
     # round-trip metric -- OPSIN resolves a bare `isoleucine` to the L-form, so they
     # fail RT too -- but they are BLUE-BOOK-CORRECT. "The
     # stereodescriptors 'D' and 'L'" (the Blue Book) spells configuration with
-    # the prefix: ":54324 L-isoleucine (symbols 'Ile', 'I') (2S,3S)-2-amino-3-
-    # methylpentanoic acid", and the amino-acid table at:54191 lists bare
+    # the prefix: ":54324  L-isoleucine (symbols 'Ile', 'I') (2S,3S)-2-amino-3-
+    # methylpentanoic acid", and the amino-acid table at lists bare
     # `alanine` against a structure drawn WITHOUT stereochemistry
     # ("CH3-CH(NH2)-COOH"). Deleting them would buy 2 round-trip points by emitting
     # a less preferred name -- Goodharting the metric against conformance.
@@ -743,9 +743,9 @@ RETAINED_NAMES = {
     # The PIN is `azepan-2-one` -- (the Blue Book) "Cyclic anhydrides, esters
     # and amides are named as pseudoketones; the resulting names are preferred
     # IUPAC names", whose own example prints it at the Blue Book: `azepan-2-one (PIN)
-    # hexano-6-lactam (see `. It was the only break in the systematic
+    # hexano-6-lactam `. It was the only break in the systematic
     # series azetidin-2-one / pyrrolidin-2-one / piperidin-2-one / _ / azocan-2-one.
-    # ⚠ The former inline citation here read " retained lactam name";
+    # ⚠ The former inline citation here read "retained lactam name";
     # (the Blue Book) is "Bi- and polycyclic von Baeyer parent hydrides" and
     # licenses nothing of the sort. `caprolactam` has 0 the Blue Book hits.
     "O=C1CCCCCN1": "caprolactam",
@@ -760,7 +760,7 @@ RETAINED_NAMES = {
     "Cc1cn([C@H]2C[C@H](O)[C@@H](CO)O2)c(=O)[nH]c1=O": "thymidine",
     "O=c1ccn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c(=O)[nH]1": "uridine",
     # a phase: 2'-deoxynucleoside PINs (the prime is REQUIRED — 'deoxyadenosine'
-    # is ambiguous; '2'-deoxyadenosine' is the PIN, / carbohydrate.
+    # is ambiguous; '2'-deoxyadenosine' is the PIN, / carbohydrate).
     # All four OPSIN-RT; 2'-deoxyuridine was MISSING. Old bare 'deoxy…' keys renamed.
     "Nc1ncnc2c1ncn2[C@H]1C[C@H](O)[C@@H](CO)O1": "2'-deoxyadenosine",
     "Nc1nc2c(ncn2[C@H]2C[C@H](O)[C@@H](CO)O2)c(=O)[nH]1": "2'-deoxyguanosine",
@@ -821,17 +821,17 @@ RETAINED_NAMES = {
     "COc1cc(C(=O)O)ccc1O": "vanillic acid",
 
     # === CYCLIC ANHYDRIDES -> heterocyclic-pseudoketone (dione) PINs ===
-    # D-FOLLOWON item 6 method 1): the PIN for a cyclic anhydride is
+    # D-FOLLOWON item 6 (method 1): the PIN for a cyclic anhydride is
     # the heterocyclic dione, NOT the functional-class '{diacid} anhydride'.
     # Retargeted from the non-PIN retained names 'maleic anhydride'/'phthalic
-    # anhydride' (general nomenclature only). The anhydride handler  emits
+    # anhydride' (general nomenclature only). The anhydride handler emits
     # these via get_retained_name; succinic/glutaric (no retained entry) take the
     # saturated-oxa-dione path (oxolane-2,5-dione / oxane-2,6-dione).
     "O=C1C=CC(=O)O1": "furan-2,5-dione",
     "O=C1OC(=O)c2ccccc21": "2-benzofuran-1,3-dione",
     # W8-P4: the mancude (aromatic-benzo-fused) thio analogue of
     # phthalic anhydride. BB verbatim gives the SATURATED benzo form
-    # "hexahydro-2-benzothiophene-1,3-dione (PIN)" (BB 32546); dropping
+    # "hexahydro-2-benzothiophene-1,3-dione (PIN)" (the Blue Book); dropping
     # "hexahydro" for this fully-aromatic ring is the direct BB-sanctioned
     # extension (exactly mirroring furan-2,5-dione/2-benzofuran-1,3-dione
     # above, S replacing O). OPSIN-2.9 RT-confirmed: name -> canonical SMILES
@@ -904,7 +904,7 @@ RETAINED_NAMES = {
     # data bug (suppressed it to unknown). Bipyridines are named
     # systematically by rules/ring_assemblies.py; no retained row.
     "Oc1cc(O)cc(O)c1": "phloroglucinol",              # benzene-1,3,5-triol
-    # Keys checked against OPSIN 2.9.0's reading of each name: the
+    # Keys checked against OPSIN 2.9.0's reading of each name (the
     # fusion name denotes the structure): benzo[f] fuses the benzo ring to the
     # quinoline 5,6-bond, benzo[h] to the 7,8-bond next to N1.
     "c1ccc2c(c1)ccc1ncccc12": "benzo[f]quinoline",

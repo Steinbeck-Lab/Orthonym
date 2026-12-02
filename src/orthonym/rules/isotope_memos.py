@@ -77,7 +77,7 @@ def skeleton_naming_key(naming, smiles: str) -> tuple:
     ``nested_memo.renaming_state`` / ``ambient_naming_state`` and of ``adducts._naming_context``, and the value of
     every other context variable that is not an output (``_SKELETON_KEY_OUTPUT_VARS``; a molecule as its isomeric
     SMILES with isotopes), so a hit is served only for a naming in the same state. The engine enters by its scalar
-    attributes only: its one set-valued switch, ``_excluded_dispatch_classes``, is set again by every ``.name``
+    attributes only: its one set-valued switch, ``_excluded_dispatch_classes``, is set again by every ``.name()``
     (``namer.py``), so it carries nothing from one naming to the next. A value without a hash enters by its ``repr``
     (the tautomer pass names molecules by address), which costs hits, never a wrong one."""
     import contextvars
@@ -129,7 +129,7 @@ _NOTED_SKELETONS: "contextvars.ContextVar[Optional[list]]" = contextvars.Context
 
 @contextlib.contextmanager
 def skeleton_names_noted():
-    """Note, in the list it yields, every skeleton name:func:`skeleton_naming_memoised` returns inside the block."""
+    """Note, in the list it yields, every skeleton name :func:`skeleton_naming_memoised` returns inside the block."""
     token = _NOTED_SKELETONS.set([])
     try:
         yield _NOTED_SKELETONS.get()
@@ -138,7 +138,7 @@ def skeleton_names_noted():
 
 
 #: An isotopic descriptor of as the decorator splices it ('(13C)', '(2-2H)', '(1,1,2,3,3-2H5)', '(N1,N1-2H2)'),
-#: not after a digit (indicated hydrogen, 'naphthalen-1(2H)-one');:func:`_is_descriptor` checks each nuclide.
+#: not after a digit (indicated hydrogen, 'naphthalen-1(2H)-one'); :func:`_is_descriptor` checks each nuclide.
 _DESCRIPTOR = re.compile(r"(?<![0-9])\((?:[0-9A-Za-z,'′″]+-)?(\d+[A-Z][a-z]?\d*(?:,\d+[A-Z][a-z]?\d*)*)\)")
 _NUCLIDE = re.compile(r"(\d+)([A-Z][a-z]?)\d*")
 
@@ -165,9 +165,9 @@ def _without_descriptors(name: str) -> str:
 
 def carry_skeleton_labels(name: Optional[str], skeletons) -> Optional[str]:
     """Record ``name`` below the PIN when the skeleton name it is built on holds a non-PIN record (a label-only
-    record, a non-PIN fragment or an uncertified PIN-form name, ``metrics.provenance``), and return ``name``.
+    record, a non-PIN fragment or an uncertified PIN-form name``metrics.provenance``), and return ``name``.
     (the Blue Book, "The name of an isotopically substituted compound is formed by adding or inserting the
-    nuclide symbol(s)... before the part of the compound that is isotopically substituted"): the name of the labelled
+    nuclide symbol(s) ... before the part of the compound that is isotopically substituted"): the name of the labelled
     compound is the name of the unlabelled one with the descriptor, so it is the PIN only when that name is; the
     recorded substring does not survive the descriptor ('2-[(4-oxo-4H-1-benzopyran-2-yl)methyl]-2,3-dihydro(3,3-2H2)-
     4H-1-benzopyran-4-one'). Only a skeleton that ``name`` reads as once its descriptors are taken out counts (a

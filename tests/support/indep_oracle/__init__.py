@@ -38,7 +38,7 @@ def _uid() -> int:
 
 def _trusted(path: Path, directory: bool) -> bool:
     """``path`` is a real directory (``directory``) or regular file of this user that no one else can write: no
-    symlink (``os.lstat``), owned by ``_uid``, not writable by group or others."""
+    symlink (``os.lstat``), owned by ``_uid()``, not writable by group or others."""
     try:
         st = os.lstat(path)
     except OSError:
@@ -48,7 +48,7 @@ def _trusted(path: Path, directory: bool) -> bool:
 
 
 def _owned_directory(path: Path) -> bool:
-    """``path`` is a real directory (no symlink) owned by ``_uid``."""
+    """``path`` is a real directory (no symlink) owned by ``_uid()``."""
     try:
         st = os.lstat(path)
     except OSError:
@@ -90,7 +90,7 @@ def _compiled(cp: str) -> Optional[Path]:
     A compiled class is only ever run from a directory this user alone owns and can write. It is kept in the
     private per-user cache (``_cache_parent``) under the hash of the source and the class path, and used again
     only after ``_trusted_classes`` has checked every file of it (owner, no symlink, no group or world write).
-    Otherwise it is compiled again into a fresh ``tempfile.mkdtemp`` (0700, a random name nobody can have made
+    Otherwise it is compiled again into a fresh ``tempfile.mkdtemp()`` (0700, a random name nobody can have made
     beforehand) that serves this process alone and is removed at exit; a directory that is in the way and is
     not this user's is left as it is."""
     import shutil

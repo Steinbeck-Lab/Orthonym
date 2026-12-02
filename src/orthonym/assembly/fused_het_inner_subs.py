@@ -93,7 +93,7 @@ def detect_fused_het_inner_subs(
                     continue
 
                 # (c) An unbranched alkyl chain bound by its end: the count names that shape only
-                # (assembly/straight_alkyl; (1), the Blue Book)
+                # (assembly/straight_alkyl; the Blue Book)
                 alkyl_atoms = _collect_pure_alkyl_atoms(
                     mol, ni, core_atom_set | chain_set | ring_atom_set
                 )

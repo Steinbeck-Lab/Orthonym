@@ -1,4 +1,4 @@
-"""Isotope labels in several scopes of one name (IUPAC 2013 recommendations,.
+"""Isotope labels in several scopes of one name (IUPAC 2013 recommendations).
 
 The decorator of ``rules.isotopes`` places one descriptor per attachment atom, each found
 alone against a copy of the molecule that carries only that atom's labels, and it asks for
@@ -8,25 +8,25 @@ multiplied substituent that holds only part of the label set has no scope of its
 label on a ring of an assembly or on a fusion atom needs a primed or lettered locant. The
 Blue Book name of such a compound is one descriptor per labelled part.
 
- NAMES,: "The name of an isotopically substituted compound is formed by adding
+NAMES, "The name of an isotopically substituted compound is formed by adding
 or inserting the nuclide symbol(s) enclosed in parentheses, preceded by any necessary
 locant(s), letters, and/or numerals, before the part of the compound that is isotopically
-substituted... When two or more nuclide symbols appear at the same place in the name they are
-cited first in alphabetical order and then by their mass number, if necessary (see ";
+substituted ... When two or more nuclide symbols appear at the same place in the name they are
+cited first in alphabetical order and then by their mass number, if necessary ";
 its preferred names carry several independently scoped descriptors in one name
 ('1-(13C)methyl(2-13C)benzene (PIN)') and one descriptor per unit of a multiplied group
 ('1,2-di[(13C)methyl]benzene (PIN)'). Different isotopic modifications on
 otherwise identical substituents: "When two substituent groups are isotopically modified in
 different ways so that they cannot be combined together using multiplicative terms such as
-'di-', 'bis-', etc., they are cited separately.": "In a name consisting of two or
+'di-', 'bis-', etc., they are cited separately." "In a name consisting of two or
 more words, the isotopic descriptor is placed before the appropriate word or part of the word
-that includes the nuclide(s)". ORDER OF NUCLIDE SYMBOLS, and: the
+that includes the nuclide(s)". ORDER OF NUCLIDE SYMBOLS, and the
 symbols of one place are alphabetical, then by increasing mass number. Omission of
-locants,: "if isotopic modification requires a locant to specify its position,
-then all locants must be specified and none are omitted";: "Locants are omitted
+locants, "if isotopic modification requires a locant to specify its position,
+then all locants must be specified and none are omitted"; "Locants are omitted
 in compounds or substituent groups in which all positions are completely isotopically
 substituted or modified in the same way". Multiple types of enclosing marks,
-: "the parentheses used to indicate... specific isotopic substitution... are
+"the parentheses used to indicate ... specific isotopic substitution ... are
 taken into consideration" in the nesting order.
 
 The composer binds each label to a slot of the name from OPSIN's own reading, not from a
@@ -42,10 +42,10 @@ cover is spelled with one descriptor per slot and read back whole through
 isotope layer). Nothing but a name that OPSIN itself reads, and reads as the input, is
 returned.
 
-A unit that holds every position of its nuclide is cited without locants,
+A unit that holds every position of its nuclide is cited without locants (
 '(2H5)phenyl', '(2H9)tert-butyl'); its piece labels all the positions of the unit at once. When the
 skeleton as the engine names it has no cover, the same search runs on its other spellings: the
-multiplied groups cited once per copy; a group none of whose copies is labelled is
+multiplied groups cited once per copy (a group none of whose copies is labelled is
 multiplied again in the name) and 'tert-butyl' as '2-methylpropan-2-yl'.
 
 The composer is reached only when every strategy of the decorator has declined, and only at the
@@ -83,7 +83,7 @@ _NODE_CAP = 20_000
 _DISCREPANCY_CAP = 6
 #: Highest integer locant probed at a slot.
 _TOKEN_LIMIT = 64
-#: Highest numeral of a numbered heteroatom locant (N1, O4...) probed at a slot.
+#: Highest numeral of a numbered heteroatom locant (N1, O4 ...) probed at a slot.
 _NUMBERED_LETTER_CAP = 24
 #: Highest number of atoms of one nuclide cited without locants at a slot (a completely labelled unit).
 _COMPLETE_LIMIT = 32
@@ -102,7 +102,7 @@ Record = Tuple[Tuple[Key, int], ...]        # the nuclides, each with its atom c
 _ASSEMBLY_STEM_RE = re.compile(r"-(?=[\d,':]+-[a-z])")
 #: The same locant set right after an opening mark, where it opens a substituent prefix:
 #: '(9,9'-spirobi[fluoren]-4-yl)'. A descriptor that labels the primed component goes before the
-#: set, '[(3',4'-2H2)-9,9'-spirobi[fluoren]-4-yl]', as for a parent, the Blue Book: "before the
+#: set, '[(3',4'-2H2)-9,9'-spirobi[fluoren]-4-yl]', as for a parent (the Blue Book: "before the
 #: part of the compound that is isotopically substituted"); the unprimed
 #: component's own slot inside 'spirobi[...]' reads only unprimed locants.
 _PRIMED_STEM_AFTER_MARK_RE = re.compile(r"(?<=[(\[{])(?=\d+[a-z]?'*(?:,\d+[a-z]?'*)*'(?:,\d+[a-z]?'*)*-[a-z])")
@@ -285,7 +285,7 @@ def _apart_variants(skeleton: str, stripped: Chem.Mol) -> List[Tuple[str, List[T
     groups as they stood in ``skeleton``, in the coordinates of the new name. Only a spelling
     that OPSIN reads as the molecule without labels is returned.
 
-     Different isotopic modifications on otherwise identical substituents: "When two
+    Different isotopic modifications on otherwise identical substituents: "When two
     substituent groups are isotopically modified in different ways so that they cannot be
     combined together using multiplicative terms such as 'di-', 'bis-', etc., they are cited
     separately." A group that holds only some of its copies' labels, or labels of several
@@ -332,7 +332,7 @@ def _respell_tert_butyl(skeleton: str, stripped: Chem.Mol) -> Optional[Tuple[str
     ``skeleton``, in the coordinates of the new name; None when it has none or the spelling does not
     read back as the molecule without labels.
 
-     (the Blue Book, "When the nuclide is located at a position in a retained name that
+    (the Blue Book, "When the nuclide is located at a position in a retained name that
     is not numbered a systematic name that identifies separately the relevant atom is used for the
     IUPAC preferred name"): the retained prefix names no position of its methyl groups, the
     systematic prefix does."""
@@ -385,7 +385,7 @@ class _Slot:
                 + [(self.pos, desc), (closing, ")")])
 
     def sort_key(self) -> tuple:
-        """Innermost slot first: the descriptor stands "before the part of the
+        """Innermost slot first (the descriptor stands "before the part of the
         compound that is isotopically substituted"): a slot directly before the part it
         labels, then the later slot."""
         return (self.quality, -self.pos, self.unit is None)
@@ -549,8 +549,8 @@ _HYPHENATED_UNIT_RE = re.compile(
 
 def _hyphenated_units(skeleton: str) -> List[Tuple[int, Tuple[int, int, bool], int]]:
     """The slots of a multiplied 'tert-butyl' or 'sec-butyl' ('3,5-di-tert-butylphenyl'): the book writes
-    the group in marks when it carries a descriptor, '1,2-di[(13C)methyl]benzene (PIN)',
-    , and the hyphen of the skeleton gives way to the opening mark."""
+    the group in marks when it carries a descriptor, '1,2-di[(13C)methyl]benzene (PIN)' (
+    ), and the hyphen of the skeleton gives way to the opening mark."""
     from ..assembly.naming_utils import _SIMPLE_PREFIX_VOCABULARY
     out: List[Tuple[int, Tuple[int, int, bool], int]] = []
     for m in _HYPHENATED_UNIT_RE.finditer(skeleton):
@@ -700,7 +700,7 @@ def _tokens_at(skeleton: str, slot: _Slot, key: Key, prober: _Prober, letters: S
         if bare and not _bare_letter_ok(prober.model, element, numbered | set(found[element])):
             # (the Blue Book) "if isotopic modification requires a locant to specify its
             # position, then all locants must be specified and none are omitted", and
-            # (:44202) "Locants are not omitted when there is a possibility of isomers": a unit that
+            # "Locants are not omitted when there is a possibility of isomers": a unit that
             # holds atoms of more than one symmetry class the letter could denote needs the number
             # (``rules.isotope_letters``, the decorator's predicate); OPSIN reads the bare letter as the
             # first.
@@ -711,7 +711,7 @@ def _tokens_at(skeleton: str, slot: _Slot, key: Key, prober: _Prober, letters: S
 def _complete_unit(skeleton: str, slot: _Slot, key: Key, prober: _Prober, reach: Dict) -> None:
     """The unit at ``slot`` cited without locants, completely labelled with nuclide ``key``.
 
-     (the Blue Book, under ' Omission of locants'): "Locants are omitted in
+    (the Blue Book, under 'Omission of locants'): "Locants are omitted in
     compounds or substituent groups in which all positions are completely isotopically substituted or
     modified in the same way": '(2H5)phenyl', '(2H9)tert-butyl'. OPSIN reads ``(2Hn)`` for n up to the
     number of positions the unit holds, so the greatest n it reads is the unit complete; the atoms it
@@ -734,7 +734,7 @@ def _complete_unit(skeleton: str, slot: _Slot, key: Key, prober: _Prober, reach:
         # symmetry class: (the Blue Book) "if isotopic modification requires a locant to
         # specify its position, then all locants must be specified and none are omitted", and none is
         # required when every atom the unit could carry the label on is the same position of the molecule
-        #,:44202, "Locants are not omitted when there is a possibility of isomers": there is
+        # ("Locants are not omitted when there is a possibility of isomers": there is
         # none): '(2H1)' on one phosphono group, which holds two equivalent hydroxyl oxygens.
         if len({prober.model.cls[p] for p in got}) == 1:
             for n, cur in per_n.items():
@@ -863,7 +863,7 @@ def _covers(model: _Model, reach: Reach, slots: List[_Slot], stats: Dict[str, in
             for (slot_idx, token), positions in sig:
                 # One nuclide is cited with its locants or without them in a slot, not both. With ``mixed`` a
                 # slot may cite one nuclide with locants and another without ('(2-13C,15N)acetamido': the one
-                # nitrogen of the unit needs no locant,, the carbon of it does); without it a slot
+                # nitrogen of the unit needs no locant, the carbon of it does); without it a slot
                 # holds one form of citation for every nuclide, as before.
                 for key, _n in (model.need[positions[0]] if mixed else ((None, 0),)):
                     kinds.setdefault((slot_idx, key), set()).add(token.startswith("*"))
@@ -892,7 +892,7 @@ def _covers(model: _Model, reach: Reach, slots: List[_Slot], stats: Dict[str, in
 
 
 def _is_complete(skeleton: str, slot: _Slot, key: Key, count: int, prober: _Prober) -> bool:
-    """ for ``count`` atoms of ``key`` cited without locants at ``slot``: the unit
+    """for ``count`` atoms of ``key`` cited without locants at ``slot``: the unit
     holds exactly that many positions, so the unit with one more atom does not read
     ("Locants are omitted in compounds or substituent groups in which all positions are
     completely isotopically substituted or modified in the same way"). Asked of OPSIN, as the
@@ -1123,7 +1123,7 @@ def _lowest_locants(skeleton: str, original: Chem.Mol, label_map: Dict[int, int]
     """The name of ``original`` on one spelling of the skeleton, under the isomorphism of its frame onto the
     input that cites the lowest locants.
 
-     NUMBERING criterion (i) (the Blue Book): "the starting point and the direction of numbering
+    NUMBERING criterion (i) (the Blue Book): "the starting point and the direction of numbering
     of the analogous isotopically substituted compound are chosen so as to give lowest locants to the modified
     atoms or groups considered together as a set in increasing numerical order". A skeleton with a symmetry
     (a phenyl ring, two equivalent substituents) can be read onto the input in several ways, each citing other
@@ -1166,7 +1166,7 @@ def _reading_key(found: _Found, model: _Model, skeleton: str) -> tuple:
 
 def _parent_locants(skeleton: str, pos: int) -> tuple:
     """The locants of the prefix of the parent (outside every enclosing mark) that ``pos`` lies in: (2,) for a
-    slot of '2-[2-(...)ethylpentyl]',  for a prefix cited without locants."""
+    slot of '2-[2-(...)ethylpentyl]', () for a prefix cited without locants."""
     depth, last, i = 0, (), 0
     while i < pos:
         c = skeleton[i]

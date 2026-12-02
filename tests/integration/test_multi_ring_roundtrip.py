@@ -69,7 +69,7 @@ skip_no_opsin = pytest.mark.skipif(
 
 
 # ============================================================================
-# Ring Assembly Prefix Round-Trip Tests (IUPAC
+# Ring Assembly Prefix Round-Trip Tests (IUPAC)
 # ============================================================================
 
 @pytest.mark.integration
@@ -124,7 +124,7 @@ class TestRingAssemblyRoundTrip:
 
 
 # ============================================================================
-# Mixed-Ring Compound Prefix Round-Trip Tests (IUPAC
+# Mixed-Ring Compound Prefix Round-Trip Tests (IUPAC)
 # ============================================================================
 
 @pytest.mark.integration
@@ -159,7 +159,7 @@ class TestMixedRingRoundTrip:
 
 
 # ============================================================================
-# Enclosing Mark Format Tests (IUPAC
+# Enclosing Mark Format Tests (IUPAC)
 # ============================================================================
 
 @pytest.mark.integration
@@ -181,12 +181,12 @@ class TestEnclosingMarks:
     def test_biphenyl_prefix_has_outer_parentheses(self):
         """Biphenyl prefix wrapped in parentheses: ([1,1'-biphenyl]-N-yl).
 
-        Per IUPAC: parentheses  enclose square brackets .
+        Per IUPAC parentheses () enclose square brackets [].
         """
         smi = "OC(=O)CCCc1ccc(-c2ccccc2)cc1"
         name = name_compound(smi)
         assert name is not None
-        # Should contain pattern: ([... ])
+        # Should contain pattern: ([ ... ])
         assert "([" in name, (
             f"Expected '([' in name for outer parentheses, got: '{name}'"
         )

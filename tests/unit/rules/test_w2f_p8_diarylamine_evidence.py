@@ -1,8 +1,8 @@
 """W2F-P8 Task 6: substituted diarylamine parent choice + evidence PIN.
 
 The parent (aniline) ring is chosen among the two substituted rings by the
-alphanumerical order of the complete candidate names, the Blue Book
-/:6273 'bromochloro' < 'dibromo') with the lower-locant criterion. The
+alphanumerical order of the complete candidate names (the Blue Book
+/ 'bromochloro' < 'dibromo') with the lower-locant criterion. The
 choice runs through the single preferred-parent authority, so it is DETERMINISTIC
 (name-string comparison, never atom-order-dependent).
 """

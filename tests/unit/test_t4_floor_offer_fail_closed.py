@@ -2,7 +2,7 @@
 review): the `t4_floor` offer used to fail-open on `gate_outcome=not_run`.
 
 Mechanism: `resolve_gate_outcome` returns `not_run` whenever no gate call was
-recorded anywhere in the whole `name` call (`metrics/provenance.py:222-223`).
+recorded anywhere in the whole `name()` call (`metrics/provenance.py:222-223`).
 Several real exits -- the limit-path/exception-path exits, the wildcard exit,
 the isotope-decorator-failure exit -- return through `_finish` WITHOUT ever
 calling `_final_opsin_validity_gate`, so `not_run` is reachable on real
@@ -29,7 +29,7 @@ from orthonym.errors import is_failure_name
 
 pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
 
-# Measured real a dev split best-effort abstainer whose whole name call ends
+# Measured real a dev split best-effort abstainer whose whole name() call ends
 # with gate_outcome=not_run (task-A-fixround1-findings.md Finding 1).
 NOT_RUN_ABSTAINER = "CC(=O)C1=C(C)S[C@@H](C)CC1=O"
 

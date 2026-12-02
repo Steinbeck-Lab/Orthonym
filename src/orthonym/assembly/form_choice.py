@@ -7,53 +7,53 @@ the names of one species, so what it reads from a name is what the Blue Book ord
 
 The order, each step a whole criterion before the next, the first that differs deciding:
 
-0. **More of the input's configured stereo elements kept** (the ``*_stereo`` counts of:func:`beats`, from
+0. **More of the input's configured stereo elements kept** (the ``*_stereo`` counts of :func:`beats`, from
    ``perception.charge_shift.kept_stereo``, counted on each form's own mol against the drawn input): a form is
    written from a Kekule structure whose double bonds are not the drawing's, and a bond that is single in it
    cannot carry the E/Z the input configures, so the name of such a form is the name of a less specific compound
    than the input. STERODESCRIPTORS (the Blue Book), "The configuration of an organic compound is
    systematically indicated by one or more affixes added to a name that does not itself prescribe
-   configuration; such affixes are called 'stereodescriptors'" (:44570); Omission of stereodescriptors
-   (:44635) allows omitting them for double bonds only in three- to seven-membered alicyclic rings and in the
-   ring systems it lists, "From nine-membered rings onwards, stereodescriptors are required" (:44637), never for
-   an acyclic polymethine. NAMING OF STEREOISOMERS (:44639) says the descriptors "do not change the name or
+   configuration; such affixes are called 'stereodescriptors'"; Omission of stereodescriptors
+   allows omitting them for double bonds only in three- to seven-membered alicyclic rings and in the
+   ring systems it lists, "From nine-membered rings onwards, stereodescriptors are required", never for
+   an acyclic polymethine. NAMING OF STEREOISOMERS says the descriptors "do not change the name or
    the numbering of a compound established by the principles, rules and conventions", so the Blue Book gives no
    rank between this and the choices below: ASSUMED order, the one that never lets the choice drop a
    configuration the input carries (the contributor guide core principle 2). The standard InChIKey that admits a form does
    not see these bonds, so no other gate does either. Where the counts are equal or not given, this is a tie.
 1. **Fewer constructs the engine records as not PIN** (:func:`non_pin_parts`, the fragments): a construction
    the Blue Book does not allow in a PIN, or allows only where no fusion or Hantzsch-Widman name exists
-    "Five-membered ring requirement" (:23708), "When fusion names are not allowed, unsaturated von
-   Baeyer ring system names are preferred IUPAC names" (:23710); (:23682), "Preferred IUPAC names
+   ("Five-membered ring requirement", "When fusion names are not allowed, unsaturated von
+   Baeyer ring system names are preferred IUPAC names";, "Preferred IUPAC names
    for heteromonocyclic rings with no more than ten ring members are Hantzsch-Widman names"; 'azamethane' is
-   no Blue Book name (0 occurrences in the Blue Book), the one-atom nitrogen parent being azane,
-   "General rule for systematically naming cationic centers in parent hydrides",:41366). A name that is built from a construction
+   no Blue Book name (0 occurrences in the Blue Book), the one-atom nitrogen parent being azane
+   "General rule for systematically naming cationic centers in parent hydrides"). A name that is built from a construction
    of that kind is no candidate for the preferred name, whatever its parent, so this comes first; for the
    names of one species that use the same constructions it is a tie.
-2. ** CHOICE OF A PARENT STRUCTURE** (the Blue Book): "A parent cationic structure is chosen
+2. CHOICE OF A PARENT STRUCTURE** (the Blue Book): "A parent cationic structure is chosen
    by applying the following criteria in order until a definitive choice is achieved: (a) parent with
-   the maximum number of cationic, including cationic suffixes" (:42334; its example,
+   the maximum number of cationic, including cationic suffixes" (its example,
    2-(piperidin-1-ium-3-yl)propane-1,2-bis(aminium) over 3-(1,2-diaminiumylpropan-2-yl)piperidin-1-ium,
    "bis(aminium) is senior to piperidinium"). A name whose parent holds the cation stands over one that
    moves the cation into a substituent prefix and leaves the parent neutral (:func:`cationic_parent_centres`).
-3. ** NUMBERING** (:3219), for two names that are one skeleton with other locants
+3. NUMBERING**, for two names that are one skeleton with other locants
    (:func:`lower_locants`): (b) indicated hydrogen, (c) "principal characteristic groups and free
    valences (suffixes)" (the ionic suffix 'ium' and the free valence 'yl', of the parent, then of a prefix),
-   (e)(i) "low locants are given to hydro/dehydro prefixes... and 'ene' and 'yne' endings", with, for the
-   ene list of a von Baeyer name, **** (:16633, "If there is a choice of names and numbering, the
+   (e)(i) "low locants are given to hydro/dehydro prefixes ... and 'ene' and 'yne' endings", with, for the
+   ene list of a von Baeyer name, ("If there is a choice of names and numbering, the
    following criteria are considered in order until a decision is reached"): "(1) a minimum number of
-   compound locants" (:16635), "(2) when comparing double bond locants that also include compound locants,
-   any number in parentheses is ignored" (:16655), "(3) if there is still a choice, low locants are
-   selected considering all locants (including those in parentheses) as a set" (:16667); then (f)
+   compound locants", "(2) when comparing double bond locants that also include compound locants,
+   any number in parentheses is ignored", "(3) if there is still a choice, low locants are
+   selected considering all locants (including those in parentheses) as a set"; then (f)
    "detachable alphabetized prefixes, all considered together in a series of increasing numerical
-   order" (:3301), (g) "lowest locants for the substituent cited first as a prefix in the name"
-   (:3307), then (j) "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r" (:3346)
+   order", (g) "lowest locants for the substituent cited first as a prefix in the name"
+   , then (j) "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r"
    for the leading configuration block. Between two Kekule structures of one ring system says the same thing ("A benzene
    ring is shown and described as a cyclohexatriene corresponding to the Kekule structure. Other
-   aromatic rings are treated similarly, when required",:16635). ASSUMED (the Blue Book orders the
+   aromatic rings are treated similarly, when required"). ASSUMED (the Blue Book orders the
    criteria for numbering one structure, not for choosing between two drawings of a delocalised cation):
    that the same order ranks the names of two drawings.
-4. **Fewer parts the engine records as label-only non-PIN** (the second number of:func:`non_pin_parts`): a
+4. **Fewer parts the engine records as label-only non-PIN** (the second number of :func:`non_pin_parts`): a
    part that is never the PIN spelling but that the PIN tier's promotion re-run still ships.
 
 The caller keeps the form that comes first by canonical SMILES where none of these decides, so one species
@@ -63,13 +63,13 @@ gets one name whichever drawing it came from (the contributor guide core princip
 (decision LO9, `internal notes`): an unnamed form has the rank (0, 0),
 below every label. ``pin_verified`` says that the shipped name is the PIN of the structure, which the Blue Book's
 criteria decide; whether every drawing of the structure could be named is not one of them. INTRODUCTION
-(the Blue Book),:42411: "in zwitterionic compounds anionic centers are preferred for lower locants and become
-the parent structure, into which the cationic part is substituted"; CHOICE OF A PARENT STRUCTURE (:42330),
-(a) "parent with the maximum number of cationic, including cationic suffixes" (:42334). So the form whose cation sits
+(the Blue Book),: "in zwitterionic compounds anionic centers are preferred for lower locants and become
+the parent structure, into which the cationic part is substituted"; CHOICE OF A PARENT STRUCTURE,
+(a) "parent with the maximum number of cationic, including cationic suffixes". So the form whose cation sits
 in the parent (a ring 'ium', '2-amino-4,5-dihydro-1,3-thiazol-3-ium-4-carboxylate') stands over the form whose cation
-can only be a prefix ('2-azaniumylidene-1,3-thiazolidine-4-carboxylate', CATIONIC PREFIX NAMES,:42290)
+can only be a prefix ('2-azaniumylidene-1,3-thiazolidine-4-carboxylate', CATIONIC PREFIX NAMES)
 whether or not that prefix name could be built, and the label stays. An unnamed form of the same ring cation with
-other locants is another matter: it can outrank the survivor on (b), (c), (f), which nobody computed. That
+other locants is another matter: it can outrank the survivor on (c), (f), which nobody computed. That
 is closed by naming the form (``rules/azolium_cations.azolium_hydron_site_name`` for an azolium that carries a
 principal group; the rule of this module then ranks it), never by withdrawing the label of a name for which the
 Blue Book gives no proof that it is not the PIN."""
@@ -81,7 +81,7 @@ from typing import Iterable, Optional, Tuple
 from .naming_utils import bracket_depths, top_level_text, top_level_tokens
 
 # ---------------------------------------------------------------------------------------------------------------------
-# (a): the cationic centres of the parent
+# the cationic centres of the parent
 # ---------------------------------------------------------------------------------------------------------------------
 
 _MULTIPLIER_VALUE = {'bis': 2, 'tris': 3, 'tetrakis': 4, 'di': 2, 'tri': 3, 'tetra': 4, 'penta': 5, 'hexa': 6}
@@ -92,7 +92,7 @@ _MULTIPLIED_SUFFIX = re.compile(r"(bis|tris|tetrakis)\(([a-z]*ium)\)")
 
 #: the cationic endings of (ring 'ium' after a locant, 'ylium'), ('aminium',
 #: 'iminium', 'amidium', 'imidium', 'nitrilium') and the 'anium' of a mononuclear parent hydride (azanium,
-#: oxidanium, sulfanium, phosphanium...); a word such as 'sodium' or 'titanium' is none of them
+#: oxidanium, sulfanium, phosphanium ...); a word such as 'sodium' or 'titanium' is none of them
 _CATIONIC_ENDING = re.compile(
     r"(?:(?<=-)(?P<m1>di|tri|tetra|penta|hexa)?(?:ylium|ium)"
     r"|(?P<m2>bis|tris|tetrakis|di|tri|tetra|penta|hexa)?(?:amin|imin|amid|imid|nitril)ium"
@@ -102,11 +102,11 @@ _CATIONIC_ENDING = re.compile(
 
 def cationic_parent_centres(name: str) -> Tuple[int, ...]:
     """The number of cationic centres the parent of each component of ``name`` expresses by a suffix: the
-    endings of:data:`_CATIONIC_ENDING` outside every enclosing mark, a multiplied ending ('-6,34-diium',
-    'bis(aminium)') counted by its multiplier. (a), the Blue Book. The components of a salt or
+    endings of :data:`_CATIONIC_ENDING` outside every enclosing mark, a multiplied ending ('-6,34-diium',
+    'bis(aminium)') counted by its multiplier. the Blue Book. The components of a salt or
     a solvate ('... chloride', '...-ium dibromide', '...-ium pentanedioate pentahydrate') are the words that
     stand outside every enclosing mark, so a cation of one species that one name multiplies ('bis[...-ium]')
-    and the other writes twice is a different number of components, which:func:`beats` does not compare.
+    and the other writes twice is a different number of components, which :func:`beats` does not compare.
     Names compared here are the names of one species, so what differs is where the cation sits, in the
     parent or in a prefix."""
     counts = []
@@ -124,22 +124,22 @@ def cationic_parent_centres(name: str) -> Tuple[int, ...]:
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# /: the locant roles of a name
+# / the locant roles of a name
 # ---------------------------------------------------------------------------------------------------------------------
 
 _LOCANT_TOKEN = re.compile(r"(?<![A-Za-z\d\[\]^.])(\d+[a-z]?|[NOPS]'*)(?![A-Za-z\d])")
 
 _INDICATED_H = re.compile(r"(?<![A-Za-z\d])(\d+[a-z]?(?:,\d+[a-z]?)*)H-")
 
-#: the locants of the hydro prefixes ('2,3-dihydro-') and of the 'de'-hydro prefixes of: (e)(i)
+#: the locants of the hydro prefixes ('2,3-dihydro-') and of the 'de'-hydro prefixes of (i)
 _HYDRO_LOCANTS = re.compile(
     r"(?<![A-Za-z\d\[\]^.])((?:\d+[a-z]?|[NOPS]'*)(?:,(?:\d+[a-z]?|[NOPS]'*))*)-"
     r"(?:di|tri|tetra|penta|hexa|hepta|octa|nona|deca)?(?:de)?hydro(?![a-z])")
 
-#: the ionic and free-valence endings that carry the locants of (c), "principal characteristic groups
+#: the ionic and free-valence endings that carry the locants of "principal characteristic groups
 #: and free valences (suffixes)": 'ium', 'ide', 'ylium', 'ylidene', 'ylidyne', and the 'yl' of a substituent
 #: group that ends there ('-1-yl)'; 'ylmethyl' and the like carry their locant as a prefix locant), and the
-#: 'carboxylate' of a zwitterion, the anionic suffix cited after the cationic one,:42447)
+#: 'carboxylate' of a zwitterion, the anionic suffix cited after the cationic one
 _ENDING = re.compile(
     r"-((?:\d+[a-z]?|[NOPS]'*)(?:,(?:\d+[a-z]?|[NOPS]'*))*)-(?:di|tri|tetra|penta|hexa)?"
     r"(?:ium|ide|uide|ylium|ylidene|ylidyne|yl|aminium|aminide|iminium|carboxylate)(?:\b|$)")
@@ -148,7 +148,7 @@ _ENE_MULTIPLIER = (r"(?:mono|di|tri|tetra|penta|hexa|hepta|octa|nona|deca|undeca
                    r"pentadeca|hexadeca|heptadeca|octadeca|nonadeca|icosa|[a-z]{0,9}cosa|[a-z]{0,9}triaconta|"
                    r"[a-z]{0,9}tetraconta)")
 _COMPOUND_ITEM = r"\d+[a-z]?(?:\(\d+[a-z]?\))?"
-#: the locants of the 'ene' and 'yne' endings, a compound locant written 'n(m)' (1)): the list
+#: the locants of the 'ene' and 'yne' endings, a compound locant written 'n(m)': the list
 #: that stands in front of '-undecaen', '-ene', '-trien', '-yn'; ``kind`` is 'en' or 'yn'
 _ENE_LIST = re.compile(
     r"(?<=-)(?P<list>" + _COMPOUND_ITEM + r"(?:," + _COMPOUND_ITEM + r")*)"
@@ -163,7 +163,7 @@ _MARKS = str.maketrans('[]{}', '()()')
 
 def _locant_sort_item(token: str):
     """A locant as a sortable item: an italic letter ('N', 'N'') before the numbers, unprimed
-    before primed 'lowest locants')."""
+    before primed ('lowest locants')."""
     if token[0].isdigit():
         digits = re.match(r"\d+", token).group(0)
         return (1, int(digits), token[len(digits):])
@@ -172,15 +172,15 @@ def _locant_sort_item(token: str):
 
 def _ene_roles(lists: Iterable[Tuple[str, str]]):
     """The three roles of the ene and yne locants, each compared as a whole in turn, for the lists
-    ((locants, 'en' or 'yn'),...) in the order the name cites them.
+    ((locants, 'en' or 'yn'), ...) in the order the name cites them.
 
-    Double bonds only,: the number of compound locants (1), the set of the locants with any number
+    Double bonds only, the number of compound locants (1), the set of the locants with any number
     in parentheses ignored (2), the set of all the locants (3).
 
     Double and triple bonds, (the Blue Book), "If both double and triple bonds are present,
     the following criteria for numbering are considered, in order": "(1) lower locants are assigned to
-    multiple bonds as a set" (:16677), "(2) lower locants are assigned to double bonds" (:16683), "(3)
-    compound locants are kept to a minimum" (:16689): the set of the locants of both kinds, the set of the
+    multiple bonds as a set", "(2) lower locants are assigned to double bonds", "(3)
+    compound locants are kept to a minimum": the set of the locants of both kinds, the set of the
     locants of the double bonds, the number of compound locants."""
     lists = list(lists)
     parsed = [([_COMPOUND.fullmatch(t) for t in text.split(',')], kind) for text, kind in lists]
@@ -221,10 +221,10 @@ def locant_roles(name: str):
     of the parent, outside every enclosing mark, then those of the prefixes), (e) the hydro prefixes, then
     the ene and yne locants by (compound locants, the set without and with the numbers in
     parentheses) or, where a triple bond is present, by (:func:`_ene_roles`), (f) the detachable alphabetized prefixes 'all considered together in a series of
-    increasing numerical order' (:3301, the sorted set of their locants), then (g) 'lowest locants for the
-    substituent cited first as a prefix in the name' (:3307, their locants in the order the name cites
-    them), then (j) 'the lower locant is assigned to CIP stereodescriptors Z, R, M, and r... that are
-    preferred to E, S, P, and s' (:3346, ``cip_locant_rank_key`` of the leading configuration block)).
+    increasing numerical order' (the sorted set of their locants), then (g) 'lowest locants for the
+    substituent cited first as a prefix in the name' (their locants in the order the name cites
+    them), then (j) 'the lower locant is assigned to CIP stereodescriptors Z, R, M, and r ... that are
+    preferred to E, S, P, and s' (``cip_locant_rank_key`` of the leading configuration block)).
 
     The leading configuration block is out of the skeleton, which keeps only its symbols as a set:
     (j) chooses between numberings of one set of descriptors, so names whose blocks hold other
@@ -266,9 +266,9 @@ def locant_roles(name: str):
 
 
 def lower_locants(a: str, b: str) -> int:
-    """-1 if the name ``a`` has the lower locants by (b), (c), (e), (f), (g), then (j) than
+    """-1 if the name ``a`` has the lower locants by (c), (e), (f), (g), then (j) than
     ``b``, 1 if ``b`` does, 0 if they tie or the two names are not the same skeleton with other
-    locants (the comparison is then left to the next criterion of:func:`beats`).
+    locants (the comparison is then left to the next criterion of :func:`beats`).
 
     The roles are compared in the order of the rule, each as a whole before the next: the set
     of all the prefix locants (f) is compared before the locants of the first-cited prefix (g)
@@ -337,7 +337,7 @@ def stereo_decides_below_pin(label: Tuple[int, int], incumbent_label: Tuple[int,
     module docstring) stands over an incumbent below the PIN that keeps fewer, -1 for the reverse, else 0 and the
     labels decide. Both labels are those of a verified name below the PIN (a label rank of 2 up to ``pin_rank`` - 1,
     not the last-resort floor's): a name of another drawing that has lost the configuration of the input is the name
-    of a less specific compound than the input,:44568), and such a label does not say that it is the better
+    of a less specific compound than the input, and such a label does not say that it is the better
     name of the species, so it does not outrank the drawing's own name that keeps the configuration."""
     if kept is None or incumbent_kept is None or kept == incumbent_kept:
         return 0

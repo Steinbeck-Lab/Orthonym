@@ -1,27 +1,27 @@
 """The parent of a molecule with two amide groups on different chains is chosen by and (lane/l17 item 7).
 
- "SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1: the amides are one class. The primary, secondary and
+"SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1: the amides are one class. The primary, secondary and
 tertiary amide have the one rank, so the number of hydrogens on the nitrogen does not make an amide the principal group.
-The parent is the senior of the parent structures of the class: "Systems composed of rings and chains" (:19336)
+The parent is the senior of the parent structures of the class: "Systems composed of rings and chains"
 (1) "Within the same class, a ring or ring system has seniority over a chain"; "The principal chain has the greater
-number of skeletal atoms" (:20938); then "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS" (:21596),
- "The preferred IUPAC name is based on the senior parent structure that has the maximum number of substituents
-cited as prefixes" (:21604; its example (4), 'N,N,2-trimethyl-3-{...}propanamide (PIN)', counts the N-substituents),
- "the lower locant or set of locants for substituents cited as prefixes" (:21698; example (1): 'the locant set
-N,2 in the PIN is lower than 2,5'; "Lowest set of locants" (:3189): "Italic capital and lower-case letter locants
+number of skeletal atoms"; then "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS",
+"The preferred IUPAC name is based on the senior parent structure that has the maximum number of substituents
+cited as prefixes" (its example (4), 'N,N,2-trimethyl-3-{...}propanamide (PIN)', counts the N-substituents),
+"the lower locant or set of locants for substituents cited as prefixes" (example (1): 'the locant set
+N,2 in the PIN is lower than 2,5'; "Lowest set of locants": "Italic capital and lower-case letter locants
 are lower than Greek letter locants, which, in turn, are lower than numerals").
 
 'CCC(=O)N(C)C(C)C(N)=O': the propanamide of the CONH2 end has one prefix (the amido group), the propanamide of the acyl end
 has two (N-methyl and the N-substituent): the second is the parent. It was named with the primary amide as the parent
 and the acyl nitrogen as a prefix, which is no PIN ('2-(N-methylpropanamido)propanamide') and was refused.
 
-The criteria run in the order of "If the criteria of through, where applicable, do not effect a choice
+The criteria run in the order of "If the criteria of through where applicable, do not effect a choice
 of a senior parent structure, the following criteria are applied successively until there are no alternatives remaining"
-(:21016) before: (a) the greater number of multiple bonds, (b) the greater number of double bonds, (j) the lower
-locants for 'ene' and 'yne' endings, (k) the isotopically modified atoms "The senior ring, ring system, or
-principal chain that has one or more isotopically modified atoms",:21473; "The senior parent structure
-contains the greater number of isotopically modified atoms or groups",:21477). Criterion (l), "The senior ring,
-ring system, or principal chain has one or more stereogenic centers" (:21529), is read as its examples show it ((Z)- over
+before (a) the greater number of multiple bonds, (b) the greater number of double bonds, (j) the lower
+locants for 'ene' and 'yne' endings, (k) the isotopically modified atoms ("The senior ring, ring system, or
+principal chain that has one or more isotopically modified atoms"; "The senior parent structure
+contains the greater number of isotopically modified atoms or groups"). Criterion (l), "The senior ring,
+ring system, or principal chain has one or more stereogenic centers", is read as its examples show it ((Z)- over
 (E)-cyclooctene): between parents that differ in configuration only, so it ranks no two chains of other constitutions.
 """
 import random
@@ -43,16 +43,16 @@ _TIERS = ["pin", "best-effort"]
 
 # (smiles, the PIN, the criterion that makes the named amide the parent)
 _TARGETS = [
-    #: two prefixes (N-methyl, the N-substituent) against one (the amido group), the acyl chains of one length
+    # two prefixes (N-methyl, the N-substituent) against one (the amido group), the acyl chains of one length
     ("CCC(=O)N(C)C(C)C(N)=O", "N-(1-amino-1-oxopropan-2-yl)-N-methylpropanamide", "P-45.2.1"),
-    #: the butanamide chain is longer than the propanamide chain of the CONH2 end
+    # the butanamide chain is longer than the propanamide chain of the CONH2 end
     ("CCCC(=O)N(C)C(C)C(N)=O", "N-(1-amino-1-oxopropan-2-yl)-N-methylbutanamide", "P-44.3.2"),
     # with the secondary amide of the book's own example (4) pattern: three prefixes against two
     ("CC(C)C(=O)N(C)C(C)C(=O)NC", "N,2-dimethyl-N-[1-(methylamino)-1-oxopropan-2-yl]propanamide", "P-45.2.1"),
-    # (1): the benzamide is a ring amide, senior to the chain amide with the CONH2
+    # the benzamide is a ring amide, senior to the chain amide with the CONH2
     ("NC(=O)C(C)N(C)C(=O)c1ccccc1", "N-(1-amino-1-oxopropan-2-yl)-N-methylbenzamide", "P-44.1.2.2"),
     ("NC(=O)CNC(=O)c1ccccc1", "N-(2-amino-2-oxoethyl)benzamide", "P-44.1.2.2"),
-    #: one prefix each, so the locants decide: N is lower than 2
+    # one prefix each, so the locants decide: N is lower than 2
     ("CCC(=O)NC(C)C(N)=O", "N-(1-amino-1-oxopropan-2-yl)propanamide", "P-45.2.2"),
     ("CC(=O)NCC(N)=O", "N-(2-amino-2-oxoethyl)acetamide", "P-45.2.2"),
     # among three amides (two secondary, one primary): the dodecanamide chain is the longest, its two junior
@@ -78,7 +78,7 @@ def test_the_senior_amide_is_the_parent(smiles, name, rule, tier):
 _CONTROLS = [
     # the secondary amide with the CONH2-free chain holds two prefixes (N-methyl and the amido group) against one
     ("CCC(=O)NC(C)C(=O)NC", "N-methyl-2-propanamidopropanamide"),
-    #: the propanamide chain of the CONH2 end is longer than the acetyl chain
+    # the propanamide chain of the CONH2 end is longer than the acetyl chain
     ("ClCC(=O)N(C)C(C)C(N)=O", "2-(2-chloro-N-methylacetamido)propanamide"),
     ("CC(=O)N(C)C(C)C(N)=O", "2-(N-methylacetamido)propanamide"),
     # a ring primary amide is the parent of a chain amide
@@ -106,7 +106,7 @@ _N_SUBSTITUENT_GROUPS = [
 @pytest.mark.parametrize("tier", _TIERS)
 @pytest.mark.parametrize("smiles,name", _N_SUBSTITUENT_GROUPS)
 def test_a_group_of_the_n_substituent_is_cited_once(smiles, name, tier):
-    """ (the Blue Book): R-CO-NHR' is named by citing R' as a prefix preceded by the locant N: the
+    """(the Blue Book): R-CO-NHR' is named by citing R' as a prefix preceded by the locant N: the
     groups R' holds are part of its name."""
     row = tier_row(smiles, tier)
     assert row["name"] == name, row
@@ -134,10 +134,10 @@ def _principal(smiles):
 @pytest.mark.parametrize("smiles,group", [
     ("CCC(=O)N(C)C(C)C(N)=O", "tertiary_amide"),             #
     ("CCCC(=O)N(C)C(C)C(N)=O", "tertiary_amide"),            #
-    ("NC(=O)CNC(=O)c1ccccc1", "secondary_amide"),            # (1)
-    ("CCC(=O)NC(C)C(N)=O", "secondary_amide"),               #, N lower than 2
+    ("NC(=O)CNC(=O)c1ccccc1", "secondary_amide"),            #
+    ("CCC(=O)NC(C)C(N)=O", "secondary_amide"),               # N lower than 2
     ("CCCCCCCCCCCC(=O)NC(C)C(=O)NC(C)C(N)=O", "secondary_amide"),   # among three: the dodecanamide
-    ("CC(=O)N(C)C(C)C(N)=O", "primary_amide"),               #: the propanamide chain is longer
+    ("CC(=O)N(C)C(C)C(N)=O", "primary_amide"),               # the propanamide chain is longer
     ("NC(=O)c1ccc(N(C)C(=O)C)cc1", "primary_amide"),         # the ring amide is the parent
     ("CCC(=O)NC(C)C(=O)NC", "secondary_amide"),              # one subtype only: nothing to choose between
 ])
@@ -172,14 +172,14 @@ def test_the_key_orders_the_criteria():
         c = mol.GetSubstructMatch(Chem.MolFromSmarts(carbonyl_pattern))[0]
         return amide_parent_key(mol, c)
 
-    assert key("NC(=O)c1ccccc1") < key("NC(=O)CCCCCC")                   # (1): a ring over a chain
-    assert key("NC(=O)CCC") < key("NC(=O)CC")                            #: the greater number of skeletal atoms
-    assert key("NC(=O)C=C") < key("NC(=O)CC")                            #: the greater number of multiple bonds
-    assert key("CN(C)C(=O)CC") < key("NC(=O)CC")                         #: three prefixes against none
-    assert key("CNC(=O)CC") < key("NC(=O)CC")                            #: N-methyl is a prefix
-    assert key("CC(C)C(=O)NC") < key("CCC(=O)NC")                        #: 2-methyl is a prefix
+    assert key("NC(=O)c1ccccc1") < key("NC(=O)CCCCCC")                   # a ring over a chain
+    assert key("NC(=O)CCC") < key("NC(=O)CC")                            # the greater number of skeletal atoms
+    assert key("NC(=O)C=C") < key("NC(=O)CC")                            # the greater number of multiple bonds
+    assert key("CN(C)C(=O)CC") < key("NC(=O)CC")                         # three prefixes against none
+    assert key("CNC(=O)CC") < key("NC(=O)CC")                            # N-methyl is a prefix
+    assert key("CC(C)C(=O)NC") < key("CCC(=O)NC")                        # 2-methyl is a prefix
     assert key("NC(=O)CC(C)C") < key("NC(=O)CCC")                        # the branch counts: 3-methylbutanamide
-    assert key("CNC(=O)CC") < key("NC(=O)C(C)C")                         #: N-methyl (N) is lower than 2-methyl (2)
+    assert key("CNC(=O)CC") < key("NC(=O)C(C)C")                         # N-methyl (N) is lower than 2-methyl (2)
 
 
 def test_the_key_is_deterministic_under_a_renumbering():
@@ -200,10 +200,10 @@ def test_the_key_is_deterministic_under_a_renumbering():
 
 _P44_4_1_TARGETS = [
     # (j) "the lower locant(s) for endings or prefixes that express changes in the level of hydrogenation, i.e., for 'ene'
-    # and 'yne' endings" (j),:21029): the ene at 2 of the primary amide's chain outranks the ene at 3 of the
-    # acyl chain, though the acyl chain holds more prefixes is the later criterion)
+    # and 'yne' endings": the ene at 2 of the primary amide's chain outranks the ene at 3 of the
+    # acyl chain, though the acyl chain holds more prefixes (is the later criterion)
     ("C=CCC(=O)N(C)CC=CC(N)=O", "4-(N-methylbut-3-enamido)but-2-enamide", "P-44.4.1 (j)"),
-    # (b) "the greater number of double bonds" (b),:21021): the but-2-enamide chain, one multiple bond each
+    # (b) "the greater number of double bonds": the but-2-enamide chain, one multiple bond each
     ("CC#CC(=O)N(C)CC=CC(N)=O", "4-(N-methylbut-2-ynamido)but-2-enamide", "P-44.4.1 (b)"),
     # (k) "has one or more isotopically modified atoms": the acetamide chain with the two 2H, not the
     # N-methylacetamide chain that would take
@@ -221,7 +221,7 @@ _P44_4_1_TARGETS = [
 @pytest.mark.parametrize("smiles,name,rule", _P44_4_1_TARGETS)
 def test_the_p44_4_1_criteria_choose_the_parent_before_the_prefix_count(smiles, name, rule, tier):
     """The parent is the chain the criterion of the row prefers; the PIN is read back whole by OPSIN. Before the criteria of
-     were applied the name cited the senior amide as the prefix of the junior one, or put the N-substituted
+    were applied the name cited the senior amide as the prefix of the junior one, or put the N-substituted
     nitrogen's chain first and shipped 'N-(4-amino-4-oxobut-2-en-1-yl)-N-methylbut-3-enamide' as a PIN."""
     row = tier_row(smiles, tier)
     assert row["name"] == name, (rule, row)
@@ -240,14 +240,14 @@ def test_no_tier_ships_the_junior_parent_as_a_pin(smiles, junior):
 
 
 def test_a_triple_bond_chain_is_junior_to_a_double_bond_chain_of_one_multiple_bond():
-    """ (a) ties (one multiple bond each), (b) "the greater number of double bonds" decides."""
+    """ties (one multiple bond each), (b) "the greater number of double bonds" decides."""
     mol = Chem.MolFromSmiles("CC#CC(=O)N(C)CC=CC(N)=O")
     yne, ene = [m[0] for m in mol.GetSubstructMatches(Chem.MolFromSmarts("[CX3](=O)[NX3]"))]
     assert amide_parent_key(mol, ene) < amide_parent_key(mol, yne)
 
 
 def test_the_ene_locant_decides_before_the_prefix_count():
-    """ (j) before: the primary amide's chain (ene at 2, one prefix) is senior to the acyl chain (ene at 3,
+    """before the primary amide's chain (ene at 2, one prefix) is senior to the acyl chain (ene at 3,
     two prefixes)."""
     mol = Chem.MolFromSmiles("C=CCC(=O)N(C)CC=CC(N)=O")
     keys = {m[0]: amide_parent_key(mol, m[0]) for m in mol.GetSubstructMatches(Chem.MolFromSmarts("[CX3](=O)[NX3]"))}
@@ -268,7 +268,7 @@ def test_isotopes_are_read_from_the_labelled_molecule_of_the_skeleton():
     assert head[0] == "tertiary_amide"                   # no label seen: the prefix count
     with isotopic_skeleton_scope(original):
         group, matches = get_principal_group(stripped, detect_functional_groups(stripped))
-    assert group == "primary_amide"                      #: the chain with the two 2H
+    assert group == "primary_amide"                      # the chain with the two 2H
 
 
 # --- a group is no prefix of a parent that is junior to the amide of the group (n_acyl_amido) ------------------------------
@@ -366,11 +366,11 @@ def test_the_bracketed_n_substituent_row_is_spelled_with_its_locants():
     assert_full_rt(row["name"], smiles)
 
 
-# --- two ring carboxamides: the senior ring system is the parent (1), then -------------------------------
+# --- two ring carboxamides: the senior ring system is the parent (then) -------------------------------
 
 @pytest.mark.parametrize("tier", _TIERS)
 def test_of_two_ring_carboxamides_the_senior_ring_system_is_the_parent(tier):
-    """ "SENIORITY ORDER ONLY FOR RINGS AND RING SYSTEMS" (:19402), (a) heterocycles are senior to
+    """ "SENIORITY ORDER ONLY FOR RINGS AND RING SYSTEMS", heterocycles are senior to
     carbocycles: the pyridine ring is senior to the benzene ring, so the pyridine-4-carboxamide is the parent. The two
     ring carboxamides tied under the key and the primary amide won ('4-(pyridine-4-carboxamido)benzamide')."""
     smiles = "NC(=O)c1ccc(NC(=O)c2ccncc2)cc1"
@@ -393,7 +393,7 @@ _TIED_RING_TARGETS = [
     ("c1ccc(cc1)C(=O)Nc1ccc(cc1)C(N)=O", "N-(4-carbamoylphenyl)benzamide", "P-45.2.2: N before 4"),
     ("NC(=O)c1ccncc1NC(=O)c1ccncc1", "N-(4-carbamoylpyridin-3-yl)pyridine-4-carboxamide", "P-45.2.2: N before 3"),
     ("NC(=O)c1ccccc1NC(=O)c1ccccc1", "N-(2-carbamoylphenyl)benzamide", "P-45.2.2: N before 2"),
-    #: the maximum number of prefixes: N-aryl and 4-methyl against the one 4-amido prefix
+    # the maximum number of prefixes: N-aryl and 4-methyl against the one 4-amido prefix
     ("Cc1ccc(cc1)C(=O)Nc1ccc(cc1)C(N)=O", "N-(4-carbamoylphenyl)-4-methylbenzamide", "P-45.2.1: two against one"),
     ("NC(=O)c1ccc(N(C)C(=O)c2ccccc2)cc1", "N-(4-carbamoylphenyl)-N-methylbenzamide", "P-45.2.1: two against one"),
     ("O=C(Nc1ccc(cc1)C(=O)NC)c1ccccc1", "4-benzamido-N-methylbenzamide", "P-45.2.1: N-methyl and 4-amido against N-aryl"),
@@ -406,8 +406,8 @@ _TIED_RING_TARGETS = [
 @pytest.mark.parametrize("tier", _TIERS)
 @pytest.mark.parametrize("smiles,name,rule", _TIED_RING_TARGETS)
 def test_of_two_ring_carboxamides_of_one_ring_system_p45_2_chooses_the_parent(smiles, name, rule, tier):
-    """ "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS" (:21596): the two benzamides (two pyridine-4-
-    carboxamides) tie under, so the criteria of and decide. The tie kept the head of
+    """ "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS": the two benzamides (two pyridine-4-
+    carboxamides) tie under so the criteria of and decide. The tie kept the head of
     SENIORITY_ORDER (the primary amide) and shipped '4-benzamidobenzamide' as the PIN of the first row."""
     row = tier_row(smiles, tier)
     assert row["name"] == name, (rule, row)
@@ -429,7 +429,7 @@ def test_the_key_of_two_tied_ring_carboxamides_counts_the_prefixes_and_ranks_n_b
     assert key_of(mol, "c[CX3](=O)[NX3;H1]C") < key_of(mol, "c[CX3](=O)[NX3;H1]c")
 
 
-# ---: the parent with the maximum number of carboxamide groups, before the seniority of the rings ------------------
+# --- the parent with the maximum number of carboxamide groups, before the seniority of the rings ------------------
 
 # (smiles, the PIN)
 _GROUP_COUNT_TARGETS = [
@@ -443,9 +443,9 @@ _GROUP_COUNT_TARGETS = [
 @pytest.mark.parametrize("smiles,name", _GROUP_COUNT_TARGETS)
 def test_the_parent_with_more_carboxamide_groups_outranks_a_senior_ring(smiles, name, tier):
     """ "The senior parent structure has the maximum number of substituents corresponding to the principal
-    characteristic group (suffix)" (:18875), applied "before those applicable to rings and ring systems (see ": the
+    characteristic group (suffix)", applied "before those applicable to rings and ring systems ": the
     benzene with two carboxamides is the parent although the pyridine, the pyrrolidine or the thiophene is the senior ring
-     (a)). The pyridine-4-carboxamide was the parent and its N-substituent, the benzene with two groups, was cited
+    . The pyridine-4-carboxamide was the parent and its N-substituent, the benzene with two groups, was cited
     as 'N-(3,5-dicarbamoylphenyl)': no PIN and a name the PIN tier declined."""
     row = tier_row(smiles, tier)
     assert row["name"] == name, row
@@ -461,9 +461,9 @@ def test_the_parent_with_more_carboxamide_groups_outranks_a_senior_ring(smiles, 
 ])
 @pytest.mark.parametrize("tier", _TIERS)
 def test_a_pyridine_carboxamide_is_never_the_pin_parent_of_a_benzene_dicarboxamide(smiles, junior, pin, tier):
-    """: the benzene-1,3-dicarboxamide is the parent, and its N-substituted nitrogen takes the superscript
-    N-locant of (the Blue Book, "In di- and polyamides... N locants with superscripted arabic
-    numbers... are used"; built by rules.benzene_polyamide). No tier names the molecule on the pyridine as a PIN."""
+    """the benzene-1,3-dicarboxamide is the parent, and its N-substituted nitrogen takes the superscript
+    N-locant of (the Blue Book, "In di- and polyamides ... N locants with superscripted arabic
+    numbers ... are used"; built by rules.benzene_polyamide). No tier names the molecule on the pyridine as a PIN."""
     row = tier_row(smiles, tier)
     assert row["name"] != junior, row
     assert (row["name"], row["tier"]) == (pin, "pin_verified"), row
@@ -476,7 +476,7 @@ def test_the_key_counts_the_carboxamide_groups_of_the_ring_system_first():
     benzene = [k for k in keys.values() if k[0] == -2]
     pyridine = [k for k in keys.values() if k[0] == -1]
     assert len(benzene) == 2 and len(pyridine) == 1, keys
-    assert max(benzene) < pyridine[0]                            # before: two groups outrank the senior ring
+    assert max(benzene) < pyridine[0]                            # before two groups outrank the senior ring
     # the pyridine is the senior ring system: without the count it would win (the order of the two keys is reversed)
     assert pyridine[0][2] < benzene[0][2]
 
@@ -489,7 +489,7 @@ def test_the_key_counts_the_carboxamide_groups_of_the_ring_system_first():
 ])
 @pytest.mark.parametrize("tier", _TIERS)
 def test_the_amide_of_a_fused_ring_outranks_the_benzamide_and_is_never_cited_as_a_prefix_in_a_pin(smiles, junior, tier):
-    """ (a) the heterocycle is senior to the carbocycle, so the quinoline-2-carboxamide (the indole-5-carboxamide)
+    """the heterocycle is senior to the carbocycle, so the quinoline-2-carboxamide (the indole-5-carboxamide)
     is the parent: the PIN is 'N-(4-carbamoylphenyl)quinoline-2-carboxamide'. The strict path builds no N-substituted
     carboxamide of a fused parent (the carbamoyl prefix: 'N-methylquinoline-2-carboxamide' is no name of it either), so the PIN
     tier declines; the best-effort tier keeps a name read back whole, labelled below the PIN, and it is not the

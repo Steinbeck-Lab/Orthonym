@@ -1,7 +1,7 @@
 """Unit tests for decomposition engine quality gating and orchestration.
 
 Tests the quality gate (_name_quality_is_acceptable), bond selection
-(_select_best_bond), and try_decompose orchestration from
+(_select_best_bond), and try_decompose() orchestration from
 orthonym.decomposition.engine.
 """
 
@@ -24,7 +24,7 @@ from orthonym.assembly.fragment_naming import (
 from tests.support.read_back import mol as _mol
 
 
-#: these tests drive the fragment recursion outside a ``name`` scope (tests/conftest.py)
+#: these tests drive the fragment recursion outside a ``name()`` scope (tests/conftest.py)
 pytestmark = pytest.mark.usefixtures("reset_naming_state_after")
 
 
@@ -35,7 +35,7 @@ pytestmark = pytest.mark.usefixtures("reset_naming_state_after")
 
 @pytest.mark.unit
 class TestNameQualityGate:
-    """Test _name_quality_is_acceptable correctly identifies good/poor names."""
+    """Test _name_quality_is_acceptable() correctly identifies good/poor names."""
 
     def test_good_name_ethanol(self):
         """Good name for simple molecule should be acceptable."""
@@ -156,7 +156,7 @@ class TestNameQualityGate:
 
 @pytest.mark.unit
 class TestBondSelection:
-    """Test _select_best_bond priority and balance logic."""
+    """Test _select_best_bond() priority and balance logic."""
 
     def test_single_bond_returns_it(self):
         """With only one bond, return it directly."""
@@ -190,7 +190,7 @@ class TestBondSelection:
 
 @pytest.mark.unit
 class TestTryDecompose:
-    """Test try_decompose orchestration flow."""
+    """Test try_decompose() orchestration flow."""
 
     def setup_method(self):
         """Reset naming depth before each test."""
@@ -379,7 +379,7 @@ class TestDecompositionForCompoundClasses:
 
 @pytest.mark.unit
 class TestSugarFragmentIntercept:
-    """Test _name_sugar_fragment sugar lookup intercept."""
+    """Test _name_sugar_fragment() sugar lookup intercept."""
 
     def test_name_sugar_fragment_glucose(self):
         """Beta-D-glucose canonical SMILES returns glycosyloxy prefix."""
@@ -429,7 +429,7 @@ class TestSugarFragmentIntercept:
 
 @pytest.mark.unit
 class TestCoverageGate:
-    """Test _coverage_is_adequate name-length heuristic for decomposition results."""
+    """Test _coverage_is_adequate() name-length heuristic for decomposition results."""
 
     def test_small_molecule_always_passes(self):
         """Molecules with <= 10 heavy atoms always pass coverage gate."""
@@ -513,7 +513,7 @@ class TestCoverageGate:
 
 @pytest.mark.unit
 class TestGarbledPatternExtension:
-    """Test _decomposition_is_worse with extended garbled patterns for new bond types."""
+    """Test _decomposition_is_worse() with extended garbled patterns for new bond types."""
 
     def test_thioateyl_detected_as_garbled(self):
         """'thioateyl' in decomposed name is detected as garbled."""
@@ -607,7 +607,7 @@ class TestLeafFirstOrdering:
 
 @pytest.mark.unit
 class TestNameFragmentWithFallback:
-    """Test _name_fragment_with_fallback helper function."""
+    """Test _name_fragment_with_fallback() helper function."""
 
     def test_fallback_returns_name_for_simple_smiles(self):
         """Simple molecule naming via fallback should return ethanol."""

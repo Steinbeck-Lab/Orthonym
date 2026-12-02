@@ -1,6 +1,6 @@
 """A partly saturated fused carbocycle never cites its principal characteristic group as a prefix.
 
- 'Definitions' (the Blue Book): functional suffixes "are exclusive because only one can be placed at
+'Definitions' (the Blue Book): functional suffixes "are exclusive because only one can be placed at
 the end of a name to represent the principal characteristic group". The partly saturated carbocycle producer
 writes only some suffixes (rules.partial_saturation._PARTIAL_SAT_PCG_SUFFIX) and cited any other principal group
 as a prefix: '6-(chlorosulfonyl)-1,2,3,4-tetrahydronaphthalene' was labelled PIN once 'chlorosulfonyl' became

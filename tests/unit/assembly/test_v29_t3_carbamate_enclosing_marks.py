@@ -15,15 +15,15 @@ locant abutting the N-locant, which is what the enclosure exists to prevent.
 
 Blue Book, opened with ``sed`` at write time:
 
-* ** "ENCLOSING MARKS"** (``the Blue Book``), ****
-  (``:7232``): *"Parentheses are used around compound (see and complex
-  (see prefixes; after the multiplicative prefixes 'bis', 'tris',
-  etc.;..."*
-* **** (``:15762``): *"A compound substituent group consists of a simple
+* "ENCLOSING MARKS"** (the Blue Book)
+  : *"Parentheses are used around compound and complex
+  prefixes; after the multiplicative prefixes 'bis', 'tris',
+  etc.; ..."*
+* *"A compound substituent group consists of a simple
   substituent group (the parent substituent group) to which is attached one or
   more simple substituent groups."* ``2-methoxyethyl`` is ``ethyl`` bearing
   ``methoxy``, so it is compound and applies.
-* PIN exemplar (``:33336``):
+* PIN exemplar:
   ``N-[1-cyano-3-(methylsulfanyl)propyl]-N'-methylurea (PIN)`` -- the compound
   N-substituent is enclosed, the simple ``methyl`` is not.
 
@@ -33,8 +33,8 @@ builder instead of re-deriving the rule at a second site.
 
 Both now share ``_carbamic_n_substituted_name`` (same enclosing marks), which
 cites the N-substituents WITHOUT the italic-N locant:
-(the Blue Book) '(CH3)2N-COOH dimethylcarbamic acid (PIN)' (:30762),
-'2-hydroxypropyl (2-aminoethyl)carbamate (PIN)' (:30766). OPSIN 2.9.0 full-key
+(the Blue Book) '(CH3)2N-COOH dimethylcarbamic acid (PIN)',
+'2-hydroxypropyl (2-aminoethyl)carbamate (PIN)'. OPSIN 2.9.0 full-key
 exact for every expected name below (TRIAGE 'Suite fix -- j5-pin-labels-b').
 """
 
@@ -47,7 +47,7 @@ import pytest
         # The malformed shipper, and its ethyl ester twin.
         ("COC(=O)NCCOC", "methyl (2-methoxyethyl)carbamate"),
         ("CCOC(=O)NCCOC", "ethyl (2-methoxyethyl)carbamate"),
-        # A located branched prefix is compound too via its locant).
+        # A located branched prefix is compound too (via its locant).
         ("COC(=O)NC(C)C", "methyl (propan-2-yl)carbamate"),
         # SIMPLE substituents must stay bare -- byte-identical to before.
         ("COC(=O)NC", "methyl methylcarbamate"),

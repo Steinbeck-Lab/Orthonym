@@ -3,7 +3,7 @@
 A few slow structures in a large ``--batch`` file hold up the whole run, and a limit of the caller's
 own (a thread that waits, a ``signal.alarm`` whose handler raises an ``Exception``) does not stop
 naming: the naming path holds hundreds of ``except Exception`` handlers, and a thread cannot be
-stopped. ``--time-limit SECONDS`` arms:func:`orthonym.wallclock.wall_clock_limit` around the naming
+stopped. ``--time-limit SECONDS`` arms :func:`orthonym.wallclock.wall_clock_limit` around the naming
 of each structure. A structure that is not named within the limit is a decline of its own, with the
 reason code ``TIME_LIMIT``, and the run goes on with the next line, which is named as in a fresh
 process (the limit puts the process-global naming state back, and the batch builds a new
@@ -16,7 +16,7 @@ the one call that was running when it expired. Measured on 168 real structures a
 1 s (840 runs, 268 of them timed out): 1.1 ms over the limit in the middle, 10 ms for 99 in 100, 57 ms
 at worst; a JVM call was running at the deadline in 12 of them, for 11 ms at most. The calls are short
 (the longest JVM call in a naming of 90 s was 0.42 s, the first of the process, which starts the JVM); a
-call into a cold JVM is long, so:func:`prepare` starts the JVM before the first limit is armed, and
+call into a cold JVM is long, so :func:`prepare` starts the JVM before the first limit is armed, and
 ``jvm_bridge._alarm_held`` keeps an alarm out of the one call into the JVM that cannot be interrupted
 (``startJVM``). OPSIN needs 2 s for a made-up name of 3,600 characters.
 
@@ -27,13 +27,13 @@ canonical re-parse (``Mol.GetSubstructMatch``, a VF2 search that grows with the 
 refuses the fragment only after it); the match ran for more than ten minutes in one call, with the alarm
 of ``--time-limit 850`` pending (both runs were ended by an outer ``timeout 900``). That call is no longer
 made for rings that are joined by bonds (``ring_cluster.is_one_ring_cluster``), and the structures are named
-in about five seconds. For a run of ONE structure,:func:`on_hard_stop` is the net for the next call of this
-kind: the run ends:data:`HARD_STOP_GRACE_S` seconds after the limit with the outcome of any other timeout (a
+in about five seconds. For a run of ONE structure, :func:`on_hard_stop` is the net for the next call of this
+kind: the run ends :data:`HARD_STOP_GRACE_S` seconds after the limit with the outcome of any other timeout (a
 thread cannot stop the call, and does not need to: the process is over). A ``--batch`` run has no net: the
 lines after a call that does not return would wait for it.
 
 Where no alarm can be set (a platform without ``SIGALRM``, a command line run from a thread other
-than the main one),:func:`prepare` says so once on the error stream and the run goes on without a
+than the main one), :func:`prepare` says so once on the error stream and the run goes on without a
 limit.
 """
 from __future__ import annotations
@@ -61,7 +61,7 @@ REFIRE_S = 0.1
 #: cannot be handled until the call returns) ends with the outcome of a timeout (:func:`on_hard_stop`).
 HARD_STOP_GRACE_S = 5.0
 
-#: The end of a run of one structure, set by:func:`on_hard_stop`: called by a timer thread, and the process exits with
+#: The end of a run of one structure, set by :func:`on_hard_stop`: called by a timer thread, and the process exits with
 #: its return value (with ``_HARD_STOP_STATUS`` when it raises, as a closed standard output does).
 _HARD_STOP: Optional[Callable[[], int]] = None
 _HARD_STOP_STATUS = 0
@@ -112,7 +112,7 @@ def add_option(parser: argparse.ArgumentParser) -> None:
 def prepare(seconds: Optional[float], style: str, emit_tier: str, warm_up: bool = True) -> Optional[float]:
     """The limit this run can enforce: ``seconds``, or None for no limit (not asked for, or no alarm can
     be set here, which is said once on the error stream). When there is a limit, the start-up costs of
-    naming are paid first (see:data:`WARM_UP_SMILES`), outside any limit; not with ``warm_up`` False (the parent
+    naming are paid first (see :data:`WARM_UP_SMILES`), outside any limit; not with ``warm_up`` False (the parent
     of ``--jobs`` workers, which names nothing: each worker warms itself up).
 
     A timeout while the JVM is starting is not harmless: the first structure would be charged the start-up
@@ -142,7 +142,7 @@ def limit(seconds: Optional[float]):
 
 
 def on_hard_stop(callback: Optional[Callable[[], int]], status: int = 0) -> None:
-    """Register (``None`` clears) what ends a run of ONE structure whose call has not returned:data:`HARD_STOP_GRACE_S`
+    """Register (``None`` clears) what ends a run of ONE structure whose call has not returned :data:`HARD_STOP_GRACE_S`
     seconds after its limit: ``callback`` prints the outcome of a timeout and returns the exit status; ``status`` is the
     status of the run when the callback raises (the status of a timeout of that run), so that the process ends whatever
     the callback does."""
@@ -152,7 +152,7 @@ def on_hard_stop(callback: Optional[Callable[[], int]], status: int = 0) -> None
 
 @contextlib.contextmanager
 def _hard_stop_timer(seconds: Optional[float]):
-    """A timer thread that runs the registered end of the run ``seconds`` +:data:`HARD_STOP_GRACE_S` from now, unless
+    """A timer thread that runs the registered end of the run ``seconds`` + :data:`HARD_STOP_GRACE_S` from now, unless
     the body has left by then. The thread runs while the main thread is inside one call that holds no Python (RDKit,
     the JVM); the lock keeps the end and the normal output from both being written."""
     callback, fallback = _HARD_STOP, _HARD_STOP_STATUS
@@ -188,7 +188,7 @@ def _hard_stop_timer(seconds: Optional[float]):
 
 
 def timed(seconds: Optional[float], fn, *args, **kwargs):
-    """``fn(*args, **kwargs)`` under:func:`limit` (and the net of:func:`on_hard_stop`, when a run of one structure set it)."""
+    """``fn(*args, **kwargs)`` under :func:`limit` (and the net of :func:`on_hard_stop`, when a run of one structure set it)."""
     with limit(seconds), _hard_stop_timer(seconds):
         return fn(*args, **kwargs)
 

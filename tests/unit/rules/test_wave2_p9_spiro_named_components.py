@@ -14,11 +14,11 @@ TARGET_PIN = (
     "2,5''-dibenzo[b,d]thiophene]"
 )
 
-# 3 identical benzodioxathiole spiroter) — the new branch must decline.
+# 3 identical benzodioxathiole (spiroter) — the new branch must decline.
 SPIROTER_SMILES = "O1S23(OC4=C1C=CC=C4)(OC4=C(O2)C=CC=C4)OC4=C(O3)C=CC=C4"
 SPIROTER_PIN = "2λ6,2',2''-spiroter[[1,3,2]benzodioxathiole]"
 
-# 2 identical benzodioxathiole + 1 benzoxadithiole 'bis' form).
+# 2 identical benzodioxathiole + 1 benzoxadithiole ('bis' form).
 # OPSIN 2.9 cannot parse the 'bis' name -> permanently fail-closed.
 BIS_SMILES = "O1S23(OC4=C1C=CC=C4)(OC4=C(O2)C=CC=C4)OC4=C(S3)C=CC=C4"
 
@@ -40,9 +40,9 @@ class TestP24842SpiroNamedComponents:
 
     def test_spiroter_declines_and_stays_spiroter(self):
         mol = Chem.MolFromSmiles(SPIROTER_SMILES)
-        # New branch declines (all-identical is not...
+        # New branch declines (all-identical is not)...
         assert spiro.name_spiro_named_components(mol) is None
-        #...and the spiroter name is unchanged.
+        # ...and the spiroter name is unchanged.
         assert name_compound(SPIROTER_SMILES) == SPIROTER_PIN
 
     def test_bis_fail_closed(self):

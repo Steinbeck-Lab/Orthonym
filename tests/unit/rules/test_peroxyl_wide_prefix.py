@@ -1,6 +1,6 @@
 """A peroxyl radical R-O-O. whose group R only the wider substituent route names.
 
- (the Blue Book-40709) names the radical by method (1), R + 'peroxyl' ('hexanoylperoxyl (PIN)'),
+(the Blue Book) names the radical by method (1), R + 'peroxyl' ('hexanoylperoxyl (PIN)'),
 and ``_name_peroxyl_radical`` named R with the strict substituent namer alone. A fused or hetero ring system the
 strict namer declines (a purine-5-yl) left the radical unnamed. At the wider tiers the group is named by the
 same wider substituent route every other radical producer uses (``_n_substituent_prefix``, as for N-oxyl and

@@ -1,6 +1,6 @@
-""" chalcogen-chain SUBSTITUENT maximisation (v52 N8).
+"""chalcogen-chain SUBSTITUENT maximisation (v52 N8).
 
-§**** (the Blue Book:39325/:39327): *"Compounds with three or more
+(the Blue Book): *"Compounds with three or more
 contiguous identical chalcogen atoms are treated as parent hydrides in
 substitutive nomenclature"* — so a run of three-or-more contiguous divalent
 sulfurs attached to a senior parent is ONE substituent chain
@@ -12,7 +12,7 @@ treated everything beyond as a nested arm, so ``-S-S-S-CH2CH3`` was named
 ``(ethylsulfanyl)disulfanyl`` (the RIGHT molecule — both spellings round-trip
 through OPSIN 2.9.0 to the identical InChIKey — but a non-PIN spelling). The fix
 walks the maximal contiguous S chain. A 2-sulfur ``disulfanyl`` is unchanged
-(1) /.
+(/).
 """
 from orthonym import name_compound
 
@@ -33,7 +33,7 @@ class TestChainMaximisation:
         assert name_compound("c1ccc(SSS)cc1") == "trisulfanylbenzene"
 
     def test_isotope_trisulfanyl_row(self):
-        # The molecule that surfaced the defect isotope decoration over
+        # The molecule that surfaced the defect (isotope decoration over
         # the skeleton). Both spellings round-trip to the same
         # InChIKey; trisulfanyl is the PIN spelling.
         assert name_compound("CCSS[34S]CCC(=[18O])O") == \
@@ -41,13 +41,13 @@ class TestChainMaximisation:
 
 
 class TestNoLeakTwoSulfur:
-    """The 2-sulfur disulfanyl substituent must be UNCHANGED (1))."""
+    """The 2-sulfur disulfanyl substituent must be UNCHANGED."""
 
     def test_two_sulfur_substituent_stays_disulfanyl(self):
         assert name_compound("OC(=O)CCSSCC") == \
             "3-(ethyldisulfanyl)propanoic acid"
 
     def test_bare_disulfanyl_arene_unchanged(self):
-        # a lone -S-SH is the principal group, so no disulfanyl prefix: suffix dithioperoxol,
-        # 'ethanedithioperoxol (PIN)':27998).
+        # a lone -S-SH is the principal group, so no disulfanyl prefix: suffix dithioperoxol (
+        # 'ethanedithioperoxol (PIN)').
         assert name_compound("c1ccc(SS)cc1") == "benzenedithioperoxol"

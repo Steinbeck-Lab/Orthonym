@@ -1,29 +1,29 @@
 """DT4 F1 task 3: a retained polycyclic hydrocarbon parent with monocyclic hydrocarbon attached components
 (``bridged_fused_pin.fusion_names.retained_parent_name``, the carbocyclic half of ``poly_fusion``).
 
-Governing text (the Blue Book): (:11903) ring systems "that have no accepted retained or systematic
-name... are named by prefixing to the name of a component ring or ring system (the parent component)
-designations of the other component(s) (attached components)"; (:12000) 'cyclopenta', 'cyclohepta' for
-monocyclic hydrocarbons other than benzene; (b) (:12163) the parent is "a component containing the
-greater number of rings", then (c) (:12234) the larger ring, (g) (:12317) "the greatest number of rings in a
-horizontal row" and (j) (:12418) the lower fusion carbon locants; (:12909) identical attached
-components take 'di' with the letters separated by commas ('dibenzo[c,g]phenanthrene',:12982, "not
+Governing text (the Blue Book): ring systems "that have no accepted retained or systematic
+name ... are named by prefixing to the name of a component ring or ring system (the parent component)
+designations of the other component(s) (attached components)"; 'cyclopenta', 'cyclohepta' for
+monocyclic hydrocarbons other than benzene; the parent is "a component containing the
+greater number of rings", then (c) the larger ring, (g) "the greatest number of rings in a
+horizontal row" and (j) the lower fusion carbon locants; identical attached
+components take 'di' with the letters separated by commas ('dibenzo[c,g]phenanthrene', "not
 naphtho[2,1-c]phenanthrene; two attached components preferred to one"; the book marks no '(PIN)' there);
- (:13970) the numbers are omitted for 'benzo' and the prefixes, the
-letters are kept ('benzo[a]tetracene (PIN)',:13972); (:23710) fusion names for at least two rings of
+the numbers are omitted for 'benzo' and the prefixes, the
+letters are kept ('benzo[a]tetracene (PIN)'); fusion names for at least two rings of
 five or more members.
 
 NUMBERING. The book prints no numbering for these skeletons, and OPSIN 2.9.0 numbers the name (the engine's
 source for every derived parent), so each numbering is pinned below by a hand derivation that uses neither OPSIN
-nor the engine. (:12501) "The numbering of peripheral atoms in the preferred orientation starts from
-the uppermost ring... from the nonfused atom most counterclockwise in the ring selected and proceeds in a
+nor the engine. "The numbering of peripheral atoms in the preferred orientation starts from
+the uppermost ring ... from the nonfused atom most counterclockwise in the ring selected and proceeds in a
 clockwise direction around the system, including fusion heteroatoms but not fusion carbon atoms. Each fusion
 carbon atom is given the same number as the immediately preceding nonfusion skeletal atom, modified by a Roman
-letter". The orientation is (:12080) (a) the maximum number of rings in a horizontal row, (b) the
+letter". The orientation is (a) the maximum number of rings in a horizontal row, (b) the
 maximum number of rings in the upper right quadrant, (c) the minimum in the lower left quadrant, (d) the maximum
-above the row, the five-membered ring drawn as a distorted hexagon:12060); then (c)
-(:12580) low locants to the fusion carbon atoms. The derivation was done on a hexagonal lattice by a scratch
-program that reproduces the book's tetracene (:12513), chrysene and fluorene numberings and naphthalene's; the
+above the row, the five-membered ring drawn as a distorted hexagon; then
+low locants to the fusion carbon atoms. The derivation was done on a hexagonal lattice by a scratch
+program that reproduces the book's tetracene, chrysene and fluorene numberings and naphthalene's; the
 result for each skeleton is the periphery below (the order of the atoms round the ring system) and its interior
 fusion bonds, which are what ``test_the_numbering_is_the_hand_derived_one`` compares with the engine's.
 
@@ -98,9 +98,9 @@ def test_the_numbering_is_the_hand_derived_one(name):
 
 
 @pytest.mark.parametrize("book_name,expected", [
-    ("benzo[a]tetracene", "benzo[a]tetracene"),                        #:13972 (PIN)
-    ("dibenzo[c,g]phenanthrene", "dibenzo[c,g]phenanthrene"),          #:12982 (a book example, not marked '(PIN)')
-    #:12982 "not naphtho[2,1-c]phenanthrene; two attached components preferred to one": the same skeleton
+    ("benzo[a]tetracene", "benzo[a]tetracene"),                        # (PIN)
+    ("dibenzo[c,g]phenanthrene", "dibenzo[c,g]phenanthrene"),          # (a book example, not marked '(PIN)')
+    # "not naphtho[2,1-c]phenanthrene; two attached components preferred to one": the same skeleton
     ("naphtho[2,1-c]phenanthrene", "dibenzo[c,g]phenanthrene"),
 ])
 def test_the_book_names_are_rebuilt_from_their_skeletons(book_name, expected):
@@ -112,7 +112,7 @@ def test_the_book_names_are_rebuilt_from_their_skeletons(book_name, expected):
 
 
 def test_cyclopenta_a_phenanthrene_comes_from_the_table_with_its_traditional_numbering():
-    # (:12493) "Anthracene, phenanthrene,... and cyclopenta[a]phenanthrene are exceptions; traditional
+    # "Anthracene, phenanthrene, ... and cyclopenta[a]phenanthrene are exceptions; traditional
     # numberings are retained": the steroid skeleton is a table parent, never this function's
     skeleton = Chem.MolFromSmiles("C1CCC2C(C1)CCC1C3CCCC3CCC21")
     assert fusion_names.retained_parent_name(skeleton) is None
@@ -122,7 +122,7 @@ def test_cyclopenta_a_phenanthrene_comes_from_the_table_with_its_traditional_num
 
 
 def test_a_polyacene_is_named_by_its_own_series_rule_not_as_benzopentacene():
-    # Polyacenes (:11438): hexacene is 'hexacene'; the rule reading (pentacene + benzo) would give
+    # Polyacenes: hexacene is 'hexacene'; the rule reading (pentacene + benzo) would give
     # 'benzo[b]pentacene' (the table lists pentacene, not hexacene). A member of the series of
     # (``hydrocarbon_series``) is declined here, as a table name is.
     from orthonym.validation.opsin_roundtrip import opsin_parse

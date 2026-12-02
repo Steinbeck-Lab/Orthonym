@@ -3,20 +3,20 @@ from orthonym import name_compound
 
 # Each row: (smiles, expected_PIN, bb_def_id, bb_rule)
 ROWS = [
-    # Task 2 — homogeneous Group-14 acyclic chain; BB:2072/:2074)
+    # Task 2 — homogeneous Group-14 acyclic chain (the Blue Book)
     ("[SnH3][SnH2][SnH2][SnH2][SnH2][SnH2][SnH2][SnH2][SnH2][SnH2][SnH2][SnH2][SnH3]",
      "tridecastannane", "12.2", "P-21.2.2"),
     ("[CH3][SnH2][SnH2][SnH2][SnH2][SnH2][SnH2][SnH2][SnH2][SnH2][SnH2][SnH2][SnH2][SnH3]",
      "1-methyltridecastannane", "12.2", "P-21.2.2"),
-    # Task 2 fix a performance pass -- (g) alphabetical tie-break: both backbone
+    # Task 2 fix a performance pass -- alphabetical tie-break: both backbone
     # directions tie at locant set {2,6}, so the lower locant goes to the
     # substituent cited first alphabetically (ethyl before methyl).
     ("[SnH3][SnH1](C)[SnH2][SnH2][SnH2][SnH1](CC)[SnH3]",
      "2-ethyl-6-methylheptastannane", "12.2", "P-14.4(g)"),
-    # Task 3 — homogeneous N-chain + tetraazanyl substituent; BB:39017/:1705)
+    # Task 3 — homogeneous N-chain + tetraazanyl substituent (the Blue Book)
     ("NNNNNNNNN", "nonaazane", "21.2.2", "P-68.3.1.4.1"),
     ("CCOC(=O)CNNNN", "ethyl (tetraazan-1-yl)acetate", "68.3.1.4.1", "P-68.3.1.4.1"),
-    # Task 4 — cyclic homogeneous heteromonocycle, locants omitted; BB:8848/:8882 +:3007)
+    # Task 4 — cyclic homogeneous heteromonocycle, locants omitted (the Blue Book +)
     ("[SiH2]1[SiH2][SiH2][SiH2][SiH2][SiH2][SiH2][SiH2][SiH2][SiH2][SiH2][SiH2]1",
      "dodecasilacyclododecane", "22.2.5", "P-22.2.5"),
     # Task 5 — pnictogen a(ba) bridged hydride
@@ -38,7 +38,7 @@ def test_phase02_noncarbon_pin(smiles, expected, def_id, rule):
 # ---------------------------------------------------------------------------
 # a review-fix P2 (cross-family review of phase-2 output).
 #
-# D2 — (b) (the Blue Book "The locant '1' is omitted... in monosubstituted
+# D2 — (the Blue Book "The locant '1' is omitted ... in monosubstituted
 # homogeneous chains consisting of only two identical atoms"): a 2-atom Group-14
 # chain with a SINGLE substituent omits the '1-'. 3+-atom chains and 2-atom
 # multi-substituted chains KEEP their locants.
@@ -54,7 +54,7 @@ D2_KEEP = [
     ("C[SiH](C)[SiH3]", "1,1-dimethyldisilane"),         # 2-atom, multi keeps
     ("C[SiH2][SiH2]C", "1,2-dimethyldisilane"),          # 2-atom, multi keeps
     ("CC[SiH2][SiH2][SiH3]", "1-ethyltrisilane"),        # 3-atom chain keeps
-    ("CC[SiH2][SiH2][SiH2]C", "1-ethyl-3-methyltrisilane"),  # 3-atom + (g)
+    ("CC[SiH2][SiH2][SiH2]C", "1-ethyl-3-methyltrisilane"),  # 3-atom +
 ]
 
 
@@ -66,8 +66,8 @@ def test_phase02_group14_locant_one_omission(smiles, expected):
 # ---------------------------------------------------------------------------
 # Suite fix j4 (TRIAGE g3 C10d) -- (the Blue Book): "All locants
 # are omitted in compounds or substituent groups in which all substitutable
-# positions are completely substituted or modified... in the same way." and
-#:3009 "In case of partial substitution or modification, all numerical prefixes
+# positions are completely substituted or modified ... in the same way." and
+# "In case of partial substitution or modification, all numerical prefixes
 # must be indicated." Every H of the Group-14 parent hydride replaced by the SAME
 # alkyl -> no locants; a partial or mixed set keeps every locant. All names
 # OPSIN 2.9.0 full-InChIKey exact (independent batch, suite fix j4).
@@ -80,7 +80,7 @@ L5_OMIT_ALL = [
     ("C[Sn](C)(C)[Sn](C)(C)C", "hexamethyldistannane"),
 ]
 L5_KEEP = [
-    # partial: the central SiH2 is unsubstituted (:3009)
+    # partial: the central SiH2 is unsubstituted
     ("C[Si](C)(C)[SiH2][Si](C)(C)C", "1,1,1,3,3,3-hexamethyltrisilane"),
     ("C[Si](C)(C)[SiH3]", "1,1,1-trimethyldisilane"),
     # complete but not "in the same way" (ethyl + methyl)
@@ -96,16 +96,16 @@ def test_group14_complete_uniform_substitution_omits_all_locants(smiles, expecte
 # ---------------------------------------------------------------------------
 # D1 — N-carbon hydroxylamine (R-NH-OH) named as an N-hydroxy amine
 #. Two defects:
-# (1) MANDATORY 0-wrong: a base amine name with a LEADING STEREODESCRIPTOR
-# produced a malformed / OPSIN-unparseable / double-descriptor name that
-# shipped via the stereo carve-out -> now the whole handler fails closed
-# (abstains). Building the correct '(nS)-N-hydroxy-...' PIN is a broad
-# refactor, deferred.
+#   (1) MANDATORY 0-wrong: a base amine name with a LEADING STEREODESCRIPTOR
+#       produced a malformed / OPSIN-unparseable / double-descriptor name that
+#       shipped via the stereo carve-out -> now the whole handler fails closed
+#       (abstains). Building the correct '(nS)-N-hydroxy-...' PIN is a broad
+#       refactor, deferred.
 # (2) order (the Blue Book): 'N-hydroxy' and a leading simple C-prefix are
-# cited in alphanumerical order (chloro/fluoro/cyclopropyl < hydroxy).
+#       cited in alphanumerical order (chloro/fluoro/cyclopropyl < hydroxy).
 # ---------------------------------------------------------------------------
 # The N keeps one N-H, so the C-prefix of the one-carbon parent cites '1'
-#, the Blue Book; '1-hydrazinylmethanamine (PIN)', the Blue Book; PIN class
+# (the Blue Book; '1-hydrazinylmethanamine (PIN)', the Blue Book; PIN class
 # program Task 11).
 D1_REORDER = [
     ("ONCCl", "1-chloro-N-hydroxymethanamine"),

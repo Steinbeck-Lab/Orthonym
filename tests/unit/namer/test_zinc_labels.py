@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[3]
 FIXTURES = ROOT / "tests" / "fixtures" / "zinc"
 
 #: the Blue Book basis of each class of the audit: the label policy of section 3 of
-#: ``docs/the workflow tooling/plans/2026-10-12-zinc-and-organometallics.md`` (the Blue Book Blue Book, line numbers).
+#: ``docs/the workflow tooling/plans/2026-10-12-zinc-and-organometallics.md`` (the Blue Book, line numbers).
 CLASS_BASIS = {
     # ---- classes whose names the default tier may emit (pin_verified)
     "SALT_OF_ACID": dict(
@@ -164,7 +164,7 @@ def _zinc_smiles():
 #: constructed drawings beside the panel and the battery: the review leads of ZN2-ZN6 (a salt of two cations, a
 #: carbanion salt beside a Group 1 cation), the dative drawings of ZN10 and the classes that the audit found
 EXTRA_ROWS = [
-    "[Sr+2].[Zn+2].CC(=O)[O-].CC(=O)[O-].CC(=O)[O-].CC(=O)[O-]",       # strontium zinc tetraacetate:,:31575
+    "[Sr+2].[Zn+2].CC(=O)[O-].CC(=O)[O-].CC(=O)[O-].CC(=O)[O-]",       # strontium zinc tetraacetate:
     "[Na+].[Zn+2].CC(=O)[O-].CC(=O)[O-].CC(=O)[O-]",                    # sodium zinc triacetate
     "[Li+].[Li+].[Zn+2].[CH3-].[CH3-].[CH3-].[CH3-]",                   # dilithium zinc tetrakis(methanide): a carbanion salt
     "Cl[Zn](Cl)(<-N)<-N",                                               # dative drawings: ZN10

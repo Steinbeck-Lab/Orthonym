@@ -2,8 +2,8 @@
 
 ONE name-builder for the functional-replacement / functional-class derivatives of
 the retained acid *parents* (carbonic, carbamic, phosphoric, sulfuric, …), used by
-BOTH the carbon acids carbonic family) and the non-carbon oxoacids.
-Per the cross-cutting design (, FRN-infix owner = a phase) the construction
+BOTH the carbon acids (carbonic family) and the non-carbon oxoacids.
+Per the cross-cutting design (FRN-infix owner = a phase) the construction
 logic lives here once, not duplicated per family.
 
 This module is PURE string assembly: it does NOT perceive structure. The caller
@@ -13,13 +13,13 @@ fail-closed — and asks this engine to spell the name. Keeping perception out o
 the builder is what makes it safely reusable and free of false positives.
 
 Coverage in a phase = the OPSIN-round-trippable plain forms:
-  * chalcogen / peroxo infix replacement on a retained acid (``carbonoperoxoic``,
+  * chalcogen / peroxo infix replacement on a retained acid  (``carbonoperoxoic``,
     ``carbonodithioic``, ``carbonotrithioic``)
-  * the =O -> =NH imido replacement (``carbonimidic``,
+  * the =O -> =NH imido replacement                          (``carbonimidic``,
     ``carbamimidic``)
-  * multiplicative poly-acids (``dicarbonic``,
+  * multiplicative poly-acids                                (``dicarbonic``,
     ``tricarbonic``)
-  * acyl-halide functional-class words (``phosphoryl
+  * acyl-halide functional-class words                       (``phosphoryl
     trichloride``, ``sulfuryl dichloride``)
 The italic O/S/Se tautomer-locant word-forms (``carbonothioic S-acid``) are
 DEFERRED to a phase — OPSIN rejects the word-form, so they require name-exact
@@ -34,9 +34,9 @@ from ..data.multipliers import multiplier_table
 _MULT = multiplier_table(6, one="")
 
 # --- a phase: ACYL-PREFIX TABLE (SHARED — a phase consumes it) -
-# /.1.4: an acyl prefix is formed from the acid name by changing
+# an acyl prefix is formed from the acid name by changing
 # 'ic acid' -> 'oyl', EXCEPT the retained -oryl / nitroryl forms for the -oric /
-# nitric (0-skeletal =O) acids (BB L36037-36046: the rule would give 'phosphoroyl'
+# nitric (0-skeletal =O) acids (the Blue Book: the rule would give 'phosphoroyl'
 # but 'phosphoryl' is retained). Keyed by (element, =E token, skeletal C+H count on
 # the central atom): 0 -> the -oryl exception (or -oyl for thio/imido/nitrido), 1 ->
 # -onoyl, 2 -> -inoyl. This table is chapter-67-owned; a phase
@@ -45,37 +45,37 @@ _MULT = multiplier_table(6, one="")
 # a example; (rule) = the 'ic acid'->'oyl' rule applied to a real acid.
 ACYL_PREFIX_TABLE = {
     # =O fundamental acyl groups
-    ("P", "oxo", 0): "phosphoryl",       # phosphoric (BB L36044, retained -oryl)
-    ("P", "oxo", 1): "phosphonoyl",      # phosphonic (BB L36049)
-    ("P", "oxo", 2): "phosphinoyl",      # phosphinic (BB L36050)
-    ("As", "oxo", 0): "arsoryl",         # arsoric (BB L36045, retained -oryl)
-    ("As", "oxo", 1): "arsonoyl",        # arsonic (rule)
-    ("As", "oxo", 2): "arsinoyl",        # arsinic (rule)
-    ("Sb", "oxo", 0): "stiboryl",        # stiboric (BB L36046, retained -oryl)
-    ("Sb", "oxo", 1): "stibonoyl",       # stibonic (rule)
-    ("Sb", "oxo", 2): "stibinoyl",       # stibinic (rule)
+    ("P", "oxo", 0): "phosphoryl",       # phosphoric (the Blue Book, retained -oryl)
+    ("P", "oxo", 1): "phosphonoyl",      # phosphonic (the Blue Book)
+    ("P", "oxo", 2): "phosphinoyl",      # phosphinic (the Blue Book)
+    ("As", "oxo", 0): "arsoryl",         # arsoric (the Blue Book, retained -oryl)
+    ("As", "oxo", 1): "arsonoyl",        # arsonic     (rule)
+    ("As", "oxo", 2): "arsinoyl",        # arsinic     (rule)
+    ("Sb", "oxo", 0): "stiboryl",        # stiboric (the Blue Book, retained -oryl)
+    ("Sb", "oxo", 1): "stibonoyl",       # stibonic    (rule)
+    ("Sb", "oxo", 2): "stibinoyl",       # stibinic    (rule)
     # =S thioacyl groups
-    ("P", "thio", 0): "phosphorothioyl", # (BB L36132; 'thiophosphoryl' is the alt)
+    ("P", "thio", 0): "phosphorothioyl", # (the Blue Book; 'thiophosphoryl' is the alt)
     ("P", "thio", 1): "phosphonothioyl", # (rule)
-    ("P", "thio", 2): "phosphinothioyl", # phosphinothioic -> -oyl (rule; BB L35724 acid)
+    ("P", "thio", 2): "phosphinothioyl", # phosphinothioic -> -oyl (rule; the Blue Book acid)
     ("As", "thio", 0): "arsorothioyl",   # (rule)
     # =NH imidoacyl groups
     ("P", "imido", 0): "phosphorimidoyl",  # (rule)
-    ("P", "imido", 1): "phosphonimidoyl",  # (rule; BB L35610 acid phosphinimidic sibling)
-    ("P", "imido", 2): "phosphinimidoyl",  # (BB L36150)
-    ("As", "imido", 0): "arsorimidoyl",    # (BB L36136)
+    ("P", "imido", 1): "phosphonimidoyl",  # (rule; the Blue Book acid phosphinimidic sibling)
+    ("P", "imido", 2): "phosphinimidoyl",  # (the Blue Book)
+    ("As", "imido", 0): "arsorimidoyl",    # (the Blue Book)
     # =N (nitrido) acyl group
-    ("P", "nitrido", 0): "phosphoronitridoyl",  # (BB L36162)
+    ("P", "nitrido", 0): "phosphoronitridoyl",  # (the Blue Book)
 }
 
 
 def acyl_prefix_for(element: str, chalcogen: str = "oxo",
                     skeletal: int = 0) -> Optional[str]:
-    """ acyl PREFIX base name for a mononuclear P/As/Sb acid core, or
+    """acyl PREFIX base name for a mononuclear P/As/Sb acid core, or
     ``None`` if the cell is not tabled (fail-closed). ``chalcogen`` is the =E token
     ('oxo'/'thio'/'imido'/'nitrido'); ``skeletal`` is the C + H count on the central
     atom (0 -> the -oryl exception, 1 -> -onoyl, 2 -> -inoyl). SHARED export: a phase
-     must look up acyl names here, never re-spell them.
+    must look up acyl names here, never re-spell them.
 
         acyl_prefix_for("P", "oxo", 0) -> "phosphoryl"
         acyl_prefix_for("As", "oxo", 0) -> "arsoryl"
@@ -83,26 +83,26 @@ def acyl_prefix_for(element: str, chalcogen: str = "oxo",
     """
     return ACYL_PREFIX_TABLE.get((element, chalcogen, skeletal))
 
-# --- W3-P10 /: class infixes for the mononuclear-P
+# --- W3-P10 (/): class infixes for the mononuclear-P
 # oxoacid functional-replacement engine. Each combining form carries a trailing
 # linking ``o`` that is elided before a vowel. The chalcogen /
 # peroxo infixes (thio/seleno/telluro/peroxo) do NOT belong here — they never
-# elide their ``o`` and are spelled by:func:`build_frn_acid_name`. Keyed by the
+# elide their ``o`` and are spelled by :func:`build_frn_acid_name`. Keyed by the
 # combining form so the builder both validates the infix and orders it
 # alphabetically. ---
 _CLASS_INFIX = {
-    # halido (1); cited in alphabetical order among themselves)
+    # halido (cited in alphabetical order among themselves)
     "bromido", "chlorido", "fluorido", "iodido",
-    # pseudohalido (2); alphabetical)
+    # pseudohalido (alphabetical)
     "azido", "cyanatido", "cyanido", "isocyanatido", "isocyanido",
     "isothiocyanatido", "thiocyanatido",
-    # amido / hydrazido / nitrido (3)-(5))
+    # amido / hydrazido / nitrido (-(5))
     "amido", "hydrazido", "nitrido",
 }
 
 
 def _elide_o_before_vowel(word: str) -> str:
-    """: elide a linking ``o`` immediately before a vowel. Applied to
+    """elide a linking ``o`` immediately before a vowel. Applied to
     the class-infix acid stems only (chalcogen infixes are never routed here, so
     their protected ``o`` is untouched)."""
     return re.sub(r"o(?=[aeiou])", "", word)
@@ -111,17 +111,17 @@ def _elide_o_before_vowel(word: str) -> str:
 def build_p_frn_acid_name(front_prefix: str, parent_stem: str,
                           infix_counts: Dict[str, int]) -> Optional[str]:
     """Spell a mononuclear noncarbon-oxoacid functional-replacement acid
-     whose replacements are class infixes (amido / halido /
+    whose replacements are class infixes (amido / halido /
     pseudohalido), NOT chalcogen infixes.
 
-    ``front_prefix`` — already-assembled detachable-prefix string cited in front
+    ``front_prefix``  — already-assembled detachable-prefix string cited in front
                         (organyl on P: ``"methyl"`` / ``"phenyl"``; or the
                         N-locant amido substituents: ``"N,N-dimethyl"``). ``""``
                         for the bare parent.
-    ``parent_stem`` — parent-acid stem WITHOUT its linking vowel: ``"phosphor"``
+    ``parent_stem``   — parent-acid stem WITHOUT its linking vowel: ``"phosphor"``
                         (phosphoric), ``"phosphon"`` (phosphonic), ``"phosphin"``
                         (phosphinic), ``"arsor"``/``"arson"`` etc.
-    ``infix_counts`` — ``{combining-form: multiplicity}`` for the class infixes
+    ``infix_counts``  — ``{combining-form: multiplicity}`` for the class infixes
                         present, e.g. ``{"amido": 1}`` / ``{"chlorido": 1}`` /
                         ``{"cyanatido": 1}``.
 
@@ -145,9 +145,9 @@ def build_p_frn_acid_name(front_prefix: str, parent_stem: str,
 def build_p_frn_acid_stem_word(front_prefix: str, parent_stem: str,
                                infix_counts: Dict[str, int]) -> Optional[str]:
     """The class-infix FRN acid name WITHOUT the trailing ``" acid"`` — i.e. the
-    ``"{front}{stem}o{infixes}ic"`` stem word that:func:`build_p_frn_acid_name`
+    ``"{front}{stem}o{infixes}ic"`` stem word that :func:`build_p_frn_acid_name`
     appends ``" acid"`` to, and that the halide / amide builders append a class
-    word to / derive the halide/amide from the same acid
+    word to (/ derive the halide/amide from the same acid
     stem). Fail-closed (``None``) for an unknown infix or out-of-range count.
 
         build_p_frn_acid_stem_word("N,N-dimethyl", "phosphor", {"amido": 1})
@@ -165,7 +165,7 @@ def build_p_frn_acid_stem_word(front_prefix: str, parent_stem: str,
     return f"{front_prefix}{stem_word}"
 
 # FRN infix combining forms inserted before the ``-ic acid`` ending
-# /. The chalcogen/peroxo infixes take the linking ``o``
+# (/). The chalcogen/peroxo infixes take the linking ``o``
 # of the parent stem; the nitrogen infix ``imido`` is contracted to ``imid`` and
 # attaches WITHOUT the linking ``o`` (``carbonimidic``, not ``carbonoimidic``).
 _CHALCOGEN_INFIX = {"thio", "peroxo", "seleno", "telluro"}
@@ -183,10 +183,10 @@ def build_frn_acid_name(base_stem: str, infix: str, count: int = 1) -> Optional[
     Examples::
 
         build_frn_acid_name("carbon", "peroxo", 1) -> "carbonoperoxoic acid"
-        build_frn_acid_name("carbon", "thio", 2) -> "carbonodithioic acid"
-        build_frn_acid_name("carbon", "thio", 3) -> "carbonotrithioic acid"
-        build_frn_acid_name("carbon", "imido", 1) -> "carbonimidic acid"
-        build_frn_acid_name("carbam", "imido", 1) -> "carbamimidic acid"
+        build_frn_acid_name("carbon", "thio", 2)   -> "carbonodithioic acid"
+        build_frn_acid_name("carbon", "thio", 3)   -> "carbonotrithioic acid"
+        build_frn_acid_name("carbon", "imido", 1)  -> "carbonimidic acid"
+        build_frn_acid_name("carbam", "imido", 1)  -> "carbamimidic acid"
     """
     if count not in _MULT:
         return None
@@ -194,12 +194,12 @@ def build_frn_acid_name(base_stem: str, infix: str, count: int = 1) -> Optional[
         # carbon + o + [di|tri] + thio + ic acid
         return f"{base_stem}o{_MULT[count]}{infix}ic acid"
     if infix in _IMIDO_INFIX:
-        # carbon + imid + ic acid (linking o elided; multiplier rare, supported)
+        # carbon + imid + ic acid   (linking o elided; multiplier rare, supported)
         return f"{base_stem}{_MULT[count]}{_IMIDO_INFIX[infix]}ic acid"
     return None
 
 
-# --- a phase /.1.3): MULTI-infix mononuclear carbonic/carbamic FRN
+# --- a phase: MULTI-infix mononuclear carbonic/carbamic FRN
 # acid. Generalises build_frn_acid_name to a co-occurring set of =X (imido /
 # hydrazono) and chalcogen/peroxo (thio/seleno/telluro/peroxo) replacements on ONE
 # carbonic/carbamic centre, e.g. carbonimidothioic acid (HS-C(=NH)-OH) and
@@ -210,7 +210,7 @@ def build_frn_acid_name(base_stem: str, infix: str, count: int = 1) -> Optional[
 _CARBONIC_NX_INFIX = {"imido": ("imido", "imid"),      # (medial, final-before-ic)
                       "hydrazono": ("hydrazono", "hydrazon")}
 # (the Blue Book): the halide infixes of carbonic acid,
-# 'Cl-C(=NH)-OH carbonochloridimidic acid (PIN)' (:30881); the final 'o' of a
+# 'Cl-C(=NH)-OH carbonochloridimidic acid (PIN)'; the final 'o' of a
 # medial infix is elided before a vowel ('chlorid' + 'imid').
 _CARBONIC_HALIDE_INFIX = {"fluorido", "chlorido", "bromido", "iodido"}
 
@@ -218,17 +218,17 @@ _CARBONIC_HALIDE_INFIX = {"fluorido", "chlorido", "bromido", "iodido"}
 def build_carbonic_mono_frn(base_stem: str,
                             infix_counts: Dict[str, int]) -> Optional[str]:
     """Spell a mononuclear carbonic/carbamic functional-replacement acid carrying a
-    SET of FRN infixes /.1.3). ``base_stem`` is ``"carbon"`` or
+    SET of FRN infixes. ``base_stem`` is ``"carbon"`` or
     ``"carbam"``; ``infix_counts`` maps an infix in
     ``{thio, seleno, telluro, peroxo, imido, hydrazono}`` to its multiplicity.
-    Infixes are cited in ALPHABETICAL order /, the =X infix
+    Infixes are cited in ALPHABETICAL order (/), the =X infix
     contracted only when it is final. Fail-closed (``None``) for an unknown infix,
     an out-of-range count, or an empty set.
 
         build_carbonic_mono_frn("carbon", {"imido": 1, "thio": 1})
             -> "carbonimidothioic acid"
-        build_carbonic_mono_frn("carbam", {"peroxo": 1}) -> "carbamoperoxoic acid"
-        build_carbonic_mono_frn("carbon", {"peroxo": 2}) -> "carbonodiperoxoic acid"
+        build_carbonic_mono_frn("carbam", {"peroxo": 1})   -> "carbamoperoxoic acid"
+        build_carbonic_mono_frn("carbon", {"peroxo": 2})   -> "carbonodiperoxoic acid"
         build_carbonic_mono_frn("carbon", {"hydrazono": 1})-> "carbonohydrazonic acid"
         build_carbonic_mono_frn("carbam", {"imido": 1, "seleno": 1})
             -> "carbamimidoselenoic acid"
@@ -264,19 +264,19 @@ def build_carbonic_mono_frn(base_stem: str,
     return f"{linked}ic acid"
 
 
-# --- a phase: acid-HALIDE / -AMIDE functional-class builders /
-#. Siblings of build_p_frn_acid_name: same acid stem word, but the
+# --- a phase: acid-HALIDE / -AMIDE functional-class builders (/
+#). Siblings of build_p_frn_acid_name: same acid stem word, but the
 # molecule has NO -OH left (oh_count == 0) so it is not class 'acid' — the class
 # word is a halide / pseudohalide / amide / hydrazide instead. SHARED with a phase
-# chalcogen acid halides/amides). Pure string assembly; the caller perceives
+# (chalcogen acid halides/amides). Pure string assembly; the caller perceives
 # the shape and assembles the acid stem word (via build_p_frn_acid_name minus its
 # ' acid', or a bare -ous / -ic / -amidic stem word). ---
 
-# (b) seniority order of the halide / pseudohalide class words, most
-# senior first; several are cited in this order for the acid, this list
+# seniority order of the halide / pseudohalide class words, most
+# senior first; several are cited in this order (for the acid, this list
 # for the class words). Verbatim from the BB list "Br, Cl, F, I, N3, CN, NC, NCO,
-# ONC" (BB L35769). 'diphenylphosphinous chloride', 'phenylphosphonous bromide
-# chloride' (BB L35712, L35718): different halides are each a class word, cited in
+# ONC" (the Blue Book). 'diphenylphosphinous chloride', 'phenylphosphonous bromide
+# chloride' (the Blue Book): different halides are each a class word, cited in
 # this order; identical halides are multiplied ('dichloride').
 _HALIDE_CLASS_ORDER = (
     "bromide", "chloride", "fluoride", "iodide",          # halides
@@ -290,16 +290,16 @@ def build_p_frn_halide_name(acid_stem_word: str,
                             halide_counts: Dict[str, int]) -> Optional[str]:
     """Spell a mononuclear noncarbon-oxoacid HALIDE / pseudohalide.
 
-    ``acid_stem_word`` — the acid name with the trailing ``" acid"`` stripped:
+    ``acid_stem_word``  — the acid name with the trailing ``" acid"`` stripped:
                           ``"phenylphosphonous"`` (BB ``phenylphosphonous
                           dichloride``), ``"phenylphosphonic"``,
                           ``"diphenylphosphinous"``, or an FRN-infixed stem such
                           as ``"N,N-dimethylphosphoramidic"`` (BB
                           ``N,N-dimethylphosphoramidic dichloride``).
-    ``halide_counts`` — ``{class-word: multiplicity}`` for the halide /
+    ``halide_counts``   — ``{class-word: multiplicity}`` for the halide /
                           pseudohalide principal groups, e.g. ``{"chloride": 2}``
                           or ``{"bromide": 1, "chloride": 1}``. The class words are
-                          cited in:data:`_HALIDE_CLASS_ORDER`; identical ones are
+                          cited in :data:`_HALIDE_CLASS_ORDER`; identical ones are
                           multiplied.
 
     Returns ``None`` (fail-closed) for an unknown class word or out-of-range count.
@@ -336,14 +336,14 @@ def record_halide_name_label(name: Optional[str], halide_counts: Dict[str, int])
     * A halide and a pseudohalide on one centre: (the Blue Book), "In accordance with the
       seniority order of halides and pseudohalides, names are formed on the basis of the senior class": the halide
       is the class word and the pseudohalide is a functional-replacement infix of the acid,
-      '(CH3)2N-P(O)(NCO)Cl N,N-dimethylphosphoramidisocyanatidic chloride (PIN)' (:35730), not '...phosphoramidic
+      '(CH3)2N-P(O)(NCO)Cl N,N-dimethylphosphoramidisocyanatidic chloride (PIN)', not '...phosphoramidic
       chloride isocyanate'.
     * A halide of an antimony acid with an organyl on the centre keeps the functional class PIN (user decision
-      2026-11-01): Acid halides and pseudohalides (:35706) forms the PIN "by adding the class name(s) of a
-      halide or pseudohalide to that of the acid" ('diphenylstibinous isocyanate (PIN)',:35714), and
-      General methodology (:39053) says "Preferred names of acyclic phosphorus, arsenic, and antimony compounds are
-      functional class names (see ". The lone substitutive example 'bromodi(ethenyl)stibane (PIN; substitutive
-      name)' of (:39747) is a valid name below the PIN here."""
+      2026-11-01): Acid halides and pseudohalides forms the PIN "by adding the class name(s) of a
+      halide or pseudohalide to that of the acid" ('diphenylstibinous isocyanate (PIN)'), and
+      General methodology says "Preferred names of acyclic phosphorus, arsenic, and antimony compounds are
+      functional class names ". The lone substitutive example 'bromodi(ethenyl)stibane (PIN; substitutive
+      name)' of is a valid name below the PIN here."""
     if not name:
         return name
     mixed = any(w in _HALIDE_WORDS for w in halide_counts) and any(w not in _HALIDE_WORDS for w in halide_counts)
@@ -359,15 +359,15 @@ def build_p_frn_amide_name(acid_stem_word: str, kind: str = "amide",
                            count: int = 1) -> Optional[str]:
     """Spell a mononuclear noncarbon-oxoacid AMIDE / hydrazide.
 
-    ``acid_stem_word`` — the acid name minus ``" acid"`` (including any N-/P-
+    ``acid_stem_word``  — the acid name minus ``" acid"`` (including any N-/P-
                           substituent prefixes already assembled), e.g.
                           ``"N,N,P,P-tetramethylphosphinic"`` (BB
                           ``N,N,P,P-tetramethylphosphinic amide``) or
                           ``"P-phenylphosphonic"`` for a diamide.
-    ``kind`` — ``"amide"`` or ``"hydrazide"``: the class
+    ``kind`` — ``"amide"`` or ``"hydrazide"`` (the class
                           word when every -OH is replaced by -NH2 / -NH-NH2 and the
                           amide/hydrazide is the principal group).
-    ``count`` — multiplicity of the class word (``"diamide"``).
+    ``count``           — multiplicity of the class word (``"diamide"``).
 
     Returns ``None`` (fail-closed) for an unknown class or out-of-range count.
 
@@ -386,7 +386,7 @@ def build_p_frn_amide_name(acid_stem_word: str, kind: str = "amide",
 
 
 def build_polyacid_name(base_acid_name: str, count: int) -> Optional[str]:
-    """Spell a multiplicative poly-acid /: multiplier + acid.
+    """Spell a multiplicative poly-acid (/): multiplier + acid.
 
     ``build_polyacid_name("carbonic acid", 2) -> "dicarbonic acid"``.
     """

@@ -53,7 +53,7 @@ class TestHWPrefixes:
 
     @pytest.mark.unit
     def test_mercury_is_deleted_from_hantzsch_widman(self):
-        """ [BBv2:8218]: "... and mercury has been deleted."
+        """[BBv2:8218]: "... and mercury has been deleted."
 
         This case used to assert ``get_hw_prefix('Hg') == 'mercura'``. The Blue
         Book removed mercury from the Hantzsch-Widman system, and Hg is in
@@ -102,8 +102,8 @@ class TestHeteroatomPriority:
         ('Sn', 12),
         ('Pb', 13),
         ('B', 14),
-        ('Al', 15),   # ERRATA-01: added per (b) expansion
-        ('Ga', 16),   # ERRATA-01: added per (b) expansion
+        ('Al', 15),   # ERRATA-01: added per expansion
+        ('Ga', 16),   # ERRATA-01: added per expansion
         # -T2b: In and Tl complete Table 2.4's own seniority order, whose
         # last four entries are Al > Ga > In > Tl [BBv2:8244-8248]. They were
         # missing while B..Ga were present, so both fell through to 999 and TIED
@@ -240,7 +240,7 @@ class TestHWStemsHelpers:
     def test_heteroatoms_use_inane_set(self):
         """Test HETEROATOMS_USE_INANE set contents.
 
-         / Table 2.7: the SATURATED 6-ring '-inane' ending applies
+        / Table 2.7: the SATURATED 6-ring '-inane' ending applies
         to class 6B (N, Si, Ge, Sn, Pb) AND class 6C (P, As, Sb, B, Al, Ga, In,
         Tl, and the halogens). Wave-2 P5 fused Task 9 corrected the set: the
         earlier pin omitted the halogens and Al/Ga/In/Tl (6C atoms whose
@@ -254,7 +254,7 @@ class TestHWStemsHelpers:
     def test_heteroatoms_use_inine_set(self):
         """Test HETEROATOMS_USE_ININE (class 6C) set contents.
 
-         / Table 2.7 class 6C (F, Cl, Br, I, P, As, Sb, B, Al, Ga,
+        / Table 2.7 class 6C (F, Cl, Br, I, P, As, Sb, B, Al, Ga,
         In, Tl): an UNSATURATED 6-ring bearing any of these takes the '-inine'
         ending (1,4-oxaphosphinine, 1,3,5-triphosphinine). Added Wave-2 P5
         fused Task 9."""

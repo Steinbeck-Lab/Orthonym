@@ -1,6 +1,6 @@
 """A stereo name whose OPSIN reading differs from the input only where OPSIN ranks a mancude ring without averaging.
 
- "Mancude rings and ring systems" (the Blue Book): "For mancude heterocycles, each duplicate atom is
+"Mancude rings and ring systems" (the Blue Book): "For mancude heterocycles, each duplicate atom is
 given an atomic number that is the mean of what it would have if the double bonds were located at each of the possible
 positions." The CIP engine of record (``centres``, ``perception/centres_bridge.py``) applies that rule; OPSIN 2.9.0
 does not (the OPSIN maintainer, dan2097/opsin#349, 2026-10-31: "a lack of support for atomic number averaging in
@@ -8,7 +8,7 @@ mancude rings in OPSIN's CIP implementation"). At a stereo unit whose ranking th
 input's configuration the other letter, so a correct name reads back as the other stereoisomer at that unit, and the
 read-back declines it.
 
-The judge,:func:`cip_dialect_name`, ships such a name at the best-effort tier only (the default tier keeps the
+The judge, :func:`cip_dialect_name`, ships such a name at the best-effort tier only (the default tier keeps the
 decision of 2026-10-31 to decline it), when the disagreement is proven to be exactly that rule:
 
 1. D = the stereo units whose label of record differs from the ``centres`` label with the averaging turned off on
@@ -136,7 +136,7 @@ def cip_dialect_name(flat_name: str, smiles: str) -> Optional[Tuple[str, str]]:
             target = swapped.GetAtomWithIdx(idx) if kind == "atom" else swapped.GetBondWithIdx(idx)
             target.SetProp("_CIPCode", _SWAP[label])
         swapped.SetProp(_CIP_ASSIGNED_PROP, "1")
-        # each descriptor at the front of the part it relates to, the Blue Book), placed with the
+        # each descriptor at the front of the part it relates to (the Blue Book), placed with the
         # letters OPSIN reads right (``rules.prefix_stereo``): the twin; the name cites the same places and locants
         # with the record's letters at the units of D
         from ..rules.prefix_stereo import place_pair_by_scope

@@ -51,12 +51,12 @@ TRIVIAL_ACID_TO_ACYLATE = {
     # systematic acid names". That is backwards for a preferred IUPAC name: it
     # takes a stem that is ALREADY the PIN and converts it into one that is not.
     #
-    # "Systematic names" (the Blue Book heading:29858, rule:29860) --
-    # "Except for formic acid, acetic acid, oxalic acid (see, and
-    # oxamic acid (see, systematically formed names are preferred
+    # "Systematic names" (the Blue Book heading, rule) --
+    # "Except for formic acid, acetic acid, oxalic acid, and
+    # oxamic acid, systematically formed names are preferred
     # IUPAC names; the names given in are retained names for use in
     # general nomenclature." The Blue Book prints (PIN) on the systematic side
-    # of every fatty row::29787 "palmitic acid hexadecanoic acid (PIN)".
+    # of every fatty row: "palmitic acid hexadecanoic acid (PIN)".
     #
     # Re-adding any of them silently reverts the fix: with the count map in
     # rules/esters.py corrected but these rows present, all five esters STILL
@@ -83,12 +83,12 @@ CHAIN_TO_ACYLATE = {
 
 # "Retained names as preferred IUPAC names" (the Blue Book):
 # "Only the following five carboxylic acids retained names and are also
-# preferred IUPAC names. All can be functionalized..." (:29717): formic acid
-# (PIN):29719, oxalic acid (PIN), acetic acid (PIN):29725, benzoic acid (PIN),
+# preferred IUPAC names. All can be functionalized ...": formic acid
+# (PIN), oxalic acid (PIN), acetic acid (PIN), benzoic acid (PIN),
 # oxamic acid (PIN). The list is closed, so this is the whole table, keyed by
 # the RDKit canonical SMILES of the UNSUBSTITUTED acid. An ester is a
 # functionalization: its anion word comes from this PIN ('ethyl acetate (PIN)'
-#:31667; 'methylene acetate formate (PIN)':31840), never from the systematic
+#; 'methylene acetate formate (PIN)'), never from the systematic
 # 'ethanoic'/'methanoic' stem a composer builds for the bare acid.
 RETAINED_PIN_CARBOXYLIC_ACIDS = {
     "O=CO": "formic acid",

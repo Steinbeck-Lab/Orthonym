@@ -7,10 +7,10 @@ path wrote plain SMILES at its first step, which keeps no stereo group, and name
 configuration of the group members cleared, which holds for a racemate and for an unknown
 enantiomer; the members of an absolute (``a``) group and the ungrouped centres keep theirs.
 
-Blue Book 'Racemates' (the Blue Book),:45916: 'Racemates may be denoted by using
-the prefix rac cited at the front of the name of one enantiomer... This prefix rac with plain
-stereodescriptors is preferred in preferred IUPAC names'; the example at:45940 is
-'rac-(2R)-2-bromobutane (PIN)'. 'Relative configuration' (:45901) for 'rel'.
+Blue Book 'Racemates' (the Blue Book),: 'Racemates may be denoted by using
+the prefix rac cited at the front of the name of one enantiomer ... This prefix rac with plain
+stereodescriptors is preferred in preferred IUPAC names'; the example at is
+'rac-(2R)-2-bromobutane (PIN)'. 'Relative configuration' for 'rel'.
 
 Program 20 (2026-11-08) builds that PIN spelling when the whole configuration is one AND or OR group
 (``orthonym.assembly.stereo_group_names``: 'rac-'/'rel-' + the name of the enantiomer whose leading
@@ -33,12 +33,12 @@ pytestmark = pytest.mark.opsin_gate
 
 # (input, atom indices of the AND/OR group members, name at the wider tiers)
 GROUPED = [
-    # one OR centre has no relative configuration relates a unit to another): no 'rel'
+    # one OR centre has no relative configuration (relates a unit to another): no 'rel'
     ("C[C@H](O)CC |o1:1|", [1], "butan-2-ol"),
 ]
 
 # an ester name does not start with its descriptor block, where the book places 'rac': the wider tiers give the
-# general form 'RS':45914 "the stereodescriptors such as 'RS', 'SR', etc. that may be used in general
+# general form 'RS' ("the stereodescriptors such as 'RS', 'SR', etc. that may be used in general
 # nomenclature"), labelled below the PIN; the PIN-only tier declines as before (program 20)
 GENERAL = [
     ("CC(C)[C@@H](C(=O)OC)N |&1:3|", "methyl (2RS)-2-amino-3-methylbutanoate"),
@@ -58,7 +58,7 @@ def test_a_group_inside_the_name_takes_the_general_form_below_the_pin(smiles, ex
 # change-asserted-value (program 20, 2026-11-08): these were GROUPED rows ('butan-2-ol',
 # '2-aminopropanoic acid', '3-methylpentan-2-ol' declined at the default tier). Source:
 # 'Racemates' (the Blue Book) "This prefix rac with plain stereodescriptors is preferred in
-# preferred IUPAC names... the stereodescriptor... is cited for the chirality center having the lowest
+# preferred IUPAC names ... the stereodescriptor ... is cited for the chirality center having the lowest
 # locant", ':45940 rac-(2R)-2-bromobutane (PIN)'. Independent check: OPSIN reads the name without 'rac-'
 # to the drawn structure or its mirror image (RDKit keys, test below). Mutation: the code before program
 # 20 fails every row (it declines them).
@@ -123,9 +123,9 @@ def test_wider_tiers_name_the_structure_without_the_group_configuration(
     row = _engine(tier).name_tiered(smiles)
     assert row["name"] == expected
     assert row["tier"] == "systematic_verified" and row["is_pin"] is False
-    # OPSIN reads the name as the structure with the members' configuration cleared...
+    # OPSIN reads the name as the structure with the members' configuration cleared ...
     assert opsin_key(row["name"]) == mol_key_without_stereo_of(smiles, members)
-    #... and not as the enantiomer the SMILES draws (the name of the group is not that one)
+    # ... and not as the enantiomer the SMILES draws (the name of the group is not that one)
     assert opsin_key(row["name"]) != rdkit_key(smiles.split(" |")[0])
     # every public entry gives the same name
     o = _engine(tier)
@@ -253,7 +253,7 @@ def test_the_group_of_a_meso_compound_clears_nothing():
     # one centre of two: inverting it gives the other diastereomer, not the same compound (the chiral
     # diol with both centres in one group is named 'rac-'/'rel-' now: PREFIXED above). change-asserted-value
     # (program 20 part 2): was '(2R)-butane-2,3-diol' (the AND centre left out); the group beside the absolute
-    # centre is the mixture of the (R,R) diol and the meso diol: 'RS':45914, general nomenclature).
+    # centre is the mixture of the (R,R) diol and the meso diol: 'RS' (general nomenclature).
     ("C[C@H](O)[C@H](O)C |&1:1|", "(2R,3RS)-butane-2,3-diol"),   # same from every drawing (review 2026-11-08)
 ])
 def test_a_group_that_does_not_invert_to_itself_is_still_cleared(smiles, expected):

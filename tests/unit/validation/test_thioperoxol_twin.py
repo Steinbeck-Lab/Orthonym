@@ -1,4 +1,4 @@
-"""Thioperoxol names,: a name ships only when something reads it back.
+"""Thioperoxol names: a name ships only when something reads it back.
 
 OPSIN 2.9.0 has no grammar for the suffixes '-SO-thioperoxol' and '-OS-thioperoxol', so the name of
 every R-S-OH and R-O-SH used to ship with NO read-back (the ``thioperoxol`` grammar-gap carve-out: any
@@ -14,20 +14,20 @@ The rules:
 * THE SUFFIXES 'SO-THIOPEROXOL', AND CHALOGEN ANALOGUES (the Blue Book): "The suffixes
   SO-thioperoxol and its chalcogen analogues are now introduced to replace the suffix 'sulfenic acid' and
   its chalcogen analogues that were discarded in the 1993 recommendations." and 'CH3-S-OH
-  methane-SO-thioperoxol (PIN) (not methanesulfenic acid)' (:24326): the Blue Book equates the two names
+  methane-SO-thioperoxol (PIN) (not methanesulfenic acid)': the Blue Book equates the two names
   of the group -S-OH, so 'X-sulfenic acid' is a spelling of the same structure that OPSIN reads.
-* Chalcogen analogues of hydroperoxides (:27961), (:27963): "Method (1) generates
-  preferred IUPAC names." (:27970); Table 6.1 "Suffixes denoting peroxols (hydroperoxides) modified by
-  functional replacement nomenclature" (:27972): -S-OH is '-SO-thioperoxol', -O-SH is '-OS-thioperoxol';
-  'CH3-SOH (2) S-methyl thiohydroperoxide (no longer methanesulfenic acid)' (:27990).
-* Basic functional suffixes (:17456): "The suffix 'peroxol', for -OOH, has been added to the list
+* Chalcogen analogues of hydroperoxides,: "Method (1) generates
+  preferred IUPAC names."; Table 6.1 "Suffixes denoting peroxols (hydroperoxides) modified by
+  functional replacement nomenclature": -S-OH is '-SO-thioperoxol', -O-SH is '-OS-thioperoxol';
+  'CH3-SOH (2) S-methyl thiohydroperoxide (no longer methanesulfenic acid)'.
+* Basic functional suffixes: "The suffix 'peroxol', for -OOH, has been added to the list
   of basic suffixes. It is modified by functional replacement generating the suffixes '-OS-thioperoxol' for
-  -OSH, and '-SO-thioperoxol' for -SOH." (:17460): '-OS-thioperoxol' is 'peroxol' with its second oxygen
+  -OSH, and '-SO-thioperoxol' for -SOH.": '-OS-thioperoxol' is 'peroxol' with its second oxygen
   replaced by sulfur, so the name with 'peroxol' for the suffix is the name of the structure with that
   sulfur an oxygen.
-* Anions derived from hydroxy compounds (:41011): 'CH3-CH2-S-O- ethane(SO-thioperoxolate)
+* Anions derived from hydroxy compounds: 'CH3-CH2-S-O- ethane(SO-thioperoxolate)
   (PIN) (ethylsulfanyl)oxidanide (not ethanesulfenate; sulfenic acids are no longer recommended; see
-  ' (:41035).
+  )'.
 
 The engine reads the name back through the spelling of the same structure that OPSIN reads:
 ``X-sulfenic acid`` / ``X-sulfenate`` for -S-OH / -S-O-, ``X-peroxol`` (with the structure's -O-S-H made
@@ -39,9 +39,9 @@ readable": at best-effort, prefer the OPSIN-readable systematic name when the PI
 keeps the PIN): a general tier (valid, complete, best-effort) ships the name OPSIN reads, the name by prefixes the
 book gives the group where it is not the principal characteristic group, Chalcogen analogues of
 hydroperoxides (the Blue Book), "(1) by using prefixes such as 'hydroperoxy', –OOH; 'disulfanyl', –SSH, or by
-combining simple prefixes, 'hydroxy' –OH; 'oxy-', –O–; 'sulfanyl', –SH; etc." (:28005), '3-(sulfanyloxy)propanenitrile
-(PIN)' (:28027), '4-[(hydroxysulfanyl)methyl]benzoic acid (PIN)' (:29962). The anion of -S-OH has no such name in the
-engine ('(ethylsulfanyl)oxidanide',,:41035, is not built), so its PIN spelling ships through the twin at
+combining simple prefixes, 'hydroxy' –OH; 'oxy-', –O–; 'sulfanyl', –SH; etc.", '3-(sulfanyloxy)propanenitrile
+(PIN)', '4-[(hydroxysulfanyl)methyl]benzoic acid (PIN)'. The anion of -S-OH has no such name in the
+engine ('(ethylsulfanyl)oxidanide', is not built), so its PIN spelling ships through the twin at
 every general tier, in the one pass (``twin_spellings.general_tier_twin_round_trip``). The PIN spelling of a neutral name
 is the safety net of a general tier, for a molecule that has no name OPSIN reads
 (``assembly.default_tier_offer.twin_last_resort_row``).
@@ -71,7 +71,7 @@ pytestmark = pytest.mark.opsin_gate
 
 # (smiles, the name the default tier gave: right by the independent check, CO audit 255 of 308)
 RIGHT = [
-    ("CSO", "methane-SO-thioperoxol"),  #:24326 verbatim
+    ("CSO", "methane-SO-thioperoxol"),  # verbatim
     ("ClCCSO", "2-chloroethane-1-SO-thioperoxol"),  # the decorated mutant of the carve-out certificate
     ("C=COS", "ethene-OS-thioperoxol"),
     ("CCCSO", "propane-1-SO-thioperoxol"),
@@ -81,7 +81,7 @@ RIGHT = [
     ("C(CSO)N", "2-aminoethane-1-SO-thioperoxol"),
     ("CCNCCOS", "2-(ethylamino)ethane-1-OS-thioperoxol"),
     ("C(SO)Cl", "chloromethane-SO-thioperoxol"),
-    ("C1CC1SO", "cyclopropane-SO-thioperoxol"),      # (c), see RING_MONOSUBSTITUTED
+    ("C1CC1SO", "cyclopropane-SO-thioperoxol"),      # see RING_MONOSUBSTITUTED
     ("CC(N)SO", "1-aminoethane-1-SO-thioperoxol"),
     ("CCC(C)SO", "butane-2-SO-thioperoxol"),
     ("N/C=C\\SO", "(1Z)-2-aminoethene-1-SO-thioperoxol"),
@@ -102,7 +102,7 @@ RIGHT = [
 # the anions of the -S-OH group: the best-effort tier gave no name for any of them while the default tier did (before the
 # twin shipped at a general tier); the engine builds no name OPSIN reads for them, so the gate ships the PIN spelling.
 # Anions derived from hydroxy compounds (the Blue Book): 'CH3-CH2-S-O- ethane(SO-thioperoxolate)
-# (PIN) (ethylsulfanyl)oxidanide (not ethanesulfenate;...)' (:41035): the parent without a locant is followed by the
+# (PIN) (ethylsulfanyl)oxidanide (not ethanesulfenate; ...)': the parent without a locant is followed by the
 # enclosed suffix; the producer spelled 'ethane-SO-thioperoxolate' and the name was labelled pin_verified.
 RIGHT_ANIONS = [
     ("CS[O-]", "methane(SO-thioperoxolate)"),
@@ -116,15 +116,15 @@ ANIONS_BELOW_PIN = [
     ("N/C=C\\S[O-]", "(1Z)-2-aminoethene-1-SO-thioperoxolate"),
     ("C=CS[O-]", "ethene-SO-thioperoxolate"),
 ]
-# (c) (the Blue Book) "The locant '1' is omitted:... (c) in monosubstituted homogeneous monocyclic
-# rings", 'cyclohexanethiol (PIN)' (:2917 examples): the ring carries the suffix and nothing else
+# (the Blue Book) "The locant '1' is omitted: ... (c) in monosubstituted homogeneous monocyclic
+# rings", 'cyclohexanethiol (PIN)' (examples): the ring carries the suffix and nothing else
 RING_MONOSUBSTITUTED = [
     ("C1CCCCC1SO", "cyclohexane-SO-thioperoxol"),
     ("C1CCCCC1OS", "cyclohexane-OS-thioperoxol"),
     ("C1CC1OS", "cyclopropane-OS-thioperoxol"),
     ("C1CCCC1SO", "cyclopentane-SO-thioperoxol"),
 ]
-# a second substituent restores the locant,:2869)
+# a second substituent restores the locant
 RING_DISUBSTITUTED = [
     ("CC1(SO)CCCCC1", "1-methylcyclohexane-1-SO-thioperoxol"),
     ("CC1CCCCC1OS", "2-methylcyclohexane-1-OS-thioperoxol"),
@@ -135,7 +135,7 @@ RING_DISUBSTITUTED = [
 # -SSH groups, like -OH and -SH, decorate the skeletal atom they are bonded to, there is no exocyclic-carbon
 # suffix form of them, so the CH2 holds the suffix and is the parent: SENIORITY ORDER FOR PARENT
 # STRUCTURES (the Blue Book), "The senior parent structure has the maximum number of substituents
-# corresponding to the principal characteristic group (suffix)" (:18875); 'cyclohexylmethanol (PIN)' (:6692)
+# corresponding to the principal characteristic group (suffix)"; 'cyclohexylmethanol (PIN)'
 # is the same structure with -OH.
 RING_CH2 = [
     ("C1CC1CSO", "cyclopropylmethane-SO-thioperoxol"),
@@ -228,7 +228,7 @@ TWIN_CASES = [
     ("benzene-1,4-bis(OS-thioperoxol)", "benzene-1,4-bis(peroxol)", "thioperoxol_peroxol", 2, False),
 ]
 # names no twin reads: the dithio- family OPSIN reads itself, the -ium names, the multiplied form glued
-# onto the descriptor (a formatting defect,), an anion of -O-S-H (OPSIN reads 'peroxolate' as the
+# onto the descriptor (a formatting defect), an anion of -O-S-H (OPSIN reads 'peroxolate' as the
 # neutral peroxol), and names that are no thioperoxol
 NO_TWIN = [
     "ethanedithioperoxol",
@@ -327,8 +327,8 @@ READABLE = [
 @pytest.mark.parametrize("smiles,pin", NEUTRAL)
 def test_best_effort_names_a_neutral_thioperoxol_in_the_form_opsin_reads(smiles, pin):
     """User decision 2026-10-22: the best-effort tier ships the name OPSIN reads, not the PIN spelling only its
-    twin reads. (the Blue Book): the group named by prefixes,:28005. The label is not a PIN's: the
-    default tier gives the PIN spelling ('methane-SO-thioperoxol',,:24326), this name is not preferred."""
+    twin reads. (the Blue Book): the group named by prefixes,. The label is not a PIN's: the
+    default tier gives the PIN spelling ('methane-SO-thioperoxol'), this name is not preferred."""
     row = name_best_effort(smiles)
     assert row["name"] and "thioperoxol" not in row["name"], row
     assert row["tier"] in ("systematic_verified", "pin_unverified") and row["is_pin"] is False, row
@@ -424,7 +424,7 @@ def test_an_anion_whose_spelling_no_book_row_certifies_is_not_a_pin(smiles, name
 @pytest.mark.parametrize("name", ["cyclohexane-1-SO-thioperoxol", "cyclopropane-1-OS-thioperoxol",
                                   "methane-SO-thioperoxolate", "sodium ethane-SO-thioperoxolate"])
 def test_the_spelling_check_reads_a_thioperoxol_name_that_breaks_the_book(name):
-    """ (c) (:2913) and (:41035), read lexically (validation.pin_spelling)."""
+    """() and, read lexically (validation.pin_spelling)."""
     from orthonym.validation.pin_spelling import check_pin_spelling
     failures = check_pin_spelling(Chem.MolFromSmiles("CC"), name)
     assert any(f.rule.startswith(("P-14.3.4", "P-72.2.2.2.2")) and "thioperoxol" in f.detail for f in failures), (name, failures)
@@ -439,7 +439,7 @@ def test_the_spelling_check_keeps_the_spellings_of_the_book(name):
     assert not any(f.rule.startswith(("P-14.3.4", "P-72.2.2.2.2")) and "thioperoxol" in f.detail for f in failures), failures
 
 
-# M1: -OS-thioperoxol is 'peroxol' with its second oxygen replaced by sulfur,:17460); an input that also holds
+# M1: -OS-thioperoxol is 'peroxol' with its second oxygen replaced by sulfur; an input that also holds
 # a -OOH group reads to the same peroxol structure whichever of the two groups the name puts the suffix on
 SWAPPED = [
     ("1-(hydroperoxy)propane-2-OS-thioperoxol", "CC(OO)COS"),
@@ -468,8 +468,8 @@ def test_the_O_S_H_group_is_one_on_a_carbon():
 
 
 # S1: the anion twin ('sulfenate') reads a name of an ester of the group as well: 'methyl ethane-sulfenate' is
-# CCSOC. Mixed chalcogen analogues of peroxides (:27900): 'CH3-CH2-OS-CH3 (1) [(methylsulfanyl)oxy]ethane
-# (PIN)... [not ethyl methanesulfenate]' (:27912): an ester is no anion. An anion twin needs an [S-O-] in the input.
+# CCSOC. Mixed chalcogen analogues of peroxides: 'CH3-CH2-OS-CH3 (1) [(methylsulfanyl)oxy]ethane
+# (PIN) ... [not ethyl methanesulfenate]': an ester is no anion. An anion twin needs an [S-O-] in the input.
 def test_the_anion_twin_needs_an_anion_in_the_input():
     from orthonym.validation.thioperoxol_twin import thioperoxol_twin_round_trip
     assert thioperoxol_twin_round_trip("methyl ethane-SO-thioperoxolate", "CCSOC") is None
@@ -540,7 +540,7 @@ ADDUCTS = [
 
 @pytest.mark.parametrize("smiles,name", ADDUCTS)
 def test_a_mixture_with_a_thioperoxol_component_is_still_named_at_best_effort(smiles, name):
-    """ adducts (the Blue Book): each component is named alone. The best-effort tier named these
+    """adducts (the Blue Book): each component is named alone. The best-effort tier named these
     mixtures before the twin shipped 'methane-SO-thioperoxol' at that tier; the component name no OPSIN reads
     would drop the whole mixture."""
     row = name_best_effort(smiles)
@@ -549,7 +549,7 @@ def test_a_mixture_with_a_thioperoxol_component_is_still_named_at_best_effort(sm
 
 
 # an isotopically labelled structure: the isotope decorator names the unlabelled skeleton and reads every decorated
-# candidate with OPSIN, the Blue Book), which reads no thioperoxol suffix: it names the skeleton as before
+# candidate with OPSIN (the Blue Book), which reads no thioperoxol suffix: it names the skeleton as before
 ISOTOPES = [
     ("[3H]COS", "(sulfanyloxy)(3H1)methane"),
     ("[2H]C([2H])([2H])SO", "(hydroxysulfanyl)(2H3)methane"),
@@ -591,7 +591,7 @@ def test_a_general_tier_withdraws_a_neutral_name_only_its_twin_reads_unless_it_i
     anion = "methane(SO-thioperoxolate)"
     assert twin_gate_ships(anion, "CS[O-]", True) is True                  # a general tier: the engine has no other spelling
     assert twin_gate_ships(anion, "CCS[O-]", True) is False                # the name of another molecule
-    assert twin_gate_ships(anion, "CSOC", True) is False                   # an ester is no anion,:27912)
+    assert twin_gate_ships(anion, "CSOC", True) is False                   # an ester is no anion
     assert _final_opsin_validity_gate(anion, "CS[O-]", general_fallback_tier=True) == anion
     with last_resort_scope():
         assert last_resort_active()

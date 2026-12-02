@@ -2,13 +2,13 @@
 
 ``_assemble_amide_name`` returns the stub ``'amide'`` when it cannot name a lactam or macrocyclic
 amide; the inline amide branch of ``_assemble_name_impl`` offered it to the candidate pool, the pool
-rejected it (the ratio floor of a large molecule), and ``return pool.best.name`` dereferenced
+rejected it (the ratio floor of a large molecule), and ``return pool.best().name`` dereferenced
 None: ``AttributeError: 'NoneType' object has no attribute 'name'`` at the pin tier (4 of 500 a dev split
 rows, 157 of the 2,148 amide-like rows of the v1.0.6 evals; ``assemble_name`` and the namer's
 catch-all swallowed it, and the namer's recovery then ran). No nomenclature rule decides this; it is
 the engine contract that a producer exception must never decide an outcome.
 
-The five ``pool.best.name`` sites of ``_assemble_name_impl`` now fall through when the pool is
+The five ``pool.best().name`` sites of ``_assemble_name_impl`` now fall through when the pool is
 empty. The stub itself stays the truthy string it was: where the pool ACCEPTS it, ``assemble_name``
 returns the stub-only name and ``Orthonym._name_impl`` answers with the decomposition fallback, which
 names two pin rows of those 2,148 (below); a falsy decline skips that fallback (measured: two pin
@@ -68,7 +68,7 @@ def test_assemble_name_does_not_raise_when_the_pool_rejects_the_amide_stub(smile
 
 @pytest.mark.parametrize("smiles", ROWS[:3])
 def test_empty_candidate_pool_falls_through_instead_of_dereferencing_none(smiles, monkeypatch):
-    """The guard on ``pool.best`` itself, independent of the producer: a candidate the pool
+    """The guard on ``pool.best()`` itself, independent of the producer: a candidate the pool
     rejects leaves the pool empty, and the branch falls through to the next producer."""
     monkeypatch.setattr(composer, "_assemble_amide_name", lambda features, style: "amide")
     out = composer.assemble_name(_features(smiles), style="pin")

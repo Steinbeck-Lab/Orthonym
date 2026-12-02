@@ -2,13 +2,13 @@
 
 Coverage matrix (per 154-02-PLAN.md success criteria):
 
-  TestRetainedParentLookup  — _resolve_parent_name + _extract_pg_locant_from_fragment
-  TestTopologyGuard  — _is_pure_single_bond_assembly entry-guard
-  TestComplexMultipliersBranch  — _select_multiplier vs split
-  TestComplexMultipliersEndToEnd  — end-to-end SIMPLE multiplier preserved
-  TestLocantCascade  — _get_bridge_locant via a phase cascade
-  TestBridgeTables  — bridge-table contents + audit cite
-  TestNoBandAids  — no postprocessor / band-aid in source
+  TestRetainedParentLookup — _resolve_parent_name + _extract_pg_locant_from_fragment
+  TestTopologyGuard — _is_pure_single_bond_assembly entry-guard
+  TestComplexMultipliersBranch — _select_multiplier vs split
+  TestComplexMultipliersEndToEnd — end-to-end SIMPLE multiplier preserved
+  TestLocantCascade — _get_bridge_locant via a phase cascade
+  TestBridgeTables — bridge-table contents + audit cite
+  TestNoBandAids — no postprocessor / band-aid in source
 
 Each class is gated by @pytest.mark.unit so it is collected with the
 fast-only pytest profile.
@@ -64,7 +64,7 @@ class TestRetainedParentLookup:
         assert result is None
 
     def test_legacy_dict_symbol_removed(self):
-        """The hardcoded _RETAINED_PARENT_NAMES dict MUST be deleted ."""
+        """The hardcoded _RETAINED_PARENT_NAMES dict MUST be deleted."""
         from orthonym.rules import multiplicative
 
         assert not hasattr(multiplicative, "_RETAINED_PARENT_NAMES"), (
@@ -263,7 +263,7 @@ class TestBridgeTables:
             # preselected prefix "sulfanediyl"; legacy "thio"
             # is deprecated. PIN "1,1'-sulfanediyldibenzene" (the Blue Book).
             ("S", "sulfanediyl"),
-            # Wave2: divalent -NH- bridge PIN is "azanediyl"; "imino"
+            # Wave2 divalent -NH- bridge PIN is "azanediyl"; "imino"
             # is deprecated for -NH- (mirrors the thio->sulfanediyl heal).
             ("NH", "azanediyl"),
             ("CH2", "methylene"),
@@ -284,7 +284,7 @@ class TestBridgeTables:
             # table marks as NOT the preferred form -- `| ethene-1,2-diyl* (not
             # <br>vinylene) | -CH=CH- | |` (the Blue Book) -- and
             # `:16615` gives the PIN outright: `stilbene (ring substitution only)
-            # 1,1'-(ethene-1,2-diyl)dibenzene (PIN)`. E- and Z-stilbene shared
+            # 1,1'-(ethene-1,2-diyl)dibenzene (PIN)`.  E- and Z-stilbene shared
             # the one string before the change; they now differ.
             ("C", "C", 1, 1, "ethene-1,2-diyl"),
             ("O", "O", 0, 0, "peroxy"),  # add (internal notes-B.md #1)
@@ -359,7 +359,7 @@ class TestCentralAreneMultiplicative:
             # V-8: trivalent central -> "benzene-1,3,5-triyl"
             ("OC(=O)Cc1cc(CC(=O)O)cc(CC(=O)O)c1",
              "2,2',2''-(benzene-1,3,5-triyl)triacetic acid"),
-            # divalent central -> "1,x-phenylene" (preferred prefix,
+            # divalent central -> "1,x-phenylene" (preferred prefix)
             ("OC(=O)Cc1ccc(CC(=O)O)cc1", "2,2'-(1,4-phenylene)diacetic acid"),
             ("OC(=O)Cc1cccc(CC(=O)O)c1", "2,2'-(1,3-phenylene)diacetic acid"),
             ("OC(=O)Cc1ccccc1CC(=O)O", "2,2'-(1,2-phenylene)diacetic acid"),
@@ -383,7 +383,7 @@ class TestCentralAreneMultiplicative:
             ("NC(=O)c1cc(C(N)=O)cc(C(N)=O)c1", "amide arms (k=0, not -COOH)"),
             # Wave2 T5a: hydroxymethyl arms MOVED to the positive table below —
             # the multiplicative alcohol-arm PIN "(benzene-1,3,5-triyl)tri-
-            # methanol" is now claimed; the gold's
+            # methanol" is now claimed (the gold's
             # documented Tier-5a intent).
             # PIN class program Task 10: the methyl-ester arms, the branched arm and
             # the pyridine central ring are named by the general detector
@@ -410,11 +410,11 @@ class TestCentralAreneMultiplicative:
         [
             # (the Blue Book): the organyl groups in front of
             # the multiplied acid component ('dimethyl 3,3'-oxydibenzoate (PIN)',
-            #:31801); '2,2'-(naphthalene-2,3-diyl)diacetic acid (PIN)' (:23514)
+            #); '2,2'-(naphthalene-2,3-diyl)diacetic acid (PIN)'
             ("COC(=O)Cc1ccc(CC(=O)OC)cc1", "dimethyl 2,2'-(1,4-phenylene)diacetate"),
-            # (:23178): identical butanoic acid units, attachment locant 3
+            #: identical butanoic acid units, attachment locant 3
             ("OC(=O)CC(C)c1ccc(C(C)CC(=O)O)cc1", "3,3'-(1,4-phenylene)dibutanoic acid"),
-            # '10,10'-(pyridine-2,3-diyl)di(decanoic acid) (PIN)' (:6761)
+            # '10,10'-(pyridine-2,3-diyl)di(decanoic acid) (PIN)'
             ("OC(=O)Cc1ccc(CC(=O)O)nc1", "2,2'-(pyridine-2,5-diyl)diacetic acid"),
         ],
     )
@@ -474,16 +474,16 @@ class TestEtheneDiylBridgeI9:
     * `the Blue Book` -- the Blue Book's own detachable-prefix table
         (`## **Appendix 2** / DETACHABLE PREFIXES USED FOR SUBSTITUTIVE
         NOMENCLATURE`) reads `| ethene-1,2-diyl* (not<br>vinylene) | -CH=CH- |
-         |`. The book marks the old spelling "not".
-    * `:16615` gives the PIN outright: `stilbene (ring substitution only)
+        |`. The book marks the old spelling "not".
+    *   `:16615` gives the PIN outright: `stilbene (ring substitution only)
         1,1'-(ethene-1,2-diyl)dibenzene (PIN)`.
-    * `:47100` shows the configuration cited INSIDE the multiplicative bracket:
+    *   `:47100` shows the configuration cited INSIDE the multiplicative bracket:
         `1,1'-[(1*E*)-1-(4-chlorophenyl)ethene-1,2-diyl]dibenzene (PIN, see
-        ` -- so the preferred form has a channel for the descriptor, and
+        )` -- so the preferred form has a channel for the descriptor, and
         the two isomers can be told apart.
 
     Before this, `gold_pins.json`'s -01 row pinned the shared string with the
-    note "descriptor-LESS output is EXPECTED, NOT a regression". Two different
+    note "descriptor-LESS output is EXPECTED, NOT a regression".  Two different
     compounds with one name is a regression by any reading; the row is re-based.
     """
 
@@ -504,7 +504,7 @@ class TestEtheneDiylBridgeI9:
         assert "vinylene" not in e_name and "vinylene" not in z_name
 
     def test_an_undefined_geometry_yields_the_bare_pin_prefix(self):
-        """No configuration to express -> no descriptor. Inventing one would be
+        """No configuration to express -> no descriptor.  Inventing one would be
         worse than omitting it ("missing beats wrong")."""
         from rdkit import Chem
         from orthonym.rules.multiplicative import _ethene_diyl_bridge_name
@@ -525,18 +525,18 @@ class TestEtheneDiylBridgeI9:
 
 # ---------------------------------------------------------------------------
 # a phase — Group-14 hydride multiplicative units
-# (propane-1,2-diyl)bis(trimethylsilane) (the Blue Book,
-# (benzene-1,3,5-triyl)tris(silane) (the Blue Book,
-# (ethane-1,2-diyl)bis(silane) (symmetric control)
+# (propane-1,2-diyl)bis(trimethylsilane) (the Blue Book)
+# (benzene-1,3,5-triyl)tris(silane) (the Blue Book)
+#   (ethane-1,2-diyl)bis(silane)            (symmetric control)
 # ---------------------------------------------------------------------------
 
 
 @pytest.mark.unit
 class TestGroup14HydrideMultiplicative:
-    """(a): mononuclear Group-14 hydride parents take bis/tris."""
+    """mononuclear Group-14 hydride parents take bis/tris."""
 
     def test_select_multiplier_silane_is_complex(self):
-        # (a): 'silane'/'trimethylsilane' -> bis/tris (NOT di/tri),
+        # 'silane'/'trimethylsilane' -> bis/tris (NOT di/tri),
         # to avoid the catenated 'disilane'/'trisilane' ambiguity.
         from orthonym.rules.multiplicative import _select_multiplier
 
@@ -607,9 +607,9 @@ class TestGroup14HydrideMultiplicative:
         assert name_multiplicative(Chem.MolFromSmiles(smiles)) is None
 
     @pytest.mark.parametrize("smiles,expected", [
-        # (the Blue Book, Si senior to C) and (:23178);
-        # '1,1'-methylenebis(disilane) (PIN)',:5807), the locant 1
-        # omitted for a mononuclear parent hydride,:5776)
+        # (the Blue Book, Si senior to C) and;
+        # '1,1'-methylenebis(disilane) (PIN)', the locant 1
+        # omitted for a mononuclear parent hydride
         ("[SiH3]C[SiH3]", "methylenebis(silane)"),
         ("CC[Si](CC)(CC)CC[Si](CC)(CC)CC", "(ethane-1,2-diyl)bis(triethylsilane)"),
         ("[SiH3][SiH2]CC[SiH2][SiH3]", "1,1'-(ethane-1,2-diyl)bis(disilane)"),

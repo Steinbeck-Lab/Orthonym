@@ -39,13 +39,13 @@ def _multiplied_organyl(count: int, organyl: str) -> str:
 
     The organyl groups of a symmetric ester are one component multiplied by the
     numerical prefix, so the multiplier and its punctuation follow the rules for
-    any multiplied component: (b) (the Blue Book, "simple substituent
-    prefixes", example ``di-tert-butyl``:7070) with the (d) hyphen
-    (:6958, "to separate italic letters from Roman letters", ``di-*tert*-butyl``
-    :6964); (a) (:7085, parentheses for "simple substituent prefixes
-    having locants", ``di(propan-2-yl)``); (a) (:7104, ``bis`` for
+    any multiplied component: (the Blue Book, "simple substituent
+    prefixes", example ``di-tert-butyl``) with the hyphen
+    ("to separate italic letters from Roman letters"``di-*tert*-butyl``
+    ); (parentheses for "simple substituent prefixes
+    having locants"``di(propan-2-yl)``); (``bis`` for
     "compound or complex (i.e. substituted) prefixes"). The BB's own esters:
-    'di(propan-2-yl) disulfite' (:36921). A bare ``f"di{organyl}"`` gave
+    'di(propan-2-yl) disulfite'. A bare ``f"di{organyl}"`` gave
     'ditert-butyl oxalate' and 'dipropan-2-yl oxalate'. The same helper already
     forms the terminal organyls of the functional-class polyester builder below.
     """
@@ -153,8 +153,8 @@ def acid_fragment_has_ring(mol, acid_atoms: List[int]) -> bool:
 def acid_is_ring_acid(mol, acid_atoms: List[int]) -> bool:
     """True iff the acid's carbonyl carbon is DIRECTLY bonded to a ring atom.
 
-     task 9: only then do the ring-acid forms apply (benzoic,
-    cyclohexanecarboxylic —. An acid fragment that merely CONTAINS
+    task 9: only then do the ring-acid forms apply (benzoic,
+    cyclohexanecarboxylic —). An acid fragment that merely CONTAINS
     a ring further down the chain (cyclohexyl-CH2CH2CH2-COO-) is a CHAIN
     acid with a ring substituent ('4-cyclohexylbutanoate'); naming it
     'cyclohexanecarboxylate' described a different molecule.
@@ -188,7 +188,7 @@ def _carbonyl_of_ring_acid_is_labelled(mol, ring, acid_set) -> bool:
     Location of nuclides on positions not normally denoted by locants' (the Blue Book): "When the
     nuclide is located at a position in a retained name that is not numbered a systematic name that
     identifies separately the relevant atom is used for the IUPAC preferred name"; the retained 'benzoic
-    acid' numbers no position of its carboxyl carbon ('benzene(13C)carboxylic acid (PIN)',:44255)."""
+    acid' numbers no position of its carboxyl carbon ('benzene(13C)carboxylic acid (PIN)')."""
     from ..assembly.locant_omission import label_on_unnumbered_position, unnumbered_label_scope_active
     if not unnumbered_label_scope_active():
         return False
@@ -252,7 +252,7 @@ def get_ring_acid_name(mol, acid_atoms: List[int]) -> Optional[str]:
             )
             if all_carbon and all_aromatic:
                 if _carbonyl_of_ring_acid_is_labelled(mol, ring, acid_set):
-                    #: 'benzoic' numbers no position of its carboxyl carbon, so a nuclide
+                    # 'benzoic' numbers no position of its carboxyl carbon, so a nuclide
                     # there takes the systematic 'benzene(13C)carboxylate'
                     return "benzenecarboxylic"
                 return "benzoic"
@@ -272,7 +272,7 @@ def get_ring_acid_name(mol, acid_atoms: List[int]) -> Optional[str]:
         all_carbon = all(
             mol.GetAtomWithIdx(idx).GetSymbol() == 'C' for idx in ring
         )
-        # The 'cyclo<alk>anecarboxylic' stem names a SATURATED ring (e)(i),
+        # The 'cyclo<alk>anecarboxylic' stem names a SATURATED ring ((i),
         # the Blue Book: an 'ene' ending is part of the parent hydride's name and is
         # cited with its own locant). A ring with a double bond has no
         # name here: 'methyl cyclohexanecarboxylate' for 'COC(=O)C1=CCCCC1' dropped the
@@ -403,54 +403,54 @@ def get_acid_fragment_name(mol, acid_atoms: List[int]) -> str:
     # preferred IUPAC names": formic, oxalic, acetic, benzoic, oxamic. No fatty
     # acid is among them.
     #
-    # "Systematic names" (heading:29858) states the disposal rule at
-    #:29860 -- "Except for formic acid, acetic acid, oxalic acid (see
-    #, and oxamic acid (see, systematically formed names
+    # "Systematic names" (heading) states the disposal rule at
+    # -- "Except for formic acid, acetic acid, oxalic acid (see
+    #), and oxamic acid, systematically formed names
     # are preferred IUPAC names; the names given in are retained
     # names for use in general nomenclature."
     #
     # The Blue Book prints the (PIN) marker on the SYSTEMATIC name in every
-    # fatty row it lists --:29787 "palmitic acid hexadecanoic acid (PIN)",
-    #:29791 "stearic acid octadecanoic acid (PIN)".
+    # fatty row it lists -- "palmitic acid hexadecanoic acid (PIN)",
+    # "stearic acid octadecanoic acid (PIN)".
     #
-    # This stem feeds the ester acyl word, and (:31659) -- "All
+    # This stem feeds the ester acyl word, and -- "All
     # preferred IUPAC names for esters are named by functional class
     # nomenclature" -- takes that word from the PIN acid, e.g. "ethyl acetate
     # (PIN)" (acetic IS retained) but "ethyl methyl butanedioate (PIN)" (NOT
     # succinate). So the saturated straight-chain rows C12/C14/C16/C18/C20 were
     # REMOVED (Task J2): they made the ester path emit 'ethyl palmitate' while the
     # acid path for the same chain already emitted the PIN 'hexadecanoic acid'.
-    # Falling through to get_acid_stem below yields the PIN stem.
+    # Falling through to get_acid_stem() below yields the PIN stem.
     #
     # Task J3 removed the four remaining (unsaturated) rows -- (18,1) 'oleic',
     # (18,2) 'linoleic', (18,3) 'linolenic', (20,4) 'arachidonic' -- so the whole
     # table is gone. This stem ALSO feeds the acyl PREFIX via
-    # get_acyloxy_prefix, and "Esters cited as prefixes" (:31696)
+    # get_acyloxy_prefix(), and "Esters cited as prefixes" ()
     # settles that position directly. Its worked examples straddle the boundary:
-    #:31711 3-(benzoyloxy)propanoic acid (PIN)
+    # 3-(benzoyloxy)propanoic acid (PIN)
     # -- benzoic IS retained as a PIN, so 'benzoyloxy' is
-    # preferred and MUST survive;
-    #:31723 3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)
-    # 3-(nicotinoyloxy)propanoic acid
-    # -- nicotinic acid is retained for GENERAL nomenclature only
-    # list, 'nicotinic acid pyridine-3-carboxylic acid
-    # (PIN)' at:29773), and the trivial-derived acyloxy prefix is
-    # printed as the NON-preferred alternative.
-    # 'oleic acid' sits in that same general-only list (:29785, 'oleic acid
+    #              preferred and MUST survive;
+    # 3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)
+    #             3-(nicotinoyloxy)propanoic acid
+    #           -- nicotinic acid is retained for GENERAL nomenclature only
+    # (list, 'nicotinic acid pyridine-3-carboxylic acid
+    # (PIN)' at), and the trivial-derived acyloxy prefix is
+    #              printed as the NON-preferred alternative.
+    # 'oleic acid' sits in that same general-only list ('oleic acid
     # (9Z)-octadec-9-enoic acid (PIN)'), so 'oleoyloxy' is non-PIN for the same
     # reason 'nicotinoyloxy' is. Appendix 2 confirms per row -- its legend
-    # (:55416) reads "The symbol * designates the preferred prefix", and it
-    # prints '(9Z)-octadec-9-enoyl* = oleoyl' (:56443), 'hexadecanoyl* =
-    # palmitoyl' (:56482), 'octadecanoyl* = stearoyl' (:56441).
+    # reads "The symbol * designates the preferred prefix", and it
+    # prints '(9Z)-octadec-9-enoyl* = oleoyl', 'hexadecanoyl* =
+    # palmitoyl', 'octadecanoyl* = stearoyl'.
     #
     # J2 deferred these four rows fearing that an unsaturated acid falling
-    # through would be caught by the SATURATED get_acid_stem and become a WRONG
+    # through would be caught by the SATURATED get_acid_stem() and become a WRONG
     # MOLECULE. Measured: it is not. The unsaturation branch immediately below
     # runs FIRST and returns the full systematic stem with double-bond locants and
     # E/Z descriptors -- '(9Z)-octadec-9-enoic', '(9Z,12Z)-octadeca-9,12-dienoic',
     # '(9Z,12Z,15Z)-octadeca-9,12,15-trienoic',
     # '(5Z,8Z,11Z,14Z)-icosa-5,8,11,14-tetraenoic' -- which are verbatim the Blue
-    # Book PINs. get_acid_stem is reached for an unsaturated acid only if that
+    # Book PINs. get_acid_stem() is reached for an unsaturated acid only if that
     # branch returns falsy, which was already true for every unsaturated chain
     # outside the four deleted rows, so the rows were never the guard.
     # See internal notes
@@ -474,7 +474,7 @@ def _extract_fragment_smiles(mol, keep_atoms: set, cap_atom_idx: int,
 
     Works by copying the whole molecule, removing all bonds that cross
     the fragment boundary, extracting the desired fragment, and capping
-    the attachment point. Because we copy the molecule rather than
+    the attachment point.  Because we copy the molecule rather than
     building from scratch, all E/Z and R/S stereochemistry is preserved.
 
     Args:
@@ -526,7 +526,7 @@ def _name_acid_fragment_with_unsaturation(mol, acid_atoms: List[int]) -> Optiona
     """Extract an unsaturated acid fragment and name it via the pipeline.
 
     Uses RWMol bond-removal to extract the fragment, preserving E/Z
-    stereochemistry. Caps the carbonyl carbon with -OH to form a
+    stereochemistry.  Caps the carbonyl carbon with -OH to form a
     carboxylic acid, then names it to get the full systematic name
     including double bond positions (e.g., "(4E)-octa-4,7-dienoic").
 
@@ -590,7 +590,7 @@ def _name_alkyl_fragment_with_unsaturation(
     """Extract an unsaturated alkyl fragment and name it via the pipeline.
 
     Uses RWMol bond-removal to extract the fragment, preserving E/Z
-    stereochemistry. Caps the attachment carbon with -OH to form an
+    stereochemistry.  Caps the attachment carbon with -OH to form an
     alcohol, names it, then converts the alcohol name to the alkyl form.
 
     Args:
@@ -700,7 +700,7 @@ def _alkyl_name_via_substituent_primitive(mol, alkyl_set: set) -> Optional[str]:
     # or stay declined -- it can never regress a name the old path emitted.
     # The same holds for an alcohol component that carries a heteroatom group the
     # primitive declines ('2-(nitrooxy)ethyl': the capped name '(nitrooxy)ethane'
-    # has no locant to carry over,: the recursive namer numbers it from
+    # has no locant to carry over): the recursive namer numbers it from
     # the free valence.
     if any(mol.GetAtomWithIdx(i).IsInRing()
            or mol.GetAtomWithIdx(i).GetSymbol() not in ('C', 'H') for i in alkyl_set):
@@ -837,7 +837,7 @@ def get_alkyl_fragment_name(mol, alkyl_atoms: List[int]) -> str:
                         if not retained_benzyl(mol, 'phenyl', [
                                 idx for idx in alkyl_atoms
                                 if mol.GetAtomWithIdx(idx).GetSymbol() == 'C' and idx not in set(ring)]):
-                            return "(phenylmethyl)"     #: 'benzyl' numbers no position of its methylene
+                            return "(phenylmethyl)"     # 'benzyl' numbers no position of its methylene
                         return "benzyl"
                     if chain_carbons == 2:
                         return "2-phenylethyl"
@@ -848,7 +848,7 @@ def get_alkyl_fragment_name(mol, alkyl_atoms: List[int]) -> str:
                     except ValueError:
                         pass
 
-        # (the Blue Book) /: a ring is named as a ring. The
+        # (the Blue Book) / a ring is named as a ring. The
         # carbon count below names an ACYCLIC chain, so for a ring fragment the
         # primitive and the phenyl forms above declined it gives a different
         # molecule ('octyl acetate' for 1-methylbicyclo[2.2.1]heptan-2-yl
@@ -891,8 +891,8 @@ def get_alkyl_fragment_name(mol, alkyl_atoms: List[int]) -> str:
             return alkyl_name
 
     # A count word ('pentyl', 'propan-2-yl') spells a SATURATED carbon chain
-    # method (1), the Blue Book: recommended "primarily for saturated acyclic
-    #... hydrocarbon substituent groups"). When the primitive and the unsaturated namer
+    # (method (1), the Blue Book: recommended "primarily for saturated acyclic
+    # ... hydrocarbon substituent groups"). When the primitive and the unsaturated namer
     # declined an alcohol component made of carbon and nitrogen only, with an alkene, an
     # alkyne or a nitrile in it, counting its carbons names a different molecule ('pentyl'
     # for C=C(C)C(C#N)): name_ester defers. A fragment that carries other elements (the
@@ -1075,7 +1075,7 @@ def _unnumbered_side_chain_atoms(mol, acid_atoms, carbonyl_c: int) -> List[int]:
     chain every one of them counts: a label on two tied branches has no numbering in the retained name.
     A side chain with a ring has none (its ring is numbered as the ring), and neither has a bare one.
 
-     under ' Location of nuclides on positions not normally denoted by locants'
+    under 'Location of nuclides on positions not normally denoted by locants'
     (the Blue Book): "When the nuclide is located at a position in a retained name that is not
     numbered a systematic name that identifies separately the relevant atom is used for the IUPAC
     preferred name." """
@@ -1135,15 +1135,15 @@ def _unnumbered_side_chain_atoms(mol, acid_atoms, carbonyl_c: int) -> List[int]:
 def _name_amino_acid_ester(
     mol, acid_atoms: List[int], alkyl_atoms: List[int], ester_match: tuple,
 ) -> Optional[str]:
-    """ (BB 54595-54608): name an amino-acid ester with the retained
-    '-ate' stem, e.g. 'methyl L-alaninate' (BB 54601).
+    """(the Blue Book): name an amino-acid ester with the retained
+    '-ate' stem, e.g. 'methyl L-alaninate' (the Blue Book).
 
     Scope (accuracy-safe subset): the single-alpha-stereocentre monocarboxylic
     standard amino acids + glycine (``AMINO_ACID_ATE_STEMS``). Returns None
     (falls through to the pre-existing systematic ester name -- no
     regression) for:
       - diacid AAs (aspartic/glutamic -- need positional ester locants like
-        '1-methyl L-aspartate', BB 54606),
+        '1-methyl L-aspartate', the Blue Book),
       - 2-stereocentre AAs (threonine/isoleucine -- allo descriptor
         entanglement),
       - anything whose acid fragment does not reconstruct to a bare retained
@@ -1188,7 +1188,7 @@ def _name_amino_acid_ester(
     if ate_stem is None:
         return None  # out of scope (diacid / 2-stereocentre / non-standard AA)
 
-    #: a nuclide on a position of the side chain that 'valinate' ('leucinate',...) does not
+    # a nuclide on a position of the side chain that 'valinate' ('leucinate', ...) does not
     # number takes the systematic ester name, '(2S)-2-amino-3-(2H3)methylbutanoate' (the scope is entered
     # by the isotope decorator only after the retained spelling could not carry the labels).
     from ..assembly.locant_omission import label_on_unnumbered_position, unnumbered_label_scope_active
@@ -1202,11 +1202,11 @@ def _name_amino_acid_ester(
     # INPUT never defines (no wedge/parity). Emitting the bare '-ate' stem in
     # that case (e.g. 'methyl alaninate') is NOT the achiral-glycine case this
     # docstring's "" carve-out describes -- it silently asserts the implicit-L
-    # convention on a structure that does not define it (`## ****
+    # convention on a structure that does not define it (`##
     # The stereodescriptors 'D' and 'L'`, the Blue Book: "The
-    # stereodescriptor 'xi'... indicates unknown configuration"). DECLINE
+    # stereodescriptor 'xi' ... indicates unknown configuration"). DECLINE
     # (return None) so the caller falls through to the ordinary systematic
-    # ester path -- no regression, see `name_ester`'s docstring at:1024-1026.
+    # ester path -- no regression, see `name_ester`'s docstring at.
     from .peptides import _alpha_stereo_undefined, _get_stereo_prefix
     if _alpha_stereo_undefined(acid_mol, aa_name):
         return None
@@ -1220,7 +1220,7 @@ def _name_amino_acid_ester(
         return None
 
     # (the Blue Book): 'methyl L-alaninate' is no PIN; the systematic ester name of the molecule
-    # ('methyl (2S)-2-aminopropanoate') is offered first, (:54247).
+    # ('methyl (2S)-2-aminopropanoate') is offered first,.
     return systematic_amino_acid_name(mol) or f"{r_prime} {descriptor}{ate_stem}"
 
 
@@ -1228,7 +1228,7 @@ def _labels_polyacid_monoester(fn):
     """Branch review fixes: a producer that names ONE ester group as the
     functional-class ester (``ester_match``) labels its name below the PIN when
     another ester group shares that ester's acid parent (the molecule is an ester of
-    one polyacid,; ``record_polyacid_monoester_non_pin``). Structural,
+    one polyacid, ``record_polyacid_monoester_non_pin``). Structural,
     from the ester's own carbonyl carbon; the name is unchanged."""
     import functools
 
@@ -1265,7 +1265,7 @@ def _alcohol_part_has_another_ester(mol, alkyl_c: int, ester_o: int) -> bool:
             # a ring oxygen is an ester bond of a ring of the alcohol component (a lactone such as a pyranone or
             # a benzopyranone, a cyclic phosphate or sulfate ester): it belongs to that ring system, not another
             # ester cited as an acyloxy prefix
-            # "When anions are different, two methods are used", the Blue Book)
+            # ("When anions are different, two methods are used", the Blue Book)
             continue
         nbrs = list(o.GetNeighbors())
         if not any(n.GetSymbol() == 'C' and not _is_acid_centre(mol, n) for n in nbrs):
@@ -1300,9 +1300,9 @@ def record_polyol_mixed_anion_non_pin(mol, alkyl_c: int, ester_o: int,
     of a different anion, the other ester cited as a prefix ('(acetyloxy)methyl
     formate', '2-(nitrosooxy)ethyl acetate'). "Method (1) generates preferred IUPAC
     names but names formed by using method (2) are acceptable in general
-    nomenclature" (:31836; '(1) methylene acetate formate (PIN) (2) (formyloxy)methyl
-    acetate',:31840); esters of noncarbon acids are named "in the same way"
-    ,:35918). The method (1) names are not read by OPSIN 2.9.0, so they
+    nomenclature" ('(1) methylene acetate formate (PIN) (2) (formyloxy)methyl
+    acetate'); esters of noncarbon acids are named "in the same way"
+    . The method (1) names are not read by OPSIN 2.9.0, so they
     are not built; the method (2) name ships below the PIN, unchanged."""
     if not name or alkyl_c is None or ester_o is None:
         return
@@ -1345,7 +1345,7 @@ def alcohol_fragment_has_ester_of_another_anion(mol, alkyl_c: int, ester_o: int,
 
     The molecule is cut at every ester bond (acid centre-O); the alcohol component is the piece at ``alkyl_c``, so the
     acid side of another ester, which a chain of amide links can reach, is no part of it ('methyl' of a far methyl ester is
-    another alcohol). Another ester oxygen of that piece is the ester of one polyhydroxylic component
+    another alcohol). Another ester oxygen of that piece is the ester of one polyhydroxylic component (
     "Polyesters formed from a single 'alcoholic' component"); it is of another anion when its acid piece is not that of
     this ester (the same piece when both groups are of one polyacid, the same signature when the acids are alike).
     ``named_o``: the ester oxygens a name built from several ester bonds at once names as ester groups ('ethane-1,2-diyl
@@ -1379,16 +1379,16 @@ def alcohol_fragment_has_ester_of_another_anion(mol, alkyl_c: int, ester_o: int,
 
 def polyol_is_one_multivalent_group(mol, alkyl_c: int, ester_o: int) -> bool:
     """Is the alcoholic component of the ester at ``ester_o`` one multivalent organyl group, so that methods (1) and (2) of
-     are the rules of its esters?
+    are the rules of its esters?
 
-     "Polyesters formed from a single 'alcoholic' component" (the Blue Book): "Esters derived from a
+    "Polyesters formed from a single 'alcoholic' component" (the Blue Book): "Esters derived from a
     single 'polyhydroxylic' component are named by placing the name of the 'polyhydroxylic' component denoted by a
     multivalent organyl group (alkyl, aryl, etc.) in front of the name(s) of the acid component", and method (2) of
-     (:31831) is that rule's general-nomenclature name ('4-(acetyloxy)phenyl dichloroacetate' for the PIN
+    is that rule's general-nomenclature name ('4-(acetyloxy)phenyl dichloroacetate' for the PIN
     '1,4-phenylene acetate dichloroacetate'). "Polyesters that cannot be named by functional class multiplicative
-    nomenclature as described above, are named by using substitutive nomenclature",:31856), whose names
+    nomenclature as described above, are named by using substitutive nomenclature", whose names
     cite the other ester as an acyloxy prefix and are the PINs ('2-{2-[(acetyloxy)methyl]phenyl}ethyl acetate (PIN)',
-    :31899): a polyol of unequal arms, or of an ester on a ring and one on its side chain, is no multivalent organyl group.
+    ): a polyol of unequal arms, or of an ester on a ring and one on its side chain, is no multivalent organyl group.
 
     The molecule is cut at every ester bond; the polyol is the piece at ``alkyl_c``, and the question is that of the
     spelling check of the polyester (``validation.spelling.checks_polyol_ester.polyol_group_kind``): the carbons that carry
@@ -1419,7 +1419,7 @@ def polyol_is_one_multivalent_group(mol, alkyl_c: int, ester_o: int) -> bool:
 def record_split_polyol_mixed_anion_non_pin(mol, alkyl_c: int, ester_o: int, name: Optional[str],
                                             named_o=frozenset()) -> None:
     """``record_polyol_mixed_anion_non_pin`` for a name the decomposition builds from the split of the ester bond at
-    ``ester_o``: the same label (method (2) of, the Blue Book "When anions are different, two methods
+    ``ester_o``: the same label (method (2) of the Blue Book "When anions are different, two methods
     are used"; 'method (1) generates preferred IUPAC names but names formed by using method (2) are acceptable in general
     nomenclature'), asked by ``alcohol_fragment_has_ester_of_another_anion``: the split of a molecule of many parts finds
     the other ester far from the alcohol component, and the polyol of identical anions keeps its label."""
@@ -1469,7 +1469,7 @@ def name_ester(mol, ester_match: tuple) -> Optional[str]:
     if not acid_atoms or not alkyl_atoms:
         return None  # Cannot determine fragments
 
-    # W8 P3, BB 54595-54608): amino-acid esters use the
+    # W8 P3 (the Blue Book): amino-acid esters use the
     # retained '-ate' stem (e.g. 'methyl L-alaninate') for the in-scope
     # single-alpha-stereocentre monocarboxylic standard AAs + glycine. Tried
     # BEFORE the normal alkanoate/ring-acid path; declines (returns None,
@@ -1479,7 +1479,7 @@ def name_ester(mol, ester_match: tuple) -> Optional[str]:
     if aa_ester_name is not None:
         return aa_ester_name
 
-    # / (BB 18114, W2E-P1FC Task 7): a mono-ester of carbonic
+    # / (the Blue Book, W2E-P1FC Task 7): a mono-ester of carbonic
     # acid whose OTHER acid function is an acyl HALIDE, X-C(=O)-O-R, is named as
     # the functional-class '<R> carbono<halide>idate' (benzyl carbonochloridate).
     # This is perceived as ester+acid_halide on the SAME carbonyl; the acid-side
@@ -1530,14 +1530,14 @@ def name_ester(mol, ester_match: tuple) -> Optional[str]:
             # 'methyl 1H-indole-3-carboxylate'). (the Blue Book:
             # 31663): "All preferred IUPAC names for esters are named by
             # functional class nomenclature"; the 'alkoxycarbonyl' prefix is for
-            # an ester beside a senior group,:31698). Deferring
+            # an ester beside a senior group. Deferring
             # here handed the molecule to the ring producers, which cite the
             # ester as a prefix ('3-methoxycarbonyl-1H-indole' at the PIN tier).
             # Name the acid analog with the general pipeline instead (the same
             # fail-closed acid-analog route the polyfunctional esters take);
             # None still defers. ONE ester only: with a second ester the acid
             # analog would cite it as a prefix, and a polyester from one acid
-            # is 'dimethyl...dicarboxylate'.
+            # is 'dimethyl ...dicarboxylate'.
             if len(mol.GetSubstructMatches(
                     _compiled_smarts("[CX3](=O)[OX2][#6]"))) != 1:
                 return None
@@ -1585,7 +1585,7 @@ def _chain_carbonyl_oxygens(mol, acid_atoms, chain_set) -> set:
     ketone off the principal chain ``chain_set``. A ring ketone belongs to its ring's substituent prefix ('7-[2-(3-
     hydroxyoctyl)-5-oxocyclopentyl]heptanoate'): left out of it, the prefix named a different molecule ('7-[2-(3-
     hydroxyoctyl)cyclopentyl]heptanoate'). The =O of a ring ester or acid stays out as before: the chain acid is then no
-    parent, a ring is senior to a chain: 'methyl 4-(3-methoxy-3-oxopropyl)benzoate')."""
+    parent (a ring is senior to a chain: 'methyl 4-(3-methoxy-3-oxopropyl)benzoate')."""
     found = set()
     for idx in acid_atoms:
         atom = mol.GetAtomWithIdx(idx)
@@ -1603,7 +1603,7 @@ def _ring_substituents_unnamed(mol, ring_atoms, acid_set, exclude) -> bool:
     """True iff heavy atoms of the acid side sit outside the ring, the ester group and the exocyclic esters named
     beside it (``exclude``): when the prefix pipeline named none of them, the ring acid word leaves them out ('methyl
     benzoate' for a benzoate with a 3-methoxy-3-oxopropyl chain at the PIN tier, where an ester is no prefix). The
-    chain acid declines in that case; a ring acid word that drops atoms names another molecule: the
+    chain acid declines in that case; a ring acid word that drops atoms names another molecule (the
     ester group is cited as a prefix only beside a group senior to it, and that prefix is then named whole)."""
     return any(mol.GetAtomWithIdx(a).GetAtomicNum() > 1 and a not in exclude and a not in ring_atoms
                for a in acid_set)
@@ -1613,7 +1613,7 @@ def _own_carbonyl_oxygens(mol, carbonyl_o_set, carbonyl_c: int) -> set:
     """The =O atoms of ``carbonyl_o_set`` that are those of the ester's own carbonyl carbon ``carbonyl_c``. The acid word is
     the suffix of THIS ester (its own =O) and the prefixes of everything else: the =O of another carbon of the chain (a
     ketone, an aldehyde, the amide, thioester or hydroxamic acid at the far end of the chain) is a prefix ('4-amino-4-
-    oxobutanoate', /: the ester outranks the amide), never left out with the suffix's own, which
+    oxobutanoate', / the ester outranks the amide), never left out with the suffix's own, which
     named another molecule ('ethyl 4-aminobutanoate' for ethyl 4-amino-4-oxobutanoate)."""
     return {o for o in carbonyl_o_set if mol.GetBondBetweenAtoms(carbonyl_c, o) is not None}
 
@@ -1630,10 +1630,10 @@ def _chain_ends_in_another_ester(mol, carbonyl_c: int, chain_set) -> bool:
     ester (or acid) group, C(=O)-O. The chain acid word accounts for the =O of ``carbonyl_c`` only; the =O of a second
     carboxyl-type carbon on the chain is neither the suffix nor an 'oxo' prefix of that word, so the word names the
     second group without it ('ethyl 4-(cyclohexyloxy)butanoate' for ethyl cyclohexyl butanedioate, an ether, another
-    molecule). An ester of one polyacid is named from the acid component, the Blue Book "Fully
+    molecule). An ester of one polyacid is named from the acid component (the Blue Book "Fully
     esterified acids derived from a single acid are systematically named by placing the name(s) of the hydroxylic
-    component... in front of the name of the acid component"); the 'alkoxy...oxo' prefix of "Esters cited as
-    prefixes" (:31696) is for an ester beside a senior group "or when all ester groups cannot be described by the methods
+    component ... in front of the name of the acid component"); the 'alkoxy...oxo' prefix of "Esters cited as
+    prefixes" is for an ester beside a senior group "or when all ester groups cannot be described by the methods
     prescribed for naming esters", so a mono-ester word with the second group cited in its prefix is no PIN here, and
     a caller that needs a name builds it by the decomposition."""
     for idx in chain_set:
@@ -1657,7 +1657,7 @@ def _carbonyl_oxygen_off_chain(mol, carbonyl_o_set, chain_set) -> bool:
     names another molecule and the prefix pipeline would name the group without it ('4-(methoxymethyl)phenyl' for a
     methyl benzoate group); decline. Where the carbonyl belongs to an ester, Esters cited as prefixes: an
     ester is cited as a prefix only "when another group is present that has priority for citation as the principal
-    group", so with a ring ester beside it this chain ester is not the parent: a ring is senior to a
+    group", so with a ring ester beside it this chain ester is not the parent (a ring is senior to a
     chain)."""
     for o in carbonyl_o_set:
         oxygen = mol.GetAtomWithIdx(o)
@@ -1679,9 +1679,9 @@ def _build_ester_acid_word(
     mol, ester_match: tuple, acid_atoms: List[int], alkyl_atoms: List[int],
 ) -> Optional[str]:
     """Build the acid-side word ('<stereo><prefixes><acid>oate') for ONE
-    ester match: the ester's suffix half).
+    ester match (the ester's suffix half).
 
-     a phase: extracted verbatim from ``name_ester`` (which used to build
+    a phase: extracted verbatim from ``name_ester`` (which used to build
     this inline) so it is a SINGLE source of truth, shared by ``name_ester``
     itself and by ``name_polyfunctional_diester_free_hydroxy`` (the
     diacylglycerol-shape path, which builds the acid word for whichever of
@@ -1763,7 +1763,7 @@ def _build_ester_acid_word(
                 except Exception as exc:
                     logger.debug("Ester acid-side prefix discovery failed: %s", exc)
                     acid_prefix_str = ""
-                if not (acid_prefix_str := _unlocanted_perhalo_prefix(mol, acid_principal_chain, acid_prefix_str)) and any(  # noqa: E501 -- (:3007): 'methyl heptafluorobutanoate'
+                if not (acid_prefix_str := _unlocanted_perhalo_prefix(mol, acid_principal_chain, acid_prefix_str)) and any(  # noqa: E501 --: 'methyl heptafluorobutanoate'
                         mol.GetAtomWithIdx(a).GetAtomicNum() > 1 for a in non_chain_atoms):
                     # The acid chain carries heavy-atom branches the prefix pipeline
                     # could not name: the bare chain acid would drop them
@@ -1774,10 +1774,10 @@ def _build_ester_acid_word(
                         and not [c for _l, c in _collect_ester_fragment_stereo(
                             mol, acid_atoms, ester_match) if c in ('R', 'S')]):
                     # (the Blue Book, 'acetic acid (PIN)
-                    # (substitution allowed...) ethanoic acid') with the locants
+                    # (substitution allowed ...) ethanoic acid') with the locants
                     # of its single substitutable carbon omitted, as for the acid
-                    # itself: 'ethyl diazoacetate (PIN)' (:25925), 'methyl
-                    # [(methylimino)silyl]acetate (PIN)' (:26578); never '...yl
+                    # itself: 'ethyl diazoacetate (PIN)', 'methyl
+                    # [(methylimino)silyl]acetate (PIN)'; never '...yl
                     # 2-X-ethanoate'. Same assembly as the acid
                     # (``retained_acetic_from_prefixes``), with the acylate word.
                     # A stereogenic alpha carbon keeps the systematic spelling
@@ -1829,20 +1829,20 @@ def _build_ester_acid_word(
             if start_atom is not None:
                 # a phase (C): try BOTH ring-walk directions and pick
                 # the one giving lowest locants to the ring's OTHER
-                # substituents (f)/(g)), reusing the SAME
+                # substituents (/(g)), reusing the SAME
                 # pg-aware orientation primitive the free-acid path already
                 # gets right (`orient_cycloalkane` /
                 # `_orient_cycloalkane_with_pg` in `cycloalkanes.py`). That
                 # primitive is order-invariant -- it exhaustively tries all
                 # 2n rotations, never just the ONE direction
-                # `RingInfo.AtomRings` happened to return. The OLD code
+                # `RingInfo.AtomRings()` happened to return. The OLD code
                 # here only rotated `ring_atoms_in_acid` to start at
-                # `start_atom` in whatever direction AtomRings gave it --
+                # `start_atom` in whatever direction AtomRings() gave it --
                 # never tried the reverse -- which was both a lowest-locant
                 # violation ('methyl 5-methylcyclopentanecarboxylate'
                 # instead of '2-methyl...') AND a determinism defect: the
                 # SAME molecule, spelled with a different SMILES atom
-                # order, can flip which direction AtomRings returns.
+                # order, can flip which direction AtomRings() returns.
                 from .cycloalkanes import get_ring_substituents, orient_cycloalkane
                 _sub_positions = get_ring_substituents(mol, tuple(ring_atoms_in_acid))
                 oriented_ring = orient_cycloalkane(
@@ -1948,7 +1948,7 @@ def _build_ester_acid_word(
     # Skip if the acid name already contains stereo (e.g., from the unsaturation
     # path which produces names like "(4E)-octa-4,7-dienoic").
     # Use specific stereo-prefix regex to avoid false matches with parenthesized
-    # substituent names like "(oxan-2-yl)oxy" (IUPAC.
+    # substituent names like "(oxan-2-yl)oxy" (IUPAC).
     import re
 
     from .stereochemistry import format_stereodescriptor_string
@@ -2080,7 +2080,7 @@ def _alkyl_name_cites_rs(alkyl_name: str) -> bool:
 
     A compound alkyl prefix ('[(1S,3R,4S)-1,7,7-trimethyl-2-oxobicyclo[2.2.1]heptan-
     3-yl]methyl') carries its descriptors at the front of the component they belong
-    to, the Blue Book "When they relate to substituent groups, they are
+    to (the Blue Book "When they relate to substituent groups, they are
     cited at the front of the corresponding prefix"). Prepending a second set read
     off another numbering gave '(2R,4S,7S)-[(1S,3R,4S)-...]methyl formate', a name
     whose outer set refers to no position and that OPSIN cannot read.
@@ -2136,7 +2136,7 @@ def _collect_alkyl_fragment_stereo(mol, alkyl_atoms: List[int],
         return []
 
     # An acyclic attachment carbon is numbered on the chain of the alkyl prefix: the longest chain of
-    # acyclic carbons through it, 'butan-2-yl'), not a longest path through a ring of a substituent
+    # acyclic carbons through it ('butan-2-yl'), not a longest path through a ring of a substituent
     # of it ('(1R,2S)-7-chloro-1-(3,5-dihydroxyphenyl)-2-methylundecyl', not '(7R,8S)-...').
     ring_info = mol.GetRingInfo()
     if ring_info.NumAtomRings(anchor_c) == 0:
@@ -2194,8 +2194,8 @@ def _collect_alkyl_fragment_stereo(mol, alkyl_atoms: List[int],
 
 def _acyclic_chain_through(mol, anchor: int, carbons: List[int]) -> list:
     """The longest chain of ``carbons`` (acyclic) that holds ``anchor``, numbered so that ``anchor`` has the lowest
-    locant; ```` when that is not one chain in one direction (two arms of one length, or two longest paths in an arm:
-    the choice then needs the further criteria of, which the caller's general numbering makes)."""
+    locant; ``[]`` when that is not one chain in one direction (two arms of one length, or two longest paths in an arm:
+    the choice then needs the further criteria of which the caller's general numbering makes)."""
     allowed = set(carbons)
     arms = []
     for start in sorted(n.GetIdx() for n in mol.GetAtomWithIdx(anchor).GetNeighbors() if n.GetIdx() in allowed):
@@ -2260,9 +2260,9 @@ def _noncarbon_ester_cut(mol, acid_center: int) -> Optional[Tuple[int, int]]:
 
 def name_noncarbon_ester(mol, match: tuple, siblings: tuple = ()) -> Optional[str]:
     """Name an ester whose acid OR alcohol component is not the ordinary
-    carbon-on-oxygen carboxylic ester / /:
+    carbon-on-oxygen carboxylic ester (/ /):
 
-      * pseudoester R-CO-O-Z (Z a Group-13/14/15 organyl) -> 'Zyl acylate'
+      * pseudoester   R-CO-O-Z  (Z a Group-13/14/15 organyl) -> 'Zyl acylate'
                       (CH3-CO-O-Si(CH3)3 -> 'trimethylsilyl acetate')
       * sulfonic ester R-SO2-O-R' -> 'R'yl R-sulfonate'
                       (CH3-SO2-O-CH3 -> 'methyl methanesulfonate')
@@ -2300,8 +2300,8 @@ def name_noncarbon_ester(mol, match: tuple, siblings: tuple = ()) -> Optional[st
             polyvalent = name_polyvalent_group_ester(mol, group)
             if polyvalent:
                 return polyvalent
-            # no name of the multiplicative rule (anions that differ, a hub with a halogen...): the one-cut name stays the
-            # fallback of the wider tiers, labelled below the PIN: "When anions are different, two methods
+            # no name of the multiplicative rule (anions that differ, a hub with a halogen ...): the one-cut name stays the
+            # fallback of the wider tiers, labelled below the PIN ("When anions are different, two methods
             # are used"; method (2), one anion principal and the other ester groups prefixes, "acceptable in general
             # nomenclature", the Blue Book), as before the multiplicative rule declined it to the general engine's
             # suffix-free name ('1-{[bis(acetyloxy)boranyl]oxy}-1-oxoethane')
@@ -2396,7 +2396,7 @@ def _name_noncarbon_ester_cuts(mol, group: list) -> Optional[str]:
     if acid_name is None:
         return None
     count = len(group)
-    # (:32049): anhydrides come before esters in the seniority of classes
+    #: anhydrides come before esters in the seniority of classes
     from .noncarbon_acid_anhydrides import is_monobasic_noncarbon_acid_centre, mixed_noncarbon_anhydride
     if count == 1:
         anhydride = mixed_noncarbon_anhydride(mol, *cuts[0], acid_name)
@@ -2432,64 +2432,64 @@ def _name_noncarbon_ester_cuts(mol, group: list) -> Optional[str]:
 
 
 # ============================================================================
-# Acyloxy Prefix Naming (IUPAC
+# Acyloxy Prefix Naming (IUPAC)
 # ============================================================================
 #
 # When an ester is named as a substituent prefix (e.g., on a ring parent),
 # the R-CO-O- portion is named as an "acyloxy" group:
-# acid name (drop "-ic") + "-yloxy"
+#   acid name (drop "-ic") + "-yloxy"
 #
 # "Esters cited as prefixes" (the Blue Book) is the governing
 # rule -- "an ester group is indicated by prefixes as 'acyloxy' for the group
 # R-CO-O-" -- and it is also the rule cited by every acyloxy row of Appendix 2.
 # (The section heading previously named here does not exist in the
-# book; grep returns the.2.3 heading only.)
+# book; grep returns the .2.3 heading only.)
 #
 # THE RULE, in one line: the acyloxy prefix is the PIN ACYL GROUP name + 'oxy'.
 # It is NOT "the trivial form if one exists". 's own examples give
 # both sides of the boundary:
-#:31711 3-(benzoyloxy)propanoic acid (PIN)
-# benzoic acid IS retained as a preferred IUPAC name
-#:29715, "Only the following five carboxylic acids retained names and
-# are also preferred IUPAC names"), so 'benzoyloxy' is PREFERRED.
-#:31723 3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)
-# 3-(nicotinoyloxy)propanoic acid
-# nicotinic acid is retained for GENERAL nomenclature only
-# heading:29745; its row at:29773 reads "nicotinic acid
-# pyridine-3-carboxylic acid (PIN)"), so the trivial-derived acyloxy
-# prefix is the NON-preferred alternative.
+# 3-(benzoyloxy)propanoic acid (PIN)
+# benzoic acid IS retained as a preferred IUPAC name (
+#, "Only the following five carboxylic acids retained names and
+#           are also preferred IUPAC names"), so 'benzoyloxy' is PREFERRED.
+# 3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)
+#             3-(nicotinoyloxy)propanoic acid
+#           nicotinic acid is retained for GENERAL nomenclature only
+# (heading; its row at reads "nicotinic acid
+#           pyridine-3-carboxylic acid (PIN)"), so the trivial-derived acyloxy
+#           prefix is the NON-preferred alternative.
 # Also from the same rule: "The systematic name 'acetyloxy' is preferred to the
 # contracted name 'acetoxy'."
 #
 # Per-row PIN status. The preferred ACYL prefixes are enumerated by
-# (:30432) "Acyl groups derived from carboxylic acids having retained names that
-# are preferred IUPAC names... i.e., carboacyl groups" and listed under
-# (:30438): acetyl (:30442), formyl (:30444), benzoyl (:30446),
-# oxalyl (:30450), oxalo (:30454). Appendix 2 confirms each row independently --
-# its legend (:55416) reads "The symbol * designates the preferred prefix":
+# "Acyl groups derived from carboxylic acids having retained names that
+# are preferred IUPAC names ... i.e., carboacyl groups" and listed under
+#: acetyl, formyl, benzoyl,
+# oxalyl, oxalo. Appendix 2 confirms each row independently --
+# its legend reads "The symbol * designates the preferred prefix":
 #
-# PIN, must survive: formyloxy* (:56044), acetyloxy* (:55432 "acetoxy =
-# acetyloxy*"), benzoyloxy* (:55589,:56544)
-# NON-PIN: propionyloxy -- Appendix 2 prints "propanoyloxy* =
-# propionyloxy" (:56658,:56680), so propanoyloxy is
-# preferred; propionic acid is general-only (:29789)
-# NON-PIN: palmitic/stearic/oleic -- general-only
-#:29745; rows:29787,:29791,:29785). Appendix 2:
-# "hexadecanoyl* = palmitoyl" (:56482,:56511),
-# "octadecanoyl* = stearoyl" (:56441,:56491,:56760),
-# "(9Z)-octadec-9-enoyl* = oleoyl" (:56443,:56452,:56489)
-# NOT IN THE BOOK AT ALL (0 hits, controls prove the grep finds known
-# positives): lauric, myristic, arachidic, arachidonic, linoleic, linolenic,
-# valeric, caproic -- and 'butyryloxy', 'valeryloxy',
-# 'caproyloxy', 'oxalyloxy', 'lactyloxy',
-# 'palmitoyloxy', 'lauroyloxy', 'stearoyloxy',
-# 'oleoyloxy', 'arachidoyloxy' are each 0 hits, while
-# 'hexadecanoyloxy' (:31846,:55170,:55199) and
-# 'octadecanoyloxy' (:55162) do appear.
+# PIN, must survive: formyloxy*, acetyloxy* ("acetoxy =
+# acetyloxy*"), benzoyloxy*
+#   NON-PIN:            propionyloxy -- Appendix 2 prints "propanoyloxy* =
+# propionyloxy", so propanoyloxy is
+# preferred; propionic acid is general-only
+# NON-PIN: palmitic/stearic/oleic -- general-only (
+#; rows). Appendix 2:
+# "hexadecanoyl* = palmitoyl",
+# "octadecanoyl* = stearoyl",
+# "(9Z)-octadec-9-enoyl* = oleoyl"
+#   NOT IN THE BOOK AT ALL (0 hits, controls prove the grep finds known
+#   positives): lauric, myristic, arachidic, arachidonic, linoleic, linolenic,
+#                       valeric, caproic -- and 'butyryloxy', 'valeryloxy',
+#                       'caproyloxy', 'oxalyloxy', 'lactyloxy',
+#                       'palmitoyloxy', 'lauroyloxy', 'stearoyloxy',
+#                       'oleoyloxy', 'arachidoyloxy' are each 0 hits, while
+# 'hexadecanoyloxy' and
+# 'octadecanoyloxy' do appear.
 #
 # ⚠ WHY THE NON-PIN ROWS BELOW ARE STILL HERE. This function is a SPELLING
 # CONVERTER: it turns a stem that a caller ALREADY CHOSE into its 'oxy' form. It
-# is not the PIN decision point -- that is get_acid_fragment_name, which is
+# is not the PIN decision point -- that is get_acid_fragment_name(), which is
 # where Tasks J2 and J3 made the fix. Measured (fresh process per molecule, trace
 # on this function): after J3 no namer path supplies ANY of the trivial keys
 # below except formic/acetic/benzoic, which are the three PIN rows. Deleting the
@@ -2509,33 +2509,33 @@ def _name_noncarbon_ester_cuts(mol, group: list) -> Optional[str]:
 # already preferred. See internal notes
 TRIVIAL_ACID_TO_ACYLOXY = {
     # --- preferred prefixes (PIN); these MUST survive ---
-    "formic": "formyloxy",           # formyloxy* Appendix 2:56044
-    "acetic": "acetyloxy",           # acetyloxy* Appendix 2:55432
-    "benzoic": "benzoyloxy",         # benzoyloxy* Appendix 2:55589,:56544
+    "formic": "formyloxy",           # formyloxy* Appendix 2
+    "acetic": "acetyloxy",           # acetyloxy* Appendix 2
+    "benzoic": "benzoyloxy",         # benzoyloxy* Appendix 2
     # --- general-nomenclature spellings only; NON-PIN, and unreachable from the
     # --- namer after J2/J3. Retained solely so a direct caller gets the
     # --- documented general form instead of a fabrication (see note above).
-    "propionic": "propionyloxy",     # non-PIN: propanoyloxy*:56658
+    "propionic": "propionyloxy",     # non-PIN: propanoyloxy*
     "butyric": "butyryloxy",
     "valeric": "valeryloxy",
     "caproic": "caproyloxy",
     "oxalic": "oxalyloxy",
     "lactic": "lactyloxy",
-    "lauric": "lauroyloxy",          # C12:0 non-PIN: dodecanoyl*:55953
-    "myristic": "myristoyloxy",      # C14:0 non-PIN: tetradecanoyl
-    "palmitic": "palmitoyloxy",      # C16:0 non-PIN: hexadecanoyl*:56482
-    "stearic": "stearoyloxy",        # C18:0 non-PIN: octadecanoyl*:56441
-    "oleic": "oleoyloxy",            # C18:1 non-PIN: (9Z)-octadec-9-enoyl*:56443
-    "linoleic": "linoleoyloxy",      # C18:2 non-PIN
-    "linolenic": "linolenoyloxy",    # C18:3 non-PIN
-    "arachidic": "arachidoyloxy",    # C20:0 non-PIN: icosanoyl
+    "lauric": "lauroyloxy",          # C12:0 non-PIN: dodecanoyl*
+    "myristic": "myristoyloxy",      # C14:0  non-PIN: tetradecanoyl
+    "palmitic": "palmitoyloxy",      # C16:0 non-PIN: hexadecanoyl*
+    "stearic": "stearoyloxy",        # C18:0 non-PIN: octadecanoyl*
+    "oleic": "oleoyloxy",            # C18:1 non-PIN: (9Z)-octadec-9-enoyl*
+    "linoleic": "linoleoyloxy",      # C18:2  non-PIN
+    "linolenic": "linolenoyloxy",    # C18:3  non-PIN
+    "arachidic": "arachidoyloxy",    # C20:0  non-PIN: icosanoyl
     "arachidonic": "arachidonoyloxy", # C20:4 non-PIN
 }
 
 
 def get_acyloxy_prefix(acid_name: str) -> str:
     """
-    Convert an acid name to its acyloxy prefix form (IUPAC.
+    Convert an acid name to its acyloxy prefix form (IUPAC).
 
     Used when an ester group is named as a substituent prefix rather than
     the principal characteristic group. The R-CO-O- portion becomes an
@@ -2545,7 +2545,7 @@ def get_acyloxy_prefix(acid_name: str) -> str:
 
     ⚠ This is a SPELLING converter, not the PIN decision point. It converts the
     stem its caller already chose; whether that stem is preferred is decided by
-    get_acid_fragment_name. See the note on TRIVIAL_ACID_TO_ACYLOXY above --
+    get_acid_fragment_name(). See the note on TRIVIAL_ACID_TO_ACYLOXY above --
     the table deliberately retains non-PIN general-nomenclature spellings, and
     they are unreachable from the namer.
 
@@ -2602,7 +2602,7 @@ def name_ester_as_prefix(mol, ester_match: tuple) -> Optional[str]:
 
     For branched acid fragments, the principal chain is used for the acid
     stem and branch substituents are included as prefixes in the acyloxy
-    name (IUPAC.
+    name (IUPAC).
 
     Args:
         mol: RDKit Mol object
@@ -2636,7 +2636,7 @@ def name_ester_as_prefix(mol, ester_match: tuple) -> Optional[str]:
     if not acid_name:
         return None  # an acid get_acid_fragment_name cannot name (e.g. ring-bearing)
 
-    # IUPAC: For branched acid fragments where total carbon
+    # IUPAC For branched acid fragments where total carbon
     # count differs from principal chain length, use the principal chain
     # and include branch substituent prefixes. This catches cases like
     # isobutyric acid (CC(C)C=O: 4 total C, but principal chain = 3C).
@@ -2665,7 +2665,7 @@ def name_ester_as_prefix(mol, ester_match: tuple) -> Optional[str]:
             # =CH2 branch '2-methyl' (SATURATED, = a DIFFERENT molecule,
             # isobutyryloxy) for one atom ordering while the standard path below
             # correctly gives '2-methylprop-2-enoyloxy'. Same bug shape as this
-            # file's `_has_nonring_unsat` guard (:681). Defer ANY unsaturated acid
+            # file's `_has_nonring_unsat` guard. Defer ANY unsaturated acid
             # fragment to the standard get_acid_fragment_name path, which handles
             # unsaturation (ene/yne locants) correctly regardless of atom order.
             _acid_unsaturated = any(
@@ -2767,7 +2767,7 @@ def detect_exocyclic_esters(mol) -> List[dict]:
     Examples:
         For cyclohexyl acetate: returns [{"ester_match": (...),
             "ring_attach_atom_idx": 3, "acyloxy_prefix": "acetyloxy"}]
-        For ethyl acetate: returns  (no ring attachment)
+        For ethyl acetate: returns [] (no ring attachment)
     """
     pattern = _compiled_smarts("[CX3](=O)[OX2][#6]")
     matches = mol.GetSubstructMatches(pattern)
@@ -2802,15 +2802,15 @@ def detect_exocyclic_esters(mol) -> List[dict]:
 
 
 # ============================================================================
-# Multi-ester Detection and Naming (IUPAC
+# Multi-ester Detection and Naming (IUPAC)
 # ============================================================================
 #
 # Dicarboxylic acid diesters: two ester groups sharing a diacid backbone.
 # Named as "[multiplier]alkyl [parent]anedioate".
-# e.g., COC(=O)CC(=O)OC -> "dimethyl propanedioate"
+#   e.g., COC(=O)CC(=O)OC -> "dimethyl propanedioate"
 #
 # Trivial diacid names used where available:
-# oxalic -> oxalate, malonic -> malonate, succinic -> succinate, etc.
+#   oxalic -> oxalate, malonic -> malonate, succinic -> succinate, etc.
 # Otherwise systematic: get_chain_prefix(N) + "anedioate"
 
 
@@ -2867,7 +2867,7 @@ def classify_multi_ester(mol, ester_matches: list) -> str:
 
         # BFS from c1 to c2, only following C-C bonds, excluding ester oxygens
         # or both carbonyls on one ring system: an ester on a ring nitrogen is a carboxylic acid of the ring too
-        # ('1H-indole-1,5-dicarboxylic acid',, reached through the N, not a C-C path
+        # ('1H-indole-1,5-dicarboxylic acid'), reached through the N, not a C-C path
         if _carbons_connected(mol, c1, c2, ester_oxygens) or _both_ester_carbonyls_on_ring(mol, ester_matches):
             return "dicarboxylic_diester"
 
@@ -2927,13 +2927,13 @@ def _insert_ring_ester_locant(acylate_name: str, locant: int = 1) -> str:
     ring-acid ESTER suffix -- 'cyclohexanecarboxylate' ->
     'cyclohexane-1-carboxylate'.
 
-     "Citation of locants" is deny-by-default: once ANY locant in
+    "Citation of locants" is deny-by-default: once ANY locant in
     a name's scope is essential (a substituent prefix on the same ring
     takes one), every locant in that scope must be cited, including the
     parent's own suffix attachment. Retained trivial acyl stems
-    ('benzoate', 'acetate',...) do not match this systematic
+    ('benzoate', 'acetate', ...) do not match this systematic
     '-carboxylate' suffix and are returned unchanged -- a retained
-    parent's single attachment point needs no numeral licence).
+    parent's single attachment point needs no numeral (licence).
     """
     suffix = "carboxylate"
     if acylate_name.endswith(suffix):
@@ -2950,7 +2950,7 @@ def _carbonyl_is_ring_bonded(mol, carbonyl_c: int) -> bool:
     atom set) is itself in a ring (lactone-like) or directly bonded to a
     ring atom (benzoic-/cyclohexanecarboxylic-shape).
 
-     a phase Wave 2 (#6, review fix): ``acid_is_ring_acid(mol,
+    a phase Wave 2 (#6, review fix): ``acid_is_ring_acid(mol,
     acid_atoms)`` decides this by scanning a whole ``acid_atoms`` set for
     the FIRST carbon that looks like a carbonyl and returning based on
     THAT one. For a multi-ester molecule, ``parse_ester_fragments``'s BFS
@@ -2978,7 +2978,7 @@ def _name_ring_principal_independent_esters(
     NON-PRINCIPAL esters sit on that same ring -- either directly
     (Ar-O-C(=O)R) or through a single pendant atom (Ar-CH2-O-C(=O)R).
 
-     a phase Wave 2 (#6): the OLD code named the non-principal acid
+    a phase Wave 2 (#6): the OLD code named the non-principal acid
     ALONE (dropping the alcohol-side linking atom entirely -- the
     methylene of a '-CH2-O-C(=O)R' arm) and space-joined it in front of
     the whole name with no locant -- a wrong-molecule / OPSIN-unparseable
@@ -2999,7 +2999,7 @@ def _name_ring_principal_independent_esters(
     is proven wrong (dropped atom, no locant), never an acceptable
     "uglier but honest" degrade.
 
-     a phase Wave 2 (#6, review fix): every structural decision here
+    a phase Wave 2 (#6, review fix): every structural decision here
     is anchored on the PRINCIPAL ester's own known match atoms
     (``principal['match']``), NEVER on ``principal['acid_atoms']`` --
     that set can be contaminated with a second ester's atoms (see
@@ -3048,7 +3048,7 @@ def _name_ring_principal_independent_esters(
     from ..assembly.substituent_naming import name_substituent_fragment
 
     # Classify each non-principal ester's shape relative to the ring.
-    entries = []  # [{'ring_atom': int, 'prefix_name': str},...]
+    entries = []  # [{'ring_atom': int, 'prefix_name': str}, ...]
     for ester in non_principal:
         match = ester['match']
         ester_o = match[2]
@@ -3091,7 +3091,7 @@ def _name_ring_principal_independent_esters(
         return None
 
     # Orient the ring in the direction giving the lowest locant SET to the
-    # non-principal substituents lowest locants).
+    # non-principal substituents (lowest locants).
     best_order = None
     best_locants = None
     for second in ring_neighbors:
@@ -3130,11 +3130,11 @@ def _name_ring_principal_independent_esters(
 
 def name_independent_esters(mol, ester_matches: list) -> Optional[str]:
     """
-    Name a molecule with independent ester groups (IUPAC.
+    Name a molecule with independent ester groups (IUPAC).
 
     Independent esters are multiple ester groups that do not share an acid
     backbone (not dicarboxylic diester) or alcohol backbone (not polyol
-    polyester). The most senior ester bond becomes the principal suffix
+    polyester).  The most senior ester bond becomes the principal suffix
     (-oate) and the remaining ester bonds become acyloxy prefixes.
 
     Strategy:
@@ -3211,11 +3211,11 @@ def name_independent_esters(mol, ester_matches: list) -> Optional[str]:
         )
 
     # (the Blue Book): the senior ester is the functional class name and every other ester a
-    # prefix of its acid ('methyl 2-(acetyloxy)propanoate', as 'phenyl 3-(benzoyloxy)benzoate (PIN)':31873): the acid
+    # prefix of its acid ('methyl 2-(acetyloxy)propanoate', as 'phenyl 3-(benzoyloxy)benzoate (PIN)'): the acid
     # analog of the senior ester, named whole with its acyloxy prefixes, then '-ate'
     carbonyls = [m[0] for m in ester_matches]
     if all(ester_carbonyls_share_an_acid_parent(mol, carbonyls[0], c) for c in carbonyls[1:]):
-        return name_polyacid_polyester(mol)     # esters of ONE polyacid: 'trimethyl butane-1,1,3-tricarboxylate' (:31781)
+        return name_polyacid_polyester(mol)     # esters of ONE polyacid: 'trimethyl butane-1,1,3-tricarboxylate'
     via_acid = name_polyfunctional_ester_via_acid(mol, tuple(principal['match']), verified_acid=True)
     if via_acid:
         return via_acid
@@ -3349,11 +3349,11 @@ def _find_backbone_carbons(mol, c1: int, c2: int, ester_oxygens: set) -> Optiona
 
 
 # ---------------------------------------------------------------------------
-# Ring dicarboxylic-acid diester /
+# Ring dicarboxylic-acid diester (/)
 # ---------------------------------------------------------------------------
 # When BOTH ester carbonyls are bonded to a ring, the parent is the ring
 # di-carboxylic acid (benzene-1,3-dicarboxylic acid), NOT an acyclic -dioate
-# chain. The legacy backbone BFS (_find_backbone_carbons) walks THROUGH the
+# chain.  The legacy backbone BFS (_find_backbone_carbons) walks THROUGH the
 # ring carbons and linearises the ring, so dimethyl isophthalate became
 # "dimethyl pentanedioate" — a constitutionally different molecule.
 
@@ -3383,7 +3383,7 @@ def _build_diacid_from_diester(mol, ester_matches):
 
     For each ester (carbonyl_c, =O, ester_o, alkyl_c) the ester_o--alkyl_c bond
     is broken and the entire alkyl fragment removed; the ester oxygen keeps its
-    bond to the carbonyl carbon and sanitises to -C(=O)OH. Returns None on
+    bond to the carbonyl carbon and sanitises to -C(=O)OH.  Returns None on
     failure.
     """
     rw = Chem.RWMol(mol)
@@ -3458,10 +3458,10 @@ def _both_ester_carbonyls_on_ring(mol, ester_matches) -> bool:
 def _acid_name_to_ate(acid_name: str) -> Optional[str]:
     """Convert an acid name to its ester anion stem:
     '...ic acid' -> '...ate' (dicarboxylic acid -> dicarboxylate; dioic ->
-    dioate). Returns None when the input is not an '-ic acid' form.
+    dioate).  Returns None when the input is not an '-ic acid' form.
 
     The ester keeps the acid name's PIN status: a recorded non-PIN fragment in the
-    acid name (decision A's demoted 'N-<acyl>' float,...) does not survive the
+    acid name (decision A's demoted 'N-<acyl>' float, ...) does not survive the
     suffix swap, so the '-ate' stem is recorded too
     (``metrics.provenance.record_derived_non_pin_fragment``)."""
     if acid_name and acid_name.endswith("ic acid"):
@@ -3478,7 +3478,7 @@ def _name_ring_dicarboxylic_diester(mol, ester_matches: list) -> Optional[str]:
     Builds the di-acid, names it via the GENERAL pipeline (bypassing the
     retained-name dispatch so the SYSTEMATIC PIN benzene-1,3-dicarboxylic acid
     is used, not the non-PIN retained 'isophthalic acid'), then converts the
-    '-ic acid' suffix to '-ate' and prefixes the alkyl group(s). Fail-closed.
+    '-ic acid' suffix to '-ate' and prefixes the alkyl group(s).  Fail-closed.
     """
     if len(ester_matches) != 2:
         return None
@@ -3521,12 +3521,12 @@ def _name_ring_dicarboxylic_diester(mol, ester_matches: list) -> Optional[str]:
     if alkyl_names[0] == alkyl_names[1]:
         return f"{_multiplied_organyl(2, alkyl_names[0])} {ate}"
     # (the Blue Book): "different organyl groups are cited in
-    # alphanumerical order (see " -- 'butyl 2-ethylhexyl', never the plain
+    # alphanumerical order " -- 'butyl 2-ethylhexyl', never the plain
     # string order that put the locant first ('2-ethylhexyl butyl').
     from ..assembly.naming_utils import alpha_sort_key_total
     from .mixed_ester_locants import located_organyl_words, positions_equivalent
     if not positions_equivalent(diacid, [a.GetIdx() for a in diacid.GetAtoms() if a.HasProp("_diester_c")]):
-        from ..namer import _validity_gate_name_to_smiles     # the two acid positions differ: locants (:31783)
+        from ..namer import _validity_gate_name_to_smiles     # the two acid positions differ: locants
         return located_organyl_words(mol, alkyl_names, ate, alpha_sort_key_total, _validity_gate_name_to_smiles)
     first, second = sorted(alkyl_names, key=alpha_sort_key_total)
     return f"{first} {second} {ate}"
@@ -3539,20 +3539,20 @@ def name_polyfunctional_ester_via_acid(mol, ester_match: tuple,
 
     The ester stays the principal group (suffix '-oate'); every junior group
     (acyl halide -> oxo+halo, ketone/aldehyde -> oxo, nitrile -> cyano, -OH ->
-    hydroxy,...) is a prefix on the acid-side chain (IUPAC +:
+    hydroxy, ...) is a prefix on the acid-side chain (IUPAC +
     esters outrank acyl halides/amides/nitriles/aldehydes/ketones/alcohols).
 
     Strategy (mirrors the diester ring path): build the ACID analog (ester ->
     free -COOH), name it via the GENERAL pipeline (which already emits those
     junior groups as prefixes), then convert '-ic acid' -> '-ate' and prepend
-    the alkyl group as a separate word. The junior groups must lie on the ACID
-    side; the removed alkyl side must be a plain hydrocarbon. Fail-closed.
+    the alkyl group as a separate word.  The junior groups must lie on the ACID
+    side; the removed alkyl side must be a plain hydrocarbon.  Fail-closed.
     """
     _acid_atoms, alkyl_atoms = parse_ester_fragments(mol, ester_match)
     if not alkyl_atoms:
         return None
 
-    # W8 P3, BB 54595-54608): amino-acid esters (the alpha-amino
+    # W8 P3 (the Blue Book): amino-acid esters (the alpha-amino
     # group is what routes a molecule like 'methyl alaninate' through this
     # POLYFUNCTIONAL path rather than the plain single-FG name_ester) use the
     # retained '-ate' stem (e.g. 'methyl L-alaninate'). Tried BEFORE the
@@ -3566,7 +3566,7 @@ def name_polyfunctional_ester_via_acid(mol, ester_match: tuple,
     # side must be named as ONE complete substituent word or its atoms would be
     # silently dropped into a different molecule. A plain hydrocarbon alkyl side
     # takes the fast path; an alkyl side that carries its OWN junior functional
-    # groups (oxo, hydroxy, halo,...) is legal -- the ester stays
+    # groups (oxo, hydroxy, halo, ...) is legal (-- the ester stays
     # senior, the alcohol side's groups are prefixes on that substituent) PROVIDED
     # the recursive substituent namer expresses the whole fragment. That namer is
     # complete-by-construction (it names the entire fragment or declines), so it
@@ -3594,7 +3594,7 @@ def name_polyfunctional_ester_via_acid(mol, ester_match: tuple,
 
     # W8-P6 Cluster D: the alkyl (alcohol-side) component, cited
     # as a separate word, must carry its OWN stereodescriptor immediately
-    # before it -- mirrors name_ester's collector (:1094-1103), which
+    # before it -- mirrors name_ester's collector, which
     # this polyfunctional-routed path (taken whenever the acid side carries a
     # junior functional group, e.g. -OH, alongside the ester) never called,
     # silently dropping a chiral alkyl fragment's descriptor.
@@ -3618,9 +3618,9 @@ def name_polyfunctional_ester_via_acid(mol, ester_match: tuple,
     except Exception:
         return None
 
-    # (BB 33398): if the acid analog is EXACTLY one of the
+    # (the Blue Book): if the acid analog is EXACTLY one of the
     # retained / functional-replacement inorganic-acid parents (carbamimidic
-    # acid, carbonimidic acid,...), its '-ic acid' name is the PIN stem — the
+    # acid, carbonimidic acid, ...), its '-ic acid' name is the PIN stem — the
     # general chain pipeline (which does not consult the inorganic-acids
     # dispatch row @40) would emit the systematic-but-non-PIN
     # '1-aminomethanimidic acid' instead. Only substitute when the whole acid
@@ -3628,12 +3628,12 @@ def name_polyfunctional_ester_via_acid(mol, ester_match: tuple,
     from .inorganic_acids import lookup_exact_acid_name
     retained = lookup_exact_acid_name(acid_smiles)
     if retained is None:
-        # (BB:29717): an EXACT unsubstituted formic / oxalic / acetic
+        # (the Blue Book): an EXACT unsubstituted formic / oxalic / acetic
         # / benzoic / oxamic acid analog takes its retained PIN, as the bare acid
         # does upstream of the composer ('acetic acid'); assemble_name alone
         # builds the systematic 'ethanoic acid', which made
         # 'CC(=O)OCC(N)C' -> '2-aminopropyl ethanoate' (PIN: '... acetate',
-        # 'ethyl acetate (PIN)':31667). A substituted acetic acid is already
+        # 'ethyl acetate (PIN)'). A substituted acetic acid is already
         # 'chloroacetic acid' etc. from the composer (retained_acetic_from_prefixes).
         from ..data.trivial_acids import retained_pin_carboxylic_acid
         retained = retained_pin_carboxylic_acid(acid_smiles)
@@ -3667,7 +3667,7 @@ def name_polyfunctional_ester_via_acid(mol, ester_match: tuple,
     # Reject garbled stems (empty / bare-suffix artefacts).
     if len(ate) < 4 or ate.startswith("ano"):
         return None
-    #: a ring-nitrogen ester of the alcohol part outranks the ester the name is built on ('tert-butyl
+    # a ring-nitrogen ester of the alcohol part outranks the ester the name is built on ('tert-butyl
     # 4-(acetyloxy)piperidine-1-carboxylate', not '1-(tert-butoxycarbonyl)piperidin-4-yl acetate'): label below the PIN
     from ..decomposition.ester_in_alcohol import label_ester_with_acid_ester_alcohol
     return label_ester_with_acid_ester_alcohol(f"{alkyl_name} {ate}", alkyl_name, {"acid": acid_smiles},
@@ -3677,7 +3677,7 @@ def name_polyfunctional_ester_via_acid(mol, ester_match: tuple,
 def name_polyfunctional_diester_free_hydroxy(
     mol, ester_matches: list, principal_chain: list,
 ) -> Optional[str]:
-    """ (BB verbatim worked example at: '2-(acetyl-
+    """(BB verbatim worked example at '2-(acetyl-
     oxy)-3-(hexadecanoyloxy)propyl (9Z)-octadec-9-enoate') + (greater
     number of skeletal atoms): a partially-esterified acyclic polyol bearing
     exactly TWO different noncyclic ester groups plus >=1 free hydroxyl, all
@@ -3689,15 +3689,15 @@ def name_polyfunctional_diester_free_hydroxy(
     and the free hydroxyl(s) to 'hydroxy' prefixes, both cited on the 'yl'
     word, exactly as 's worked examples do it.
 
-     a phase: this closes the gap where ``name_polyfunctional_ester_via_
+    a phase: this closes the gap where ``name_polyfunctional_ester_via_
     acid`` (the single-ester acid-analog strategy) declines outright for
     >1 ester match, and the legacy fallback in
     ``rules/polyfunctional.py::name_polyfunctional`` then demoted BOTH
     esters and promoted the junior hydroxy class to principal -- inverting
-     (ester class 9 outranks hydroxy class 17).
+    (ester class 9 outranks hydroxy class 17).
 
     Fail-closed scope (returns None -- caller falls through to the legacy
-     acyloxy-all/'-ol' demotion, which is uglier but not wrong -- for
+    acyloxy-all/'-ol' demotion, which is uglier but not wrong -- for
     anything broader):
       - exactly 2 ester matches;
       - `principal_chain` is a plain acyclic, saturated, all-carbon chain;
@@ -3705,7 +3705,7 @@ def name_polyfunctional_diester_free_hydroxy(
         chain, and neither acid is a ring acid;
       - every atom of `principal_chain` not consumed by an ester attachment
         is either UNDECORATED or bears exactly one free hydroxyl (any other
-        decoration -- halogen, amine, a third ester,... -- declines);
+        decoration -- halogen, amine, a third ester, ... -- declines);
       - the two acids' principal-chain lengths are NOT tied (a tie is
         outside this narrow scope).
     """
@@ -3763,7 +3763,7 @@ def name_polyfunctional_diester_free_hydroxy(
 
     # Any OTHER backbone position must carry a free chain hydroxyl (the
     # only junior decoration this path knows how to place). Anything else
-    # (halogen, amine, a third ester,...) declines fail-closed.
+    # (halogen, amine, a third ester, ...) declines fail-closed.
     consumed = {principal['attach'], demoted['attach']}
     hydroxy_atoms = []
     for a in principal_chain:
@@ -3801,7 +3801,7 @@ def name_polyfunctional_diester_free_hydroxy(
                 continue  # this position's own free hydroxyl
             return None  # unaccounted decoration -- decline
 
-    # ---- Numbering /: the principal ester's attachment
+    # ---- Numbering (/): the principal ester's attachment
     # atom gets the LOWEST possible locant on the 'yl' word; on an
     # exact-centre tie, gives the lowest locant to whichever
     # decoration is cited first in alphanumerical order. ----
@@ -3831,7 +3831,7 @@ def name_polyfunctional_diester_free_hydroxy(
     k = chain.index(attach) + 1
     chain_pos = {a: i + 1 for i, a in enumerate(chain)}
 
-    # ---- Build the decorated 'yl' word prefix ordering +
+    # ---- Build the decorated 'yl' word (prefix ordering +
     # enclosing-mark escalation, both via the shared formatter). ----
     from collections import defaultdict as _dd
 
@@ -3856,7 +3856,7 @@ def name_polyfunctional_diester_free_hydroxy(
             return None
         yl_word = f"{prefix_str}{stem}an-{k}-yl"
 
-    # Stereo on the yl fragment / mirrors name_ester's
+    # Stereo on the yl fragment (/ mirrors name_ester's
     # collector, renumbered to THIS chain's own locants -- the attachment
     # atom is frequently the stereocentre, e.g. '(2S)-...propan-2-yl').
     from .stereochemistry import (
@@ -3880,9 +3880,9 @@ def name_polyfunctional_diester_free_hydroxy(
     # different, two methods are used": one anion is principal and the other
     # ester is a prefix of the organyl. "Method (1) generates preferred IUPAC
     # names but names formed by using method (2) are acceptable in general
-    # nomenclature" (:31836); even the worked example it follows is the (2) form
+    # nomenclature"; even the worked example it follows is the (2) form
     # of '(1) propane-1,2,3-triyl 2-acetate 1-hexadecanoate 3-[(9Z)-octadec-9-
-    # enoate] (PIN)' (:31846). The method (1) name of a partial ester
+    # enoate] (PIN)'. The method (1) name of a partial ester
     # ('2-hydroxypropane-1,3-diyl 1-decanoate 3-docosanoate') cannot be verified
     # (OPSIN 2.9.0 does not parse it), so it is not built; this valid, round-
     # tripping name ships at the general tier, never as pin_verified.
@@ -3945,7 +3945,7 @@ def name_dicarboxylic_diester(mol, ester_matches: list) -> Optional[str]:
     # SATURATED backbone -- for 'COC(=O)CC(C)C(=O)OC' it gave 'dimethyl butanedioate',
     # a different molecule the round trip then rejected, so the PIN tier abstained.
     # A substituted or unsaturated backbone is named from its acid component instead
-    #, ``name_polyacid_polyester``); unchanged otherwise.
+    # (``name_polyacid_polyester``); unchanged otherwise.
     _acid = _build_diacid_from_diester(mol, ester_matches)
     if (_acid is None or _acid.GetNumHeavyAtoms() != backbone_length + 4
             or any(mol.GetBondBetweenAtoms(a, b).GetBondTypeAsDouble() != 1.0
@@ -3961,8 +3961,8 @@ def name_dicarboxylic_diester(mol, ester_matches: list) -> Optional[str]:
         # Same alkyl groups: use multiplier
         return f"{_multiplied_organyl(2, alkyl_names[0])} {dioate_name}"
     else:
-        # Different alkyl groups: alphanumerical order "different
-        # organyl groups are cited in alphanumerical order (see ",
+        # Different alkyl groups: alphanumerical order ("different
+        # organyl groups are cited in alphanumerical order ",
         # the Blue Book)
         from ..assembly.naming_utils import alpha_sort_key_total
         sorted_names = sorted(alkyl_names, key=alpha_sort_key_total)
@@ -3970,7 +3970,7 @@ def name_dicarboxylic_diester(mol, ester_matches: list) -> Optional[str]:
 
 
 # ---------------------------------------------------------------------------
-# Branch review fixes: esters of ONE polyacid,
+# Branch review fixes: esters of ONE polyacid
 # ---------------------------------------------------------------------------
 
 def ester_carbonyl_atoms(mol) -> List[int]:
@@ -3994,7 +3994,7 @@ def ester_carbonyl_atoms(mol) -> List[int]:
 
 def non_carbamate_ester_carbonyl_atoms(mol) -> List[int]:
     """The carbonyl carbons of ``ester_carbonyl_atoms`` that are no carbamate carbon: the carbon bears no nitrogen. A
-    carbamate N-C(=O)-O-C is an ester of carbamic acid, named by its own functional-class route, the Blue Book:
+    carbamate N-C(=O)-O-C is an ester of carbamic acid, named by its own functional-class route (the Blue Book:
     30766; SENIORITY ORDER FOR CLASSES, Table 4.1), not one of the carboxylic esters the ester rules of
     ``assembly.ester_prefix_probe`` act on."""
     return [c for c in ester_carbonyl_atoms(mol)
@@ -4003,14 +4003,14 @@ def non_carbamate_ester_carbonyl_atoms(mol) -> List[int]:
 
 def ester_carbonyls_share_an_acid_parent(mol, c0: int, c1: int) -> bool:
     """True when the acid carbons ``c0`` and ``c1`` of two ester groups belong to ONE
-    acid component whose parent can carry both as suffixes, the Blue Book:
+    acid component whose parent can carry both as suffixes (the Blue Book:
     18875 "The senior parent structure has the maximum number of substituents
     corresponding to the principal characteristic group (suffix)"): they are bonded
     ('oxalate'), or joined by a path of acyclic carbon atoms (a chain through both:
     '...dioate'), or each bonded to an atom of the same ring system ('...-1,2-
     dicarboxylate'). A path through a heteroatom, or from a ring into a side chain,
     gives no such parent ('4-(2-methoxy-2-oxoethyl)benzoate' stays an ester prefix,
-    ,:31698)."""
+    )."""
     if mol.GetBondBetweenAtoms(c0, c1) is not None:
         return True
     ri = mol.GetRingInfo()
@@ -4053,9 +4053,9 @@ def ester_shares_its_acid_with_another_ester(mol, carbonyl_c: int) -> bool:
     parent (``ester_carbonyls_share_an_acid_parent``): the molecule is then an
     ester of one polyacid, and a name citing only ``carbonyl_c``'s ester as the
     functional-class ester (the other as an '(alkoxycarbonyl)' prefix) is not its
-    PIN, the Blue Book "Fully esterified acids derived from a
+    PIN (the Blue Book "Fully esterified acids derived from a
     single acid are systematically named by placing the name(s) of the hydroxylic
-    component... in front of the name of the acid component";:31775 'dimethyl
+    component ... in front of the name of the acid component"; 'dimethyl
     butanedioate (PIN)')."""
     try:
         others = [c for c in ester_carbonyl_atoms(mol) if c != carbonyl_c]
@@ -4080,7 +4080,7 @@ def record_polyacid_monoester_non_pin(mol, carbonyl_c: int, name: Optional[str])
 def _organyl_assignment_is_unambiguous(mol, matches, alkyl_names) -> bool:
     """True iff no two ester groups of ``mol`` with different organyl names can swap those organyls and leave the same
     molecule (stereo layer included): then no locant tells one group from another, so the organyl groups of its ester need
-    none, the Blue Book "When necessary, locants are cited at the front of the organyl groups";
+    none (the Blue Book "When necessary, locants are cited at the front of the organyl groups";
     'ethyl methyl butanedioate (PIN)', '1-ethyl 4-methyl (2R,3S)-...' when they are needed).
 
     The stereo layer decides it: the ethyl methyl esters of the meso (2R,3S)-2,3-dimethylbutanedioic acid differ by which
@@ -4124,7 +4124,7 @@ def _organyl_assignment_is_unambiguous(mol, matches, alkyl_names) -> bool:
 
 
 def name_polyacid_polyester(mol) -> Optional[str]:
-    """ (the Blue Book): the fully esterified ester of ONE
+    """(the Blue Book): the fully esterified ester of ONE
     polyacid, named 'dimethyl 2-methylbutanedioate' -- the organyl word, multiplied,
     in front of the anion name of the acid component.
 
@@ -4135,7 +4135,7 @@ def name_polyacid_polyester(mol) -> Optional[str]:
     else the parent is not one polyacid parent and this declines. Scope, fail-closed:
     every ester group of the molecule shares one acid parent, no free acid group,
     stereo-free organyl groups, 2-4 esters. Different organyl groups are "cited in
-    alphanumerical order (see " ('ethyl methyl butanedioate (PIN)', 'ethyl methyl
+    alphanumerical order " ('ethyl methyl butanedioate (PIN)', 'ethyl methyl
     propanedioate (PIN)'); "When necessary, locants are cited at the front of the
     organyl groups" ('1,1-diethyl 3-methyl butane-1,1,3-tricarboxylate (PIN)'), which this
     does not build: with different organyl groups it declines unless no exchange of two organyls gives another
@@ -4149,7 +4149,7 @@ def name_polyacid_polyester(mol) -> Optional[str]:
                for c in carbonyls[1:]):
             return None
         if mol.HasSubstructMatch(_compiled_smarts("[CX3](=O)[OX2H1,OX1-]")):
-            return None  # a free acid group is senior (partial ester,
+            return None  # a free acid group is senior (partial ester)
         matches = []
         for m in mol.GetSubstructMatches(_compiled_smarts("[CX3](=O)[OX2][#6]")):
             if m[0] in carbonyls and all(m[0] != x[0] for x in matches):
@@ -4176,7 +4176,7 @@ def name_polyacid_polyester(mol) -> Optional[str]:
         _diacid_namer()._classify(feats)
         # A substituted propanedioic acid cites no locant: C-2 is its only
         # substitutable carbon, so (the Blue Book, 'chloropropanedioic
-        # acid (PIN)') omits the locant of one substituent and (:3031, "All
+        # acid (PIN)') omits the locant of one substituent and ("All
         # locants are omitted for parent compounds when all substitutable hydrogen
         # atoms have the same locant") those of two. The acid composer cites them for
         # most substituents ('2-phenylpropanedioic acid', '2,2-dimethylpropanedioic
@@ -4202,7 +4202,7 @@ def name_polyacid_polyester(mol) -> Optional[str]:
         words = {a: (_multiplied_organyl(counts[a], a) if counts[a] > 1 else a) for a in counts}
         organyls = " ".join(words[a] for a in sorted(counts, key=alpha_sort_key_total))
         name = f"{organyls} {ate}"
-        if located:     # "When necessary, locants are cited at the front of the organyl groups" (:31783)
+        if located:     # "When necessary, locants are cited at the front of the organyl groups"
             from ..namer import _validity_gate_name_to_smiles
             from .mixed_ester_locants import located_organyl_words
             name = located_organyl_words(mol, alkyl_names, ate, alpha_sort_key_total, _validity_gate_name_to_smiles,
@@ -4247,16 +4247,16 @@ def _get_dioate_name(backbone_length: int) -> str:
 
 
 # ============================================================================
-# Polyol Polyester Naming (IUPAC
+# Polyol Polyester Naming (IUPAC)
 # ============================================================================
 #
 # Fully-esterified polyols (triacetin, triglycerides) are named using
 # acyloxy prefixes on the polyol backbone:
-# "locants-multiplier(acyloxy)parent"
+#   "locants-multiplier(acyloxy)parent"
 #
 # Examples:
-# triacetin -> "1,2,3-tri(acetyloxy)propane"
-# mixed triester -> "1,3-di(acetyloxy)-2-(propanoyloxy)propane"
+#   triacetin -> "1,2,3-tri(acetyloxy)propane"
+#   mixed triester -> "1,3-di(acetyloxy)-2-(propanoyloxy)propane"
 
 
 #: the namespace of the record of the functional class names of polyesters of identical acid components that
@@ -4283,7 +4283,7 @@ def is_class_named_polyester(name: Optional[str], mol=None) -> bool:
 
 
 def _try_functional_class_diol_diester(mol, ester_matches: list) -> Optional[str]:
-    """The functional class name of a polyester of identical acid components (see:func:`_functional_class_polyester`),
+    """The functional class name of a polyester of identical acid components (see :func:`_functional_class_polyester`),
     noted as built by this producer."""
     name = _functional_class_polyester(mol, ester_matches)
     if name:
@@ -4310,21 +4310,21 @@ def _alcohol_side_has_stereocentre(mol, ester_matches: list) -> bool:
 
 
 def _functional_class_polyester(mol, ester_matches: list) -> Optional[str]:
-    """ /: a symmetric diol diester (two IDENTICAL acyl
+    """/ a symmetric diol diester (two IDENTICAL acyl
     groups esterifying a divalent acyclic diol) is the functional-class
     multiplicative PIN '<diol-diyl> di<acid>oate' (ethane-1,2-diyl diacetate),
     NOT the substitutive bis(acyloxy) form.
 
-     "Polyesters formed from a single 'alcoholic' component", (the Blue Book):
-    "When anions are identical functional class multiplicative nomenclature is used... Multiplicative prefixes
+    "Polyesters formed from a single 'alcoholic' component", (the Blue Book):
+    "When anions are identical functional class multiplicative nomenclature is used ... Multiplicative prefixes
     'di', 'tri', etc. are used when anions are unsubstituted; when substituted, prefixes 'bis', 'tris', etc." --
-    'propane-1,2,3-triyl triacetate (PIN)' (:31827), so the polyol of three to six identical esters is named the same way
+    'propane-1,2,3-triyl triacetate (PIN)', so the polyol of three to six identical esters is named the same way
     ('butane-1,2,3,4-tetrayl tetraacetate'; the book prints no example above three, the rule has no limit).
 
     The acid of each group is the one the acyl namer names. Where it has no word (the heterocyclic ring acids,
     'pyridine-4-carboxylic acid') the acid is read from its structure as the hub groups' is (``anion_of_free_acid``): the
     multiplicative name is then the name of the rule, and the substitutive '2-[(pyridine-4-carbonyl)oxy]ethyl
-    pyridine-4-carboxylate' of the producers below is not: with identical anions the functional class
+    pyridine-4-carboxylate' of the producers below is not (with identical anions the functional class
     multiplicative name is used). Such a name is read back by OPSIN here before it is returned, and carries the PIN label
     only where its anion is plain (``_acid_substitution``); a ring system of several rings is named below the PIN.
 
@@ -4376,9 +4376,9 @@ def _functional_class_polyester(mol, ester_matches: list) -> Optional[str]:
         return None
 
     # (2) name the diol residue as a divalent -diyl group with attachment locants. A residue that is not a bare
-    # alkane chain (a substituted or unsaturated chain, a ring, or arms joined by a ring or a hetero atom) is a
-    # multivalent organyl group named as the central multiplicative group is,:31815; (2),
-    #:5141): '2-chloropropane-1,3-diyl', '1,2-phenylenebis(methylene)', 'oxydi(ethane-2,1-diyl)'.
+    #     alkane chain (a substituted or unsaturated chain, a ring, or arms joined by a ring or a hetero atom) is a
+    # multivalent organyl group named as the central multiplicative group is (
+    #): '2-chloropropane-1,3-diyl', '1,2-phenylenebis(methylene)', 'oxydi(ethane-2,1-diyl)'.
     diyl = _polyol_organyl_name(mol, [m[3] for m in ester_matches], ester_oxygens,
                                 exclude)
     if diyl is not None and _alcohol_side_has_stereocentre(mol, ester_matches):
@@ -4389,10 +4389,10 @@ def _functional_class_polyester(mol, ester_matches: list) -> Optional[str]:
     if diyl is None:
         return None
 
-    # (3) multiplied acid anion: 'di' + 'acetate' -> 'diacetate',
-    # 'di' before a consonant, no elision); a substituted anion takes 'bis'
-    #, the Blue Book; 'propane-1,3-diyl
-    # bis(chloroacetate) (PIN)',:31825).
+    # (3) multiplied acid anion: 'di' + 'acetate' -> 'diacetate' (
+    #     'di' before a consonant, no elision); a substituted anion takes 'bis'
+    # (the Blue Book; 'propane-1,3-diyl
+    # bis(chloroacetate) (PIN)').
     count = len(ester_matches)
     name = f"{diyl} {_multiplied_anion(anions[0], count, substituted)}"
     if read_from_structure:
@@ -4436,19 +4436,19 @@ def _is_clean_alkane_backbone(mol, ordered: list, ester_oxygens: set) -> bool:
 def _multiplied_anion(anion: str, count: int, substituted: bool) -> str:
     """The multiplied anion words of a functional class polyester name, ``count`` identical anions.
 
-     (the Blue Book): "Multiplicative prefixes 'di', 'tri', etc. are used when anions are
+    (the Blue Book): "Multiplicative prefixes 'di', 'tri', etc. are used when anions are
     unsubstituted; when substituted, prefixes 'bis', 'tris', etc. are used" ('ethane-1,2-diyl diacetate (PIN)',
     'propane-1,3-diyl bis(chloroacetate) (PIN)'). The anion is enclosed where puts a multiplied component in
-    marks: "(e) functionalized parent hydrides with locants" ('di(benzene-1-sulfonic acid)',:7104) and "(f) simple
-    components containing brackets"; a substituted anion takes the marks of (a). The mark is the one
-    (:7446) gives after the marks the anion already holds, the parentheses of a stereodescriptor counted,
-    :7478): 'di[(3E,5E)-hepta-3,5-dienoate]' (:47993), 'bis[(2S)-2-chloropropanoate]', 'di(prop-2-enoate)' as the salts
+    marks: "(e) functionalized parent hydrides with locants" ('di(benzene-1-sulfonic acid)') and "(f) simple
+    components containing brackets"; a substituted anion takes the marks of. The mark is the one
+    gives after the marks the anion already holds, the parentheses of a stereodescriptor counted (
+    ): 'di[(3E,5E)-hepta-3,5-dienoate]', 'bis[(2S)-2-chloropropanoate]', 'di(prop-2-enoate)' as the salts
     word it ('zinc di(prop-2-enoate)').
 
     An anion with no locant and no mark that begins with a multiplying prefix ('dodecanoate', 'octadecanoate') is joined
-    as it was before this primitive: (c), (d) enclose it ('di(pentanal)', 'di(decanoic acid)',:7104;
-    'alumanetriyl tri(octadecanoate)',:37526) and the book prints it bare in GLYCERIDES ('propane-1,2,3-triyl
-    trioctadecanoate',:55107, with no PIN label), so the spelling is not certain (``name_polyvalent_group_ester``
+    as it was before this primitive: (d) enclose it ('di(pentanal)', 'di(decanoic acid)';
+    'alumanetriyl tri(octadecanoate)') and the book prints it bare in GLYCERIDES ('propane-1,2,3-triyl
+    trioctadecanoate', with no PIN label), so the spelling is not certain (``name_polyvalent_group_ester``
     leaves such a name below the PIN)."""
     from ..assembly.naming_utils import apply_enclosing_marks
     if substituted:
@@ -4462,7 +4462,7 @@ def _polyol_organyl_name(mol, attach_atoms: list, ester_oxygens: set,
                          exclude: set) -> Optional[str]:
     """'<alkane>-<locants>-<n>yl' for a clean acyclic polyol residue: an unbranched
     saturated carbon chain whose only heavy neighbours are its own atoms and the
-    ester oxygens (two on one carbon for an acylal:, 'ethane-1,1-diyl
+    ester oxygens (two on one carbon for an acylal: 'ethane-1,1-diyl
     dibutanoate (PIN)', the Blue Book); the attachment locants as low as
     possible. None for any other residue."""
     if len(attach_atoms) not in _POLYOL_VALENCE:
@@ -4492,11 +4492,11 @@ def _polyol_organyl_name(mol, attach_atoms: list, ester_oxygens: set,
 
 def name_polyol_identical_inorganic_ester(mol, attach_atoms: list, ester_oxygens: set,
                                           group_atoms: set, anion: str) -> Optional[str]:
-    """ (the Blue Book): "When anions are identical functional
+    """(the Blue Book): "When anions are identical functional
     class multiplicative nomenclature is used" ('ethane-1,2-diyl diacetate (PIN)',
-    :31823; 'propane-1,2,3-triyl triacetate (PIN)',:31827); esters of noncarbon
-    acids "are named in the same way as esters of organic acids",
-    :35918): 'ethane-1,2-diyl dinitrite', 'propane-1,2,3-triyl trinitrate'.
+    ; 'propane-1,2,3-triyl triacetate (PIN)'); esters of noncarbon
+    acids "are named in the same way as esters of organic acids" (
+    ): 'ethane-1,2-diyl dinitrite', 'propane-1,2,3-triyl trinitrate'.
 
     ``attach_atoms`` are the polyol carbons bearing the ester oxygens, and
     ``group_atoms`` every atom of the inorganic anion groups (ester oxygens
@@ -4552,7 +4552,7 @@ def _ester_cut_components(mol, ester_matches: list):
 def name_symmetric_multiplicative_diacid_diester(
     mol, ester_matches: list
 ) -> Optional[str]:
-    """ -- functional-class MULTIPLICATIVE ester name for a fully
+    """-- functional-class MULTIPLICATIVE ester name for a fully
     esterified, SYMMETRIC di-ester built from two identical DIBASIC acid units
     bridged by one central symmetric divalent diol and capped by two identical
     monovalent alcohols, e.g.
@@ -4560,11 +4560,11 @@ def name_symmetric_multiplicative_diacid_diester(
         CH3-O-CO-CH2-CH2-CO-O-CH2-CH2-O-CO-CH2-CH2-CO-O-CH3
         -> 'dimethyl ethane-1,2-diyl dibutanedioate' (PIN)
 
-     (the Blue Book) "Polyester names formed by using
+    (the Blue Book) "Polyester names formed by using
     functional class multiplicative nomenclature": "Symmetrical esters are named
     by including the organyl constituent in the multiplied anion component
     name." The bi-/polyvalent central group is cited as the LAST organyl group,
-    as a separate word immediately before the multiplied anion name,
+    as a separate word immediately before the multiplied anion name (
     the Blue Book); the monovalent terminal organyl groups are cited first.
 
     This is the PIN ONLY because no senior characteristic group survives -- every
@@ -4572,7 +4572,7 @@ def name_symmetric_multiplicative_diacid_diester(
     and the molecule reaches the ester dispatcher at all. When a free -COOH (or
     any group senior to the ester) survives, principal_group is that group, the
     molecule never reaches here, and the substitutive acyloxy-prefix name stays
-    the PIN, the Blue Book). This builder therefore cannot
+    the PIN (the Blue Book). This builder therefore cannot
     flip a surviving-suffix ester row.
 
     Fail-closed scope (returns None -> caller falls through to the existing
@@ -4712,13 +4712,13 @@ def name_symmetric_multiplicative_diacid_diester(
     if len(set(term_names)) != 1:
         return None  # unsymmetrical terminals -> out of this builder's scope
 
-    # Multipliers: the terminal-organyl multiplier follows / and
+    # Multipliers: the terminal-organyl multiplier follows /and
     # the hyphen/enclosure rules, so route it through the shared
     # multiplied_component helper rather than a bare 'di' concat: 'dimethyl'
     # (simple), 'di-tert-butyl' (italic-led, hyphen, no parens),
     # 'di(propan-2-yl)' (locanted -> enclosed), 'bis(2-methylpropyl)'
-    # (substituted -> bis + enclosed). BB: 'di(propan-2-yl) disulfite' (:36921),
-    # 'bis(2-methylpropyl)...' (:41118). The acid-side 'di' stays a plain concat
+    # (substituted -> bis + enclosed). BB: 'di(propan-2-yl) disulfite',
+    # 'bis(2-methylpropyl)...'. The acid-side 'di' stays a plain concat
     # (the diacid stem is a simple word). Two acids, two identical terminals.
     from ..assembly.naming_utils import (
         enclose_if_compound as _enclose_if_compound,
@@ -4783,7 +4783,7 @@ def name_polyol_polyester(mol, ester_matches: list) -> Optional[str]:
     ordered = _order_backbone_chain(mol, backbone, exclude)
     if ordered is None:
         return None
-    # The parent is the bare alkane with the acyloxy groups as its only prefixes "Esters cited as
+    # The parent is the bare alkane with the acyloxy groups as its only prefixes ("Esters cited as
     # prefixes", the Blue Book): a backbone with an atom or a bond that name does not hold is no backbone of it.
     if not _is_clean_alkane_backbone(mol, ordered, ester_oxygens):
         return None
@@ -4886,8 +4886,8 @@ def name_polyol_polyester(mol, ester_matches: list) -> Optional[str]:
     # priority for citation as the principal group or when all ester groups
     # cannot be described by the methods prescribed for naming esters", and
     # gives polyol esters such a method ('propane-1,2,3-triyl
-    # triacetate (PIN)':31827;:31836 "Method (1) generates preferred IUPAC
-    # names",:31840 'propane-1,2,3-triyl 1,2-diacetate 3-propanoate (PIN)').
+    # triacetate (PIN)'; "Method (1) generates preferred IUPAC
+    # names", 'propane-1,2,3-triyl 1,2-diacetate 3-propanoate (PIN)').
     # This is the fallback after the functional-class builder declined; the
     # name is valid and round-trip verified, so it still ships, and the
     # name-scoped record keeps it off pin_verified. TRIAGE g3 C10b.

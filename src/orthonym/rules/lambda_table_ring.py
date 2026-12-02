@@ -5,7 +5,7 @@ also where the ring bonds force the number ('1,1-dimethyl-3-{[(1λ4-thian-3-yl)s
 the Blue Book; '1H-1λ4-thiophen-1-one (PIN)', the Blue Book). ``heterocycles.name_heterocycle`` returns the
 name table's ring name ('thiane', 'thietane', 'thiophene', 'thiomorpholine') before its lambda branch, so the
 substituted-heterocycle path, which asks for it (``cite_lambda_on_table``), spelt '1,1-dimethylthiane' and
-'thiane-1,4-dione'.:func:`lambda_on_table_name` gives that path the table name with its lambda.
+'thiane-1,4-dione'. :func:`lambda_on_table_name` gives that path the table name with its lambda.
 """
 from __future__ import annotations
 

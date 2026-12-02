@@ -1,10 +1,10 @@
 """A mixture of neutral parts and one carbon-free anion reads back once the anion is spelt on its anionic parent hydride.
 
- "Mixed organic – inorganic adducts" (the Blue Book): the mixture cites the names of its components.
+"Mixed organic – inorganic adducts" (the Blue Book): the mixture cites the names of its components.
 Inside such a name OPSIN reads an '-ite' / '-ate' anion word as the neutral acid ('3-methylpentane—hypochlorite (1/1)'
 gives HOCl beside the alkane), so the name never read back. The respelling step of the mixture names
 (``rules.adducts._component_spellings``) now also offers the anion's name on the anionic parent hydride
-, ``rules.hetero_group_anions``: 'chlorooxidanide'), which OPSIN keeps charged. The name is no PIN.
+(``rules.hetero_group_anions``: 'chlorooxidanide'), which OPSIN keeps charged. The name is no PIN.
 """
 import pytest
 

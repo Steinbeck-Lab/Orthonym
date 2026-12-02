@@ -21,7 +21,7 @@ from rdkit import Chem
 _HETERO_A = (r"(?:oxa|thia|selena|tellura|aza|phospha|arsa|stiba|bisma|sila|germa"
              r"|stanna|plumba|bora)")
 
-# / (the Blue Book,:23682): a heteromonocycle with no
+# / (the Blue Book): a heteromonocycle with no
 # more than ten ring members is named by the (extended) Hantzsch-Widman system in
 # a PIN ('oxolane', not '1-oxacyclopentane'); skeletal replacement ('a') names are
 # used only for rings of eleven or more members. Limited to O/S/Se/Te/N and P/As/
@@ -29,22 +29,22 @@ _HETERO_A = (r"(?:oxa|thia|selena|tellura|aza|phospha|arsa|stiba|bisma|sila|germ
 # 'borinane', 'silolane'; '3-propanoylphosphepan-2-one (PIN)', 'borinan-1-yl acetate
 # (PIN)'), to rings without a triple bond (which the
 # Hantzsch-Widman system cannot express: '1,2,5,6-tetrasilacycloocta-3,7-diyne
-# (PIN)',:21091), and never a fusion prefix ('1,7-dioxacyclopenta[cd]indene').
+# (PIN)'), and never a fusion prefix ('1,7-dioxacyclopenta[cd]indene').
 _SMALL_RING_REPLACEMENT = re.compile(
     r"(?:oxa|thia|selena|tellura|aza|phospha|arsa|stiba|sila|germa|stanna|bora)"
     r"cyclo(?:prop|but|pent|hex|hept|oct|non|dec)"
     r"(?=a|-)(?!adec|acos|atriacont|atetracont)(?!a?\[)(?![^\s()\[\]{}]*yn)")
 
-# (2) (the Blue Book, "The suffixes 'yl', 'ylidene', and 'ylidyne'
-# are added to the name of the parent hydride... The locants for the atoms of
-# free valences are as low as..."): a ring substituent prefix cites the locant of
+# (the Blue Book, "The suffixes 'yl', 'ylidene', and 'ylidyne'
+# are added to the name of the parent hydride ... The locants for the atoms of
+# free valences are as low as ..."): a ring substituent prefix cites the locant of
 # its free valence ('naphthalen-2-yl (preferred prefix) 2-naphthyl (contracted
-# name)',:2865; '(furan-2-yl)... (2-furyl)',:7268). The contracted or
+# name)'; '(furan-2-yl) ... (2-furyl)'). The contracted or
 # locant-free spellings of the legacy ring table ('aziridinyl', 'pyridyl',
-# 'furyl', 'naphthyl',...) occur in no PIN of the Blue Book. 'oxiranyl' is left
+# 'furyl', 'naphthyl', ...) occur in no PIN of the Blue Book. 'oxiranyl' is left
 # out: oxirane has one kind of substitutable hydrogen, so its locant may be
-# omitted,:2939), as in '*tert*-butyldi(methyl)(oxiranylmethoxy)
-# silane (PIN)' (:18929).
+# omitted, as in '*tert*-butyldi(methyl)(oxiranylmethoxy)
+# silane (PIN)'.
 _UNLOCANTED_RING_YL = re.compile(
     r"(?<![a-z])(?:pyridyl|furyl|thienyl|naphthyl|pyrrolyl|imidazolyl|pyrimidinyl|"
     r"pyrazinyl|pyridazinyl|oxanyl|piperidinyl|morpholinyl|piperazinyl|oxolanyl|"
@@ -77,16 +77,16 @@ _ACYCLIC_A_NAME = re.compile(
     + r"(?=a?n|a-|a\d|-\d|en|yn|yl|a,)")
 _LOCANT = re.compile(r"\d+(?:λ\d+)?")
 
-# / (the Blue Book 'formyl (preferred prefix)...
-# oxomethyl';:30444 'formyl (preferred prefix) methanoyl oxomethyl'): 'oxomethyl'
-# (and '-oxomethylene', for carbonyl,:29473) is never the PIN form. 'oxomethylidene'
-# (=C=O, is left alone.
+# / (the Blue Book 'formyl (preferred prefix) ...
+# oxomethyl'; 'formyl (preferred prefix) methanoyl oxomethyl'): 'oxomethyl'
+# (and '-oxomethylene', for carbonyl) is never the PIN form. 'oxomethylidene'
+# (=C=O) is left alone.
 _OXOMETHYL = re.compile(r"oxomethyl(?!idene)")
 
 # "Carbonic acid" (the Blue Book): "The nomenclature of chalcogen analogues and derivatives of carbonic acid is
-# based on functional replacement... Substitution of formic acid is not recommended for generation of these names." The
-# amide-like derivatives are named on carbamic acid,:30758: 'dimethylcarbamic acid (PIN)'), its chalcogen
-# analogues on 'carbamothioic', 'carbamodithioic'...: '(dimethylamino)methanethioate' of the S-ester of
+# based on functional replacement ... Substitution of formic acid is not recommended for generation of these names." The
+# amide-like derivatives are named on carbamic acid (: 'dimethylcarbamic acid (PIN)'), its chalcogen
+# analogues on 'carbamothioic', 'carbamodithioic' ...: '(dimethylamino)methanethioate' of the S-ester of
 # dimethylcarbamothioic acid is not the PIN spelling ('S-phenyl dimethylcarbamothioate').
 _SUBSTITUTED_FORMIC_ACID = re.compile(
     r"amino[)\]}]*methane(?:thio|dithio|seleno|telluro)?(?:ate|oic acid|oic [SOSeTe]-acid|oyl)")
@@ -100,28 +100,28 @@ _ESTER_GROUP_AS_OXOMETHYL = re.compile(
     r"(?:oxo[\[(][^ ]*?(?:oxy|sulfanyl)[\])]|(?:oxy|sulfanyl)[\])]\(oxo\))methyl(?!idene|ene)")
 
 # retained 'acetic acid' / 'formic acid' (PINs) and the names derived
-# from them 'acetamide (PIN)', the Blue Book;:30444
-# 'formyl... methanoyl'): 'ethanoic acid', 'ethanamide', 'ethanoyl', 'ethanoate'
-# and the methane analogues are never the PIN spelling. Likewise (:34750,
+# from them ('acetamide (PIN)', the Blue Book
+# 'formyl ... methanoyl'): 'ethanoic acid', 'ethanamide', 'ethanoyl', 'ethanoate'
+# and the methane analogues are never the PIN spelling. Likewise (
 # "preferred IUPAC names, with unlimited substitution") 'CH3-CN acetonitrile (PIN)
-# ethanenitrile' (:34754): 'ethanenitrile' is the alternative, so a name that carries it
-# is a located systematic name, not the PIN ('(3-bromophenyl)acetonitrile (PIN)',:34827).
+# ethanenitrile': 'ethanenitrile' is the alternative, so a name that carries it
+# is a located systematic name, not the PIN ('(3-bromophenyl)acetonitrile (PIN)').
 # 'methanenitrile' is left out: formonitrile is substituted only as formic acid is.
 _UNRETAINED_C1C2_ACID = re.compile(
     r"(?<!m)ethan(?:amid|oat|oic acid|oyl|enitrile)|methan(?:amid|oat|oic acid|oyl)")
 
-# (the Blue Book-33007): -NH-CO-R cited as a prefix is named by
+# (the Blue Book): -NH-CO-R cited as a prefix is named by
 # the 'amido' method in a PIN ('4-formamidobenzoic acid (PIN)', not
 # '4-(formylamino)benzoic acid'; 'acetamido', not 'acetylamino'). A carboxylic acyl
 # ('...anoyl', '...enoyl', '...ynoyl', acetyl, formyl, benzoyl) on 'amino' is
 # therefore not a PIN form. Acyls of carbonic, sulfur and phosphorus acids and of
-# amidines ('carbamothioylamino (PIN)':33501, 'carbamimidoylamino':17832,
-# 'oxamoylamino':17842) are not matched.
+# amidines ('carbamothioylamino (PIN)', 'carbamimidoylamino',
+# 'oxamoylamino') are not matched.
 _ACYLAMINO = re.compile(
     r"(?:acetyl|formyl|benzoyl|[a-z]anoyl|[a-z]enoyl|[a-z]ynoyl)\)?\]?amino(?!carbonyl)")
 
 # (the Blue Book "All preferred IUPAC names for esters are named
-# by functional class nomenclature") and (:31698): an ester is cited as
+# by functional class nomenclature") and: an ester is cited as
 # an 'acyloxy' prefix only when another group has priority for citation as the
 # principal group. A name whose parent carries no suffix at all (it ends in the
 # parent hydride's 'ane'/'ene'/'yne') has no such group, so an acyloxy prefix in it
@@ -129,16 +129,16 @@ _ACYLAMINO = re.compile(
 _ACYLOXY = re.compile(
     r"(?:acetyl|formyl|benzoyl|[a-z]anoyl|[a-z]enoyl|[a-z]ynoyl)\)?\]?\}?oxy")
 _SUFFIX_FREE_PARENT = re.compile(r"(?:ane|ene|yne)$")
-# The same rule, (:31698) with (:18160, esters are class
+# The same rule, with (esters are class
 # 9; amides 11, nitriles 14, aldehydes 15, ketones 16, hydroxy compounds 17, amines
 # 19, imines 20): a carboxylic, carbamic ('(methylcarbamothioyl)oxy', 'carbamoyl...sulfanyl':
-# "Carbonic acid",:30756, the esters of carbamic acid and of its chalcogen analogues
+# "Carbonic acid", the esters of carbamic acid and of its chalcogen analogues
 # are class 9 too) or sulfur-acid ester (acyloxy, '...sulfonyloxy') or
 # thioester (acylsulfanyl, '...sulfinylsulfanyl'; '*S*-(2-cyanoethyl) cyclohexane
-# sulfinothioate (PIN)':31765, not '3-(cyclohexanesulfinylsulfanyl)propanenitrile') cited as
+# sulfinothioate (PIN)', not '3-(cyclohexanesulfinylsulfanyl)propanenitrile') cited as
 # a prefix while the principal group expressed by the suffix is JUNIOR to esters is
 # not the PIN, which is the functional class ester name ('4-hydroxyphenyl acetate',
-# not '4-(acetyloxy)phenol'; '2,5-dioxopyrrolidin-1-yl... ate' (:31663), not
+# not '4-(acetyloxy)phenol'; '2,5-dioxopyrrolidin-1-yl ... ate', not
 # '1-(acyloxy)pyrrolidine-2,5-dione'). Only a name whose last word ends in such a
 # suffix is read; ionic names (anions and cations are senior to esters) and names
 # ending in an acid or an ester word are not.
@@ -147,32 +147,32 @@ _ACYL_ESTER_PREFIX = re.compile(
     r"|[a-z]sulfinyl|carbamoyl|carbamothioyl|carbamodithioyl)\)?\]?\}?"
     r"(?:oxy|sulfanyl)(?!carbonyl)"
     # attached to carbon: not an acyl-X group on another heteroatom prefix
-    # ('1-[(acetylsulfanyl)peroxy]propan-1-one (PIN)',:39499)
+    # ('1-[(acetylsulfanyl)peroxy]propan-1-one (PIN)')
     r"(?![)\]}]*(?:peroxy|oxy|sulfanyl|disulfanyl|amino|imino|hydrazinyl|phosph"
     r"|sulfonyl|sulfinyl|silyl|boranyl|selanyl))")
 _JUNIOR_TO_ESTER_END = re.compile(
     r"(?:amide|nitrile|carbaldehyde|al|one|ol|thiol|amine|imine)$")
 # Branch review fixes: the same rule for the esters of the mononuclear noncarbon
 # oxoacids of sulfur and phosphorus attached by oxygen -- 'sulfooxy' (-O-SO2-OH),
-# 'phosphonooxy' (-O-PO(OH)2) and every phosphoryl link 'phosphoryl... oxy'
+# 'phosphonooxy' (-O-PO(OH)2) and every phosphoryl link 'phosphoryl ... oxy'
 # (-O-PO(OR)(OR'), -O-PO(OH)(OR): '[(diethoxyphosphoryl)oxy]', '[ethoxy(methoxy)
 # phosphoryl]oxy', '[(2-aminoethoxy)hydroxyphosphoryl]oxy'). Leads program item 42:
 # the alkoxy branches were missing, so the lactone '3-chloro-7-[(diethoxyphosphoryl)
 # oxy]-4-methyl-2H-1-benzopyran-2-one' kept a PIN label under class 16 while the ester,
-# class 9, is the PIN. (the Blue Book) and (:36327)
+# class 9, is the PIN. (the Blue Book) and
 # cite such a group as a prefix only when "another substituent having priority over
-# the... group for citation as principal group" is present ('3-(sulfooxy)propanoic
-# acid (PIN)',:36488; '(phosphonooxy)acetic acid',:36333); otherwise the ester is
-# named by functional class nomenclature,:35916-35918, 'methyl hydrogen
-# sulfate (PIN)':35968; '(2S)-2,3-dihydroxypropyl dihydrogen phosphate':55148),
+# the ... group for citation as principal group" is present ('3-(sulfooxy)propanoic
+# acid (PIN)'; '(phosphonooxy)acetic acid'); otherwise the ester is
+# named by functional class nomenclature ('methyl hydrogen
+# sulfate (PIN)'; '(2S)-2,3-dihydroxypropyl dihydrogen phosphate'),
 # and acids and esters are senior to amides, ketones, hydroxy compounds and amines
-#,:18170-18192). Read with the same junior-suffix end as above.
+#. Read with the same junior-suffix end as above.
 # Branch review fixes: indicated hydrogen on a six-membered azine parent.
 # / (the Blue Book): indicated hydrogen is cited only "consistent with
 # the maximum number of noncumulative double bonds", and mancude pyridine, pyrimidine,
 # pyrazine and pyridazine (an even ring of C and N) need none, so '1H-pyrimidine' is
 # no parent; a free valence or ketone on such a ring takes ADDED hydrogen,
-# (:24695) 'pyridin-1(2H)-yl (preferred prefix)' ('2,6-dioxo-1H-pyrimidin-
+# 'pyridin-1(2H)-yl (preferred prefix)' ('2,6-dioxo-1H-pyrimidin-
 # 3-yl' for '2,4-dioxo-3,4-dihydropyrimidin-1(2H)-yl'). A fusion prefix ('6H-pyrazino
 # [2,3-b]carbazole (PIN)') is not matched. Label-only, as the form below.
 _AZINE_INDICATED_H = re.compile(
@@ -180,14 +180,14 @@ _AZINE_INDICATED_H = re.compile(
 # The ester prefixes of EVERY mononuclear noncarbon oxoacid, derived from one
 # source: the acyl prefix the engine gives each noncarbon oxoacid group
 # (``seniority.PREFIX_FORMS``: 'sulfo', 'sulfino', 'phosphono', 'arsono', 'stibono',
-# 'borono', 'selenono',... and the acyl groups 'nitro' / 'nitroso' of nitric and
+# 'borono', 'selenono', ... and the acyl groups 'nitro' / 'nitroso' of nitric and
 # nitrous acid) joined to 'oxy' or to a chalcogen analogue.
 # (the Blue Book): substituent groups derived from the esters of nitric and
 # nitrous acid "are named by concatenation by adding the acyl groups 'nitro' for
 # -NO2 and 'nitroso' for -NO to the prefix 'oxy' or by substituting these acyl
 # groups into substituent groups such as 'sulfanyl', 'selanyl', or 'tellanyl'"
-# ('nitrooxy (preselected prefix)':36405); (:36327) for the B, N, P,
-# As and Sb groups; 'pentyl nitrite (PIN)',:35922). The word list it
+# ('nitrooxy (preselected prefix)'); for the B, N, P,
+# As and Sb groups; 'pentyl nitrite (PIN)'. The word list it
 # replaces ('sulfooxy', 'phosphonooxy') left 'nitrooxy' at the PIN label under every
 # junior class ('2-(nitrooxy)ethan-1-ol', PIN '2-hydroxyethyl nitrate').
 _OXOACID_ESTER_PREFIX_RE: Optional["re.Pattern"] = None
@@ -211,9 +211,9 @@ def _oxoacid_ester_prefix_re() -> "re.Pattern":
 
 # Breadth job 3 review fixes: the class of the parent that carries an ester prefix,
 # read from the END of the whole name as the complement of the classes senior to
-# esters. (the Blue Book-18194) ranks radicals, radical ions,
-# anions, zwitterions, cations (classes 1-6,:18164-18169), acids (7,:18170), and
-# anhydrides (8) above esters (9,:18182); acid halides (10) and everything below
+# esters. (the Blue Book) ranks radicals, radical ions,
+# anions, zwitterions, cations (classes 1-6), acids (7), and
+# anhydrides (8) above esters (9); acid halides (10) and everything below
 # them -- amides, hydrazides, imides, nitriles, aldehydes, ketones, hydroxy compounds,
 # hydroperoxides, amines, imines (11-20) and the heterane classes 21-43 -- are
 # junior. The _JUNIOR_TO_ESTER_END word list above names only some junior suffixes
@@ -222,10 +222,10 @@ def _oxoacid_ester_prefix_re() -> "re.Pattern":
 # oxime'); this reader recognises the senior heads instead, so a junior head it does
 # not know is still junior. A name is headed by a class senior to esters when it
 # ends in 'acid' (7) or '-anhydride' (8, 'dianhydride', 'thioanhydride'), in an anion or ester word '-ate', '-ite' or
-# anionic '-ide' (4, 9: 'propanoate', 'ethyl... propanoate', 'methanide',
+# anionic '-ide' (4, 9: 'propanoate', 'ethyl ... propanoate', 'methanide',
 # 'boranuide'), or carries a cation word '-ium' (6, a salt or a cationic parent:
 # 'N,N,N-trimethylethan-1-aminium'). '-amide', '-imide', '-hydrazide' and the
-# functional-class words ('oxide', 'chloride', 'azide', 'cyanide',...) are not
+# functional-class words ('oxide', 'chloride', 'azide', 'cyanide', ...) are not
 # anions. A substituent-prefix string ('4-(sulfooxy)phenyl', '[(...)oxy]') has no
 # head of its own and is not read.
 _NAME_WORD_SPLIT = re.compile(r"[\s—]+")
@@ -260,32 +260,32 @@ def _head_senior_to_esters(name: str) -> Optional[bool]:
     return False
 
 # (the Blue Book 'propan-1-yl propyl (preferred prefix)'): a
-# saturated acyclic (or monocyclic, prefix with its free valence at
+# saturated acyclic (or monocyclic) prefix with its free valence at
 # position 1 drops the locant and 'an': 'propyl', 'cyclohexyl'. Polyvalent forms
-# ('ethan-1-yl-2-ylidene',:15975), von Baeyer / spiro / retained cage prefixes
+# ('ethan-1-yl-2-ylidene'), von Baeyer / spiro / retained cage prefixes
 # ('bicyclo[2.2.2]octan-1-yl', 'adamantan-1-yl') and the fixed-numbering 'a' chains
-# ('2,4,6,8-tetrasilanonan-1-yl',:22658) are not matched.
+# ('2,4,6,8-tetrasilanonan-1-yl') are not matched.
 _ALKAN_1_YL = re.compile(
     r"(?<![\]a])(?<!un)(?<!do)(?<!tri)(?<!m)(?:cyclo)?"
     r"(?:meth|eth|prop|but|pent|hex|hept|oct|non|dec|undec|dodec)an-1-yl(?![a-z-])")
 
-# (the Blue Book,:24233 'decahydronaphthalene (PIN)
-# bicyclo[4.4.0]decane') and (:23710 "Fusion nomenclature gives
+# (the Blue Book, 'decahydronaphthalene (PIN)
+# bicyclo[4.4.0]decane') and ("Fusion nomenclature gives
 # preferred IUPAC names only to compounds having at least two rings of at least
-# five or more members... When fusion names are not allowed, unsaturated von
+# five or more members ... When fusion names are not allowed, unsaturated von
 # Baeyer ring system names are preferred IUPAC names"): a ring system whose von
 # Baeyer descriptor has ONLY zero-atom bridges is ortho- (or ortho- and peri-)
 # fused, so with two or more rings of five or more members it is named by fusion
 # nomenclature (with hydro prefixes) in a PIN -- 'bicyclo[4.4.0]decane',
 # 'tetracyclo[8.7.0.0^2,7.0^11,15]heptadecane' (the steroid skeleton) are not PIN
-# forms; 'bicyclo[4.2.0]octa-1,3,5,7-tetraene (PIN)' (:23725) is.
+# forms; 'bicyclo[4.2.0]octa-1,3,5,7-tetraene (PIN)' is.
 _VON_BAEYER = re.compile(
     r"(?:bi|tri|tetra|penta|hexa|hepta|octa|nona|deca|undeca|dodeca)cyclo"
     r"\[(\d+)\.(\d+)\.(\d+)((?:\.\d+\^\d+,\d+)*)\]")
 _VB_SECONDARY = re.compile(r"\.(\d+)\^(\d+),(\d+)")
-# The descriptor in front of the node count and 'phane' ('bicyclo[6.6.0]tetradecaphane (PIN)',:15065) numbers
-# the nodes of a simplified skeleton, whose superatoms stand for whole rings. (:14878) names such a
-# skeleton by von Baeyer nomenclature, and fusion nomenclature, which (:23831) prefers only when the
+# The descriptor in front of the node count and 'phane' ('bicyclo[6.6.0]tetradecaphane (PIN)') numbers
+# the nodes of a simplified skeleton, whose superatoms stand for whole rings. names such a
+# skeleton by von Baeyer nomenclature, and fusion nomenclature, which prefers only when the
 # conditions of are not fulfilled, cannot name it. The node count is a multiplier that ends in 'a'
 # ('octa', 'tetradeca'), which 'phosphane' and 'decylphane' do not have in front of 'phan'.
 _PHANE_SKELETON_WORD = re.compile(r"[a-z]+aphan(?:e|-)")
@@ -334,7 +334,7 @@ def _ortho_fused_von_baeyer(m) -> bool:
     return sum(1 for r in rings if len(r) >= 5) >= 2
 
 # / (the Blue Book, "cyclic phane systems > fused
-# ring systems > bridged fused systems > non-fused bridged systems";:23883
+# ring systems > bridged fused systems > non-fused bridged systems"
 # "the bridged fused ring name is preferred to the von Baeyer name",
 # 'hexadecahydro-1H-8,12-methanobenzo[13]annulene (PIN)' for tricyclo[12.3.1.
 # 0^5,10]octadecane): a bridged von Baeyer system in which a zero-atom bridge
@@ -344,7 +344,7 @@ def _ortho_fused_von_baeyer(m) -> bool:
 # read (not flagged); a system with no such fused pair ('bicyclo[2.2.1]heptane',
 # 'tricyclo[2.2.1.0^2,6]heptane') keeps its von Baeyer name. A fused pair that holds
 # every atom of a system with more rings closes the other rings by bonds only, and
-# (:14025) "An atom or group of atoms is named as a bridge": no bridged
+# "An atom or group of atoms is named as a bridge": no bridged
 # fused name from that pair ('tricyclo[4.4.0.0^5,10]decane', a decalin with a
 # cyclobutane closed across it, keeps its von Baeyer name).
 
@@ -405,7 +405,7 @@ def _bridged_fused_von_baeyer(m) -> bool:
 
 
 def _vb_superscripts_lowest(m) -> bool:
-    """ (the Blue Book): "The superscript locants for the secondary
+    """(the Blue Book): "The superscript locants for the secondary
     bridges must be as low as possible when considered as a set in ascending numerical
     order". True when the descriptor's zero-atom secondary bridges carry the lowest
     superscript set over every numbering of its own bicyclic system [a.b.c] (main ring
@@ -459,13 +459,13 @@ def _vb_superscripts_lowest(m) -> bool:
     except Exception:  # noqa: BLE001 - an unparsable descriptor is not judged
         return False
 
-# (a) (the Blue Book): hyphens separate locants from words. A letter
+# (the Blue Book): hyphens separate locants from words. A letter
 # (or a closing bracket) followed directly by a digit ('2,2-dimethyl3,4-dihydro',
 # '5-hydroxy1H-indol', '...yl]1-ethoxy') is a missing hyphen, never a PIN spelling.
 _MISSING_HYPHEN = re.compile(r"[a-z\]][0-9]")
 
 # (the Blue Book): "In preferred IUPAC names, stereodescriptors are
-# placed immediately at the front of the part of the name to which they relate...
+# placed immediately at the front of the part of the name to which they relate ...
 # When they relate to substituent groups, they are cited at the front of the
 # corresponding prefix. They are preceded by a numerical or letter locant". Each
 # descriptor of a set therefore sits on its own locant of ONE numbering; a set that
@@ -487,44 +487,44 @@ def _duplicated_stereo_locant(name: str) -> Optional[str]:
     return None
 
 
-# (the Blue Book 'phenoxy (substitution allowed...) phenyloxy';
-#:27689 '2-methylpropoxy (preferred prefix)';:24591 'benzyloxy (preferred prefix)
+# (the Blue Book 'phenoxy (substitution allowed ...) phenyloxy';
+# '2-methylpropoxy (preferred prefix)'; 'benzyloxy (preferred prefix)
 # phenylmethoxy'): the ether prefixes of methyl, ethyl, propyl, butyl and phenyl are
-# contracted ('methoxy'... 'phenoxy'), substituted or not, so an enclosed
+# contracted ('methoxy' ... 'phenoxy'), substituted or not, so an enclosed
 # '(...phenyl)oxy', '(...methyl)oxy' is never the PIN spelling. '(butan-2-yl)oxy'
-# (:27639, a locant-bearing prefix) is not matched.
+# (a locant-bearing prefix) is not matched.
 _UNCONTRACTED_OXY = re.compile(r"(?:phen|meth|eth|prop|but)yl[)\]}]oxy")
 
 # / (the Blue Book 'propan-2-yl (preferred prefix) 1-methylethyl';
-#:22744 '1-hydroxypropan-2-yl (preferred prefix)... [not 1-(hydroxymethyl)ethyl]'):
+# '1-hydroxypropan-2-yl (preferred prefix) ... [not 1-(hydroxymethyl)ethyl]'):
 # a substituent prefix is named on its longest chain. A (substituted) methyl on an
 # ethyl prefix always extends that chain to three carbons, so '1-methylethyl',
 # '{1-[(adamantan-1-yl)methyl]ethyl}', '2-(chloromethyl)ethyl' and '1-benzylethyl'
 # (benzyl is phenylmethyl) are never PIN prefixes. (On a longer chain the methyl need not extend it: '2-bromo-2-
-# (bromomethyl)butyl (preferred prefix)',:15787, is not matched.)
+# (bromomethyl)butyl (preferred prefix)', is not matched.)
 _METHYL_ON_ETHYL = re.compile(r"(?:methyl|benzyl)[)\]}]*eth(?:yl|enyl)")
 
 # / (the Blue Book 'adamantane (PIN) tricyclo[3.3.1.1^3,7]
-# decane';:16374 'adamantan-2-yl (preferred prefix) tricyclo[3.3.1.1^3,7]decan-2-yl';
-#:11234 '...[1]phosphaadamantane] (PIN)'): the von Baeyer name of the adamantane
+# decane'; 'adamantan-2-yl (preferred prefix) tricyclo[3.3.1.1^3,7]decan-2-yl';
+# '...[1]phosphaadamantane] (PIN)'): the von Baeyer name of the adamantane
 # skeleton is never the PIN.
 _ADAMANTANE_VB = re.compile(r"tricyclo\[3\.3\.1\.1\^?\{?3,7\}?\]dec")
 
-# (the Blue Book "The prefix 'hydroperoxy' is formed... Method (1)
-# leads to preferred IUPAC names";:40426, 'dioxidanyl' is the systematic name of
+# (the Blue Book "The prefix 'hydroperoxy' is formed ... Method (1)
+# leads to preferred IUPAC names";, 'dioxidanyl' is the systematic name of
 # the HOO radical, whose PIN is 'hydroperoxyl'): 'dioxidanyl' is never PIN vocabulary.
 _DIOXIDANYL = re.compile(r"dioxidanyl")
 # (the Blue Book): "N,N'-methylenediethanamine (PIN)
 # N,N'-diethylmethanediamine" -- two amines on ONE carbon, each nitrogen carrying
 # the same substituent, are identical N-substituted parents on a symmetric linker,
-# and (:23180) prefers the multiplicative name for "multiple occurrences
+# and prefers the multiplicative name for "multiple occurrences
 # of identical parent structures, other than alkanes". The substitutive geminal
 # form ('N,N'-diethylmethanediamine', 'N1,N'1-diethylethane-1,1-diamine': one
 # multiplied prefix over N<k> and N'<k> at the same position k of a CARBON
 # chain's geminal diamine) is its non-preferred alternative. Scoped to carbon
 # parents: the Blue Book keeps the substitutive name for the Group-13/14 hydrides
-# ('1-methyl-N,N'-disilylsilanediamine (PIN)':38182, 'N,N'-bis(butylboranyl)
-# boranediamine (PIN)':37425) and for ureas, guanidines and amides. Label-only:
+# ('1-methyl-N,N'-disilylsilanediamine (PIN)', 'N,N'-bis(butylboranyl)
+# boranediamine (PIN)') and for ureas, guanidines and amides. Label-only:
 # the name stays (it round-trips), it is not certified as the PIN.
 _GEMINAL_N_N_PRIME_MULTIPLIED = re.compile(
     r"(?<![A-Za-z])N(\d*)(?:,N\1)*,N'\1(?:,N'\1)*-"
@@ -532,14 +532,14 @@ _GEMINAL_N_N_PRIME_MULTIPLIED = re.compile(
     r"(?:methanediamine|[a-z]ane-(\d+),\2-diamine)$")
 
 # / (the Blue Book "Acyl prefixes formed from acyclic parent
-# hydrocarbons and prefixes such as 'oxo'... for example, '1-oxopropyl' are not
-# preferred prefixes";:30612 'propanoyl (preferred prefix) propionyl 1-oxopropyl').
+# hydrocarbons and prefixes such as 'oxo' ... for example, '1-oxopropyl' are not
+# preferred prefixes"; 'propanoyl (preferred prefix) propionyl 1-oxopropyl').
 # '1-oxopropan-2-yl' (an aldehyde-bearing prefix, free valence at 2) is not matched.
 _OXO_ALKYL_ACYL = re.compile(
     r"(?<![\d,])1-oxo(?:eth|prop|but|pent|hex|hept|oct|non|dec|undec|dodec)yl")
 
-# (the Blue Book, "Parentheses are used around compound... and
-# complex... prefixes") and the ester example:31765 'S-(2-cyanoethyl)... (PIN)':
+# (the Blue Book, "Parentheses are used around compound ... and
+# complex ... prefixes") and the ester example 'S-(2-cyanoethyl) ... (PIN)':
 # a locant followed by a compound prefix standing as its own component
 # ('2-cyclopropylamino-2-oxo...', '4-methylsulfanyl-'), or an element locant
 # followed by a numbered (complex) prefix ('S-8-amino-8-oxo...octyl'), lacks the
@@ -551,7 +551,7 @@ _UNENCLOSED_ELEMENT_LOCANT = re.compile(
     r"(?<![A-Za-z])(?:S|O|Se|Te|N'*)-\d+[a-z]?(?:,\d+[a-z]?)*-")
 
 # / (the Blue Book): a compound or complex prefix is
-# multiplied by 'bis', 'tris'... ('3-[2,3-bis(carboxymethyl)naphthalen-1-yl]
+# multiplied by 'bis', 'tris' ... ('3-[2,3-bis(carboxymethyl)naphthalen-1-yl]
 # propanoic acid (PIN)'); 'di(carboxymethyl)' multiplies a compound prefix with
 # 'di'. Only parenthesised contents without locants are read; 'di(propan-2-yl)'
 # ('di(methyl)', simple prefixes the BB multiplies with 'di') is not matched.
@@ -569,12 +569,12 @@ def _di_compound(name: str) -> Optional[str]:
     return None
 
 
-# (multiplicative nomenclature) with: identical parent acids on
+# (multiplicative nomenclature) with identical parent acids on
 # one central unit are multiplied -- '2,2'-(naphthalene-2,3-diyl)diacetic acid (PIN)',
 # '2,2'-azanediyldiacetic acid' -- so an acetic acid parent carrying a 'carboxymethyl'
 # (another acetic acid unit) is not the PIN spelling. An ACETATE parent carrying one is: the anion beside an acid is the
 # partial anion of method (1) (the Blue Book, "by substitutive nomenclature in which the free acid is
-# cited as a prefix to the name of the anion",:31596 "Method (1) generates preferred IUPAC names"), and multiplicative
+# cited as a prefix to the name of the anion", "Method (1) generates preferred IUPAC names"), and multiplicative
 # nomenclature does not apply: its parents are two different classes, an anion and an acid (the maintainers' ruling of
 # 2026-11-01, '[bis(carboxymethyl)amino]acetate (PIN)').
 _CARBOXYMETHYL_ON_ACETIC = re.compile(r"carboxymethyl.*acetic acid$")
@@ -584,24 +584,24 @@ _FREE_CARBOXYLIC_ACID = Chem.MolFromSmarts("[CX3](=O)[OX2H1]")
 
 # (the Blue Book, a -CO-NH2 group that is not the suffix):
 # "For generation of IUPAC preferred names, method (1) is preferred for chains"
-# (:32928) -- 'amino' and 'oxo' on the terminal atom of the carbon chain: '5-(2-
-# amino-2-oxoethyl)furan-2-carboxylic acid (PIN)' (:32940), not '(2) 5-(carbamoyl
-# methyl)furan-2-carboxylic acid' (:32941). A (substituted) carbamoyl cited on a
+# -- 'amino' and 'oxo' on the terminal atom of the carbon chain: '5-(2-
+# amino-2-oxoethyl)furan-2-carboxylic acid (PIN)', not '(2) 5-(carbamoyl
+# methyl)furan-2-carboxylic acid'. A (substituted) carbamoyl cited on a
 # 'methyl' carrier is that carbon chain written by method (2).
 _CARBAMOYL_ON_METHYL = re.compile(r"carbamoyl[)\]}]*methyl")
 
 # "Substitution of mononuclear noncarbon oxoacids with hydrogen atoms attached
 # to the central atom (substitutable hydrogen)" (the Blue Book): the acid is a
 # functional parent that is substituted ('ethylphosphonic acid (PIN) (not
-# ethanephosphonic acid)',:35461; (:37313) 'methylboronic acid (PIN) (not
-# methylboranediol)',:37323). Its Note (:35457) rejects the method that "would treat the
+# ethanephosphonic acid)'; 'methylboronic acid (PIN) (not
+# methylboranediol)'). Its Note rejects the method that "would treat the
 # acid as a suffix (like sulfonic acid) leading to names such as benzenephosphonic acid".
 # A phosphonic, phosphinic, arsonic, arsinic, stibonic, stibinic or boronic acid (or its
 # anion or ester) cited as a suffix on a parent hydride after a locant ('benzene-1-
 # phosphonic acid', 'ethane-1,1-diphosphonic acid') is that rejected form; the multiplied
 # parent ('benzene-1,4-diylbis(phosphonic acid)') has 'diylbis(' after the locants and is
-# not matched. The trivalent acids are the same (:35465 'diphenylarsinous acid (PIN)',:35467 'phenylstibonous
-# acid (PIN)'; the anion takes 'ite' for 'ous acid',,:40955) and so is a parent hydride that
+# not matched. The trivalent acids are the same ('diphenylarsinous acid (PIN)', 'phenylstibonous
+# acid (PIN)'; the anion takes 'ite' for 'ous acid') and so is a parent hydride that
 # the acid follows without a locant ('diethoxy(trimethylsilyl)methanephosphonous acid'). Label-only: the name
 # stays (it round-trips), it is not the PIN.
 _OXOACID_AS_SUFFIX = re.compile(
@@ -609,29 +609,29 @@ _OXOACID_AS_SUFFIX = re.compile(
     r"(?:phosphon|phosphin|arson|arsin|stibon|stibin|boron)(?:ic acid|ate|ous acid|ite)(?![a-z])")
 
 # (the Blue Book, "if any locants are essential for defining the
-# structure of the parent structure... then all locants must be cited") with
-# (c) (:2913, the locant '1' is omitted only "in monosubstituted
+# structure of the parent structure ... then all locants must be cited") with
+# (the locant '1' is omitted only "in monosubstituted
 # homogeneous monocyclic rings"): '3-(2-iminopropyl)cyclohexane-1-carboxylic acid
-# (PIN)' (:26549). A cycloalkane carrying a '-carbox...' / '-carbo...' suffix
+# (PIN)'. A cycloalkane carrying a '-carbox...' / '-carbo...' suffix
 # written without its locant while a numbered prefix sits on the same ring
 # ('4,4-difluoro-N-[...]cyclohexanecarboxamide') is not the PIN spelling. Only the
 # top level of the last word is read, where every numeric locant is a ring
-# position of that parent ('N-hydroxycyclohexanecarboxamide (PIN)',:30150, has
+# position of that parent ('N-hydroxycyclohexanecarboxamide (PIN)', has
 # none).
 _UNLOCANTED_RING_SUFFIX = re.compile(
     r"cyclo[a-z]+ane(?:carbox|carbo|carbal|carbon)[a-z]*$")
 
 
 # / (the Blue Book seniority order of classes; "the
-# principal chain... has the maximum number of skeletal atoms... bearing the
-# principal characteristic group";:31698, an ester is a prefix only
+# principal chain ... has the maximum number of skeletal atoms ... bearing the
+# principal characteristic group"; an ester is a prefix only
 # "in the presence of a group having priority for citation as the principal group"):
 # a substitutive name whose parent carries no suffix at all -- it ends in the parent
 # hydride ('...propyl)benzene', '...-2-oxopyrrolidine', '...-4,5-dihydro-1,3-
 # thiazole') -- has no principal characteristic group, so none of its prefixes may
 # denote a group that a suffix expresses (hydroxy -> -ol, oxo -> -one, amino /
 # anilino -> -amine, imino -> -imine, amido / carbamoyl -> -amide, hydrazinecarbonyl ->
-# -carbohydrazide (:17472 "carbohydrazide (preferred suffix)"), cyano -> -nitrile, formyl -> -al, carboxy -> -oic acid): '(2-acetamidopropyl)benzene' is not
+# -carbohydrazide ("carbohydrazide (preferred suffix)"), cyano -> -nitrile, formyl -> -al, carboxy -> -oic acid): '(2-acetamidopropyl)benzene' is not
 # the PIN of N-(1-phenylpropan-2-yl)acetamide. 'isocyano' (a prefix-only class) and
 # ring names that merely contain 'oxo' ('1,3-dioxolane', '1,5-dioxocane') are not
 # matched; names with a functional-class word (a space) are not read.
@@ -653,11 +653,11 @@ def _suffix_group_on_parent_hydride(name: str) -> Optional[str]:
     return m.group(0) if m else None
 
 
-# Indicated hydrogen, the Blue Book: "in preferred IUPAC
+# (Indicated hydrogen, the Blue Book: "in preferred IUPAC
 # names indicated hydrogen must always be cited when present in the corresponding
-# structure"; book example '1H-pyrrole-2,5-dione (PIN)',:33843): a mancude parent that
+# structure"; book example '1H-pyrrole-2,5-dione (PIN)'): a mancude parent that
 # itself needs indicated hydrogen (pyrrole, pyran, the azoles, azepine, indole,
-# indene, purine,...) keeps it when a ring position becomes C=O / C=S / C=NH, so
+# indene, purine, ...) keeps it when a ring position becomes C=O / C=S / C=NH, so
 # a ring ketone written on the bare stem ('...pyrrol-2-one') names no definite
 # parent and is never the PIN spelling. Parents that need no indicated hydrogen
 # (furan, pyridine, naphthalene: 'furan-2,5-dione (PIN)', 'naphthalene-1,4-dione')
@@ -719,9 +719,9 @@ def _unlocanted_ring_suffix(name: str) -> Optional[str]:
 
 
 # (the parent carries the maximum number of principal characteristic groups) with
-# "N-Substitution" (the Blue Book: "In di- and polyamides... N locants with superscripted arabic numbers...
+# "N-Substitution" (the Blue Book: "In di- and polyamides ... N locants with superscripted arabic numbers ...
 # are used to differentiate the nitrogen atoms"): two carboxamide groups on one ring parent are both the suffix
-# ('benzene-1,4-dicarboxamide (PIN)',:32718), so a ring '-carboxamide' name that cites a numbered 'carbamoyl' prefix
+# ('benzene-1,4-dicarboxamide (PIN)'), so a ring '-carboxamide' name that cites a numbered 'carbamoyl' prefix
 # on the same parent ('6-(methylcarbamoyl)naphthalene-2-carboxamide', PIN 'N2-methylnaphthalene-2,6-dicarboxamide')
 # is not the PIN spelling. An italic-N prefix ('N-carbamoylbenzamide') sits on the amide nitrogen and is not matched.
 _NUMBERED_PREFIX_END = re.compile(r"(?:^|-)\d+[a-z]?'*(?:,\d+[a-z]?'*)*-(?:bis|tris|tetrakis|di|tri|tetra)?$")
@@ -825,16 +825,16 @@ def identical_parent_units(mol, sys_a, sys_b) -> bool:
     identical parent units of a multiplicative name; True otherwise (identical, or
     undecidable here: the caller keeps treating them as a multiplicative candidate).
 
-     "Preferred IUPAC multiplicative names" (the Blue Book): a
+    "Preferred IUPAC multiplicative names" (the Blue Book): a
     multiplicative PIN needs "(2) the multiplicative groups, other than the central
     multiplicative group, are symmetrically substituted; and (3) the locants of all
     substituent groups on the identical parent structures, including suffix groups,
-    are identical" (:23183-23184); "all substituent groups, including the principal
-    characteristic groups must be identical and have the same locant" (:23186). When
+    are identical"; "all substituent groups, including the principal
+    characteristic groups must be identical and have the same locant". When
     they are not, "preferred IUPAC names are generated by substitutive nomenclature"
-    ,:6231): '4-chloro-2-[(3-cyanophenyl)methyl]benzonitrile (PIN)'
-    (:6235), '1-bromo-3-[(3-chlorophenyl)methyl]benzene (PIN)' (:6279); units that
-    differ only in configuration are not identical either (:22587).
+    : '4-chloro-2-[(3-cyanophenyl)methyl]benzonitrile (PIN)'
+    , '1-bromo-3-[(3-chlorophenyl)methyl]benzene (PIN)'; units that
+    differ only in configuration are not identical either.
 
     A unit is its ring system with every atom still connected to it once the atoms
     of the shortest path to the other system (the linker) are removed; the linker
@@ -933,17 +933,17 @@ def multiplicative_candidate(mol) -> bool:
     j6, ``assembly.substituent_naming._ring_branch_may_need_other_parent``):
     two or more ring systems with the same skeleton, and either
     - the principal characteristic group sits on (or directly on) two of them
-      ('2,2'-methylenedibenzonitrile', the Blue Book; '2,2'-[ethane-1,2-
+      ('2,2'-methylenedibenzonitrile', the Blue Book '2,2'-[ethane-1,2-
       diylbis(oxymethylene)]di(cyclohexane-1-carboxylic acid)'), or
     - there is no principal characteristic group and that skeleton is the senior
-      ring system of the molecule: N-heterocycle, heterocycle, more rings,
+      ring system of the molecule (N-heterocycle, heterocycle, more rings,
       more ring atoms) -- '1,1'-(1-chloroethane-1,2-diyl)dibenzene', not
       '(1-chloro-2-phenylethyl)benzene'.
     A skeleton that is only a substituent of a senior parent ('2,5-bis[(4-methoxy
     phenyl)methyl]-4-methylpyrimidine') or a principal group on the linking chain
     ('bis(4-chlorophenyl)methanol') does not count, nor do exactly two ring systems
     that ``identical_parent_units`` shows are not identically substituted units
-     conditions (2) and (3)). Fails closed (True) on error.
+    (conditions (2) and (3)). Fails closed (True) on error.
     """
     try:
         from rdkit import Chem
@@ -1004,9 +1004,9 @@ def multiplicative_candidate(mol) -> bool:
             for members in repeated.values():
                 idx = {i for i, sy in enumerate(systems) if any(sy is x for x in members)}
                 if len(idx & set(owner)) >= 2:
-                    # (2)/(3): two units that are not identically
+                    # /(3): two units that are not identically
                     # substituted give no multiplicative PIN
-                    # ('4-chloro-2-[(3-cyanophenyl)methyl]benzonitrile',:6235)
+                    # ('4-chloro-2-[(3-cyanophenyl)methyl]benzonitrile')
                     if (len(members) == 2
                             and not identical_parent_units(mol, members[0], members[1])):
                         continue
@@ -1063,10 +1063,10 @@ _CHAIN_UNIT_HETERO_GROUPS = frozenset({
     "primary_amine"})
 _CHAIN_UNIT_GROUPS = _CHAIN_UNIT_CARBO_GROUPS | _CHAIN_UNIT_HETERO_GROUPS
 #: An amine nitrogen in the linker is a second principal group when the principal group
-#: is itself an amine: "Polyamines" (the Blue Book), "[not...2,2'-
-#: azanediyldi(ethan-1-amine); the preferred IUPAC name must be a diamine]" (:26398). It
-#: is not one beside a senior group ('3,3'-azanediyldipropanenitrile (PIN)',
-#: "Substituted nitriles",:34831).
+#: is itself an amine: "Polyamines" (the Blue Book), "[not ...2,2'-
+#: azanediyldi(ethan-1-amine); the preferred IUPAC name must be a diamine]". It
+#: is not one beside a senior group ('3,3'-azanediyldipropanenitrile (PIN)'
+#: "Substituted nitriles").
 _AMINE_GROUPS = frozenset({"primary_amine"})
 
 
@@ -1090,9 +1090,9 @@ def _group_anchor(mol, match):
 def _linker_atom_ok(mol, idx, pg) -> bool:
     """A linker atom a multiplicative central group can consist of: any ring atom (a
     ring or ring system as the central group), an acyclic carbon with no multiple
-    bond to a heteroatom, a divalent -O- or -S- "Assemblies of identical
+    bond to a heteroatom, a divalent -O- or -S- ("Assemblies of identical
     structural units", the Blue Book: '2,2'-sulfanediyldi(ethan-1-ol) (PIN)',
-    :5813; '2,2'-oxydi(ethan-1-amine) (PIN)',:6124), or a neutral acyclic amine
+    ; '2,2'-oxydi(ethan-1-amine) (PIN)'), or a neutral acyclic amine
     nitrogen when the principal group is not itself an amine (see ``_AMINE_GROUPS``)."""
     at = mol.GetAtomWithIdx(idx)
     if at.IsInRing():
@@ -1137,10 +1137,10 @@ def _path_reads_same_both_ways(mol, path) -> bool:
 
 def _four_or_more_ring_systems(mol) -> bool:
     """True when the molecule holds four or more ring systems that may make a phane name the PIN.
-     "Preferred IUPAC names in phane nomenclature" (the Blue Book),
-    (:23826): "(2) linear phanes consist of four or more rings or ring systems, two of which must
+    "Preferred IUPAC names in phane nomenclature" (the Blue Book)
+    : "(2) linear phanes consist of four or more rings or ring systems, two of which must
     be terminal, and together with acyclic atoms or chains must consist of at least seven nodes
-    (components)" (:23829); (:23174) names a phane name rather than a multiplicative one
+    (components)"; names a phane name rather than a multiplicative one
     then. The linear-phane check of ``validation.pin_spelling`` owns those molecules and records
     its own reason, so the two rules of this module make no claim for them. Four ring systems in
     one line with fewer than seven nodes are no phane (4 benzene rings and 1 oxygen: five nodes);
@@ -1167,19 +1167,19 @@ def _chain_unit_multiplicative_expected(mol) -> bool:
     PIN is a multiplicative name ('1,1'-(cyclohexane-1,4-diyl)di(propan-2-one)'), a
     skeletal-replacement ('a') name or a phane name, never the substitutive name.
 
-     "Preferred IUPAC multiplicative names" (the Blue Book):
+    "Preferred IUPAC multiplicative names" (the Blue Book):
     "Multiplicative nomenclature is preferred to substitutive nomenclature for
     generating preferred IUPAC names to express multiple occurrences of identical
     parent structures" when the linking bonds are identical, the multiplicative
     groups other than the central one are symmetrically substituted and the locants
-    of all substituent groups, including suffix groups, are identical (:23180-23184);
-    '3,3'-(1,4-phenylene)di(propan-1-ol) (PIN)' "Selection of parent
-    compounds",:25171);
-    '1,1'-(ferrocene-1,1'-diyl)di(ethan-1-one) (PIN)' "Ocenes",:40133);
-    '2,2'-sulfanediyldiacetic acid (PIN, multiplicative name)' (:23192). (:23174)
+    of all substituent groups, including suffix groups, are identical;
+    '3,3'-(1,4-phenylene)di(propan-1-ol) (PIN)' ("Selection of parent
+    compounds");
+    '1,1'-(ferrocene-1,1'-diyl)di(ethan-1-one) (PIN)' ("Ocenes");
+    '2,2'-sulfanediyldiacetic acid (PIN, multiplicative name)'.
     names skeletal replacement ('a') and phane names ahead of a multiplicative name
     when their conditions are met, so the substitutive name is not the PIN either way
-    ('3,6,9,12-tetraoxatetradecane-1,14-dioic acid [PIN,...]',:23212).
+    ('3,6,9,12-tetraoxatetradecane-1,14-dioic acid [PIN, ...]').
 
     Every condition is required, and any doubt gives False (no claim): all instances
     of the principal group of the molecule are in one symmetry class (two or more);
@@ -1245,11 +1245,11 @@ def _pg_free_unit_multiplicative_expected(mol) -> bool:
     bonded directly (not a ring assembly) and are joined by a symmetrical central group
     of carbon, -O- or -S- atoms: the PIN is a multiplicative, 'a' or phane name.
 
-     (the Blue Book): "identical parent structures do not have to have a
-    principal characteristic group in order to construct a multiplicative name";
-    (:23178) prefers it to the substitutive name. The check is narrower than the rule:
+    (the Blue Book): "identical parent structures do not have to have a
+    principal characteristic group in order to construct a multiplicative name"
+    prefers it to the substitutive name. The check is narrower than the rule:
     the molecule holds only C, O, S and halogens outside its ring systems (a senior
-    acyclic N, P, Si, Sn... parent hydride,, or a hub of a different class
+    acyclic N, P, Si, Sn ... parent hydride, or a hub of a different class
     would be the parent), no carbon is double-bonded to a heteroatom (a carbonyl is a
     principal group the perception may not report), and no atom is charged."""
     try:
@@ -1313,7 +1313,7 @@ def _pg_free_unit_multiplicative_expected(mol) -> bool:
 
         def in_assembly(n):
             """A unit bonded directly to a ring system of its own skeleton is part of a ring
-            assembly 'terphenyl'), which takes precedence over a multiplicative name."""
+            assembly ('terphenyl'), which takes precedence over a multiplicative name."""
             for a in systems[n]:
                 for nb in mol.GetAtomWithIdx(a).GetNeighbors():
                     m = system_of.get(nb.GetIdx())
@@ -1350,21 +1350,21 @@ def _pg_free_unit_multiplicative_expected(mol) -> bool:
 def acyl_sulfonamide_named_as_sulfonamide(mol, name: str) -> bool:
     """True when ``name`` ends in 'sulfonamide' for a molecule with an acyclic R-CO-N-SO2 group, R a carbon or H ('N-acetyl-4-
     aminobenzene-1-sulfonamide'). 'Secondary and tertiary amides' (the Blue Book): "(R-CO)2NH,
-    (R-SO2)2NH, etc.... are named as N-acyl derivatives of the senior primary amide" ('N-acetylbenzamide (PIN)',
-    :33111), and amides rank "in the order of the corresponding acids",:18184), carboxylic before
-    sulfonic (:18172): the carboxamide is the parent ('N-(4-aminobenzene-1-sulfonyl)acetamide'), so a sulfonamide-
+    (R-SO2)2NH, etc. ... are named as N-acyl derivatives of the senior primary amide" ('N-acetylbenzamide (PIN)',
+    ), and amides rank "in the order of the corresponding acids", carboxylic before
+    sulfonic: the carboxamide is the parent ('N-(4-aminobenzene-1-sulfonyl)acetamide'), so a sulfonamide-
     suffixed name is not the PIN. Carbamoyl and alkoxycarbonyl groups on the nitrogen (sulfonylureas, carbamates) derive
     from carbonic acid (class 7b, below the sulfonic acids) and are not read here."""
     from rdkit import Chem
     if not name or not name.rstrip(" )]}").endswith("sulfonamide"):
         return False
-    # the acyl group of a carboxylic acid: R a carbon, or H (formic acid, 'formamide (PIN)':32703)
+    # the acyl group of a carboxylic acid: R a carbon, or H (formic acid, 'formamide (PIN)')
     return mol.HasSubstructMatch(Chem.MolFromSmarts("[CX3;!R;$([CH1]),$(C[#6])](=O)[NX3][SX4](=O)=O"))
 
 
 def multiplicative_pin_expected(mol) -> bool:
     """True when the molecule's PIN is a multiplicative name (or an 'a' or phane name
-    that takes its place,, the Blue Book), so no substitutive name built
+    that takes its place, the Blue Book), so no substitutive name built
     for it is its PIN: the ring-unit rule (``_ring_unit_multiplicative_pin_expected``),
     the chain-unit rule (``_chain_unit_multiplicative_expected``) or the rule for
     ring units with no principal group (``_pg_free_unit_multiplicative_expected``).
@@ -1381,10 +1381,10 @@ def multiplicative_pin_expected(mol) -> bool:
 def _acid_beside_a_carboxylate(mol) -> bool:
     """True for a molecule that holds a carboxylate beside a carboxylic acid group: the partial anion of an acid.
 
-    Multiplicative nomenclature is preferred for "multiple occurrences of identical parent structures",
-    the Blue Book), and condition (3) requires the suffix groups on them to be identical (:23184). The anion is the
-    principal characteristic group, class 4 'Anions',:18167, before class 7 'Acids';,:41261), and an
-    'ate' and an 'ic acid' are two parents: method (1) (:31593) names the partial anion with the free acid as a
+    Multiplicative nomenclature is preferred for "multiple occurrences of identical parent structures" (
+    the Blue Book), and condition (3) requires the suffix groups on them to be identical. The anion is the
+    principal characteristic group (class 4 'Anions', before class 7 'Acids'), and an
+    'ate' and an 'ic acid' are two parents: method (1) names the partial anion with the free acid as a
     prefix, '[bis(carboxymethyl)amino]acetate (PIN)' (the maintainers' ruling of 2026-11-01). The principal-group perception
     reports the acid groups only, so the rules below would count the acid units of the anion as all the units."""
     try:
@@ -1400,16 +1400,16 @@ def _ring_unit_multiplicative_pin_expected(mol) -> bool:
     """True when the molecule's PIN is a multiplicative name, so no other name built
     for it is its PIN.
 
-     "Preferred IUPAC multiplicative names" (the Blue Book):
+    "Preferred IUPAC multiplicative names" (the Blue Book):
     "Multiplicative nomenclature is preferred to substitutive nomenclature for
     generating preferred IUPAC names to express multiple occurrences of identical
-    parent structures, other than alkanes when (1) the linking bonds... are
-    identical and (2) the multiplicative groups... are symmetrically substituted;
+    parent structures, other than alkanes when (1) the linking bonds ... are
+    identical and (2) the multiplicative groups ... are symmetrically substituted;
     and (3) the locants of all substituent groups on the identical parent structures,
-    including suffix groups, are identical" (:23180-23184); '1,1'-oxybis(4-bromo
-    benzene) (PIN)',:6186); esters of such parents follow it
-    ,:31790, 'dimethyl butanedioylbis(oxy-2,1-phenylene)
-    dibutanedioate (PIN)',:31806).
+    including suffix groups, are identical"; '1,1'-oxybis(4-bromo
+    benzene) (PIN)'; esters of such parents follow it
+    ('dimethyl butanedioylbis(oxy-2,1-phenylene)
+    dibutanedioate (PIN)').
 
     Narrower than ``multiplicative_candidate`` (which also answers True when it
     cannot decide): the molecule has a principal characteristic group (or, which the
@@ -1452,7 +1452,7 @@ def _ring_unit_multiplicative_pin_expected(mol) -> bool:
             # An ester of an N-substituted carbamic acid is not reported by the
             # principal-group perception; esters rank above the classes it does
             # report for these skeletons, and a multiplied acid component
-            # is named multiplicatively,:31790).
+            # is named multiplicatively.
             pg_matches = tuple(mol.GetSubstructMatches(_CARBAMATE_ESTER))
             pg = "carbamate_ester" if pg_matches else None
         if not pg:
@@ -1481,7 +1481,7 @@ def _ring_unit_multiplicative_pin_expected(mol) -> bool:
                 info = {}
                 if _unit_identity(mol, systems[i], systems[j], info) is not True:
                     continue
-                # (1)/(2): the central multiplicative group links the
+                # /(2): the central multiplicative group links the
                 # units by identical bonds and is itself symmetrical -- the linker
                 # read from either unit is the same sequence ('methylene',
                 # 'ethane-1,2-diyl', '1,3-phenylenebis(methylene)'); an '-O-CH2-'
@@ -1490,9 +1490,9 @@ def _ring_unit_multiplicative_pin_expected(mol) -> bool:
                 if _linker_sequence(mol, linker, systems[i]) != _linker_sequence(
                         mol, list(reversed(linker)), systems[j]):
                     continue
-                # (:18875): the senior parent has the maximum number of
+                #: the senior parent has the maximum number of
                 # principal characteristic groups; a multiplicative parent counts
-                # those of all its identical units (:18907-18909). Claimed only when
+                # those of all its identical units. Claimed only when
                 # the two units hold more instances than the rest of the molecule,
                 # so no other structure can be the senior parent.
                 both = set().union(*info.get("units", (set(), set())))
@@ -1684,9 +1684,9 @@ def in_pin_promotion() -> bool:
     The systematic generators (``terminal_ring_name``, ``terminal_fragment_name``,
     the acyclic chain composer) decline here: they build a deterministic,
     complete name, not the PIN ("The backbone choice is deterministic, NOT the
-     seniority cascade", ``rules/terminal_fragment``), so their numbering can
+    seniority cascade"``rules/terminal_fragment``), so their numbering can
     differ from the one the Blue Book prescribes -- '2,5-dioxo-1-[...]-7-oxa-
-    bicyclo[4.1.0]hept-3-en-4-yl', where (c) before (e) (the Blue Book:
+    bicyclo[4.1.0]hept-3-en-4-yl', where before (e) (the Blue Book:
     3256, "principal characteristic groups and free valences (suffixes)", ahead of
     the 'ene' endings) gives the free valence the lower locant ('...-6-[...]-7-oxa-
     bicyclo[4.1.0]hept-3-en-3-yl'). Only the composition producers are promoted."""
@@ -1725,7 +1725,7 @@ def promote_at_pin_tier(produce: Callable[[], Optional[str]]) -> Optional[str]:
     call's cache entries survive the rejection, and a later hit on one of them
     must still meet the record its computation made (else the same string passes
     this guard with the memo on and fails it with the memo off). The round trip
-     still judges the whole name afterwards.
+    still judges the whole name afterwards.
 
     Active only in the PIN tier's re-run of a molecule its first run could not
     name (``assembly.memo.pin_promotion_var``, set by ``Orthonym.name``): a

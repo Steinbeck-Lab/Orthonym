@@ -1,6 +1,6 @@
 """The pages that describe the ``producer`` key say what the code reports.
 
-``Orthonym.name_tiered`` returns a ``producer`` id in every row. Three things keep its
+``Orthonym.name_tiered`` returns a ``producer`` id in every row.  Three things keep its
 documentation from drifting:
 
 * the docstring of ``name_tiered`` and the provenance page name the key, and the page lists
@@ -22,7 +22,7 @@ import pytest
 
 import orthonym
 from orthonym import Orthonym
-from orthonym.assembly import handlers  # noqa: F401 (registers the inner handlers)
+from orthonym.assembly import handlers  # noqa: F401  (registers the inner handlers)
 from orthonym.assembly.inner_dispatch import INNER_DISPATCH_TABLE
 from orthonym.cli import _emit_tier_flags
 from orthonym.routing.dispatch_table import DISPATCH_TABLE

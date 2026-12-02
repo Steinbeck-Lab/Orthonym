@@ -3,14 +3,14 @@
 The polycyclic producer knew one sulfur suffix, '-sulfonic acid'; a sulfinic acid or a sulfonamide on naphthalene,
 anthracene or another parent of its table had no name at the PIN tier ('naphthalene-2-sulfonamide' fell to
 'bicyclo[4.4.0]deca-1(10),2,4,6,8-pentaene-3-sulfonamide'). Suffixes: sulfonic and sulfinic acids
-(the Blue Book), sulfonamides (:32744); when another group is the principal group the prefix forms
-'sulfino*', 'sulfamoyl*' and 'chlorosulfonyl (preselected prefix)' are used (Appendix 2,:56832,:55489;,
-:36472). The group records come from the writers the fused ring and substituent producers share
+(the Blue Book), sulfonamides; when another group is the principal group the prefix forms
+'sulfino*', 'sulfamoyl*' and 'chlorosulfonyl (preselected prefix)' are used (Appendix 2;
+). The group records come from the writers the fused ring and substituent producers share
 (``fused_sulfur_suffix``, ``sulfur_acid_group_prefix``).
 """
 from typing import Dict, Iterable, Optional, Set
 
-#: the suffixes this module gives the polycyclic producer (its '_SUFFIX_PRIORITY' ranks them,
+#: the suffixes this module gives the polycyclic producer (its '_SUFFIX_PRIORITY' ranks them)
 PAH_SULFUR_SUFFIXES = ("sulfinic acid", "sulfonamide")
 
 

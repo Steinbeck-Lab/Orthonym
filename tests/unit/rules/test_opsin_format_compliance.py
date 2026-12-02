@@ -56,7 +56,7 @@ class TestAnilinoPrefix:
         not a regression. 'phenylamino' must still never appear.
         """
         # 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value:
-        # (the Blue Book): "Superscript arabic numbers, which are the locants of the parent structure, are used to differentiate the nitrogen atoms of di- and polyamines"; "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine (PIN)" (:26404) -- 'N1-', not a bare 'N-'. OPSIN RT exact.
+        # (the Blue Book): "Superscript arabic numbers, which are the locants of the parent structure, are used to differentiate the nitrogen atoms of di- and polyamines"; "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine (PIN)" -- 'N1-', not a bare 'N-'. OPSIN RT exact.
         name = name_compound("Nc1ccc(Nc2ccccc2)cc1")
         assert name == "N1-phenylbenzene-1,4-diamine", (
             f"Expected PIN 'N1-phenylbenzene-1,4-diamine', got '{name}'"
@@ -78,7 +78,7 @@ class TestAnilinoPrefix:
         """anilino should NOT have outer parentheses (OPSIN simple substituent).
 
         Uses 4-anilinobenzoic acid: the senior CO2H keeps the -NHPh amine
-        demoted to the 'anilino' PREFIX seniority), so this still
+        demoted to the 'anilino' PREFIX (seniority), so this still
         exercises the anilino-prefix path. (The bare NH2/NHPh diamine now names
         as the PIN N-phenylbenzene-1,4-diamine — see test_anilino_prefix_on_chain.)
         """
@@ -104,7 +104,7 @@ class TestAnilinoPrefix:
 
 
 class TestAcylaminoBrackets:
-    """N-acyl prefixes use the amido form method (1) = PIN).
+    """N-acyl prefixes use the amido form (method (1) = PIN).
 
     Wave2 T1c: the method-(2) '(pentanoylamino)' bracketed forms were
     replaced by the preferred amido family — formamido/acetamido/
@@ -167,20 +167,20 @@ class TestNoBarePhenylamino:
 # (name_compound, gate off) is NOT a verified new baseline. 31 are not OPSIN full-InChIKey exact
 # (wrong molecule, unparseable, connectivity-only, or the engine declines; routed to T3/ in
 # TRIAGE_calls.csv); 189 are RT-exact but not the PIN (peptide names, von Baeyer names of
-# ortho-fused systems, method (2) polyol esters, acids written as hydroxy + oxo,...). They are
+# ortho-fused systems, method (2) polyol esters, acids written as hydroxy + oxo, ...). They are
 # NOT re-baselined: the fixture keeps their old value, and the test pins the CURRENT name
 # below, so it stays green only for the verified rows and turns red as soon as a defect row
 # changes (then re-verify it: OPSIN full InChIKey + the Blue Book, and move it to the fixture).
 # The Task 12 fix round owns them (TRIAGE.md ' outcome').
 # fix a performance pass (wp2-numbering): calls 113 (DK-OXANE), 301 and 665 (DK-P14G) now give the
-# names those classes asked for (c):3256 / (g):3307) and moved to the fixture; the
+# names those classes asked for (/ (g)) and moved to the fixture; the
 # two classes are gone with them.
 # fix a performance pass (wp7-verify-fixes): call 296 (DK-ALPHA) now gives the order (the shared
-# key compares letters first,:3442/:3477) and moved to the fixture; the class is gone with it.
+# key compares letters first) and moved to the fixture; the class is gone with it.
 # Leads program 2026-10-09, item 43a (change-asserted-value): an acylated nitrogen that is not a
 # suffix nitrogen of its amine parent is cited as the method-(1) acylamino prefix, not as an
-# 'N-<acyl>' float 'Substituents of the types -NH-CO-R and -NH-SO2-R', the Blue Book
-#:32991,:32995,:32998 "Method (1) generates preferred IUPAC names."). Canary call 460
+# 'N-<acyl>' float ('Substituents of the types -NH-CO-R and -NH-SO2-R', the Blue Book
+# "Method (1) generates preferred IUPAC names."). Canary call 460
 # (DK-NACYL, the class is gone with it) and the two peptide rows 263 and 518 (DK-PEP) now give the
 # substitutive names the classes asked for, each OPSIN 2.9.0 full-InChIKey exact (fresh java run
 # outside the engine); they moved to the fixture (tests/support/canary_rt75_data.py, tag
@@ -189,18 +189,18 @@ class TestNoBarePhenylamino:
 # PB lane S, S1 (2026-10-16, change-asserted-value): the 19 peptide rows 44, 65, 230, 242, 247, 264, 265, 273,
 # 382, 383, 400, 442, 443, 459, 591, 647, 664, 666 and 685 (DK-PEP) now give the substitutive names the class
 # asked for (prefix_claims.reconcile_prefix_claims: an atom is spelled once, a chain amide is 'amino' + 'oxo';
-#, the Blue Book-32998;,:30373), each OPSIN 2.9.0 full-InChIKey exact (19/19, fresh
+# the Blue Book), each OPSIN 2.9.0 full-InChIKey exact (19/19, fresh
 # java run outside the engine); they moved to the fixture (tests/support/canary_rt75_data.py, tag 'PB-S S1').
 
 # PB lane S, S3 (2026-10-16): the two peptide rows 368 and 669 (DK-PEP; an N-terminal Asp) now give the 'carboxy' amido names
-# (acyl_amido_polyacid;, the Blue Book), each OPSIN 2.9.0 full-InChIKey exact (fresh java run), tag 'PB-S S3'.
+# (acyl_amido_polyacid; the Blue Book), each OPSIN 2.9.0 full-InChIKey exact (fresh java run), tag 'PB-S S3'.
 
 # Program 3 item 22 (2026-11-03, change-asserted-value): the nine peptide rows 36, 251, 428, 494, 524, 538, 572, 596, 603 (DK-PEP; an
-# acidic or middle residue) now give their substitutive PIN, the Blue Book, gives the peptide names no PIN;
-#,:32920), each OPSIN 2.9.0 full-InChIKey exact (fresh java run); tag 'L8 item 22'.
+# acidic or middle residue) now give their substitutive PIN (the Blue Book, gives the peptide names no PIN;
+#), each OPSIN 2.9.0 full-InChIKey exact (fresh java run); tag 'L8 item 22'.
 
 # Program 18 (2026-11-08, change-asserted-value): the six peptide rows 239, 255, 258, 495, 565, 700 (DK-PEP; a middle residue beside a
-# carboxyalkyl amide N, or a reversed amide beside the chain amide) now give their substitutive PIN:2052 gives the peptide names no PIN;:32928,
+# carboxyalkyl amide N, or a reversed amide beside the chain amide) now give their substitutive PIN (gives the peptide names no PIN;
 # ``assembly.decorated_n_branch``), each OPSIN 2.9.0 full-InChIKey exact.
 
 # Class -> reason (Task 11, 2026-09-26). The reasons, the Blue Book lines and the best-effort
@@ -223,40 +223,40 @@ _CANARY_DEFECT_REASONS = {
         # names are not allowed, unsaturated von Baeyer ring system names are preferred IUPAC
         # names'). Each name is OPSIN 2.9.0 full-InChIKey exact. They stay pinned here, not in the
         # fixture, because the choice of the bridge excision, the ring numbering and the
-        # hydro/indicated-hydrogen spelling of each, were not checked
+        # hydro/indicated-hydrogen spelling of each were not checked
         # against the Blue Book row by row.
         # DT4-B (2026-11-01, change-asserted-value): canary calls 22/318/325, 23/319/327, 154/320/333 and
         # 500 were DK-VBFUSED von Baeyer names; a fused ring system with a ring of eight or more members
-        # now has its fusion name "Prefixes for attached components", the Blue Book
-        # "There is no upper ring-size limit to this criterion"; "Heteromonocycles":11984
-        # "Heteromonocycles having more than ten members... are used as parent components in preferred
-        # IUPAC fusion names";:23831 fusion names of rings attached to a large ring are PINs).
+        # now has its fusion name ("Prefixes for attached components", the Blue Book
+        # "There is no upper ring-size limit to this criterion"; "Heteromonocycles"
+        # "Heteromonocycles having more than ten members ... are used as parent components in preferred
+        # IUPAC fusion names"; fusion names of rings attached to a large ring are PINs).
         # Each name is OPSIN 2.9.0 full-InChIKey exact (fresh java run); the component choice and numbering
         # were not checked against the book row by row, so the rows are change detectors.
         "fused name, RT-exact; the PIN status of the bridge selection and numbering is "
         "unverified (P-25.4.3.4.2 / P-25.4.3.3), so the row is a change detector, not a fixture"
     ),
     "DK-LARGERINGFUSED": (
-        # DT4-B (2026-11-01): fused names with a ring of eight or more members, the Blue Book;
-        #,:23831), plain fusion names with no bridge prefix; OPSIN 2.9.0 full-InChIKey exact. Pinned here
+        # DT4-B (2026-11-01): fused names with a ring of eight or more members (the Blue Book;
+        #), plain fusion names with no bridge prefix; OPSIN 2.9.0 full-InChIKey exact. Pinned here
         # as change detectors: their component choice and numbering were checked against the book's own large-ring
         # PINs (tests/unit/rules/test_fused_large_ring_pin.py), not row by row; call 22 is a three-component name.
         "fusion name with a large ring, numbering checked by read-back only"
     ),
     "DK-SMALLRINGFUSED": (
         # DT5 (2026-11-01, change-asserted-value): canary call 540 was a DK-VBFUSED von Baeyer name; a three-membered
-        # ring is a second-order fusion component now "Fusion names composed of first- and higher-order
-        # attached components", the Blue Book; "Five-membered ring requirement":23706 asks for two rings
+        # ring is a second-order fusion component now ("Fusion names composed of first- and higher-order
+        # attached components", the Blue Book; "Five-membered ring requirement" asks for two rings
         # of five or more members, the isoindole and the cycloundecene ring), so the row has its fusion name. OPSIN 2.9.0
         # and main read it back to the full InChIKey (fresh parse outside the engine). The component choice and numbering
         # were not checked against a book row, so the row is a change detector.
         "fusion name with a three-membered second-order component, numbering checked by read-back only"
     ),
     "DK-STEROIDYL": (
-        # DT5 (2026-11-01, change-asserted-value): canary call 522 was a DK-P101CIP stereoparent name INTRODUCTION,
+        # DT5 (2026-11-01, change-asserted-value): canary call 522 was a DK-P101CIP stereoparent name (INTRODUCTION,
         # the Blue Book "PINs are not identified for the compounds in this Chapter"); the heptane-2,3-diol parent
-        # (two hydroxy groups,:18875) now has its steroid '-yl' prefix, whose own hydroxy group is the prefix
-        # 'hydroxy':15800). OPSIN 2.9.0 and main read it back to the full InChIKey; the component choice and numbering
+        # (two hydroxy groups) now has its steroid '-yl' prefix, whose own hydroxy group is the prefix
+        # 'hydroxy'. OPSIN 2.9.0 and main read it back to the full InChIKey; the component choice and numbering
         # were not checked against a book row, so the row is a change detector.
         "systematic name with a decorated fused '-yl' prefix, numbering checked by read-back only"
     ),
@@ -278,7 +278,7 @@ _CANARY_DEFECT_REASONS = {
     ),
     "DK-INDH": (
         # fix a performance pass (wp6-tests; whole-branch review nit 15): the old reason
-        # ('indicated hydrogen at the ketone', cannot apply -- no
+        # ('indicated hydrogen at the ketone') cannot apply -- no
         # 4H-2-benzopyran isomer exists (with C4 sp3, C3 has no double-bond partner).
         "hydro prefixes instead of added indicated hydrogen: the parent's indicated "
         "hydrogen cannot sit at the ketone, so P-58.2.3.1.4 (:24841) sends it to "
@@ -315,7 +315,7 @@ _CANARY_DEFECT_REASONS = {
     ),
     "DK-VBFUSED": (
         # d6f633508 (2026-10-02) re-numbered the secondary-bridge superscripts of these cages
-        #, the Blue Book "The superscript locants for the secondary bridges
+        # (the Blue Book "The superscript locants for the secondary bridges
         # must be as low as possible when considered as a set in ascending numerical order"):
         # e.g. 0^4,8 -> 0^1,5; the recorded names below follow it (all OPSIN-exact).
         "von Baeyer name for a system with ortho-fused rings of 5+ members; the "
@@ -335,13 +335,13 @@ _CANARY_DEFECT_REASONS = {
 # rows (tests/support/canary_rt75_data.py, tags 'b3 RB-...').
 # Bridged fused S0 follow-up (2026-10-01): canary call 175 (DK-NOTEXACT, the 'cyclohexa[b]pyridine'
 # acid with no hydro prefixes) left this table: the hydro prefixes now go on the mancude parent
-#, the Blue Book), its raw PIN-tier name '4,7,8-trihydroxy-7,8-dihydroquinoline-
+# (the Blue Book), its raw PIN-tier name '4,7,8-trihydroxy-7,8-dihydroquinoline-
 # 2-carboxylic acid' is RT-exact (OPSIN 2.9.0 full key and FixedH InChI) and is a verified fixture
 # row (tests/support/canary_rt75_data.py, tag 'bf RB-HYDRO').
 # N5b (2026-10-08) change-asserted-value: canary calls 180, 181 (the stereo-free ergostadienol and
 # stigmastadienediol) and 353 (the pentacyclic triterpenoid acid) left this table: a carbon-only
 # ortho-fused system with two rings of five or more members is named by fusion nomenclature, not
-# von Baeyer "Five-membered ring requirement", the Blue Book-23710), so their raw
+# von Baeyer ("Five-membered ring requirement", the Blue Book), so their raw
 # PIN-tier names are real names now (previously the sentinel 'unknown organic compound'); each is
 # OPSIN 2.9.0 full-InChIKey exact (fresh java run outside the engine) and re-baselined in
 # tests/support/canary_rt75_data.py (tag 'n5b RB-FUSION').
@@ -405,7 +405,7 @@ CANARY_KNOWN_DEFECTS = {
     ),
     "CCCCC/C=C\\C/C=C\\CCCCCCCCCC(=O)OC(COC(=O)CCCCCCC/C=C\\C/C=C\\CCCCC)COC(=O)CCCCCCC/C=C\\C/C=C\\CCCCC": (
         # j7 (TRIAGE g5 C12): now the Blue Book method (1) spelling with the single
-        # stereo-bearing anion enclosed:31846); still DK-NOTEXACT
+        # stereo-bearing anion enclosed; still DK-NOTEXACT
         # because OPSIN 2.9.0 parses no multi-anion locant ester name.
         "propane-1,2,3-triyl 2-[(11Z,14Z)-icosa-11,14-dienoate] 1,3-di[(9Z,12Z)-octadeca-9,12-dienoate]",
         "DK-NOTEXACT", (151, 315, 326),
@@ -539,10 +539,10 @@ CANARY_KNOWN_DEFECTS = {
     ),
     "CCC(=O)OCC(=O)[C@@]1(OC(=O)CC)[C@@H](C)C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@]4(C)[C@@]3(F)[C@@H](O)C[C@@]21C": (
         # lane/l17 change-asserted-value (item 2): was '...pregna-1,4-dien-17,21-diyl dipropanoate'; (the Blue Book) (a)
-        # elides the terminal 'e' of an 'ene' ending only "when followed by a suffix... beginning with 'a', 'e', 'i', 'o', 'u', or
+        # elides the terminal 'e' of an 'ene' ending only "when followed by a suffix ... beginning with 'a', 'e', 'i', 'o', 'u', or
         # 'y'", and 'diyl' begins with 'd': 'pregna-1,4-diene-17,21-diyl'. OPSIN 2.9.0 reads the name to the input's full InChIKey.
         # split-names lane (2026-11-13, change-asserted-value): was the DK-P101CIP stereoparent name '...3,20-dioxopregna-
-        # 1,4-diene-17,21-diyl dipropanoate' INTRODUCTION, the Blue Book "PINs are not identified for the
+        # 1,4-diene-17,21-diyl dipropanoate' (INTRODUCTION, the Blue Book "PINs are not identified for the
         # compounds in this Chapter"); the decomposition no longer prefers that name, a non-PIN part, to the pipeline's
         # systematic name (decomposition.engine._pin_part_lost). OPSIN 2.9.0 reads it back to the full InChIKey; the
         # component choice and numbering were not checked against a book row, so the row is a change detector.
@@ -610,10 +610,10 @@ CANARY_KNOWN_DEFECTS = {
         "valylglutamylglutamic acid",
         "DK-PEP", (656,),
     ),
-    # 661 left (quick-wins F-Q1: the lowest superscripts,:9685, give the
+    # 661 left (quick-wins F-Q1: the lowest superscripts, give the
     # fixture's '(1R,2S,5R,7R)-2,6,6,9-tetramethyltricyclo[5.4.0.0^1,5]undec-8-ene').
     # fix a performance pass (wp6-tests): 536 and 599 moved here from the re-baseline.
-    # 536 left (large-polycycle fix a performance pass): the cage numbering ranks (g) (:3307, "lowest
+    # 536 left (large-polycycle fix a performance pass): the cage numbering ranks ("lowest
     # locants for the substituent cited first as a prefix in the name"): the ethyl is cited first and
     # takes locant 5 where it took 32, the fixture's name (both read back exactly; the locant sets of
     # the prefixes tie, {2,5,11,14,20,23,29,32}).
@@ -639,7 +639,7 @@ CANARY_KNOWN_DEFECTS = {
         "DK-VBFUSED", (688,),
     ),
     # 691 left (cage-loop): the steroid ester has its fusion name now, '2-[...-3H-cyclopenta[a]phenanthren-17-yl]-2-oxoethyl
-    # acetate' (user decision 2026-10-31;:50943 gives no PIN to the stereoparent); OPSIN 2.9.0 full InChIKey exact.
+    # acetate' (user decision 2026-10-31; gives no PIN to the stereoparent); OPSIN 2.9.0 full InChIKey exact.
 }
 
 
@@ -690,8 +690,8 @@ _LABEL_DEFECTS_HISTORY = {
 # the engine) for known-defect rows whose current name is RT-exact but not the PIN.
 _KNOWN_DEFECT_PIN_TARGETS = {
     # 133, DK-INDH: fixed in LO3 (rules/fused_pin_offer.py); the target is the fixture's name now
-    # 149, DK-ETHANAMINE: (b) (:2891) omits the locant; '(1)
-    # N,N-diethylethanamine (PIN)' (:26235). The row predates the branch (Task 1 name,
+    # 149, DK-ETHANAMINE: omits the locant; '(1)
+    # N,N-diethylethanamine (PIN)'. The row predates the branch (Task 1 name,
     # CANARY.csv changed_since_task1 = no).
     "CCN(CC)Cc1ccccc1": "N-benzyl-N-ethylethanamine",
     # 536, 599 and 661 left the table (quick-wins F-Q1; large-polycycle fix a performance pass).
@@ -728,7 +728,7 @@ def test_canary_not_rt_exact_rows_ship_no_wrong_name(smiles):
 
 
 #: DK-NOTEXACT rows whose raw name is OPSIN full-InChIKey exact since the zero-bridge reading of the
-#: bridged fused builder spells a ring system with heteroatoms (N5b step 2,,
+#: bridged fused builder spells a ring system with heteroatoms (N5b step 2,
 #: the Blue Book): the xfail is lifted for them. Re-baselined: 'COC1OC2(OC)CC3CCC(O)C(C)C3(C)
 #: C(OC)C2=C1C' is '2,4,9a-trimethoxy-3,4a,5-trimethyl-2,4,4a,5,6,7,8,8a,9,9a-decahydronaphtho[2,3-b]
 #: furan-6-ol' (canary call 600).
@@ -739,16 +739,16 @@ def test_canary_not_rt_exact_rows_ship_no_wrong_name(smiles):
 #: senior parent structure has the maximum number of substituents corresponding to the principal
 #: characteristic group (suffix)". The raw names are now '2-(acetyloxy)heptadec-16-yne-1,4-diol' and
 #: '4-(acetyloxy)heptadec-16-yne-1,2-diol', OPSIN 2.9.0 full-InChIKey exact (fresh java run outside the
-#: engine); valid but not the PIN (the PIN is the functional-class ester,:18158 class 9 over class
+#: engine); valid but not the PIN (the PIN is the functional-class ester, class 9 over class
 #: 17, which name_substituent cannot spell for an unsaturated hydroxylated alkyl).
-#: HXL: bufexamac (canary call 678), a hydroxamic acid, is named by the fragment assembly now
-#: "Hydroxamic acids", the Blue Book; the substituent on the N is a prefix,,:3436): the raw name is
+#: HXL: bufexamac (canary call 678), a hydroxamic acid, is named by the fragment assembly now (
+#: "Hydroxamic acids", the Blue Book; the substituent on the N is a prefix): the raw name is
 #: '2-(4-butoxyphenyl)-N-hydroxyacetamide' (was 'N-hydroxyacetamide', the carrier dropped), OPSIN 2.9.0
 #: full-InChIKey exact and isomeric-SMILES exact (fresh java run outside the engine).
 #: DT4 F1 (2026-10-31, change-asserted-value): canary calls 68 and 440 (DK-NOTEXACT). A ring =O (or =S, =NH) that is
-#: not the principal group is the prefix 'oxo' ('sulfanylidene', 'imino') of the fused parent hydride
-#: "Ketones", the Blue Book, '9,10-dioxo-9,10-dihydroanthracene-2-carboxylic acid (PIN)':29471;
-#::24862), which the fused builder did not spell: the raw names are now '(2S,3aR,3bR,6aS,7aR)-5,6a-
+#: not the principal group is the prefix 'oxo' ('sulfanylidene', 'imino') of the fused parent hydride (
+#: "Ketones", the Blue Book, '9,10-dioxo-9,10-dihydroanthracene-2-carboxylic acid (PIN)';
+#:), which the fused builder did not spell: the raw names are now '(2S,3aR,3bR,6aS,7aR)-5,6a-
 #: dihydroxy-2,3b,4-trimethyl-6-oxo-2,3,3a,3b,6,6a,7,7a-octahydro-1H-cyclopenta[a]pentalene-2-carboxylic acid'
 #: and '(3aR,5aR,10aR)-3a,5a-dimethyl-6-oxo-1-(propan-2-yl)-2,3,3a,4,5,5a,6,7,10,10a-decahydrocyclohepta[e]indene-
 #: 8-carbaldehyde'; the locants of the second were checked atom by atom against the input, and both are OPSIN
@@ -763,11 +763,11 @@ _NOW_RT_EXACT = frozenset({
     "CC1=C(O)C(=O)[C@]2(O)C[C@H]3C[C@](C)(C(=O)O)C[C@H]3[C@]12C",
     "CC(C)C1=C2[C@H]3CC=C(C=O)CC(=O)[C@]3(C)CC[C@@]2(C)CC1",
     # DT4-B: an ortho-fused system with an 11-membered ring is a fusion name now ('...tetradecahydrocycloundeca[e]
-    # indene', the Blue Book "no upper ring-size limit";:23831); OPSIN-exact.
+    # indene', the Blue Book "no upper ring-size limit"); OPSIN-exact.
     "C=C(C)[C@H]1CC[C@]2(C)[C@@H]1CC[C@]1(C)C/C=C(\\C)CC/C=C(\\C)CC[C@H]12",
     # DT5 (2026-11-01, change-asserted-value): the diarylheptanoid names on its phenol ring now, '4-[(6E)-3-hydroxy-7-
-    # phenylhept-6-en-1-yl]phenol': the ring bearing the most hydroxy groups is the parent, the Blue Book;
-    # one each, so a ring is senior to a chain,:19336), and the writer takes the chain with its ring
+    # phenylhept-6-en-1-yl]phenol': the ring bearing the most hydroxy groups is the parent (the Blue Book;
+    # one each, so a ring is senior to a chain), and the writer takes the chain with its ring
     # (``ring_nitrogen_yl.ring_yl_branch_in_scope``). OPSIN 2.9.0 and main read it back to the full InChIKey.
     "Oc1ccc(CCC(O)CC/C=C/c2ccccc2)cc1",
 })

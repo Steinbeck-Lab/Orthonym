@@ -42,7 +42,7 @@ from orthonym.data.fused_heterocycles import (
 ALGORITHMIC_FUSION_CASES = [
     # --- Heterocycle + heterocycle fusions ---
     # (1. furo[2,3-b]pyrrole left this list: the catalogue holds '6H-furo[2,3-b]pyrrole',
-    # with its indicated hydrogen,, the Blue Book; quick-wins F-R8)
+    # with its indicated hydrogen, the Blue Book; quick-wins F-R8)
 
     # 2. furo[2,3-d]pyrimidine: furan fused at edge d of pyrimidine
     ('c1ncc2ccoc2n1', 'furo[2,3-d]pyrimidine'),
@@ -74,12 +74,12 @@ ALGORITHMIC_FUSION_CASES = [
     # (pyridine, 6-membered) as base when both rings have senior
     # heteroatom (N). Original test expectation was pyrido[3,4-d]pyrazole
     # which embeds older numeric-seniority preference for smaller
-    # heteroatom-rich ring; per V18 plan + IUPAC,.3(c)
+    # heteroatom-rich ring; per V18 plan + IUPAC.3(c)
     # "Larger ring at first point of difference" supersedes. Both names
     # round-trip via OPSIN.
-    # quick-wins F-R8: the attached-component locants as low as possible,
+    # quick-wins F-R8: the attached-component locants as low as possible
     # (the Blue Book), '[4,3-c]' not '[4,5-c]'; all indicated hydrogen cited,
-    # (:14607). Was 'pyrazolo[4,5-c]pyridine'.
+    #. Was 'pyrazolo[4,5-c]pyridine'.
     ('c1cc2n[nH]cc2cn1', '2H-pyrazolo[4,3-c]pyridine'),
 
     # 8. 6H-pyrrolo[3,4-d]pyrimidine: pyrrole fused to pyrimidine
@@ -88,7 +88,7 @@ ALGORITHMIC_FUSION_CASES = [
     # descriptor candidate failed the full-key check. Descriptor:
     # (the Blue Book) "as low as is consistent with the numbering of the
     # compound" -- the symmetric pyrrole c side is cited 3,4, not 4,3. Indicated
-    # hydrogen: (:14607) "all indicated hydrogen atoms must be
+    # hydrogen: "all indicated hydrogen atoms must be
     # cited". OPSIN 2.9.0: full InChIKey and canonical SMILES exact; the old
     # 'pyrrolo[4,3-d]pyrimidine' is another molecule.
     ('c1ncc2c[nH]cc2n1', '6H-pyrrolo[3,4-d]pyrimidine'),
@@ -128,8 +128,8 @@ ALGORITHMIC_FUSION_CASES = [
     # "These numbers are chosen to be as low as is consistent with the numbering
     # of the compound and their order conforms to the direction of lettering of
     # the parent component" -- pyrrole side c (3,4) can be lettered either way,
-    # so [2,3-c], not [3,2-c]. Indicated hydrogen: (:14607) "all
-    # indicated hydrogen atoms must be cited";:11917 "Indicated hydrogen atoms
+    # so [2,3-c], not [3,2-c]. Indicated hydrogen: "all
+    # indicated hydrogen atoms must be cited"; "Indicated hydrogen atoms
     # are added to the names, as required, using locants characterizing the
     # fused system". OPSIN: 5H exact; 4H- and 6H- are other molecules.
     ('c1cc2c[nH]cc2s1', '5H-thieno[2,3-c]pyrrole'),
@@ -169,12 +169,12 @@ ALGORITHMIC_FUSION_CASES = [
 
     # 20. 6H-pyrrolo[3,4-c]pyridazine: pyrrole fused to pyridazine
     # Suite fix j6 (TRIAGE g3 C08), same cause and rules as case 8. The fusion
-    # bond is pyridazine C3-C4, edge c: lowest letter), not e.
+    # bond is pyridazine C3-C4, edge c (lowest letter), not e.
     # OPSIN: exact; the old 'pyrrolo[3,4-e]pyridazine' is another molecule.
     ('c1cc2c[nH]cc2nn1', '6H-pyrrolo[3,4-c]pyridazine'),
 
     # 21. thieno[3,2-c]pyridazine: thiophene fused to pyridazine. The fusion bond is
-    # pyridazine C3-C4, edge c, the lowest letter, the Blue Book), as
+    # pyridazine C3-C4, edge c, the lowest letter (the Blue Book), as
     # case 20; was 'thieno[2,3-e]pyridazine'
     ('c1cc2sccc2nn1', 'thieno[3,2-c]pyridazine'),
 
@@ -184,7 +184,7 @@ ALGORITHMIC_FUSION_CASES = [
 
     # --- Benzo fusions (benzene as child) ---
     # (benzo[c]thiophene left this list: the catalogue holds its benzo name
-    # '2-benzothiophene',, the Blue Book; the descriptor format of a
+    # '2-benzothiophene', the Blue Book; the descriptor format of a
     # benzene child is checked in TestDescriptorFormat)
 
     # --- Cyclopenta fusions ---
@@ -249,7 +249,7 @@ class TestAlgorithmicFusionViaFullPipeline:
         ('c1cc2ccoc2[nH]1', '6H-furo[2,3-b]pyrrole'),
         ('c1ncc2ccoc2n1', 'furo[2,3-d]pyrimidine'),
         ('c1ncc2ccsc2n1', 'thieno[2,3-d]pyrimidine'),
-        # the catalogue benzo name, the Blue Book): it used to be the
+        # the catalogue benzo name (the Blue Book): it used to be the
         # descriptor name 'benzo[c]thiophene', never the PIN
         ('c1ccc2cscc2c1', '2-benzothiophene'),
         ('C1=Cc2ncccc2C1', '5H-cyclopenta[b]pyridine'),
@@ -366,7 +366,7 @@ class TestAlgorithmicPathGating:
     def test_substituted_returns_none(self):
         """A substituted system is named on the same locant map (a phase added the
         substituent branch; the old 'returns None' gate is gone): '5-methyl-6H-furo[2,3-b]
-        pyrrole', with the parent's indicated hydrogen, the Blue Book).
+        pyrrole', with the parent's indicated hydrogen (the Blue Book).
         OPSIN 2.9.0 reads it to the input's full InChIKey (quick-wins F-R8)."""
         from tests.support.rt_assert import name_is_rt_exact
         mol = Chem.MolFromSmiles('Cc1cc2ccoc2[nH]1')

@@ -1,38 +1,38 @@
 """Fusion names of the carbocyclic parents the tables do not hold: two or three
 ortho-fused rings whose name has exactly two components, numbered by OPSIN's reading of it.
 
- (the Blue Book): "'ortho-Fused' or 'ortho- and peri-fused' polycyclic ring
+(the Blue Book): "'ortho-Fused' or 'ortho- and peri-fused' polycyclic ring
 systems with the maximum number of noncumulative double bonds (mancude) that have no
 accepted retained or systematic name described in sections and are named by
 prefixing to the name of a component ring or ring system (the parent component)
 designations of the other component(s) (attached components)." This module builds that
 name for one class and declines everything else:
 
-- two rings of sizes m < n, n >= 7: '<prefix>[n]annulene'. (:11968):
+- two rings of sizes m < n, n >= 7: '<prefix>[n]annulene'.:
   "Monocyclic parent components are named as [n]annulenes where n represent the number of
-  carbon atoms. The series starts at n = 7"; (c) (:12234) "A component
+  carbon atoms. The series starts at n = 7"; "A component
   containing the larger ring at the first point of difference when comparing rings in
-  order of decreasing size" makes the larger ring the parent; (:13970) "the
+  order of decreasing size" makes the larger ring the parent; "the
   omission is also recommended when the fused ring system is made of two monocyclic
-  hydrocarbons" ('1H-cyclopenta[8]annulene (PIN)':13974, 'benzo[8]annulene (PIN)':19564);
+  hydrocarbons" ('1H-cyclopenta[8]annulene (PIN)', 'benzo[8]annulene (PIN)');
 - three rings in a row X-Y-Z where X-Y or Y-Z is a two-ring hydrocarbon component
   (pentalene, indene, azulene, naphthalene, heptalene, octalene: and the
-   polyalenes): (b) (:12163) "a component containing the greater number
+  polyalenes): "a component containing the greater number
   of rings", then (c), choose the parent; the third ring is the attached component, cited
-  with the letter of the parent side it is fused to: (:11911) "each peripheral
+  with the letter of the parent side it is fused to: "each peripheral
   side of the parent component (including sides whose locants are distinguished by
   letters, for example, 2a,3a) using the italic letters a, b, c, etc., beginning with a for
-  the side numbered '1,2'... To the letter as early in the alphabet as possible that
+  the side numbered '1,2' ... To the letter as early in the alphabet as possible that
   denotes the side where the fusion occurs are prefixed, if necessary, the numbers"; the
-  numbers are omitted, (:13970) "numerical and/or letter locants are omitted in
+  numbers are omitted, "numerical and/or letter locants are omitted in
   fused ring systems with only first-order monocyclic attached hydrocarbon components,
-  'benzo', and those described in " ('benzo[a]tetracene (PIN)':13972;
-  '4,7-methanocyclopenta[a]indene (PIN)':19829).
+  'benzo', and those described in " ('benzo[a]tetracene (PIN)';
+  '4,7-methanocyclopenta[a]indene (PIN)').
 
-Prefixes, (:12000): "Monocyclic hydrocarbon prefixes for attached components
+Prefixes,: "Monocyclic hydrocarbon prefixes for attached components
 other than 'benzo' are formed by dropping 'ne' from the name of the appropriate saturated
-monocyclic hydrocarbon.... There is no upper ring-size limit to this criterion." The final
-'o'/'a' is kept Note:11909). (:23710): "Fusion nomenclature gives
+monocyclic hydrocarbon. ... There is no upper ring-size limit to this criterion." The final
+'o'/'a' is kept (Note).: "Fusion nomenclature gives
 preferred IUPAC names only to compounds having at least two rings of at least five or more
 members."
 
@@ -41,19 +41,19 @@ Declined by ``two_component_name``: heteroatoms, three components, four or more 
 name, and any name OPSIN 2.9.0 cannot read back to the same skeleton.
 
 ``retained_parent_name`` is the other class of carbocycle, a retained polycyclic hydrocarbon parent
-(chrysene, phenanthrene, fluorene, tetracene,...) with monocyclic hydrocarbon attached components
-('benzo[a]tetracene (PIN)':13972, 'dibenzo[c,g]phenanthrene':12982, 'cyclopenta[a]chrysene'): the
+(chrysene, phenanthrene, fluorene, tetracene, ...) with monocyclic hydrocarbon attached components
+('benzo[a]tetracene (PIN)', 'dibenzo[c,g]phenanthrene', 'cyclopenta[a]chrysene'): the
 reading, the multiplied prefixes and the letters are ``poly_fusion``'s; the parent is the senior
-component of the whole skeleton by (``hetero_fusion._senior``, ``fusion_components.rank_key``), in
-order: (b) "a component containing the greater number of rings" (:12163), (c) the larger ring at the first point
-of difference (:12234), (g) "A component containing the greatest number of rings in a horizontal row when it is
-drawn in the preferred orientation according to " (:12317; 'benzo[pqr]tetraphene (PIN)':12390,
+component of the whole skeleton by (``hetero_fusion._senior````fusion_components.rank_key``), in
+order: (b) "a component containing the greater number of rings", (c) the larger ring at the first point
+of difference, (g) "A component containing the greatest number of rings in a horizontal row when it is
+drawn in the preferred orientation according to " ('benzo[pqr]tetraphene (PIN)',
 "tetraphene (3 rings in horizontal row) preferred to chrysene or pyrene (2 rings in horizontal row)"), and (j)
-"A component with the lower locants for the peripheral fusion carbon atoms" (:12418). So a skeleton that holds
+"A component with the lower locants for the peripheral fusion carbon atoms". So a skeleton that holds
 a four-ring retained component takes it before a three-ring one (dibenzo[a,h]anthracene is
 'benzo[k]tetraphene'), and (g) ranks tetraphene over chrysene ('benzo[c]tetraphene', not benzo[b]chrysene) and
 over triphenylene ('benzo[f]tetraphene', not benzo[b]triphenylene). A skeleton the tables name, a member of the
- series, a heteroring, a tetravalent fusion atom, a second-order attached component and a tie of
+series, a heteroring, a tetravalent fusion atom, a second-order attached component and a tie of
 different names are declined."""
 import re
 from functools import lru_cache
@@ -62,7 +62,7 @@ from typing import Dict, List, Optional, Tuple
 
 from rdkit import Chem
 
-#: /: two-ring hydrocarbon components by ring sizes
+#: / two-ring hydrocarbon components by ring sizes
 _TWO_RING_COMPONENTS = {(5, 5): "pentalene", (6, 5): "indene", (7, 5): "azulene",
                         (6, 6): "naphthalene", (7, 7): "heptalene", (8, 8): "octalene"}
 #: (the Blue Book, Table 1.4) numerical terms: the saturated monocycle of n
@@ -74,7 +74,7 @@ _AV = re.compile(r"^(\S+)\s+\|\$_AV:(.*)\$\|\s*$")
 
 
 def _prefix(size: int) -> Optional[str]:
-    """ (:12000): the attached-component prefix of a monocyclic hydrocarbon."""
+    """(): the attached-component prefix of a monocyclic hydrocarbon."""
     if size == 6:
         return "benzo"
     numeral = _NUMERAL.get(size)
@@ -111,8 +111,8 @@ def _component_numberings(key_mol, atoms: frozenset) -> List[Dict[int, object]]:
 
 
 def _side_letter(numbering: Dict[int, object], bond: Tuple[int, int], key_mol) -> Optional[str]:
-    """ (:11911): the letter of the peripheral side holding ``bond`` when the
-    sides are lettered 'a' (1-2), 'b' (2-3),... around the component in its numbering
+    """(): the letter of the peripheral side holding ``bond`` when the
+    sides are lettered 'a' (1-2), 'b' (2-3), ... around the component in its numbering
     order, the sides of fusion atoms included."""
     from .numbering import loc_key
     order = sorted(numbering, key=lambda a: loc_key(numbering[a]))
@@ -129,7 +129,7 @@ def two_component_name(key_mol) -> Optional[str]:
     """The fusion name (no indicated hydrogen) of the carbocyclic skeleton ``key_mol`` (an
     element-aware all-single-bond graph, ``parents._key_of``), or None outside the class of
     the module docstring. A skeleton the parent tables name has a retained, systematic or
-    Blue Book name, which (:11903) puts before any fusion name: declined."""
+    Blue Book name, which puts before any fusion name: declined."""
     if _named_by_the_tables(key_mol):
         return None
     return _rule_name(key_mol)
@@ -154,8 +154,8 @@ def _retained_rule_name(key_mol) -> Optional[str]:
 
 def _named_by_the_tables(key_mol) -> bool:
     """True when a retained or systematic name of / names the skeleton:
-    (:11903) puts those before any fusion name. The tables hold the printed ones; a member of the
-    open series of (hexacene, octahelicene,...; ``hydrocarbon_series``) is named by its
+    puts those before any fusion name. The tables hold the printed ones; a member of the
+    open series of (hexacene, octahelicene, ...``hydrocarbon_series``) is named by its
     own rule, which no table lists."""
     from ...data import get_retained_name
     from ..hydrocarbon_series import identify_series
@@ -175,7 +175,7 @@ def _rule_name(key_mol) -> Optional[str]:
     rings = _rings(key_mol)
     if rings is None or not 2 <= len(rings) <= 3:
         return None
-    # (:23710) "Fusion nomenclature gives preferred IUPAC names only to
+    # "Fusion nomenclature gives preferred IUPAC names only to
     # compounds having at least two rings of at least five or more members"
     if sum(1 for r in rings if len(r) >= 5) < 2:
         return None
@@ -199,7 +199,7 @@ def _rule_name(key_mol) -> Optional[str]:
         name = _TWO_RING_COMPONENTS.get(sizes)
         if name is None:
             continue
-        rank = sizes                          # (b) two rings each, then (c)
+        rank = sizes                          # two rings each, then (c)
         if best is None or rank > best[0]:
             best = (rank, [(name, comp, other)])
         elif rank == best[0]:

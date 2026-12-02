@@ -1,11 +1,11 @@
-"""Tests for alkenyl/alkynyl substituent prefix naming (IUPAC.
+"""Tests for alkenyl/alkynyl substituent prefix naming (IUPAC).
 
 When a substituent contains C=C or C#C unsaturation, it must be named
 using systematic alkenyl/alkynyl forms, not saturated alkyl names:
-  -CH=CH2 -> ethenyl (not ethyl or vinyl)
-  -CH2-CH=CH2 -> prop-2-en-1-yl (not propyl or allyl)
-  -C#CH -> ethynyl (not ethyl)
-  -C(=CH2)(CH3) -> prop-1-en-2-yl (not isopropyl)
+  -CH=CH2         -> ethenyl  (not ethyl or vinyl)
+  -CH2-CH=CH2     -> prop-2-en-1-yl  (not propyl or allyl)
+  -C#CH           -> ethynyl  (not ethyl)
+  -C(=CH2)(CH3)   -> prop-1-en-2-yl  (not isopropyl)
 
 References:
     IUPAC 2013 Blue Book (naming of substituent groups)
@@ -93,9 +93,9 @@ class TestAlkenylCIRegression:
         assert "-heptyl-" not in result.lower()
 
     # DT4-B: no longer an xfail. The ortho-fused carbocycle has a ring of eleven members and is
-    # named by fusion nomenclature ('...-tetradecahydrocycloundeca[e]indene';
+    # named by fusion nomenclature ('...-tetradecahydrocycloundeca[e]indene'
     # "Prefixes for attached components", the Blue Book "There is no upper ring-size
-    # limit to this criterion";:23831); the name reads back with OPSIN 2.9.0.
+    # limit to this criterion"); the name reads back with OPSIN 2.9.0.
     def test_prop_1_en_2_yl_on_tricyclic(self):
         """Prop-1-en-2-yl on tricyclic terpene, not isopropyl."""
         result = name_compound(
@@ -118,7 +118,7 @@ class TestAlkenylCIRegression:
 
 
 class TestBranchedAlkenylPrefix:
-    """ Fix 4 (1)): a BRANCHED acyclic alkenyl substituent
+    """ Fix 4: a BRANCHED acyclic alkenyl substituent
     must cite the free-valence locant ('-1-yl'), not the locant-dropped '-enyl'
     the recursive parent_to_prefix fallback produced. The principal chain runs
     through the free valence (longest, then max unsaturation)."""

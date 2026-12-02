@@ -2,9 +2,9 @@
 Tests for benzene ring-attached suffix functional group naming.
 
 IUPAC 2013 Rules:
--: Principal group on ring uses suffix form
--: Amides of benzoic acid -> benzamide (retained)
--: Sulfonamides use -sulfonamide suffix
+- Principal group on ring uses suffix form
+- Amides of benzoic acid -> benzamide (retained)
+- Sulfonamides use -sulfonamide suffix
 - Dicarboxylic acids on benzene: benzene-1,2-dicarboxylic acid
 
 RING-: Amides (carboxamide suffix)
@@ -41,10 +41,10 @@ def test_benzene_amide_suffix(smiles, expected):
 @pytest.mark.unit
 @pytest.mark.parametrize("smiles, expected", [
     # Substituted sulfonamide -- a RING substituent makes the ring DI-substituted,
-    # so (:2869, deny-by-default) cites the suffix '1' (F-B, 2026-08-08).
+    # so (deny-by-default) cites the suffix '1' (F-B, 2026-08-08).
     # Corrected from the non-PIN ' 4-methylbenzenesulfonamide' (locant omitted): the
-    # whole arenesulfon* family carries -1- in the Blue Book (e.g.:31174
-    # 4-aminobenzene-1-sulfonic acid;:33034 4-aminobenzene-1-sulfonamido), and the
+    # whole arenesulfon* family carries -1- in the Blue Book (e.g.
+    # 4-aminobenzene-1-sulfonic acid; 4-aminobenzene-1-sulfonamido), and the
     # sibling sulfonic-acid path already emits 4-methylbenzene-1-sulfonic acid.
     ("NS(=O)(=O)c1ccc(C)cc1", "4-methylbenzene-1-sulfonamide"),
 ])
@@ -149,7 +149,7 @@ def test_benzene_fg_not_dropped(smiles, desc):
     # ⚠ CORRECTED 2026-07-28 (Phase C tranche C). This row asserted
     # `1-methyl-4-sulfanylbenzene`, i.e. BOTH groups as prefixes on a bare benzene
     # parent. That is wrong: `-thiol` is a suffixable characteristic group, and with
-    # nothing senior present it MUST be the suffix -- the Blue Book and the Blue Book both
+    # nothing senior present it MUST be the suffix -- the Blue Book both
     # print `C6H5-SH benzenethiol (PIN) (not thiophenol)`. A hydrocarbon parent carrying
     # only prefixes is correct only when no suffixable group exists. Benzene simply had
     # no `-thiol` suffix form, so the SH was demoted and this row froze that behaviour.

@@ -1,8 +1,8 @@
 """A von Baeyer cage named as a substituent does not name its own parent as one of its prefixes.
 
- NUMBERING (the Blue Book): "(c) principal characteristic groups and free valences (suffixes)"
-(:3256) take their low locants before "(f) detachable alphabetized prefixes, all considered together in a
-series of increasing numerical order" (:3300). The bond from a cage to the rest of the molecule is the
+NUMBERING (the Blue Book): "(c) principal characteristic groups and free valences (suffixes)"
+take their low locants before "(f) detachable alphabetized prefixes, all considered together in a
+series of increasing numerical order". The bond from a cage to the rest of the molecule is the
 free valence of the group that is being named, so it counts at (c) and is no prefix at (f) or (g).
 
 ``terminal_ring_name`` used to analyse such a cage without the atom set of its group, so the bond to the
@@ -78,7 +78,7 @@ def _chloro_norbornyl_fragment():
 
 
 def test_the_free_valence_of_a_cage_substituent_has_the_lower_locant_than_its_prefix():
-    # (c) before (f): the free valence takes locant 2 and the chlorine 3, never chloro-2 and -3-yl
+    # before (f): the free valence takes locant 2 and the chlorine 3, never chloro-2 and -3-yl
     mol, cage, attach, group = _chloro_norbornyl_fragment()
     assert terminal_ring_name(mol, cage, attach, substituent_atoms=group).name == "bicyclo[2.2.1]heptan-2-yl"
     assert terminal_fragment_name(mol, group, attach).name == "3-chlorobicyclo[2.2.1]heptan-2-yl"
@@ -87,7 +87,7 @@ def test_the_free_valence_of_a_cage_substituent_has_the_lower_locant_than_its_pr
 def test_a_cage_without_a_group_keeps_the_numbering_of_the_parent_of_its_molecule():
     # No group: ``substituent_atoms`` is unchanged by the default, the ring system is the parent of ``mol`` and its
     # neighbours (the chlorine and the CH2) are prefixes, numbered as before. This is NOT the correct -yl name: the
-    # free valence takes locant 2 at (c) "principal characteristic groups and free valences (suffixes)"
+    # free valence takes locant 2 at "principal characteristic groups and free valences (suffixes)"
     # (the Blue Book), before the prefixes at (f); 'heptan-3-yl' is what the call returned when every caller was
     # in this position, and it is pinned only to show that a caller that holds no group is not changed.
     mol, cage, attach, _group = _chloro_norbornyl_fragment()

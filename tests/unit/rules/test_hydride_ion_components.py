@@ -3,8 +3,8 @@
 A mixture names its components as compounds of their own: "Mixed organic - inorganic adducts"
 (the Blue Book), "names are formed by citing the names of individual compounds, connected by long (em) dashes".
 '[BH4-]' is an anion of the parent hydride borane: "ANIONS FORMED BY ADDITION OF HYDRIDE IONS"
-(:41089-41097), "the suffix 'uide' describes an anion formally derived by adding a hydride ion" ('boranuide');
-'[SiH3-]' loses a hydron from silane, (:40902), '-ide' ('silanide'). The adduct producer took a one-atom
+, "the suffix 'uide' describes an anion formally derived by adding a hydride ion" ('boranuide');
+'[SiH3-]' loses a hydron from silane, '-ide' ('silanide'). The adduct producer took a one-atom
 metalloid fragment for a metal atom and asked for its element name, which a hydride anion has none of, so the whole
 mixture was declined. Only such an anion of B, Si, Ge, As, Sb or Te goes to the component pipeline now; a metal
 hydride ('[ZnH2]') and the Al/Ga hydride anions keep today's path. A carbon-free component name is no PIN.
@@ -52,7 +52,7 @@ def test_an_adduct_of_ions_is_named_at_the_complete_tier_too():
 
 
 def test_a_multiplied_uide_anion_takes_bis():
-    """ (d) (the Blue Book): a component name "ambiguous if multiplied by... 'di', 'tri'" takes
+    """(the Blue Book): a component name "ambiguous if multiplied by ... 'di', 'tri'" takes
     'bis': 'diboranuide' reads as an anion of diborane, so the salt is 'magnesium bis(boranuide)', as
     'trimagnesium bis(phosphanetriide)' (``salts._ion_needs_enclosing_multiplier``)."""
     from orthonym.rules.salts import _ion_needs_enclosing_multiplier
@@ -92,7 +92,7 @@ def test_the_metal_atom_name_is_what_declined_it(monkeypatch, smiles):
 
 def test_a_multiplied_uide_anion_beside_an_organic_cation_keeps_the_salt_label():
     """The 2:1 salt takes the label its 1:1 sibling ships with ('N,N,N-trimethylmethanaminium boranuide',
-    pin_verified on the base code): a salt of an organic cation, as 'bis(methanaminium) sulfate (PIN)',
+    pin_verified on the base code): a salt of an organic cation, as 'bis(methanaminium) sulfate (PIN)' (
     the Blue Book)."""
     row = Orthonym().name_tiered("[BH4-].[BH4-].C[N+](C)(C)CC[N+](C)(C)C")
     assert (row["name"], row["tier"]) == (
@@ -106,9 +106,9 @@ def test_a_multiplied_uide_anion_of_another_hydride_takes_bis_too():
 
 
 # The hydride anions of the metals ``data/metal_scope.py`` admits to PARENT_HYDRIDE_IONS (Al, Ga, In, Tl, Sn, Pb) are
-# named on the parent hydride as well: "ANIONS FORMED BY ADDITION OF HYDRIDE IONS" (the Blue Book-41097,
-# 'lithium tert-butylbis(2-methylpropyl)alumanuide',:41118). User decision 2026-11-18: 'alumanuide' replaces the
-# 'aluminohydride' of the trivial table (not an IUPAC name). A compound of aluminium has no PIN lists no Al).
+# named on the parent hydride as well: "ANIONS FORMED BY ADDITION OF HYDRIDE IONS" (the Blue Book,
+# 'lithium tert-butylbis(2-methylpropyl)alumanuide'). User decision 2026-11-18: 'alumanuide' replaces the
+# 'aluminohydride' of the trivial table (not an IUPAC name). A compound of aluminium has no PIN (lists no Al).
 @pytest.mark.parametrize("smiles, name", [
     ("[AlH4-]", "alumanuide"),
     ("[Li+].[AlH4-]", "lithium alumanuide"),
@@ -118,7 +118,7 @@ def test_a_multiplied_uide_anion_of_another_hydride_takes_bis_too():
     ("C[AlH3-]", "methylalumanuide"),
     ("[AlH4-].CCO", "ethanol—alumanuide (1/1)"),
     ("[GaH4-].c1ccccc1", "benzene—gallanuide (1/1)"),
-    ("[Li+].CC(C)(C)[AlH-](CC(C)C)CC(C)C", "lithium tert-butylbis(2-methylpropyl)alumanuide"),   # the book,:41118
+    ("[Li+].CC(C)(C)[AlH-](CC(C)C)CC(C)C", "lithium tert-butylbis(2-methylpropyl)alumanuide"),   # the book
     ("[Mg+2].C[AlH3-].C[AlH3-]", "magnesium bis(methylalumanuide)"),
 ])
 def test_a_metal_hydride_anion_is_named_on_its_parent_hydride(smiles, name):
@@ -148,14 +148,14 @@ def test_other_anions_of_the_metals_keep_their_names(smiles, name):
 
 
 def test_an_organotin_uide_carries_the_label_its_silicon_sibling_does():
-    """ (:41097): "Method (1) leads to preferred IUPAC names"; tin is an element of, and the engine labels
+    """(): "Method (1) leads to preferred IUPAC names"; tin is an element of and the engine labels
     'dichlorotri(methyl)silanuide' the same way."""
     row = Orthonym().name_tiered("C[Sn-](C)(C)(C)C")
     assert (row["name"], row["tier"]) == ("pentamethylstannanuide", "pin_verified")
 
 
 def test_a_multiplied_substituted_uide_anion_takes_bis():
-    """'dimethylsilanuide' would read as the anion with two methyl groups; (d) (the Blue Book) asks for
-    'bis'. The salt of a silicon -uide anion carries the label its siblings carry ('methylsilanuide (PIN)',."""
+    """'dimethylsilanuide' would read as the anion with two methyl groups; (the Blue Book) asks for
+    'bis'. The salt of a silicon -uide anion carries the label its siblings carry ('methylsilanuide (PIN)')."""
     row = Orthonym().name_tiered("[Ca+2].C[SiH4-].C[SiH4-]")
     assert (row["name"], row["tier"]) == ("calcium bis(methylsilanuide)", "pin_verified")

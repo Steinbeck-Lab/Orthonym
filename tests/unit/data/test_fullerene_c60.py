@@ -2,7 +2,7 @@
 
 Each fact is checked by a walk over the table's own bonds, not by a second copy of the table, and the
 sources are cited: NUMBERING OF FULLERENES (the Blue Book) and "Fullerenes and
-modified fullerenes ortho fused to organic rings or ring systems" (:15464-15480).
+modified fullerenes ortho fused to organic rings or ring systems".
 """
 import collections
 
@@ -72,7 +72,7 @@ def test_graph_is_a_truncated_icosahedron():
 
 
 def test_numbering_is_continuous_and_starts_at_a_pentagon():
-    #: "The objectives are to achieve a continuous numbering and use a well defined starting point"
+    # "The objectives are to achieve a continuous numbering and use a well defined starting point"
     assert all(i + 1 in C60_NEIGHBOURS[i] for i in range(1, 60))
     assert frozenset({1, 2, 3, 4, 5}) in PENTAGONS and all(b in C60_NEIGHBOURS[a] for a, b in
                                                           zip((1, 2, 3, 4, 5), (2, 3, 4, 5, 1)))
@@ -80,7 +80,7 @@ def test_numbering_is_continuous_and_starts_at_a_pentagon():
 
 @pytest.mark.parametrize("bond", [(1, 9), (2, 12), (7, 8)])
 def test_bonds_the_book_fuses_are_66_bonds(bond):
-    # (:15464-15480): 'cyclopropa[1,9]', '[1,3]dioxolo[4',5':1,9]', 'tris(oxireno)[2',3':1,9;
+    #: 'cyclopropa[1,9]', '[1,3]dioxolo[4',5':1,9]', 'tris(oxireno)[2',3':1,9;
     # 2'',3'':2,12;2''',3''':7,8]' fuse on [6,6] bonds ("the fusion bond" of the fullerene is a double
     # bond of the cage)
     assert frozenset(bond) in BONDS and not _is_56(*bond)
@@ -107,7 +107,7 @@ def test_the_antipode_of_the_first_66_bond():
 
 
 def test_kekule_structure_is_the_66_bonds():
-    #: "each component retains its own bonding pattern": the cage's double bonds are the [6,6] bonds
+    # "each component retains its own bonding pattern": the cage's double bonds are the [6,6] bonds
     expected = {b for b in BONDS if not _is_56(*tuple(b))}
     assert {frozenset(b) for b in C60_DOUBLE_BONDS} == expected and len(expected) == 30
     assert sorted(a for b in C60_DOUBLE_BONDS for a in b) == list(range(1, 61))

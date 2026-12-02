@@ -1,7 +1,7 @@
 """ a phase: diacylglycerol-shape ester-vs-hydroxy parent-selection fix.
 
 the Blue Book "General compound classes listed in decreasing
-order of seniority" (:18158+): class 9 Esters -- "functional class names are
+order of seniority" (+): class 9 Esters -- "functional class names are
 given to noncyclic esters" -- outranks class 17 Hydroxy compounds. A
 partially-esterified acyclic polyol carrying >=2 DIFFERENT noncyclic esters
 plus a free -OH (the diacylglycerol shape) must therefore name by the SENIOR
@@ -12,7 +12,7 @@ an 'acyloxy' prefix and the free -OH to 'hydroxy' -- never by the junior
 Bug + derivation: internal notes.
 Fix site: `rules/esters.py::name_polyfunctional_diester_free_hydroxy`, wired
 into `rules/polyfunctional.py::name_polyfunctional` just before the legacy
- ester-demotion fallback.
+ester-demotion fallback.
 """
 import pytest
 from rdkit import Chem
@@ -68,7 +68,7 @@ WITNESS_INCHIKEY = "OALWFBDEUFFROY-KBMTVBSSSA-N"
 
 
 def test_diacylglycerol_unsaturated_asymmetric_names_by_senior_ester():
-    """The senior (C18, more carbons -- acid stays the '...oate'
+    """The senior (C18, more carbons --) acid stays the '...oate'
     parent; the junior C15 acid demotes to an acyloxy prefix; the free -OH
     is a hydroxy prefix. Before the fix this named
     '(2S)-2-[(9Z)-octadec-9-enoyloxy]-1-[(9Z)-pentadec-9-enoyloxy]propan-3-ol'
@@ -134,7 +134,7 @@ class TestRegressionLockAlreadyCorrectCases:
 
     def test_monoester_monool_fragment(self):
         # PIN per R5: "acetic acid (PIN)" (the Blue Book); an ester
-        # takes the acid's PIN anion word, "ethyl acetate (PIN)" (:31667) -- the same
+        # takes the acid's PIN anion word, "ethyl acetate (PIN)" -- the same
         # word as test_monoester_free_diol below. OPSIN RT exact. (Was 'ethanoate':
         # the polyfunctional ester path named the acid analog without the retained
         # name.)

@@ -9,16 +9,16 @@ from the neutral bare ring ('1,4,5,6-tetrahydropyrimidine', its own numbering) a
 another species once OPSIN read it ('2-methyl1,4,5,6-tetrahydropyrimidin-1-ium-6-carboxylate' is the
 protonated amine), and no hyphen after the prefix. rejected it.
 
- "Zwitterionic compounds with at least one ionic center on a characteristic group"
-(the Blue Book),:42447: "Zwitterionic compounds with at least one ionic center on a
+"Zwitterionic compounds with at least one ionic center on a characteristic group"
+(the Blue Book),: "Zwitterionic compounds with at least one ionic center on a
 characteristic group may be named by adding the appropriate ionic suffix to the name of the ionic
 parent hydride. In names, cationic suffixes are cited before anionic suffixes. For assignment of
 lower locants, ionic centers on skeletal atoms of the parent hydride are preferred to the locants
 for positions of attachment of characteristic groups denoted by ionic suffixes." The example is
-'1-methyl-4,6-diphenylpyridin-1-ium-2-carboxylate (PIN)' (:42456). Both are suffixes, so
-"NUMBERING" (:3219) ranks them by (c) "principal characteristic groups and free valences
-(suffixes)" (:3256), after (b) indicated hydrogen (:3246) and before (e) "(i) low locants are given
-to hydro/dehydro prefixes" (:3288-:3289) and (f) the detachable alphabetized prefixes (:3301).
+'1-methyl-4,6-diphenylpyridin-1-ium-2-carboxylate (PIN)'. Both are suffixes, so
+"NUMBERING" ranks them by (c) "principal characteristic groups and free valences
+(suffixes)", after (b) indicated hydrogen and before (e) "(i) low locants are given
+to hydro/dehydro prefixes" and (f) the detachable alphabetized prefixes.
 
 The charge forms of an amidinium (the hydron on the nitrogen near or far from the carboxylate) are one
 species; each is named and the form with the lower locants stands (``Orthonym._name_with_form_choice``).
@@ -26,8 +26,8 @@ The carboxylate locant is a suffix locant of (c): '2,6-dimethyl-...-1-ium-4-carb
 '2,4-dimethyl-...-1-ium-6-carboxylate' although the prefix locants are the same set.
 
 A cation that holds no hydron (``N+(CH3)=C``, the methyl on the nitrogen that takes the 'ium') is the neutral
-parent plus a hydron, then substituted, the Blue Book; '1-methyl-4,6-diphenylpyridin-1-ium-2-
-carboxylate (PIN)',:42456), so it is named in one numbering too, and of the two charge forms of one species
+parent plus a hydron, then substituted (the Blue Book; '1-methyl-4,6-diphenylpyridin-1-ium-2-
+carboxylate (PIN)'), so it is named in one numbering too, and of the two charge forms of one species
 the one that gives the carboxylate the lower locant stands: when that form is the quaternary one, a producer
 that cannot name it leaves the other form, a numbering that is not the PIN. The same holds for an azolium whose
 indicated-hydrogen nitrogen carries the substituent ('1,2-dimethyl-1H-imidazol-3-ium-4-carboxylate').
@@ -78,7 +78,7 @@ HYDROXYECTOINE = "(4S,5S)-5-hydroxy-2-methyl-3,4,5,6-tetrahydropyrimidin-1-ium-4
     # a methyl on one ring nitrogen. Both charge forms are one species and are named alike. The
     # methyl away from the carboxylate (the quaternary form puts the 'ium' on it, the parent plus a
     # hydron, then substituted, as '1-methyl-4,6-diphenylpyridin-1-ium-2-carboxylate'): 'ium' 1 in
-    # either form, then the carboxylate at 4, not 6:42447, (c):3256)
+    # either form, then the carboxylate at 4, not 6
     ("CC1=[NH+]C(C(=O)[O-])CCN1C", N_METHYL_AWAY),
     ("CC1=[N+](C)CCC(C(=O)[O-])N1", N_METHYL_AWAY),
     ("CC1=[NH+][C@H](C(=O)[O-])CCN1C", "(4S)-" + N_METHYL_AWAY),
@@ -116,7 +116,7 @@ def test_other_hydro_rings_with_a_ring_carboxylate(smiles, name):
 
 @pytest.mark.parametrize("smiles,name", [
     # the aromatic ring: the protonated nitrogen is not the indicated hydrogen of the parent. The
-    # neutral ring's NH is 1H (b)), the '-ium' is 3 '1H-imidazol-3-ium (PIN)',
+    # neutral ring's NH is 1H, the '-ium' is 3 ('1H-imidazol-3-ium (PIN)',
     # the Blue Book), and no hyphen was missing after the prefix
     ("Cc1[nH]c(C(=O)[O-])c[nH+]1", "2-methyl-1H-imidazol-3-ium-4-carboxylate"),
     ("Cc1[nH+]c(C(=O)[O-])c[nH]1", "2-methyl-1H-imidazol-3-ium-4-carboxylate"),
@@ -138,7 +138,7 @@ def test_aromatic_azolium_carboxylate_does_not_read_the_proton_as_indicated_hydr
     # names that were right do not change: aromatic, saturated, quaternary
     ("O=C([O-])c1ccc[nH+]c1", "pyridin-1-ium-3-carboxylate"),
     ("C[n+]1cccc(C(=O)[O-])c1", "1-methylpyridin-1-ium-3-carboxylate"),
-    # the Blue Book's own example of (:42456)
+    # the Blue Book's own example of
     ("C[n+]1c(C(=O)[O-])cc(-c2ccccc2)cc1-c1ccccc1", "1-methyl-4,6-diphenylpyridin-1-ium-2-carboxylate"),
     ("O=C([O-])C1CSCC[NH2+]1", "thiomorpholin-4-ium-3-carboxylate"),
     ("C[N+]1(C)CCCCC1C(=O)[O-]", "1,1-dimethylpiperidin-1-ium-2-carboxylate"),
@@ -151,7 +151,7 @@ def test_names_that_were_right_do_not_change(smiles, name):
 # ---- the carboxylate locant in the choice among charge forms (no JVM) ----
 
 @pytest.mark.parametrize("lower,higher", [
-    # (c) before (f): the carboxylate attachment 4 over 6, the prefix locants being one set
+    # before (f): the carboxylate attachment 4 over 6, the prefix locants being one set
     ("2,6-dimethyl-3,4,5,6-tetrahydropyrimidin-1-ium-4-carboxylate",
      "2,4-dimethyl-3,4,5,6-tetrahydropyrimidin-1-ium-6-carboxylate"),
     ("(4S)-2-methyl-3,4,5,6-tetrahydropyrimidin-1-ium-4-carboxylate",
@@ -165,7 +165,7 @@ def test_form_choice_ranks_the_carboxylate_locant_as_a_suffix(lower, higher):
 
 
 def test_the_cationic_suffix_stays_ahead_of_the_anionic_one():
-    #: "ionic centers on skeletal atoms of the parent hydride are preferred to the locants for
+    # "ionic centers on skeletal atoms of the parent hydride are preferred to the locants for
     # positions of attachment of characteristic groups denoted by ionic suffixes": 'ium' 1 then 'oate'
     from orthonym.assembly.form_choice import lower_locants
     a = "2-methyl-3,4,5,6-tetrahydropyrimidin-1-ium-6-carboxylate"
@@ -189,7 +189,7 @@ def test_neutralized_cation_removes_the_hydron_and_keeps_the_atoms():
 
 
 def test_hydron_site_parent_cuts_the_substituent_of_the_quaternary_cation():
-    #: the quaternary ring nitrogen is the parent's atom plus a hydron, then substituted
+    # the quaternary ring nitrogen is the parent's atom plus a hydron, then substituted
     from rdkit import Chem
 
     from orthonym.rules.ring_cation_hydro import hydron_site_parent

@@ -1,13 +1,13 @@
 """Phase B.2 -- the unconditional recursive substitutive namer core.
 
 ``name_universal_substitutive(mol)`` is a NEW, self-contained T4/best-effort
-producer: it NEVER declines a hard branch. Where the existing recursive
+producer: it NEVER declines a hard branch.  Where the existing recursive
 substituent namer (``assembly/substituent_enumerator.py``) hits an unnameable
 fragment and does ``return None`` / emits the ``'substituent'`` sentinel --
 which fails the WHOLE enclosing candidate closed -- this module re-enters
 ITSELF on the branch subgraph and always bottoms out at a valid (possibly
 ugly, non-PIN) systematic token: a simple leaf prefix, a von-Baeyer/'a'-
-replacement skeleton, or a deeper recursive call. There is no depth cap.
+replacement skeleton, or a deeper recursive call.  There is no depth cap.
 
 Architecture (independent implementation, no depth cap --
 a bounded recursive substituent namer):
@@ -19,19 +19,19 @@ every recursive call is handed a component that is a PROPER SUBSET of its
 caller's component -- the caller's spine is non-empty (>=1 atom) and is
 removed before any branch is computed, and branch components are pairwise
 disjoint (each BFS is bounded by a monotonically GROWING exclude set built
-from already-claimed atoms). So along any recursion path the component size
-strictly decreases every call; recursion cannot be infinite. Neither
+from already-claimed atoms).  So along any recursion path the component size
+strictly decreases every call; recursion cannot be infinite.  Neither
 recursion here could otherwise cost unbounded WORK on a pathological input (a
 depth>=1 local decline is not enough on its own, exactly
 the failure mode this module must NOT reproduce), so this module adds an
 explicit in-algorithm atom/node WORK BUDGET (``_Budget``, charged by
 component size at every call) that fails CLOSED -- returns ``None`` -- when
-exceeded. This is a counter, not a signal/timeout: it can never hang.
+exceeded.  This is a counter, not a signal/timeout: it can never hang.
 
 Coverage-by-construction (the 0-wrong carry): every ``_ComponentResult``
 carries ``covers`` -- the exact set of heavy-atom indices it accounts for --
 and the top-level entry point asserts the union of the flat binding list
-equals the FULL heavy-atom set of the input before returning anything. Any
+equals the FULL heavy-atom set of the input before returning anything.  Any
 gap voids the candidate (``None``), never a partial name.
 
 Scope of THIS module (be honest about what is built vs. deferred, per the
@@ -42,7 +42,7 @@ analyze_cage_universal`` + ``rules.polycyclic._build_parent_with_unsaturation``
 for the parent TEXT only -- NOT ``general_engine``'s substituent-recursion
 tail, which is exactly the declining machinery this module replaces).
 Isotopes, wildcard atoms and multi-fragment inputs are OUT OF SCOPE and void
-the whole call (``None``). Radicals are OUT OF SCOPE for MORE than one
+the whole call (``None``).  Radicals are OUT OF SCOPE for MORE than one
 free-valence centre that the lambda convention does not describe and that no one
 parent carries (radical ions); a SINGLE monovalent/divalent/trivalent centre is IN SCOPE
 for ``_build_ctx`` (A2, C2) so ``name_universal_substituent_prefix`` can cite it as a
@@ -55,9 +55,9 @@ constitution as if it were fully saturated -- harmless (the caller's OPSIN
 (``assembly/radical_offer.py``, the last resort of the best-effort tier,
 ``read_back_policy.radical_last_resort``) and nowhere else every other
 radical centre of such a molecule is cited inside the name: a divalent or trivalent one by
-the lambda convention, the Blue Book; ``_Ctx.lambda_atoms``), the monovalent
+the lambda convention (the Blue Book``_Ctx.lambda_atoms``), the monovalent
 ones of a molecule that has several as the free valences of the one parent that carries them
-, the Blue Book; ``name_universal_polyradical``). Indicated
+(the Blue Book``name_universal_polyradical``). Indicated
 hydrogen is also OUT OF SCOPE for this task (deferred -- no witness in the
 B2b brief requires it) and voids nothing on its own: this module simply does
 not special-case it, which is a pre-existing gap (unrelated to charge), not
@@ -88,13 +88,13 @@ charge VOIDS the whole call, never mis-names):
   quaternary ammonium or a skeletal carbanion): ``general_engine.
   _charge_suffix_text`` on whichever spine holds the site(s) -- SAME scope as
   general_engine's own P5 layer, so e.g. an FG anion (carboxylate, alkoxide,
-  phenolate, sulfonate,...) or an FG cation (diazonium, acylium) is OUT OF
+  phenolate, sulfonate, ...) or an FG cation (diazonium, acylium) is OUT OF
   SCOPE and VOIDS (general_engine's own charged-species PIN path owns those,
   not this general/best-effort producer).
 * Net-0 zwitterions with BOTH ionic centres SKELETAL to the SAME spine
-  , ``general_engine._zwitterion_suffix_plan(..., allow_fg_anion=
+  (``general_engine._zwitterion_suffix_plan(..., allow_fg_anion=
   False)``): resolved the same way. The FG-anchored "-olate" branch
-  , an anion hanging off a characteristic group not itself on the
+  (an anion hanging off a characteristic group not itself on the
   spine) is explicitly DISABLED (``allow_fg_anion=False``) -- this producer
   has no functional-group-suffix layer to hold an atom out of substituent
   discovery for it, so it is deferred, not built. A carboxylate-anchored
@@ -112,7 +112,7 @@ charge VOIDS the whole call, never mis-names):
   charge information a plain "aza" locant carries no trace of.
 * Any OTHER shape a genuine ionic centre can take (multiply-charged, mixed
   cation+anion under a nonzero net charge, more than one cation/anion pair,
-  an ionic centre split across two different spine levels,...) is out of
+  an ionic centre split across two different spine levels, ...) is out of
   scope for the reused primitives and VOIDS the whole call -- a final
   top-level assertion (mirroring the atom-coverage assertion) checks that
   EVERY genuine ionic-centre atom index was actually resolved by some level's
@@ -297,7 +297,7 @@ class _Ctx:
     # producers of one-atom roots and of skeletal heteroatoms cite the symbol of an atom listed here; empty
     # for every molecule without such a centre, so no other name changes.
     lambda_atoms: Dict[int, int] = field(default_factory=dict)
-    # (the Blue Book) "CHOICE OF PARENT RADICAL" / (:40524): the monovalent radical
+    # (the Blue Book) "CHOICE OF PARENT RADICAL" /: the monovalent radical
     # centres that the parent of the name carries as its free valences, 'cyclopentane-1,2,3-triyl'. Set
     # only by ``name_universal_polyradical`` (the parent then holds every one of them, or the call voids);
     # empty for every other call, so no other name changes.
@@ -388,96 +388,96 @@ class _ComponentResult:
     bindings: List[Tuple[str, FrozenSet[int]]]    # flat, covers `covers`
     covers: FrozenSet[int]
     attach_locant: Optional[int]                  # this component's own spine
-    # locant of its attach atom,
-    # or None if not applicable
-    # (top-level call).
+    #                                              locant of its attach atom,
+    #                                              or None if not applicable
+    #                                              (top-level call).
     is_prefix_ready: bool = False                 # True for a leaf shortcut
-    # (e.g. "carboxy", "oxo"):
-    # already a complete
-    # substituent prefix --
-    # _render_as_substituent
-    # must NOT mechanically
-    # append -yl/-ylidene to it.
+    #                                              (e.g. "carboxy", "oxo"):
+    #                                              already a complete
+    #                                              substituent prefix --
+    #                                              _render_as_substituent
+    #                                              must NOT mechanically
+    #                                              append -yl/-ylidene to it.
     charged: FrozenSet[int] = frozenset()         # Task B2b: genuine
-    # ionic-centre atom indices
-    # (see _Ctx.cation_sites /
-    #.anion_sites) that were
-    # successfully expressed by
-    # a charge suffix SOMEWHERE
-    # within this component
-    # (this level's own spine,
-    # unioned with every child
-    # branch's own `charged`).
-    # The top-level entry point
-    # asserts this equals the
-    # FULL genuine-ion-site set
-    # before shipping a name --
-    # symmetric to the atom-
-    # coverage assertion, but
-    # for CHARGE correctness.
+    #                                              ionic-centre atom indices
+    #                                              (see _Ctx.cation_sites /
+    #                                              .anion_sites) that were
+    #                                              successfully expressed by
+    #                                              a charge suffix SOMEWHERE
+    #                                              within this component
+    #                                              (this level's own spine,
+    #                                              unioned with every child
+    #                                              branch's own `charged`).
+    #                                              The top-level entry point
+    #                                              asserts this equals the
+    #                                              FULL genuine-ion-site set
+    #                                              before shipping a name --
+    #                                              symmetric to the atom-
+    #                                              coverage assertion, but
+    #                                              for CHARGE correctness.
     internal_atoms: FrozenSet[int] = frozenset()  # Task B2b fix a performance pass +
     # M2: atom indices whose
     # INTERNAL / semipolar
-    # formal charge was RENDERED by
-    # a dedicated internal-charge
-    # leaf (``_nitro_shortcut`` ->
-    # nitro; M2 ``_azide_shortcut``
-    # -> azido; ``_diazo_shortcut``
-    # -> diazo; the ``oxido``/-ium
-    # N-/P-/S-oxide pair) SOMEWHERE
-    # within this component (this
-    # level's own leaf, unioned with
-    # every child branch's own
-    # `internal_atoms`). Threaded --
-    # not re-derived by string-
-    # matching a token at the top
-    # level -- because such a centre
-    # nested inside a rendered
-    # ``-yl`` substituent is folded
-    # into that substituent's token
-    # and would be invisible to such
-    # a scan. Consumed by the
-    # top-level RAW-formal-charge
+    #                                              formal charge was RENDERED by
+    #                                              a dedicated internal-charge
+    #                                              leaf (``_nitro_shortcut`` ->
+    #                                              nitro; M2 ``_azide_shortcut``
+    #                                              -> azido; ``_diazo_shortcut``
+    #                                              -> diazo; the ``oxido``/-ium
+    #                                              N-/P-/S-oxide pair) SOMEWHERE
+    #                                              within this component (this
+    #                                              level's own leaf, unioned with
+    #                                              every child branch's own
+    #                                              `internal_atoms`). Threaded --
+    #                                              not re-derived by string-
+    #                                              matching a token at the top
+    #                                              level -- because such a centre
+    #                                              nested inside a rendered
+    #                                              ``-yl`` substituent is folded
+    #                                              into that substituent's token
+    #                                              and would be invisible to such
+    #                                              a scan. Consumed by the
+    #                                              top-level RAW-formal-charge
     # void guard: these /
-    # internal charges are the
-    # internal-charge shapes this
-    # module can actually spell,
-    # so they are exception (b) to
-    # that guard (get_ion_sites
-    # STRIPS them, so they never
-    # appear in ``all_charge_ids``).
+    #                                              internal charges are the
+    #                                              internal-charge shapes this
+    #                                              module can actually spell,
+    #                                              so they are exception (b) to
+    #                                              that guard (get_ion_sites
+    #                                              STRIPS them, so they never
+    #                                              appear in ``all_charge_ids``).
     spine_atom_to_locant: Optional[Dict[int, int]] = None  # STEREO: the
-    # atom->locant map of THIS
-    # level's OWN spine (chain,
-    # monocycle or polycycle),
-    # exactly the shape
-    # ``general_engine._stereo_prefix``
-    # consumes -- ``None`` for a
-    # leaf-shortcut result (no
-    # spine of its own). Only the
-    # TOP-level caller reads this
-    # (mirroring general_engine's
-    # own four call sites, which
-    # are each a single PARENT-
-    # scope stereo block, never a
-    # merge across independently-
-    # numbered branch spines).
+    #                                              atom->locant map of THIS
+    #                                              level's OWN spine (chain,
+    #                                              monocycle or polycycle),
+    #                                              exactly the shape
+    #                                              ``general_engine._stereo_prefix``
+    #                                              consumes -- ``None`` for a
+    #                                              leaf-shortcut result (no
+    #                                              spine of its own). Only the
+    #                                              TOP-level caller reads this
+    #                                              (mirroring general_engine's
+    #                                              own four call sites, which
+    #                                              are each a single PARENT-
+    #                                              scope stereo block, never a
+    #                                              merge across independently-
+    #                                              numbered branch spines).
     yl_names: Optional[Dict[int, str]] = None     # roadmap N5: the book's
-    # substituent spelling of this
-    # component by attachment bond
-    # order ('trifluoromethyl',
-    # '2-chloroethyl', 'phenyl'),
-    # used by
-    # ``_render_as_substituent`` in
-    # place of the mechanical
-    # ``-{locant}-yl`` rewrite.
+    #                                              substituent spelling of this
+    #                                              component by attachment bond
+    #                                              order ('trifluoromethyl',
+    #                                              '2-chloroethyl', 'phenyl'),
+    #                                              used by
+    #                                              ``_render_as_substituent`` in
+    #                                              place of the mechanical
+    #                                              ``-{locant}-yl`` rewrite.
     top_prefix_atoms: Optional[Tuple[Tuple[int, ...], ...]] = None  # the
-    # parent's prefix list as the
-    # name cites it: for each
-    # prefix, the spine atoms it is
-    # attached at (top level only,
-    # None below it). Read by
-    # ``_prefix_order_fallback``.
+    #                                              parent's prefix list as the
+    #                                              name cites it: for each
+    #                                              prefix, the spine atoms it is
+    #                                              attached at (top level only,
+    #                                              None below it). Read by
+    #                                              ``_prefix_order_fallback``.
 
 
 # ===========================================================================
@@ -627,10 +627,10 @@ def name_universal_polyradical(
     """Name a molecule with two or more monovalent radical centres as the radical of one parent that
     carries every one of them, or return ``None`` (void -- never partial).
 
-     "CHOICE OF PARENT RADICAL" (the Blue Book) puts the radical centres on the parent that
-    holds the most of them, and "Multiple radical centers (polyradicals)" (:40524) cites them
+    "CHOICE OF PARENT RADICAL" (the Blue Book) puts the radical centres on the parent that
+    holds the most of them, and "Multiple radical centers (polyradicals)" cites them
     "by adding to the name of the parent hydride combinations of the suffix 'yl' for a monovalent radical
-    center... together with the appropriate numerical prefixes": 'ethane-1,2-diyl', 'propane-1,2,3-triyl',
+    center ... together with the appropriate numerical prefixes": 'ethane-1,2-diyl', 'propane-1,2,3-triyl',
     '1-phenyldodecane-1,12-diyl'. The parent here is the one ring system, or the one acyclic chain between
     the two outermost centres, that holds every monovalent centre of the molecule (``_poly_radical_host``);
     every other atom is a substituent of it. The divalent and trivalent centres of the molecule are cited by
@@ -661,12 +661,12 @@ def _halane_rung(mol, atom_work_budget: int, **spelling) -> Optional[UniversalRe
     the halane name instead (two ``[I-]`` rows of a 363-row set; both names read back).
 
     Only for the molecule the caller asked about (``universal_halane.names_the_input``), not for a
-    structure a nested ``name`` derives from it (the charged router's re-entry on the neutral
+    structure a nested ``name()`` derives from it (the charged router's re-entry on the neutral
     skeleton of a cation, an acyloxy or glycoside cap). The outer frame builds its own name from that
     one and its tier label reads what the name was built from: with the rung on for them, the
     best-effort row of '[2-(4-methylphenyl)ethynyl](phenyl)iodanium' went from pin_verified (the
     PIN-only pass, reached because the nested floor declined) to systematic_verified (a floor name of
-    the neutral iodane). A direct caller (no ``name`` frame) and the clean fall-through of the
+    the neutral iodane). A direct caller (no ``name()`` frame) and the clean fall-through of the
     outermost frame, which names the same molecule again, get the rung."""
     from .universal_halane import has_halane_candidate, names_the_input
     if not has_halane_candidate(mol) or not names_the_input(mol):
@@ -688,9 +688,9 @@ def _azanidyl_rung(mol, atom_work_budget: int, **spelling) -> Optional[Universal
     best-effort rescues a valid or complete naming runs inside), for the molecule the caller asked about, a
     polyanion with an anionic nitrogen that no earlier rung named.
 
-     "Anionic centers in both parent compounds and substituent groups" (the Blue Book): "one anion must be
-    chosen as the parent anion and the other expressed as anionic substituent group(s)"; (:41227) forms them
-    with 'yl'/'ylidene' on the parent anion ('azanidyl', 'azanidylidene'). The floor's name is below the PIN
+    "Anionic centers in both parent compounds and substituent groups" (the Blue Book): "one anion must be
+    chosen as the parent anion and the other expressed as anionic substituent group(s)"; forms them
+    with 'yl'/'ylidene' on the parent anion ('azanidyl', 'azanidylidene'). The floor's name is below the PIN (
     chooses the parent of a PIN). A standard InChIKey does not see which nitrogen of an amide, urea or guanidine
     carries the charge, so the name ships only when OPSIN reads it back to the drawn constitution with the charges
     on the drawn atoms (canonical SMILES without stereo; the caller's full-key check covers the stereo)."""
@@ -706,7 +706,7 @@ def _azanidyl_rung(mol, atom_work_budget: int, **spelling) -> Optional[Universal
     if not best_effort_ctx.get() or len(get_ion_sites(mol).get('anions') or []) < 2:
         return None
     # the molecule the caller asked about or one of its own fragments (a component of a mixture), not a structure a
-    # nested ``name`` derives from it (a capped fragment, the alcohol of an ester), whose read-back here would be
+    # nested ``name()`` derives from it (a capped fragment, the alcohol of an ester), whose read-back here would be
     # against the derived structure
     if not _the_input_or_one_of_its_fragments(mol):
         return None
@@ -721,7 +721,7 @@ def _azanidyl_rung(mol, atom_work_budget: int, **spelling) -> Optional[Universal
 
 
 def _the_input_or_one_of_its_fragments(mol) -> bool:
-    """True unless a ``name`` call is running and *mol*'s molecular formula (atoms, hydrogens, charge) is neither
+    """True unless a ``name()`` call is running and *mol*'s molecular formula (atoms, hydrogens, charge) is neither
     the formula of its input nor of one fragment of it (``universal_halane.names_the_input`` for a whole input)."""
     from rdkit.Chem import rdMolDescriptors
     from .fragment_naming import outermost_name_input
@@ -847,8 +847,8 @@ def _name_universal_substitutive_unsafe(
                                 allow_charged=True)
     if not verdict.ok:
         return None  # void: E1 rejected the partition (gap / double-count /
-        # phantom / token-not-in-name / all-carbon-token-on-hetero)
-        # -- never ship an atom-incomplete or mis-tokenised name
+        #              phantom / token-not-in-name / all-carbon-token-on-hetero)
+        #              -- never ship an atom-incomplete or mis-tokenised name
 
     covers = frozenset(a for _tok, ids in comp.bindings for a in ids)
 
@@ -952,7 +952,7 @@ def _resolve_floor_stereo(ctx: "_Ctx", mol, heavy: FrozenSet[int],
         full_name = (top_block + comp_full.name) if top_block else comp_full.name
         if full_name != plain:
             candidates.append(full_name)
-    # rung 1b: RING relative-stereo of the top spine (cis-/trans-,; see
+    # rung 1b: RING relative-stereo of the top spine (cis-/trans-); see
     # ``_top_ring_cistrans_names``
     if comp_full is not None:
         candidates += [n for n in _top_ring_cistrans_names(ctx, comp, comp_full)
@@ -1047,9 +1047,9 @@ def _resolve_floor_stereo(ctx: "_Ctx", mol, heavy: FrozenSet[int],
 def _top_ring_cistrans_names(ctx: "_Ctx", comp: "_ComponentResult",
                              comp_full: "_ComponentResult") -> List[str]:
     """Rung 1b of ``_resolve_floor_stereo``: the ``cis-``/``trans-`` candidates of the top
-    spine, or ````.
+    spine, or ``[]``.
 
-    RING relative-stereo (cis/trans,. ``_stereo_prefix``
+    RING relative-stereo (cis/trans). ``_stereo_prefix``
     emits an ABSOLUTE R/S block for the top-spine ring (``(1r,3R)-``), which
     OPSIN CANNOT parse for a saturated ring -- so rung 1's ``top_block``
     candidate is unparseable and the whole stereo layer is dropped, abstaining
@@ -1092,8 +1092,8 @@ def _top_ring_cistrans_names(ctx: "_Ctx", comp: "_ComponentResult",
 def _ring_ylidene_candidates(ctx: "_Ctx", heavy: FrozenSet[int], atom_work_budget: int,
                              plain: str, can: str, tried: List[str]) -> Iterator[str]:
     """Rung 1d of ``_resolve_floor_stereo`` (UN S1a): the full branch-recursive stereo name with
-    the E/Z of the ring=ring double bonds added, once as the host's descriptor
-    (1)(a), the Blue Book, the PIN method) and once as the branch's (:48277, (b)).
+    the E/Z of the ring=ring double bonds added, once as the host's descriptor (
+    (1)(a), the Blue Book, the PIN method) and once as the branch's ((b)).
 
     Yields nothing while the rung is suspended (``ring_ylidene_stereo.ring_ylidene_suspended``),
     when no ring=ring bond has a stereo layer in the input's InChIKey (a bond the key cannot
@@ -1179,8 +1179,8 @@ def _prefix_order_fallback(ctx: "_Ctx", mol, heavy: FrozenSet[int],
 
     The round trip (OPSIN's SMILES of the name, read by RDKit, full InChIKey) can
     depend on which substituent prefix is cited first although the name's meaning
-    does not, the Blue Book: "Alphanumerical order is used to
-    establish the order of citation of detachable substituent prefixes";:3446,
+    does not (the Blue Book: "Alphanumerical order is used to
+    establish the order of citation of detachable substituent prefixes";,
     it does not involve stereochemical descriptors). Measured (D3, TRIAGE 'Breadth
     -- PubChem losses' class D) on the P(III) stereocentre of
     ``Cc1cn([C@H]2CC(O[P@]3O[C@](C)[C@@H]4CCCN43)[C@@H](CO)O2)c(=O)[nH]c1=O``:
@@ -1206,7 +1206,7 @@ def _prefix_order_fallback(ctx: "_Ctx", mol, heavy: FrozenSet[int],
     the prefixes attached at a stereogenic parent atom first, at most
     ``_MAX_PREFIX_ORDERS`` orders; the first spelling OPSIN reads back to the
     input's FULL InChIKey (``verify_or_none``) is returned. The descriptors are
-    the candidate's, unchanged. Such a name deliberately breaks, so
+    the candidate's, unchanged. Such a name deliberately breaks so
     it is never a PIN: the caller labels it best_effort. Returns ``None`` when the
     condition does not hold or no order reads back."""
     from ..validation.reconstruct import verify_or_none
@@ -1256,7 +1256,7 @@ def _prefix_order_fallback(ctx: "_Ctx", mol, heavy: FrozenSet[int],
 def _detect_relative_substituent_rings(
     mol, top_spine_atoms: FrozenSet[int],
 ) -> List[FrozenSet[int]]:
-    """Rings the spine carries as a SUBSTITUENT that bear a relative
+    """Rings the spine carries as a SUBSTITUENT that bear a relative (
     cis/trans) 2-centre stereo relation the floor cannot spell absolutely.
 
     A qualifying ring (see rung 1c in ``_resolve_floor_stereo``) is:
@@ -1365,7 +1365,7 @@ def _neutralize_semipolar_chalcogenides(mol):
 
 def _radical_lambda_atoms(mol, attach_idx: Optional[int] = None) -> Dict[int, int]:
     """``{atom index: bonding number}`` of the divalent and trivalent radical centres of ``mol`` that the
-    lambda convention describes, ``rules.lambda_convention.radical_lambda_bonding_number``),
+    lambda convention describes (``rules.lambda_convention.radical_lambda_bonding_number``),
     the attachment atom ``attach_idx`` of a prefix excepted: its free valence is cited by the suffix. Empty
     outside the radical offer (``read_back_policy.radical_last_resort``): no other producer cites a radical centre
     this way."""
@@ -1387,7 +1387,7 @@ def _close_ring_free_valences(work, poly_radical_atoms: FrozenSet[int], attach_i
     polyradical parent, the attachment atom of a prefix) is closed by hydrogens in the working copy of the molecule,
     ``work``, while the ring is named. The ring names of the floor (von Baeyer, spiro, replacement) cite a bonding number
     for an atom that holds fewer bonds than its standard valence, which would cite the free valence a second time:
-     licenses a lambda for a divalent or trivalent centre only, and a monovalent one is the group of
+    licenses a lambda for a divalent or trivalent centre only, and a monovalent one is the group of
     (the Blue Book). A no-op outside the offer, and for an atom that is not in a ring system of two rings or
     more: the name of a single ring cites no bonding number by valence."""
     from ..validation.read_back_policy import radical_last_resort_active
@@ -1410,7 +1410,7 @@ def _close_ring_free_valences(work, poly_radical_atoms: FrozenSet[int], attach_i
 
 def radical_lambda_site_ids(mol) -> FrozenSet[int]:
     """The atoms of ``mol`` whose divalent or trivalent radical centre the lambda convention describes
-    (``_radical_lambda_atoms``,: the radical centres of a molecule that need no attachment atom."""
+    (``_radical_lambda_atoms``): the radical centres of a molecule that need no attachment atom."""
     return frozenset(_radical_lambda_atoms(mol))
 
 
@@ -1460,7 +1460,7 @@ def _build_ctx(
     # keeps the drawn valence (triethylborane / tetramethylsilane are PINs of
     # the same molecules), and the caller's full-InChIKey round trip still
     # verifies every name. So the guard abstains only when some metal-set atom
-    # is NOT one of them (Sn, Pb, a Groups 1-12 metal,...) -- TRIAGE g6 C24.
+    # is NOT one of them (Sn, Pb, a Groups 1-12 metal, ...) -- TRIAGE g6 C24.
     try:
         from ..perception.metals import detect_metal_complex, is_metal_element
         if detect_metal_complex(work) is not None and any(
@@ -1478,7 +1478,7 @@ def _build_ctx(
     # ``-ium``/``-ylium``/``-ide``/``-uide`` suffix (or the
     # cumulative zwitterion form) instead of being refused outright. What
     # remains refused is exactly what falls outside that reused primitive's
-    # OWN scope (FG anions/cations, mixed-sign net charge,...) -- see reason
+    # OWN scope (FG anions/cations, mixed-sign net charge, ...) -- see reason
     # 4 in this function's docstring -- never a silent, charge-blind name.
     if any(a.GetIsotope() for a in work.GetAtoms()):
         return None
@@ -1618,7 +1618,7 @@ def name_universal_substituent_prefix(
     ``t4_coverage`` hand it over so). The leaf
     layer of ``_name_component`` reads the attachment atom's one outside neighbour and
     the bond to it (``_nitro_shortcut``, ``_hetero_root_leaf``, ``_acyl_leaf``,
-    ``_hetero_group_leaf``,...), and a detached fragment has none, so every leaf stayed
+    ``_hetero_group_leaf``, ...), and a detached fragment has none, so every leaf stayed
     silent and a nitro group came back as '1-oxido-2-oxa-1-azaeth-1-en-1-ium-1-yl'.
     With the flag, the free valence is closed by a one-atom cap of that bond order
     (``_cap_attachment``), which puts the fragment in the state it has inside the whole
@@ -1659,7 +1659,7 @@ def _cap_attachment(mol, frag_atoms, attach_idx: int, bond_order: int):
     atom = mol.GetAtomWithIdx(attach_idx)
     others = _radical_lambda_atoms(mol, attach_idx)    # the centres the lambda convention cites stay in the fragment
     # a ring atom is capped only in the radical offer: its ring names cite a bonding number for an atom that holds
-    # fewer bonds than its standard valence, which would cite the free valence a second time licenses a
+    # fewer bonds than its standard valence, which would cite the free valence a second time (licenses a
     # lambda for a divalent or trivalent centre only), and the cap gives the atom the valence it has in the molecule
     from ..validation.read_back_policy import radical_last_resort_active
     if (atom.GetIsAromatic() or (atom.IsInRing() and not radical_last_resort_active())
@@ -1767,8 +1767,8 @@ def _name_component(
     module docstring); the work budget is charged here, once per call, by
     component size, and fails closed on exhaustion.
 
-     Track A -- ``emit_branch_stereo``: when True, EVERY recursion level
-    prepends its OWN spine's stereodescriptor block (``(2R)-``/``(1E)-``...)
+    Track A -- ``emit_branch_stereo``: when True, EVERY recursion level
+    prepends its OWN spine's stereodescriptor block (``(2R)-``/``(1E)-`` ...)
     to each branch it renders as a substituent, so a stereocentre buried in a
     branch is expressed with the branch's own internal locants (the SAME
     numbering ``_render_as_substituent`` cites). Default False preserves the
@@ -1778,7 +1778,7 @@ def _name_component(
     ``_resolve_floor_stereo``). The flag is threaded unchanged into the
     recursive call so it reaches every depth.
 
-     M2.3 -- ``relative_ring_override``: an optional ``{frozenset(ring_atoms)
+    M2.3 -- ``relative_ring_override``: an optional ``{frozenset(ring_atoms)
     -> 'cis'|'trans'}`` map (only meaningful with ``emit_branch_stereo=True``).
     When a branch rendered as a substituent IS one of those rings (its spine's
     atom set equals a key), its branch-stereo prefix is the relative
@@ -1799,7 +1799,7 @@ def _name_component(
 
     mol = ctx.mol
 
-    # UN lane H: a hypervalent Cl/Br/I atom is the parent of the molecule class 39) or the root of
+    # UN lane H: a hypervalent Cl/Br/I atom is the parent of the molecule (class 39) or the root of
     # a branch, named on its own hydride with the lambda convention (``universal_halane``)
     halane = ctx.halane_forms and name_halane_component(
         ctx, component, attach_hint, is_top, emit_branch_stereo, relative_ring_override)
@@ -1816,7 +1816,7 @@ def _name_component(
         if shortcut is not None:
             token, atoms = shortcut
             # Task B2b fix a performance pass + M2: record an internal-charge leaf's atoms
-            # so the top-level raw-charge guard knows their / internal
+            # so the top-level raw-charge guard knows their /internal
             # charges ARE accounted for (exception (b)). Each internal-charge leaf
             # token (nitro / azido / diazo) is produced by exactly one shortcut
             # and covers exactly the internal-charged atoms of that group, so this
@@ -1852,7 +1852,7 @@ def _name_component(
             token, atoms, charged_atoms = phosphinate_leaf
             return _prefix_ready(token, atoms, charged=charged_atoms)
 
-        # / /: a P or S oxoacid group (or its O/NH
+        # / / a P or S oxoacid group (or its O/NH
         # linker) is one substituent prefix read from the structure.
         oxo_leaf = (_oxoacid_group_leaf(ctx, component, attach_hint, emit_branch_stereo,
                                         relative_ring_override)
@@ -1878,7 +1878,7 @@ def _name_component(
         # Roadmap item 12a: a branch that is an imino, hydrazinylidene, diazenyl,
         # hydrazinyl, peroxy or azaniumylidene group takes its book prefix
         # (``hetero_group_prefixes``), not the 'a' chain '2-oxa-1-azaethan-1-ylidene'
-        # the Blue Book).
+        # (the Blue Book).
         group = (_hetero_group_leaf(ctx, component, attach_hint, emit_branch_stereo,
                                     relative_ring_override)
                  if ctx.chain_forms else None)
@@ -1888,8 +1888,8 @@ def _name_component(
             return _prefix_ready(token, component, charged=g_charged, internal=g_internal)
 
         # Roadmap N5c: a branch attached through O, S, Se, Te or N is 'R-oxy' /
-        # 'methoxy', '(R)sulfanyl', '(R)amino' the Blue Book-27679,
-        #, not an 'a' chain ending on that heteroatom:6465).
+        # 'methoxy', '(R)sulfanyl', '(R)amino' (the Blue Book,
+        #), not an 'a' chain ending on that heteroatom.
         hetero = (_hetero_root_leaf(ctx, component, attach_hint, emit_branch_stereo,
                                     relative_ring_override)
                   if ctx.book_forms else None)
@@ -1907,7 +1907,7 @@ def _name_component(
 
         # Roadmap N5e: a branch attached through a carbonyl carbon is an acyl group
         # ('carbamoyl', '(R)carbamoyl', 'azetidine-1-carbonyl', 'methoxycarbonyl',
-        # 'benzoyl'; (2) the Blue Book), not the replacement chain
+        # 'benzoyl'; the Blue Book), not the replacement chain
         # '1-oxo-2-azaethyl' / '2-oxaeth-1-en-1-yl'.
         acyl = _acyl_leaf(ctx, component, attach_hint) if ctx.book_forms else None
         if acyl is not None:
@@ -1943,7 +1943,7 @@ def _name_component(
 
     # ---- M2 inc4: internal semipolar-oxide cation(s) on THIS spine (N-oxide /
     # phosphine oxide / sulfoxide) get a paired ``-ium`` suffix; their ``[O-]``
-    # renders as an ``oxido`` branch leaf. These are / INTERNAL
+    # renders as an ``oxido`` branch leaf. These are /INTERNAL
     # charges get_ion_sites strips, so they are disjoint from the genuine-ion
     # charge above -- a spine that carries BOTH a genuine skeletal charge and an
     # internal oxide is a compound zwitterion out of this floor's scope (void).
@@ -1963,7 +1963,7 @@ def _name_component(
     # alkane/cycloalkane class it exists to guard. The
     # parent core's trailing 'e' IS legitimately elided when a charge/ionic
     # suffix is appended below (``_elide_before_ionic_suffix``;
-    # (a)/, so ``2-azapropane`` is not a literal substring of
+    # /), so ``2-azapropane`` is not a literal substring of
     # ``...2-azapropan-2-ium`` -- but that elision is tolerated on the
     # TOKEN-IN-NAME axis ALONE, inside ``_verify_partition`` (accepts the stem
     # ``token[:-1]``), NOT by pre-stemming the stored token here.
@@ -1980,10 +1980,10 @@ def _name_component(
     ]
     charged_accum: set = set(charge_ids)
     internal_accum: set = set(oxide_ids)  # Task B2b fix a performance pass + M2: rendered
-    # internal-charge atoms (nitro/azido/diazo/...)
-    # plus M2 inc4 semipolar-oxide cations whose
-    # ``-ium`` this spine appends (their ``[O-]``
-    # adds itself as an ``oxido`` leaf below).
+    #                              internal-charge atoms (nitro/azido/diazo/...)
+    #                              plus M2 inc4 semipolar-oxide cations whose
+    #                              ``-ium`` this spine appends (their ``[O-]``
+    #                              adds itself as an ``oxido`` leaf below).
     prefix_entries: Dict[str, List[int]] = {}
     prefix_entry_atoms: Dict[str, List[int]] = {}
     for s_atom, root, order, branch_atoms in _discover_branches(
@@ -2040,7 +2040,7 @@ def _name_component(
     ionic_suffix = charge_suffix_text if needs_charge else oxide_suffix_text
     # Roadmap N5: the book's spelling of this level -- a one-carbon spine as a methyl
     # group, locants dropped where no isomer needs them, the alkyl and ring prefixes
-    # of (1) /. ``None`` keeps the mechanical spelling below.
+    # of /. ``None`` keeps the mechanical spelling below.
     book = None
     if ((ctx.book_forms or ctx.chain_forms or (ctx.ring_forms and ring_form is not None))
             and ionic_suffix is None and top_prefix_front is None and not poly
@@ -2067,7 +2067,7 @@ def _name_component(
     # one suffix applies. Appended to the FULLY assembled name (prefixes + parent
     # core), not just ``spine_core`` -- mirrors general_engine's own ordering
     # (``_append_charge_suffix`` is called on the substituent-decorated name), so
-    # (a)/ elision targets the parent hydride's own trailing 'e',
+    # /elision targets the parent hydride's own trailing 'e',
     # never truncates a substituent prefix.
     if ionic_suffix is not None:
         full_name = _elide_before_ionic_suffix(full_name, ionic_suffix)
@@ -2096,25 +2096,25 @@ def _book_spelling(ctx: _Ctx, spine_atoms, spine_core: str, attach_locant,
     ``None`` when the mechanical spelling is already the book's.
 
     * one carbon spine: a methyl group, its prefixes without locants and the second
-      and further enclosed (a) the Blue Book,:7272):
+      and further enclosed (the Blue Book):
       'trifluoromethyl', '(4-chlorophenyl)methyl', 'chlorodi(fluoro)methane';
     * every substitutable position carrying the same prefix: no locants
-       :3007): 'pentafluoroethyl';
+      : 'pentafluoroethyl';
     * an unbranched saturated carbon chain with the free valence at its end: the
-      alkyl prefix of (1) (:15813), '2-chloroethyl', not '2-chloroethan-1-yl';
+      alkyl prefix of, '2-chloroethyl', not '2-chloroethan-1-yl';
     * a ring spine spelled by ``rules.monocycle_forms`` (``ring_form``): 'phenyl',
-      'cyclopropyl', 'pyridin-2-yl':16290, (1) and (2)).
+      'cyclopropyl', 'pyridin-2-yl' (and (2)).
 
     ``spine_atom_to_locant`` is the chain spine's own locant order (``atom -> 1-indexed
     position along the chain``), for the bond-adjacency facts below; ``spine_atoms`` alone
     is a ``frozenset`` and carries no order.
 
-    properfix a performance pass (review finding I4): the (b) (the Blue Book) and
-     (:2953) locant-omission legs below used to skip a charged component,
-    citing as the reason a charge's locant "must" stay -- (:41195-:41262,
+    properfix a performance pass (review finding I4): the (the Blue Book) and
+    locant-omission legs below used to skip a charged component,
+    citing as the reason a charge's locant "must" stay -- (
     anionic-centre prefix FORMATION, read in full) states no locant rule, and
-     (b) itself is unconditional: its own worked example is 'hydrazinyl
-    (preselected prefix) (not hydrazin-1-yl)' (:2911, an UNCHARGED branch) -- there is
+    itself is unconditional: its own worked example is 'hydrazinyl
+    (preselected prefix) (not hydrazin-1-yl)' (an UNCHARGED branch) -- there is
     no carve-out in the rule's text for a charged one either. OPSIN reads the
     locant-free forms correctly ('CC[Se-]' -> 'selenidoethane', 'CC[PH](=O)[O-]' ->
     '[oxido(oxo)phosphanyl]ethane'); the three `test_v34_composed_charge.py` literals
@@ -2139,7 +2139,7 @@ def _book_spelling(ctx: _Ctx, spine_atoms, spine_core: str, attach_locant,
     plain = lambda a: not mol.GetAtomWithIdx(a).GetIsotope()
     if len(spine) == 1 and carbon_spine and plain(spine[0]):
         if not flat:
-            # 'methylidene', 'methylidyne', never 'methan-1-ylidene' (1))
+            # 'methylidene', 'methylidyne', never 'methan-1-ylidene'
             return "methane", {b: METHYL_HEADS[b] for b in (1, 2, 3)}
         parent = methyl_group_name(flat, 0)
         yl = {b: methyl_group_name(flat, b) for b in (1, 2, 3)}
@@ -2151,7 +2151,7 @@ def _book_spelling(ctx: _Ctx, spine_atoms, spine_core: str, attach_locant,
                 nb.GetAtomicNum() == 8 and nb.GetDegree() == 1
                 and mol.GetBondBetweenAtoms(spine[0], nb.GetIdx()).GetBondType()
                 == Chem.BondType.DOUBLE for nb in heavy):
-            # (the Blue Book) / (:30628): an acyl group
+            # (the Blue Book) /: an acyl group
             # spelled 'R(oxo)methyl' is a general name, never part of a PIN
             from ..metrics.provenance import record_non_pin_fragment
             record_non_pin_fragment(yl[1])
@@ -2169,7 +2169,7 @@ def _book_spelling(ctx: _Ctx, spine_atoms, spine_core: str, attach_locant,
         applied = True
     elif (ring_form is not None and attach_locant is None and len(flat) == 1
             and ring_form.kind in ("benzene", "cycloalkane")):
-        # (c) (the Blue Book): the locant '1' is omitted in a
+        # (the Blue Book): the locant '1' is omitted in a
         # monosubstituted homogeneous monocycle ('bromobenzene (PIN)')
         from .naming_utils import enclose_if_compound
         block = enclose_if_compound(flat[0])
@@ -2178,12 +2178,12 @@ def _book_spelling(ctx: _Ctx, spine_atoms, spine_core: str, attach_locant,
             and attach_locant is None
             and mol.GetBondBetweenAtoms(spine[0], spine[1]).GetBondType()
             == Chem.BondType.SINGLE):
-        # (b) (the Blue Book): "The locant '1' is omitted:... in
+        # (the Blue Book): "The locant '1' is omitted: ... in
         # monosubstituted homogeneous chains consisting of only two identical
-        # atoms" ('methoxyethane (PIN)',:27745). Unconditional (review I4):
-        # (b)'s own 'hydrazinyl (not hydrazin-1-yl)' (:2911) omits the
+        # atoms" ('methoxyethane (PIN)'). Unconditional (review I4):
+        # 's own 'hydrazinyl (not hydrazin-1-yl)' omits the
         # locant with a charge-bearing branch too; a charged component is not an
-        # exception this licence carves out has no locant rule at all).
+        # exception this licence carves out (has no locant rule at all).
         from .naming_utils import enclose_if_compound
         block = enclose_if_compound(flat[0])
         applied = True
@@ -2201,9 +2201,9 @@ def _book_spelling(ctx: _Ctx, spine_atoms, spine_core: str, attach_locant,
     elif (ring_form is None and carbon_spine and attach_locant == 1 and len(spine) == 2
             and mol.GetBondBetweenAtoms(spine[0], spine[1]).GetBondType()
             in (Chem.BondType.DOUBLE, Chem.BondType.TRIPLE)):
-        # (d) (the Blue Book) with (:2953): one place for the
+        # (the Blue Book) with: one place for the
         # multiple bond, so no ene/yne locant; the free-valence locant only with a prefix
-        # ('ethenyl':24547, '2-chloroethen-1-yl':3003, '2-bromoethen-1-ylidene':45805).
+        # ('ethenyl', '2-chloroethen-1-yl', '2-bromoethen-1-ylidene').
         # Unconditional (review I4): no charge exception, same as the (b) leg above. The
         # omission is the shared primitive's decision; a triple bond has no -ylidene.
         _double = (mol.GetBondBetweenAtoms(spine[0], spine[1]).GetBondType()
@@ -2218,9 +2218,9 @@ def _book_spelling(ctx: _Ctx, spine_atoms, spine_core: str, attach_locant,
             applied = True
             from .locant_omission import two_carbon_chain_locants_omitted
             if flat and two_carbon_chain_locants_omitted(mol, spine):
-                # (:2953): the decorations cannot be moved to make an isomer, so the
-                # group cites no locant -- 'oxoethenyl (preferred prefix)' (:2983), 'chloroethynyl'.
-                # The -yl only: the printed '2-bromoethen-1-ylidene' (:45805) keeps its locants.
+                #: the decorations cannot be moved to make an isomer, so the
+                # group cites no locant -- 'oxoethenyl (preferred prefix)', 'chloroethynyl'.
+                # The -yl only: the printed '2-bromoethen-1-ylidene' keeps its locants.
                 from collections import Counter
                 from .naming_utils import alpha_sort_key, enclose_if_compound, multiplied_component
                 kinds = Counter(flat)
@@ -2245,12 +2245,12 @@ def _book_spelling(ctx: _Ctx, spine_atoms, spine_core: str, attach_locant,
 
 def _chain_cites_locant(mol, spine) -> bool:
     """The chain parent cites a locant: a skeletal heteroatom ('2-oxapropane') or a
-    multiple bond ('prop-1-ene'), the Blue Book).
+    multiple bond ('prop-1-ene') (the Blue Book).
 
     A spine atom already in a ring means this is a ring spine without a
     ``MonocycleForm``/``FusedForm`` override (one of those declined, or the ring is
     polycyclic): such a parent is spelled by 'a' replacement or a von Baeyer / spiro
-    bracket descriptor, which always cites a locant,, and its spine
+    bracket descriptor, which always cites a locant, and its spine
     is not in general a bonded path (a bridgehead skips the ``spine[i]``-``spine[i+1]``
     adjacency this function otherwise assumes for an acyclic chain)."""
     if any(mol.GetAtomWithIdx(a).IsInRing() for a in spine):
@@ -2263,19 +2263,19 @@ def _chain_cites_locant(mol, spine) -> bool:
 def _branch_stereo_block(mol, branch_atom_to_locant: Dict[int, int], host_atom: int, root: int,
                          ring_ylidene: Optional["RingYlidene"] = None) -> str:
     """The stereodescriptor block of one branch, cited at the front of its prefix
-    , the Blue Book: "When they relate to substituent groups, they are
+    (the Blue Book: "When they relate to substituent groups, they are
     cited at the front of the corresponding prefix").
 
     A branch attached to its host by a double bond is a '-ylidene' prefix, and that
     double bond is ONE stereogenic unit with one end in each scope. The host's own
     block already cites it with the host's locant whenever the ylidene end is
     acyclic (``collect_stereodescriptors``'s exocyclic / '-ylidene' licence, the
-    same ``_is_true_exocyclic`` test), which is method (a) of (1)
+    same ``_is_true_exocyclic`` test), which is method (a) of
     (the Blue Book, "the double bond is considered as an integral part of the
     parent structure; the stereodescriptor is placed at the front of the
     substitutive name, preceded by the locant indicating its point of attachment to
-    the parent structure";:48279 "Method (a) generates preferred IUPAC names").
-    Method (b) (:48277) cites it on the ylidene prefix instead. The two methods are
+    the parent structure"; "Method (a) generates preferred IUPAC names").
+    Method (b) cites it on the ylidene prefix instead. The two methods are
     alternatives: citing the unit in both scopes gives one bond two descriptors,
     e.g. '3-{(1Z)-1-[(1Z)-2-azaethan-1-ylidene]-...-3-azaprop-2-en-1-yl}', which
     the round trip cannot read. So the branch leaves that bond to its host; when both
@@ -2310,12 +2310,12 @@ def _resolve_spine_charge(
     what suffix text expresses it (reusing ``general_engine``'s primitives)?
 
     Returns ``(needs_charge, suffix_text, charged_atom_ids)``:
-      * ``(False, None, frozenset)`` -- no genuine ionic centre touches
+      * ``(False, None, frozenset())`` -- no genuine ionic centre touches
         this spine; nothing to do (the overwhelmingly common, uncharged case).
-      * ``(True, None, frozenset)`` -- a genuine ionic centre touches this
+      * ``(True, None, frozenset())`` -- a genuine ionic centre touches this
         spine but is NOT expressible by the reused primitives (an FG anion
         like carboxylate/alkoxide, an FG cation like diazonium/acylium, a
-        mixed-sign net-charged species,...) -- the caller MUST void.
+        mixed-sign net-charged species, ...) -- the caller MUST void.
       * ``(True, "<suffix>", ids)`` -- resolved; the caller appends
         ``<suffix>`` (via ``_elide_before_ionic_suffix``) and records ``ids``
         as consumed (the top-level charge-coverage assertion).
@@ -2347,7 +2347,7 @@ def _resolve_spine_charge(
     if not touches:
         return False, None, frozenset()
 
-    # : ``parent_only=True`` -- this producer resolves charge PER SPINE
+    #: ``parent_only=True`` -- this producer resolves charge PER SPINE
     # and expresses off-spine charges of the OTHER sign elsewhere (a terminal
     # ``[O-]``/``[NH3+]`` via ``_charged_leaf_shortcut``), so a SKELETAL cation
     # (or anion) on this spine gets its ``-ium``/``-ide`` suffix even in a
@@ -2413,11 +2413,11 @@ def _hetero_root_leaf(ctx: _Ctx, component: FrozenSet[int], attach_hint: int,
     """``(token, charged, internal)`` for a branch attached through a heteroatom, composed
     from its parts, or ``None``:
 
-    * -O-R 'R-oxy' with the retained contractions the Blue Book,
-       :27667: 'methoxy', '2-chloroethoxy', 'phenoxy', '(propan-2-yl)oxy');
-      -O-CO-R the acyloxy prefix:31698);
-    * -S-R '(R)sulfanyl', -Se-R '(R)selanyl', -Te-R '(R)tellanyl':27649);
-    * -N< 'amino' with its substituents, the second enclosed:7272).
+    * -O-R 'R-oxy' with the retained contractions (the Blue Book,
+      'methoxy', '2-chloroethoxy', 'phenoxy', '(propan-2-yl)oxy');
+      -O-CO-R the acyloxy prefix;
+    * -S-R '(R)sulfanyl', -Se-R '(R)selanyl', -Te-R '(R)tellanyl';
+    * -N< 'amino' with its substituents, the second enclosed.
 
     The parts are named by this floor's own recursion (their stereo blocks and charges
     carried as in the branch loop of ``_name_component``); an acyl part by
@@ -2433,12 +2433,12 @@ def _hetero_root_leaf(ctx: _Ctx, component: FrozenSet[int], attach_hint: int,
     ammonium = (sym == "N" and root.GetFormalCharge() == 1
                 and root.GetTotalValence() == 4
                 and any(s["atom_idx"] == attach_hint for s in ctx.cation_sites))
-    # an anionic nitrogen with two single bonds: 'azanidyl' with its prefix, ``_Ctx.azanidyl_forms`` only
+    # an anionic nitrogen with two single bonds: 'azanidyl' with its prefix``_Ctx.azanidyl_forms`` only
     azanide = ctx.azanidyl_forms and _is_azanide_root(ctx, attach_hint)
     if root.GetFormalCharge() and not (ammonium or azanide):
         return None
     # a divalent or trivalent radical centre of a mononuclear hydride roots the prefix with its bonding
-    # number cited by the lambda convention, 'methyl-λ2-silyl', the Blue Book)
+    # number cited by the lambda convention, 'methyl-λ2-silyl' (the Blue Book)
     lam = ctx.lambda_atoms.get(attach_hint)
     if lam is not None and sym not in MONONUCLEAR_HEAD:
         return None
@@ -2526,7 +2526,7 @@ def _hetero_root_leaf(ctx: _Ctx, component: FrozenSet[int], attach_hint: int,
         token = f"{cited}amino" if cited else None
     elif sym in MONONUCLEAR_HEAD:
         # a mononuclear parent hydride: its prefixes without locants, the second and
-        # further enclosed:7272): 'trimethylsilyl', 'dimethylphosphanyl'
+        # further enclosed: 'trimethylsilyl', 'dimethylphosphanyl'
         from .composer import _assemble_decorated_amino_prefix
         from ..rules.lambda_convention import LAMBDA
         token = _assemble_decorated_amino_prefix(
@@ -2567,9 +2567,9 @@ def _hetero_group_leaf(ctx: _Ctx, component: FrozenSet[int], attach_hint: int,
     ``None`` (roadmap item 12a; ``hetero_group_prefixes`` holds the rules and their
     Blue Book citations). The parts are named by this floor's own recursion, their stereo
     blocks and charges carried as in ``_hetero_root_leaf``; the one internal double bond
-    of a diazenyl group (N=N) is cited at the front of its prefix,
+    of a diazenyl group (N=N) is cited at the front of its prefix (
     the Blue Book). Declines when the attachment bond is a stereo double bond the
-    host does not cite (a ring atom bearing the =N- group,."""
+    host does not cite (a ring atom bearing the =N- group)."""
     from .hetero_group_prefixes import LATE_KINDS, compose_group, group_shape
     mol = ctx.mol
     outside = [nb.GetIdx() for nb in mol.GetAtomWithIdx(attach_hint).GetNeighbors()
@@ -2577,7 +2577,7 @@ def _hetero_group_leaf(ctx: _Ctx, component: FrozenSet[int], attach_hint: int,
     if len(outside) != 1:
         return None
     parent = outside[0]
-    # a chain the book allows as an 'a' chain (four or more heterounits, C ends;
+    # a chain the book allows as an 'a' chain (four or more heterounits, C ends
     # the Blue Book) stays one: the group prefixes are for the chains it does not allow
     if len(component) > 3 and any(mol.GetAtomWithIdx(a).GetAtomicNum() != 6 for a in component):
         path = _pick_chain_path(ctx, component, attach_hint)
@@ -2618,7 +2618,7 @@ def _hetero_group_leaf(ctx: _Ctx, component: FrozenSet[int], attach_hint: int,
             # the N=C bond of '[(1E)-R-ylidene]amino' or '2-[(1E)-R-ylidene]hydrazinyl' belongs
             # to neither spine. A ring atom as the ylidene end is cited by the part's own block
             # (``_branch_stereo_block``, method (b)); an acyclic one is left to its host, a leaf
-            # here, so it is cited at the front of the ylidene prefix,
+            # here, so it is cited at the front of the ylidene prefix (
             # the Blue Book)
             b = mol.GetBondBetweenAtoms(part.host, part.attach)
             if b.GetStereo() != Chem.BondStereo.STEREONONE:
@@ -2655,7 +2655,7 @@ def _hetero_group_leaf(ctx: _Ctx, component: FrozenSet[int], attach_hint: int,
         from ..metrics.provenance import record_non_pin_fragment
         # (the Blue Book): the preferred prefix of =N(CH3)2(+) is 'N-methylmethan-
         # aminiumylidene'; the composed '(R2)azaniumylidene' and the oxide prefixes
-        # ('dimethyl(oxido)azaniumyl',:26648, not marked PIN) are valid, never part of a PIN
+        # ('dimethyl(oxido)azaniumyl', not marked PIN) are valid, never part of a PIN
         record_non_pin_fragment(token)
     return token, frozenset(charged), frozenset(internal)
 
@@ -2663,8 +2663,8 @@ def _hetero_group_leaf(ctx: _Ctx, component: FrozenSet[int], attach_hint: int,
 def _retained_group_leaf(ctx: _Ctx, component: FrozenSet[int], attach_hint: int
                          ) -> Optional[str]:
     """Lane L2 (R1): 'benzyl' / 'benzylidene' / 'benzylidyne' / 'tert-butyl' for an
-    unsubstituted group, with the bond order of its attachment,
-    the Blue Book-:24418; ``book_prefixes.retained_group_prefix``)."""
+    unsubstituted group, with the bond order of its attachment (
+    the Blue Book``book_prefixes.retained_group_prefix``)."""
     from .book_prefixes import retained_group_prefix
     mol = ctx.mol
     parents = [nb.GetIdx() for nb in mol.GetAtomWithIdx(attach_hint).GetNeighbors()
@@ -2730,11 +2730,11 @@ def _render_as_substituent(sub: _ComponentResult, bond_order: int) -> str:
     if sub.yl_names and bond_order in sub.yl_names:
         return sub.yl_names[bond_order]
     name = sub.name
-    # "Retained substituent prefix names" /: an UNBRANCHED
+    # "Retained substituent prefix names" / an UNBRANCHED
     # saturated all-carbon chain whose free valence is at position 1 and which
     # attaches by a single bond takes the retained short prefix (``methyl``,
     # ``ethyl``, ``propyl``, ``butyl``) or its systematically-elided extension
-    # (``pentyl``, ``hexyl``,...), with NO locant -- a ``-yl`` free valence at
+    # (``pentyl``, ``hexyl``, ...), with NO locant -- a ``-yl`` free valence at
     # C1 of an unbranched chain is unambiguous. The mechanical ``-{loc}-yl``
     # rewrite below is always VALID but over-spells these as ``methan-1-yl`` /
     # ``propan-1-yl``, which is not the PIN. Detected structurally: the parent
@@ -2747,7 +2747,7 @@ def _render_as_substituent(sub: _ComponentResult, bond_order: int) -> str:
             return get_alkyl_name(n)
     stem = name[:-1] if name.endswith("e") else name
     if name.endswith("e]") and "-spirobi[" in name:
-        stem = name[:-2] + "]"      # the final 'e' of the component is elided before a suffix:10146)
+        stem = name[:-2] + "]"      # the final 'e' of the component is elided before a suffix
     suffix = {1: "yl", 2: "ylidene", 3: "ylidyne"}.get(bond_order, "yl")
     loc = sub.attach_locant if sub.attach_locant is not None else 1
     return f"{stem}-{loc}-{suffix}"
@@ -2834,7 +2834,7 @@ def _tree_neighbors_of(ctx: _Ctx, atom: int, component: FrozenSet[int]) -> Tuple
     "aza" carries no trace of (see module docstring's charge-scope
     paragraph).
 
-     (composed-charge): likewise NOT a singly-charged TERMINAL atom (a
+    (composed-charge): likewise NOT a singly-charged TERMINAL atom (a
     degree-1 ``[O-]``/``[S-]``/``[NH3+]`` etc.). Such an atom is always resolved
     as a branch via ``_charged_leaf_shortcut`` (``oxido``/``sulfido``/
     ``azaniumyl``), which carries its charge -- threading it into the chain
@@ -2849,7 +2849,7 @@ def _tree_neighbors_of(ctx: _Ctx, atom: int, component: FrozenSet[int]) -> Tuple
     for why this group must be resolved as a branch (the ``phosphanyl``
     substituent form) rather than woven into the replacement-nomenclature
     chain as a skeletal ``phospha`` atom (measured: even WITH the correct
-     lambda citation, OPSIN does not validate that shape)."""
+    lambda citation, OPSIN does not validate that shape)."""
     out = []
     fired = False           # the 'chain' spelling fired (a nitrile carbon left to the 'cyano' branch)
     for nb in ctx.mol.GetAtomWithIdx(atom).GetNeighbors():
@@ -2867,7 +2867,7 @@ def _tree_neighbors_of(ctx: _Ctx, atom: int, component: FrozenSet[int]) -> Tuple
 
 
 def _spine_step(ctx: _Ctx, atom: int, nb) -> Tuple[bool, bool]:
-    """Whether the chain spine may step from *atom* to its neighbour *nb* (see:func:`_tree_neighbors_of`), and
+    """Whether the chain spine may step from *atom* to its neighbour *nb* (see :func:`_tree_neighbors_of`), and
     whether the 'chain' spelling fired. Reads only the two atoms and the flags in the caller's key, not the component,
     so one answer serves every component (speed audit 2026-11-24, lever K4)."""
     j = nb.GetIdx()
@@ -2879,57 +2879,57 @@ def _spine_step(ctx: _Ctx, atom: int, nb) -> Tuple[bool, bool]:
         return False, False  # roadmap N5c: a substitutive spine is a carbon chain
     if nb.GetAtomicNum() == 6 and nb.GetDegree() == 1 and j in ctx.lambda_atoms:
         return False, False  # a carbon end that is a radical centre is the branch 'λ2-methyl', not a chain atom:
-        # the chain spine cites no lambda on a carbon atom
+        #            the chain spine cites no lambda on a carbon atom
     if not _is_skeletal_spine_element(ctx.mol, j):
         return False, False  # ALLOW-LIST (M1): only carbon + a REPLACEMENT_TERMS-
-        # spellable heteroatom MAY thread the chain spine. Every
-        # other element (halogen, metal, noble gas, Al/Ga/In/Tl,
-        # an exotic-valence centre,...) is COUNTED in the chain
-        # length but SILENTLY SKIPPED by _build_hetero_prefix
-        # (phantom carbon + dropped atom -> wrong constitution:
-        # CHF2 -> "1-fluoroethan-1-yl", commit d3590326 for the
-        # halogen instance). Sent instead to _discover_branches ->
-        # _leaf_shortcut (a monovalent halogen renders fluoro/
-        # chloro/bromo/iodo; an unspellable element fails closed).
-        # Generalizes the terminal-halogen exclusion to the whole
-        # non-skeletal class -- see _SKELETAL_SPINE_ELEMENTS.
+        #            spellable heteroatom MAY thread the chain spine. Every
+        #            other element (halogen, metal, noble gas, Al/Ga/In/Tl,
+        #            an exotic-valence centre, ...) is COUNTED in the chain
+        #            length but SILENTLY SKIPPED by _build_hetero_prefix
+        #            (phantom carbon + dropped atom -> wrong constitution:
+        #            CHF2 -> "1-fluoroethan-1-yl", commit d3590326 for the
+        #            halogen instance). Sent instead to _discover_branches ->
+        #            _leaf_shortcut (a monovalent halogen renders fluoro/
+        #            chloro/bromo/iodo; an unspellable element fails closed).
+        #            Generalizes the terminal-halogen exclusion to the whole
+        #            non-skeletal class -- see _SKELETAL_SPINE_ELEMENTS.
     if _is_nitro_root(ctx.mol, j):
         return False, False
     if _is_azide_root(ctx.mol, j):
         return False, False  # M2: azide N_alpha is always the ``azido`` branch leaf,
-        # never threaded into the chain (its +1/-1 internal
-        # charge carries no trace as a plain ``aza`` -- nitro
-        # case, generalised). Ring path already branches it.
+        #            never threaded into the chain (its +1/-1 internal
+        #            charge carries no trace as a plain ``aza`` -- nitro
+        #            case, generalised). Ring path already branches it.
     if _is_diazo_root(ctx.mol, j):
         return False, False  # M2: diazo N_beta likewise -- always the ``diazo`` leaf.
     if _is_diazonium_root(ctx.mol, j):
         return False, False  # the diazonium N is always the ``diazonio`` leaf (its charge is genuine)
     if _is_isocyano_root(ctx.mol, j):
         return False, False  # M2 inc3: the isocyanide N (R-[N+]#[C-]) is always the
-        # ``isocyano`` branch leaf, never threaded into the chain
-        # (its N+ would drop the internal charge as a plain aza).
+        #            ``isocyano`` branch leaf, never threaded into the chain
+        #            (its N+ would drop the internal charge as a plain aza).
     if _is_nitrooxy_root(ctx.mol, j):
         return False, False  # M2 inc2: the ester O of a nitrate ester -O-NO2 is always
-        # the anchor of the ``nitrooxy`` branch leaf (which carries
-        # the whole -O-N(+)(=O)[O-] group + its internal charges),
-        # never threaded into the chain as a plain skeletal ``oxa``
-        # (which would strand the nitro N+/O- as an unconsumed
-        # internal charge -> void -- the nitro case, generalised).
+        #            the anchor of the ``nitrooxy`` branch leaf (which carries
+        #            the whole -O-N(+)(=O)[O-] group + its internal charges),
+        #            never threaded into the chain as a plain skeletal ``oxa``
+        #            (which would strand the nitro N+/O- as an unconsumed
+        #            internal charge -> void -- the nitro case, generalised).
     if _is_phosphinate_oxide_root(ctx.mol, j):
         return False, False
     if ctx.azanidyl_forms and _is_azanide_root(ctx, j):
-        return False, False  #: an anionic nitrogen roots an 'azanidyl' prefix, never a chain atom
+        return False, False  # an anionic nitrogen roots an 'azanidyl' prefix, never a chain atom
     if ctx.chain_forms and _is_cyano_root(ctx.mol, j):
         return False, True  # roadmap item 12a: a nitrile carbon is the anchor of the 'cyano'
-        # prefix the Blue Book), never a chain member
-        # with its nitrogen threaded as '1-azamethan-1-ylidyne'
+        # prefix (the Blue Book), never a chain member
+        #            with its nitrogen threaded as '1-azamethan-1-ylidyne'
     if ctx.ps_forms and _is_oxoacid_group_root(ctx.mol, j):
-        return False, False  #: a P/S oxoacid group (and its O/NH linker) is always
-        # a branch prefix (phosphono, sulfooxy,...), never skeletal 'a' atoms
+        return False, False  # a P/S oxoacid group (and its O/NH linker) is always
+        #            a branch prefix (phosphono, sulfooxy, ...), never skeletal 'a' atoms
     if _charged_leaf_shortcut(ctx.mol, frozenset({j}), atom, ctx.azanidyl_forms) is not None:
         return False, False  # terminal charged atom a charged-leaf owns -> branch, not
-        # spine (a carbanion / heteroatom-hydride anion this leaf
-        # does NOT own stays threadable -> skeletal -ide/-uide)
+        #            spine (a carbanion / heteroatom-hydride anion this leaf
+        #            does NOT own stays threadable -> skeletal -ide/-uide)
     return True, False
 
 
@@ -2959,20 +2959,20 @@ def _select_spine(ctx: _Ctx, component: FrozenSet[int], attach_hint: Optional[in
 
 #: the atom whose free valence a polyradical name cites first, set by the unit of an assembly of parent radicals
 #: (``assembly/radical_assembly.py``): in a multiplicative name the first locant of a divalent group is the one
-#: bonded to the group cited before it, 'piperidine-4,1-diyl')
+#: bonded to the group cited before it ('piperidine-4,1-diyl')
 _FIRST_VALENCE: contextvars.ContextVar = contextvars.ContextVar("orthonym_polyradical_first_valence", default=None)
 
 
 #: set by the assembly of parent radicals (``assembly/radical_assembly.py``) while it names a group with free valences:
 #: a single ring that carries them is spelled by its book name ('benzene-1,2-diyl', 'piperidine-4,1-diyl'), numbered
-#: with the free valences as a set (c)), where every other call keeps the mechanical spelling of the ring
+#: with the free valences as a set, where every other call keeps the mechanical spelling of the ring
 _BOOK_RING_FREE_VALENCES: contextvars.ContextVar = contextvars.ContextVar(
     "orthonym_book_ring_free_valences", default=False)
 
 
 def _ring_free_valences(ctx: "_Ctx", ring_atoms) -> Tuple[int, ...]:
     """The atoms of ``ring_atoms`` that hold a free valence of the polyradical parent, when the book spelling of a ring
-    with free valences is asked for (``_BOOK_RING_FREE_VALENCES``); else ."""
+    with free valences is asked for (``_BOOK_RING_FREE_VALENCES``); else ()."""
     if not _BOOK_RING_FREE_VALENCES.get():
         return ()
     return tuple(sorted(a for a in ring_atoms if a in ctx.poly_radical_atoms))
@@ -2991,7 +2991,7 @@ def _polyradical_name(parent_name: str, centres: FrozenSet[int], atom_to_locant:
 
 
 def _poly_radical_host(ctx: _Ctx, component: FrozenSet[int]):
-    """The parent that carries every monovalent radical centre of ``ctx.poly_radical_atoms``,
+    """The parent that carries every monovalent radical centre of ``ctx.poly_radical_atoms`` (
     the Blue Book): ``("ring", ring system atoms)`` when one ring system holds them all,
     ``("chain", path)`` when none is in a ring and they lie on one acyclic path, whose ends are the two
     outermost centres and whose atoms are all skeletal; ``None`` otherwise (a centre in a ring and one
@@ -3024,7 +3024,7 @@ def _ring_system_for_component(
     (conventional seniority simplification) -- the LARGEST ring system in
     the component, ties broken by lowest minimum atom index.
     Branch: a ring is the spine ONLY when the branch's own attachment atom
-    IS a ring atom: substituent numbering starts at the free
+    IS a ring atom (substituent numbering starts at the free
     valence) -- otherwise the branch is a chain and any ring further inside
     is itself a deeper branch, discovered recursively.
     """
@@ -3066,7 +3066,7 @@ def _locant_sort_key(loc) -> Tuple[int, int, str]:
     Sort is ``(prime_rank, number, letter)``: all unprimed locants precede all
     single-primed, which precede double-primed; within a prime rank by number;
     and within a number a bare position precedes its lettered ring-FUSION
-    positions (``4 < 4a < 5``,. This is the ordering / OPSIN
+    positions (``4 < 4a < 5``). This is the ordering / OPSIN
     expect for a spiro locant set, and it lets the SAME ``sorted(...)`` in
     ``_name_component`` handle both the ordinary int-locant spines and the
     mixed-spiro-fused string-locant leaf.
@@ -3114,7 +3114,7 @@ def _mixed_spiro_fused_leaf(
     ring-leaf parent (Task C, the reverted-L2 fall-through, re-anchored).
 
     A spiro atom that joins a FUSED ring component (indane / chromene /
-    indoline / cyclopenta[b]pyridine...) to a second ring is a
+    indoline / cyclopenta[b]pyridine ...) to a second ring is a
     ``mixed-spiro-fused`` system: it is neither a von-Baeyer cage
     (``analyze_cage_universal`` voids) nor a plain von-Baeyer spiro
     (``analyze_spiro_universal`` would kekulise the aromatic component into a
@@ -3214,7 +3214,7 @@ def _spiro_leaf_result(res, ring_atoms: FrozenSet[int], attach_hint: Optional[in
 
 
 def _polyspiro_component_leaf(ctx: _Ctx, ring_atoms: FrozenSet[int], attach_hint: Optional[int]):
-    """ (the Blue Book) component-name POLYspiro as the LAST ring-leaf offer of the
+    """(the Blue Book) component-name POLYspiro as the LAST ring-leaf offer of the
     floor: an unbranched polyspiro chain with a polycyclic component, substituted
     (``spiro_polyspiro``: the bare chain and its numbering). Asked only when no other
     producer names the ring system, so a name another producer builds is never replaced (UN lane C)."""
@@ -3274,12 +3274,12 @@ def _name_ring_spine(
         if mixed is not None:
             return mixed
         # Roadmap N5b: a fusable system by its fusion name before the von Baeyer
-        # polyene the Blue Book,:24221).
+        # polyene (the Blue Book).
         fused = _book_fused_spine(ctx, component, ring_atoms, attach_hint)
         if fused is not None:
             return fused
         # ``component`` is the group being named: the cage's neighbour outside it is the parent
-        # its free valence is bonded to (c)), not a prefix to rank at (f) and (g).
+        # its free valence is bonded to, not a prefix to rank at (f) and (g).
         cage = analyze_cage_universal(mol, cage_atoms=set(ring_atoms),
                                       allow_mancude=True, substituent_atoms=set(component))
         if cage is None:
@@ -3295,7 +3295,7 @@ def _name_ring_spine(
             # / unsaturation / hetero_prefix / cage_atoms / atom_to_locant), so
             # the shared emission tail below is unchanged. ``free_valence_atoms``
             # biases the spiro numbering to give the attachment the lowest
-            # locant, substituent use). best-effort FLOOR only (never
+            # locant (substituent use). best-effort FLOOR only (never
             # reached at PIN tier), so PIN's own spiro producers are untouched.
             fv = [attach_hint] if attach_hint is not None else None
             cage = analyze_spiro_universal(
@@ -3324,7 +3324,7 @@ def _name_ring_spine(
     # heteroatoms through the SAME ``_build_hetero_prefix`` the chain spine uses,
     # which SILENTLY SKIPS any element not in REPLACEMENT_TERMS -> a non-skeletal
     # ring atom (a halogen ring / λ-halane such as iodinane ``I1CCCCC1``, a
-    # metallacycle,...) would be rendered as a phantom CARBOcycle, a wrong
+    # metallacycle, ...) would be rendered as a phantom CARBOcycle, a wrong
     # constitution. Fail CLOSED (void -> abstain) instead, symmetric to the
     # chain walker/builder guards -- such a ring is unnameable by this floor
     # anyway (no 'ioda'/metal morpheme), so voiding only converts a
@@ -3356,9 +3356,9 @@ def _name_ring_spine(
 
     # (the Blue Book): "In rings modified by skeletal replacement ('a') nomenclature, low
     # locants are assigned first to heteroatoms and then to unsaturated sites"; the free valence of a
-    # substituent group comes after the heteroatoms (b), (d)). A ring with a ring halogen is numbered
+    # substituent group comes after the heteroatoms ((d)). A ring with a ring halogen is numbered
     # so; the other rings keep the numbering from the attachment atom (the spelling of the mechanical forms the
-    # paper pins, ``test_prefix_order_fallback``), the same departure from, open for them.
+    # paper pins``test_prefix_order_fallback``), the same departure from open for them.
     if attach_hint is not None and not ring_halogens:
         cands = candidates_for(attach_hint)
     else:
@@ -3392,7 +3392,7 @@ def _name_ring_spine(
         # Fix a performance pass, finding 4: a substituent-locant tier (mirroring
         # ``_chain_score``) -- without it, a plain (or symmetrically
         # decorated) carbocycle ties on (hetero, unsat) for EVERY rotation,
-        # and ``min`` silently falls back to iteration order, which tracks
+        # and ``min()`` silently falls back to iteration order, which tracks
         # the RDKit ring-tuple order, which tracks INPUT ATOM NUMBERING (e.g.
         # chlorocyclohexane emitted "5-chlorocyclohexane" from one input
         # numbering and "1-chlorocyclohexane" from another -- both RT-valid,
@@ -3411,7 +3411,7 @@ def _name_ring_spine(
         # of how the input SMILES happened to number its atoms.
         canon_tie = tuple(ctx.canon_rank[a] for a in order)
         attach_locant_key = order.index(attach_hint) + 1 if attach_hint is not None else 0
-        # NUMBERING (the Blue Book) (c) (:3256): the free valences of a polyradical parent come before
+        # NUMBERING (the Blue Book) (c): the free valences of a polyradical parent come before
         # unsaturation
         valences = sorted(i + 1 for i, a in enumerate(order) if a in ctx.poly_radical_atoms)
         return (hetero, attach_locant_key, valences, unsat, branch_locants, canon_tie)
@@ -3467,8 +3467,8 @@ def _cite_prefixes(prefix_entries, prefix_entry_atoms, front):
 
 def _renumber_ring_by_cited_first(ctx: _Ctx, component: FrozenSet[int], ring_atoms,
                                   attach_hint: Optional[int], form, prefix_entry_atoms):
-    """The monocycle form of the ring numbered again with its prefixes named: (g)
-    (the Blue Book, section " NUMBERING":3219) "lowest locants for the substituent
+    """The monocycle form of the ring numbered again with its prefixes named:
+    (the Blue Book, section "NUMBERING") "lowest locants for the substituent
     cited first as a prefix in the name" decides between numberings that every earlier criterion
     leaves equal ('3,4-dimethyl-5-(propan-2-yl)-4H-1,2,4-triazole', not '4,5-dimethyl-3-(propan-2-yl)').
     The names exist only after the branches are named, so the ring is asked again with them. None
@@ -3500,7 +3500,7 @@ def _book_fused_spine(ctx: _Ctx, component: FrozenSet[int], ring_atoms: FrozenSe
     """Roadmap N5b: a fusable ring system of the floor spelled by its fusion name
     (``rules.fused_forms.fused_system_form``: '1,2,3,4-tetrahydronaphthalene',
     '1H-indole', '4H-1-benzopyran' with an 'oxo' prefix; the Blue Book,
-     :24221), numbered for this component's branches. Returns the spine
+    ), numbered for this component's branches. Returns the spine
     5-tuple ``(atoms, parent, atom->locant, attach locant, form)`` -- the shape of
     ``_book_ring_spine``, so ``_book_spelling`` renders the prefix -- or ``None``
     (the von Baeyer spelling below stays the floor's answer). The fusion atoms keep
@@ -3531,8 +3531,8 @@ def _book_fused_spine(ctx: _Ctx, component: FrozenSet[int], ring_atoms: FrozenSe
 def _book_ring_spine(ctx: _Ctx, component: FrozenSet[int], ring_atoms: FrozenSet[int],
                      attach_hint: Optional[int]):
     """Roadmap N5d: a single ring of the floor spelled by its book name -- 'benzene' /
-    'phenyl' the Blue Book,:16290), a cycloalkane, or a
-    retained / Hantzsch-Widman heteromonocycle:8482,:23682) --
+    'phenyl' (the Blue Book), a cycloalkane, or a
+    retained / Hantzsch-Widman heteromonocycle --
     numbered by ``rules.monocycle_forms`` for this component's branches. Returns the
     spine 5-tuple ``(atoms, parent, atom->locant, attach locant, form)`` or ``None``
     (the 'a'-replacement spelling below stays the floor's answer)."""
@@ -3554,7 +3554,7 @@ def _book_ring_spine(ctx: _Ctx, component: FrozenSet[int], ring_atoms: FrozenSet
         # the form spells the neutral parent; the 'ium' suffix and the 'oxido' prefix of
         # a charged ring are added by ``_name_component`` from these two resolvers, so
         # the form stands only when one of them expresses every charge of the ring
-        #: 'pyridin-1-ium';: 'oxido' on the nitrogen)
+        # ('pyridin-1-ium'; 'oxido' on the nitrogen)
         needs, text, _ids = _resolve_spine_charge(ctx, dict(form.numbering))
         oxide, _oids = _resolve_internal_oxide_suffix(ctx, dict(form.numbering))
         if not ((needs and text is not None) or oxide is not None):
@@ -3569,9 +3569,9 @@ def _name_chain_spine(
 ) -> Optional[Tuple[FrozenSet[int], str, Dict[int, int], Optional[int]]]:
     mol = ctx.mol
     path = _pick_chain_path(ctx, component, attach_hint)
-    # Roadmap N5c: (:6465) / (:23348) -- an 'a' chain only when
+    # Roadmap N5c: / -- an 'a' chain only when
     # the book allows it; otherwise the spine is the carbon chain and each heteroatom
-    # roots a substituent prefix (``_hetero_root_leaf``: 'methoxy', '(R)amino',...).
+    # roots a substituent prefix (``_hetero_root_leaf``: 'methoxy', '(R)amino', ...).
     if (ctx.book_forms and path and not a_chain_licensed(mol, path)
             and hetero_roots_composable(mol, path, group_leaves=ctx.chain_forms,
                                         lambda_atoms=ctx.lambda_atoms)
@@ -3627,7 +3627,7 @@ def _pick_chain_path(ctx: _Ctx, component: FrozenSet[int],
         u = _farthest_from(ctx, seed, component)
         path = _farthest_path_from(ctx, u, component)
         # Free choice of numbering direction: lowest locants to heteroatoms,
-        # then unsaturation, then simplified) substituent attachment
+        # then unsaturation, then (simplified) substituent attachment
         # points, then a canonical-rank tie-break -- an all-carbon saturated
         # chain ties on the first two, so without the third tier a branch
         # could be numbered from the wrong end (e.g. 2-methylbutane emitted
@@ -3644,18 +3644,18 @@ def _longest_chain_through(ctx: _Ctx, start: int, component: FrozenSet[int],
                            path_from_start: List[int]) -> List[int]:
     """The chain of a substituent group whose free valence is on ``start``, an atom that does not end
     the longest chain: "Names for simple substituent groups other than those described in
-     are formed according to method (2) of " (the Blue Book), the free valence
-    taking a locant of the chain ('propan-2-yl (preferred prefix)', not '1-methylethyl',:15830; the
-    section is "GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS",:15800). The chain is the
+    are formed according to method (2) of " (the Blue Book), the free valence
+    taking a locant of the chain ('propan-2-yl (preferred prefix)', not '1-methylethyl'; the
+    section is "GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS"). The chain is the
     longest through ``start``: its two longest arms, numbered so that the free valence (with the
     other suffix-like sites, as ``_chain_score`` orders them) and then the heteroatoms, the multiple
     bonds and the branches take the lowest locants. ``path_from_start`` (the longest chain that
-    ENDS at ``start``) is the answer when ``start`` has one arm only, the alkyl groups).
+    ENDS at ``start``) is the answer when ``start`` has one arm only (the alkyl groups).
 
-    A chain ends on carbon or on P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga, In, Tl,
-    :6465), so an arm that would end on O, S or N (a carbonyl oxygen, an imine nitrogen) is cut back
+    A chain ends on carbon or on P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga, In, Tl (
+    ), so an arm that would end on O, S or N (a carbonyl oxygen, an imine nitrogen) is cut back
     to its last such atom; and the chain of ``path_from_start`` is kept when it is licensed ('a'
-    chains:,:23348) and the longer one is not."""
+    chains:) and the longer one is not."""
     mol = ctx.mol
     arms = []
     for nb in _tree_neighbors(ctx, start, component):
@@ -3677,7 +3677,7 @@ def _longest_chain_through(ctx: _Ctx, start: int, component: FrozenSet[int],
 
 def _dinuclear_carbon_parent(n: int, unsaturation: Dict) -> Optional[str]:
     """'ethene' / 'ethyne' for a skeleton of two carbon atoms with its one multiple bond, else None:
-     (d) (the Blue Book), the bond takes no locant; the decision is
+    (the Blue Book), the bond takes no locant; the decision is
     ``composition_primitives.bond_locant_omitted_on_dinuclear_chain``. The caller has checked that
     no replacement ('a') prefix follows, so the count is a count of carbon atoms."""
     from ..data.chain_names import get_chain_prefix
@@ -3731,7 +3731,7 @@ def _chain_spine_from_path(ctx: _Ctx, component: FrozenSet[int],
         parent_block = _dinuclear_carbon_parent(n, unsaturation) or parent_block
     core = hetero_prefix + parent_block
     if hetero_prefix and not a_chain_licensed(mol, path):
-        # (the Blue Book), (:23348): an 'a' chain the book does
+        # (the Blue Book),: an 'a' chain the book does
         # not allow is valid but never part of a PIN (see terminal_fragment)
         from ..data.chain_names import get_chain_prefix
         from ..metrics.provenance import record_non_pin_fragment
@@ -3747,8 +3747,8 @@ def _chain_score(ctx: _Ctx, order: List[int], component: Optional[FrozenSet[int]
     hetero = [i + 1 for i, a in enumerate(order)
               if mol.GetAtomWithIdx(a).GetAtomicNum() != 6]
     # NUMBERING (the Blue Book), criterion (c) "principal characteristic groups and
-    # free valences (suffixes)" (:3256): a cumulative ionic suffix ('-ylium', '-ium', '-ide',
-    # (2),:4777) is decided before unsaturation (e) and the detachable prefixes (f)
+    # free valences (suffixes)": a cumulative ionic suffix ('-ylium', '-ium', '-ide',
+    #) is decided before unsaturation (e) and the detachable prefixes (f)
     ionic_atoms = {s['atom_idx'] for s in ctx.cation_sites + ctx.anion_sites} | ctx.poly_radical_atoms
     if free_valence is not None:
         ionic_atoms = ionic_atoms | {free_valence}    # the free valence is a suffix of the same criterion (c)
@@ -3793,7 +3793,7 @@ def _is_cyano_root(mol, j: int) -> bool:
     unlabelled carbon with exactly two heavy neighbours, one of them a neutral terminal
     nitrogen bonded by a triple bond. The group is the 'cyano' prefix when another group
     has priority for citation as the principal characteristic group, which is always so
-    in this floor, the Blue Book: "the -CN group is designated by the
+    in this floor (the Blue Book: "the -CN group is designated by the
     preferred prefix 'cyano'")."""
     atom = mol.GetAtomWithIdx(j)
     if (atom.GetSymbol() != "C" or atom.GetFormalCharge() or atom.GetIsotope()
@@ -3936,7 +3936,7 @@ def _farthest_path_from(ctx: _Ctx, start: int, component: FrozenSet[int],
 
 
 # ===========================================================================
-# Skeletal ('a') replacement prefix citation order)
+# Skeletal ('a') replacement prefix (citation order)
 # ===========================================================================
 
 def _build_hetero_prefix(mol, spine_order: List[int], atom_to_locant: Dict[int, int],
@@ -3957,9 +3957,9 @@ def _build_hetero_prefix(mol, spine_order: List[int], atom_to_locant: Dict[int, 
     # (a phosphinate P) OUT of this chain-threading path entirely before it
     # ever reaches here -- so this function stays as it was for every atom but a radical centre.
     # A skeletal atom that is a divalent or trivalent radical centre cites its bonding number after its
-    # locant, the Blue Book; the form is that of "Homogeneous acyclic parent
+    # locant (the Blue Book; the form is that of "Homogeneous acyclic parent
     # hydrides other than hydrocarbons and boron hydrides", the Blue Book, '2,5λ4,8,11-tetrathiadodecane
-    # (PIN)',:8056: the symbol follows the locant, an atom of standard valence cites none); ``lambda_atoms``
+    # (PIN)',: the symbol follows the locant, an atom of standard valence cites none)``lambda_atoms``
     # is ``_Ctx.lambda_atoms`` and an atom it does not list is cited as it always was.
     from ..rules.lambda_convention import format_lambda_token
     by_element: Dict[str, List[Tuple[int, Optional[int]]]] = {}
@@ -4018,7 +4018,7 @@ _INTERNAL_CHARGE_LEAF_TOKENS = frozenset(
 
 
 #: The substituent prefix of the mononuclear parent hydride of an element that has a divalent or trivalent
-#: radical centre "Mononuclear and acyclic parent hydrides", the Blue Book: 'boranyl',
+#: radical centre ("Mononuclear and acyclic parent hydrides", the Blue Book: 'boranyl',
 #: 'silyl', 'azanyl', 'methyl'), which the lambda convention cites with the bonding number of the
 #: centre: 'λ1-boranyl'.
 _LAMBDA_LEAF_STEM = {
@@ -4033,7 +4033,7 @@ def _leaf_shortcut(mol, component: FrozenSet[int], attach_hint: int,
     generic chain/replacement machinery. Returns ``(token, atom_ids)`` or
     ``None`` (fall through to generic construction). ``lambda_atoms`` is ``_Ctx.lambda_atoms``: a
     one-atom group whose atom is a divalent or trivalent radical centre cites its bonding number
-    (P-71.2.5, ``rules.lambda_convention.radical_lambda_bonding_number``): 'λ1-boranyl'."""
+    (``rules.lambda_convention.radical_lambda_bonding_number``): 'λ1-boranyl'."""
     # Task B2b: nitro is checked FIRST, before the generic charge guard just
     # below -- its charges are INTERNAL (excluded from
     # ``perception.ions.get_ion_sites``'s genuine-ion-site perception), so
@@ -4055,13 +4055,13 @@ def _leaf_shortcut(mol, component: FrozenSet[int], attach_hint: int,
     diazo = _diazo_shortcut(mol, component, attach_hint)
     if diazo is not None:
         return diazo
-    # M2 inc2: the nitrate ester ``-O-[N+](=O)[O-]`` preselected
+    # M2 inc2: the nitrate ester ``-O-[N+](=O)[O-]`` (preselected
     # ``nitrooxy``; its N+/O- are internal charges get_ion_sites strips).
     # Attached via the ester O, exactly the four ester-O/N/=O/O- atoms.
     nitrooxy = _nitrooxy_shortcut(mol, component, attach_hint)
     if nitrooxy is not None:
         return nitrooxy
-    # M2 inc3: the isocyanide ``R-[N+]#[C-]`` ``isocyano``; R-N=C has
+    # M2 inc3: the isocyanide ``R-[N+]#[C-]`` (``isocyano``; R-N=C has
     # no uncharged depiction, so its C-/N+ are internal -- reclassified as
     # such in ``perception.ions`` so ``get_ion_sites`` strips them here).
     isocyano = _isocyano_shortcut(mol, component, attach_hint)
@@ -4091,7 +4091,7 @@ def _leaf_shortcut(mol, component: FrozenSet[int], attach_hint: int,
     others = [n.GetIdx() for n in atom.GetNeighbors()
               if n.GetIdx() in component and n.GetAtomicNum() > 1]
 
-    # Single heavy atom leaf: F/Cl/Br/I/-OH/=O/-NH2/=NH/-SH/=S/....
+    # Single heavy atom leaf: F/Cl/Br/I/-OH/=O/-NH2/=NH/-SH/=S/... .
     # Disambiguate single vs. double attachment from the ACTUAL bond order to
     # the (excluded) outside parent atom -- never guessed from H count, which
     # would misclassify monovalent halogens (0 implicit H, always a single
@@ -4108,7 +4108,7 @@ def _leaf_shortcut(mol, component: FrozenSet[int], attach_hint: int,
                 stem = _LAMBDA_LEAF_STEM.get(sym)
                 if order == 1 and stem is not None:
                     return f"{LAMBDA}{lam}-{stem}", frozenset(component)
-                if order == 2 and stem is not None:   # '=[Si]': the group 'λ2-silylidene',
+                if order == 2 and stem is not None:   # '=[Si]': the group 'λ2-silylidene'
                     return f"{LAMBDA}{lam}-{stem[:-2]}ylidene", frozenset(component)
                 return None
             if order == 1 and sym in _LEAF_SINGLE:
@@ -4155,7 +4155,7 @@ def _leaf_shortcut(mol, component: FrozenSet[int], attach_hint: int,
 
 
 # (composed-charge): charged terminal-atom substituent prefixes
-# anionic / cationic substituent prefixes). In THIS module's
+# (anionic / cationic substituent prefixes). In THIS module's
 # skeletal-replacement construction the carbonyl/sulfonyl/phosphoryl ``=O`` of a
 # carboxylate/sulfonate/phosphonate is THREADED INTO the parent skeleton (as an
 # ``oxa``/etc. atom + ``-ene``), which leaves the anionic ``[O-]`` as a bare,
@@ -4291,30 +4291,30 @@ def _nitro_shortcut(mol, component: FrozenSet[int], attach_hint: int):
 # --- skeleton-membership ALLOW-LIST (M1: the composition-correctness lever) --
 #
 # WHICH elements MAY thread the chain spine, as a closed ALLOW-LIST rather than
-# a growing list of per-element/per-shape EXCLUSIONS (halogen,...). Derived
+# a growing list of per-element/per-shape EXCLUSIONS (halogen, ...). Derived
 # DIRECTLY from ``REPLACEMENT_TERMS`` -- the same table ``_build_hetero_prefix``
 # uses to SPELL a skeletal heteroatom -- plus carbon. This tie is the whole
 # point and the 0-wrong-critical invariant:
 #
-# * Every element ``_build_hetero_prefix`` can spell IS in the allow-list, so
-# the allow-list can NEVER drop a legitimate skeletal heteroatom (which
-# would regress a correct name) -- membership and spellability are the same
-# set BY CONSTRUCTION, they cannot drift apart.
-# * Every element it CANNOT spell (a halogen, a metal, a noble gas, Al/Ga/In/
-# Tl, At, an exotic-valence centre,...) is OUT. Such an atom threaded into
-# the spine was COUNTED in the chain length (a phantom carbon) yet SILENTLY
-# SKIPPED by ``_build_hetero_prefix`` (``if sym in REPLACEMENT_TERMS``) --
-# i.e. dropped, yielding a name of a DIFFERENT constitution. The terminal
-# halogen was one instance (CHF2 -> ``1-fluoroethan-1-yl``, commit
-# d3590326); this allow-list closes the WHOLE class in one check.
+#   * Every element ``_build_hetero_prefix`` can spell IS in the allow-list, so
+#     the allow-list can NEVER drop a legitimate skeletal heteroatom (which
+#     would regress a correct name) -- membership and spellability are the same
+#     set BY CONSTRUCTION, they cannot drift apart.
+#   * Every element it CANNOT spell (a halogen, a metal, a noble gas, Al/Ga/In/
+#     Tl, At, an exotic-valence centre, ...) is OUT. Such an atom threaded into
+#     the spine was COUNTED in the chain length (a phantom carbon) yet SILENTLY
+#     SKIPPED by ``_build_hetero_prefix`` (``if sym in REPLACEMENT_TERMS``) --
+#     i.e. dropped, yielding a name of a DIFFERENT constitution. The terminal
+#     halogen was one instance (CHF2 -> ``1-fluoroethan-1-yl``, commit
+#     d3590326); this allow-list closes the WHOLE class in one check.
 #
 # Excluded atoms become off-spine substituent branches (``_discover_branches``
 # -> ``_leaf_shortcut``): a monovalent halogen renders as ``fluoro``/``chloro``/
-# ``bromo``/``iodo`` /; an element with no leaf/branch spelling
+# ``bromo``/``iodo`` (/); an element with no leaf/branch spelling
 # fails CLOSED (the whole call voids -> abstain), never a phantom-carbon name.
 # The skeleton is carbon plus the 'a'-replacement elements, with Orthonym's own
 # (organic-only) replacement table (organometallic 'a'-replacement is out of
-# scope,. Blue Book
+# scope). Blue Book
 # / ('a'-replacement skeletal-element set).
 _SKELETAL_SPINE_ELEMENTS = frozenset({"C"}) | frozenset(REPLACEMENT_TERMS)
 
@@ -4368,7 +4368,7 @@ def _is_nitro_root(mol, j: int) -> bool:
 
 
 # ===========================================================================
-# M2: organic azide -N=[N+]=[N-] (<-> resonance twin -[N-]-[N+]#N)
+# M2: organic azide  -N=[N+]=[N-]  (<-> resonance twin  -[N-]-[N+]#N)
 # ===========================================================================
 
 def _azide_nitrogens(mol, alpha_idx: int):
@@ -4389,7 +4389,7 @@ def _azide_nitrogens(mol, alpha_idx: int):
     ('N-azido-N-methylmethanamine', '3-[4-(azidoamino)phenyl]propanoic acid'). "N-SUBSTITUTION OF
     AMINES AND IMINES BY HETEROATOMS" (the Blue Book): "substitution on the nitrogen atom of amines
     and imines was allowed for all characteristic groups cited as prefixes (see Table 5.1)"; "AZIDES"
-    (:25989): the group is the prefix 'azido'. Only the host is outside the group; ``_azide_shortcut``
+    : the group is the prefix 'azido'. Only the host is outside the group``_azide_shortcut``
     takes it as the one outside neighbour."""
     a = mol.GetAtomWithIdx(alpha_idx)
     if a.GetSymbol() != "N" or a.GetTotalNumHs() != 0:
@@ -4433,7 +4433,7 @@ def _is_azide_root(mol, j: int) -> bool:
 def _azide_shortcut(mol, component: FrozenSet[int], attach_hint: int):
     """``-N=[N+]=[N-]`` (or its resonance twin) attached via N_alpha, exactly
     the three azide nitrogens -- rendered as the ``azido`` substituent prefix
-     / internal charge; OPSIN-RT-verified: ``azidobenzene`` and
+    (/ internal charge; OPSIN-RT-verified: ``azidobenzene`` and
     ``1-azidohexane`` both parse back to the input constitution). Returns
     ``("azido", atom_ids)`` or ``None`` (fall through)."""
     if len(component) != 3:
@@ -4451,7 +4451,7 @@ def _azide_shortcut(mol, component: FrozenSet[int], attach_hint: int):
 
 
 # ===========================================================================
-# M2: diazo >C=[N+]=[N-] (<-> resonance twin >C(-)-[N+]#N)
+# M2: diazo  >C=[N+]=[N-]  (<-> resonance twin  >C(-)-[N+]#N)
 # ===========================================================================
 
 def _diazo_nitrogens(mol, beta_idx: int):
@@ -4500,7 +4500,7 @@ def _is_diazo_root(mol, j: int) -> bool:
 
 def _diazo_shortcut(mol, component: FrozenSet[int], attach_hint: int):
     """``=[N+]=[N-]`` (or its resonance twin) attached via N_beta to a parent
-    carbon -- rendered as the ``diazo`` substituent prefix; OPSIN-
+    carbon -- rendered as the ``diazo`` substituent prefix (OPSIN-
     RT-verified: ``ethyl 2-diazoacetate`` and ``(diazomethyl)benzene`` both parse
     back to the input). Returns ``("diazo", atom_ids)`` or ``None``.
 
@@ -4521,7 +4521,7 @@ def _diazo_shortcut(mol, component: FrozenSet[int], attach_hint: int):
 
 
 # ===========================================================================
-# Diazonium R-[N+]#N (<-> resonance twin R-N=[N+]) (rendered ``diazonio``)
+# Diazonium  R-[N+]#N  (<-> resonance twin  R-N=[N+])  (rendered ``diazonio``)
 # ===========================================================================
 
 def _diazonium_nitrogens(mol, alpha_idx: int):
@@ -4559,7 +4559,7 @@ def _is_diazonium_root(mol, j: int) -> bool:
 
 def _diazonium_leaf(mol, component: FrozenSet[int], attach_hint: int):
     """``R-[N+]#N`` attached via its first nitrogen -- the ``diazonio`` substituent prefix:
-     CATIONIC PREFIX NAMES (the Blue Book), example:42318 'diazyn-1-ium-1-yl
+    CATIONIC PREFIX NAMES (the Blue Book), example 'diazyn-1-ium-1-yl
     (preselected prefix) diazonio'; OPSIN reads ``5-diazonio-pyrimidine-2,4(1H,3H)-dione`` as
     the cation. Returns ``("diazonio", atom_ids, charged_atom_ids)`` or ``None``."""
     if len(component) != 2:
@@ -4571,7 +4571,7 @@ def _diazonium_leaf(mol, component: FrozenSet[int], attach_hint: int):
 
 
 # ===========================================================================
-# M2 inc2: nitrate ester -O-[N+](=O)[O-] (rendered ``nitrooxy``,
+# M2 inc2: nitrate ester -O-[N+](=O)[O-] (rendered ``nitrooxy``)
 # ===========================================================================
 
 def _nitrooxy_atoms(mol, ester_o_idx: int):
@@ -4641,7 +4641,7 @@ def _is_nitrooxy_root(mol, j: int) -> bool:
 
 def _nitrooxy_shortcut(mol, component: FrozenSet[int], attach_hint: int):
     """``-O-[N+](=O)[O-]`` attached via the ester O, exactly the four nitrate-
-    ester atoms -- rendered as the ``nitrooxy`` substituent prefix
+    ester atoms -- rendered as the ``nitrooxy`` substituent prefix (
     preselected; OPSIN-RT-verified: ``nitrooxymethane`` and ``1-(nitrooxy)ethane``
     both parse back to the input constitution). Returns ``("nitrooxy", atom_ids)``
     or ``None`` (fall through). The N+/O- are internal charges (tracked as
@@ -4661,7 +4661,7 @@ def _nitrooxy_shortcut(mol, component: FrozenSet[int], attach_hint: int):
 
 
 # ===========================================================================
-# M2 inc3: isocyanide R-[N+]#[C-] (rendered ``isocyano``,
+# M2 inc3: isocyanide R-[N+]#[C-] (rendered ``isocyano``)
 # ===========================================================================
 
 def _isocyanide_atoms(mol, n_idx: int):
@@ -4704,10 +4704,10 @@ def _is_isocyano_root(mol, j: int) -> bool:
 
 def _isocyano_shortcut(mol, component: FrozenSet[int], attach_hint: int):
     """``R-[N+]#[C-]`` attached via N, exactly the two isocyanide atoms --
-    rendered as the ``isocyano`` substituent prefix; OPSIN-RT-verified:
+    rendered as the ``isocyano`` substituent prefix (OPSIN-RT-verified:
     ``isocyanobenzene`` and ``isocyanomethane`` both parse back to the input).
     Returns ``("isocyano", atom_ids)`` or ``None`` (fall through). The C-/N+ are
-     internal charges (get_ion_sites strips them; tracked as
+    internal charges (get_ion_sites strips them; tracked as
     ``internal_atoms`` via ``_INTERNAL_CHARGE_LEAF_TOKENS``)."""
     if len(component) != 2:
         return None
@@ -4724,7 +4724,7 @@ def _isocyano_shortcut(mol, component: FrozenSet[int], attach_hint: int):
 
 
 # ===========================================================================
-# M2 inc4: semipolar oxide X(+)-[O-] (X in N/P/S) -- ``oxido`` + ``-ium``
+# M2 inc4: semipolar oxide  X(+)-[O-]  (X in N/P/S) -- ``oxido`` + ``-ium``
 # aromatic / amine N-oxide, phosphine oxide, sulfoxide
 # ===========================================================================
 
@@ -4790,7 +4790,7 @@ def _resolve_internal_oxide_suffix(
     return the ``-<locants>-[di/tri...]ium`` suffix text and the cation atom ids
     (recorded ``internal_atoms``, NOT ``charged`` -- these are internal charges
     get_ion_sites strips, so they are invisible to ``_resolve_spine_charge``).
-    Returns ``(None, frozenset)`` when the spine carries none.
+    Returns ``(None, frozenset())`` when the spine carries none.
 
     The paired ``oxido`` anions are rendered as ordinary branch leaves
     (``_semipolar_oxido_shortcut``); this only adds the cation's ``-ium``, so the
@@ -4820,7 +4820,7 @@ def _phosphinate_oxide_leaf_shortcut(mol, component: FrozenSet[int], attach_hint
     """``-P(=O)([O-])(H)`` (a phosphinate: P-V, one explicit P-H), attached
     via P to exactly one outside atom by a single bond -- 3 atoms, mirroring
     ``_nitro_shortcut``'s shape. Named directly as the SUBSTITUTIVE
-    ``(oxido(oxo)phosphanyl)`` prefix mononuclear-hydride substituent
+    ``(oxido(oxo)phosphanyl)`` prefix (mononuclear-hydride substituent
     group ``phosphanyl`` = ``-PH2``, with ``oxo``/``oxido`` replacing two of
     its three H's, one remaining) rather than through the generic chain /
     ``_build_hetero_prefix`` replacement-nomenclature machinery.
@@ -4907,7 +4907,7 @@ def _is_phosphinate_oxide_root(mol, j: int) -> bool:
 
 
 # ===========================================================================
-# P / S oxoacid groups (phosphono, sulfooxy, [(alkoxy)(hydroxy)phosphoryl]oxy,...)
+# P / S oxoacid groups (phosphono, sulfooxy, [(alkoxy)(hydroxy)phosphoryl]oxy, ...)
 # ===========================================================================
 
 def _oxoacid_groups_all_nameable(mol) -> bool:

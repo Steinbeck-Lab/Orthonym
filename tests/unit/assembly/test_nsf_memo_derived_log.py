@@ -202,8 +202,8 @@ def _nested_body(depth):
         pv.record_non_pin_fragment("frag-%d" % level)
         pv.record_derived_non_pin_fragment("frag-%d tail" % level, "derived-%d" % level)
         if level < depth:
-            run_.ask(level + 1, mol)            # named for the sort key...
-            run_.ask(level + 1, mol)            #... and again for the assembly
+            run_.ask(level + 1, mol)            # named for the sort key ...
+            run_.ask(level + 1, mol)            # ... and again for the assembly
         pv.record_derived_non_pin_fragment("frag-%d tail" % level, "derived-%d" % level)
         return "name-%d" % level
     return body

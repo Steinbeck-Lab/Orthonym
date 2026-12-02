@@ -8,17 +8,17 @@ class TestWave2P1ChainsBVerify:
     """Rows already correct at HEAD — lock them against regression."""
 
     @pytest.mark.parametrize("smiles,expected", [
-        # (d): dialkyl-disulfide PIN is substitutive (BB 27874);
+        # dialkyl-disulfide PIN is substitutive (the Blue Book);
         # no-elision multiplicative parents (di/tri + acetic acid).
         ("C(C)SSCC", "(ethyldisulfanyl)ethane"),
         ("OC(=O)CN(CC(=O)O)CC(=O)O", "2,2',2''-nitrilotriacetic acid"),
         ("OC(=O)COCC(=O)O", "2,2'-oxydiacetic acid"),
-        #: alternate HW stems (N-form iridine/etidine/olidine,
+        # alternate HW stems (N-form iridine/etidine/olidine,
         # no-N form irene/olane).
         ("N1CC1", "aziridine"),
         ("O1CC1", "oxirane"),
         ("N1NNNN1", "pentazolidine"),
-        #: monocyclic hydrocarbon parent (cycloheptatriene).
+        # monocyclic hydrocarbon parent (cycloheptatriene).
         ("C1=CC=CCC=C1", "cyclohepta-1,3,5-triene"),
     ])
     def test_already_correct(self, smiles, expected):
@@ -28,21 +28,21 @@ class TestWave2P1ChainsBVerify:
 @pytest.mark.unit
 class TestP22MultiplierAElision:
     def test_tetrazine_elides_multiplier_a(self):
-        #: 'tetra' + 'aza' -> 'tetraza' -> '...tetrazine'
+        # 'tetra' + 'aza' -> 'tetraza' -> '...tetrazine'
         assert name_compound("N1=NN=NC=C1") == "1,2,3,4-tetrazine"
 
 
 @pytest.mark.unit
 class TestP22AnnuleneMonocyclic:
     def test_cyclodecapentaene(self):
-        # (b) /: mancude 10-membered carbocycle standalone PIN
+        # / mancude 10-membered carbocycle standalone PIN
         assert name_compound("C1=CC=CC=CC=CC=C1") == "cyclodeca-1,3,5,7,9-pentaene"
 
 
 @pytest.mark.unit
 class TestP13FunctionalClassDiolDiester:
     @pytest.mark.parametrize("smiles,expected", [
-        ("CC(=O)OCCOC(C)=O", "ethane-1,2-diyl diacetate"),       # (BB 5066)
+        ("CC(=O)OCCOC(C)=O", "ethane-1,2-diyl diacetate"),       # (the Blue Book)
         ("CCC(=O)OCCOC(=O)CC", "ethane-1,2-diyl dipropanoate"),  #
     ])
     def test_diol_diester(self, smiles, expected):
@@ -52,7 +52,7 @@ class TestP13FunctionalClassDiolDiester:
 @pytest.mark.unit
 class TestP16ParensMultipliedComponent:
     def test_disulfanediyl_di_cyclohexanecarboxylic_acid(self):
-        # (e): functionalized parent hydride WITH LOCANT -> di(cyclohexane-1-carboxylic acid)
+        # functionalized parent hydride WITH LOCANT -> di(cyclohexane-1-carboxylic acid)
         assert name_compound("OC(=O)C1(SSC2(C(=O)O)CCCCC2)CCCCC1") == \
             "1,1'-disulfanediyldi(cyclohexane-1-carboxylic acid)"
 
@@ -61,28 +61,28 @@ class TestP16ParensMultipliedComponent:
 class TestP45SubstitutiveFallthrough:
     # REPRODUCE-FIRST DIVERGENCE (recorded 2026-07-10, HEAD f68ca663):
     # The plan's Task-6 SMILES do NOT match its recorded PINs.
-    # * The "symmetric control" SMILES
-    # OC(=O)c1cc(Cl)ccc1Oc1ccc(C(=O)O)cc1Cl
-    # is NOT symmetric: with the bridge O removed the two arms canonicalise
-    # the same (3-chlorobenzoic acid), but the O ATTACHES ortho-to-COOH on
-    # one ring and para-to-COOH on the other. The two units are therefore
+    #   * The "symmetric control" SMILES
+    #       OC(=O)c1cc(Cl)ccc1Oc1ccc(C(=O)O)cc1Cl
+    #     is NOT symmetric: with the bridge O removed the two arms canonicalise
+    #     the same (3-chlorobenzoic acid), but the O ATTACHES ortho-to-COOH on
+    #     one ring and para-to-COOH on the other. The two units are therefore
     # placed differently relative to the fixed PG -> condition (2)
-    # ("symmetrically substituted") is NOT met, so multiplicative correctly
-    # DECLINES. OPSIN parses the plan's stated PIN
-    # "4,4'-oxybis(2-chlorobenzoic acid)" to a DIFFERENT molecule (the
-    # truly-symmetric witness, which the namer already handles -> see
-    # tests/unit/rules/test_tier5a_multiplicative.py::test_tier5a_multiplicative_heals).
-    # * Both plan SMILES thus require the SUBSTITUTIVE biaryl-ether-diacid
-    # decomposition (owned by the parent-selection cluster), not the
-    # multiplicative path. multiplicative NEVER emits a wrong name here.
+    #     ("symmetrically substituted") is NOT met, so multiplicative correctly
+    #     DECLINES. OPSIN parses the plan's stated PIN
+    #     "4,4'-oxybis(2-chlorobenzoic acid)" to a DIFFERENT molecule (the
+    #     truly-symmetric witness, which the namer already handles -> see
+    #     tests/unit/rules/test_tier5a_multiplicative.py::test_tier5a_multiplicative_heals).
+    #   * Both plan SMILES thus require the SUBSTITUTIVE biaryl-ether-diacid
+    #     decomposition (owned by the parent-selection cluster), not the
+    #     multiplicative path. multiplicative NEVER emits a wrong name here.
     # Disposition: FAIL_CLOSED; both full-molecule assertions ship xfail.
 
     def test_asymmetric_falls_through_to_substitutive(self):
-        #: multiplicative correctly declines (units NOT symmetrically
+        # multiplicative correctly declines (units NOT symmetrically
         # substituted relative to the PG). The substitutive biaryl-ether-diacid
         # path then picks the lowest-locant COOH benzene as parent and names the
         # other acid-bearing aryloxy ring as a '(4-carboxyphenoxy)' prefix
-        # carboxy prefix). OPSIN-verified: the PIN round-trips to
+        # (carboxy prefix). OPSIN-verified: the PIN round-trips to
         # this exact SMILES. (The prior xfail PIN
         # '4-(4-carboxyphenoxy)-2-chlorobenzoic acid' was positionally WRONG.)
         assert name_compound("OC(=O)c1cc(Cl)ccc1Oc1ccc(C(=O)O)cc1") == \
@@ -121,7 +121,7 @@ class TestP45StereoConfigMismatch:
         assert name_compound("C1(=CCCCCCC1)SC1=CCCCCCC1") == "1,1'-sulfanediyldicyclooctene"
 
     def test_mismatched_config_declines_multiplicative(self):
-        #: a sulfanediyl bridge linking two cyclooctene units of DIFFERENT
+        # a sulfanediyl bridge linking two cyclooctene units of DIFFERENT
         # ring-double-bond configuration must NOT be named multiplicatively.
         # name_multiplicative declines. (NOTE: RDKit does not retain E/Z on both
         # 8-membered ring double bonds through the fragment split, so the identity

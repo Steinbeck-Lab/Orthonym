@@ -1,8 +1,8 @@
 """A Hantzsch-Widman name for a ring that has a retained name is no PIN: pyrazole and imidazole.
 
- "Retained names of heteromonocycles" (the Blue Book): "Retained names for 'mancude' heteromonocycles
-... are listed in Table 2.2"; 'imidazole (1H-isomer shown; the PIN is 1H-imidazole)' (:8131), 'pyrazole (1H-isomer
-shown; the PIN is 1H-pyrazole)' (:8154), 'pyrazolidine (PIN)' (:8198), 'imidazolidine (PIN)' (:8207). The other
+"Retained names of heteromonocycles" (the Blue Book): "Retained names for 'mancude' heteromonocycles
+... are listed in Table 2.2"; 'imidazole (1H-isomer shown; the PIN is 1H-imidazole)', 'pyrazole (1H-isomer
+shown; the PIN is 1H-pyrazole)', 'pyrazolidine (PIN)', 'imidazolidine (PIN)'. The other
 isomers keep the retained name with their indicated hydrogen, as '2H-pyran' and '4H-pyran' do. So '4H-1,2-diazole'
 (PIN '4H-pyrazole'), '2H-1,3-diazole' (PIN '2H-imidazole') and '4,5-dihydro-3H-1,2-diazole' (PIN
 '4,5-dihydro-3H-pyrazole') are correct names that are not the PIN.
@@ -24,7 +24,7 @@ _HW_DIAZOLE = re.compile(r"(?:(?<![a-z\]])(?:\d+[aH]*-)?1,[23]-|\[1,[23]\])diazo
 #: the other retained heteromonocycles of Table 2.2 whose names are PINs, in their Hantzsch-Widman form: pyridazine,
 #: pyrimidine and pyrazine ('1,2-/1,3-/1,4-diazine'), piperazine ('1,4-diazinane'), pyrrolidine ('azolidine'), piperidine
 #: ('azinane'), morpholine and thiomorpholine ('1,4-oxazinane', '1,4-thiazinane'): 'pyrrolidine (PIN)', 'morpholine
-#: (PIN)', 'thiomorpholine (S instead of O) (PIN)', 'piperidine (PIN)' (the Blue Book-8200). '1,2-diazinane' and
+#: (PIN)', 'thiomorpholine (S instead of O) (PIN)', 'piperidine (PIN)' (the Blue Book). '1,2-diazinane' and
 #: '1,3-diazinane' have no retained name and are not read.
 _HW_OTHER = re.compile(r"(?:(?<![a-z\]])(?:\d+[aH]*-)?1,[234]-diazin(?!an)"
                        r"|(?<![a-z\]])1,4-diazinan"

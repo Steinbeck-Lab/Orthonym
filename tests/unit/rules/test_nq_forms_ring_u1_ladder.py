@@ -1,6 +1,6 @@
 """Item 12a (task 3): one book spelling that no round trip confirms does not take the ring
-names of the molecule with it. The retry rungs keep the single-ring names,
-the Blue Book;,:23682) before they give up the book forms."""
+names of the molecule with it. The retry rungs keep the single-ring names (
+the Blue Book) before they give up the book forms."""
 
 import pytest
 from rdkit import Chem

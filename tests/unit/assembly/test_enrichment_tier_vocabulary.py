@@ -10,10 +10,10 @@ when the molecule was being named on the **best-effort** tier, and refused
 substituents the best-effort vocabulary can name -- measured, on the same mol /
 fragment / attachment::
 
-    NS(=O)=O False -> 'substituent' (a REFUSAL)
-                            True -> '1-amino-1-oxo-2-oxa-1λ6-thiaeth-1-en-1-yl'
-    c1ccc2c(c1)OCO2 False -> 'substituent'
-                            True -> '7,9-dioxabicyclo[4.3.0]nona-1,3,5-trien-4-yl'
+    NS(=O)=O                False -> 'substituent'   (a REFUSAL)
+                            True  -> '1-amino-1-oxo-2-oxa-1λ6-thiaeth-1-en-1-yl'
+    c1ccc2c(c1)OCO2         False -> 'substituent'
+                            True  -> '7,9-dioxabicyclo[4.3.0]nona-1,3,5-trien-4-yl'
 
 ⚠ **The hard constraint is why the flag arrives from the tier and not from the
 call.** ``_integrate_universal_prefixes`` is shared by PIN-path handlers
@@ -47,7 +47,7 @@ def _clean_naming_session():
 
     Not hygiene theatre -- it is load-bearing for these tests, and it documents a
     real fragility. The namer publishes the tier flag only inside
-    ``if is_top_level_naming:``, and ``is_top_level_naming`` is
+    ``if is_top_level_naming():``, and ``is_top_level_naming()`` is
     ``len(_fragment_guard.visited) == 0``. ``end_naming_session`` clears that set
     only when it is ALREADY empty, so if an exception ever escapes a fragment
     naming without discarding its SMILES, the set stays non-empty for the rest of
@@ -156,7 +156,7 @@ def test_the_flag_does_not_leak_between_namings(monkeypatch):
 @pytest.mark.parametrize("frag_smiles,attach", [
     ("NS(=O)=O", 0),
     # (2H-1,3-benzodioxole left this list: a fused ring system with a ring heteroatom has its
-    # fusion name at every tier,, the Blue Book. dibenzo[b,f]oxepine left it too:
+    # fusion name at every tier, the Blue Book. dibenzo[b,f]oxepine left it too:
     # the fused PIN offer and the multiplied-component fusion build name it at both flags,
     # 'dibenzo[b,f]oxepin-2-yl', pinned in test_dibenzo_oxepine_is_named_at_both_flags below.
     # Both rows below were probed on the tree before and after those lanes: refused at
@@ -200,10 +200,10 @@ def test_dibenzo_oxepine_is_named_at_both_flags(opsin_gate):
     6-9, 9a, 10, 11, 11a).
 
     Governing text: "Identical attached components" (the Blue Book), whose example
-    'dibenzo[c,e]oxepine (PIN)' (:13481) is the same construction (oxepine base component, two
+    'dibenzo[c,e]oxepine (PIN)' is the same construction (oxepine base component, two
     benzo prefixes) with the other pair of peripheral bonds; "Five-membered ring
-    requirement" (:23708): "Fusion nomenclature gives preferred IUPAC names only to compounds
-    having at least two rings of at least five or more members" (:23710), which three rings of 6, 7
+    requirement": "Fusion nomenclature gives preferred IUPAC names only to compounds
+    having at least two rings of at least five or more members", which three rings of 6, 7
     and 6 members satisfy."""
     mol = Chem.MolFromSmiles("c1ccc2c(c1)C=Cc1ccccc1O2")
     frag = list(range(mol.GetNumAtoms()))

@@ -1,7 +1,7 @@
 """F- (DD3) — charged-species suffix generalization, rule-family coverage.
 
 Tests the OUTPUT of the whole class (A8: not literal canary rows), via the public
-``Orthonym.name`` surface so the routing + emitter + suffix composition are all
+``Orthonym().name`` surface so the routing + emitter + suffix composition are all
 exercised end to end:
 
   * ring-N -ium (protonated + N-substituted aromatic demote) with
@@ -27,7 +27,7 @@ def namer():
     return Orthonym(style="pin")
 
 
-# ---: protonated ring-N -ium (in-place neutralization) -------------
+# --- protonated ring-N -ium (in-place neutralization) -------------
 @pytest.mark.parametrize("smiles,expected", [
     ("c1cc[nH+]cc1", "pyridin-1-ium"),
     ("[nH+]1ccccc1", "pyridin-1-ium"),            # different SMILES spelling -> same name
@@ -47,7 +47,7 @@ def test_imidazolium_locant_and_elision(namer):
     assert out.endswith("-3-ium")
 
 
-# ---: N-substituted aromatic ring-N (0 H) demote -------------------
+# --- N-substituted aromatic ring-N (0 H) demote -------------------
 @pytest.mark.parametrize("smiles,expected", [
     ("C[n+]1ccccc1", "1-methylpyridin-1-ium"),
     ("CC[n+]1ccccc1", "1-ethylpyridin-1-ium"),
@@ -56,12 +56,12 @@ def test_n_substituted_aromatic_ring_demote(namer, smiles, expected):
     assert namer.name(smiles) == expected
 
 
-# ---: ring carbanion -ide ------------------------------------------
+# --- ring carbanion -ide ------------------------------------------
 def test_ring_carbanion_ide(namer):
-    assert namer.name("[CH-]1CCCCC1") == "cyclohexanide"  # locant omitted, (c) the Blue Book
+    assert namer.name("[CH-]1CCCCC1") == "cyclohexanide"  # locant omitted, the Blue Book
 
 
-# ---: imine anion -iminide, WITH locant omission ---------
+# --- imine anion -iminide, WITH locant omission ---------
 @pytest.mark.parametrize("smiles,expected", [
     # the Blue Book butaniminide (PIN) -- the imine-position locant is OMITTED
     # (not butan-1-iminide); the =N- anion has no substitutable N-H.
@@ -69,7 +69,7 @@ def test_ring_carbanion_ide(namer):
     ("CCC=[N-]", "propaniminide"),
     ("CC=[N-]", "ethaniminide"),
     # the Blue Book trimethyl-λ5-phosphaniminide (PIN) -- the P,P,P substituent
-    # locants are OMITTED, only one kind of substitutable H on the
+    # locants are OMITTED (only one kind of substitutable H on the
     # sole heteroatom centre); contrast the NEUTRAL As,As,As-... which keeps them.
     ("CP(C)(C)=[N-]", "trimethyl-λ5-phosphaniminide"),
 ])
@@ -84,7 +84,7 @@ def test_iminide_internal_keeps_locant(namer):
     assert namer.name("CC(=[N-])CC") == "butan-2-iminide"
 
 
-# ---: acyclic heteroatom -ide (the nameable heterane families) -----
+# --- acyclic heteroatom -ide (the nameable heterane families) -----
 @pytest.mark.parametrize("smiles,expected", [
     ("C[P-]C", "dimethylphosphanide"),        # P -> phosphane
     ("C[Si-](C)C", "trimethylsilanide"),      # Si -> silane (3-methyl, the -ide)
@@ -103,18 +103,18 @@ def test_unnameable_heterane_fails_closed_not_garbage(namer):
     assert not out.endswith("ide") or "arsan" in out
 
 
-# ---: aryl amine -ium 'e' elision ----------------------------------
+# --- aryl amine -ium 'e' elision ----------------------------------
 @pytest.mark.parametrize("smiles", ["c1ccccc1[NH3+]", "[NH3+]c1ccccc1"])
 def test_anilinium_elision(namer, smiles):
     assert namer.name(smiles) in ("anilinium", "benzenaminium")
 
 
-# ---: azanide preselected anion word -------------------------------
+# --- azanide preselected anion word -------------------------------
 def test_azanide(namer):
     assert namer.name("[NH2-]") == "azanide"
 
 
-# ---: zwitterion cumulative -ium-...-carboxylate ---------------------
+# --- zwitterion cumulative -ium-...-carboxylate ---------------------
 @pytest.mark.parametrize("smiles,expected", [
     ("[O-]C(=O)c1ccc[nH+]c1", "pyridin-1-ium-3-carboxylate"),       # meta (nicotinate)
     ("O=C([O-])c1cccc[nH+]1", "pyridin-1-ium-2-carboxylate"),       # ortho (picolinate)
@@ -152,7 +152,7 @@ def test_neutral_parents_unchanged(namer, smiles, expected):
     assert namer.name(smiles) == expected
 
 
-# --- Code-review hardening (valence gate, / fail-closed,) -
+# --- Code-review hardening (valence gate, / fail-closed) -
 @pytest.mark.parametrize("smiles,neutral_name", [
     # 4-coordinate (over-coordinated) Group-14 metalloid anion = the -uide
     # family, NOT a parent-hydride -ide. The valence gate (degree+H+1 == valence)
@@ -162,7 +162,7 @@ def test_neutral_parents_unchanged(namer, smiles, expected):
     # state a neutral compound, the input is an anion (net -1), so that name drops
     # the charge. 'GENERAL METHODOLOGY' (the Blue Book): "Anions are
     # named in two ways: (1) by using suffixes and endings; (2) by functional class
-    # nomenclature." (:40860: 'elide' for the addition of an electron). No such
+    # nomenclature." (: 'elide' for the addition of an electron). No such
     # name is built for this over-coordinated anion, so the engine declines.
     # Independent check (RDKit InChI, not the engine): the input is
     # an InChIKey (/q-1), 'tetramethylsilane' reads as
@@ -199,7 +199,7 @@ def test_valence_gate_excludes_invalid_arities():
 
 
 def test_heteroatom_hydride_anide_is_the_pin():
-    """ (BB 39765 'dimethylarsanido'): a Group-15 heteroatom-hydride anion
+    """(the Blue Book 'dimethylarsanido'): a Group-15 heteroatom-hydride anion
     (loss of H+ from dimethylarsane/dimethylstibane) IS named with the '-anide'
     parent-hydride suffix — dimethylarsanide / dimethylstibanide are the PINs, NOT
     garbage. The heterane-stem guard only fails closed when the neutral hydride
@@ -217,7 +217,7 @@ def test_unnameable_heteroatom_anion_never_emits_fake_ide():
 
 
 # --- Follow-on fixes: adjacent-N azolium (diazonium mis-class), indicated H,
-# >=3-heteroatom rings, and the -uide / borate family --------------------
+#     >=3-heteroatom rings, and the -uide / borate family --------------------
 @pytest.mark.parametrize("smiles,expected", [
     ("c1cc[nH+][nH]1", "1H-pyrazol-2-ium"),     # was 'pyrazolediazonium'
     ("c1cc[nH+]nc1", "pyridazin-1-ium"),         # was 'pyridazinediazonium'; cation lowest locant
@@ -225,7 +225,7 @@ def test_unnameable_heteroatom_anion_never_emits_fake_ide():
     ("c1c[nH]c[nH+]1", "1H-imidazol-3-ium"),     # indicated H injected (was 'imidazol-3-ium')
 ])
 def test_adjacent_n_azolium_not_diazonium(namer, smiles, expected):
-    """The diazonium check now requires a DOUBLE/TRIPLE N-N bond (P-73.2.2.3), so an
+    """The diazonium check now requires a DOUBLE/TRIPLE N-N bond, so an
     adjacent-N AROMATIC ring cation routes to the ring -ium emitter with the correct
     indicated hydrogen and cation-lowest locant — NOT the bogus '…diazonium'."""
     assert namer.name(smiles) == expected
@@ -261,7 +261,7 @@ def test_triazolium_deterministic(namer, smiles):
     ("[B-](F)(F)(F)F", "tetrafluoroboranuide"),
 ])
 def test_group13_uide_borate(namer, smiles, expected):
-    """ (DD3 Fix 5): a Group-13 centre one bond above its standard valence
+    """(DD3 Fix 5): a Group-13 centre one bond above its standard valence
     bearing the -1 charge is the ate-complex / -uide (tetramethylboranuide,
     tetrafluoroboranuide), named via the substituted-'-uide'-parent emitter."""
     assert namer.name(smiles) == expected
@@ -272,11 +272,11 @@ def test_overcoordinated_silicon_has_no_uide(namer):
     """`C[Si-](C)(C)C` (4-coordinate Si, 0 H) is NOT silanuide (that name adds an H:
     C[SiH-](C)(C)C), and not the neutral organometallic name 'tetramethylsilane', which
     states no charge for a net -1 input (leads L7 / N8c; 'GENERAL METHODOLOGY',
-    the Blue Book,:40860). It has no PIN here, so the PIN tier declines it. The wider
+    the Blue Book). It has no PIN here, so the PIN tier declines it. The wider
     tiers name it by 'ANIONS FORMED BY ADDITION OF HYDRIDE IONS' (the Blue Book),
-    method (2) (:41094): "by adding the suffix 'ide' to a parent hydride in which the bonding
+    method (2): "by adding the suffix 'ide' to a parent hydride in which the bonding
     number at the anionic site is higher than the standard bonding number and is expressed by
-    the λ-convention" -- 'tetramethyl-λ5-silanide', as 'tetramethyl-λ5-phosphanide' (:41106).
+    the λ-convention" -- 'tetramethyl-λ5-silanide', as 'tetramethyl-λ5-phosphanide'.
     Independent check (OPSIN 2.9.0 ``-osmi``, no RDKit of the engine's): the name reads
     C[Si-](C)(C)C, the input, an InChIKey (/q-1); 'tetramethylsilane' reads
     an InChIKey and 'tetramethylsilanuide' C[SiH-](C)(C)C."""
@@ -295,8 +295,8 @@ def test_fg_substituted_ring_cation_fails_closed():
     principal-group FG (-ol/-al). It fails closed (the FG case is /
     territory). Direct emitter check: returns '' rather than a malformed string.
 
-    Program 17: the cation is senior to the group, the Blue Book), which is then a prefix of
-    the ring-'ium' parent ('4-carboxy-1-methylpyridin-1-ium chloride (PIN)':29914), built in one numbering
+    Program 17: the cation is senior to the group (the Blue Book), which is then a prefix of
+    the ring-'ium' parent ('4-carboxy-1-methylpyridin-1-ium chloride (PIN)'), built in one numbering
     (``rules.ring_ium_prefixes``); a hydroxy group on an sp2 ring atom still declines (a tautomer competes)."""
     from rdkit import Chem
     from orthonym.rules.ions import _emit_ring_cumulative_suffix

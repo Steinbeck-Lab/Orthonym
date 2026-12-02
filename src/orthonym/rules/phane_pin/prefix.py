@@ -1,20 +1,20 @@
-"""A linear phane as a substituent group,,,.
+"""A linear phane as a substituent group.
 
 the Blue Book, each line read with ``sed -n``:
 
-* (:16148): "Substituent groups derived from cyclophanes are formed by applying the principles described
+* "Substituent groups derived from cyclophanes are formed by applying the principles described
   above"; the book prints one: ``trimethyl[1^2H-1(6)-pyrana-3,5(1,4),7(1)-tribenzenaheptaphan-7^4-yl]silane (PIN)``
-  (:19325, under: the silane is the parent because Si is senior to O).
-* (:18875) and (:18917) decide which parent is senior. The reader of the spelling check
+  (under the silane is the parent because Si is senior to O).
+* and decide which parent is senior. The reader of the spelling check
   (``validation.spelling.linear_phane``) applies them to the whole structure: its verdict ``as_prefix`` says that the
   phane is not the parent, so the PIN cites it in a prefix. A prefix is built here only for such a structure.
-*: the suffix of a substituent group is its free valence ('yl'); the characteristic groups in it are prefixes.
-  The free valence is a suffix for the numbering (c) to (e)), which ``numbering`` already reads for a suffix group.
+* the suffix of a substituent group is its free valence ('yl'); the characteristic groups in it are prefixes.
+  The free valence is a suffix for the numbering (to (e)), which ``numbering`` already reads for a suffix group.
 
 The fragment of the structure that is the substituent group is read as a molecule of its own, with a dummy atom for the
 parent. The chain is the longest linear phane chain in it (``linear_phane_candidate_chains``), the free valence is on
 one of its skeleton atoms, and everything else in the fragment is a prefix. The labels of the stereogenic units are the
-ones of the whole structure,:44639: the descriptors of a substituent group are cited at the front of its
+ones of the whole structure (: the descriptors of a substituent group are cited at the front of its
 prefix, and a name states the configuration of the whole structure). A fragment whose attachment is a stereogenic unit
 is not built. The name is read back by OPSIN as a radical and compared, with a hydrogen atom for the free valence, to the
 fragment.
@@ -43,7 +43,7 @@ _MEMO: "OrderedDict[int, Tuple[Chem.Mol, Tuple[int, int], Dict[tuple, Optional[s
 
 def _whole_structure_cites_a_prefix(mol: Chem.Mol) -> bool:
     """The reader's verdict for the whole structure is ``as_prefix`` (the PIN is not named by the phane parent) and the
-    PIN is not a multiplicative name with the phane as its central group,:23178: two identical parents hold every
+    PIN is not a multiplicative name with the phane as its central group (: two identical parents hold every
     principal group). Memoised for the last molecule."""
     if _CACHE["mol"] is not mol:
         verdict = linear_phane_pin_expected(mol)

@@ -52,10 +52,10 @@ R102_NAME = "(1R,2S)-1,2-diphenylphospholane"
 R358_NAME = "(1R,2R)-2-[(2R)-2-(diphenylphosphanyl)propyl]-1-phenylphospholane"
 # R665, R322 and R633 after lane/l17 item 7: a count of chiral centres runs on a copy (``perception.stereo.find_chiral_centres``),
 # so the CIP labels the bridged fused builder and the amide parent read are the molecule's own. R665 is named as a bridged fused
-# ring system, which ranks above a von Baeyer system "...the following order: cyclic phane systems > fused ring
+# ring system, which ranks above a von Baeyer system ("...the following order: cyclic phane systems > fused ring
 # systems > bridged fused systems > non-fused bridged systems", the Blue Book; "the bridged fused ring name is preferred to
-# the von Baeyer name",:23883); R322 and R633 are named on the amide (class 11,; "the maximum number of
-# substituents corresponding to the principal characteristic group (suffix)",:18875) and no longer cite it as the 'benzamido'
+# the von Baeyer name"); R322 and R633 are named on the amide (class 11, "the maximum number of
+# substituents corresponding to the principal characteristic group (suffix)") and no longer cite it as the 'benzamido'
 # prefix of a suffix-less purine. Every one is read back to the standard reading of the input by OPSIN's own StdInChIKey (the
 # lone-pair centre included, test_the_other_phosphorus_rows_are_named_at_best_effort below); the bridged fused numbering and
 # prefix order rest on the builder's own derivation (``rules/bridged_fused_pin``), unverified here.
@@ -228,9 +228,9 @@ def test_a_string_the_engine_already_labels_as_written_is_kept(smiles):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # '[(propan-2-yl)oxy]' for '(1-methylethoxy)': "Retained names" (:27665), '(CH3)2CH-O- isopropoxy
-    # 1-methylethoxy (propan-2-yl)oxy (preferred prefix)' (:27683). 'phenyl' precedes 'propan-2-yl' in the order
-    # (:3436), but OPSIN's SMILES of that spelling puts a ring-closure digit on the P, which RDKit reads the other way
+    # '[(propan-2-yl)oxy]' for '(1-methylethoxy)': "Retained names", '(CH3)2CH-O- isopropoxy
+    # 1-methylethoxy (propan-2-yl)oxy (preferred prefix)'. 'phenyl' precedes 'propan-2-yl' in the order
+    #, but OPSIN's SMILES of that spelling puts a ring-closure digit on the P, which RDKit reads the other way
     # (``universal_substituent._prefix_order_fallback``): the name that reads back cites the P-substituent first. It is
     # a valid name, not the PIN; the mechanical '2-methyl-1-oxapropan-1-yl' it replaces is the worse spelling.
     # change-asserted-value: the quote; the read-back below; HEAD spells '1-methylethoxy'.

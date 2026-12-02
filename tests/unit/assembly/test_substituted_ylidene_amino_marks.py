@@ -1,7 +1,7 @@
 """A substituted ylidene on an amino group is enclosed: '[(aminomethylidene)amino]', not '(aminomethylideneamino)'.
 
- "Parentheses" (the Blue Book), (:7232): parentheses around compound prefixes;
-'(diaminomethylidene)amino (preferred prefix)' (:17838), '(aminomethylidene)hydrazinyl' (:34519). The functional-group
+"Parentheses" (the Blue Book),: parentheses around compound prefixes;
+'(diaminomethylidene)amino (preferred prefix)', '(aminomethylidene)hydrazinyl'. The functional-group
 namer of the wider tiers cited a one-word substituted ylidene bare before 'amino'.
 """
 import pytest

@@ -4,14 +4,14 @@
 cleaved the first of the ester bonds that tie, in the order of the atoms of the input. The names of
 the splits differ and the Blue Book ranks them (module docstring of ``tied_splits``):
 
-* (1), "Within the same class, a ring or ring system has seniority over a chain"
-  (the Blue Book), then, "The principal chain has the greater number of skeletal
-  atoms [criterion (b) in ]" (:20938): the acid component;
-*, "The senior ring or ring system has the lowest locants for points of attachment (if a
-  substituent group)" (:21354, 'pyridin-2-yl' before 'pyridin-3-yl'): the alkyl component;
-*, "The preferred IUPAC name is the name that is earlier in alphanumerical order... Then, if
+* "Within the same class, a ring or ring system has seniority over a chain"
+  (the Blue Book), then "The principal chain has the greater number of skeletal
+  atoms [criterion (b) in ]": the acid component;
+* "The senior ring or ring system has the lowest locants for points of attachment (if a
+  substituent group)" ('pyridin-2-yl' before 'pyridin-3-yl'): the alkyl component;
+* "The preferred IUPAC name is the name that is earlier in alphanumerical order ... Then, if
   still there is a choice, numerical locants are considered in the order of their appearance in the
-  name" (:22234).
+  name".
 
 The rows are eval rows (milestone1500, best-effort tier) whose name depended on the atom order.
 """
@@ -33,7 +33,7 @@ ROWS = [
     ("P-44.4.1.9 the free valence at locant 1 and not 11",
      "CCCC(C)O[C@H]1[C@H](C(=C)[C@@H]([C@H]2[C@H]([C@](C[C@@]2(C(=O)[C@H](/C=C/C(C1=O)(C)C)C)OC(=O)C)"
      "(C)OC(=O)C)OC(=O)C)OC(=O)C)OC(=O)C",
-     # DT4-B (2026-11-01): the bicyclic 5/12 system takes its fusion name, the Blue Book), the
+     # DT4-B (2026-11-01): the bicyclic 5/12 system takes its fusion name (the Blue Book), the
      # free valence still at locant 1; OPSIN full-InChIKey exact
      "(1R,2R,3aR,5S,6E,10S,11S,13R,13aS)-2,3a,11,13-tetrakis(acetyloxy)-2,5,8,8-tetramethyl-12-methylidene-4,9-"
      "dioxo-10-[(pentan-2-yl)oxy]-2,3,3a,4,5,8,9,10,11,12,13,13a-dodecahydro-1H-cyclopenta[12]annulen-1-yl acetate"),
@@ -114,7 +114,7 @@ def _choose(mol, group, names, adequate=lambda name, m, b: True):
 
 @pytest.mark.parametrize("reverse", [False, True], ids=["as found", "reversed"])
 def test_the_longer_acid_chain_wins_over_the_earlier_name(reverse):
-    """ (:20938) ranks the parents before (:22234) ranks the names: the split whose
+    """() ranks the parents before ranks the names: the split whose
     acid chain has four atoms wins although its name is later in alphanumerical order."""
     mol = Chem.MolFromSmiles(DIESTER)
     bonds = _ester_bonds(mol)

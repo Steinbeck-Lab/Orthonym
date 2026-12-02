@@ -13,7 +13,7 @@ Key the skip on the file itself::
     from tests.support.local_only import local_only
 
     @local_only("docs/cip_known_limitations.md")
-    def test_reads_the_doc:...
+    def test_reads_the_doc(): ...
 
 The test runs wherever the file exists (the dev tree) and is skipped, with the
 missing path in the reason, where it does not. It is never a blanket skip.

@@ -5,16 +5,16 @@ Acid halides use two-word "functional class" naming:
     {acyl name} {halide word}
 
 Examples:
-    CC(=O)Cl -> acetyl chloride (retained acyl name for C2)
-    CCC(=O)Cl -> propanoyl chloride
+    CC(=O)Cl     -> acetyl chloride (retained acyl name for C2)
+    CCC(=O)Cl    -> propanoyl chloride
     O=C(Cl)c1ccccc1 -> benzoyl chloride (retained acyl name for benzene)
     ClC(=O)CCCC(=O)Cl -> pentanedioyl dichloride (diacid halide)
 
 The acyl name derives from the corresponding acid:
-    ethanoic acid -> ethanoyl (systematic)
-    acetic acid -> acetyl (retained, preferred for C2)
-    formic acid -> formyl (retained, preferred for C1)
-    benzoic acid -> benzoyl (retained, preferred for benzene-attached)
+    ethanoic acid  -> ethanoyl  (systematic)
+    acetic acid    -> acetyl    (retained, preferred for C2)
+    formic acid    -> formyl    (retained, preferred for C1)
+    benzoic acid   -> benzoyl   (retained, preferred for benzene-attached)
 
 Reference: IUPAC 2013 Blue Book, (Acyl halides)
 """
@@ -47,7 +47,7 @@ HALIDE_WORDS = {
     "acyl_azide": "azide",
     "acyl_cyanide": "cyanide",
     "acyl_isocyanate": "isocyanate",
-    "acyl_isothiocyanate": "isothiocyanate",   #,:31468 'oxalyl diisothiocyanate (PIN)'
+    "acyl_isothiocyanate": "isothiocyanate",   # 'oxalyl diisothiocyanate (PIN)'
 }
 
 # Halogen prefix names (for substituent halogens that are NOT part of acid halide)
@@ -58,13 +58,13 @@ HALOGEN_PREFIX = {
 }
 
 # W3-P06: halide functional-class word keyed by element symbol, cited in
-# ALPHABETICAL order bromide < chloride < fluoride < iodide /.
+# ALPHABETICAL order bromide < chloride < fluoride < iodide (/).
 _HALIDE_WORD = {"F": "fluoride", "Cl": "chloride", "Br": "bromide", "I": "iodide"}
 
 
 def _name_carbonyl_dihalide(mol, combined) -> Optional[str]:
-    """: X-CO-Y (X, Y halogens) on a SINGLE carbonic carbon ->
-    'carbonyl <halide word(s)>' (BB 31478/31480: 'carbonyl dichloride',
+    """X-CO-Y (X, Y halogens) on a SINGLE carbonic carbon ->
+    'carbonyl <halide word(s)>' (the Blue Book: 'carbonyl dichloride',
     'carbonyl bromide chloride').
 
     The lone carbon is the carbonic acyl centre: exactly one =O, exactly two
@@ -102,8 +102,8 @@ def _name_carbonyl_dihalide(mol, combined) -> Optional[str]:
 
 
 def _name_oxamoyl_halide(mol, acid_halide_matches, halide_word) -> Optional[str]:
-    """ (retained acyl 'oxamoyl'): H2N-CO-CO-X -> 'oxamoyl <halide>'
-    (BB 31456 'H2N-CO-CO-Br oxamoyl bromide (PIN)'); (:31460-:31462): "The names formyl,
+    """(retained acyl 'oxamoyl'): H2N-CO-CO-X -> 'oxamoyl <halide>'
+    (the Blue Book 'H2N-CO-CO-Br oxamoyl bromide (PIN)');: "The names formyl,
     acetyl, benzoyl, oxalyl, and oxamoyl are retained to generate preferred IUPAC names" for the
     pseudohalides too, so H2N-CO-CO-NCS is 'oxamoyl isothiocyanate' and not 'amino(oxo)acetyl
     isothiocyanate'.
@@ -163,8 +163,8 @@ def _name_oxamoyl_halide(mol, acid_halide_matches, halide_word) -> Optional[str]
 
 
 def _name_carbamoyl_acyl(mol, match, class_word) -> Optional[str]:
-    """ (retained acyl 'carbamoyl'): H2N-CO-Y -> 'carbamoyl <class>'
-    (BB 31488 'H2N-CO-NCO carbamoyl isocyanate (PIN)'); for a halogen Y the amide of
+    """(retained acyl 'carbamoyl'): H2N-CO-Y -> 'carbamoyl <class>'
+    (the Blue Book 'H2N-CO-NCO carbamoyl isocyanate (PIN)'); for a halogen Y the amide of
     the carbonic acid, 'carbonochloridic amide' (``_CARBONOHALIDIC_AMIDE``).
 
     'carbamoyl' is the retained acyl group of carbamic acid (H2N-COOH); its -OH
@@ -225,12 +225,12 @@ def _name_carbamoyl_acyl(mol, match, class_word) -> Optional[str]:
 
 # H2N-CO-X, X a halogen: the amide of a carbonic acid. (the Blue Book:
 # 32699) "Substitution of the aldehydic hydrogen is subject to limitations (see
-# " -- 'Cl-CO-NH2 carbonochloridic amide (PIN) (not 1-chloroformamide)'
-# (:32705-:32707); (:30670) lists -F, -Cl, -Br and -I (:30672), whose names
-# "are derived from carbonic acid by functional replacement nomenclature" (:30674).
+#)" -- 'Cl-CO-NH2 carbonochloridic amide (PIN) (not 1-chloroformamide)'
+#; lists -F, -Cl, -Br and -I, whose names
+# "are derived from carbonic acid by functional replacement nomenclature".
 # User ruling D1 (2026-10-02): the printed PIN is followed, against the 'carbamoyl'
-# acyl halides of (:31474). The pseudohalides keep their printed PINs
-# ('carbamoyl isocyanate',:31488; 'carbamoyl cyanide',:34858), and the N-substituted
+# acyl halides of. The pseudohalides keep their printed PINs
+# ('carbamoyl isocyanate'; 'carbamoyl cyanide'), and the N-substituted
 # halides keep theirs ('dimethylcarbamoyl chloride').
 _CARBONOHALIDIC_AMIDE = {
     "fluoride": "carbonofluoridic amide",
@@ -248,9 +248,9 @@ def _n_substituted_carbamoyl(mol, acyl_c, n_amide, rest) -> Optional[str]:
     The substituted acyl group of carbamic acid is 'carbamoyl' with its N-substituents
     cited like those of an amino prefix, with no locant: '4-(dimethylcarbamoyl)benzoic
     acid (PIN)' (the Blue Book), '5-methyl-2-[methyl(phenyl)carbamoyl]benzoic acid
-    (PIN)' (:32957), '(dimethylcarbamoyl)hydrazinylidene (preferred prefix)' (:24611,
-    'carbamoyl' is preferred to 'carbonyl',:24613). The ordering and marks
-    come from the one amino-prefix assembler,:7272)."""
+    (PIN)', '(dimethylcarbamoyl)hydrazinylidene (preferred prefix)' (
+    'carbamoyl' is preferred to 'carbonyl'). The ordering and marks
+    come from the one amino-prefix assembler."""
     n_atom = mol.GetAtomWithIdx(n_amide)
     branches = [nb.GetIdx() for nb in n_atom.GetNeighbors() if nb.GetIdx() != acyl_c]
     if not branches or len(branches) > 2 or n_atom.GetTotalNumHs() != 2 - len(branches):
@@ -285,7 +285,7 @@ def _n_substituted_carbamoyl(mol, acyl_c, n_amide, rest) -> Optional[str]:
     return core[:-len("amino")] + "carbamoyl"
 
 
-#: the acid-anion word of a mono-ester of carbonic acid, keyed by the
+# the acid-anion word of a mono-ester of carbonic acid, keyed by the
 # acyl-halide FG type. 'chloride' -> 'carbonochloridate', etc. (OPSIN-verified).
 _CARBONO_HALIDATE_WORDS = {
     "acid_chloride": "carbonochloridate",
@@ -298,7 +298,7 @@ _CARBONO_HALIDATE_WORDS = {
 def name_carbonic_monoester_acyl_halide(
     mol, match, halide_word: str
 ) -> Optional[str]:
-    """/: X-C(=O)-O-R -> '<R> carbono<halide>idate'.
+    """/X-C(=O)-O-R -> '<R> carbono<halide>idate'.
 
     ``match`` is the acyl-halide SMARTS tuple (carbonyl C, carbonyl O, halide).
     Returns None (fail-closed) unless the carbonyl C is a genuine carbonic-acid
@@ -381,18 +381,18 @@ def name_carbonic_monoester_acyl_halide(
 # 'ethanethioyl chloride').
 _IMIDO_THIO_ACYL = {
     # pg -> (ring carbo-form, chain '…an{tail}' tail)
-    "imidoyl_halide": ("carboximidoyl", "imidoyl"),      # =NH (elide alkane 'e')
+    "imidoyl_halide": ("carboximidoyl", "imidoyl"),      # =NH  (elide alkane 'e')
     "carbothioyl_halide": ("carbothioyl", "ethioyl"),    # =S
     "carboselenoyl_halide": ("carboselenoyl", "eselenoyl"),  # =Se
 }
 
 
 def name_imidoyl_thioyl_halide(features) -> Optional[str]:
-    """: R-C(=NH)-X / R-C(=S)-X / R-C(=Se)-X -> the two-word functional
+    """R-C(=NH)-X / R-C(=S)-X / R-C(=Se)-X -> the two-word functional
     class '{parent}carbo{imidoyl|thioyl|selenoyl} {halide}' (ring parent) or
     '{chain-stem}{imidoyl|thioyl|selenoyl} {halide}' (chain parent).
 
-    BB 31438 'cyclohexanecarboximidoyl chloride (PIN)', 31442 'cyclohexane-
+    the Blue Book 'cyclohexanecarboximidoyl chloride (PIN)', 31442 'cyclohexane-
     carbothioyl chloride (PIN)'. Handles a bare cycloalkane ring parent or a bare
     unbranched alkyl chain parent; fails closed (None -> abstain) on an aromatic
     ring, a branch, any extra heteroatom/substituent, or an unknown parent, so a
@@ -414,7 +414,7 @@ def name_imidoyl_thioyl_halide(features) -> Optional[str]:
 
     a = mol.GetAtomWithIdx(acyl_c)
     # The R attachment = the neighbour that is neither the =X chalcogen/imido N nor
-    # the halide: the acyl parent).
+    # the halide (the acyl parent).
     r_atoms_nb = [nb.GetIdx() for nb in a.GetNeighbors()
                   if nb.GetIdx() not in (x_atom, halide_atom)]
     if len(r_atoms_nb) != 1:
@@ -490,8 +490,8 @@ def name_acid_halide(features, scope_out: Optional[dict] = None) -> Optional[str
             ``features.chain_is_parent``, both of which report "chain" on
             ring-parented names. Consumed by ``handlers.acid_halide`` to tell
             ``_inject_stereo_if_missing`` which numbering a front-of-name
-            stereodescriptor block is read in, the Blue Book "NAMING OF
-            STEREOISOMERS", deciding sentence:44643).
+            stereodescriptor block is read in (the Blue Book "NAMING OF
+            STEREOISOMERS", deciding sentence).
 
     Returns:
         IUPAC name string, or None if not an acid halide.
@@ -519,14 +519,14 @@ def name_acid_halide(features, scope_out: Optional[dict] = None) -> Optional[str
     # FG types. name_acid_halide's ``pg`` is a SINGLE senior halide type, so a
     # MIXED diacyl halide (Br-CO-...-CO-Cl) or a mixed ring dicarbonyl would
     # otherwise see only one end and mis-name the other as an oxo+halo
-    # substituent. ``combined`` = [(match, halide_symbol),...] over every type.
+    # substituent. ``combined`` = [(match, halide_symbol), ...] over every type.
     _combined = []
     for _ft, _sym in (("acid_chloride", "Cl"), ("acid_bromide", "Br"),
                       ("acid_fluoride", "F"), ("acid_iodide", "I")):
         for _m in features.functional_groups.get(_ft, []):
             _combined.append((_m, _sym))
 
-    # -3 /: a diacyl DIpseudohalide (NC-CO-CO-CN
+    # -3 (/): a diacyl DIpseudohalide (NC-CO-CO-CN
     # -> 'oxalyl dicyanide'). The pseudohalide contributes its own carbon, so the
     # real-halide-only ``_combined`` list is empty and the diacyl-halide path
     # below cannot see it; handle same-type acyl di-pseudohalides here.
@@ -535,7 +535,7 @@ def name_acid_halide(features, scope_out: Optional[dict] = None) -> Optional[str
         if _dps is not None:
             return _dps
 
-    # / (BB 18114, W2E-P1FC Task 7): the acyl halide of a
+    # / (the Blue Book, W2E-P1FC Task 7): the acyl halide of a
     # MONO-ester of carbonic acid, X-C(=O)-O-R, is the functional-class name
     # '<R> carbono<halide>idate' (benzyl carbonochloridate, ethyl
     # carbonochloridate). The carbonyl C bears exactly: one =O, one halide, and
@@ -555,7 +555,7 @@ def name_acid_halide(features, scope_out: Optional[dict] = None) -> Optional[str
         if _cbm is not None:
             return _cbm
 
-    #: a mononuclear carbonic dihalide X-CO-Y (both halides on one
+    # a mononuclear carbonic dihalide X-CO-Y (both halides on one
     # carbon, no carbon chain) -> 'carbonyl <halide word(s)>'. Checked before the
     # single-acyl path, which would mis-read one halide as a 'halo' substituent
     # ('1-bromoformyl chloride'). The same-halide case (carbonyl dichloride) is
@@ -643,8 +643,8 @@ def name_acid_halide(features, scope_out: Optional[dict] = None) -> Optional[str
     # OPSIN reads back as the saturated `CCC(=O)Cl` skeleton. Locants run from the
     # carbonyl carbon = 1. Geometry is left EMPTY here on purpose: the
     # E/Z block is a stereodescriptor and belongs to the stereo layer, which
-    # cites it at the front of the complete name, the Blue Book "NAMING OF
-    # STEREOISOMERS",:44643); emitting it here too would double-cite it.
+    # cites it at the front of the complete name (the Blue Book "NAMING OF
+    # STEREOISOMERS"); emitting it here too would double-cite it.
     _acyl_atoms = [a for a in chain
                    if a not in consumed_atoms or a in _carbonyl_cs] if chain else []
     if len(_acyl_atoms) > 1 and _acyl_atoms[0] not in _carbonyl_cs:
@@ -669,12 +669,12 @@ def name_acid_halide(features, scope_out: Optional[dict] = None) -> Optional[str
     #, i.e. over the ACYL chain, not over ``features.principal_chain``.
     # For a PSEUDOhalide (cyanide/azide/isocyanate) the pseudo-group contributes
     # its own carbon, which sits at the FRONT of principal_chain
-    # (``[nitrile-C, carbonyl-C,...]`` for ClCCC(=O)C#N), so numbering over
+    # (``[nitrile-C, carbonyl-C, ...]`` for ClCCC(=O)C#N), so numbering over
     # ``chain`` put the substituent one locant too high ('4-chloropropanoyl
     # cyanide' for the 3-chloro PIN; OPSIN then rejected the wrong locant ->
     # abstain). ``_acyl_atoms`` is exactly the acyl chain oriented carbonyl-first
     # (== ``chain`` for a real halide), so it is the correct numbering basis;
-    # fall back to ``chain`` only when it could not be oriented (fail-closed ).
+    # fall back to ``chain`` only when it could not be oriented (fail-closed [] ).
     from ..assembly.composer import _integrate_universal_prefixes
     _sub_chain = _acyl_atoms if _acyl_atoms else chain
     sub_prefix = _integrate_universal_prefixes(
@@ -686,7 +686,7 @@ def name_acid_halide(features, scope_out: Optional[dict] = None) -> Optional[str
 
     if _chain_sized_from_principal_chain:
         _scope('chain')
-    if (sub_prefix := _unlocanted_perhalo_prefix(mol, _sub_chain or (), sub_prefix)):   # (:3007)
+    if (sub_prefix := _unlocanted_perhalo_prefix(mol, _sub_chain or (), sub_prefix)):   #
         return f"{sub_prefix}{acyl_name} {halide_word}"
     return f"{acyl_name} {halide_word}"
 
@@ -756,7 +756,7 @@ def _lowest_locants(cycle: List[int], attach: List[int]) -> List[int]:
 
 
 def _name_benzene_polycarbonyl_halide(mol, combined) -> Optional[str]:
-    """P-65.5.1: >=2 acyl halides on ONE benzene ring ->
+    """>=2 acyl halides on ONE benzene ring ->
     'benzene-{locants}-{mult}carbonyl {mult}{halide}' (benzene-1,2-dicarbonyl
     dichloride). Same-halide only — mixed ring halides fail closed (None)."""
     if len(combined) < 2:
@@ -834,7 +834,7 @@ def _build_acyl_name(chain_length: int, unsaturation=None) -> str:
 
 
 def _name_diacyl_halide_combined(mol, combined, chain, chain_length) -> Optional[str]:
-    """: diacyl halide with an acyl halide at BOTH distinct chain ends
+    """diacyl halide with an acyl halide at BOTH distinct chain ends
     (same or mixed halides) -> '{chain}dioyl <halide word(s)>'.
 
     Halide words are cited in ALPHABETICAL order (bromide < chloride < fluoride <
@@ -856,8 +856,8 @@ def _name_diacyl_halide_combined(mol, combined, chain, chain_length) -> Optional
         halide_part = f"{get_multiplier_prefix(2, words[0])}{words[0]}"
     else:
         halide_part = f"{words[0]} {words[1]}"
-    #: 'oxalyl' is the retained PIN acyl of ethanedioyl (oxalic acid);
-    # the systematic 'ethanedioyl' is the non-preferred form (BB 31448
+    # 'oxalyl' is the retained PIN acyl of ethanedioyl (oxalic acid);
+    # the systematic 'ethanedioyl' is the non-preferred form (the Blue Book
     # 'Cl-CO-CO-Cl oxalyl dichloride (PIN) ethanedioyl dichloride').
     if chain_length == 2:
         return f"oxalyl {halide_part}"
@@ -879,11 +879,11 @@ def _acyl_pseudohalide_ends(mol, features) -> List[tuple]:
 
 
 def _name_diacyl_pseudohalide(mol, ends) -> Optional[str]:
-    """ / (the Blue Book): a diacyl DIpseudohalide with
+    """/ (the Blue Book): a diacyl DIpseudohalide with
     an acyl pseudohalide (cyanide / azide / isocyanate) at BOTH ends of a bare
     diacyl backbone -> 'oxalyl di<class>' (C2) or '{chain}dioyl di<class>'.
     Two different pseudohalides are two class words in alphabetical order: (the Blue Book)
-    'butanedioyl isocyanide isothiocyanate (PIN)' (:31470), as the halides of (:31454).
+    'butanedioyl isocyanide isothiocyanate (PIN)', as the halides of.
 
     NC-CO-CO-CN -> 'oxalyl dicyanide (PIN)'. The real-halide-only ``_combined``
     list used by ``_name_diacyl_halide_combined`` is EMPTY for a pseudohalide (its
@@ -942,7 +942,7 @@ def _name_diacyl_pseudohalide(mol, ends) -> Optional[str]:
     while n is not None:
         backbone.append(n)
         n = parent[n]
-    backbone.reverse()            # c1... c2
+    backbone.reverse()            # c1 ... c2
     # Total heavy-atom accounting: nothing hangs off the diacyl backbone.
     heavy = {a.GetIdx() for a in mol.GetAtoms() if a.GetAtomicNum() > 1}
     if (all_match_atoms | set(backbone)) != heavy:
@@ -955,7 +955,7 @@ def _name_diacyl_pseudohalide(mol, ends) -> Optional[str]:
     from .skeletal_replacement import _acyl_class_words
     class_part = _acyl_class_words([w for _m, w in ends])      # one home for the order and its unprinted pairs
     if chain_length == 2:
-        #: 'oxalyl' is the retained PIN acyl of ethanedioyl.
+        # 'oxalyl' is the retained PIN acyl of ethanedioyl.
         return f"oxalyl {class_part}"
     prefix = get_chain_prefix(chain_length)
     if not prefix:
@@ -1001,7 +1001,7 @@ def get_acid_halide_consumed_atoms(functional_groups: Dict) -> set:
     double-counting (e.g., Cl appearing as both "oyl chloride" and "chloro").
 
     Args:
-        functional_groups: Dict from detect_functional_groups.
+        functional_groups: Dict from detect_functional_groups().
 
     Returns:
         Set of atom indices consumed by acid halide groups.

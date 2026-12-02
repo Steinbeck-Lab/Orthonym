@@ -2,7 +2,7 @@
 
 A ring Si, Ge or B atom that holds fewer bonds than its standard valence and carries the rest as radical electrons
 (a silylene drawn ``[Si]`` in a ring, a ring ``[B]``) is the atom of its parent hydride with a lowered valence, which
-the lambda convention writes: ``2λ2-sila...`` "Nonstandard bonding numbers", the Blue Book: "A nonstandard
+the lambda convention writes: ``2λ2-sila...`` ("Nonstandard bonding numbers", the Blue Book: "A nonstandard
 bonding number of a neutral skeletal atom of a parent hydride is indicated by the symbol 'λn', cited in
 conjunction with an appropriate locant"). The radical electrons are then already cited, and a '-ylidene' beside the lambda cites them a
 second time: the floor's radical rung names the whole heavy-atom set as an '-ylidene' prefix with the centre as its
@@ -124,11 +124,11 @@ def _further_names(mol):
 def _route_names(mol, acyloxy_leaf: bool):
     """The names of the routes of the floor in the spelling the caller is in, in the order they are tried.
 
-    The centres that the lambda convention describes "The λ-convention", the Blue Book: a divalent or
+    The centres that the lambda convention describes ("The λ-convention", the Blue Book: a divalent or
     trivalent one) are cited inside the name; each other centre needs a free valence of the name itself. One such
     centre is the attachment atom of the prefix entry point (a single centre of any kind is that one: the
     '-ylidene' name of the prefix comes first, the lambda name of the whole molecule after it); several are carried
-    by one parent "CHOICE OF PARENT RADICAL", the Blue Book, ``name_universal_polyradical``). A
+    by one parent ("CHOICE OF PARENT RADICAL", the Blue Book``name_universal_polyradical``). A
     monovalent centre that none of these places has no citation, and the molecule keeps its abstention."""
     from ..perception.ions import get_radical_sites
     from .t4_coverage import _final_floor_with_ring_ylidene

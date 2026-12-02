@@ -35,7 +35,7 @@ def test_bridge_and_bridgehead_descriptors_are_verified_pins(smiles, name, tier)
     "C[C@@H]1C[C@H]2c3ccccc3[C@@H]1c1ccccc12",
 ])
 def test_descriptors_opsin_cannot_place_are_declined_at_the_default_tier(smiles):
-    # OPSIN 2.9.0: "Could not find atom that... 9R appeared to be referring to" for the
+    # OPSIN 2.9.0: "Could not find atom that ... 9R appeared to be referring to" for the
     # 9,10 bridgeheads of an 11- or 11,12-substituted 9,10-ethanoanthracene. The default
     # tier declines (never pin_unverified); best-effort keeps its result (an RT-exact
     # name, or none: these two have none).
@@ -68,7 +68,7 @@ def test_a_rejected_bridged_name_leaves_the_von_baeyer_fallback(smiles, monkeypa
 
 
 def test_a_general_bridge_inside_a_larger_name_is_not_a_pin():
-    # Review Focus 1 continued: the package also records 'epithio':14097); the
+    # Review Focus 1 continued: the package also records 'epithio'; the
     # default tier spells the preselected 'sulfano', which is a PIN
     smiles = "CC1=CC2SC1c1ccccc12"
     pin = _row(smiles, "pin")

@@ -12,13 +12,13 @@ von-Baeyer producer). The ``iupac_locants`` maps are OPSIN-authoritative (built 
 Row 4 (``1H-cyclopenta[8]annulene``) is a pure carbocycle and is confirmed to route
 through this same lookup (``1H-indene`` / ``pyrene`` are named by this table too).
 
-Blue Book citations (``the Blue Book Blue Book``; the ``expected`` column of
+Blue Book citations (the Blue Book; the ``expected`` column of
 ``benchmarks/bb_conformance/bb_measure_rows.baseline.jsonl`` IS the verbatim PIN):
-  * 2H-furo[3,2-b]pyran, the Blue Book (PIN)
-  * 2H-1,3-benzoxathiole, the Blue Book (PIN)
-  * pyrrolo[3,2-b]pyrrole, the Blue Book (PIN) [fully mancude, no iH]
-  * 1H-cyclopenta[8]annulene, the Blue Book (PIN)
-  * 1H,3H-thieno[3,4-c]thiophene, the Blue Book (PIN)
+  * 2H-furo[3,2-b]pyran the Blue Book (PIN)
+  * 2H-1,3-benzoxathiole the Blue Book (PIN)
+  * pyrrolo[3,2-b]pyrrole the Blue Book (PIN) [fully mancude, no iH]
+  * 1H-cyclopenta[8]annulene the Blue Book (PIN)
+  * 1H,3H-thieno[3,4-c]thiophene the Blue Book (PIN)
 """
 import shutil
 

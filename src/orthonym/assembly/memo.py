@@ -17,7 +17,7 @@ Design invariants (each is load-bearing for the 0-wrong / byte-identity contract
   every call recomputes. A cache MISS can never corrupt output; only a false HIT
   could, and that is exactly what a COMPLETE key and ``verify`` mode prevent.
 * **``verify`` mode is the continuous completeness check.** It always recomputes
-  and raises:class:`MemoMismatch` the instant a stored value disagrees with a
+  and raises :class:`MemoMismatch` the instant a stored value disagrees with a
   fresh one for the same key -- turning an incomplete key into a loud failure
   rather than a silent wrong name.
 
@@ -101,7 +101,7 @@ prefixes_apart_var = contextvars.ContextVar("orthonym_prefixes_apart", default=F
 
 
 #: Roadmap N5: True (the default) while the writers spell the Blue Book's forms
-#: (``assembly.book_prefixes.book_forms_enabled``); ``book_prefixes.mechanical_forms``
+#: (``assembly.book_prefixes.book_forms_enabled``); ``book_prefixes.mechanical_forms()``
 #: sets it False for a run that wants the spellings before N5. Some of those runs share
 #: one memo scope with the book spellings (the terminal-fragment writer's mechanical
 #: pre-pass, the assembly tier's von Baeyer gate), and their values differ for the same
@@ -227,12 +227,12 @@ def push_scope():
     """Open a memo scope for this (and nested) calls, unless one is already open.
 
     Returns a ContextVar token when THIS call created the scope (the caller owns
-    teardown and must pass the token to:func:`pop_scope`), or ``None`` when a
+    teardown and must pass the token to :func:`pop_scope`), or ``None`` when a
     scope already existed (a nested re-entry -- it shares the outer cache and must
     NOT reset it).
 
-    A scope opened inside:func:`seeded_scopes` starts with the entries it was given (see there), and
-    one opened inside:func:`recording_scopes` is handed to the recorder.
+    A scope opened inside :func:`seeded_scopes` starts with the entries it was given (see there), and
+    one opened inside :func:`recording_scopes` is handed to the recorder.
     """
     if _cache_var.get() is not None:
         return None
@@ -247,7 +247,7 @@ def push_scope():
 
 
 def pop_scope(token):
-    """Tear down the scope created by the matching:func:`push_scope`. A ``None``
+    """Tear down the scope created by the matching :func:`push_scope`. A ``None``
     token (nested re-entry) is a no-op, so only the outermost frame tears down."""
     if token is not None:
         _cache_var.reset(token)
@@ -256,7 +256,7 @@ def pop_scope(token):
 def fresh_scope():
     """An EMPTY copy of the open scope for a computation whose ambient declarations differ from the
     enclosing one's (a scope's caches are keyed on the assumption that they stay what they were when it
-    opened: ``locant_omission.isotopic_naming_scope``). Returns a token for:func:`pop_sandbox`; with no
+    opened: ``locant_omission.isotopic_naming_scope``). Returns a token for :func:`pop_sandbox`; with no
     scope open nothing changes (no caching, as before)."""
     return _cache_var.set({} if _cache_var.get() is not None else None)
 
@@ -276,7 +276,7 @@ _recorders_var = contextvars.ContextVar("orthonym_memo_recorders", default=())
 
 @contextlib.contextmanager
 def recording_scopes():
-    """Collect every top-level memo scope (see:func:`push_scope`) opened in the body, in the order
+    """Collect every top-level memo scope (see :func:`push_scope`) opened in the body, in the order
     opened, in the list it yields. The scopes stay readable after their naming has ended."""
     recorded = []
     token = _recorders_var.set(_recorders_var.get() + (recorded,))
@@ -332,10 +332,10 @@ def push_sandbox(shared=None):
     """Open a throwaway COPY of the current scope for a speculative computation.
 
     Reads still hit what the enclosing scope already holds; writes land in the
-    copy and are discarded by:func:`pop_sandbox`, so the enclosing naming can
+    copy and are discarded by :func:`pop_sandbox`, so the enclosing naming can
     never be served a value the speculation computed in its own context. With no
     scope open, nothing changes (no caching, as before). Always returns a token
-    for:func:`pop_sandbox`.
+    for :func:`pop_sandbox`.
 
     ``shared`` is the copy an earlier speculation of the same family opened
     (:func:`current_scope` reads it back after the first push): the new one reads
@@ -354,7 +354,7 @@ def current_scope():
 
 
 def pop_sandbox(token):
-    """Discard the sandbox opened by the matching:func:`push_sandbox`."""
+    """Discard the sandbox opened by the matching :func:`push_sandbox`."""
     _cache_var.reset(token)
 
 
@@ -395,7 +395,7 @@ def side_put(namespace, key, value) -> None:
 # ---------------------------------------------------------------------------
 # Perf lever A8 (2026-09-13): process-wide cache for the PURE namespaces
 # ---------------------------------------------------------------------------
-# The scope cache above dies with each top-level ``name`` call, so work that is a
+# The scope cache above dies with each top-level ``name()`` call, so work that is a
 # pure function of a STRUCTURE or a NAME is redone for every molecule. Measured over
 # 300 fixed-seed molecules: of the values computed inside a scope, 34 % of
 # ``fg_detect``, 32 % of ``sugar_c_substituted`` and 26 % of the in-process OPSIN
@@ -409,7 +409,7 @@ def side_put(namespace, key, value) -> None:
 # met — but promoting them to this cross-molecule cache is a separate, unmeasured
 # optimization left for later; they stay scope-only for now.
 # In ``verify`` mode nothing is served from here; the value is recomputed and compared
-# exactly as in:func:`cache_or_compute`.
+# exactly as in :func:`cache_or_compute`.
 _PROCESS_MAX = int(os.environ.get("ORTHONYM_PROCESS_CACHE", "20000") or 0)
 _process_cache: "OrderedDict[tuple, object]" = OrderedDict()
 
@@ -434,7 +434,7 @@ def clear_process_cache() -> None:
 def pure_cache_or_compute(namespace, key, compute_fn):
     """Memoise a value that is a pure function of ``key`` for the LIFE OF THE PROCESS.
 
-    Same contract as:func:`cache_or_compute` except that the entry outlives the naming
+    Same contract as :func:`cache_or_compute` except that the entry outlives the naming
     scope. Bounded LRU (``ORTHONYM_PROCESS_CACHE`` entries, default 20,000; ``0``
     disables). ``ORTHONYM_MEMO=off``/``verify`` bypass it exactly as they bypass the
     scope cache. The caller guarantees the key determines the value.
@@ -472,11 +472,11 @@ def cache_or_compute(namespace, key, compute_fn, compared=None):
     """Return the memoized value for ``(namespace, key)``, computing it via
     ``compute_fn`` on a miss.
 
-    * ``ORTHONYM_MEMO=off`` OR no active scope -> always ``compute_fn``
+    * ``ORTHONYM_MEMO=off`` OR no active scope -> always ``compute_fn()``
       (fail-open; never caches).
     * ``on`` -> return the cached value if present, else compute + store + return.
     * ``verify`` -> ALWAYS recompute; if a value is already stored for the key and
-      differs, raise:class:`MemoMismatch`; then store + return the fresh value.
+      differs, raise :class:`MemoMismatch`; then store + return the fresh value.
       ``compared`` (a function of a value) is the part of a value that must agree,
       for a value that also carries what its computation cost (the work units a
       hit replays: a recompute in a warmer scope costs less for the same answer).

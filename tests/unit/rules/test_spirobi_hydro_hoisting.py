@@ -1,14 +1,14 @@
-""" -- hydro / indicated-hydrogen hoisting for 'spirobi' components.
+"""-- hydro / indicated-hydrogen hoisting for 'spirobi' components.
 
 This is the build that unblocked the indane / indoline / isoindoline rename
-, ``the Blue Book``). ``data/fused_heterocycles.py``'s ``name`` field feeds
+(the Blue Book). ``data/fused_heterocycles.py``'s ``name`` field feeds
 TWO consumers: standalone naming, and ``rules/spiro.py::_name_spirobi_core``,
 which used to embed that string verbatim as the spiro component. Renaming the row
 alone therefore produced ``1,2'-spirobi[2,3-dihydro-1H-indene]``, and the obvious
 shortcut ``1,2'-spirobi[1H-indene]`` denotes the UNSATURATED molecule -- a wrong
 STRUCTURE, not a wrong spelling. The gate rejected the first attempt.
 
-**** (``the Blue Book``), verbatim:
+(the Blue Book), verbatim:
 
     Where appropriate the maximum number of noncumulative double bonds is added
     (i.e., the system is made mancude) AFTER CONSTRUCTION OF THE COMPLETE
@@ -19,7 +19,7 @@ STRUCTURE, not a wrong spelling. The gate rejected the first attempt.
 Two consequences are asserted here:
 
   1. The bracket holds the MANCUDE component; saturation is hoisted outside it.
-     Template ``the Blue Book``:
+     Template the Blue Book:
      ``1,3'-dihydro-3H-1lambda6,1'-spirobi[[2,1]benzoxathiole] (PIN)``.
      Every one of the ~20 'spirobi' examples in the Blue Book cites indicated
      hydrogen OUTSIDE the bracket; not one cites it inside.
@@ -30,12 +30,12 @@ Two consequences are asserted here:
      matching, so no indicated hydrogen is needed and the hydro positions are
      2,3 (unprimed) and 1',3' (primed) -- NOT 2,3,2',3'.
 
-Locant order is **** (``the Blue Book``): *"Primed locants are placed
+Locant order is (the Blue Book): *"Primed locants are placed
 immediately after the corresponding unprimed locants in a set arranged in
 ascending order"*, i.e. ``1 < 1' < 2 < 2' < 3 < 3'`` -- NOT every unprimed before
-every primed. Confirmed inside the spirobi section itself by ``the Blue Book``
+every primed. Confirmed inside the spirobi section itself by the Blue Book
 ``2-phospha-3,3'-spirobi[bicyclo[3.3.1]nonane]-6',7-diene (PIN)``, which cites
-``6'`` BEFORE ``7``, and by ``the Blue Book`` ``1'H,2H-1,2'-spirobi[azulene] (PIN)``.
+``6'`` BEFORE ``7``, and by the Blue Book ``1'H,2H-1,2'-spirobi[azulene] (PIN)``.
 
 ★ Every assertion is on the WHOLE emitted name (session a project rule): removing a
 wrong output can unmask a worse generator, so a substring check would not show
@@ -79,7 +79,7 @@ class TestSpirobiHydroHoisting:
         "c1ccc2c(c1)CC1(C2)Cc2ccccc2C1",
     ])
     def test_no_saturation_inside_the_bracket(self, namer, smiles):
-        """/: the bracket holds the MANCUDE ring system only."""
+        """/the bracket holds the MANCUDE ring system only."""
         got = namer.name(smiles)
         bracket = got[got.index("[") + 1:got.rindex("]")]
         assert bracket == "indene", f"bracket must be mancude, got {bracket!r} in {got!r}"
@@ -108,7 +108,7 @@ class TestSpirobiHydroHoisting:
     def test_hydro_locant_order_is_p14_3_5_not_unprimed_first(self, namer):
         """``1',2,3,3'`` and not ``2,3,1',3'``.
 
-         (``the Blue Book``) interleaves: 1 < 1' < 2 < 2' < 3 < 3'. The
+        (the Blue Book) interleaves: 1 < 1' < 2 < 2' < 3 < 3'. The
         superseded gold value used the unprimed-first ordering, which the Blue Book
         (``-6',7-diene``) contradicts.
         """
@@ -150,7 +150,7 @@ class TestFullyMancudeComponentsUnchanged:
 # --------------------------------------------------------------------------
 
 class TestLocantOrderP1435:
-    """``_spirobi_locant_key`` implements (``the Blue Book``) exactly."""
+    """``_spirobi_locant_key`` implements (the Blue Book) exactly."""
 
     def test_primed_sorts_immediately_after_its_own_unprimed(self):
         order = [_spirobi_locant_key(1, 0), _spirobi_locant_key(1, 1),
@@ -164,13 +164,13 @@ class TestLocantOrderP1435:
         assert _spirobi_locant_key(1, 1) < _spirobi_locant_key(2, 0)
 
     def test_lettered_fusion_locant_sorts_after_its_number(self):
-        """: ``4a`` and ``4'a`` follow the plain ``4``, before ``5``."""
+        """``4a`` and ``4'a`` follow the plain ``4``, before ``5``."""
         assert (_spirobi_locant_key(4, 0) < _spirobi_locant_key(4, 1)
                 < _spirobi_locant_key('4a', 0) < _spirobi_locant_key('4a', 1)
                 < _spirobi_locant_key(5, 0))
 
     def test_prime_is_rendered_after_the_NUMBER_not_the_whole_locant(self):
-        """ spells the primed fusion locant ``4'a`` and states
+        """spells the primed fusion locant ``4'a`` and states
         explicitly ``(not 4a')``."""
         assert _spirobi_locant_display(4, 1) == "4'"
         assert _spirobi_locant_display('4a', 1) == "4'a"

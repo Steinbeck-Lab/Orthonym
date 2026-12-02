@@ -1,29 +1,29 @@
-"""Two rings of equal seniority that tie on every criterion that counts or locates groups:, then.
+"""Two rings of equal seniority that tie on every criterion that counts or locates groups: then.
 
 The two rings are joined by one =CH- linker, so either ring is the parent of the name and the other ring
 and the linker are one compound prefix on it ('1-[(4-ethylcyclohexyl)methylidene]-4-methylcyclohexane' and
 '1-ethyl-4-[(4-methylcyclohexylidene)methyl]cyclohexane' name one molecule). ``ring_selection`` has applied
-, (h) and (k), and to the two rings; this is what the book applies next, to the
+and (k), and to the two rings; this is what the book applies next, to the
 two NAMES:
 
 * "the senior parent structure that has the lower locant or set of locants for substituents cited
   as prefixes to the parent structure (other than 'hydro/dehydro' prefixes) in their order of citation in
-  the name" (the Blue Book, under " CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT
-  GROUPS",:21596): the locants of the prefixes as the name cites them, group by group ('1,5,1,6' is lower
+  the name" (the Blue Book, under "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT
+  GROUPS"): the locants of the prefixes as the name cites them, group by group ('1,5,1,6' is lower
   than '1,6,1,5' for 'bromo, (bromomethyl), dichloro', the example '1-bromo-5-(bromomethyl)-1,6-
-  dichlorohexane (PIN)',:22128). Each ring is numbered as (:3219) numbers it: the suffix first (c),
+  dichlorohexane (PIN)'). Each ring is numbered as numbers it: the suffix first (c),
   the prefixes together (f), then the prefix cited first (g).
-* "CRITERIA RELATED ONLY TO SUBSTITUENTS WITH NONSTANDARD BONDING NUMBERS" (:22172) and
-  "CRITERIA RELATED ONLY TO ISOTOPIC MODIFICATION OF SUBSTITUENTS" (:22208) come between the two. They are not
+* "CRITERIA RELATED ONLY TO SUBSTITUENTS WITH NONSTANDARD BONDING NUMBERS" and
+  "CRITERIA RELATED ONLY TO ISOTOPIC MODIFICATION OF SUBSTITUENTS" come between the two. They are not
   worked out: where a prefix has a nonstandard bonding number (a 'lambda' in its name) or an atom of the
   molecule is isotopically modified, a tie of is left undecided.
-* "Criteria related to alphanumerical order of names" (:22234): "The preferred IUPAC name is the name
-  that is earlier in alphanumerical order (see. Alphabetic letters are considered first in the order
+* "Criteria related to alphanumerical order of names": "The preferred IUPAC name is the name
+  that is earlier in alphanumerical order. Alphabetic letters are considered first in the order
   that they appear in the name; all Roman letters are considered before any italic letters, unless the
   latter are used as locants or are a part of a compound or composite locant, for example, 'N' and '4a'.
   Then, if still there is a choice, numerical locants are considered in the order of their appearance in
   the name." The multiplying prefixes are letters of the name ('bromo' is earlier than 'dibromo', the
-  example (1) of,:22243). Two rings of one size and the same principal groups have the same parent
+  example (1) of). Two rings of one size and the same principal groups have the same parent
   hydride and the same suffix, so the letters that decide are those of the prefixes in the order the name
   cites them; a string of letters that is the start of the other is left undecided (the rest of the name,
   which is the same, would decide, and it is not built here).
@@ -100,7 +100,7 @@ def _numbered(cyc: List[int], suffix_atoms: List[int], prefixes: Prefixes,
 def tied_numberings(cyc: List[int], suffix_atoms: List[int], prefixes: Prefixes,
                     groups: Optional[List[Tuple[str, str]]] = None) -> List[Tuple[int, int]]:
     """``(start, step)`` of every numbering of the ring (``cyc`` in the order round the ring) that is lowest by
-     (:3219): the suffix (c), all the prefixes together (f) and, with ``groups`` (``_cited_groups``), the
+    : the suffix (c), all the prefixes together (f) and, with ``groups`` (``_cited_groups``), the
     prefixes in the order the name cites them (g); the numberings the isotopic criterion (i) chooses among."""
     n = len(cyc)
     where = [cyc.index(a) for a in suffix_atoms]
@@ -149,7 +149,7 @@ def named_prefixes(mol, rings: List[Set[int]], group_atoms: Set[int]) -> Optiona
 
 
 def _numerals(text: str) -> Tuple[int, ...]:
-    """The numerals of a name in the order they appear, a stereodescriptor not being one,:3446)."""
+    """The numerals of a name in the order they appear, a stereodescriptor not being one."""
     from ..assembly.naming_utils import strip_alphanumerical_noise
     return tuple(int(x) for x in re.findall(r"\d+", strip_alphanumerical_noise(text.lower())))
 
@@ -205,7 +205,7 @@ def senior_ring_by_names(mol, rings: List[Set[int]], cycles: List[List[int]], su
         if named is None:
             return None
         from ..assembly.locant_omission import skeleton_label_on_atoms
-        #: an isotopic modification of a SUBSTITUENT; the labels of the parents were compared by
+        # an isotopic modification of a SUBSTITUENT; the labels of the parents were compared by
         # (``ring_tie_isotopes``) before began
         outside = [a.GetIdx() for a in mol.GetAtoms()
                    if a.GetIdx() not in rings[0] and a.GetIdx() not in rings[1] and a.GetIdx() not in group_atoms]

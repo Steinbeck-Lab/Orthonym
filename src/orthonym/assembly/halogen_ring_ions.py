@@ -38,9 +38,9 @@ def ring_halogen_hydride_view(mol, ring_set):
 def ring_ion_parent_name(mol, ring_set, parent_ring, atom_to_locant: Dict[int, object]) -> Optional[str]:
     """The ring name ``name_heterocycle`` gives the hydride view of ``mol``'s ring, less the indicated hydrogen
     that stands on the iodonium centre itself: the 'ylium' takes that very hydrogen (with its hydride ion), so
-    the book names the cation of '1H-1lambda3-benziodole' '1lambda3-benziodol-1-ylium (PIN)',
-    the Blue Book), as '5lambda5-quinolizin-5-ylium' (:41700) carries none. An indicated hydrogen on
-    another ring atom stays ('3H-1lambda4-thiophen-1-ylium',:41692)."""
+    the book names the cation of '1H-1lambda3-benziodole' '1lambda3-benziodol-1-ylium (PIN)' (
+    the Blue Book), as '5lambda5-quinolizin-5-ylium' carries none. An indicated hydrogen on
+    another ring atom stays ('3H-1lambda4-thiophen-1-ylium')."""
     from ..rules.heterocycles import name_heterocycle
     name = name_heterocycle(ring_halogen_hydride_view(mol, ring_set), parent_ring)
     return _drop_ylium_indicated_hydrogen(name, mol, ring_set, atom_to_locant)

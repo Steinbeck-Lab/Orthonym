@@ -6,13 +6,13 @@ historically used ``pg_atoms[0]`` as the canonical attachment for ring/chain
 locant comparison, which is wrong for any FG whose SMARTS leads with a
 non-locant-bearing atom. For 5-membered S-S-in-ring heterocycles fused with an
 exocyclic alkyl chain of equal size (e.g. CHEBI:174033 trithiolane), this
-caused the (f) cascade to flip ring->chain incorrectly and silently
+caused the cascade to flip ring->chain incorrectly and silently
 drop the ring sulfurs from the generated name.
 
 a phase surfaced this latent bug by switching ring numbering to true IUPAC
 locants (sulfurs at locants 1,2,4 instead of sorted-fallback). The fix
 introduces ``PG_ATTACHMENT_INDICES`` in ``rules/seniority.py`` and a
-``_pg_attachment_atoms`` helper used by every PG-locant comparison.
+``_pg_attachment_atoms()`` helper used by every PG-locant comparison.
 
 Evidence: `internal notes`
 """
@@ -46,7 +46,7 @@ class TestDisulfideAttachmentRegression:
 class TestDisulfideRingCanaries:
     """Currently-correct disulfide-containing rings that must not regress.
 
-    These are simple cases that bypass the buggy (f) cascade today
+    These are simple cases that bypass the buggy cascade today
     (chain length 0 or 1 -> ring is parent automatically). They serve as
     regression guards: the fix must keep them naming correctly.
     """
@@ -76,12 +76,12 @@ class TestDisulfideRingCanaries:
 class TestAcyclicDisulfideCanaries:
     """Acyclic disulfides use ``a-thia`` replacement nomenclature.
 
-    These do NOT exercise the disulfide-as-PG path through, but they
+    These do NOT exercise the disulfide-as-PG path through but they
     confirm the fix does not perturb the disulfide perception layer.
     """
 
     def test_diethyl_disulfide(self):
-        """``CCSSCC`` -> ``(ethyldisulfanyl)ethane`` (substitutive PIN, (1))."""
+        """``CCSSCC`` -> ``(ethyldisulfanyl)ethane`` (substitutive PIN)."""
         assert name_compound("CCSSCC") == "(ethyldisulfanyl)ethane"
 
 

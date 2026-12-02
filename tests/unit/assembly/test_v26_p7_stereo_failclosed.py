@@ -52,9 +52,9 @@ STEREO_EXPRESSED = [
     # 2026-09-25 (pre-existing-failures plan, Task 5, R17) change-asserted-value:
     # "NAMING OF STEREOISOMERS" (the Blue Book): stereodescriptors of
     # a substituent "are cited at the front of the corresponding prefix", preceded
-    # by the locant -- "[(1R)-1-chloropropyl]benzene (PIN)" (:44668);
-    # (:7478): the stereo parentheses count in the nesting order, hence '[(...)...]';
-    # (c) (:2913): no '1-' on a monosubstituted benzene. OPSIN RT exact;
+    # by the locant -- "[(1R)-1-chloropropyl]benzene (PIN)"
+    #: the stereo parentheses count in the nesting order, hence '[(...)...]';
+    #: no '1-' on a monosubstituted benzene. OPSIN RT exact;
     # TRIAGE rows 123-125.
     ("C[C@H](Cl)COc1ccccc1", "[(2S)-2-chloropropoxy]benzene"),
     ("ClCC[C@@H](Cl)Oc1ccccc1", "[(1R)-1,3-dichloropropoxy]benzene"),
@@ -76,7 +76,7 @@ STEREO_EXPRESSED = [
 # name_general calls, jar absent or present) and cannot witness the guard. This
 # one does (same trace, jar absent, complete tier): the PIN path abstains,
 # name_general returns the certified '2-silylpyridine' (the P1 monocycle
-# producer), the guard's `_validity_gate_jar_present` call in the
+# producer), the guard's `_validity_gate_jar_present()` call in the
 # `_no_jar_abstain` expression runs with every other conjunct True, the name is
 # not adopted, the late recovery's own jar guard also declines, and the output
 # is 'unknown organic compound'. With the jar present the inline block adopts it
@@ -139,13 +139,13 @@ def test_trienyl_resorcinol_no_longer_drops_its_stereo_under_complete(
     and ``needs_stereo_injection`` is correctly False.
 
     Abstaining here would now be OVER-abstention — precisely what this file's own
-    header warns against ("Stereo the engine DOES express... still ship WITH
+    header warns against ("Stereo the engine DOES express ... still ship WITH
     their stereo -- no over-abstention"). The emitted name round-trips EXACTLY:
     fed to the OPSIN jar it returns
     ``CCCCC/C=C\\C/C=C\\C/C=C\\CCCCc1cc(O)cc(O)c1``, the canonical input.
 
     ``### Stereodescriptors used in substitutive nomenclature``
-    (``the Blue Book``): "*In preferred IUPAC names, stereodescriptors,
+    (the Blue Book): "*In preferred IUPAC names, stereodescriptors,
     preceded by a locant, must be cited to specify each stereogenic unit*" — the
     three located ``5Z,8Z,11Z`` descriptors are what that requires.
     """
@@ -156,7 +156,7 @@ def test_trienyl_resorcinol_no_longer_drops_its_stereo_under_complete(
         f"complete must no longer over-abstain on this witness, got {out!r}")
     # All three stereogenic double bonds expressed, in locant order.
     assert "5Z,8Z,11Z" in out, out
-    #...and the guard is still armed: the OLD name would still trip it.
+    # ...and the guard is still armed: the OLD name would still trip it.
     assert needs_stereo_injection(
         Chem.MolFromSmiles(TRIENYL), TRIENYL_DROPPED_NAME) is True
 

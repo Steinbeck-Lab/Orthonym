@@ -15,17 +15,17 @@ the Blue Book, Table 4.1) is left to the producers that choose the principal gro
 form of such a group on a cage that has no senior group (a 'carbamoyl' branch on a parent hydride)
 is not the preferred name, so for those branches the collector declines the cage, as before.
 
- (the Blue Book, section " HALOGEN COMPOUNDS"): "named in two ways: (1) by
-substitutive nomenclature, using the prefixes 'bromo', 'chloro', 'fluoro', and 'iodo'...".
- (:25935, section " NITRO AND NITROSO COMPOUNDS"): "Compounds containing the -NO2
-or -NO group are named by means of the prefixes 'nitro' and 'nitroso'...".
+(the Blue Book, section "HALOGEN COMPOUNDS"): "named in two ways: (1) by
+substitutive nomenclature, using the prefixes 'bromo', 'chloro', 'fluoro', and 'iodo' ...".
+(section "NITRO AND NITROSO COMPOUNDS"): "Compounds containing the -NO2
+or -NO group are named by means of the prefixes 'nitro' and 'nitroso' ...".
 """
 import logging
 from typing import Iterable
 
 logger = logging.getLogger(__name__)
 
-#: returned by:func:`cage_branch_token` for a branch with no honest name: the cage is declined
+#: returned by :func:`cage_branch_token` for a branch with no honest name: the cage is declined
 DECLINE = object()
 
 _HALOGENS = frozenset({9, 17, 35, 53})
@@ -95,7 +95,7 @@ def cage_branch_token(mol, nbr_idx: int, sub_atoms: Iterable[int]):
     ``nbr_idx`` is the branch atom bonded to the cage, ``sub_atoms`` every atom of the branch.
     Returns the token; ``None`` when the collector's own paths decide the branch (it holds no
     heteroatom, it is a plain alkoxy group, or it holds a group that can be the principal
-    characteristic group, which those paths decline); or:data:`DECLINE` when the cascade cannot
+    characteristic group, which those paths decline); or :data:`DECLINE` when the cascade cannot
     name a branch of prefix-only groups, so that the cage is declined.
 
     An O-attached acyloxy or peroxy branch (the macrocycle F3 route) is named through the

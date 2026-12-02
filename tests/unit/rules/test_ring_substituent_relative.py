@@ -2,7 +2,7 @@
 
 The default path of this renderer is PIN-PATH-LIVE (``rules/amides.py`` /
 ``rules/benzene.py`` / ``rules/heterocycles.py`` call it) and pins the gold row
-``[(1r,4r)-4-methylcyclohexyl]benzene`` (BB 48117 family, ``gold_pins.json``
+``[(1r,4r)-4-methylcyclohexyl]benzene`` (the Blue Book family``gold_pins.json``
 def_id ``W4-S2``): the ring's own pseudoasymmetric ``(1r,4r)-`` CIP block, keyed
 to the substituent's numbering, must be emitted byte-identically. If any change
 moves that block, the tests here fail BEFORE the change reaches the gate.
@@ -66,7 +66,7 @@ def _cyclohexyl_call_args(smiles: str):
 
 
 # --------------------------------------------------------------------------- #
-# BLOCKER-2 PIN-safety guard: the default renderer path is byte-identical. #
+# BLOCKER-2 PIN-safety guard: the default renderer path is byte-identical.     #
 # --------------------------------------------------------------------------- #
 def test_default_pipeline_pin_row_byte_identical():
     """The full name_compound pipeline still emits the pinned gold PIN."""

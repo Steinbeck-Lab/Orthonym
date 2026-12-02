@@ -4,7 +4,7 @@ Covers:
  - Classification predicate (is_higher_polycyclo): ≥4-ring AND
    single-ring-system AND ≥2 bridgeheads AND no spiro AND no aromatic
    AND not a natural product backbone AND not bicyclic / tricyclic.
- - Retained-name passthrough : adamantane / norbornane / twistane
+ - Retained-name passthrough: adamantane / norbornane / twistane
    served by tricyclo.get_retained_tricyclo_name; new module is fallback
    only.
  - Cascade-step-6 supplier coverage invariant (/ a phase):

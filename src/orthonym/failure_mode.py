@@ -1,6 +1,6 @@
 """What a public naming call returns for a structure it cannot name (GitHub issue 45).
 
-Three modes, chosen with the ``on_failure`` argument of:func:`orthonym.name_compound` and
+Three modes, chosen with the ``on_failure`` argument of :func:`orthonym.name_compound` and
 :meth:`orthonym.Orthonym.name`:
 
 ``"empty"`` (the default)
@@ -9,7 +9,7 @@ Three modes, chosen with the ``on_failure`` argument of:func:`orthonym.name_comp
 ``"label"``
     Return the label, as the engine did before the option existed.
 ``"raise"``
-    Raise:class:`orthonym.errors.OrthonymLimitError` (the same as ``raise_on_limit=True``).
+    Raise :class:`orthonym.errors.OrthonymLimitError` (the same as ``raise_on_limit=True``).
 
 The choice applies to the caller's own call only, the outermost naming call on the stack
 (:func:`is_callers_own_call`). The engine names parts of a molecule through the same public
@@ -17,7 +17,7 @@ entries (``name_compound`` and ``Orthonym.name`` inside handlers, producers and 
 what they return as a string, so a nested call always gets the label, whatever the argument says.
 
 ``"empty"`` keeps the name the ``"label"`` call would return: the call is made as a ``"label"``
-call and a result that:func:`orthonym.errors.is_failure_name` calls a failure is blanked. It is
+call and a result that :func:`orthonym.errors.is_failure_name` calls a failure is blanked. It is
 not made through ``raise_on_limit``, because that option also skips the late recoveries and the
 trivial fallback of the wider tiers (measured on 159 development molecules at the best-effort
 tier: 7 names the plain call gives came back as errors). The limit code is read from what the
@@ -61,7 +61,7 @@ def resolve(on_failure: str, raise_on_limit: bool = False) -> str:
     """The mode of a call: ``on_failure`` checked, ``"raise"`` when ``raise_on_limit`` is set,
     and ``"label"`` in place of ``"empty"`` for a call made inside a naming.
 
-    Raises ValueError for a value that is not one of:data:`MODES`."""
+    Raises ValueError for a value that is not one of :data:`MODES`."""
     if on_failure not in MODES:
         raise ValueError(f"on_failure must be one of {', '.join(map(repr, MODES))}; "
                          f"got {on_failure!r}")
@@ -85,7 +85,7 @@ def limit_of(namer, smiles: str, produced: Optional[str]) -> OrthonymLimitError:
 
     The default tier's decline of a name that is not a verified PIN (recorded by ``namer``),
     the ring-system refusal (recorded as the abstention detail), else the structure's own
-    classification, as for:func:`orthonym.classify_limit`."""
+    classification, as for :func:`orthonym.classify_limit`."""
     from .metrics.abstention import peek_abstention
     mol = Chem.MolFromSmiles(smiles)
     scope = classify_scope_limit(mol)
@@ -138,7 +138,7 @@ def settle_confidence(mode: str, record: dict, smiles: str) -> dict:
 def failure_mode_scope(fn):
     """The ``on_failure`` argument of ``Orthonym.name``, outside every other scope of it.
 
-    ``fn`` is the whole ``name``. A nested call, and a call with a mode other than
+    ``fn`` is the whole ``name()``. A nested call, and a call with a mode other than
     ``"empty"``, run ``fn`` as they always did (``"raise"`` is ``raise_on_limit=True``);
     the caller's own ``"empty"`` call runs it as a ``"label"`` call and blanks a failure."""
     @functools.wraps(fn)

@@ -42,7 +42,7 @@ def test_simple_salt_unchanged():
 def test_inorganic_salt_fails_closed():
     # out of scope -> must abstain, never a guessed/partial name.:
     # name_salt used to silently drop the unnameable chlorosilanolate anion
-    # and emit the partial 'beryllium strontium'. With _be
+    # and emit the partial 'beryllium strontium'. With _be()
     # (general_fallback=True), the correct abstain value is None, not a
     # literal sentinel string: namer.py's documented " Composer1 Task 5
     # best-effort clean-abstain contract" (name_tiered, ~:2939-2949)
@@ -61,7 +61,7 @@ def test_inorganic_salt_fails_closed():
     # this drawing as a adduct of its three ions -- a COMPLETE name, which a
     # fresh OPSIN call reads back to exactly the drawn structure; the hazard
     # (a partial name that drops the anion) stays closed, and the label is below PIN
-    #, the Blue Book, no PIN for a mixed adduct).
+    # (the Blue Book, no PIN for a mixed adduct).
     from tests.support.rt_assert import _independent_parse
     smiles = "[Be+2].[O-][Si](=O)Cl.[Sr+2]"
     row = _be().name_tiered(smiles)

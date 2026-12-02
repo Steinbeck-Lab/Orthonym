@@ -1,7 +1,7 @@
 """Fullerene cage detection (structural, deterministic, no naming).
 
 A fullerene is a closed cage of 12 pentagons and (n/2 - 10) hexagons in which every cage atom
-has three cage neighbours (Blue Book, fullerenes). The engine declines them (no
+has three cage neighbours (Blue Book fullerenes). The engine declines them (no
 fullerene naming), and each used to cost 11-18 s before the decline. This detector reads the
 cage from the ring graph so the decline is made at once.
 
@@ -198,7 +198,7 @@ def c60_adduct(mol: Chem.Mol):
     cage, and at most one addend: none, or two adjacent cage atoms on a [6,6] bond that carry the two ends
     of one attached monocycle or two exocyclic groups, every other cage atom carrying no group.
 
-     "Fullerenes and modified fullerenes ortho fused to organic rings or ring systems"
+    "Fullerenes and modified fullerenes ortho fused to organic rings or ring systems"
     (the Blue Book): "the fusion bond is always a single bond and the fusion atoms cannot accept an
     'exo' double bond"; an addend that is not a pair of groups on one [6,6] bond, or a ring system that holds
     more than the cage and one monocycle, is not read here."""

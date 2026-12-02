@@ -5,24 +5,24 @@ neither a count nor a locant ('ethan(2H1)ol' is read, 'ethan(2H)ol' is not). The
 the printed form and ships it through its twin spelling (``validation.twin_spellings``); a wider tier
 keeps the spelling OPSIN reads.
 
-* (heading NAMES, the Blue Book; the rule:43824): '(N-2H2)aniline (PIN)' (:43830);
-  a letter locant is cited once, while integer locants are repeated per atom Letter and/or
-  numeral locants:44208, '(1,1,1,3,3-2H5)pentan-2-one':44208).
-* (heading Omission of locants,:44178; the rule:44180): 'ethan(2H)ol (PIN) (as in
-  ethanol)' (:44184); (:44208): '(1-2H1)ethan-1-(2H)ol (PIN)' (:44214).
-* (heading ORDER OF NUCLIDE SYMBOLS,:43832; the rule:43834): 'methan(2H,18O)ol (PIN)'
-  (:43840).
-* (:43800): '(1-14C)pentan(3H)oic acid (PIN)' (:43812) and 'cyclohexane(2H)carboxylic acid (PIN)'
-  (:43816).
+* (heading NAMES, the Blue Book; the rule): '(N-2H2)aniline (PIN)';
+  a letter locant is cited once, while integer locants are repeated per atom (Letter and/or
+  numeral locants, '(1,1,1,3,3-2H5)pentan-2-one').
+* (heading Omission of locants; the rule): 'ethan(2H)ol (PIN) (as in
+  ethanol)';: '(1-2H1)ethan-1-(2H)ol (PIN)'.
+* (heading ORDER OF NUCLIDE SYMBOLS; the rule): 'methan(2H,18O)ol (PIN)'
+  .
+* '(1-14C)pentan(3H)oic acid (PIN)' and 'cyclohexane(2H)carboxylic acid (PIN)'
+  .
 
 A hydrogen nuclide is cited without count and locant only in a slot of a group that holds one hydrogen or in
 a unit that holds exactly one hydrogen and cites no locant in its unmodified name (``rules.isotope_licence``);
-elsewhere the Blue Book cites the count or the locant: (:43720) "When polysubstitution at a single
-position is possible, the number of atoms substituted is always specified as a right subscript";
-(:44180) "locants are omitted if no locants are necessary in unmodified names"; (:44202) "Locants
-are not omitted when there is a possibility of isomers"; (heading:44208,:44210) "When locants are
-needed... then all locants must be cited"; printed '(2-2H1)acetic acid (PIN)' (:43804), '(O-2H)acetic acid
-(PIN)' (:43806), '1,1,1-trifluoro(2-2H1)ethane (PIN)' (:44155, under Numbering in relation to the
+elsewhere the Blue Book cites the count or the locant: "When polysubstitution at a single
+position is possible, the number of atoms substituted is always specified as a right subscript"
+"locants are omitted if no locants are necessary in unmodified names"; "Locants
+are not omitted when there is a possibility of isomers"; (heading) "When locants are
+needed ... then all locants must be cited"; printed '(2-2H1)acetic acid (PIN)', '(O-2H)acetic acid
+(PIN)', '1,1,1-trifluoro(2-2H1)ethane (PIN)' (under Numbering in relation to the
 unmodified compound).
 """
 import pytest
@@ -37,12 +37,12 @@ pytestmark = pytest.mark.opsin_gate
 # (smiles, name, twin); the first group is printed in the Blue Book, the second is the same rule on
 # another structure (the spelling is the producer's, the twin proves the structure)
 PRINTED_ROWS = [
-    ("[2H]N([2H])c1ccccc1", "(N-2H2)aniline", "(N,N-2H2)aniline"),                    #:43830
-    ("[2H]OCC", "ethan(2H)ol", "ethan(2H1)ol"),                                       #:44184
-    ("CC([2H])O[2H]", "(1-2H1)ethan-1-(2H)ol", "(1-2H1)ethan-1-(2H1)ol"),             #:44214
-    ("C[18O][2H]", "methan(2H,18O)ol", "methan(2H1,18O)ol"),                          #:43840
-    ("[3H]O[14C](=O)CCCC", "(1-14C)pentan(3H)oic acid", "(1-14C)pentan(3H1)oic acid"),   #:43812
-    ("[2H]OC(=O)C1CCCCC1", "cyclohexane(2H)carboxylic acid", "cyclohexane(2H1)carboxylic acid"),  #:43816
+    ("[2H]N([2H])c1ccccc1", "(N-2H2)aniline", "(N,N-2H2)aniline"),                    #
+    ("[2H]OCC", "ethan(2H)ol", "ethan(2H1)ol"),                                       #
+    ("CC([2H])O[2H]", "(1-2H1)ethan-1-(2H)ol", "(1-2H1)ethan-1-(2H1)ol"),             #
+    ("C[18O][2H]", "methan(2H,18O)ol", "methan(2H1,18O)ol"),                          #
+    ("[3H]O[14C](=O)CCCC", "(1-14C)pentan(3H)oic acid", "(1-14C)pentan(3H1)oic acid"),   #
+    ("[2H]OC(=O)C1CCCCC1", "cyclohexane(2H)carboxylic acid", "cyclohexane(2H1)carboxylic acid"),  #
 ]
 DERIVED_ROWS = [
     ("O=C([2H])c1ccccc1", "benzene(2H)carbaldehyde", "benzene(2H1)carbaldehyde"),
@@ -57,8 +57,8 @@ DERIVED_ROWS = [
     ("[3H]N([3H])c1ccccc1", "(N-3H2)aniline", "(N,N-3H2)aniline"),
 ]
 # a descriptor inside a substituent: the unit cites locants in its unmodified name, so the descriptor cites
-# its locant:44180,:44210), and the enclosing marks step up,
-# the Blue Book, as '{[(2H1)methoxy(2H2)methyl]sulfanyl}methaneperoxol (PIN)':44188) although '(2H)'
+# its locant, and the enclosing marks step up (
+# the Blue Book, as '{[(2H1)methoxy(2H2)methyl]sulfanyl}methaneperoxol (PIN)') although '(2H)'
 # reads as an indicated hydrogen to the mark primitive
 NESTED_ROW = ("FC(F)(F)C(F)([2H])C1CCCCC1", "[1,2,2,2-tetrafluoro(1-2H)ethyl]cyclohexane",
               "[1,2,2,2-tetrafluoro(2H1)ethyl]cyclohexane")
@@ -143,8 +143,8 @@ def test_controls_that_opsin_reads_do_not_use_the_twin(smiles, name):
 
 
 def test_label_on_one_of_two_hydroxy_groups_reads_without_the_twin_below_the_pin():
-    # 3b must not touch the multiplied-suffix record; (:43770) cites the two groups apart once one carries a
-    # label ('(2R)-2-(2H)hydroxy-3-hydroxy(1-2H)propanal (PIN)',:44219), so the name ships below the PIN
+    # 3b must not touch the multiplied-suffix record; cites the two groups apart once one carries a
+    # label ('(2R)-2-(2H)hydroxy-3-hydroxy(1-2H)propanal (PIN)'), so the name ships below the PIN
     assert default_tier_row("[2H]OCCO")["tier"] == "abstain"
     row = name_best_effort("[2H]OCCO")
     assert row["name"] == "(O-2H)ethane-1,2-diol" and row["tier"] == "systematic_verified", row
@@ -152,7 +152,7 @@ def test_label_on_one_of_two_hydroxy_groups_reads_without_the_twin_below_the_pin
 
 
 def test_label_on_the_hydroxyl_hydrogen_keeps_the_locant_free_skeleton():
-    # (:44180): "locants are omitted if no locants are necessary in unmodified names"; a twin
+    #: "locants are omitted if no locants are necessary in unmodified names"; a twin
     # alone would ship 'ethan-1-(2H)ol', which cites a locant the unlabelled name 'ethanol' omits
     for smiles, name in (("[2H]OCC", "ethan(2H)ol"), ("CCO[2H]", "ethan(2H)ol"), ("[2H]OC", "methan(2H)ol"),
                          ("CO[2H]", "methan(2H)ol"), ("[2H]SCC", "ethane(2H)thiol"),
@@ -179,29 +179,29 @@ def test_isotope_tier_order_independence():
 # the locant is cited because an isomer exists or the unit's unmodified name cites locants; OPSIN reads these
 # spellings itself
 LOCANTED_ROWS = [
-    ("[2H]C(=O)O", "(1-2H)formic acid"),                       # isomer '(O-2H)formic acid',:44202
-    # isomer on the OH; '(2-2H1)acetic acid (PIN)':43804. The descriptor needs its locant, so the locants of the
-    # parent are cited too: Omission of locants (see also (:44178), (:44180) "if
+    ("[2H]C(=O)O", "(1-2H)formic acid"),                       # isomer '(O-2H)formic acid'
+    # isomer on the OH; '(2-2H1)acetic acid (PIN)'. The descriptor needs its locant, so the locants of the
+    # parent are cited too: Omission of locants (see also), "if
     # isotopic modification requires a locant to specify its position, then all locants must be specified and
-    # none are omitted"; printed '(2-13C)ethan-1-ol (PIN)' (:43740) and '(2-13C)ethan-1-ol [not (2-13C)ethanol]'
-    # (:44186), where the descriptor withdraws the omission of the locant of 'ethanol'. The retained 'acetic
-    # acid' keeps its word and shows the locants of its substituents,:3031, omits them otherwise)
+    # none are omitted"; printed '(2-13C)ethan-1-ol (PIN)' and '(2-13C)ethan-1-ol [not (2-13C)ethanol]'
+    #, where the descriptor withdraws the omission of the locant of 'ethanol'. The retained 'acetic
+    # acid' keeps its word and shows the locants of its substituents (omits them otherwise)
     ("OC(=O)C([2H])(Cl)Cl", "2,2-dichloro(2-2H)acetic acid"),
-    ("[2H]CC(F)(F)F", "1,1,1-trifluoro(2-2H1)ethane"),         # the printed control,:44155
+    ("[2H]CC(F)(F)F", "1,1,1-trifluoro(2-2H1)ethane"),         # the printed control
     # 2026-10-26 (PINB lane), change-asserted-value: was '1-chloro-1,2,2,2-tetrafluoro(1-2H)ethane'. "Priority
-    # between isotopically substituted and unmodified atoms or groups" (the Blue Book) and (i) (:3336): "When
+    # between isotopically substituted and unmodified atoms or groups" (the Blue Book) and: "When
     # there is a choice between equivalent numberings in an isotopically unmodified compound, the starting point and the
     # direction of numbering of the analogous isotopically substituted compound are chosen so as to give lowest locants to
-    # the modified atoms": the unmodified compound is numbered first, and (f) (:3301) "detachable alphabetized
+    # the modified atoms": the unmodified compound is numbered first, and "detachable alphabetized
     # prefixes, all considered together" gives '2-chloro-1,1,1,2-tetrafluoroethane' ({1,1,1,2,2} is lower than
-    # {1,1,2,2,2}); the isotope decides between equivalent numberings only. The descriptor cites its locant::44180.
+    # {1,1,2,2,2}); the isotope decides between equivalent numberings only. The descriptor cites its locant:.
     ("FC(F)(F)C([2H])(F)Cl", "2-chloro-1,1,1,2-tetrafluoro(2-2H)ethane"),
     ("FC(F)(F)C(F)([2H])c1ccccc1", "[1,2,2,2-tetrafluoro(1-2H)ethyl]benzene"),
     NESTED_ROW[:2],
     ("OC([2H])(C(F)(F)F)C(F)(F)F", "1,1,1,3,3,3-hexafluoro(2-2H)propan-2-ol"),
 ]
 # the count-less spelling is refused and no locanted one is read: the default tier declines
-DECLINED_ROWS = ["[2H]OP(=O)(O)O", "[2H]OS(=O)(=O)O", "[2H]OC(=O)C(=O)O",    # three and two equivalent OH,:43720
+DECLINED_ROWS = ["[2H]OP(=O)(O)O", "[2H]OS(=O)(=O)O", "[2H]OC(=O)C(=O)O",    # three and two equivalent OH
                  "[2H]c1ccccc1"]                                              # six equivalent CH
 REFUSED_NAMES = ["(2H)formic acid", "dichloro(2H)acetic acid", "(2H)phosphoric acid", "(2H)sulfuric acid",
                  "(2H)oxalic acid", "2-chloro-1,1,1,2-tetrafluoro(2H)ethane",
@@ -274,7 +274,7 @@ def test_the_letter_locant_is_cited_once_only_where_the_printed_form_does():
     assert fmt([("N", 2, "H", 3, 3)], letter_once=True) == "(N-2H3)"
     # a count of one has one letter either way
     assert fmt([("N", 2, "H", 1, 2)], letter_once=True) == "(N-2H1)"
-    # integer locants repeat per atom,:44208); a tuple of locants is a list of positions
+    # integer locants repeat per atom; a tuple of locants is a list of positions
     assert fmt([(1, 2, "H", 3, 3)], letter_once=True) == "(1,1,1-2H3)"
     assert fmt([((2, 4), 2, "H", 2, 2)], letter_once=True) == "(2,4-2H2)"
     # two nuclides share one locant: the letter stays repeated, the twin rule rewrites one nuclide only
@@ -328,7 +328,7 @@ def test_the_twin_is_refused_when_opsin_reads_it_as_ambiguous(monkeypatch):
 def test_the_spelling_reader_tells_a_hydrogen_nuclide_from_an_added_hydrogen():
     """'(2H)' after a locant is the added-hydrogen mark ('naphthalen-4a(2H)-amine'); after a name part it is
     a hydrogen nuclide of an isotope descriptor, whose parentheses count in the nesting order
-    , the Blue Book)."""
+    (the Blue Book)."""
     from orthonym.validation.spelling.checks_marks import enclosing_marks_check
     from orthonym.validation.spelling.lexer import enclosures, normalise
 

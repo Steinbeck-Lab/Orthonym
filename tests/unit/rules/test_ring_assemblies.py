@@ -1,5 +1,5 @@
 """
-Unit tests for ring assembly detection and naming (IUPAC.
+Unit tests for ring assembly detection and naming (IUPAC).
 
 Tests cover:
   - Detection of identical ring systems connected by single bonds
@@ -21,7 +21,7 @@ from orthonym.rules.ring_assemblies import detect_ring_assembly, name_ring_assem
 # ---------------------------------------------------------------------------
 
 class TestDetection:
-    """Tests for detect_ring_assembly."""
+    """Tests for detect_ring_assembly()."""
 
     @pytest.mark.unit
     def test_biphenyl_detected(self):
@@ -132,7 +132,7 @@ class TestDetection:
 # ---------------------------------------------------------------------------
 
 class TestNaming:
-    """Tests for ring assembly naming via name_compound."""
+    """Tests for ring assembly naming via name_compound()."""
 
     @pytest.mark.unit
     def test_bipyridine_contains_bipyridine(self):
@@ -179,7 +179,7 @@ class TestNamingNegatives:
 # ---------------------------------------------------------------------------
 
 class TestHigherMultipliers:
-    """Tests for ASSEMBLY_MULTIPLIERS extension to 5-10 (IUPAC."""
+    """Tests for ASSEMBLY_MULTIPLIERS extension to 5-10 (IUPAC)."""
 
     @pytest.mark.unit
     def test_quinque_in_dict(self):
@@ -221,9 +221,9 @@ class TestHigherMultipliers:
     def test_all_eleven_entries(self):
         """ASSEMBLY_MULTIPLIERS has exactly 11 entries (2 through 12).
 
-         (Wave2 P1CB Task 8): extended past the old deci(10) cap with
+        (Wave2 P1CB Task 8): extended past the old deci(10) cap with
         undeci(11)/dodeci(12) so ring assemblies of >6 (and >10) identical
-        systems name correctly. Counts above 12 keep the.get->None decline.
+        systems name correctly. Counts above 12 keep the .get->None decline.
         """
         from orthonym.rules.ring_assemblies import ASSEMBLY_MULTIPLIERS
         assert len(ASSEMBLY_MULTIPLIERS) == 11
@@ -232,7 +232,7 @@ class TestHigherMultipliers:
 
     @pytest.mark.unit
     def test_quinquepyridine_name(self):
-        """name_ring_assembly with 5 identical pyridine rings returns name
+        """name_ring_assembly() with 5 identical pyridine rings returns name
         containing 'quinquepyridine'."""
         # 5 pyridines linked: c1ccncc1-c1ccncc1-c1ccncc1-c1ccncc1-c1ccncc1
         smiles = "c1ccncc1-c1ccncc1-c1ccncc1-c1ccncc1-c1ccncc1"
@@ -248,7 +248,7 @@ class TestHigherMultipliers:
 
     @pytest.mark.unit
     def test_quinquephenyl_prefix(self):
-        """name_ring_assembly with 5 identical benzene rings returns name
+        """name_ring_assembly() with 5 identical benzene rings returns name
         containing 'quinquephenyl'."""
         smiles = "c1ccc(-c2ccc(-c3ccc(-c4ccc(-c5ccccc5)cc4)cc3)cc2)cc1"
         mol = Chem.MolFromSmiles(smiles)
@@ -263,8 +263,8 @@ class TestHigherMultipliers:
 
     @pytest.mark.unit
     def test_count_11_12_supported_13_unsupported(self):
-        """ (Wave2 P1CB Task 8): undeci(11)/dodeci(12) supported (OPSIN-RT
-        verified); count 13 and above keep the.get->None decline (no
+        """(Wave2 P1CB Task 8): undeci(11)/dodeci(12) supported (OPSIN-RT
+        verified); count 13 and above keep the .get->None decline (no
         OPSIN-verifiable affix -> fail closed)."""
         from orthonym.rules.ring_assemblies import ASSEMBLY_MULTIPLIERS
         assert ASSEMBLY_MULTIPLIERS[11] == "undeci"
@@ -276,11 +276,11 @@ class TestHigherMultipliers:
 # ---------------------------------------------------------------------------
 
 class TestFusedRingAssemblyUnits:
-    """Tests for fused ring systems as ring assembly units (IUPAC."""
+    """Tests for fused ring systems as ring assembly units (IUPAC)."""
 
     @pytest.mark.unit
     def test_get_ring_parent_name_naphthalene(self):
-        """_get_ring_parent_name with naphthalene system atoms returns 'naphthalene'."""
+        """_get_ring_parent_name() with naphthalene system atoms returns 'naphthalene'."""
         from orthonym.rules.ring_assemblies import _get_ring_parent_name
         mol = Chem.MolFromSmiles("c1ccc2ccccc2c1")
         # naphthalene is a single ring system; all atoms form the system
@@ -291,7 +291,7 @@ class TestFusedRingAssemblyUnits:
 
     @pytest.mark.unit
     def test_get_ring_parent_name_quinoline(self):
-        """_get_ring_parent_name with quinoline system atoms returns 'quinoline'."""
+        """_get_ring_parent_name() with quinoline system atoms returns 'quinoline'."""
         from orthonym.rules.ring_assemblies import _get_ring_parent_name
         mol = Chem.MolFromSmiles("c1ccc2ncccc2c1")
         system_atoms = set(range(mol.GetNumAtoms()))
@@ -301,7 +301,7 @@ class TestFusedRingAssemblyUnits:
 
     @pytest.mark.unit
     def test_get_ring_parent_name_indole(self):
-        """_get_ring_parent_name with indole system atoms returns a name containing 'indole'."""
+        """_get_ring_parent_name() with indole system atoms returns a name containing 'indole'."""
         from orthonym.rules.ring_assemblies import _get_ring_parent_name
         mol = Chem.MolFromSmiles("c1ccc2[nH]ccc2c1")
         system_atoms = set(range(mol.GetNumAtoms()))
@@ -311,7 +311,7 @@ class TestFusedRingAssemblyUnits:
 
     @pytest.mark.unit
     def test_binaphthalene_detection(self):
-        """detect_ring_assembly on two identical naphthalene systems returns count==2."""
+        """detect_ring_assembly() on two identical naphthalene systems returns count==2."""
         # 1,1'-binaphthalene
         smiles = "c1ccc2ccccc2c1-c1ccc2ccccc2c1"
         mol = Chem.MolFromSmiles(smiles)
@@ -323,7 +323,7 @@ class TestFusedRingAssemblyUnits:
 
     @pytest.mark.unit
     def test_binaphthalene_name(self):
-        """name_compound on binaphthalene SMILES produces name containing 'binaphthalene'."""
+        """name_compound() on binaphthalene SMILES produces name containing 'binaphthalene'."""
         smiles = "c1ccc2ccccc2c1-c1ccc2ccccc2c1"
         name = name_compound(smiles)
         assert name is not None
@@ -332,7 +332,7 @@ class TestFusedRingAssemblyUnits:
 
     @pytest.mark.unit
     def test_biquinoline_detection(self):
-        """detect_ring_assembly on two identical quinoline systems returns count==2."""
+        """detect_ring_assembly() on two identical quinoline systems returns count==2."""
         smiles = "c1ccc2ncccc2c1-c1ccc2ncccc2c1"
         mol = Chem.MolFromSmiles(smiles)
         assert mol is not None, f"Invalid SMILES: {smiles}"
@@ -347,7 +347,7 @@ class TestFusedRingAssemblyUnits:
 # ---------------------------------------------------------------------------
 
 class TestP28EnclosingMarks:
-    """IUPAC: 'bi' + parent hydride name *enclosed in parentheses, if
+    """IUPAC 'bi' + parent hydride name *enclosed in parentheses, if
     necessary*. Parentheses are used to avoid confusion with von Baeyer names,
     so cycloalkane / von-Baeyer components are enclosed (``1,1'-bi(cyclopropane)``)
     while mancude rings (phenyl / pyridine / furan / naphthalene) are NOT
@@ -384,7 +384,7 @@ class TestP28EnclosingMarks:
 # ---------------------------------------------------------------------------
 
 class TestP28DoubleBondJunction:
-    """IUPAC: two identical cyclic systems linked by a *double bond*
+    """IUPAC two identical cyclic systems linked by a *double bond*
     are named with the ylidene substituent form, enclosed in parentheses:
     ``1,1'-bi(cyclopentylidene)``. All PINs OPSIN-RT-verified.
     """
@@ -433,7 +433,7 @@ class TestP28DoubleBondJunction:
 # ---------------------------------------------------------------------------
 
 class TestP28CitationOrderDeterminism:
-    """IUPAC ("lowest possible locants... for the positions of
+    """IUPAC ("lowest possible locants ... for the positions of
     attachment") + erratum (8 Oct 2025, "lowest locant set, then order
     of citation"): for a 2-component assembly of identical rings, the unprimed
     (first-cited) ring must carry the lower attachment locant. The name must be
@@ -480,7 +480,7 @@ class TestP2823PerRingIndicatedHydrogen:
 
     @pytest.mark.unit
     def test_bipyrrole_drops_spurious_indicated_h(self):
-        """: the isolated component is 1H-pyrrole, but in 1,1'-bipyrrole
+        """the isolated component is 1H-pyrrole, but in 1,1'-bipyrrole
         the N is aromatic with its hydrogen displaced by the ring–ring bond, so
         the ring is fully mancude with no saturated position — NO indicated
         hydrogen is cited. Front-replicate wrongly emitted 1H,1'H."""
@@ -491,7 +491,7 @@ class TestP2823PerRingIndicatedHydrogen:
         """The decisive asymmetric case: the two azepine rings carry the
         indicated hydrogen at DIFFERENT positions (1 and 3), so no single
         front-replicated descriptor can be right. The indicated-H priming
-        tiebreak (b), senior to substituent prefixes) puts the lower
+        tiebreak (senior to substituent prefixes) puts the lower
         locant on the unprimed ring -> 1H,3'H, not 3H,1'H."""
         assert (name_compound("C1=CN=CCC(C2=CC=CNC=C2)=C1")
                 == "1H,3'H-4,4'-biazepine")
@@ -531,7 +531,7 @@ class TestP2822YlideneAndReplacementAssemblies:
     junctions)."""
 
     def test_heterocyclic_ylidene_bifuranylidene(self):
-        """ /: a double-bond junction between two mancude
+        """/ a double-bond junction between two mancude
         furan rings is named on the MANCUDE parent stem 'furan' with per-ring
         indicated hydrogen at each component's saturated (CH2) position, not on
         the '2,3-dihydrofuran' component name. The two rings attach at different
@@ -540,7 +540,7 @@ class TestP2822YlideneAndReplacementAssemblies:
                 == "2'H,3H-2,3'-bifuranylidene")
 
     def test_replacement_dithia_ylidene_double_bond(self):
-        """ +: two identical 12-membered 1-thia rings joined by
+        """+ two identical 12-membered 1-thia rings joined by
         a DOUBLE bond -> skeletal-replacement assembly named as
         'bi(cyclododecylidene)' (ylidene skeleton) with the two ring sulfurs
         cited once, ``di``-combined: 2,2'-dithia."""
@@ -548,7 +548,7 @@ class TestP2822YlideneAndReplacementAssemblies:
                 == "2,2'-dithia-1,1'-bi(cyclododecylidene)")
 
     def test_replacement_dioxa_single_bond_identical_rings(self):
-        """: two IDENTICAL 14-membered 1-oxa rings joined by a single
+        """two IDENTICAL 14-membered 1-oxa rings joined by a single
         bond take skeletal-replacement nomenclature over the cycloalkane
         skeleton (not 'bioxacyclotetradecane'), with both ring oxygens cited once
         and ``di``-combined: 3,3'-dioxa-1,1'-bi(cyclotetradecane)."""

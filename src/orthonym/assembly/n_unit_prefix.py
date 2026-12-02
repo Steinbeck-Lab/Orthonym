@@ -8,26 +8,26 @@ hydrides, and both words are wrong:
 * 'methylhydrazinyl' does not say which nitrogen the methyl is on. "Citation of
   locants" (the Blue Book): "if any locants are essential for defining the structure of the
   parent structure or of a unit of structure as defined by its appropriate enclosing marks, then
-  all locants must be cited"; "Omission of locants" (:2953) leaves them out only where
+  all locants must be cited"; "Omission of locants" leaves them out only where
   "no isomer can be generated". A methyl can stand on either nitrogen, so the prefix is
-  '2-methylhydrazin-1-yl' ('4-(1-acetyl-2-ethylhydrazin-1-yl)benzoic acid (PIN)',
-  "Substituent groups derived from hydrazides",:34042; '3-(2-carbamoylhydrazin-1-yl)propanoic
-  acid (PIN)', "Semicarbazides",:38644).
-* 'methaniminyl' is a radical. (:40620), Table 7.2 "Suffixes for Radicals of Amines,
-  Imines and Amides" (:40622): '-iminyl' is the suffix of =N•. R-CH=N- joined through nitrogen
+  '2-methylhydrazin-1-yl' ('4-(1-acetyl-2-ethylhydrazin-1-yl)benzoic acid (PIN)'
+  "Substituent groups derived from hydrazides"; '3-(2-carbamoylhydrazin-1-yl)propanoic
+  acid (PIN)', "Semicarbazides").
+* 'methaniminyl' is a radical., Table 7.2 "Suffixes for Radicals of Amines,
+  Imines and Amides": '-iminyl' is the suffix of =N•. R-CH=N- joined through nitrogen
   is the amino prefix with its ylidene, '4-{[(4-chlorophenyl)methylidene]amino}aniline (PIN)'
-   "Substitutive names for imines",:26529), '4-[(hydrazinylmethylidene)amino]benzoic
-  acid (PIN)' "Prefixes" of the amidrazones,:34513), '4-[(diaminomethylidene)
-  amino]butanoic acid (PIN)',:34282). R-C(=NH)- joined through carbon is an
-  acyl group, 'methanimidoyl (preferred prefix)',:26540,:30468); it is not this
+  ("Substitutive names for imines"), '4-[(hydrazinylmethylidene)amino]benzoic
+  acid (PIN)' ("Prefixes" of the amidrazones), '4-[(diaminomethylidene)
+  amino]butanoic acid (PIN)'. R-C(=NH)- joined through carbon is an
+  acyl group, 'methanimidoyl (preferred prefix)'; it is not this
   unit.
 
 The group is read by ``hetero_group_prefixes.group_shape`` and joined by ``compose_group`` from
 the names the fragment namer gives its parts. The three steps (``read_n_group``,
 ``principal_group_in``, ``composed_group``) are shared with the diazenyl prefix
 (``substituent_naming._diazenyl_prefix``). Left to the other routes, which name them as before: a hydrazinyl unit that
-holds an ylidene ('ethylidenehydrazinyl',,:2959) or no substituent, a chain of three
-nitrogen atoms (a polyazane, 'tetraazan-1-yl',,:39015), an N=C bond
+holds an ylidene ('ethylidenehydrazinyl') or no substituent, a chain of three
+nitrogen atoms (a polyazane, 'tetraazan-1-yl'), an N=C bond
 with a defined geometry, and an ylidene carbon that carries a nitrogen group other than the two
 amino groups of a guanidine (``_plain_ylidene_carbon``).
 """
@@ -42,7 +42,7 @@ def _plain_ylidene_carbon(mol, part, bond) -> bool:
     """True when the carbon of the ylidene part has single bonds only (no '-N=C=O', no
     ketenimine: those have their own prefixes) and carries carbon, an ether or thioether
     oxygen or sulfur, or the two amino groups of a guanidine ('(diaminomethylidene)amino
-    (preferred prefix)',, the Blue Book). The fragment namer's names of the
+    (preferred prefix)', the Blue Book). The fragment namer's names of the
     ylidene of other nitrogen groups are not all names of the group ('carbamoylidene' for
     =C(NH2)NH-NO2), so those units are left to the routes that name them."""
     carbon = mol.GetAtomWithIdx(part.attach)
@@ -123,8 +123,8 @@ def n_unit_prefix(mol, sub_atoms, attach_idx, parent_chain) -> Optional[str]:
         if not shape.parts or any(part.order == 2 for part in shape.parts):
             return None
         # a chain of three nitrogen atoms is a polyazane, 'triazan-1-yl', 'tetraazan-1-yl'
-        #, the Blue Book), which precedes a hydrazine in class 21:18197);
-        # a nitro or nitroso group is no chain, '2-nitrohydrazin-1-yl (preselected prefix)' (:36437)
+        # (the Blue Book), which precedes a hydrazine in class 21;
+        # a nitro or nitroso group is no chain, '2-nitrohydrazin-1-yl (preselected prefix)'
         if any(x.GetSymbol() == 'N' and x.GetIdx() != part.host
                for part in shape.parts if mol.GetAtomWithIdx(part.attach).GetSymbol() == 'N'
                for x in mol.GetAtomWithIdx(part.attach).GetNeighbors()):

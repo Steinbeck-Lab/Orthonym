@@ -77,7 +77,7 @@ def _features_for(smi: str):
     """Build fully-classified features for a SMILES via Orthonym pipeline.
 
     Mirrors the full perception + classification pipeline used by
-    Orthonym.name so handler tests run against features in the exact
+    Orthonym.name() so handler tests run against features in the exact
     shape they would receive during dispatch_inner invocation.
     """
     from orthonym.namer import Orthonym

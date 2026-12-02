@@ -1,5 +1,5 @@
 """
- catalog-reproduction HARD gate for the structure-derived sugar recognizer.
+catalog-reproduction HARD gate for the structure-derived sugar recognizer.
 
 a phase Plan 01 (-08). These tests are the fail-stop that keeps
 ``recognize_sugar_skeleton`` honest: the deriver MUST reproduce the existing
@@ -22,7 +22,7 @@ Two notions of "clean" exist in the catalog and they are NOT the same set:
   rhamnopyranose/fucopyranose are EXCLUDED here (they are deoxy → the deriver
   returns ``None`` per / RESEARCH §"Verified deriver fingerprint").
 
-The catalog-reproduction gate  therefore reproduces the 40 structurally
+The catalog-reproduction gate therefore reproduces the 40 structurally
 clean entries; the None gate covers the remaining stereo ring sugars (the 4
 deoxy + 4 N-acetyl + 2 uronic = 10 modified ring sugars), proving the deriver
 never emits a wrong tuple on out-of-scope input.
@@ -128,7 +128,7 @@ class TestSugarSkeletonCatalogReproduction:
     def test_clean_set_scope_self_validates(self):
         """The clean-set scope is exactly what the catalog pins (catalog-drift trip).
 
-          grew the catalog with the complete systematic monosaccharide
+        grew the catalog with the complete systematic monosaccharide
         stereo family (SYSTEMATIC_MONOSACCHARIDE_NAMES). Since then the
         breadth program (~30 later feature commits) grew ALL_SUGAR_NAMES further:
         keyword-clean 220 -> 236 (+16) and structural-clean 216 -> 224 (+8), so
@@ -152,7 +152,7 @@ class TestSugarSkeletonCatalogReproduction:
         assert len(KEYWORD_CLEAN) - len(STRUCTURAL_CLEAN) == 12
 
     def test_catalog_reproduction(self):
-        """Deriver reproduces (anomer, config, base) for every clean entry ."""
+        """Deriver reproduces (anomer, config, base) for every clean entry."""
         for smiles, expected in STRUCTURAL_CLEAN:
             mol = Chem.MolFromSmiles(smiles)
             assert mol is not None, f"unparseable catalog SMILES: {smiles}"
@@ -165,7 +165,7 @@ class TestSugarSkeletonCatalogReproduction:
             assert result == lookup_sugar(Chem.MolToSmiles(mol))
 
     def test_modified_entries_return_none(self):
-        """Deriver fails closed on every modified/out-of-scope ring sugar ."""
+        """Deriver fails closed on every modified/out-of-scope ring sugar."""
         assert MODIFIED_RING, "expected modified ring sugars in the catalog"
         for smiles, value in MODIFIED_RING:
             mol = Chem.MolFromSmiles(smiles)
@@ -183,7 +183,7 @@ class TestSugarSkeletonCatalogReproduction:
 
 @pytest.mark.unit
 class TestSkeletonIdealization:
-    """a phase (-04,): physical idealize-then-lookup reproduces the
+    """a phase (-04): physical idealize-then-lookup reproduces the
     clean parent skeleton for each modified-sugar class (deoxy / uronic / amino).
 
     This is the floor the Wave-1 generalization must defend: the raw modified
@@ -206,7 +206,7 @@ class TestSkeletonIdealization:
 
         deoxy -> add an exocyclic O on the bare terminal ring-attached CH3;
         uronic -> remove the carbonyl =O so COOH -> CH2OH;
-        amino -> SetAtomicNum(8) on the single nitrogen.
+        amino  -> SetAtomicNum(8) on the single nitrogen.
         Returns the canonical SMILES of the idealized (NEW) molecule.
         """
         m = Chem.RWMol(Chem.MolFromSmiles(smiles))
@@ -246,7 +246,7 @@ class TestSkeletonIdealization:
         return Chem.MolToSmiles(m)
 
     def test_idealization_reproduces_clean_parent(self):
-        """deoxy/uronic/amino each idealize to clean β-D-glucopyranose (D-01)."""
+        """deoxy/uronic/amino each idealize to clean β-D-glucopyranose."""
         clean = Chem.CanonSmiles(self._CLEAN)
         for smi in (self._DEOXY, self._URONIC, self._AMINO):
             assert self._idealize(smi) == clean, (
@@ -284,8 +284,8 @@ class TestGlycosideClassName:
         )
 
     def test_glycoside_class_name_greek_anomer(self):
-        """v43: the anomeric descriptor is the Blue-Book GREEK β (P-102.5.6.6,
-        BlueBookV2.md uses β-D- 58×), NOT the ASCII word. (Was previously asserted
+        """: the anomeric descriptor is the Blue-Book GREEK β (
+        the Blue Book uses β-D- 58×), NOT the ASCII word. (Was previously asserted
         ASCII; the Blue Book uses the Greek symbol and OPSIN parses both identically,
         so the emit was corrected to Greek — the D/L config stays ASCII small-capital.)"""
         name = sugar_to_glycoside_class_name("β", "D", "glucopyranose")
@@ -305,7 +305,7 @@ class TestSystematicMonosaccharideFamilyCoverage:
     """: the systematic monosaccharide family must be COMPLETE over the
     full ALL_SUGAR_NAMES union — every family base has all six
     {D,L} x {alpha,beta,unspecified-anomer} combos — with only the two
-    chemically-impossible exclusions. Guards against future catalog drift and
+    chemically-impossible exclusions.  Guards against future catalog drift and
     against the coverage-asymmetry the PIN audit flagged (which was a false
     positive: the alpha-D/beta-D forms of the natural sugars live in the
     hand-curated SUGAR_RETAINED_NAMES, so completeness only holds over the union,
@@ -314,7 +314,7 @@ class TestSystematicMonosaccharideFamilyCoverage:
 
     # 2-ketopentoses (ribulo/xylulo) form only furanoses (a pyranose would need a
     # C6 the 5-carbon ketose lacks); aldotetroses (erythro/threo) likewise have no
-    # pyranose. These are the ONLY legitimate exclusions (chemistry, not data).
+    # pyranose.  These are the ONLY legitimate exclusions (chemistry, not data).
     _FAMILY_BASES = [
         # aldohexoses (pyranose + furanose)
         "allopyranose", "altropyranose", "glucopyranose", "mannopyranose",

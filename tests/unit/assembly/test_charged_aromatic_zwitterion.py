@@ -1,9 +1,9 @@
 """Class A -- charged aromatic zwitterions (best-effort tier).
 
 An aromatic heterocycle with a DEPROTONATED ring nitrogen (a skeletal ``-ide``
-azolide/azinide anion, conjugated to an exocyclic amidinium /
+azolide/azinide anion) conjugated to an exocyclic amidinium /
 guanidinium / iminium CATION. The whole species is net-neutral
- / zwitterion).
+(/ zwitterion).
 
 Before this class the general monocycle producer expressed a charge only when the
 NET molecular charge was non-zero; a zwitterion (net 0) hit the ``_has_ionic_

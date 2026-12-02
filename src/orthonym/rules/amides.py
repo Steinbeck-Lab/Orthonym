@@ -28,7 +28,7 @@ from ..data.locant_text import render_locants
 from ..errors import is_refusal_sentinel
 
 # Pattern matching a leading positional locant (digit(s)) in a substituent
-# name. Used to detect compound N-substituent names that need
+# name.  Used to detect compound N-substituent names that need
 # parenthesization per IUPAC.
 _POSITIONAL_LOCANT_RE = re.compile(r'(?:^|\b)\d')
 
@@ -42,7 +42,7 @@ def _has_positional_locants(name: str) -> bool:
     is_complex_substituent) for digit-less complex substituents like 'chloroethyl'
     -> 'N,N-bischloroethyl' (malformed; PIN 'N,N-bis(2-chloroethyl)'). The fix is
     to unify both decisions onto the ONE correct predicate is_complex_substituent
-     /. This delegate is retained so the consolidation tripwire
+    (/). This delegate is retained so the consolidation tripwire
     (tests/unit/assembly/test_needs_parens_consolidation.py) sees the two views agree.
     """
     return is_complex_substituent(name)
@@ -123,7 +123,7 @@ def get_n_substituents(mol, amide_atoms: tuple) -> List[Dict]:
         amide_atoms: Atom indices from amide SMARTS match
 
     Returns:
-        List of dicts: [{"atoms": [atom_indices], "name": "methyl"},...]
+        List of dicts: [{"atoms": [atom_indices], "name": "methyl"}, ...]
     """
     substituents = []
 
@@ -190,7 +190,7 @@ def _name_n_substituent(mol, sub_atoms: List[int], carbon_count: int, *,
     refusal, ``errors.is_cascade_refusal``) the answer is ``None`` rather than the
     placeholder word; a caller that cites the name asks for it.
 
-    All N-substituent naming is handled by ``name_substituent`` from the
+    All N-substituent naming is handled by ``name_substituent()`` from the
     universal pipeline (a phase), which provides correct IUPAC names via
     a five-tier cascade: retained names (isopropyl, phenyl, tert-butyl),
     fragment cache, linear alkyl fast path, recursive naming, and fallback.
@@ -255,11 +255,11 @@ def _enrich_ring_n_substituent(mol, base_name: str, sub_atoms: List[int]) -> str
     via the universal pipeline and prepends their IUPAC-locanted prefixes
     to the base ring name.
 
-    Follows the ``_enrich_complex_ring_with_subs`` pattern from a phase.
+    Follows the ``_enrich_complex_ring_with_subs()`` pattern from a phase.
 
     Args:
         mol: RDKit Mol object.
-        base_name: Name returned by ``name_substituent`` (e.g., "cyclohexyl").
+        base_name: Name returned by ``name_substituent()`` (e.g., "cyclohexyl").
         sub_atoms: List of atom indices in the N-substituent fragment (BFS order).
 
     Returns:
@@ -316,8 +316,8 @@ def _enrich_ring_n_substituent(mol, base_name: str, sub_atoms: List[int]) -> str
         return base_name  # Ring-only, nothing to enrich
 
     # Orient the ring starting from the attachment atom (sub_atoms[0], bonded
-    # to nitrogen) as locant 1. Choose the traversal direction that yields
-    # the lowest locant set for sub-substituents (IUPAC.
+    # to nitrogen) as locant 1.  Choose the traversal direction that yields
+    # the lowest locant set for sub-substituents (IUPAC).
     oriented_ring = _orient_ring_from_attachment(mol, frag_ring_atoms, attach_atom)
 
     if not oriented_ring:
@@ -336,7 +336,7 @@ def _enrich_ring_n_substituent(mol, base_name: str, sub_atoms: List[int]) -> str
 
     # Name and collect sub-substituent prefixes, filtering to only those
     # whose atoms are within the N-substituent fragment scope
-    prefix_groups = defaultdict(list)  # name -> [locant,...]
+    prefix_groups = defaultdict(list)  # name -> [locant, ...]
     for sub_info in subs:
         frag_atoms_set = set(sub_info.frag_atoms)
         # Skip sub-substituents outside the N-substituent scope (e.g., the
@@ -496,7 +496,7 @@ def format_n_substitution(substituents: List[Dict]) -> Optional[str]:
     - Two different: "N-ethyl-N-methyl" (alphabetized)
 
     Args:
-        substituents: List of dicts from get_n_substituents
+        substituents: List of dicts from get_n_substituents()
 
     Returns:
         Formatted N-substitution prefix (e.g., "N-methyl", "N,N-dimethyl"), or
@@ -513,12 +513,12 @@ def format_n_substitution(substituents: List[Dict]) -> Optional[str]:
 
     # M2 Task 3 fail-closed splice guard: a substituent name that is a refusal
     # sentinel (the substituent cascade's bare 'substituent' placeholder,
-    # 'unknown...', '(not supported)', empty) must never be woven into the
+    # 'unknown ...', '(not supported)', empty) must never be woven into the
     # N-prefix -- e.g. get_multiplier_prefix(2, 'substituent') builds the
     # literal string 'disubstituent'. VOID this candidate instead; callers
     # already treat a falsy return as "no N-prefix available" and fall back
     # or abstain. Mirrors the guard fragment_naming.py already applies at its
-    # name_compound splice point.
+    # name_compound() splice point.
     if any(is_refusal_sentinel(name) for name in groups):
         return None
 
@@ -526,7 +526,7 @@ def format_n_substitution(substituents: List[Dict]) -> Optional[str]:
     parts = []
     for name in sorted(groups.keys(), key=alpha_sort_key_total):
         count = groups[name]
-        # IUPAC / (a phase assembly/parenthesisation fix,): a complex
+        # IUPAC / (a phase assembly/parenthesisation fix): a complex
         # (substituted/compound) substituent is enclosed in parentheses whenever
         # cited — at count 1 AND when multiplied with bis/tris. The paren decision
         # MUST use the SAME predicate (is_complex_substituent) that
@@ -535,11 +535,11 @@ def format_n_substitution(substituents: List[Dict]) -> Optional[str]:
         is_complex = is_complex_substituent(name)
         from ..assembly.naming_utils import _wrap_n_substituent
         if is_complex:
-            # nesting ORDER (BB 7444; escalation, BB 7509) under the marks requirement (BB 7232): if the substituent ALREADY carries an
+            # nesting ORDER (the Blue Book; escalation the Blue Book) under the marks requirement (the Blue Book): if the substituent ALREADY carries an
             # inner "(...)" (e.g. a "(2S)-" stereo descriptor), the outer
             # enclosure must escalate to square brackets — "[(2S)-butan-2-yl]",
-            # NOT "((2S)-butan-2-yl)". _wrap_n_substituent picks  when an inner
-            # paren is present and  otherwise. Applying it to the BARE name (not
+            # NOT "((2S)-butan-2-yl)". _wrap_n_substituent picks [] when an inner
+            # paren is present and () otherwise. Applying it to the BARE name (not
             # a pre-parenthesised one) lets it make that choice correctly; a
             # pre-wrap "(name)" would be mis-read as already-balanced and the
             # escalation would be skipped.
@@ -555,7 +555,7 @@ def format_n_substitution(substituents: List[Dict]) -> Optional[str]:
             parts.append(f"N-{display_name}")
         else:
             # Multiple of same: N,N-di... The shared primitive joins the
-            # multiplier (and the (c)/(d) marks of 'di(dodecyl)').
+            # multiplier (and the /(d) marks of 'di(dodecyl)').
             from ..assembly.naming_utils import multiplied_component
             n_locants = ",".join(["N"] * count)
             parts.append(f"{n_locants}-{multiplied_component(count, name, display_name)}")
@@ -694,7 +694,7 @@ def _find_longest_carbon_chain(mol, start_idx: int, exclude: set) -> List[int]:
             if neighbor.GetSymbol() != 'C':
                 continue
             if neighbor.IsInRing():
-                # / (1)): the acyclic acyl parent chain of
+                # (/): the acyclic acyl parent chain of
                 # an amide cannot traverse ring atoms — a ring is a separate
                 # parent/substituent (heptylbenzene, not a C13 chain). On this
                 # path the acyl carbon is guaranteed acyclic (ring-attached amides
@@ -726,7 +726,7 @@ def get_amide_parent_name(
         chain_length: Number of carbons in parent chain
         is_ring: If True, use -carboxamide form
         suffix_form: One of "amide", "thioamide", "selenoamide", "telluroamide"
-             + functional replacement). For chalcogen forms
+            (+ functional replacement). For chalcogen forms
             the IUPAC PIN preserves the parent-stem terminal 'e' (e.g.,
             'propanethioamide') because the suffix starts with a consonant.
 
@@ -758,7 +758,7 @@ def get_amide_parent_name(
     # NO retained "thioformamide" / "thioacetamide" forms — systematic only per
     # OPSIN-confirmed PINs methanethioamide / ethanethioamide / propanethioamide.
     # Suffix starts with consonant, so terminal 'e' of '{stem}ane' is preserved
-    # per IUPAC (a) vowel-elision rule.
+    # per IUPAC vowel-elision rule.
     stem = _get_chain_prefix(chain_length)
     return f"{stem}ane{suffix_form}"
 
@@ -782,9 +782,9 @@ class RingAmideParts:
 
     def parent_word(self, suffix_locant: bool = False) -> str:
         """The parent word. ``suffix_locant``: a ring prefix is cited as well, so the
-        suffix keeps its locant, the Blue Book "... then all locants
+        suffix keeps its locant (the Blue Book "... then all locants
         must be cited"): 'cyclohexane-1-carboxamide'; alone it is omitted
-         (c),:2891): 'cyclohexanecarboxamide'. The retained 'benzamide'
+        : 'cyclohexanecarboxamide'. The retained 'benzamide'
         numbers its carbonyl-bearing carbon 1 and cites no suffix locant."""
         if self.retained:
             return self.retained
@@ -818,7 +818,7 @@ def ring_amide_parts(mol, amide_atoms: tuple,
     # a double bond, a ring fused or spiro-joined to another -- would be spelled
     # as that saturated carbocycle, a different molecule (pyridine-4-carbox-
     # amide was named 'cyclohexanecarboxamide').
-    # (the Blue Book,:32680 'thiophene-2-carboxamide (PIN)'): the
+    # (the Blue Book, 'thiophene-2-carboxamide (PIN)'): the
     # suffix 'carboxamide' goes on the ring's own name. Decline (None) so a
     # producer that names the ring runs instead.
     spellable = False
@@ -874,7 +874,7 @@ def name_amide(mol, amide_atoms: tuple, suffix_form: str = "amide") -> Optional[
         mol: RDKit Mol object
         amide_atoms: Atom indices from amide SMARTS match
         suffix_form: PIN suffix variant — "amide" (default) or chalcogen analog
-            ("thioamide" / "selenoamide" / "telluroamide", per.
+            ("thioamide" / "selenoamide" / "telluroamide", per).
 
     Returns:
         IUPAC name for the amide
@@ -915,13 +915,13 @@ def _formamide_completely_substituted(parent_name, amide_type, n_subs) -> Option
     """The N-prefix of a formamide whose two N-H are both replaced by the same
     substituent, cited without locants; None otherwise.
 
-     (the Blue Book): "All locants are omitted in compounds... in
-    which all substitutable positions are completely substituted... in the same
+    (the Blue Book): "All locants are omitted in compounds ... in
+    which all substitutable positions are completely substituted ... in the same
     way"; formamide's substitutable hydrogens are the two N-H -- a C-substituted
     formamide takes another parent ('carbonochloridic amide (PIN) (not
-    1-chloroformamide)',:32707) -- so prints 'dimethylformamide
-    (PIN)' (:32782), while a single N-substituent keeps its locant ('N-phenyl
-    formamide (PIN)',:32855). Deny-by-default: two different substituents, a
+    1-chloroformamide)') -- so prints 'dimethylformamide
+    (PIN)', while a single N-substituent keeps its locant ('N-phenyl
+    formamide (PIN)'). Deny-by-default: two different substituents, a
     stereo-bearing or isotopic scope, a scope that is part of a larger name."""
     try:
         if parent_name != "formamide" or amide_type != "tertiary":
@@ -950,7 +950,7 @@ def _formamide_completely_substituted(parent_name, amide_type, n_subs) -> Option
 
 
 def _chain_stereo_descriptors(mol, chain, atom_to_locant, reverse: bool):
-    """``[(locant, code),...]`` of the stereogenic units of the chain, numbered in one direction."""
+    """``[(locant, code), ...]`` of the stereogenic units of the chain, numbered in one direction."""
     from .stereochemistry import collect_stereodescriptors
     n = len(chain)
     return collect_stereodescriptors(
@@ -1017,7 +1017,7 @@ def name_chain_diamide(
         return None
 
     # Extract N-substituents at each end: (locant, [names]).
-    per_end = []  # list of (locant, [sub_name,...])
+    per_end = []  # list of (locant, [sub_name, ...])
     covered = set(chain)
     for locant, match in positioned:
         covered.update(match)
@@ -1032,7 +1032,7 @@ def name_chain_diamide(
         per_end.append((locant, names))
 
     # This body cites the N-substituents of a saturated chain only. A
-    # substituent on a chain carbon ('2-methylpropanediamide (PIN)',,
+    # substituent on a chain carbon ('2-methylpropanediamide (PIN)',
     # the Blue Book) or a chain double or triple bond ('but-2-enediamide')
     # is left to the general path, which cites it; naming the bare saturated
     # parent here dropped it.
@@ -1077,14 +1077,14 @@ def name_chain_diamide(
         return _chain_stereo_descriptors(mol, chain, atom_to_locant, reverse) if _stereo_cited else []
 
     def _tiers(reverse: bool):
-        """The numbering criteria that remain once the carbonyls are at the ends (``### ****
-        NUMBERING``, the Blue Book): (f) the locants of the N-prefixes together (:3301), (g) "lowest locants for
-        the substituent cited first as a prefix in the name" (:3307), (i) the lowest locants to the isotopically
-        modified atoms (:3336), (j) "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r
-        (pseudoasymmetry) that are preferred to E, S, P, and s" (:3346), those of the chain and those cited inside
-        the prefixes together. leaves R and S out (:3446), so two N-prefixes that differ only in them tie on
+        """The numbering criteria that remain once the carbonyls are at the ends (``###
+        NUMBERING``, the Blue Book): (f) the locants of the N-prefixes together, (g) "lowest locants for
+        the substituent cited first as a prefix in the name", (i) the lowest locants to the isotopically
+        modified atoms, (j) "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r
+        (pseudoasymmetry) that are preferred to E, S, P, and s", those of the chain and those cited inside
+        the prefixes together. leaves R and S out, so two N-prefixes that differ only in them tie on
         (g) and "isotopic modifications have seniority for low locants over stereodescriptors described in (j)"
-        (:3346). A chain whose two numberings give the same descriptors ('(2R,3R)', C2 symmetric) ties on every
+        . A chain whose two numberings give the same descriptors ('(2R,3R)', C2 symmetric) ties on every
         criterion and is named in either; the meso chain takes '(2R,3S)', the R at the lower locant."""
         from ..assembly.locant_omission import isotope_locant_key
         from ..assembly.naming_utils import numbering_cip_key
@@ -1119,7 +1119,7 @@ def name_chain_diamide(
     stem = _get_chain_prefix(chain_len)
     if not stem:
         return None
-    from ..validation.twin_spellings import pin_spellings_on; parent_name = "oxamide" if chain_len == 2 and pin_spellings_on() else f"{stem}anediamide"  # noqa: E702,E501 -- 'oxamide (PIN)', substitution on N,:32691), read through its twin; a wider tier spells the form OPSIN reads
+    from ..validation.twin_spellings import pin_spellings_on; parent_name = "oxamide" if chain_len == 2 and pin_spellings_on() else f"{stem}anediamide"  # noqa: E702,E501 -- 'oxamide (PIN)', substitution on N, read through its twin; a wider tier spells the form OPSIN reads
 
     c_placed = [(((chain_len + 1 - loc) if reverse else loc), name) for loc, name in c_prefixes]
     if not placed and not c_placed:
@@ -1143,7 +1143,7 @@ def name_chain_diamide(
             display_name = _wrap_n_substituent(name)
         n_locant_str = render_locants(f"N{loc}" for loc in locants)
         if len(locants) == 1:
-            prefix = display_name if parent_name == "oxamide" and len(placed) == 1 else f"{n_locant_str}-{display_name}"  # noqa: E501 -- one group on oxamide: every N-H is equivalent, no locant ('methylurea (PIN)',:2943)
+            prefix = display_name if parent_name == "oxamide" and len(placed) == 1 else f"{n_locant_str}-{display_name}"  # noqa: E501 -- one group on oxamide: every N-H is equivalent, no locant ('methylurea (PIN)')
         else:
             from ..assembly.naming_utils import multiplied_component
             prefix = (f"{n_locant_str}-"

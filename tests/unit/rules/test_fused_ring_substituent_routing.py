@@ -19,7 +19,7 @@ ring_substituents.get_ring_substituent_name) already names these fragments
 on the chain-parent path and must be the single delegate.
 
 LOCANT: get_ring_substituent_name cites the attachment by one arbitrary
-substructure match ('naphthalen-6-yl'); / require the LOWEST
+substructure match ('naphthalen-6-yl'); /require the LOWEST
 locant over the ring system's symmetry ('naphthalen-2-yl').
 
 All PINs below are the OPSIN-verified among-rings gold oracle values.
@@ -54,7 +54,7 @@ class TestFusedRoutingGold:
         )
 
     def test_pg_ring_beats_pah(self):
-        #: the -ol bearing cyclohexane is the parent; naphthalene is a
+        # the -ol bearing cyclohexane is the parent; naphthalene is a
         # substituent even though it is the -senior ring system.
         # (Currently names bare 'naphthalene' — PG silently discarded.)
         assert (
@@ -82,7 +82,7 @@ class TestFusedParentSubstituentEmission:
     def test_phenylnaphthalene_not_hexyl(self):
         # The silent-corruption case: phenyl was being named 'hexyl' by the
         # carbon-count alkyl identifier (2-hexylnaphthalene — a DIFFERENT
-        # molecule). Naphthalene stays parent senior over benzene).
+        # molecule). Naphthalene stays parent (senior over benzene).
         assert (
             name_compound("c1ccc(-c2ccc3ccccc3c2)cc1").strip()
             == "2-phenylnaphthalene"
@@ -110,7 +110,7 @@ class TestFusedRoutingProtect:
 
 @pytest.mark.unit
 class TestRingSubstituentAttachmentLocant:
-    """P-29.2: the free valence takes the LOWEST locant the ring system's
+    """the free valence takes the LOWEST locant the ring system's
     numbering (incl. symmetry) allows — naphthalen-2-yl, never -6-yl."""
 
     def test_naphthalenyl_lowest_locant(self):

@@ -1,10 +1,10 @@
 """A substituted fused-heterocycle '-yl' prefix joins its inner prefixes to the ring stem without
 a hyphen when the stem starts with a letter or a bracket (lane W, item 20).
 
- "Hyphens" (the Blue Book,:6938): hyphens are used in substitutive names "(a) to
+"Hyphens" (the Blue Book): hyphens are used in substitutive names "(a) to
 separate locants from words or word fragments". A stem that starts with a letter follows the
-prefixes directly: '7-methylnaphthalen-2-yl (preferred prefix)' "Compound substituted
-substituent groups",:16210), '(7-chloroquinolin-4-yl)' (:4675); a stem that starts with a
+prefixes directly: '7-methylnaphthalen-2-yl (preferred prefix)' ("Compound substituted
+substituent groups"), '(7-chloroquinolin-4-yl)'; a stem that starts with a
 locant keeps the hyphen: '5-methyl-1H-indol-3-yl', '2-methyl-1-benzothiophen-5-yl'.
 The writer, ``get_substituted_fused_het_prefix``, used to put a hyphen in front of every stem and
 the name was labelled pin_verified."""
@@ -32,8 +32,8 @@ NO_HYPHEN = [
 KEEPS_HYPHEN = [
     ("Cc1ccc2c(c1)ccn2CC(=O)O", "(5-methyl-1H-indol-1-yl)acetic acid"),
     ("Cc1cc2c(s1)ccc(CC(=O)O)c2", "(2-methyl-1-benzothiophen-5-yl)acetic acid"),
-    # the free valence takes the low locant before the methyl "NUMBERING" (c) before (f),
-    # the Blue Book,:3301; '(7-ethyl-8-propylnaphthalen-2-yl)oxy' (PIN),:22098)
+    # the free valence takes the low locant before the methyl ("NUMBERING" (c) before (f),
+    # the Blue Book; '(7-ethyl-8-propylnaphthalen-2-yl)oxy' (PIN))
     ("Cc1ccc2c(c1)[nH]c1ccc(CC(=O)O)cc12", "(7-methyl-9H-carbazol-3-yl)acetic acid"),
 ]
 

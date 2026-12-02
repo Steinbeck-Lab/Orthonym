@@ -251,7 +251,7 @@ def generate_tricyclo_descriptor(mol) -> Optional[str]:
         Descriptor string like "tricyclo[3.3.1.1^3,7]", or None
         
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3') # adamantane
+        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3')  # adamantane
         >>> generate_tricyclo_descriptor(mol)
         'tricyclo[3.3.1.1^3,7]'
     """
@@ -445,7 +445,7 @@ def name_tricyclo_system(mol) -> Optional[str]:
         Full IUPAC name like "tricyclo[3.3.1.1^3,7]decane", or None
         
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3') # adamantane
+        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3')  # adamantane
         >>> name_tricyclo_system(mol)
         'tricyclo[3.3.1.1^3,7]decane'
     """
@@ -698,7 +698,7 @@ def _generate_heteroatom_prefix(
       Sn/Pb fell through to a trailing "remaining elements" loop and were cited
       OUT of Table-1.5 seniority order;
     * that loop called ``get_heteroatom_prefix`` when it still fabricated
-      ``symbol.lower + 'a'``, so a Te cage produced ``7-tea...`` rather than
+      ``symbol.lower() + 'a'``, so a Te cage produced ``7-tea...`` rather than
       ``tellura``;
     * ``numbering.get(idx, idx + 1)`` INVENTED a locant when the numbering did
       not reach the atom;

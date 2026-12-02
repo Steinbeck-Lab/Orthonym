@@ -1,5 +1,5 @@
 """
-Integration tests for ether bond cleavage in the decomposition engine .
+Integration tests for ether bond cleavage in the decomposition engine.
 
 Tests that ether-bridged molecules produce names with alkoxy prefixes when the
 quality gate triggers decomposition, and that small/ring ethers are correctly

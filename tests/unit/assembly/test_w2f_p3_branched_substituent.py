@@ -1,4 +1,4 @@
-"""W2F-P3 item 15 / /: branched acyclic FG-bearing
+"""W2F-P3 item 15 (/ /): branched acyclic FG-bearing
 substituent on a ring principal-characteristic-group parent. Task 3.
 
 Expected PINs OPSIN-verified (opsin-cli-2.9.0 -> RDKit canonical == input) at

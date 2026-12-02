@@ -16,7 +16,7 @@ import inspect
 
 
 # ============================================================================
-# ERRATA-01: Heteroatom seniority expansion (b) +
+# ERRATA-01: Heteroatom seniority expansion (+)
 # ============================================================================
 
 
@@ -43,7 +43,7 @@ class TestErrataHeteroatomSeniority:
         assert set(_HETEROATOM_SENIORITY.keys()) == expected
 
     def test_seniority_ordering_p18b(self):
-        """(b) ordering: N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga."""
+        """ordering: N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga."""
         from orthonym.rules.ring_selection import _HETEROATOM_SENIORITY
 
         p18b_order = ['N', 'P', 'As', 'Sb', 'Bi', 'Si', 'Ge', 'Sn', 'Pb', 'B', 'Al', 'Ga']
@@ -79,10 +79,10 @@ class TestErrataHeteroatomSeniority:
         assert set(_HETEROATOM_VARIETY_ORDER) == set(_HETEROATOM_SENIORITY.keys())
 
     def test_variety_order_in_seniority_order(self):
-        """_HETEROATOM_VARIETY_ORDER uses criterion (g) order, NOT (b).
+        """_HETEROATOM_VARIETY_ORDER uses criterion (g) order, NOT.
 
-         criterion (g): F>Cl>Br>I>O>S>Se>Te>N>P>... (halogens first).
-        This differs from _HETEROATOM_SENIORITY (b), N most senior).
+        criterion (g): F>Cl>Br>I>O>S>Se>Te>N>P>... (halogens first).
+        This differs from _HETEROATOM_SENIORITY (N most senior).
         They serve different selection criteria. See Wave 1 R9 fix.
         """
         from orthonym.rules.ring_selection import (
@@ -93,7 +93,7 @@ class TestErrataHeteroatomSeniority:
         assert set(_HETEROATOM_VARIETY_ORDER) == set(_HETEROATOM_SENIORITY.keys()), (
             "VARIETY_ORDER element set must match SENIORITY keys"
         )
-        #: first element is F, N comes after Te.
+        # first element is F, N comes after Te.
         assert _HETEROATOM_VARIETY_ORDER[0] == 'F', (
             f"P-44.2.1.8: VARIETY_ORDER[0] must be 'F', got '{_HETEROATOM_VARIETY_ORDER[0]}'"
         )
@@ -115,7 +115,7 @@ class TestErrataHWPriority:
         assert 'Ga' in HETEROATOM_PRIORITY, "Ga must be in HETEROATOM_PRIORITY"
 
     def test_hw_priority_ordering_preserved(self):
-        """HW ordering: O>S>Se>Te>N>P>As>Sb>Bi>Si>Ge>Sn>Pb>B>Al>Ga (NOT (b) order)."""
+        """HW ordering: O>S>Se>Te>N>P>As>Sb>Bi>Si>Ge>Sn>Pb>B>Al>Ga (NOT order)."""
         from orthonym.data.hw_heteroatoms import HETEROATOM_PRIORITY
 
         hw_order = ['O', 'S', 'Se', 'Te', 'N', 'P', 'As', 'Sb', 'Bi',
@@ -216,7 +216,7 @@ class TestErrataCarbonochloridoyl:
             )
 
     def test_acid_bromide_and_fluoride_take_the_acid_prefix(self):
-        """ (1): '3-(carbonobromidoyloxy)-3-oxopropanoic acid (PIN)' (the Blue Book)."""
+        """'3-(carbonobromidoyloxy)-3-oxopropanoic acid (PIN)' (the Blue Book)."""
         from orthonym.rules.seniority import PREFIX_FORMS
 
         assert (PREFIX_FORMS["acid_bromide"], PREFIX_FORMS["acid_fluoride"]) == ("carbonobromidoyl", "carbonofluoridoyl")

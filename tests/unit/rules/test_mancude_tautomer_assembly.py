@@ -1,6 +1,6 @@
 """Ring assembly of one mancude parent in two indicated-hydrogen states.
 
-IUPAC (the Blue Book) +: a ring assembly of two *identical* mancude
+IUPAC (the Blue Book) + a ring assembly of two *identical* mancude
 ring systems is named on the one mancude parent stem, with the indicated hydrogen
 cited per component ring as required. Aromatic pyridine and its N-substituted 2H
 tautomer are the SAME mancude parent (``pyridine``) differing only in indicated-H
@@ -31,11 +31,11 @@ from tests.support.rt_assert import assert_full_rt
 
 
 class TestMancudeTautomerTarget:
-    """The 2H-1,2'-bipyridine target /."""
+    """The 2H-1,2'-bipyridine target (/)."""
 
     @pytest.mark.unit
     def test_detected_as_assembly(self):
-        #: pyridine + its N-substituted 2H tautomer = one assembly.
+        # pyridine + its N-substituted 2H tautomer = one assembly.
         mol = Chem.MolFromSmiles("C1=CCN(c2ccccn2)C=C1")
         info = detect_ring_assembly(mol, get_ring_systems(mol, include_spiro=False))
         assert info is not None
@@ -47,7 +47,7 @@ class TestMancudeTautomerTarget:
 
 class TestMustNotMisdetect:
     """Two rings joined by a bond that are NOT one mancude parent + its
-    indicated-H tautomer must NOT be merged into an assembly: a hydro
+    indicated-H tautomer must NOT be merged into an assembly (a hydro
     derivative is a different parent, not another indicated-H state)."""
 
     @pytest.mark.unit
@@ -70,8 +70,8 @@ class TestMustNotMisdetect:
         # Leads R2A: the detector above rightly leaves pyridine + piperidine alone (they are no mancude
         # tautomer pair), and the molecule is the hydro-modified assembly of (the Blue Book
         # "When assemblies of otherwise identical rings contain both mancude and saturated rings, the use of
-        # hydro prefixes is preferred";:24159 '1,2,3,4,5,6-hexahydro-2,2'-bipyridine (PIN)'): the junction
-        # nitrogen carries no double bond,:15593; '2H-1,2'-bipyridine (PIN)',:15634), so the
+        # hydro prefixes is preferred"; '1,2,3,4,5,6-hexahydro-2,2'-bipyridine (PIN)'): the junction
+        # nitrogen carries no double bond ('2H-1,2'-bipyridine (PIN)'), so the
         # remaining positions are indicated hydrogen 2H and the hydro prefixes 3,4,5,6.
         # It is not '2-(piperidin-1-yl)pyridine', the substituent name this test used to pin (a non-PIN).
         smiles = "C1CCN(c2ccccn2)CC1"
@@ -96,8 +96,8 @@ class TestIndicatedHydrogenLowestLocantDeterminism:
     """ BLOCKER-3: the indicated-hydrogen locant must be the LOWEST possible
     and INDEPENDENT of the SMILES atom order.
 
-     (the Blue Book) orders the numbering criteria "heteroatoms have the lower
-    possible locants, then indicated hydrogen atoms..." and (f)
+    (the Blue Book) orders the numbering criteria "heteroatoms have the lower
+    possible locants, then indicated hydrogen atoms ..." and
     (the Blue Book) "low locants are assigned to indicated hydrogen atoms". For a
     2H-pyridin-1-yl junction the inter-system bond atom IS the ring nitrogen
     (locant 1 in both walking directions), so the connection-locant set ties and

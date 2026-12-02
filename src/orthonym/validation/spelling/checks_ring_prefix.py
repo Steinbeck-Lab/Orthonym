@@ -19,11 +19,11 @@ _WORD_END = re.compile(r"[^a-z]|$")
 
 @register('P-14.3.4')
 def methyl_prefix_has_no_locant(mol, name):
-    """ (a) (the Blue Book) "The locant '1' is omitted in substituted mononuclear parent
+    """(the Blue Book) "The locant '1' is omitted in substituted mononuclear parent
     hydrides" ('chloromethane (PIN)'): a substituent group of the parent hydride methane never cites a
     locant. A prefix that reads ``1-[X]methyl`` -- the name of ``1-[X]methanamine`` cut down to a prefix --
     carries a locant the rule omits ('N-{[1-(...)azetidin-3-yl]methyl}', not 'N-{1-[1-(...)azetidin-3-yl]methyl}').
-    ``1-[X]methanamine`` itself keeps the locant (it tells the carbon from the nitrogen,,:2869)
+    ``1-[X]methanamine`` itself keeps the locant (it tells the carbon from the nitrogen)
     and is not read here."""
     s = normalise(name)
     try:
@@ -51,7 +51,7 @@ _STANDARD_BONDING_NUMBER = {'S': 2, 'Se': 2, 'Te': 2, 'P': 3, 'As': 3, 'Sb': 3, 
 
 
 def lambda_ring_atoms(mol) -> list:
-    """The indices of the neutral ring atoms of:data:`_STANDARD_BONDING_NUMBER`, with no unpaired electron, whose total
+    """The indices of the neutral ring atoms of :data:`_STANDARD_BONDING_NUMBER`, with no unpaired electron, whose total
     valence is not the standard bonding number."""
     return [a.GetIdx() for a in mol.GetAtoms()
             if a.IsInRing() and a.GetFormalCharge() == 0 and a.GetNumRadicalElectrons() == 0
@@ -86,7 +86,7 @@ _OXO_PREFIX = re.compile(r"(?<![\d,'])((?:\d+'*,)*\d+'*)-(?:di|tri|tetra)?oxo(?=
 #: the locant of every lambda symbol ('1λ4,3λ6-dithiane' -> 1, 3)
 _LAMBDA_LOCANT = re.compile(r"(\d+'*)λ\d")
 _ENCLOSED = re.compile(r'[(\[{][^()\[\]{}]*[)\]}]')
-#: classes senior to the ketones that:data:`.checks_suffix_class_prefix._SENIOR_OR_OTHER` does not list (the table of
+#: classes senior to the ketones that :data:`.checks_suffix_class_prefix._SENIOR_OR_OTHER` does not list (the table of
 #: compound classes, the Blue Book): halides and esters of acids of a noncarbon centre (class 9 and 10: '-sulfonyl chloride',
 #: '-sulfonate', a nitrate, a phosphate), and amine and imine oxides, "placed with zwitterions in the order of compound
 #: classes" (the Blue Book; class 5)
@@ -114,7 +114,7 @@ def ring_heterone_takes_the_suffix(mol, name):
 
     A FAIL when the parent of the name (the text outside every enclosing mark) cites 'oxo' at the locant of a lambda
     atom, and the molecule has a ring S with an exocyclic chalcogen, no class senior to the ketones
-    (:data:`.checks_suffix_class_prefix._SENIOR_OR_OTHER` and:data:`_SENIOR_NONCARBON`; an OH on the lambda atom itself
+    (:data:`.checks_suffix_class_prefix._SENIOR_OR_OTHER` and :data:`_SENIOR_NONCARBON`; an OH on the lambda atom itself
     is no acid of it), one fragment, no radical and no charge but that of a nitro group, a nitrate or an N-oxide. Not
     judged: a senior class ('1,1-dioxo-1λ6-thiolane-3-carboxylic acid', '...-3-sulfonyl chloride'), a lambda ring inside
     a substituent ('N-(1,1-dioxo-1λ6-thiolan-3-yl)...'), and an =S on the lambda atom ('1-sulfanylidene-1λ4-thian-4-one':

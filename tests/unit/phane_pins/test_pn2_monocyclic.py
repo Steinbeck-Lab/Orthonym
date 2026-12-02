@@ -8,7 +8,7 @@ from ._helpers import gold, mol
 @pytest.mark.parametrize("line,name,smiles", gold("cycle", replaced=False, unsaturated=False),
                          ids=lambda v: str(v)[:30])
 def test_book_monocyclic_hydrocarbon_pins(line, name, smiles):
-    #,,, to: the names the book prints for its monocyclic skeletons
+    # to the names the book prints for its monocyclic skeletons
     assert general_phane_name(mol(smiles)) == name
 
 

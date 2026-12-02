@@ -1,11 +1,11 @@
 """azolium_hydron_centres asks RDKit only within the work bound; above the bound the centres come from a matching of
 the pi bonds.
 
- "General rule for systematically naming cationic centers in parent hydrides"
-(the Blue Book),:41368: "A cation derived formally by adding one or more hydrons
-to any position of a neutral parent hydride... is named by replacing the final letter
+"General rule for systematically naming cationic centers in parent hydrides"
+(the Blue Book),: "A cation derived formally by adding one or more hydrons
+to any position of a neutral parent hydride ... is named by replacing the final letter
 'e' of the parent hydride name, if any, by the suffix 'ium'"; '1H-imidazol-3-ium (PIN)'
-(:41396). The charge of 1,3-dimethylimidazolium sits on either nitrogen, the cation is one
+. The charge of 1,3-dimethylimidazolium sits on either nitrogen, the cation is one
 species, and the name is chosen among the nitrogens that can carry it (``azolium_demote_name``).
 
 RDKit's enumeration without a flag builds every bond-order arrangement of each group that carries charge or N=X

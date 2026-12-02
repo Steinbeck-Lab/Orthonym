@@ -1,10 +1,10 @@
 """Spelling checks of where a name places a stereodescriptor and an enclosing mark.
 
- "NAMING OF STEREOISOMERS" (the Blue Book): "In preferred IUPAC names, stereodescriptors are
+"NAMING OF STEREOISOMERS" (the Blue Book): "In preferred IUPAC names, stereodescriptors are
 placed immediately at the front of the part of the name to which they relate. They are placed at the front of
-the complete name when related to the parent structure;... When they relate to substituent groups, they are
+the complete name when related to the parent structure; ... When they relate to substituent groups, they are
 cited at the front of the corresponding prefix."
- "Parentheses" (:7232): "Parentheses are used around compound and complex prefixes".
+"Parentheses": "Parentheses are used around compound and complex prefixes".
 
 The checks read the name only (the structure is not used); the precision on the Blue Book's own names is
 measured in ``tests_local/unit/validation/test_placement_checks_precision.py`` (7,967 names, 0 hits).
@@ -78,7 +78,7 @@ def test_an_enclosed_or_simple_n_prefix_is_not_flagged(name):
     assert "P-16.5.1.1" not in _rules(name)
 
 
-#, a parent of one atom has no numbered position (DT3 step B; the check reads the name only)
+# a parent of one atom has no numbered position (DT3 step B; the check reads the name only)
 
 @pytest.mark.parametrize("name", [
     "(1E,4S)-(4-hydroxypent-1-en-1-yl)boronic acid",         # the engine's name of a boronic acid before the fix
@@ -132,7 +132,7 @@ def test_a_descriptor_set_at_a_front_is_not_flagged(name):
 
 
 def test_a_sulfur_isotope_label_is_not_a_descriptor_set():
-    #: '(34S)' labels the ring sulfur of 3-methyl-2H-thiopyran; the same spelling after a prefix is not
+    # '(34S)' labels the ring sulfur of 3-methyl-2H-thiopyran; the same spelling after a prefix is not
     # a stereodescriptor when the structure has a 34S atom
     from orthonym.validation.spelling.checks_placement import descriptor_block_after_a_prefix
     assert descriptor_block_after_a_prefix(Chem.MolFromSmiles("CC1=CC=C[34S]C1"), "3-methyl(34S)-2H-thiopyran") is None

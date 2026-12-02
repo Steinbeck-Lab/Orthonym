@@ -1,4 +1,4 @@
-"""An isotope-labelled mixture named part by part (IUPAC 2013, and.
+"""An isotope-labelled mixture named part by part (IUPAC 2013, and).
 
 The isotope decorator (``rules.isotopes.decorate_isotopic_name``) names the unlabelled skeleton and then writes the
 nuclide descriptors into that name. For a mixture the skeleton name is an adduct name, and the search for the
@@ -7,8 +7,8 @@ whole cost (2026-11-17 study, ``.planning``: a median 14,121 trial names at 120 
 
 Each component of a mixture is a compound of its own whose name the mixture name cites: "Mixed organic -
 inorganic adducts" (the Blue Book), "names are formed by citing the names of individual compounds, connected by
-long (em) dashes". A labelled component alone is named by the decorator, which inserts "the nuclide symbol(s)...
-before the part of the compound that is isotopically substituted" "Isotopically substituted compounds").
+long (em) dashes". A labelled component alone is named by the decorator, which inserts "the nuclide symbol(s) ...
+before the part of the compound that is isotopically substituted" ("Isotopically substituted compounds").
 So this module names the mixture with the adduct producer, each labelled component named as a compound alone
 (``rules.adducts.LABELLED_PARTS_ALONE``), and ships the name only when OPSIN reads it back to the labelled input.
 At the best-effort tier it runs FIRST for a mixture of three or more parts that is no salt (:func:`takes_parts_first`,
@@ -23,7 +23,7 @@ def takes_parts_first(original: Optional[Chem.Mol], namer) -> bool:
     """True when the labelled mixture ``original`` is named part by part before the decorator's whole-mixture search:
     the best-effort tier, three or more fragments, a nuclide label, and not a salt (no fragment with a positive net
     charge beside one with a negative net charge). A salt keeps the decorator first: its name cites the cation and the
-    anion ('potassium (18F)fluoranide', 'sodium deuteride',, where the adduct producer cites ions
+    anion ('potassium (18F)fluoranide', 'sodium deuteride'), where the adduct producer cites ions
     ('sodium(1+)—deuteride (1/1)'). A mixture of two keeps it first too: its whole-mixture search is no longer than a
     part's own, and naming the part alone cost more (2026-11-17 panel: every mixture named later was one of two, every
     one newly named one of three or more)."""
@@ -51,7 +51,7 @@ def parts_first(original: Optional[Chem.Mol], style: str, namer) -> Optional[str
 
 
 def parts_last(original: Optional[Chem.Mol], style: str, namer) -> Optional[str]:
-    """The part-by-part name of ``original`` after the decorator gave None, for a mixture:func:`parts_first` did not
+    """The part-by-part name of ``original`` after the decorator gave None, for a mixture :func:`parts_first` did not
     take (a salt), or None."""
     return None if takes_parts_first(original, namer) else labelled_parts_adduct_name(original, style, namer)
 
@@ -90,7 +90,7 @@ def labelled_parts_adduct_name(original: Optional[Chem.Mol], style: str, namer) 
         return None
     from ..metrics.provenance import get_provenance, name_carries_non_pin_part, record_non_pin_label
     flags = clean_parts[1:]
-    others_clean = not name_carries_non_pin_part(get_provenance(), name)    # the unlabelled parts ('water':
+    others_clean = not name_carries_non_pin_part(get_provenance(), name)    # the unlabelled parts ('water':)
     record_non_pin_label(name, rule="P-14.8.2",
                          detail="an isotope-labelled mixture named by its components has no preferred IUPAC name")
     if flags and all(flags) and others_clean and _labelled_parts_are_pins(original, namer):

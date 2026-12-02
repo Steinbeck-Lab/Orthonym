@@ -84,7 +84,7 @@ def test_dump_tree_json_format_parseable():
 
 
 def test_dump_tree_json_name_field():
-    """JSON dump's name field matches programmatic name_with_tree.name."""
+    """JSON dump's name field matches programmatic name_with_tree().name."""
     stdout, _stderr, rc = _run_cli(
         ["--dump-tree", "--format", "json", "CCO"],
     )
@@ -148,7 +148,7 @@ def test_dump_tree_format_help():
 
 
 def test_dump_tree_recursive_multiprefix_text():
-    """a phase: a multi-prefix molecule renders nested prefixes subtrees
+    """a phase: a multi-prefix molecule renders nested prefixes[] subtrees
     (the recursive renderer emits a parent_stem line per node)."""
     stdout, stderr, rc = _run_cli(["--dump-tree", "CC(C)CC(C)CO"])
     assert rc == 0, f"stderr={stderr!r}"
@@ -168,7 +168,7 @@ def test_dump_tree_json_multiprefix_no_typeerror():
 
 
 def test_dump_tree_any_smiles_ion():
-    """SC-3: --dump-tree works for ANY SMILES including ions (boundary coarse
+    """: --dump-tree works for ANY SMILES including ions (boundary coarse
     fallback) — text + JSON, no crash."""
     stdout, stderr, rc = _run_cli(["--dump-tree", "CC(=O)[O-]"])
     assert rc == 0, f"stderr={stderr!r}"

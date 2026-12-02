@@ -1,5 +1,5 @@
 """Di- and polyanhydride names: every acid residue is named as the acid it is, the multiplier
-follows, and a name ships only when something reads it back (``validation.anhydride_acids``).
+follows and a name ships only when something reads it back (``validation.anhydride_acids``).
 
 The ``dianhydride`` and ``chalcogen_dianhydride`` carve-outs shipped every name of the class with no read-back
 (OPSIN 2.9.0 has no grammar for the class word), and 117 of the 210 names of the audited PubChem rows were the
@@ -11,22 +11,22 @@ multiplied acid of a substituted name.
 * (the Blue Book): "Dianhydrides are named by citing the acid groups in their order of
   occurrence in the structure beginning with the end acid group lower in alphabetical order followed by the
   class term 'dianhydride'. The numerical prefix 'di-' is used to generate preferred IUPAC names."; 'diacetic
-  butanedioic dianhydride (PIN)' (:32386), 'butanoic butanedioic propanoic dianhydride (PIN)' (:32392).
-* (:32394): "Linear polyanhydrides are named by one of the following methods: (1) by selecting the
-  preferred dicarboxylic acid and citing the adjoining acid groups one of which will be substituted...; (2) by
-  citing the acid groups, in their order of appearance... followed by a class term 'dianhydride',
-  'trianhydride', etc.... Method (1) generates preferred IUPAC names.": the 'trianhydride' of method (2) is no
+  butanedioic dianhydride (PIN)', 'butanoic butanedioic propanoic dianhydride (PIN)'.
+* "Linear polyanhydrides are named by one of the following methods: (1) by selecting the
+  preferred dicarboxylic acid and citing the adjoining acid groups one of which will be substituted ...; (2) by
+  citing the acid groups, in their order of appearance ... followed by a class term 'dianhydride',
+  'trianhydride', etc. ... Method (1) generates preferred IUPAC names.": the 'trianhydride' of method (2) is no
   PIN, and the default tier declines it.
-* (:32443): 'diacetic butanedioic bis(thioanhydride) (PIN)' (:32446).
-* Symmetric anhydrides (:32225-32249): 'bis(chloroacetic) anhydride (PIN)'; (:32565): "if
+* 'diacetic butanedioic bis(thioanhydride) (PIN)'.
+* Symmetric anhydrides: 'bis(chloroacetic) anhydride (PIN)';: "if
   symmetrically substituted, are named by prefixing 'bis' to the name of the acid".
-* General methodology (:7029): "(a) (:7033) determine whether the component to be multiplied is simple or
-  compound. Simple components are unsubstituted parent hydrides...; functionalized parent hydrides, such as
+* General methodology: "(a) determine whether the component to be multiplied is simple or
+  compound. Simple components are unsubstituted parent hydrides ...; functionalized parent hydrides, such as
   benzenesulfonic acid; or retained names, such as acetic acid. All of these are multiplied by the
-  multiplicative prefixes 'di', 'tri', etc.;... (c) (:7035) any component which is substituted automatically requires
+  multiplicative prefixes 'di', 'tri', etc.; ... (c) any component which is substituted automatically requires
   use of the multiplicative forms 'bis', 'tris', etc."
-* (:29723): 'oxalic acid (PIN)'; 2,3-dihydroxybutanedioic acid (PIN) (:29834).
-* (:36925): 'tetraacetic hypodiphosphoric tetraanhydride (PIN)' (:36933).
+* 'oxalic acid (PIN)'; 2,3-dihydroxybutanedioic acid (PIN).
+* 'tetraacetic hypodiphosphoric tetraanhydride (PIN)'.
 """
 import re
 
@@ -43,10 +43,10 @@ TWIN = "acid_split_verified:anhydride_acids"
 
 # (smiles, the name the Blue Book rules give)
 RIGHT_PIN = [
-    ("CC(=O)OC(=O)CCC(=O)OC(=O)C", "diacetic butanedioic dianhydride"),                       #:32386
-    ("CCCC(=O)OC(=O)CCC(=O)OC(=O)CC", "butanoic butanedioic propanoic dianhydride"),         #:32392
-    ("CC(=O)SC(=O)CCC(=O)SC(C)=O", "diacetic butanedioic bis(thioanhydride)"),               #:32446
-    ("CC(=O)OP(=O)(OC(=O)C)P(=O)(OC(=O)C)OC(=O)C", "tetraacetic hypodiphosphoric tetraanhydride"),  #:36933
+    ("CC(=O)OC(=O)CCC(=O)OC(=O)C", "diacetic butanedioic dianhydride"),                       #
+    ("CCCC(=O)OC(=O)CCC(=O)OC(=O)CC", "butanoic butanedioic propanoic dianhydride"),         #
+    ("CC(=O)SC(=O)CCC(=O)SC(C)=O", "diacetic butanedioic bis(thioanhydride)"),               #
+    ("CC(=O)OP(=O)(OC(=O)C)P(=O)(OC(=O)C)OC(=O)C", "tetraacetic hypodiphosphoric tetraanhydride"),  #
     ("CC(=O)OP(=O)(OC(=O)C)OP(=O)(OC(=O)C)OC(=O)C", "tetraacetic diphosphoric tetraanhydride"),
     ("CC(=O)OS(=O)(=O)OS(=O)(=O)OC(=O)C", "diacetic disulfuric dianhydride"),
     ("CC(=O)OC(=O)CCCCCCCCCCC(=O)OC(=O)C", "diacetic dodecanedioic dianhydride"),
@@ -57,10 +57,10 @@ RIGHT_PIN = [
 RENAMED = [
     # the two OH groups of the central acid were lost: 'diacetic butanedioic dianhydride'
     ("CC(=O)OC(=O)C(O)C(O)C(=O)OC(C)=O", "diacetic 2,3-dihydroxybutanedioic dianhydride"),
-    # a substituted acid is multiplied with 'bis' (c)), not 'di2-'
+    # a substituted acid is multiplied with 'bis', not 'di2-'
     ("Cc1ccccc1C(=O)OC(=O)CCC(=O)OC(=O)c1ccccc1C", "bis(2-methylbenzoic) butanedioic dianhydride"),
     ("ClCC(=O)OC(=O)CCC(=O)OC(=O)CCl", "bis(chloroacetic) butanedioic dianhydride"),
-    # the retained name of oxalic acid is the PIN (:29723)
+    # the retained name of oxalic acid is the PIN
     ("CC(=O)OC(=O)C(=O)OC(=O)C", "diacetic oxalic dianhydride"),
     # a polyacid anhydride: the substituted acid is multiplied with 'bis', not 'di2,3-'
     ("OCC(O)C(=O)OS(=O)(=O)OS(=O)(=O)OC(=O)C(O)CO", "bis(2,3-dihydroxypropanoic) disulfuric dianhydride"),
@@ -68,17 +68,17 @@ RENAMED = [
 # the words that state a configuration, a name of the retained table that is no PIN, enclosing marks and the label
 # of a long chain: each was lost, wrong or lowered on the way to the name
 FURTHER_PINS = [
-    #: the acid word states its own descriptors; the composer adds no front block of the whole name
+    # the acid word states its own descriptors; the composer adds no front block of the whole name
     ("N[C@@H](CCC(=O)OC=O)C(=O)OC=O", "diformic (2S)-2-aminopentanedioic dianhydride"),
     ("C[C@@H](C(=O)OC(=O)CCCCC(=O)OC(=O)[C@H](C)N)N", "bis[(2S)-2-aminopropanoic] hexanedioic dianhydride"),
-    # (:29715): only five retained acid names are PINs, 'suberic' and 'sebacic' (the retained-name
+    #: only five retained acid names are PINs, 'suberic' and 'sebacic' (the retained-name
     # table) are not: the acid is octanedioic acid
     ("CC(C)CC(=O)OC(=O)CCCCCCC(=O)OC(=O)CC(C)C", "bis(3-methylbutanoic) octanedioic dianhydride"),
     ("CC(=O)OC(=O)CCCCCCCCC(=O)OC(=O)C", "diacetic decanedioic dianhydride"),
-    # (:7446): the enclosing marks of a multiplied acid nest:   { }
+    # (): the enclosing marks of a multiplied acid nest: ( ) [ ] { }
     ("CCCCCCCCCOC(=O)CCCCCCCCC(=O)OC(=O)CCCCCCCCC(=O)OC(=O)CCCCCCCCC(=O)OCCCCCCCCC",
      "bis[10-(nonyloxy)-10-oxodecanoic] decanedioic dianhydride"),
-    # (c): 'hexadecanoic' begins with a multiplying syllable ('hexa')
+    # 'hexadecanoic' begins with a multiplying syllable ('hexa')
     ("CCCCCCCCCCCCCCCC(=O)SC(=O)CCCCCCC(=O)SC(=O)CCCCCCCCCCCCCCC", "di(hexadecanoic) octanedioic bis(thioanhydride)"),
 ]
 
@@ -229,14 +229,14 @@ def test_no_tier_ships_the_wrong_name(smiles, wrong):
 
 @pytest.mark.parametrize("smiles,wrong", WRONG_BEFORE)
 def test_a_multiplied_acid_is_never_cited_with_di_before_a_locant(smiles, wrong):
-    """ (c): a substituted acid word takes 'bis', never 'di2-' (the locant of the acid after the 'di')."""
+    """a substituted acid word takes 'bis', never 'di2-' (the locant of the acid after the 'di')."""
     name = default_tier_row(smiles)["name"] or ""
     assert not re.search(r"(?:^| )(?:di|tri|tetra|penta|hexa)\d", name), name
 
 
 @pytest.mark.parametrize("smiles,name", NO_PIN_POLYANHYDRIDE)
 def test_method_two_of_p65762_is_no_pin(smiles, name):
-    """: 'Method (1) generates preferred IUPAC names'; the 'trianhydride' name of method (2) is a
+    """'Method (1) generates preferred IUPAC names'; the 'trianhydride' name of method (2) is a
     correct name that is not the PIN, so the default tier gives the method (1) dianhydride
     (``rules/polyanhydride_method_one.py``) and the best-effort tier gives a name that reads back."""
     row = default_tier_row(smiles)
@@ -248,8 +248,8 @@ def test_method_two_of_p65762_is_no_pin(smiles, name):
 
 # two links whose central acid has two different ends and no locants: the acids do not say which way round it lies,
 # so no dianhydride name is offered and the substitutive spelling of the anhydride (read by OPSIN) names it at the
-# wider tiers; a name of one class word for two links is no PIN, the Blue Book, "Method (1)
-# generates preferred IUPAC names"; the substituted centre needs the locanted words of:32413), so the default tier
+# wider tiers; a name of one class word for two links is no PIN (the Blue Book, "Method (1)
+# generates preferred IUPAC names"; the substituted centre needs the locanted words of), so the default tier
 # declines it
 UNDETERMINED = [
     ("CCCC(=O)OC(=O)C(C)CC(=O)OC(=O)CC", "butanoic 2-methyl-4-oxo-4-(propanoyloxy)butanoic anhydride"),
@@ -314,9 +314,9 @@ STEREO_ROWS = [
     "CC(=O)OC(=O)[C@H](O)[C@@H](O)C(=O)OC(C)=O",
     "N[C@@H](CCC(=O)OC=O)C(=O)OC=O",
 ]
-# SF (a): a linked carbonyl cited through a prefix ('carboxymethoxy') is no suffix group: (:32433)
+# SF (a): a linked carbonyl cited through a prefix ('carboxymethoxy') is no suffix group:
 # "Polyanhydrides consisting of a polybasic acid residue and the equivalent number of monobasic residues are named by
-# citing the monobasic acid groups... followed by the polybasic acid residue"
+# citing the monobasic acid groups ... followed by the polybasic acid residue"
 PREFIX_CITED_CARBONYL = [
     ("CC(=O)OC(=O)CC(=O)OCC(=O)OC(C)=O", "diacetic 3-(carboxymethoxy)-3-oxopropanoic dianhydride"),
     ("CC(=O)OC(=O)CCC(=O)NCC(=O)OC(C)=O", "diacetic 4-[(carboxymethyl)amino]-4-oxobutanoic dianhydride"),
@@ -406,7 +406,7 @@ def _orderings(smiles, count, seed):
 
 
 # MF3: the end acid of a poly-anhydride is the one lower in alphabetical order, and where two acids differ in
-# configuration only the one with 'R' (or 'Z') precedes (j), the Blue Book "'R' precedes 'S'"): the name
+# configuration only the one with 'R' (or 'Z') precedes (the Blue Book "'R' precedes 'S'"): the name
 # is the same whichever way the structure is drawn
 DETERMINISM_ROWS = [
     "C[C@@H](O)C(=O)OC(=O)CCC(=O)OC(=O)[C@H](C)O",
@@ -432,8 +432,8 @@ def test_the_best_effort_name_does_not_depend_on_the_drawing(smiles):
 
 
 def test_the_multiplying_syllables_are_the_numerical_terms_of_p1421():
-    """ (c) (the Blue Book): a functionalized parent hydride 'beginning with a multiplicative prefix' is
-    enclosed when multiplied: 'di(pentanal)'. The terms are those of (:2790-2821), undeca- to docosa- too."""
+    """(the Blue Book): a functionalized parent hydride 'beginning with a multiplicative prefix' is
+    enclosed when multiplied: 'di(pentanal)'. The terms are those of, undeca- to docosa- too."""
     from orthonym.rules.anhydrides import _begins_with_multiplier
     for stem in ("pentanoic", "hexanoic", "octanoic", "decanoic", "undecanoic", "dodecanoic", "hexadecanoic",
                  "icosanoic", "henicosanoic", "docosanoic", "tricosanoic", "triacontanoic"):

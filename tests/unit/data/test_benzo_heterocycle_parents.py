@@ -1,16 +1,16 @@
 """Benzene fused to a heteromonocycle is named as a benzoheterocycle with its heteroatom
-locants, the Blue Book;:11815 "for preferred IUPAC names locants must be
-cited"; '1-benzofuran (PIN) benzofuran',:11827; '2-benzofuran (PIN) isobenzofuran
-benzo[c]furan',:11829; 'hexahydro-2-benzothiophene-1,3-dione (PIN)',:32546).
+locants (the Blue Book; "for preferred IUPAC names locants must be
+cited"; '1-benzofuran (PIN) benzofuran'; '2-benzofuran (PIN) isobenzofuran
+benzo[c]furan'; 'hexahydro-2-benzothiophene-1,3-dione (PIN)').
 
 The catalogue lacked 2-benzothiophene, 1,2-benzothiazole, 1-benzoselenophene and
 2-benzoselenophene, so the algorithmic path built the fusion-descriptor names
-('benzo[c]thiophene', 'benzo[d]isothiazole',...), valid but never the PIN, and the default
+('benzo[c]thiophene', 'benzo[d]isothiazole', ...), valid but never the PIN, and the default
 tier declined. The hydro twins take the catalogue parent through the mancude twin. A ring atom
 with a nonstandard bonding number keeps the catalogue match from firing; the descriptor path
 then takes the catalogue benzo name for the same skeleton, the lambda token on its heteroatom locant
-('1H-1λ4-benzothiophene', as '1H-1λ3-benziodole (PIN)':39692), and its
-one indicated hydrogen is the mancude count ('1H-1λ4-thiophene (PIN)',,:9167).
+('1H-1λ4-benzothiophene', as '1H-1λ3-benziodole (PIN)'), and its
+one indicated hydrogen is the mancude count ('1H-1λ4-thiophene (PIN)').
 Every name read back by OPSIN 2.9.0 to the input's full InChIKey.
 """
 import pytest

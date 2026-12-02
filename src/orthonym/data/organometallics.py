@@ -2,7 +2,7 @@
 Retained names + lookup tables for IUPAC organometallic compounds.
 
 This module provides lookup tables for organometallic compounds named per
-IUPAC 2013 Blue Book § + IUPAC Red Book § + Salzer 1999 IUPAC
+IUPAC 2013 Blue Book §+ IUPAC Red Book § + Salzer 1999 IUPAC
 Recommendations (Pure Appl. Chem. 71(8) 1557).
 
 Keys are RDKit canonical SMILES (verified per internal notes + RESEARCH
@@ -60,15 +60,15 @@ METAL_NAMES: Dict[str, Dict[str, Optional[str]]] = {
     'Ba': {'direct': 'barium',    'hydride_parent': None, 'naming_system': 'metal_direct'},
     'Ra': {'direct': 'radium',    'hydride_parent': None, 'naming_system': 'metal_direct'},
     # Group 13 on the parent hydrides: (the Blue Book) "the systematic names alumane, gallane,
-    # indigane and thallane are preselected names", used in general nomenclature; 'trimethylalumane' (:2901),
-    # 'diethylalumanol' (:27236). A centre that is not the hydride's derivative (a radical, an ion) keeps the
+    # indigane and thallane are preselected names", used in general nomenclature; 'trimethylalumane',
+    # 'diethylalumanol'. A centre that is not the hydride's derivative (a radical, an ion) keeps the
     # metal name (``rules.organometallics``).
     'B':  {'direct': 'boron',     'hydride_parent': 'borane',    'naming_system': 'hydride_parent'},
     'Al': {'direct': 'aluminium', 'hydride_parent': 'alumane',   'naming_system': 'hydride_parent'},
     'Ga': {'direct': 'gallium',   'hydride_parent': 'gallane',   'naming_system': 'hydride_parent'},
     'In': {'direct': 'indium',    'hydride_parent': 'indigane',  'naming_system': 'hydride_parent'},
     'Tl': {'direct': 'thallium',  'hydride_parent': 'thallane',  'naming_system': 'hydride_parent'},
-    # Group 14 (hydride-parent per IUPAC
+    # Group 14 (hydride-parent per IUPAC)
     'Si': {'direct': 'silicon',   'hydride_parent': 'silane',    'naming_system': 'hydride_parent'},
     'Ge': {'direct': 'germanium', 'hydride_parent': 'germane',   'naming_system': 'hydride_parent'},
     'Sn': {'direct': 'tin',       'hydride_parent': 'stannane',  'naming_system': 'hydride_parent'},
@@ -103,7 +103,7 @@ METAL_NAMES: Dict[str, Dict[str, Optional[str]]] = {
     'Nb': {'direct': 'niobium',    'hydride_parent': None, 'naming_system': 'metal_direct'},
     'Ta': {'direct': 'tantalum',   'hydride_parent': None, 'naming_system': 'metal_direct'},
     # Task M1 (v51): Group 3 + lanthanides + actinides (metal-direct). These are
-    # BEST-EFFORT σ-organometallic parents, no PIN derivation); every
+    # BEST-EFFORT σ-organometallic parents (no PIN derivation); every
     # `methyl<metal>` was verified to OPSIN-`-r` round-trip to `C[<sym>]`, and
     # any emission is round-trip-gated downstream, so a metal whose alkyl does
     # not round-trip simply abstains. Group 3 (Sc/Y/La/Ac):
@@ -144,7 +144,7 @@ METAL_NAMES: Dict[str, Dict[str, Optional[str]]] = {
 }
 
 
-# === METAL_HYDRIDE_PARENT_NAMES (per IUPAC; AUDIT) ===
+# === METAL_HYDRIDE_PARENT_NAMES (per IUPAC AUDIT) ===
 # Convenience flat view of METAL_NAMES restricted to hydride-parent system.
 # Used by rules.organometallics for Group 14 substitutive naming.
 METAL_HYDRIDE_PARENT_NAMES: Dict[str, str] = {
@@ -154,10 +154,10 @@ METAL_HYDRIDE_PARENT_NAMES: Dict[str, str] = {
 }
 
 
-# === METALLACYCLE_A_PREFIX; W8-P9 Task 9.5) ===
+# === METALLACYCLE_A_PREFIX (W8-P9 Task 9.5) ===
 # Skeletal-replacement nondetachable 'a'-prefix for a Group 2-12 metal ring
 # atom (BB verbatim, P6a.pdf): "selecting a parent hydrocarbon ring
-#... and replacing one or more carbon atoms by a metal atom from Groups 2
+# ... and replacing one or more carbon atoms by a metal atom from Groups 2
 # through 12 using a nondetachable skeletal replacement ('a') prefix".
 # Table scoped to the metals with a worked BB example (platina/irida/titana)
 # plus the common analogues by the standard 'a'-suffix pattern (element stem
@@ -216,14 +216,14 @@ LIGAND_NAMES: Dict[str, str] = {
 # of a long established tradition, names for substituent groups as defined in Section
 # can also be used as ligand names." (the 'ido' names of the same section, 'hydroxido', 'oxido',
 # are not read by OPSIN 2.9.0). Compounds with at least one metal-carbon single bond
-# (:39785): "The presence of hydrogen attached to a metal atom must always be indicated by the
+#: "The presence of hydrogen attached to a metal atom must always be indicated by the
 # prefix 'hydrido'"; the hydrogens of the metal atom are counted by the producer, so the row
 # ('H', 1, 0) names a hydrogen atom that is a neighbour of its own.
-# hydroxy: Substitutive nomenclature, prefix mode (:27255), "Hydroxy groups are
+# hydroxy: Substitutive nomenclature, prefix mode, "Hydroxy groups are
 # indicated by the prefix 'hydroxy'"; sulfanyl: Sulfur, selenium, and tellurium
-# analogues of hydroxy compounds (:27274), preselected prefix,:7609); amino:
-# (:26298), "the prefix 'amino' is used in preferred IUPAC names"; oxo: INTRODUCTION
-# (:28234), "the prefix 'oxo'"; sulfanylidene: (:29504), "=S '-thione' and
+# analogues of hydroxy compounds, preselected prefix; amino:
+#, "the prefix 'amino' is used in preferred IUPAC names"; oxo: INTRODUCTION
+#, "the prefix 'oxo'"; sulfanylidene:, "=S '-thione' and
 # 'sulfanylidene' (preferred to 'thioxo')".
 TERMINAL_LIGAND_PREFIXES: Dict[Tuple[str, int, int], str] = {
     ('H', 1, 0): 'hydrido',

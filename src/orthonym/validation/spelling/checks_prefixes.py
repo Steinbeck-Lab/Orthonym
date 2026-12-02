@@ -1,5 +1,5 @@
 """Spelling checks of two substituent prefixes whose general-nomenclature spelling is not the PIN
-(registered with:func:`orthonym.validation.pin_spelling.register`).
+(registered with :func:`orthonym.validation.pin_spelling.register`).
 
 A round trip proves the molecule, never the spelling: OPSIN reads '2-[(2,6-dichlorophenyl)amino]-2-
 oxoethyl' and '1-methyl-2-oxoethyl' back to the structures of the preferred '2-(2,6-dichloroanilino)-
@@ -8,32 +8,32 @@ Both checks read the RDKit structure and the name text only.
 
 * "Retained names" (the Blue Book): "The prefix name 'anilino' is retained as
   the preferred prefix for C6H5-NH– with full substitution allowed. The name 'phenylamino' may be
-  used in general nomenclature." Its examples (:26151-:26153) 'anilino (preferred prefix)
+  used in general nomenclature." Its examples 'anilino (preferred prefix)
   phenylamino', '4-chloroanilino (preferred prefix) (4-chlorophenyl)amino'; with the nitrogen
-  substituted too, (:26298) ':26308' '3-(N-methylanilino)phenol (PIN)' against
+  substituted too, ':26308' '3-(N-methylanilino)phenol (PIN)' against
   '3-[methyl(phenyl)amino]phenol'. The structure side is a nitrogen outside any ring bonded to a
   benzene ring that is no part of a fused system.
-* "Retained prefixes no longer recommended as approved prefixes" (:16398),:16416 'butan-2-yl
-  (preferred prefix) 1-methylpropyl'; (:16334) "The prefixes isopropyl, isopropylidene,
+* "Retained prefixes no longer recommended as approved prefixes", 'butan-2-yl
+  (preferred prefix) 1-methylpropyl'; "The prefixes isopropyl, isopropylidene,
   and trityl are retained for use in general nomenclature but no substitution of any kind is
-  allowed", with:24402 'propan-2-yl (preferred prefix) 1-methylethyl isopropyl' under
+  allowed", with 'propan-2-yl (preferred prefix) 1-methylethyl isopropyl' under
   "PREFIXES DERIVED FROM PARENT HYDRIDES"; "Retained prefixes that are preferred
-  prefixes" (:16270),:24412 '-C(CH3)3 tert-butyl (preferred prefix) 1,1-dimethylethyl';
-  (:40549) "Method (1) generates preferred IUPAC names": 'propan-2-yl (PIN) 1-methylethyl'
-  (:40558). The structure side is the group itself, a saturated carbon with its two or three
+  prefixes", '-C(CH3)3 tert-butyl (preferred prefix) 1,1-dimethylethyl'
+  "Method (1) generates preferred IUPAC names": 'propan-2-yl (PIN) 1-methylethyl'
+  . The structure side is the group itself, a saturated carbon with its two or three
   carbon neighbours.
-* (:22660) "The principal substituent chain has the greater number of skeletal atoms,
+* "The principal substituent chain has the greater number of skeletal atoms,
   i.e., the longest chain": a methyl cited at locant 1 of an alkyl chain ('1-methyl-2-oxoethyl',
   '1-methylbutyl') is a carbon that extends the chain, so the group is named on the longer chain
   ('1-oxopropan-2-yl', 'pentan-2-yl'). The check reads the prefix block of every unbranched
   alkyl stem in the name; the structure side is an acyclic methyl on a branched acyclic carbon.
-* "Hydrazine and derivatives" (:38507): "For H2N-NH– 'hydrazinyl'"; an amino group
+* "Hydrazine and derivatives": "For H2N-NH– 'hydrazinyl'"; an amino group
   cited on an amino group ('aminoamino', '(methylamino)amino') is the hydrazine unit and takes
   'hydrazinyl'. The structure side is a nitrogen-nitrogen single bond.
-* (:40620), Table 7.2 "Suffixes for Radicals of Amines, Imines and Amides" (:40622): '-iminyl'
+*, Table 7.2 "Suffixes for Radicals of Amines, Imines and Amides": '-iminyl'
   is the suffix of the radical =N•. A closed-shell structure takes no '-iminyl' word: R-CH=N- joined
-  through nitrogen is '(R-ylidene)amino' "Substitutive names for imines",:26529), and
-  R-C(=NH)- joined through carbon is an acyl group,:26540). The structure side is a
+  through nitrogen is '(R-ylidene)amino' ("Substitutive names for imines"), and
+  R-C(=NH)- joined through carbon is an acyl group. The structure side is a
   molecule without a radical electron or a free valence.
 """
 from __future__ import annotations
@@ -59,8 +59,8 @@ _PHENYLAMINO = re.compile(r"phenyl[)\]}]amino(?!xide)|phenylamino(?!xide)"
 
 @register("P-62.2.1.1.1")
 def anilino_prefix_check(mol, name) -> Optional[SpellingFailure]:
-    """ (:26139): C6H5-N< is cited as the prefix 'anilino', whatever else the ring and
-    the nitrogen carry,:26308); '(phenyl)amino' and 'phenylamino' are the general
+    """(): C6H5-N< is cited as the prefix 'anilino', whatever else the ring and
+    the nitrogen carry; '(phenyl)amino' and 'phenylamino' are the general
     spelling. A name that cites the general spelling for a molecule that holds such a nitrogen is
     not the PIN."""
     hit = _PHENYLAMINO.search(normalise(name))
@@ -97,25 +97,25 @@ def _branched_alkyl(mol, name, rule_id: str) -> Optional[SpellingFailure]:
 
 @register("P-29.6.2.2")
 def propan_2_yl_check(mol, name) -> Optional[SpellingFailure]:
-    """ (:16334,:24402) and (:40549): the group CH3-CH(-)-CH3 is 'propan-2-yl',
+    """() and: the group CH3-CH(-)-CH3 is 'propan-2-yl',
     never '1-methylethyl'."""
     return _branched_alkyl(mol, name, "P-29.6.2.2")
 
 
 @register("P-29.6.3")
 def butan_2_yl_check(mol, name) -> Optional[SpellingFailure]:
-    """ (:16398),:16416: the group CH3-CH2-CH(-)-CH3 is 'butan-2-yl', never
+    """(),: the group CH3-CH2-CH(-)-CH3 is 'butan-2-yl', never
     '1-methylpropyl'."""
     return _branched_alkyl(mol, name, "P-29.6.3")
 
 
 @register("P-29.6.1")
 def tert_butyl_check(mol, name) -> Optional[SpellingFailure]:
-    """ (:16270,:24412): the group -C(CH3)3 is 'tert-butyl', never '1,1-dimethylethyl'."""
+    """(): the group -C(CH3)3 is 'tert-butyl', never '1,1-dimethylethyl'."""
     return _branched_alkyl(mol, name, "P-29.6.1")
 
 
-# ------------------------------------------------------------------ the principal chain,
+# ------------------------------------------------------------------ the principal chain
 _CHAIN_STEM = re.compile(
     r"(?P<stem>eth|prop|but|pent|hex|hept|oct|non|dec)(?:yl|an-(?P<k>\d+)-yl)(?![a-z])")
 _STEM_LENGTH = {"eth": 2, "prop": 3, "but": 4, "pent": 5, "hex": 6, "hept": 7, "oct": 8,
@@ -192,7 +192,7 @@ def _holds_chain_group(mol, n: int, k: int) -> bool:
 
 @register("P-46.1.2")
 def chain_methyl_check(mol, name) -> Optional[SpellingFailure]:
-    """ (:22660): the principal chain of a substituent group is its longest chain, so a
+    """(): the principal chain of a substituent group is its longest chain, so a
     methyl at locant 1 of an alkyl chain is a chain atom the name leaves out of the stem. Only
     an alkyl stem is judged (not the end of a ring or replacement name), and only when the
     structure holds that group: the chain of the stem's length with a methyl on its first atom."""
@@ -200,7 +200,7 @@ def chain_methyl_check(mol, name) -> Optional[SpellingFailure]:
     for m in _CHAIN_STEM.finditer(s):
         if (m.start() > 0 and s[m.start() - 1] == "m" and m.group("stem") == "eth"
                 or _belongs_to_a_ring_name(s, m.start())):
-            continue                                           # 'methyl', 'cyclohexyl',...
+            continue                                           # 'methyl', 'cyclohexyl', ...
         unit = _unit_block(s, m.start())
         if (unit is not None and _METHYL_AT_1.search(unit[1])
                 and _holds_chain_group(mol, _STEM_LENGTH[m.group("stem")],
@@ -211,15 +211,15 @@ def chain_methyl_check(mol, name) -> Optional[SpellingFailure]:
     return None
 
 
-# ------------------------------------------------------------------ hydrazinyl,
+# ------------------------------------------------------------------ hydrazinyl
 _N_N = Chem.MolFromSmarts("[NX3]-[NX3]")
 _AMINO_ON_AMINO = re.compile(r"aminoamino|[a-z]amino\)amino|[a-z]amino\]amino|[a-z]amino\}amino")
 
 
 @register("P-68.3.1.2.1")
 def hydrazinyl_check(mol, name) -> Optional[SpellingFailure]:
-    """ (:38507): H2N-NH- is 'hydrazinyl' and its substituted forms are cited from it
-    ('2-methylhydrazin-1-yl',,:2869); 'aminoamino' and '(methylamino)amino' are not."""
+    """(): H2N-NH- is 'hydrazinyl' and its substituted forms are cited from it
+    ('2-methylhydrazin-1-yl'); 'aminoamino' and '(methylamino)amino' are not."""
     hit = _AMINO_ON_AMINO.search(normalise(name))
     if hit is None or not mol.HasSubstructMatch(_N_N):
         return None
@@ -228,14 +228,14 @@ def hydrazinyl_check(mol, name) -> Optional[SpellingFailure]:
                         f"'hydrazinyl'")
 
 
-# ------------------------------------------------------------------ iminyl,
+# ------------------------------------------------------------------ iminyl
 #: the suffix 'iminyl' ('methaniminyl', 'propan-2-iminyl'); 'iminylium' is a cation suffix
 _IMINYL = re.compile(r"[a-z0-9-]*iminyl(?!ium)")
 
 
 @register("P-71.3.2")
 def iminyl_word_check(mol, name) -> Optional[SpellingFailure]:
-    """ (:40620), Table 7.2 (:40622): '-iminyl' is the suffix of the radical =N•, so a
+    """(), Table 7.2: '-iminyl' is the suffix of the radical =N•, so a
     name of a structure with no radical electron and no free valence holds no such word."""
     hit = _IMINYL.search(normalise(name))
     if hit is None:

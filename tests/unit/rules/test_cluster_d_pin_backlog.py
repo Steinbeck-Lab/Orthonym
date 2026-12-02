@@ -1,10 +1,10 @@
 """ — PIN-backlog per-class builds (OPSIN-free, root-cause).
 
 Each target's gold is Blue-Book-verified (research workflow wf_bebb8a05):
-   subordinate thioanhydride -> acylsulfanyl/oxo split,
-   no-PCG polyfunctional -> prefix-only substitutive name,
-   ring-ester decoration -> alkoxycarbonyl ring prefix,
-   aromatic nitrile oxide -> benzonitrile-oxide + prefix,
+  subordinate thioanhydride -> acylsulfanyl/oxo split
+  no-PCG polyfunctional -> prefix-only substitutive name
+  ring-ester decoration -> alkoxycarbonyl ring prefix
+  aromatic nitrile oxide -> benzonitrile-oxide + prefix
 
 All assertions use name_compound (PIN style, OPSIN-free) so the whole file is
 safe for touched-module HEAD-A/B. Regression cases lock the blast radius.
@@ -20,7 +20,7 @@ RDLogger.logger().setLevel(RDLogger.ERROR)
 class TestD1SubordinateThioanhydride:
     """A -CO-S-CO- linkage SUBORDINATE to a senior acid is expressed
     substitutively (in-chain acyl -> oxo, acyl-S -> acylsulfanyl), never as an
-    'anhydride' word class seniority: acids > anhydrides)."""
+    'anhydride' word (class seniority: acids > anhydrides)."""
 
     def test_thioanhydride_of_acid_is_acylsulfanyl_oxo(self):
         # HOOC-(CH2)7-C(=O)-S-C(=O)-CH3; BB (CH3-CO-S- = acetylsulfanyl)
@@ -40,10 +40,10 @@ class TestD1SubordinateThioanhydride:
 
 class TestD2NoPcgPolyfunctional:
     """A polyfunctional parent bearing ONLY prefix-cited groups (no principal
-    characteristic group) names substitutively, with no suffix worked
-    example the Blue Book;. name_polyfunctional's no-PCG arm builds it via
+    characteristic group) names substitutively, with no suffix (worked
+    example the Blue Book). name_polyfunctional's no-PCG arm builds it via
     the correct FG prefix producers; the ester_family predicate dispatches it
-     so it wins over the generic substitutive fallback that would otherwise
+    so it wins over the generic substitutive fallback that would otherwise
     mis-split CH3-S(=O)- into methylsulfanyl + bare sulfinyl."""
 
     def test_sulfinyl_sulfanyl_ethane(self):

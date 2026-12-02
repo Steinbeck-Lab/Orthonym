@@ -7,7 +7,7 @@ O-rooted alkoxy (cyclohexyloxy) and N-rooted amino (cyclohexylamino) ring paths.
 Gate-independent probe re-anchor rejects a yl-less ring-assembly R (the ed52fa98 /
 8afa533c F1 class).
 
- a phase Task 10 (E2a, ring-branch ownership) GRADUATED this from
+a phase Task 10 (E2a, ring-branch ownership) GRADUATED this from
 best-effort-only to the PIN default too: `name_substituent_fragment`'s Step 1b
 (chalcogen-ether substituent, `assembly/substituent_naming.py`) was widened from
 ``('Se', 'Te')`` to include plain ``'S'``, so a direct ``-S-Ar``/``-S-cycloalkyl``

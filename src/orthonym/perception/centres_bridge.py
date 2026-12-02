@@ -4,9 +4,9 @@ Adopts the `centres` reference CIP implementation (SiMolecule,.0)
 as an OPTIONAL source-of-truth for Cahn-Ingold-Prelog stereo descriptors,
 invoked out-of-process via a batched single-JVM subprocess.
 
-Design : this module mirrors two already-trusted JVM-bridge modules
+Design: this module mirrors two already-trusted JVM-bridge modules
 verbatim in posture --
-  * ``validation/opsin_roundtrip.py`` -> jar resolution + ``_java_available``
+  * ``validation/opsin_roundtrip.py``  -> jar resolution + ``_java_available``
     (5 s probe) + graceful ``None`` fallback,
   * ``validation/dual_validator.py:_parse_batch_with_opsin`` -> write all
     SMILES to ONE temp file, a SINGLE ``subprocess.run`` (argv list, never a
@@ -16,7 +16,7 @@ verbatim in posture --
 No new JVM-bridge logic is invented; the only centres-specific work is the
 both-endpoint label parsing (centres labels C=C / C=N at BOTH 1-based atom
 endpoints, e.g. ``7E 8E``; tetrahedral is a single label, e.g. ``2S``) and the
-mapping of those per-atom labels back onto RDKit bond ``_CIPCode`` props .
+mapping of those per-atom labels back onto RDKit bond ``_CIPCode`` props.
 
 Security posture (threat model T-177-01/02/03):
   * SMILES are passed via the temp FILE, never shell-interpolated, never on
@@ -29,7 +29,7 @@ Security posture (threat model T-177-01/02/03):
 
 This engine is OPT-IN. Callers gate on ``ORTHONYM_USE_CENTRES_CIP`` and MUST
 treat a ``None`` return (jar/Java absent) as "fall back to RDKit" -- a missing
-JVM never hard-fails a name .
+JVM never hard-fails a name.
 """
 
 import logging
@@ -74,7 +74,7 @@ def _find_centres_jar(version: Optional[str] = None) -> Optional[str]:
 
     Perf lever A5 (2026-09-13) cached this with ``lru_cache`` when it ran a
     ``PROJECT_ROOT.glob`` on every centres call. ``orthonym.jars.find_jar`` now keeps
-    the outcome itself (once per process, a dict read), and ``jars.fetch_all``
+    the outcome itself (once per process, a dict read), and ``jars.fetch_all()``
     forgets it; a second cache here kept the old answer after that (None from a
     reduced-mode start, so RDKit's CIP labels for the rest of the process).
 
@@ -127,10 +127,10 @@ def parse_centres_labels(labels_str: str) -> Dict[int, str]:
 
     centres emits a space-separated token list per molecule, e.g.::
 
-        "2S" -> tetrahedral stereocentre at atom 2 -> {2: 'S'}
-        "7E 8E" -> C=C labelled at BOTH endpoints -> {7: 'E', 8: 'E'}
-        "2E 3E" -> C=N labelled at both endpoints -> {2: 'E', 3: 'E'}
-        "CT4" -> cumulene marker (no atom index) -> ignored here;
+        "2S"        -> tetrahedral stereocentre at atom 2  -> {2: 'S'}
+        "7E 8E"     -> C=C labelled at BOTH endpoints       -> {7: 'E', 8: 'E'}
+        "2E 3E"     -> C=N labelled at both endpoints        -> {2: 'E', 3: 'E'}
+        "CT4"       -> cumulene marker (no atom index)        -> ignored here;
                        cumulene bond resolution is handled separately.
 
     Tokens are ``<1-based-int><descriptor>`` where descriptor is one of
@@ -197,7 +197,7 @@ def centres_label_batch(
     # PERF: the in-process JVM (jvm_bridge, JPype) makes the `_java_available`
     # probe irrelevant -- there is no `java` binary to find, only a JVM already
     # running in this process -- so only pay for that probe on the subprocess
-    # path. Ordering matters: asking `_java_available` first would spawn a JVM
+    # path. Ordering matters: asking `_java_available()` first would spawn a JVM
     # to answer a question the in-process path does not ask.
     try:
         from ..jvm_bridge import centres_available, centres_stdout
@@ -256,7 +256,7 @@ def centres_label_batch(
                 # definitive per-structure result; an achiral molecule yields an
                 # empty-labels line, so this includes achiral {}). A SMILES with
                 # NO line is a per-SMILES skip/failure — left absent (matching
-                # the original.get(smi, {}) contract) and NOT cached, so it is
+                # the original .get(smi, {}) contract) and NOT cached, so it is
                 # retried rather than pinned to a possibly-wrong empty map.
                 _CENTRES_LABEL_CACHE[smi] = labels
         return out
@@ -275,7 +275,7 @@ def centres_label_batch(
 def apply_centres_labels(mol, label_map: Dict[int, str]) -> None:
     """Set RDKit ``_CIPCode`` props on atoms/bonds from a centres label map.
 
-    Resolution :
+    Resolution:
       * Tetrahedral / pseudoasymmetric (R/S/r/s) -- single labelled atom:
         ``mol.GetAtomWithIdx(idx-1).SetProp('_CIPCode', desc)``.
       * Cis-trans (E/Z) -- centres labels BOTH endpoints of the double bond
@@ -388,7 +388,7 @@ def _centres_input(mol):
 
     Ordinarily RDKit's canonical SMILES of ``mol``. When ``mol`` has ring atoms that are
     not part of a mancude ring system (``centres_mancude.non_mancude_ring_atoms``,
-     "Mancude rings and ring systems": the mean atomic number of the possible
+    "Mancude rings and ring systems": the mean atomic number of the possible
     double-bond positions is for mancude rings only), ``centres`` would still average
     them, because its ``Mancude`` types an atom by element, valence and formal charge
     alone. The string is then the Kekulé form of ``mol`` with a formal charge one higher
@@ -483,7 +483,7 @@ def centres_label_mol(mol) -> bool:
 
     Returns:
         True if centres produced a label map and it was applied (the engine
-        was available); False when the caller must fall back to RDKit .
+        was available); False when the caller must fall back to RDKit.
         False has TWO causes: (1) the engine was unavailable (jar/Java absent),
         or (2) the engine ran but the `_smilesAtomOutputOrder` remap could not
         be read while there were labels to place — declining beats misplacing

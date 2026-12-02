@@ -1,27 +1,27 @@
 """ a phase — the organyl prefix guard routes to the shared chokepoint.
 
 ``rules/substituent_purity`` is the shared "is this an organyl, and what is its
-prefix name?" guard used by the parent-hydride and oxoacid namers. It used to
+prefix name?" guard used by the parent-hydride and oxoacid namers.  It used to
 wrap ``rules.phosphorus._characterize_substituent``, which follows ONLY the
 carbon skeleton and therefore miscounts a ring or a branch as a linear chain
-(benzyl -> 'heptyl', cyclohexyl -> 'hexyl', propan-2-yl -> 'propyl'). To keep
+(benzyl -> 'heptyl', cyclohexyl -> 'hexyl', propan-2-yl -> 'propyl').  To keep
 those wrong names from shipping, the guard REFUSED every ring-bearing, branched,
-long or unsaturated organyl. The guard was right; the walker under it was the
+long or unsaturated organyl.  The guard was right; the walker under it was the
 defect.
 
 This module pins the routing to ``assembly.substituent_enumerator.name_substituent``
 -- the audited 5-tier chokepoint that every general-engine locus already uses --
 and the two Blue Book rules that make the routing correct:
 
-* **** (BB ``the Blue Book``): "The traditional prefixes benzyl,
+* (BB the Blue Book): "The traditional prefixes benzyl,
   benzylidene, benzylidyne are retained preferred prefixes, but are not to be
-  substituted". Verbatim PIN pair (``:16280``)::
+  substituted". Verbatim PIN pair::
 
-      2-(4-bromobenzyl)pyridine 2-[(4-bromophenyl)methyl]pyridine (PIN)
+      2-(4-bromobenzyl)pyridine        2-[(4-bromophenyl)methyl]pyridine (PIN)
 
   so an UNsubstituted benzyl keeps the retained prefix, and a substituted one
   must become ``(...phenyl)methyl`` in square brackets.
-* ** / BB L36051-L36066** the ``-onic``/``-inic`` oxoacid stems, with
+* / the Blue Book** the ``-onic``/``-inic`` oxoacid stems, with
   ``methyl(phenyl)arsinic acid`` (PIN) verbatim for the two-organyl form.
 
 The class this phase opens is deliberately bounded to fragments built ONLY from
@@ -63,7 +63,7 @@ def ungated_namer(monkeypatch):
 
     The gate fails OPEN when no JRE is present, so every safety property in this
     module is asserted in the mode where nothing downstream can rescue a wrong
-    producer output. This is the mode in which the sibling ``heptyl`` bugs were
+    producer output.  This is the mode in which the sibling ``heptyl`` bugs were
     shipping wrong structures before Phase B.
     """
     return Orthonym()
@@ -88,9 +88,9 @@ def ungated_namer(monkeypatch):
     ("C=CP(=O)(O)O",             "ethenyl"),
     # a chain longer than the private walker's table
     ("CCCCCCCCCCCCP(=O)(O)O",    "dodecyl"),
-    # halogen: prefix-only per, so it cannot demand a suffix
+    # halogen: prefix-only per so it cannot demand a suffix
     ("BrCP(=O)(O)O",             "bromomethyl"),
-    #: a SUBSTITUTED benzyl must lose the retained prefix
+    # a SUBSTITUTED benzyl must lose the retained prefix
     ("Brc1ccc(CP(=O)(O)O)cc1",   "(4-bromophenyl)methyl"),
     ("Cc1ccc(CP(=O)(O)O)cc1",    "(4-methylphenyl)methyl"),
 ])
@@ -126,9 +126,9 @@ def test_naphthyl_is_upgraded_to_the_pin_locanted_form():
     """The one accepted class whose spelling CHANGES -- and it was wrong before.
 
     ``_characterize_substituent`` returned the bare ``naphthyl`` for any
-    10-carbon aromatic system. ``naphthyl`` is not a preferred prefix and it is
+    10-carbon aromatic system.  ``naphthyl`` is not a preferred prefix and it is
     positionally AMBIGUOUS: numbers the fused system, so C10H7- is
-    ``naphthalen-1-yl`` or ``naphthalen-2-yl``. The chokepoint spells the
+    ``naphthalen-1-yl`` or ``naphthalen-2-yl``.  The chokepoint spells the
     locant, which is the PIN.
     """
     mol, start, hub = _hub_and_start("c1ccc2ccccc2c1P(=O)(O)O")
@@ -148,7 +148,7 @@ def test_naphthyl_is_upgraded_to_the_pin_locanted_form():
 def test_heteroatom_organyl_is_still_refused(smiles):
     """A heteroatom in the organyl can carry a SUFFIXABLE characteristic group.
 
-     makes the principal characteristic group -- not the hub -- decide the
+    makes the principal characteristic group -- not the hub -- decide the
     parent, so a heteroatom-bearing organyl is not freely a prefix:
 
     * ``HO-CH2CH2-NH-NH2``: the alcohol is senior to the amine class, so the PIN
@@ -158,8 +158,8 @@ def test_heteroatom_organyl_is_still_refused(smiles):
       ``(carboxymethyl)phosphonic acid``.
 
     Deciding that per family needs a seniority comparison this primitive does
-    not have, so the whole heteroatom class fails closed here. Hydrocarbon and
-    halogen fragments carry NO suffixable characteristic group
+    not have, so the whole heteroatom class fails closed here.  Hydrocarbon and
+    halogen fragments carry NO suffixable characteristic group (
     lists the halogens among the groups cited only as prefixes), which is
     exactly why the widened class is bounded to them.
     """
@@ -177,7 +177,7 @@ def test_charged_organyl_is_refused(smiles):
 
 def test_exclude_idx_must_be_the_attachment_neighbour():
     """``start_idx`` is fragment-side and ``exclude_idx`` is its parent-side
-    neighbour at every call site. A call that violates the convention (a
+    neighbour at every call site.  A call that violates the convention (a
     parent-side ``start_idx``, or a non-adjacent hub) must fail closed instead of
     naming some other subtree.
     """
@@ -221,8 +221,8 @@ def test_is_simple_unbranched_organyl_keeps_the_old_narrow_semantics(smiles, nar
     ("C1=CC=C(C=C1)C[Sb](=O)(O)O", "benzylstibonic acid"),
 ])
 def test_benzyl_oxoacid_acceptance(ungated_namer, smiles, expected):
-    """ retained preferred prefix ``benzyl`` + the oxoacid stems
-    (BB L36051-L36054). ``2-benzylpyridine (PIN)`` (BB ``:16280``) is the
+    """retained preferred prefix ``benzyl`` + the oxoacid stems
+    (the Blue Book). ``2-benzylpyridine (PIN)`` (BB) is the
     verbatim precedent for citing the unsubstituted benzyl bare, with no
     enclosing marks.
     """
@@ -238,7 +238,7 @@ def test_benzyl_oxoacid_acceptance(ungated_namer, smiles, expected):
      "cyclohexyl(methyl)phosphinic acid"),
 ])
 def test_inic_acid_two_organyl_form(smiles, fg, producer, expected):
-    """ mononuclear enclosing marks, exactly as BB L36066 writes
+    """mononuclear enclosing marks, exactly as the Blue Book writes
     ``methyl(phenyl)arsinic acid`` (PIN): first cited group bare, each
     subsequent one enclosed.
     """
@@ -260,11 +260,11 @@ def test_inic_acid_two_organyl_form(smiles, fg, producer, expected):
 def test_substituted_benzyl_never_keeps_the_retained_prefix(
     ungated_namer, smiles, forbidden,
 ):
-    """BB ``:16280`` verbatim: ``2-(4-bromobenzyl)pyridine`` is general
-    nomenclature; ``2-[(4-bromophenyl)methyl]pyridine`` is the PIN. A
+    """BB verbatim: ``2-(4-bromobenzyl)pyridine`` is general
+    nomenclature; ``2-[(4-bromophenyl)methyl]pyridine`` is the PIN.  A
     substituted benzyl must therefore be spelled ``(...phenyl)methyl``, and the
     compound prefix takes enclosing marks that escalate to SQUARE brackets
-    because the name already contains parentheses /.
+    because the name already contains parentheses (/).
     """
     name = ungated_namer.name(smiles)
     assert "(4-" in name and ")methyl" in name, name
@@ -293,8 +293,8 @@ def test_no_fabricated_linear_chain_in_any_ring_bearing_organyl(
 
     ``_characterize_substituent`` counted the carbons of a non-aromatic subtree
     as a LINEAR chain: benzyl (7 C, six in a ring) came back as 'heptyl' and
-    cyclohexyl as 'hexyl' -- a WRONG CONSTITUTION. Phase B stopped that by
-    REFUSING; this phase stops it by naming the ring correctly. Either way the
+    cyclohexyl as 'hexyl' -- a WRONG CONSTITUTION.  Phase B stopped that by
+    REFUSING; this phase stops it by naming the ring correctly.  Either way the
     fabricated token must never appear, and the assertion runs with the OPSIN
     gate disabled because that gate fails open with no JRE.
     """
@@ -344,28 +344,28 @@ def test_provenance_benzylphosphonic_comes_from_the_routed_handler(monkeypatch):
 
 
 # --------------------------------------------------------------------------
-# 9. (b)/(d) /: a retained ITALICIZED-PREFIX name is cited BARE
+# 9. // a retained ITALICIZED-PREFIX name is cited BARE
 #
 # The routing above made `tert-butyl` reachable as a prefix for the first time
-# and exposed an over-enclosure defect: '(tert-butyl)arsonic acid'. The Blue
+# and exposed an over-enclosure defect: '(tert-butyl)arsonic acid'.  The Blue
 # Book cites the retained preferred prefix bare, hyphen and all:
 #
-# BB 16286 ***tert*-butyldi(methyl)phosphane (PIN) <- no marks
-# BB 16270 "Retained prefixes that ARE preferred prefixes"
-# BB 16282 "The retained name '*tert*-butyl' has never been recommended for
-# further substitution... Acceptable locants have never been
-# adopted for this name." -> its hyphen is not a compound boundary
-# (b)/(d) 'di-tert-butyl' (NOT 'bis(tert-butyl)'), 'N-tert-butyl'
-# (cited bare per BB 3465)
+# the Blue Book ***tert*-butyldi(methyl)phosphane (PIN) <- no marks
+# the Blue Book "Retained prefixes that ARE preferred prefixes"
+# the Blue Book "The retained name '*tert*-butyl' has never been recommended for
+#              further substitution ... Acceptable locants have never been
+#              adopted for this name."   -> its hyphen is not a compound boundary
+# / 'di-tert-butyl' (NOT 'bis(tert-butyl)'), 'N-tert-butyl'
+# (cited bare per the Blue Book)
 #
 # Root cause: the carve-out was open-coded in three divergent places and MISSING
 # from `needs_brackets`, whose blanket `'-' in name` then won inside the union
-# predicate `enclose_if_compound`. It now lives in exactly ONE primitive.
+# predicate `enclose_if_compound`.  It now lives in exactly ONE primitive.
 # --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("name", ["tert-butyl", "sec-butyl"])
 def test_retained_italicized_prefix_is_not_compound(name):
-    """(b)/(d): the leading italicized prefix's hyphen does not make the name
+    """/the leading italicized prefix's hyphen does not make the name
     compound, so no enclosing marks and the SIMPLE di/tri multiplier."""
     from orthonym.assembly.naming_utils import (
         enclose_if_compound, get_multiplier_prefix, has_structural_hyphen,
@@ -374,17 +374,17 @@ def test_retained_italicized_prefix_is_not_compound(name):
     assert has_structural_hyphen(name) is False
     assert needs_brackets(name) is False
     assert is_complex_substituent(name) is False
-    assert enclose_if_compound(name) == name      # cited BARE (BB 16286)
-    # -FIX Item 4: the (d) hyphen is now part of the multiplied
+    assert enclose_if_compound(name) == name      # cited BARE (the Blue Book)
+    # -FIX Item 4: the hyphen is now part of the multiplied
     # TOKEN and is produced by this one primitive, so the multiplier comes back
     # as `di-`. The assertion's point is unchanged: the SIMPLE `di` and not the
-    # derived `bis` (a), the Blue Book).
+    # derived `bis` (the Blue Book).
     assert get_multiplier_prefix(2, name) == "di-"
     assert not get_multiplier_prefix(2, name).startswith("bis")
 
 
 @pytest.mark.parametrize("name,expected", [
-    #: multiplied retained prefix keeps the hyphen boundary and the
+    # multiplied retained prefix keeps the hyphen boundary and the
     # SIMPLE multiplier -- BB '1,2-di-tert-butylbenzene' (PIN) is the witness.
     ("tert-butyl", "2,6-di-tert-butyl"),
     ("sec-butyl", "2,6-di-sec-butyl"),
@@ -412,17 +412,17 @@ def test_the_carve_out_does_not_swallow_a_genuinely_compound_name(name):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # oxoacid stems (BB L36051-L36054) + the bare retained prefix.
+    # oxoacid stems (the Blue Book) + the bare retained prefix.
     ("CC(C)(C)P(=O)(O)O",    "tert-butylphosphonic acid"),
     ("CC(C)(C)[As](=O)(O)O", "tert-butylarsonic acid"),
     ("CC(C)(C)[Sb](=O)(O)O", "tert-butylstibonic acid"),
-    #: FIRST cited group bare (and here it needs no marks anyway),
-    # each subsequent one enclosed -- BB L36066 'methyl(phenyl)arsinic acid'.
+    # FIRST cited group bare (and here it needs no marks anyway),
+    # each subsequent one enclosed -- the Blue Book 'methyl(phenyl)arsinic acid'.
     ("CC(C)(C)P(C)(=O)O",    "tert-butyl(methyl)phosphinic acid"),
 ])
 def test_tert_butyl_oxoacid_cites_the_retained_prefix_bare(ungated_namer, smiles, expected):
-    """BB 16286 '*tert*-butyldi(methyl)phosphane' (PIN) cites tert-butyl BARE;
-    the prefix is cited BARE (BB 3465 / BB 16286). (NB: 'N-tert-butyl' is NOT a Blue Book string -- verified absent in 4 encodings against 30 hits for `*tert*-butyl`; the bare form follows from BB 3465 and the rules are (b)/BB 7070 + (d)/BB 6964, not.) All four names are
+    """the Blue Book '*tert*-butyldi(methyl)phosphane' (PIN) cites tert-butyl BARE;
+    the prefix is cited BARE (the Blue Book). (NB: 'N-tert-butyl' is NOT a Blue Book string -- verified absent in 4 encodings against 30 hits for `*tert*-butyl`; the bare form follows from the Blue Book and the rules are /the Blue Book + /the Blue Book, not.) All four names are
     OPSIN-exact against the input structure."""
     assert ungated_namer.name(smiles) == expected
 
@@ -432,10 +432,10 @@ def test_organometallic_ligand_join_cites_the_retained_prefix_bare(ungated_namer
 
     ``organometallics._ligand_token`` tested a raw ``'-' in name``, so the
     Group-14 hydride-parent join emitted the non-PIN
-    '(tert-butyl)di(methyl)(oxiranylmethoxy)silane'. BB 16286 writes the
+    '(tert-butyl)di(methyl)(oxiranylmethoxy)silane'. the Blue Book writes the
     directly analogous phosphane as '*tert*-butyldi(methyl)phosphane' (PIN) --
     first group bare, each later group enclosed with its multiplier OUTSIDE the
-    marks. OPSIN-exact: C(C)(C)(C)[Si](OCC1OC1)(C)C.
+    marks.  OPSIN-exact: C(C)(C)(C)[Si](OCC1OC1)(C)C.
     """
     assert (ungated_namer.name("CC(C)(C)[Si](C)(C)OCC1CO1")
             == "tert-butyldi(methyl)(oxiranylmethoxy)silane")
@@ -447,7 +447,7 @@ def test_organometallic_ligand_join_cites_the_retained_prefix_bare(ungated_namer
     ("CC(C)(C)c1cccc(C(C)(C)C)c1O",   "2,6-di-tert-butylphenol"),
 ])
 def test_already_correct_tert_butyl_names_are_unchanged(ungated_namer, smiles, expected):
-    """`2,6-di-tert-butylphenol` is the (b)/(d) multiplication witness (BB
+    """`2,6-di-tert-butylphenol` is the /multiplication witness (BB
     '1,2-di-tert-butylbenzene' (PIN)); both were correct before the carve-out
     moved and must stay byte-identical."""
     assert ungated_namer.name(smiles) == expected
@@ -456,22 +456,22 @@ def test_already_correct_tert_butyl_names_are_unchanged(ungated_namer, smiles, e
 # ==========================================================================
 # FAMILY 2 -- rules/catenated_hydrides.name_heterochalcogen_aba (1 site)
 #
-# The a[ba]n pure-chalcogen parent hydride /:
+# The a[ba]n pure-chalcogen parent hydride (/):
 # HS-O-SH -> `dithioxane`, and a terminal chalcogen may bear ONE organyl.
 # The organyl guard was the narrow walker, so every branched / unsaturated /
 # long terminal organyl was refused (`unknown organic compound`).
 #
 # Widening the guard also puts prefixes carrying LOCANTS and HYPHENS through
-# this handler's own prefix-composition block for the first time. That block
+# this handler's own prefix-composition block for the first time.  That block
 # open-coded `sorted(counts)` + bare concatenation, which is correct only for
-# the letters-only simple prefixes the narrow walker could return. It now uses
+# the letters-only simple prefixes the narrow walker could return.  It now uses
 # the shared primitives, so:
 #
-# BB 25719 `1,4-di(propan-2-yl)cyclohexane` (PIN) -> the compound prefix is
-# enclosed and the SIMPLE multiplier sits OUTSIDE the marks
-# BB 16286 `*tert*-butyldi(methyl)phosphane` (PIN) -> a retained italicized
+# the Blue Book `1,4-di(propan-2-yl)cyclohexane` (PIN) -> the compound prefix is
+#              enclosed and the SIMPLE multiplier sits OUTSIDE the marks
+# the Blue Book `*tert*-butyldi(methyl)phosphane` (PIN) -> a retained italicized
 # prefix is cited BARE, and keeps its hyphen under a
-# multiplier (`di-tert-butyl`, never `ditert-butyl`)
+#              multiplier (`di-tert-butyl`, never `ditert-butyl`)
 # alphanumerical order ignores the italicized prefix and the marks
 # ==========================================================================
 
@@ -490,9 +490,9 @@ def _aba(smiles):
     ("C=CSOS",               "ethenyldithioxane"),
     # longer than the private walker's chain table
     ("CCCCCCCCCCCCSOS",      "dodecyldithioxane"),
-    # two identical compound organyls -> di OUTSIDE the marks (BB 25719)
+    # two identical compound organyls -> di OUTSIDE the marks (the Blue Book)
     ("CC(C)SOSC(C)C",        "di(propan-2-yl)dithioxane"),
-    # (b)/(d): the italicized prefix keeps its hyphen under the multiplier
+    # /the italicized prefix keeps its hyphen under the multiplier
     ("CC(C)(C)SOSC(C)(C)C",  "di-tert-butyldithioxane"),
     # two DIFFERENT organyls: order ('methyl' < 'propanyl'), and
     # encloses the second cited group
@@ -513,8 +513,8 @@ def test_f2_catenated_aba_previously_refused_organyl_is_now_named(smiles, expect
     ("CSOSOSC",     "dimethyltrithioxane"),
 ])
 def test_f2_catenated_aba_existing_names_are_byte_identical(smiles, expected):
-    """PROTECT rows. Every name this handler already emitted must be unchanged:
-    the widening must add emissions, never re-spell one. ``ethyl(methyl)``
+    """PROTECT rows.  Every name this handler already emitted must be unchanged:
+    the widening must add emissions, never re-spell one.  ``ethyl(methyl)``
     also pins that the switch from raw string order to alphanumerical
     order is a no-op on the letters-only class the narrow walker allowed."""
     assert _aba(smiles) == expected
@@ -538,7 +538,7 @@ def test_f2_catenated_aba_ring_and_halogen_organyls_are_named(smiles, expected):
     """PIN class program Task 14. The whole-molecule ring guard and the
     C-or-chalcogen-only scan used to refuse ring-bearing and halogenated organyl
     groups. (the Blue Book) "Compounds of the type a[ba]n are
-    parent hydrides": 'C6H5-S-O-S-CH3 methyl(phenyl)dithioxane (PIN)' (:39417) has a
+    parent hydrides": 'C6H5-S-O-S-CH3 methyl(phenyl)dithioxane (PIN)' has a
     ring organyl, so the guards now refuse only a chalcogen ring atom and a
     halogen not on an organyl carbon; the organyl guard names the rest."""
     assert _aba(smiles) == expected
@@ -549,28 +549,28 @@ def test_f2_catenated_aba_ring_and_halogen_organyls_are_named(smiles, expected):
 #
 # An acyl group on a P/As hub is a pseudoketone: the carbonyl is the parent
 # (`-one`) and the hub is a `phosphanyl`/`arsanyl` substituent carrying its own
-# organyls. The organyl guard was the narrow walker, so a branched, cyclic,
+# organyls.  The organyl guard was the narrow walker, so a branched, cyclic,
 # unsaturated or long organyl on the hub refused the WHOLE handler.
 #
 # Widening it also puts compound prefixes through this handler's own hub-prefix
-# composition for the first time, which was raw `sorted` + bare concatenation
-# + an unconditional `f"({hubyl})"`. Two Blue Book rules govern that block and
+# composition for the first time, which was raw `sorted()` + bare concatenation
+# + an unconditional `f"({hubyl})"`.  Two Blue Book rules govern that block and
 # BOTH are quoted with their headings, because one of them makes a
 # previously-emitted name change:
 #
-# BB 7272 **** "For mononuclear parent hydrides with two or more
-# substituents the first cited substituent never has enclosing marks
-# unless it includes a locant. The second and further substituents
-# are each enclosed with parentheses EVEN FOR SIMPLE SUBSTITUENTS.
-# When the simple substituent groups are accompanied by
-# multiplicative prefixes such as 'di' and 'tri', the multiplicative
-# prefixes are NOT included in the parentheses."
-# -> `ethyl(methyl)(propyl)phosphane` (PIN), BB 7282
-# BB 39228 `4-[ethyl(methyl)phosphanyl]-1*H*-imidazole` (PIN)
-# -> the rule holds for the SUBSTITUENT-PREFIX form too, which is the
-# shape this handler emits, and the outer marks ESCALATE to square
+# the Blue Book "For mononuclear parent hydrides with two or more
+#            substituents the first cited substituent never has enclosing marks
+#            unless it includes a locant.  The second and further substituents
+#            are each enclosed with parentheses EVEN FOR SIMPLE SUBSTITUENTS.
+#            When the simple substituent groups are accompanied by
+#            multiplicative prefixes such as 'di' and 'tri', the multiplicative
+#            prefixes are NOT included in the parentheses."
+# -> `ethyl(methyl)(propyl)phosphane` (PIN), the Blue Book
+# the Blue Book `4-[ethyl(methyl)phosphanyl]-1*H*-imidazole` (PIN)
+#            -> the rule holds for the SUBSTITUENT-PREFIX form too, which is the
+#            shape this handler emits, and the outer marks ESCALATE to square
 # brackets over the inner parentheses.
-# The silyl analogue is `3-[amino(methyl)silyl]...` (PIN), BB 3545.
+# The silyl analogue is `3-[amino(methyl)silyl]...` (PIN), the Blue Book.
 #
 # So `1-(ethylmethylphosphanyl)propan-1-one` was NON-PIN: it dropped the
 # marks. Its correction is a wrong-name -> better-name change, not
@@ -589,7 +589,7 @@ def _pk(smiles):
     # branched -- the narrow walker refused an internal attachment
     ("CCC(=O)P(C(C)C)C(C)C",       "1-[di(propan-2-yl)phosphanyl]propan-1-one"),
     ("CCC(=O)P(C(C)C)C",           "1-[methyl(propan-2-yl)phosphanyl]propan-1-one"),
-    # (b)/(d) retained italicized prefix: bare, hyphen kept under 'di'
+    # /retained italicized prefix: bare, hyphen kept under 'di'
     ("CCC(=O)P(C(C)(C)C)C(C)(C)C", "1-(di-tert-butylphosphanyl)propan-1-one"),
     # ring-bearing -- the walker miscounted these as linear chains
     ("CCC(=O)P(C1CCCCC1)C1CCCCC1", "1-(dicyclohexylphosphanyl)propan-1-one"),
@@ -616,10 +616,10 @@ def test_f3_pseudoketone_two_different_organyls_gain_the_p1651331_marks(
 ):
     """A WRONG-name -> BETTER-name change, recorded with both strings.
 
-    BB 7272 requires the second and further substituents of a mononuclear hub to
-    be enclosed "even for simple substituents", and BB 39228
+    the Blue Book requires the second and further substituents of a mononuclear hub to
+    be enclosed "even for simple substituents", and the Blue Book
     `4-[ethyl(methyl)phosphanyl]-1*H*-imidazole` (PIN) shows the rule applying to
-    exactly this substituent-prefix shape. The bare-concatenated form was
+    exactly this substituent-prefix shape.  The bare-concatenated form was
     reachable before this migration (two SIMPLE organyls pass the narrow walker),
     so it is called out separately from the refusal -> emission rows: the gate
     must attribute this one string move to and not to the widening.
@@ -630,7 +630,7 @@ def test_f3_pseudoketone_two_different_organyls_gain_the_p1651331_marks(
 
 @pytest.mark.parametrize("smiles,expected", [
     # ONE distinct group -> first-cited is bare, so no marks and the SIMPLE
-    # multiplier stays attached (BB 7272: multipliers sit outside the marks).
+    # multiplier stays attached (the Blue Book: multipliers sit outside the marks).
     ("CCC(=O)P(C)C",            "1-(dimethylphosphanyl)propan-1-one"),
     ("CCC(=O)PC",               "1-(methylphosphanyl)propan-1-one"),
     ("CCC(=O)P(c1ccccc1)c1ccccc1", "1-(diphenylphosphanyl)propan-1-one"),
@@ -644,7 +644,7 @@ def test_f3_pseudoketone_two_different_organyls_gain_the_p1651331_marks(
     ("CCC(=O)[Si](C)(C)C",      "1-(trimethylsilyl)propan-1-one"),
 ])
 def test_f3_pseudoketone_existing_names_are_byte_identical(smiles, expected):
-    """PROTECT rows. Every other name this handler emitted must be unchanged."""
+    """PROTECT rows.  Every other name this handler emitted must be unchanged."""
     assert _pk(smiles) == expected
 
 
@@ -654,7 +654,7 @@ def test_f3_pseudoketone_existing_names_are_byte_identical(smiles, expected):
     ("CCC(=O)SC",       "plain carbon on a chalcogen hub: thioester, must decline"),
 ])
 def test_f3_pseudoketone_other_guards_still_fail_closed(smiles, why):
-    """TRIPWIRE. The widening must not enlarge the handler's scope.
+    """TRIPWIRE.  The widening must not enlarge the handler's scope.
 
     The hub-scope guard ("every hub_frag atom is carbon") and the chalcogen-hub
     thioester carve-out are independent of the organyl guard and must keep
@@ -671,15 +671,15 @@ def test_f3_pseudoketone_other_guards_still_fail_closed(smiles, why):
 # Its two calls are the worked example of the whole task, and they are opposite
 # kinds:
 #
-# site 4211 PREDICATE -- gates `get_alkoxy_prefix`, a DIFFERENT producer (the
-# contracted alkoxy builder). Migrated to
-# `is_simple_unbranched_organyl`, which is the same walker, so the
-# routing is bit-for-bit unchanged. Widening it would change which
-# producer claims an -O-R, with no nomenclature justification.
-# site 4220 NAMING -- the return value IS the prefix. Widened to
-# `organyl_prefix_name`.
+#   site 4211  PREDICATE -- gates `get_alkoxy_prefix`, a DIFFERENT producer (the
+#              contracted alkoxy builder).  Migrated to
+#              `is_simple_unbranched_organyl`, which is the same walker, so the
+#              routing is bit-for-bit unchanged.  Widening it would change which
+#              producer claims an -O-R, with no nomenclature justification.
+#   site 4220  NAMING -- the return value IS the prefix.  Widened to
+#              `organyl_prefix_name`.
 #
-# ** The refusal at 4220 did NOT fail closed. ** It handed the fragment to a
+# ** The refusal at 4220 did NOT fail closed. **  It handed the fragment to a
 # sibling Group-14 producer that fabricates a linear chain from the carbon
 # skeleton, so `CC(C)[Si](C)(C)CC(=O)O` shipped as
 # `(dimethylpropylsilyl)acetic acid` -- propan-2-yl spelled `propyl`, a WRONG
@@ -712,13 +712,13 @@ def _g14_name(smiles):
     ("CC(C)[Si](C)(C)CC(=O)O",     "dimethyl(propan-2-yl)silyl"),
     # -CLOSEOUT Item A re-baseline: was `methylbis(propan-2-yl)silyl`.
     # `propan-2-yl` is an UNSUBSTITUTED simple prefix that merely carries a
-    # locant, so (a) parenthesises it while (a) multiplies it
-    # with the SIMPLE `di`. The Blue Book gives this exact shape verbatim on a
+    # locant, so parenthesises it while multiplies it
+    # with the SIMPLE `di`.  The Blue Book gives this exact shape verbatim on a
     # silane: `ethyldi(propanG2Gyl)silane!(PIN)` at the Blue Book, and
-    # `di(propanG2Gyl)!(preferred!prefix)` at:7087. `bis` is reserved by
-    # `****`(a) (:7104) for a SUBSTITUTED prefix -- contrast the BB's own
-    # `1,4-bis(2-chloropropan-2-yl)benzene (PIN)` (:25793) against
-    # `1,4-di(propan-2-yl)cyclohexane (PIN)` (:25721), one chloro apart.
+    # `di(propanG2Gyl)!(preferred!prefix)` at. `bis` is reserved by
+    # ``(a) for a SUBSTITUTED prefix -- contrast the BB's own
+    # `1,4-bis(2-chloropropan-2-yl)benzene (PIN)` against
+    # `1,4-di(propan-2-yl)cyclohexane (PIN)`, one chloro apart.
     ("CC(C)[Si](C(C)C)(C)CC(=O)O", "methyldi(propan-2-yl)silyl"),
 ])
 def test_f4_group14_naming_site_replaces_a_fabricated_chain(smiles, expected):
@@ -729,7 +729,7 @@ def test_f4_group14_naming_site_replaces_a_fabricated_chain(smiles, expected):
 @pytest.mark.parametrize("smiles,wrong,right", [
     ("CC(C)[Si](C)(C)CC(=O)O",     "(dimethylpropylsilyl)acetic acid",
                                    "[dimethyl(propan-2-yl)silyl]acetic acid"),
-    # Item A re-baseline, same authority as above (BB 7294 `ethyldi(propan-2-yl)silane` (PIN)).
+    # Item A re-baseline, same authority as above (the Blue Book `ethyldi(propan-2-yl)silane` (PIN)).
     ("CC(C)[Si](C(C)C)(C)CC(=O)O", "(methyldipropylsilyl)acetic acid",
                                    "[methyldi(propan-2-yl)silyl]acetic acid"),
     ("CC(C)[Si](C)(C)CCO",         "2-(dimethylpropylsilyl)ethan-1-ol",
@@ -738,8 +738,8 @@ def test_f4_group14_naming_site_replaces_a_fabricated_chain(smiles, expected):
 def test_f4_wrong_constitution_no_longer_ships(ungated_namer, smiles, wrong, right):
     """A WRONG CONSTITUTION is replaced by the correct name, asserted UNGATED.
 
-    `propan-2-yl` was spelled `propyl` -- a different compound. Both new names
-    are OPSIN-exact against the input structure. The gate is disabled because it
+    `propan-2-yl` was spelled `propyl` -- a different compound.  Both new names
+    are OPSIN-exact against the input structure.  The gate is disabled because it
     fails open with no JRE, which is exactly how the wrong string was reachable.
     """
     name = ungated_namer.name(smiles)
@@ -759,13 +759,13 @@ def test_f4_wrong_constitution_no_longer_ships(ungated_namer, smiles, wrong, rig
 def test_f4_prefix_citation_order_follows_p1452(ungated_namer, smiles, before, after):
     """Two names are RE-ORDERED, from non-preferred to preferred.
 
-     orders prefixes alphanumerically, so `methyl` is cited before
+    orders prefixes alphanumerically, so `methyl` is cited before
     `methylphenyl` (a shorter name that is a prefix of a longer one comes first).
-    BB 3545/28174 shows the comparison running over the full prefix string
+    the Blue Book shows the comparison running over the full prefix string
     INCLUDING its marks, with a letter preferred to an open parenthesis:
     `3-[amino(methyl)silyl]-3-[(aminomethyl)silyl]cyclopentan-1-ol` (PIN) {not the
-    reverse;... at the fourth character of the name, the letter 'a' is preferred
-    to an open parenthesis}. Both spellings denote the same structure and both
+    reverse; ... at the fourth character of the name, the letter 'a' is preferred
+    to an open parenthesis}.  Both spellings denote the same structure and both
     round-trip; only the citation order moves.
     """
     name = ungated_namer.name(smiles)
@@ -789,29 +789,29 @@ def test_f4_prefix_citation_order_follows_p1452(ungated_namer, smiles, before, a
 def test_f4_group14_prefix_block_is_the_parent_hydride_block(smiles, expected):
     """The substituents of a silyl / germyl are cited as those of the silane are.
 
-    `tert-butyldi(methyl)silyl` also pins the ORDER primitive: raw `sorted` keys
+    `tert-butyldi(methyl)silyl` also pins the ORDER primitive: raw `sorted()` keys
     `tert-butyl` on its 't' and would emit `dimethyltert-butylsilyl`.
 
-     'Enclosing marks... mononuclear parent hydrides' (the Blue Book): "The second
+    'Enclosing marks ... mononuclear parent hydrides' (the Blue Book): "The second
     and further substituents are each enclosed with parentheses even for simple substituents. When the
     simple substituent groups are accompanied by multiplicative prefixes such as 'di' and 'tri', the
     multiplicative prefixes are not included in the parentheses." Its parent-hydride PINs:
-    'ethyldi(methyl)phosphane' (:7290), 'tert-butyldi(methyl)phosphane' (:16286),
-    'tert-butyldi(methyl)(oxiranylmethoxy)silane' (:18929), 'chlorodi(methyl)borane' (:25866),
-    'hydroxytri(methyl)silane' (:27234); and the same block on a group: '4-[ethyl(methyl)phosphanyl]-1H-
-    imidazole' (:39228), '3-[amino(methyl)silyl]...cyclopentan-1-ol' (:3545), 'tert-butoxytri(phenyl)-
-    lambda5-phosphanyl' (:40442). The bare forms this test used to pin ('chlorodimethylsilyl',...) were
+    'ethyldi(methyl)phosphane', 'tert-butyldi(methyl)phosphane',
+    'tert-butyldi(methyl)(oxiranylmethoxy)silane', 'chlorodi(methyl)borane',
+    'hydroxytri(methyl)silane'; and the same block on a group: '4-[ethyl(methyl)phosphanyl]-1H-
+    imidazole', '3-[amino(methyl)silyl]...cyclopentan-1-ol', 'tert-butoxytri(phenyl)-
+    lambda5-phosphanyl'. The bare forms this test used to pin ('chlorodimethylsilyl', ...) were
     written on the ground that the rule is stated for parent hydrides; the book applies it to the groups.
     Independent check: every name reads back to its structure through OPSIN in a call outside the engine
-    (the full names '[chlorodi(methyl)silyl]acetic acid',...); the first group of three ('trimethylsilyl',
-    'triethoxysilyl',:36389) stays bare. The 'trimethylsilyl' and 'trimethylgermyl' rows are unchanged.
+    (the full names '[chlorodi(methyl)silyl]acetic acid', ...); the first group of three ('trimethylsilyl',
+    'triethoxysilyl') stays bare. The 'trimethylsilyl' and 'trimethylgermyl' rows are unchanged.
 
     RULING (coordinator, 2026-10-24; ASSUMED-book-inconsistency) for a multiplied later group of a silyl or germyl
     group: the book cites it bare in 'aminodichlorosilyl (preselected prefix)' (the Blue Book), in
-    '(tert-butylperoxy)dimethylsilyl propanoate (PIN)' (:23389) and in the alternative name
-    'N1-{2-[(acetyldimethylsilyl)methoxy]ethyl}-...' under (:3553), and encloses it in the rule text
-     (:7272, maintained with an erratum in the online edition), in the parents above and in
-    'tert-butoxytri(phenyl)-lambda5-phosphanyl (PIN)' (:40442). The rule text is followed.
+    '(tert-butylperoxy)dimethylsilyl propanoate (PIN)' and in the alternative name
+    'N1-{2-[(acetyldimethylsilyl)methoxy]ethyl}-...' under, and encloses it in the rule text
+    (maintained with an erratum in the online edition), in the parents above and in
+    'tert-butoxytri(phenyl)-lambda5-phosphanyl (PIN)'. The rule text is followed.
     """
     assert _g14_name(smiles) == expected
 
@@ -838,7 +838,7 @@ def _o_neighbour_prefix(smiles):
 ])
 def test_f4_predicate_still_admits_the_simple_alkoxy(smiles, expected):
     """The contracted alkoxy producer keeps the cases it already handled
-    , BB 38245 `-Ge(OEt)3` -> `triethoxygermyl`)."""
+    (the Blue Book `-Ge(OEt)3` -> `triethoxygermyl`)."""
     assert _o_neighbour_prefix(smiles) == expected
 
 
@@ -852,7 +852,7 @@ def test_f4_predicate_did_not_silently_widen(smiles, why):
     """THE tripwire for the PREDICATE site (4211).
 
     A ring-bearing, branched or unsaturated -O-R must still NOT take the
-    contracted-alkoxy path. `is_simple_unbranched_organyl` is the same walker
+    contracted-alkoxy path.  `is_simple_unbranched_organyl` is the same walker
     the deprecated namer used, so this routing decision is bit-for-bit what it
     was; if the site were widened to `organyl_prefix_name` these would start
     returning an alkoxy prefix and a different producer would claim the molecule
@@ -876,21 +876,21 @@ def test_f4_predicate_refusal_leaves_the_whole_group14_namer_closed(smiles):
 # ==========================================================================
 # FAMILY 5 -- rules/inorganic_acids (2 sites, both NAMING)
 #
-# line 338 `_amido_n_prefix` -> the N-locant prefix block of a
-# P-oxoacid amide: `N,N-dimethyl`, `N-ethyl-N-methyl`.
-# line 445 `name_p_oxoacid_frn` -> the organyl cited in front of the
-# functional-replacement acid stem: `methylphosphonochloridic acid`.
+#   line 338  `_amido_n_prefix`     -> the N-locant prefix block of a
+#             P-oxoacid amide: `N,N-dimethyl`, `N-ethyl-N-methyl`.
+#   line 445  `name_p_oxoacid_frn`  -> the organyl cited in front of the
+#             functional-replacement acid stem: `methylphosphonochloridic acid`.
 #
 # Both strings are concatenated straight into the emitted name (site 445 through
 # `build_p_frn_acid_name`, which does no marking of its own), so a widened prefix
-# carrying a locant would have run into the stem. Enclosing marks come from the
+# carrying a locant would have run into the stem.  Enclosing marks come from the
 # shared `enclose_if_compound`:
 #
-# BB 32784 `*N*-(propan-2-yl)acetamide` (PIN) -> a locanted organyl on an
-# italic-N locant IS enclosed.
-# BB 3465 `4-butyl-4-*tert*-butylcyclohexan-1-ol` (PIN) -> the retained
-# italicized prefix is cited BARE even directly after a locant
-# (b) + (d)), so the N-substituent is cited bare per BB 3465.
+# the Blue Book `*N*-(propan-2-yl)acetamide` (PIN) -> a locanted organyl on an
+#             italic-N locant IS enclosed.
+# the Blue Book `4-butyl-4-*tert*-butylcyclohexan-1-ol` (PIN) -> the retained
+#             italicized prefix is cited BARE even directly after a locant
+# (+), so the N-substituent is cited bare per the Blue Book.
 # ==========================================================================
 
 def _f5(smiles):
@@ -921,17 +921,17 @@ def test_f5_frn_organyl_previously_refused_is_now_named(smiles, expected):
     ("CC(C)(C)NP(=O)(O)O",  "N-tert-butylphosphoramidic acid"),
     ("C1CCCCC1NP(=O)(O)O",  "N-cyclohexylphosphoramidic acid"),
     ("C=CNP(=O)(O)O",       "N-ethenylphosphoramidic acid"),
-    # (b)/(d): the multiplier keeps the italicized prefix's hyphen
+    # /the multiplier keeps the italicized prefix's hyphen
     ("CC(C)(C)N(C(C)(C)C)P(=O)(O)O", "N,N-di-tert-butylphosphoramidic acid"),
-    # BB 25719 `1,4-di(propan-2-yl)cyclohexane` (PIN): SIMPLE multiplier OUTSIDE
+    # the Blue Book `1,4-di(propan-2-yl)cyclohexane` (PIN): SIMPLE multiplier OUTSIDE
     # the marks of a compound prefix
     ("CC(C)N(C(C)C)P(=O)(O)O",       "N,N-di(propan-2-yl)phosphoramidic acid"),
     # order across a simple and a compound prefix ('methyl' < 'propanyl')
     ("CC(C)N(C)P(=O)(O)O",  "N-methyl-N-(propan-2-yl)phosphoramidic acid"),
 ])
 def test_f5_amido_n_substituent_previously_refused_is_now_named(smiles, expected):
-    """BB 32784 `*N*-(propan-2-yl)acetamide` (PIN) for the enclosed locanted
-    prefix; BB 3465 for `tert-butyl` cited bare after a locant (b)/(d))."""
+    """the Blue Book `*N*-(propan-2-yl)acetamide` (PIN) for the enclosed locanted
+    prefix; the Blue Book for `tert-butyl` cited bare after a locant (/)."""
     assert _f5(smiles) == expected
 
 
@@ -961,9 +961,9 @@ def test_f5_existing_names_are_byte_identical(smiles, expected):
     ("CC(C)P(=O)(Cl)OC",   "an ester -OR neighbour"),
 ])
 def test_f5_other_guards_still_fail_closed(smiles, why):
-    """TRIPWIRE. The widening must not enlarge `name_p_oxoacid_frn`'s scope: the
+    """TRIPWIRE.  The widening must not enlarge `name_p_oxoacid_frn`'s scope: the
     class-group requirement, the >=1 -OH 'acid' requirement and the no-ester rule
-    are independent of the organyl guard. The `CC(C)P(=O)(O)O` row matters most --
+    are independent of the organyl guard.  The `CC(C)P(=O)(O)O` row matters most --
     a plain phosphonic acid must keep routing to the suffix path (which names it
     `propan-2-ylphosphonic acid`), not be captured as an FRN acid."""
     assert _f5(smiles) is None, why
@@ -972,35 +972,35 @@ def test_f5_other_guards_still_fail_closed(smiles, why):
 # ==========================================================================
 # FAMILY 6 -- rules/polychalcogen (3 sites, all NAMING)
 #
-# line 105 `_terminal_substituents` -> the chain-parent prefix block
-# line 259 the /.3 parent+suffix layer (`methyldisulfanol`)
-# line 445 `name_polysulfoxide_sulfone` -> the lambda/oxo prefix block
+#   line 105  `_terminal_substituents` -> the chain-parent prefix block
+# line 259 the parent+suffix layer (`methyldisulfanol`)
+#   line 445  `name_polysulfoxide_sulfone` -> the lambda/oxo prefix block
 #
 # Both locanted prefix blocks were open-coded and are now ONE helper,
 # `_cite_locanted_prefixes`, because the widening exposed three defects in them:
 #
-# 1. segments were joined by '' -> `1-ethyl3-methyltrisulfane`. BB 21649
-# `3-ethyl-2-methylhexane` (PIN) is the witness for the HYPHEN separator --
-# and for citing alphanumerically even when the locants then DESCEND, which
-# the old "ascending first-locant order (matches alpha here)" only got right
-# for the letters-only class the narrow walker could return.
+# 1. segments were joined by '' -> `1-ethyl3-methyltrisulfane`. the Blue Book
+#     `3-ethyl-2-methylhexane` (PIN) is the witness for the HYPHEN separator --
+#     and for citing alphanumerically even when the locants then DESCEND, which
+#     the old "ascending first-locant order (matches alpha here)" only got right
+#     for the letters-only class the narrow walker could return.
 # 2. no marks, so a locanted prefix ran into the stem.
-# 3. no (b)/(d) carve-out, so `tert-butyl` lost its multiplier hyphen.
+# 3. no /carve-out, so `tert-butyl` lost its multiplier hyphen.
 #
 # The widening also changes WHICH nomenclature claims two molecules, and the Blue
-# Book says the new one is preferred -- BB 23385, verbatim:
+# Book says the new one is preferred -- the Blue Book, verbatim:
 #
-# 1,1'-(ethane-1,2-diyl)bis(3-methyltrisulfane) (PIN) (not
-# 2,3,4,7,8,9-hexathiadecane; trisulfane, HS-S-SH, is a parent hydride and is
-# NOT ALLOWED TO BE A HETEROUNIT)
+#   1,1'-(ethane-1,2-diyl)bis(3-methyltrisulfane) (PIN) (not
+#   2,3,4,7,8,9-hexathiadecane; trisulfane, HS-S-SH, is a parent hydride and is
+#   NOT ALLOWED TO BE A HETEROUNIT)
 #
 # so the skeletal-replacement `trithia` spelling is the explicitly rejected form.
 # Before this migration the choice between the two was decided by nothing more
 # than whether the narrow walker happened to accept the substituent: `CSSSC` got
 # the trisulfane name, its dodecyl analogue got `2,3,4-trithiahexadecane`.
 #
-# The 2-chalcogen chains stay excluded (BB 27864: substituted `disulfane` names
-# "are not recommended"; BB 2979 `(bromodisulfanyl)methane` (PIN) `not
+# The 2-chalcogen chains stay excluded (the Blue Book: substituted `disulfane` names
+# "are not recommended"; the Blue Book `(bromodisulfanyl)methane` (PIN) `not
 # 1-bromo-2-methyldisulfane`) -- this module already requires n>=3, and only the
 # lambda-oxidised sulfoxide/sulfone layer uses a locanted disulfane, which BB
 # 29415 `1-methyl-2-phenyl-1lambda6,2lambda6-disulfane-1,1,2,2-tetrone` (PIN)
@@ -1008,11 +1008,11 @@ def test_f5_other_guards_still_fail_closed(smiles, why):
 # ==========================================================================
 
 @pytest.mark.parametrize("smiles,expected", [
-    # site 105 -- chain parent. ⚠ The three chain-parent rows lost their locants
-    # on 2026-07-30 (Phase C Task 11) to (BB 2953); BB 39339
-    # `dimethyltrisulfane (PIN)` and BB 39341 `methyl(phenyl)triselane (PIN)` are
-    # the verbatim witnesses, and BB 7272 supplies the enclosing
-    # marks on the second cited prefix. The ORDER these rows exist to pin is
+    # site 105 -- chain parent.  ⚠ The three chain-parent rows lost their locants
+    # on 2026-07-30 (Phase C Task 11) to (the Blue Book); the Blue Book
+    # `dimethyltrisulfane (PIN)` and the Blue Book `methyl(phenyl)triselane (PIN)` are
+    # the verbatim witnesses, and the Blue Book supplies the enclosing
+    # marks on the second cited prefix.  The ORDER these rows exist to pin is
     # still fully observable in the string.
     ("CC(C)SSSC(C)C",           "di(propan-2-yl)trisulfane"),
     ("CC(C)SSSC",               "methyl(propan-2-yl)trisulfane"),
@@ -1036,7 +1036,7 @@ def test_f6_polychalcogen_previously_refused_organyl_is_now_named(
     # ⚠ The two chain-parent rows lost their locants to on 2026-07-30
     # (Task 11), but they still discriminate: `tert-butyl` is cited FIRST, so a
     # raw sort (which orders it under 't') would emit `ethyl(tert-butyl)...` and
-    # `methyl(tert-butyl)...`. BB 16286 `tert-butyldi(methyl)phosphane` (PIN)
+    # `methyl(tert-butyl)...`. the Blue Book `tert-butyldi(methyl)phosphane` (PIN)
     # independently confirms the italicized prefix stays BARE when cited first.
     ("CC(C)(C)SSSC",   "tert-butyl(methyl)trisulfane"),
     ("CC(C)(C)SSSCC",  "tert-butyl(ethyl)trisulfane"),
@@ -1046,12 +1046,12 @@ def test_f6_polychalcogen_previously_refused_organyl_is_now_named(
 def test_f6_citation_order_ignores_the_italicized_prefix(
     ungated_namer, smiles, expected,
 ):
-    """ keys on the LETTERS, so `tert-butyl` sorts under 'butyl'.
+    """keys on the LETTERS, so `tert-butyl` sorts under 'butyl'.
 
     These are the rows that distinguish the shared citation key from a raw string
     sort: raw order puts 'methyl'/'ethyl' before 'tert-butyl' (on 'm'/'e' < 't'),
     while compares 'butyl' < 'ethyl' < 'methyl' and cites tert-butyl
-    FIRST -- which then also takes locant 1 under (g). Without a row like
+    FIRST -- which then also takes locant 1 under. Without a row like
     this the raw-sort mutant survives, because every other witness here happens to
     sort identically both ways.
     """
@@ -1064,8 +1064,8 @@ def test_f6_citation_order_ignores_the_italicized_prefix(
     # and `ethyl(methyl)pentasulfane` -- i.e. the locanted join this test exists to
     # protect is no longer REACHED for them, so keeping them here would have left a
     # test that passes however the separator behaves (global constraint 5:
-    # tautological by architecture). An isotopic label makes the licence decline
-    # (`isotopic_naming_scope`, / BB 44180), which is the one live route
+    # tautological by architecture).  An isotopic label makes the licence decline
+    # (`isotopic_naming_scope`, / the Blue Book), which is the one live route
     # back to the locanted join in this producer -- measured, not assumed.
     # (13C count subscript omitted per /FIX-A; the hyphen-separation
     # behaviour under test is unchanged.)
@@ -1079,8 +1079,8 @@ def test_f6_prefix_segments_are_hyphen_separated(ungated_namer, smiles, before, 
 
     Two different simple organyls both pass the retired narrow walker, so
     `1-ethyl3-methyltrisulfane` was reachable and emitted before this migration --
-    OPSIN even parses it. BB 21649 `3-ethyl-2-methylhexane` (PIN) is the witness
-    for the hyphen. Recorded with both strings so the gate attributes the move to
+    OPSIN even parses it. the Blue Book `3-ethyl-2-methylhexane` (PIN) is the witness
+    for the hyphen.  Recorded with both strings so the gate attributes the move to
     the separator fix and not to the widening.
     """
     name = ungated_namer.name(smiles)
@@ -1102,13 +1102,13 @@ def test_f6_polysulfane_parent_beats_skeletal_replacement(
 ):
     """The widening changes WHICH nomenclature claims the molecule, toward the PIN.
 
-    BB 23385 verbatim: `1,1'-(ethane-1,2-diyl)bis(3-methyltrisulfane)` (PIN) `(not
+    the Blue Book verbatim: `1,1'-(ethane-1,2-diyl)bis(3-methyltrisulfane)` (PIN) `(not
     2,3,4,7,8,9-hexathiadecane; trisulfane, HS-S-SH, is a parent hydride and is
-    not allowed to be a heterounit)`. The `trithia` replacement spelling is
+    not allowed to be a heterounit)`.  The `trithia` replacement spelling is
     therefore the rejected form, and these two molecules were only getting it
     because the narrow walker refused their substituents (dodecyl was longer than
     its chain table; ethenyl carried a double bond), which made this handler
-    decline and let skeletal replacement win. `CSSSC` already took the trisulfane
+    decline and let skeletal replacement win.  `CSSSC` already took the trisulfane
     name, so the old behaviour was inconsistent within one structural class.
     """
     name = ungated_namer.name(smiles)
@@ -1118,9 +1118,9 @@ def test_f6_polysulfane_parent_beats_skeletal_replacement(
 
 @pytest.mark.parametrize("smiles,expected", [
     ("SSS",               "trisulfane"),
-    # ⚠ The four substituted rows are (BB 2953) omissions as of
+    # ⚠ The four substituted rows are (the Blue Book) omissions as of
     # 2026-07-30 (Task 11), not the locanted forms this list first recorded.
-    # BB 39335 `methyltrisulfane (PIN)` and BB 39339 `dimethyltrisulfane (PIN)`
+    # the Blue Book `methyltrisulfane (PIN)` and the Blue Book `dimethyltrisulfane (PIN)`
     # are verbatim; the tetra/penta homologues follow the same licence.
     ("CSSS",              "methyltrisulfane"),
     ("CSSSC",             "dimethyltrisulfane"),
@@ -1140,7 +1140,7 @@ def test_f6_polychalcogen_existing_names_are_byte_identical(
 
 
 @pytest.mark.parametrize("smiles,forbidden", [
-    # BB 27864 / BB 2979: substituted 2-chalcogen chains are NOT named as
+    # the Blue Book: substituted 2-chalcogen chains are NOT named as
     # `disulfane`; this module requires n>=3 and that guard is untouched.
     ("CC(C)SSC(C)C", "disulfane"),
     ("CSSC",         "disulfane"),
@@ -1149,8 +1149,8 @@ def test_f6_polychalcogen_existing_names_are_byte_identical(
 def test_f6_two_chalcogen_chains_are_still_not_named_as_disulfane(
     ungated_namer, smiles, forbidden,
 ):
-    """TRIPWIRE. BB 2979 `(bromodisulfanyl)methane` (PIN) `(not
-    bromo(methyl)disulfane...; not 1-bromo-2-methyldisulfane)`. The widening must
+    """TRIPWIRE. the Blue Book `(bromodisulfanyl)methane` (PIN) `(not
+    bromo(methyl)disulfane ...; not 1-bromo-2-methyldisulfane)`.  The widening must
     not pull the n==2 disulfides into the parent-hydride path -- only the
     lambda-oxidised sulfoxide/sulfone layer may use a locanted disulfane."""
     assert forbidden not in ungated_namer.name(smiles)
@@ -1161,17 +1161,17 @@ def test_f6_two_chalcogen_chains_are_still_not_named_as_disulfane(
     "CC(C)S(=O)S(=O)C", "CS(=O)S(=O)C",
 ])
 def test_f6_locants_do_not_depend_on_smiles_atom_order(ungated_namer, smiles):
-    """ (g) (BB 3307) makes the chain orientation DETERMINISTIC.
+    """(the Blue Book) makes the chain orientation DETERMINISTIC.
 
     Both prefix blocks chose the orientation by comparing only the locant
     multiset; on a tie (the common case for a symmetric chain, e.g. {1,3} either
     way) the choice fell through to RDKit atom order, so the same compound got
     `1-ethyl-3-methyltrisulfane` or `3-ethyl-1-methyltrisulfane` depending on how
-    its SMILES happened to be written. BB 3307 (g) supplies the missing
+    its SMILES happened to be written. the Blue Book supplies the missing
     criterion -- "lowest locants for the substituent cited first as a prefix in
-    the name" -- witnessed verbatim by BB 29956
+    the name" -- witnessed verbatim by the Blue Book
     `1-hydroxy-3-oxopropane-1,2,3-tricarboxylic acid` (PIN) [not
-    `3-hydroxy-1-oxo...`]. Naming the raw SMILES and its canonical form must now
+    `3-hydroxy-1-oxo...`].  Naming the raw SMILES and its canonical form must now
     agree.
     """
     from rdkit import Chem
@@ -1181,29 +1181,29 @@ def test_f6_locants_do_not_depend_on_smiles_atom_order(ungated_namer, smiles):
 # ==========================================================================
 # FAMILY 7 -- rules/polyazane (4 sites, all NAMING)
 #
-# line 108 `_collect_substituents` -> the N-chain prefix block
-# lines 256/257 `_name_azoxy` -> the two organyls of R-N=N(O)-R
-# line 298 `_formazan_substituent` -> one organyl on a formazan skeleton
+#   line 108  `_collect_substituents`   -> the N-chain prefix block
+#   lines 256/257 `_name_azoxy`         -> the two organyls of R-N=N(O)-R
+#   line 298  `_formazan_substituent`   -> one organyl on a formazan skeleton
 #
 # `_format_n2_substituents` carried the same three defects as polychalcogen's
 # blocks (no hyphen separator -> `1-ethyl2-methylhydrazine` SHIPPED; no
-# marks; raw sort), plus the missing (g) orientation tie-break, and
+# marks; raw sort), plus the missing orientation tie-break, and
 # `_format_substituted_polyazane`/`_name_azoxy` open-coded `f"({name})"` which
 # cannot escalate marks and has no carve-out.
 #
 # The widening also moves five names from a CARBON parent to the HYDRAZINE
 # parent, which is the preferred direction:
 #
-# (BB 18917) class seniority order `N > P > As >... > O > S > Se > Te > C`
-# -- nitrogen before carbon.
-# BB 18950 `1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine` (PIN) `(N > Si > O)`
-# -- hydrazine is the parent even against two RING substituents.
+# (the Blue Book) class seniority order `N > P > As > ... > O > S > Se > Te > C`
+#             -- nitrogen before carbon.
+# the Blue Book `1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine` (PIN) `(N > Si > O)`
+#             -- hydrazine is the parent even against two RING substituents.
 #
-# and `methylhydrazine` / `phenylhydrazine` (BB PINs, were already
+# and `methylhydrazine` / `phenylhydrazine` (BB PINs) were already
 # emitted, so before this migration the class split purely on whether the narrow
-# walker accepted the substituent. (BB 19376 `2-hydrazinylpyridine` (PIN) is not
-# a counterexample: criterion (1) (BB 19336/19340) makes the RING
-    # senior to the chain when both hold the same senior element -- BB 19378
+# walker accepted the substituent. (the Blue Book `2-hydrazinylpyridine` (PIN) is not
+# a counterexample: criterion (1) (the Blue Book) makes the RING
+    # senior to the chain when both hold the same senior element -- the Blue Book
     # says exactly "(ring is senior to chain)", not anything about heterocycles.
     # is ring-vs-RING and does not govern this. [-FIX Item 9])
 # ==========================================================================
@@ -1217,10 +1217,10 @@ def test_f6_locants_do_not_depend_on_smiles_atom_order(ungated_namer, smiles):
     # diazene (N=N) omits locants; hydrazine above keeps them.
     ("CC(C)N=NC(C)C",        "di(propan-2-yl)diazene"),
     # >=3-N chain with two DIFFERENT prefixes: exercises that composer's own
-    # (g) tie-break (methyl is cited first, so it takes locant 1)
+    # tie-break (methyl is cited first, so it takes locant 1)
     ("CC(C)NNNC",            "1-methyl-3-(propan-2-yl)triazane"),
     ("CNNNCC",               "1-ethyl-3-methyltriazane"),
-    # MULTIPLIED prefixes on the >=3-N composer: hyphen + BB 25719
+    # MULTIPLIED prefixes on the >=3-N composer: hyphen + the Blue Book
     # SIMPLE multiplier outside the marks of a compound prefix
     ("CC(C)(C)NNNC(C)(C)C",  "1,3-di-tert-butyltriazane"),
     ("CC(C)NNNC(C)C",        "1,3-di(propan-2-yl)triazane"),
@@ -1237,7 +1237,7 @@ def test_f7_polyazane_previously_refused_organyl_is_now_named(
 @pytest.mark.parametrize("smiles,expected", [
     ("CC(C)(C)NNC",  "1-tert-butyl-2-methylhydrazine"),
     ("CC(C)(C)NNCC", "1-tert-butyl-2-ethylhydrazine"),
-    # diazene omits locants, unsymmetric alphabetical prefixes);
+    # diazene omits locants (unsymmetric alphabetical prefixes);
     # 'tert-' is still ignored for order, so butyl is cited before methyl.
     ("CC(C)(C)N=NC", "tert-butyl(methyl)diazene"),
     ("CC(C)(C)NNN",  "1-tert-butyltriazane"),
@@ -1249,10 +1249,10 @@ def test_f7_polyazane_previously_refused_organyl_is_now_named(
 def test_f7_citation_order_ignores_the_italicized_prefix(
     ungated_namer, smiles, expected,
 ):
-    """ keys on the LETTERS, so `tert-butyl` sorts under 'butyl'.
+    """keys on the LETTERS, so `tert-butyl` sorts under 'butyl'.
 
     These rows distinguish the shared citation key from a raw string sort, which
-    would put 'methyl'/'ethyl' first (on 'm'/'e' < 't'). Every other witness in
+    would put 'methyl'/'ethyl' first (on 'm'/'e' < 't').  Every other witness in
     this family sorts identically both ways, so without a row like this the
     raw-sort mutant survives.
     """
@@ -1263,8 +1263,8 @@ def test_f7_citation_order_ignores_the_italicized_prefix(
     ("CNNCC", "1-ethyl2-methylhydrazine", "1-ethyl-2-methylhydrazine"),
 ])
 def test_f7_prefix_segments_are_hyphen_separated(ungated_namer, smiles, before, after):
-    """A malformed name that SHIPPED is repaired (BB 21649
-    `3-ethyl-2-methylhexane` (PIN) for the separator). Two different simple
+    """A malformed name that SHIPPED is repaired (the Blue Book
+    `3-ethyl-2-methylhexane` (PIN) for the separator).  Two different simple
     organyls both pass the retired narrow walker, so this was reachable before the
     migration."""
     name = ungated_namer.name(smiles)
@@ -1284,13 +1284,13 @@ def test_f7_hydrazine_is_the_senior_parent_over_carbon(
 ):
     """Five names move from a CARBON parent to the HYDRAZINE parent.
 
-     (BB 18917) gives the class seniority order `N > P > As >... > O > S > Se > Te >
-    C` -- nitrogen BEFORE carbon -- and BB 18950
-    `1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine` (PIN) `(N > Si > O)` keeps
-    hydrazine as the parent even against two ring substituents. `methylhydrazine`
-    and `phenylhydrazine` (BB PINs, were already emitted, so the old
+    (the Blue Book) gives the class seniority order `N > P > As > ... > O > S > Se > Te >
+    C` -- nitrogen BEFORE carbon -- and the Blue Book
+    `1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine` (PIN) `( N > Si > O)` keeps
+    hydrazine as the parent even against two ring substituents.  `methylhydrazine`
+    and `phenylhydrazine` (BB PINs) were already emitted, so the old
     behaviour split one class on nothing but whether the narrow walker accepted
-    the substituent. All five new names are OPSIN-exact.
+    the substituent.  All five new names are OPSIN-exact.
     """
     name = ungated_namer.name(smiles)
     assert name == after
@@ -1306,15 +1306,15 @@ def test_f7_hydrazine_is_the_senior_parent_over_carbon(
     ("NNN",                         "triazane"),
     ("CNNN",                        "1-methyltriazane"),
     ("CNNNC",                       "1,3-dimethyltriazane"),
-    ("CN=NC",                       "dimethyldiazene"),        #: no locants
-    ("c1ccccc1N=Nc1ccccc1",         "diphenyldiazene"),        #: no locants
+    ("CN=NC",                       "dimethyldiazene"),        # no locants
+    ("c1ccccc1N=Nc1ccccc1",         "diphenyldiazene"),        # no locants
     ("c1ccccc1N=[N+]([O-])c1ccccc1", "diphenyldiazene oxide"),
     ("CN=[N+]([O-])C",              "dimethyldiazene oxide"),
 ])
 def test_f7_polyazane_existing_names_are_byte_identical(
     ungated_namer, smiles, expected,
 ):
-    """PROTECT rows. `phenylhydrazine` matters most: it shows a RING substituent
+    """PROTECT rows.  `phenylhydrazine` matters most: it shows a RING substituent
     was already cited as a prefix on the hydrazine parent, which is what makes
     `cyclohexylhydrazine` the consistent answer rather than a new convention."""
     assert ungated_namer.name(smiles) == expected
@@ -1327,11 +1327,11 @@ def test_f7_polyazane_existing_names_are_byte_identical(
     "CC(C)NNNC", "CNNNCC", "CC(C)(C)NNNC",
 ])
 def test_f7_locants_do_not_depend_on_smiles_atom_order(ungated_namer, smiles):
-    """ (g) (BB 3307) makes the N-chain direction DETERMINISTIC.
+    """(the Blue Book) makes the N-chain direction DETERMINISTIC.
 
     Both `_format_n2_substituents` and `_format_substituted_polyazane` compared
     only the locant SET; on the symmetric 2-N parent that is {1,2} either way, so
-    the direction fell through to RDKit atom order. BB 29956
+    the direction fell through to RDKit atom order. the Blue Book
     `1-hydroxy-3-oxopropane-1,2,3-tricarboxylic acid` (PIN) [not
     `3-hydroxy-1-oxo...`] is the verbatim witness for the criterion.
     """
@@ -1344,9 +1344,9 @@ def test_f7_locants_do_not_depend_on_smiles_atom_order(ungated_namer, smiles):
     ("CC(C)N=[N+]([O-])C", "unsymmetric azoxy needs the NNO/ONN locant machinery"),
 ])
 def test_f7_other_guards_still_fail_closed(smiles, why):
-    """TRIPWIRE. The azoxy producer only builds the SYMMETRIC case (its `ra != rb`
+    """TRIPWIRE.  The azoxy producer only builds the SYMMETRIC case (its `ra != rb`
     guard); widening the organyl namer must not make it emit a locant-ambiguous
-    unsymmetric name. The heteroatom organyl stays refused by the primitive."""
+    unsymmetric name.  The heteroatom organyl stays refused by the primitive."""
     from orthonym.rules.polyazane import _name_azoxy
     mol = Chem.MolFromSmiles(smiles)
     assert mol is not None, smiles
@@ -1369,7 +1369,7 @@ def test_f7_other_guards_still_fail_closed(smiles, why):
 # / `tetrapropylsilane` (propan-2-yl spelled propyl) for the silanes.
 # At DEFAULT settings the gate suppressed all of those, so they were NOT shipped
 # names -- they emitted `unknown organic compound` / `<element> compound (not
-# supported)`. The shipped effect of this migration is therefore
+# supported)`.  The shipped effect of this migration is therefore
 # REFUSAL -> CORRECT NAME; the fabrications were a producer defect that the gate
 # caught, and this phase removes the defect rather than relying on the gate.
 #
@@ -1377,10 +1377,10 @@ def test_f7_other_guards_still_fail_closed(smiles, why):
 # `_compose_io_prefixes`, the phosphanimine `_block`, and `name_heteroimine`'s
 # single-organyl join -- plus `phosphorus._build_substituent_string`, which family
 # 8 feeds and which produced `dipropan-2-yl`, `ditert-butyl` and
-# `tert-butyl(dimethyl)`. BB 7272 is verbatim on the last one:
+# `tert-butyl(dimethyl)`. the Blue Book is verbatim on the last one:
 # "When the simple substituent groups are accompanied by multiplicative prefixes
 # such as 'di' and 'tri', the multiplicative prefixes are NOT included in the
-# parentheses" -- BB 16286 `tert-butyldi(methyl)phosphane` (PIN) is the shape.
+# parentheses" -- the Blue Book `tert-butyldi(methyl)phosphane` (PIN) is the shape.
 # ==========================================================================
 
 @pytest.mark.parametrize("smiles,expected", [
@@ -1431,7 +1431,7 @@ def test_f8_the_hub_element_is_never_dropped_from_the_name(
 
     With the guard refusing, the fallback generators emitted `propane` for
     CC(C)[AsH2] and `cyclohexane` for C1CCCCC1[AsH2] -- the hub element silently
-    GONE, a wrong constitution that only the OPSIN gate stopped. The emitted name
+    GONE, a wrong constitution that only the OPSIN gate stopped.  The emitted name
     must now carry the hub's parent-hydride stem, and this runs UNGATED so nothing
     downstream can rescue it.
     """
@@ -1443,7 +1443,7 @@ def test_f8_the_hub_element_is_never_dropped_from_the_name(
 
 
 @pytest.mark.parametrize("smiles,before,after", [
-    # (BB 18917) class seniority: Si is senior to C, so the SILANE is the parent
+    # (the Blue Book) class seniority: Si is senior to C, so the SILANE is the parent
     ("Cl[Si](C)(C)C(C)C",    "2-(chlorodimethylsilyl)propane",
                              "chlorodi(methyl)(propan-2-yl)silane"),
     ("Cl[Si](C)(C)C(C)(C)C", "2-(chlorodimethylsilyl)-2-methylpropane",
@@ -1458,8 +1458,8 @@ def test_f8_silicon_is_the_senior_parent_over_carbon(
 ):
     """Four names move from a CARBON parent to the SILANE parent, toward the PIN.
 
-     (BB 18917) gives the class seniority order `N > P > As > Sb > Bi > Si > Ge > Sn >
-    Pb > B >... > O > S > Se > Te > C` -- silicon BEFORE carbon. The codebase
+    (the Blue Book) gives the class seniority order `N > P > As > Sb > Bi > Si > Ge > Sn >
+    Pb > B > ... > O > S > Se > Te > C` -- silicon BEFORE carbon.  The codebase
     already emitted `methylsilane`, `cyclohexylsilane`, `trichloro(methyl)silane`
     and `chlorotri(methyl)silane` on the silane parent, so the old behaviour split
     one class on nothing but whether the narrow walker accepted the substituent.
@@ -1471,9 +1471,9 @@ def test_f8_silicon_is_the_senior_parent_over_carbon(
 
 
 def test_f8_multiplier_sits_outside_the_enclosing_marks(ungated_namer):
-    """BB 7272 verbatim: "the multiplicative prefixes are NOT included in the
-    parentheses". `imino(dimethyl)-lambda6-sulfanone` put `di` inside them; the
-    shape BB 16286 spells is `tert-butyldi(methyl)phosphane` (PIN)."""
+    """the Blue Book verbatim: "the multiplicative prefixes are NOT included in the
+    parentheses".  `imino(dimethyl)-lambda6-sulfanone` put `di` inside them; the
+    shape the Blue Book spells is `tert-butyldi(methyl)phosphane` (PIN)."""
     name = ungated_namer.name("CS(=N)(=O)C")
     assert name == "iminodi(methyl)-λ6-sulfanone"
     assert name != "imino(dimethyl)-λ6-sulfanone"
@@ -1508,7 +1508,7 @@ def test_f8_mononuclear_existing_names_are_byte_identical(
     """PROTECT rows across all ten sites and four composers.
 
     `chlorotri(methyl)silane` / `dichlorodi(methyl)silane` /
-    `trichloro(methyl)silane` are the BB-cited mixed halo+organyl forms (BB 35754 /
+    `trichloro(methyl)silane` are the BB-cited mixed halo+organyl forms (the Blue Book /
     39668 / 25866) and pin that the multiplier stayed outside the marks and the
     first group unmarked. `tert-butylsilane` pins the letters-only key.
     """
@@ -1519,12 +1519,12 @@ def test_f8_shared_phosphorus_composer_matches_the_bb_shapes():
     """`phosphorus._build_substituent_string` is shared with family 1, so its
     three widened-input defects are pinned directly.
 
-    * BB 25719 `1,4-di(propan-2-yl)cyclohexane` (PIN) -- marks kept, SIMPLE
-      multiplier outside (was `dipropan-2-yl`)
-    * (b)/(d) -- the italicized hyphen survives multiplication
+    * the Blue Book `1,4-di(propan-2-yl)cyclohexane` (PIN) -- marks kept, SIMPLE
+      multiplier outside  (was `dipropan-2-yl`)
+    * /-- the italicized hyphen survives multiplication
       (was `ditert-butyl`)
-    * BB 16286 `tert-butyldi(methyl)phosphane` (PIN) -- multiplier OUTSIDE the
-      marks of the SECOND cited group (was `tert-butyl(dimethyl)`)
+    * the Blue Book `tert-butyldi(methyl)phosphane` (PIN) -- multiplier OUTSIDE the
+      marks of the SECOND cited group  (was `tert-butyl(dimethyl)`)
     """
     from orthonym.rules.phosphorus import _build_substituent_string as b
     assert b(["propan-2-yl", "propan-2-yl"]) == "di(propan-2-yl)"
@@ -1540,7 +1540,7 @@ def test_f8_shared_phosphorus_composer_matches_the_bb_shapes():
 
 def test_f8_io_prefix_composer_keeps_its_documented_cases():
     """`_compose_io_prefixes`' own docstring examples must be byte-identical after
-    moving the multiplier outside the marks (BB 7272)."""
+    moving the multiplier outside the marks (the Blue Book)."""
     from orthonym.rules.mononuclear_hydrides import _compose_io_prefixes as c
     assert c([("methylimino", True)]) == "(methylimino)"
     assert c([("methyl", False), ("methyl", False),
@@ -1557,7 +1557,7 @@ def test_f8_io_prefix_composer_keeps_its_documented_cases():
     ("CO[Si](C)(C)C",   "a single-bonded heteroatom on the hub is not this family"),
 ])
 def test_f8_other_guards_still_fail_closed(smiles, why):
-    """TRIPWIRE. `_classify_organyls` refuses any stray heteroatom and
+    """TRIPWIRE.  `_classify_organyls` refuses any stray heteroatom and
     `_classify_mixed_halo_organyl` refuses a non-halogen heteroatom on the hub;
     widening the organyl namer must not enlarge either."""
     from orthonym.rules.mononuclear_hydrides import name_mononuclear_hydride
@@ -1588,15 +1588,15 @@ def test_the_deprecated_narrow_namer_no_longer_exists():
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # "The numerical prefixes 'bis', 'tris', 'tetrakis', etc." (BB 7104): "(a) compound
+    # "The numerical prefixes 'bis', 'tris', 'tetrakis', etc." (the Blue Book): "(a) compound
     # or complex (i.e. substituted) prefixes"; the same N-substituents of an amide take 'bis'
-    # (BB 26237 'bis(2-chloroethyl)amine').
+    # (the Blue Book 'bis(2-chloroethyl)amine').
     ("NP(=O)(O)N(CCCl)CCCl", "N,N-bis(2-chloroethyl)phosphorodiamidic acid"),
     ("NP(=O)(OCc1ccccc1)N(CCCl)CCCl", "benzyl N,N-bis(2-chloroethyl)phosphorodiamidate"),
     # an unsubstituted prefix keeps the basic multiplier, with the marks its locant needs
     ("CC(C)N(C(C)C)P(=O)(O)O", "N,N-di(propan-2-yl)phosphoramidic acid"),
     ("CC(C)(C)N(C(C)(C)C)P(=O)(O)O", "N,N-di-tert-butylphosphoramidic acid"),
-    # (c)/(d) (BB 7104): a simple prefix beginning with 'dec' takes parentheses, 'di(decyl)'
+    # /(d) (the Blue Book): a simple prefix beginning with 'dec' takes parentheses, 'di(decyl)'
     ("CCCCCCCCCCN(CCCCCCCCCC)P(=O)(O)O", "N,N-di(decyl)phosphoramidic acid"),
 ])
 def test_amido_n_substituents_take_bis_when_substituted(smiles, expected):

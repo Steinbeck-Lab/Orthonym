@@ -1,9 +1,9 @@
-"""Unit parser on top of:mod:`.lexer`: per unit (a word of the name or the content of a
+"""Unit parser on top of :mod:`.lexer`: per unit (a word of the name or the content of a
 substituent enclosure), its detachable prefixes with their locants and alphanumerical key,
 hydro prefixes, indicated hydrogen, skeletal replacement prefixes, the parent token and the
 endings (suffix, ene/yne, free valence).
 
- (the Blue Book) defines the unit: "the parent structure or... a unit of
+(the Blue Book) defines the unit: "the parent structure or ... a unit of
 structure as defined by its appropriate enclosing marks". The parser reads a closed lexicon of
 simple prefixes; a word it cannot split leaves the rest as the parent token, and the checks
 abstain on a parent they do not know.
@@ -29,7 +29,7 @@ MULT = {'di': 2, 'tri': 3, 'tetra': 4, 'penta': 5, 'hexa': 6, 'hepta': 7, 'octa'
         'bis': 2, 'tris': 3, 'tetrakis': 4, 'pentakis': 5, 'hexakis': 6, 'heptakis': 7, 'octakis': 8}
 MULT_RE = '|'.join(sorted(MULT, key=len, reverse=True))
 #: skeletal replacement ('a') prefixes the reader knows, with the element each one names: the
-#: spellings of Table 1.5, general replacement) and Table 2.4,
+#: spellings of Table 1.5 (general replacement) and Table 2.4 (
 #: Hantzsch-Widman; 'aluma' and 'indiga' there, the Blue Book), without 'carba'. The reader
 #: keeps its own copy, since a check must not inherit a defect of the writer's tables; a test
 #: holds it equal to the two tables.
@@ -45,7 +45,7 @@ BRIDGE_RE = (r"(?:epoxymethano|methanoxy|epoxyethano|epiminomethano|epithiometha
              r"epoxy|epimino|epithio|episulfano|epiazano|methano|ethano|propano|butano|pentano|hexano|metheno|"
              r"etheno|propeno|buteno|benzeno|epidisulfano)")
 
-#: simple substituent prefixes,, -; a prefix outside this lexicon ends the
+#: simple substituent prefixes (-); a prefix outside this lexicon ends the
 #: prefix zone, so an unknown word is read as part of the parent, never split by guess
 SIMPLE = """fluoro chloro bromo iodo astato oxo thioxo selanylidene sulfanylidene tellanylidene selenoxo imino
 hydrazinylidene diazo azido nitro nitroso cyano isocyano cyanato isocyanato thiocyanato isothiocyanato
@@ -64,17 +64,17 @@ _SIMPLE_RE = re.compile(r"(" + '|'.join(_SIMPLE_ALTS) + r")")
 _ALKYL_RE = re.compile(r"((?:cyclo)?(?:" + STEM_RE + r")(?:ylidyne|ylidene|yl|oxy|anoyloxy|anoyl|anamido))")
 #: a parent name may begin with these prefix strings ('oxolane', 'aminium', 'phenylene'); the
 #: acids of the class 7e of are the words 'nitrous', 'fluorous', 'chlorous', 'bromous' and
-#: 'iodous',: 'phenylnitrous amide', 'methyl(phenyl)iodous amide')
+#: 'iodous' ('phenylnitrous amide', 'methyl(phenyl)iodous amide')
 _PARENT_GUARD = {'oxo': ('lan', 'can', 'nan', 'lane', 'cane', 'nane'), 'hydroxy': ('l',),
                  'diazo': ('xan', 'l', 'n', 't'), 'diazenyl': (), 'azido': (), 'nitro': ('us',),
                  'fluoro': ('us',), 'chloro': ('us',), 'bromo': ('us',), 'iodo': ('us',),
                  'amino': ('xide', 'ium'), 'phenyl': ('ene',), 'methyl': ('ene', 'ium'), 'oxy': ('gen',),
                  'carbonyl': (), 'benzyl': ('idene',)}
 #: a rest that begins with an ending belongs to the parent's own name, so the string before it is
-#: no prefix: the radical and ion parents 'oxyl' and 'aminoxyl', 'methoxyl (PIN)',
-#: 'bis(chloromethyl)aminoxyl (PIN)' the Blue Book,:40703), '-ylidene', '-ylidyne'
-#: ('methoxyboranylidene':36271, 'oxidoazaniumylidyne':43386), '-ylium', '-ium', '-ide', '-uide'
-#: ('phenyldisulfanylium':41668)
+#: no prefix: the radical and ion parents 'oxyl' and 'aminoxyl' ('methoxyl (PIN)',
+#: 'bis(chloromethyl)aminoxyl (PIN)' the Blue Book), '-ylidene', '-ylidyne'
+#: ('methoxyboranylidene', 'oxidoazaniumylidyne'), '-ylium', '-ium', '-ide', '-uide'
+#: ('phenyldisulfanylium')
 _ENDING_START = re.compile(r"(?:l|xyl)$|(?:idene|idyne|ylidene|ylidyne|ylium|ium|ide|uide)")
 #: the tail of a Hantzsch-Widman name after a replacement prefix whose final 'a' is elided before
 #: the stem's vowel: 'ioda' + 'ocine' is 'iodocine', 'oxa' + 'ocine' 'oxocine',
@@ -123,7 +123,7 @@ def split_simple(txt: str, nlocs=None):
             if g and any(after.startswith(x) for x in g):
                 continue
             if mult and not after and _is_series_parent(mult + p):
-                # 'triphenylene', 'tetraphenylene'...: a parent component of the open series of
+                # 'triphenylene', 'tetraphenylene' ...: a parent component of the open series of
                 # (the Blue Book), not a multiplied divalent prefix
                 continue
             if _ENDING_START.match(after) or (p.endswith('o') and _HW_TAIL.match(after)):

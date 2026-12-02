@@ -1,7 +1,7 @@
 """N-substituted carboxamides on a fused ring system (2026-11-20).
 
- (the Blue Book: "The suffix 'carboxamide' is always used to name amides with the -CO-NH2 group
-attached to a ring, ring system") and (:32774, N-Substitution): an amide R-CO-NHR' or R-CO-NR'R" on a
+(the Blue Book: "The suffix 'carboxamide' is always used to name amides with the -CO-NH2 group
+attached to a ring, ring system") and (N-Substitution): an amide R-CO-NHR' or R-CO-NR'R" on a
 ring is named with the suffix 'carboxamide' and its nitrogen substituents cited as prefixes with the locant N
 ('N,N-dimethylbenzamide'). The fused-ring producer (``rules.polycyclics``) matched only -CONH2, so an N-substituted
 amide on naphthalene, quinoline, indole or indazole got no PIN ('N-methylnaphthalene-2-carboxamide' was shipped as
@@ -18,7 +18,7 @@ _N_AMIDE_SMARTS = ('[CX3](=O)[NX3;H1;+0][#6]', '[CX3](=O)[NX3;H0;+0]([#6])[#6]')
 def n_substituted_carboxamide(mol, start_idx: int, core_atoms: Set[int], chain_atoms: List[int],
                                several: bool = False) -> Optional[Dict]:
     """The suffix record of an N-substituted carboxamide whose carbon ``start_idx`` is joined to the fused core
-    ``core_atoms``: ``{'name': 'carboxamide',..., 'n_substituents': [...]}``, or None (another shape, or a nitrogen
+    ``core_atoms``: ``{'name': 'carboxamide', ..., 'n_substituents': [...]}``, or None (another shape, or a nitrogen
     branch the namer cannot name: the whole record declines rather than drop a substituent). ``several``: the caller
     cites each amide's N groups with its own N-locant (``rules.benzene_polyamide.polycyclic_polyamide_prefixes``), so
     two or more carboxamides of the core may carry N groups."""
@@ -126,8 +126,8 @@ def fused_heterocycle_n_amide(mol, start_idx: int, excluded: Set[int], chain_ato
 def fused_n_sources(mol, substituents: Dict, atom_mapping: Dict) -> Optional[List]:
     """The italic-N prefix sources ``('n', name, locants)`` of ``rules.fused_rings._assemble_fused_heterocycle_name``:
     a bare 'N' per group, or, for two or more ring carboxamides of which a nitrogen carries a group, the N-locant of
-    each group's own nitrogen, the Blue Book: 'N1-methylbutanediamide (PIN)'). None (decline)
-    when a symmetry of the ring system that keeps every other locant would give the nitrogens lower locants;
+    each group's own nitrogen (the Blue Book: 'N1-methylbutanediamide (PIN)'). None (decline)
+    when a symmetry of the ring system that keeps every other locant would give the nitrogens lower locants (
     the producer does not renumber for them)."""
     counts = substituents.get('n_substituents') or {}
     by_locant = {loc: names for loc, names in (substituents.get('n_by_locant') or {}).items() if names}
@@ -174,7 +174,7 @@ def fused_n_sources(mol, substituents: Dict, atom_mapping: Dict) -> Optional[Lis
 
 def carbamoyl_prefix(n_substituents: List[str]) -> Optional[str]:
     """The prefix form of the amide when the ring is itself a substituent ('methylcarbamoyl', 'dimethylcarbamoyl',
-    'benzyl(methyl)carbamoyl', '(propan-2-yl)carbamoyl'):, the N groups as prefixes of 'carbamoyl', the first
+    'benzyl(methyl)carbamoyl', '(propan-2-yl)carbamoyl'): the N groups as prefixes of 'carbamoyl', the first
     cited bare unless compound and the next in parentheses; None for more than two groups."""
     from ..assembly.naming_utils import alpha_sort_key, enclose_if_compound
     names = sorted(n_substituents, key=alpha_sort_key)

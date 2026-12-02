@@ -2,7 +2,7 @@
 
 These fused/bridged PARENT ring systems are cataloged in POLYCYCLIC_DATA with
 OPSIN-authoritative numbering (the same curated-catalog mechanism as the sibling
-dinaphtho[1,2-c:2',1'-m]picene entry; a general / orientation engine
+dinaphtho[1,2-c:2',1'-m]picene entry; a general /orientation engine
 is not built). Bare compounds match by exact canonical SMILES; substituted
 derivatives use the stored numbering. Also locks the fix that sets a
 digit-initial parent stem off from a letter-ending substituent prefix with a
@@ -46,9 +46,9 @@ def test_determinism_random_spellings(smiles, expected):
 
 @pytest.mark.unit
 def test_full_target_substituent_hyphen():
-    """P-16.3.3: a substituent prefix before a locant-initial parent stem gets a
+    """a substituent prefix before a locant-initial parent stem gets a
     hyphen (was 'N-methyl12,...' — a malformed PIN)."""
-    # 1-methyl-<full target> (OPSIN structure, RDKit-canonical)
+    # 1-methyl-<full target>  (OPSIN structure, RDKit-canonical)
     smi = ("CC1=CC=2C=C3C=CC=4C=C5C=CC6=C7C5=CC4C3=CC2C2=C1C=C1C=CC3="
            "C(C1=C2)C=C2C(C=CC(=C6)C2=C7)=C3")
     name = name_compound(smi)

@@ -2,7 +2,7 @@
 
 SECOND tree-emitting handler in Orthonym (first was simple_molecule.py
 from a phase Plan-10). Mirrors that file's shape per internal notes +
- + internal notes-ORGM.md
++ internal notes-ORGM.md
 
 The handler is OUTER-CFR-only (per + a phase): it does
 NOT add an inner-dispatch entry; the CFR-level ORGANOMETALLIC entry at
@@ -14,7 +14,7 @@ Byte-identical contract per internal notes: name_tree_to_string(result.tree)
 Cascade-continuation on None preserved per internal notes: any failure
 (mol is None; metal_complex is None; multimetal compound; ValueError
 from hapticity; result is None) returns None so CFR cascade falls
-through to SALT@100 →... → GENERAL.
+through to SALT@100 → ... → GENERAL.
 
 Anti-patterns to avoid (PATTERNS lines 499-503):
 - NEVER mutate features or mol inside the handler — predicate + handler
@@ -48,7 +48,7 @@ def name_organometallic(
     Cascade-continuation on None per internal notes: any failure (mol is
     None; metal_complex is None; multimetal; ValueError from hapticity;
     result is None) returns None so CFR cascade falls through to
-    SALT@100 →... → GENERAL.
+    SALT@100 → ... → GENERAL.
     """
     from rdkit import Chem
 

@@ -1,6 +1,6 @@
 """The anion of an imidic ester, R-C(=[N-])-X-R', is named as an iminide of the one-carbon imine.
 
- "Anions derived from amines and imines" (the Blue Book): the anion R2C=[N-] takes the suffix 'iminide'
+"Anions derived from amines and imines" (the Blue Book): the anion R2C=[N-] takes the suffix 'iminide'
 ('1,1-diphenylmethaniminide'). The charged route converts the 'imine' suffix of the neutral name, and the neutral of
 R-C(=NH)-OR' or R-C(=NH)-SR' is the ester 'methyl benzenecarboximidothioate': no 'imine' suffix, no name. The
 route now names the carbon and its two groups itself (rules.iminide_one_carbon); the name is read back to the full
@@ -16,7 +16,7 @@ ROWS = [
     ("C1=CC=C(C=C1)C(=[N-])OC", "methoxy(phenyl)methaniminide"),
     ("C1=CC=C(C=C1)C(=[N-])SC2=C(C(=C(C(=C2F)F)F)F)F", "[(pentafluorophenyl)sulfanyl](phenyl)methaniminide"),
     ("COC(=[N-])OC", "dimethoxymethaniminide"),
-    # a carbon chain on the carbon is part of the parent: the alkane of one more carbon,
+    # a carbon chain on the carbon is part of the parent: the alkane of one more carbon
     ("COC(=[N-])C", "1-methoxyethan-1-iminide"),
     ("CCSC(=[N-])CC", "1-(ethylsulfanyl)propan-1-iminide"),
     ("COC(=[N-])CCCCCCC", "1-methoxyoctan-1-iminide"),
@@ -35,7 +35,7 @@ def test_imidic_ester_anion_is_an_iminide(smiles, expected):
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles", ["COC(=[N-])C(C)C", "COC(=[N-])C=C", "COC(=[N-])C(F)(F)F", "COC(=[N-])CC1CC1"])
 def test_a_branched_or_substituted_chain_is_never_a_group_on_methane(smiles):
-    #: the chain is the parent; 'methyl' or 'isopropyl' on a one-carbon parent is not a name of this anion
+    # the chain is the parent; 'methyl' or 'isopropyl' on a one-carbon parent is not a name of this anion
     res = name_best_effort(smiles)
     assert "methaniminide" not in (res["name"] or ""), res
     assert not res["name"] or name_is_rt_exact(res["name"], smiles), res

@@ -6,7 +6,7 @@ saturated fused heterocycles. By comparing a molecule's ring atoms against
 its aromatic parent, we can detect the saturation level and generate
 appropriate prefixes (dihydro-, tetrahydro-, hexahydro-, perhydro-).
 
-IUPAC 2013 Blue Book: Hydro prefixes indicate the addition of
+IUPAC 2013 Blue Book Hydro prefixes indicate the addition of
 hydrogen to an otherwise unsaturated parent structure.
 
 Key aromatic systems covered:
@@ -316,11 +316,11 @@ def get_aromatic_reference(mol: Chem.Mol) -> Optional[Tuple[str, str]]:
         None otherwise.
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCCN2') # tetrahydroquinoline
+        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCCN2')  # tetrahydroquinoline
         >>> get_aromatic_reference(mol)
         ('quinoline', 'c1ccc2ncccc2c1')
 
-        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCN2') # dihydroindole
+        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCN2')  # dihydroindole
         >>> get_aromatic_reference(mol)
         ('indole', 'c1ccc2[nH]ccc2c1')
     """

@@ -1,36 +1,36 @@
 """Two rings of equal seniority joined by =CH-: criterion (k), the isotopically modified atoms of the parents.
 
- (the Blue Book, under " SENIORITY CRITERIA APPLICABLE TO RINGS, RING SYSTEMS, OR ACYCLIC
-CHAINS",:21014) applies criterion (k) "has one or more isotopically modified atoms " (:21030) before any
-criterion of. (:21473) chooses the senior parent structure "between isotopically modified and
+(the Blue Book, under "SENIORITY CRITERIA APPLICABLE TO RINGS, RING SYSTEMS, OR ACYCLIC
+CHAINS") applies criterion (k) "has one or more isotopically modified atoms " before any
+criterion of. chooses the senior parent structure "between isotopically modified and
 isotopically unmodified compounds or between isotopically modified compounds", by these criteria "applied
 successively until a decision can be made":
 
-*.1 (:21477) "the greater number of isotopically modified atoms or groups" ('(1,1-2H2)cyclohexane' is senior to
+*.1 "the greater number of isotopically modified atoms or groups" ('(1,1-2H2)cyclohexane' is senior to
   '(14C1)cyclohexane', 'two 2H atoms are senior to one 14C');
-*.2 (:21490) "the greater number of nuclides of higher atomic number" ('(14C1)cyclopentane' is senior to
+*.2 "the greater number of nuclides of higher atomic number" ('(14C1)cyclopentane' is senior to
   '(2H1)cyclopentane');
-*.3 (:21496) "the greater number of nuclides of higher mass number" ('(3H1)benzene' is senior to '(2H1)benzene',
+*.3 "the greater number of nuclides of higher mass number" ('(3H1)benzene' is senior to '(2H1)benzene',
   '[1-14C]pentane' to '[1-13C]pentane');
-*.4 (:21510) "the lowest locant(s) for isotopically modified atoms or groups" ('[4-2H1]pentanoic acid' is senior to
+*.4 "the lowest locant(s) for isotopically modified atoms or groups" ('[4-2H1]pentanoic acid' is senior to
   '[5-2H1]pentanoic acid');
-*.5 (:21516) "the lower locant(s) for nuclides of higher atomic number" ('[4-13C,5-2H1]pentanoic acid' is senior to
+*.5 "the lower locant(s) for nuclides of higher atomic number" ('[4-13C,5-2H1]pentanoic acid' is senior to
   '[5-13C,4-2H1]pentanoic acid');
-*.6 (:21523) "the lowest locant(s) for nuclides of higher mass number" ('[4-13C,3-14C]butan-1-ol' is senior to
+*.6 "the lowest locant(s) for nuclides of higher mass number" ('[4-13C,3-14C]butan-1-ol' is senior to
   '[3-13C,4-14C]butan-1-ol').
 
 The parent of a ring is the ring with its principal groups. A nuclide ranks above another by its atomic number and then
-its mass number;.2 and.3 compare the nuclides of the two parents from the highest rank down,.5 and.6 compare the
+its mass number; .2 and .3 compare the nuclides of the two parents from the highest rank down, .5 and .6 compare the
 locants of each rank of nuclide in the same order. The locants are those of the parent as it is numbered in its name
-,:3219): the suffix (c), all the prefixes together (f), the prefix cited first (g), and then (i) (:3336), "the
-starting point and the direction of numbering... lowest locants to the modified atoms or groups considered together as
+: the suffix (c), all the prefixes together (f), the prefix cited first (g), and then (i), "the
+starting point and the direction of numbering ... lowest locants to the modified atoms or groups considered together as
 a set in increasing numerical order. If a choice still remains, the lower locant is given to the nuclide of higher atomic
 number", and to the higher mass number of one element. Where the numbering is not fixed by (c) and (f) alone, the
 prefixes are named for (g) (``ring_tie_names.named_prefixes``).
 
 Worked out for the saturated carbocyclic monocycles ``ring_selection`` numbers; a label on an atom of a principal group
-(a locant it has no numbering for here), a ring that is not such a monocycle when.4 to.6 are reached, or a labelled
-molecule that cannot be read leave the tie ``unknown`` and the caller keeps its honest decline. All of.1 to.6 equal is
+(a locant it has no numbering for here), a ring that is not such a monocycle when .4 to .6 are reached, or a labelled
+molecule that cannot be read leave the tie ``unknown`` and the caller keeps its honest decline. All of .1 to .6 equal is
 a ``tie``: the parents carry the same labels and the criteria of go on.
 
 The isotope decorator names the molecule without its labels, so the labels are read from the labelled molecule it
@@ -67,7 +67,7 @@ def _higher_first(a: List[Tuple[int, ...]], b: List[Tuple[int, ...]]) -> Optiona
 def _locants(mol, ring: Set[int], cyc: List[int], suffix: List[int], group_atoms: Set[int],
              entries: List[Entry], get_named) -> Optional[List[Tuple[int, int, int]]]:
     """``(locant, atomic number, mass number)`` of the modified atoms of a ring under the numbering of its name,
-    or None when the numbering cannot be told; ``get_named`` the prefixes of the ring with their names (None
+    or None when the numbering cannot be told; ``get_named()`` the prefixes of the ring with their names (None
     when they have none), asked only when (c) and (f) leave numberings that put the labels differently."""
     from .ring_tie_names import _cited_groups, prefix_attachments, tied_numberings
     n = len(cyc)
@@ -77,7 +77,7 @@ def _locants(mol, ring: Set[int], cyc: List[int], suffix: List[int], group_atoms
         return sorted((((cyc.index(a) - start) * step) % n + 1, z, m) for a, z, m in entries)
 
     def choose(numberings):
-        """ (i): the lowest locants together, then to the nuclide of higher atomic number, then of higher mass."""
+        """the lowest locants together, then to the nuclide of higher atomic number, then of higher mass."""
         def key(read_):
             zs = sorted({z for _, z, _ in read_}, reverse=True)
             by_z = [tuple(loc for loc, zz, _ in read_ if zz == z) for z in zs]
@@ -102,11 +102,11 @@ def _verdict(mol, labels: Dict[int, List[Tuple[int, int]]], rings: List[Set[int]
     ent = [_entries(mol, labels, parents[k]) for k in (0, 1)]
     if not ent[0] and not ent[1]:
         return "tie", None
-    if len(ent[0]) != len(ent[1]):                                                       #.1
+    if len(ent[0]) != len(ent[1]):                                                       # .1
         return "decided", 0 if len(ent[0]) > len(ent[1]) else 1
     z = [sorted(((e[1],) for e in ent[k]), reverse=True) for k in (0, 1)]
     zm = [sorted(((e[1], e[2]) for e in ent[k]), reverse=True) for k in (0, 1)]
-    for compare, ranked in ((_higher_first, z), (_higher_first, zm)):                    #.2,.3
+    for compare, ranked in ((_higher_first, z), (_higher_first, zm)):                    # .2, .3
         senior = compare(ranked[0], ranked[1])
         if senior is not None:
             return "decided", senior
@@ -118,14 +118,14 @@ def _verdict(mol, labels: Dict[int, List[Tuple[int, int]]], rings: List[Set[int]
         if got is None:
             return "unknown", None
         loc.append(got)
-    senior = _lower_first([(x[0],) for x in loc[0]], [(x[0],) for x in loc[1]])         #.4
+    senior = _lower_first([(x[0],) for x in loc[0]], [(x[0],) for x in loc[1]])         # .4
     if senior is not None:
         return "decided", senior
-    for z_ in sorted({x[1] for x in loc[0]}, reverse=True):                              #.5
+    for z_ in sorted({x[1] for x in loc[0]}, reverse=True):                              # .5
         senior = _lower_first([(x[0],) for x in loc[0] if x[1] == z_], [(x[0],) for x in loc[1] if x[1] == z_])
         if senior is not None:
             return "decided", senior
-    for nz in sorted({(x[1], x[2]) for x in loc[0]}, reverse=True):                      #.6
+    for nz in sorted({(x[1], x[2]) for x in loc[0]}, reverse=True):                      # .6
         senior = _lower_first([(x[0],) for x in loc[0] if (x[1], x[2]) == nz],
                               [(x[0],) for x in loc[1] if (x[1], x[2]) == nz])
         if senior is not None:

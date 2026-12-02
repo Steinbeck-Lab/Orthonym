@@ -1,12 +1,12 @@
 """
-Unit tests for fused heterocycle prefix stem data and get_fused_heterocycle_prefix.
+Unit tests for fused heterocycle prefix stem data and get_fused_heterocycle_prefix().
 
 a phase Plan 01 — RED tests (written before implementation).
 
 Tests:
 - FUSED_HETEROCYCLE_PREFIX_STEMS dict completeness
-- _derive_prefix_stem terminal-e elision rule
-- get_fused_heterocycle_prefix locant resolution
+- _derive_prefix_stem() terminal-e elision rule
+- get_fused_heterocycle_prefix() locant resolution
 - Tautomer locant preservation
 - Partial saturation stems
 - O(1) static lookup (no name_compound recursion)
@@ -67,7 +67,7 @@ class TestPrefixStemsExist:
 
 
 class TestDerivePrefixStem:
-    """Test _derive_prefix_stem terminal-e elision rule."""
+    """Test _derive_prefix_stem() terminal-e elision rule."""
 
     @pytest.mark.parametrize("name,expected", [
         ("quinoline", "quinolin"),
@@ -99,7 +99,7 @@ class TestDerivePrefixStem:
 
 
 class TestLocantResolution:
-    """Test get_fused_heterocycle_prefix returns correct stem-locant-yl strings."""
+    """Test get_fused_heterocycle_prefix() returns correct stem-locant-yl strings."""
 
     def test_quinoline_prefix(self):
         """Quinoline attached at C-2 → 'quinolin-2-yl'."""
@@ -220,7 +220,7 @@ class TestPartialSaturation:
     @pytest.mark.parametrize("smiles,expected_stem", [
         # Phase C: the SAME sentence that demotes chromane/isochromane
         # (see the note below) names 'indoline' and 'isoindoline' as non-preferred too,
-        # so their prefix stems follow the PIN parents (the Blue Book /:16999). OPSIN-RT
+        # so their prefix stems follow the PIN parents (the Blue Book). OPSIN-RT
         # verified: `1-(2,3-dihydro-1H-indol-1-yl)ethan-1-one` round-trips.
         ("c1ccc2c(c1)CCN2", "2,3-dihydro-1H-indol"),
         ("c1ccc2c(c1)CNC2", "2,3-dihydro-1H-isoindol"),
@@ -243,7 +243,7 @@ class TestNoRecursion:
     """Verify O(1) static lookup — no name_compound recursion."""
 
     def test_no_name_compound_recursion(self):
-        """get_fused_heterocycle_prefix does NOT call name_compound."""
+        """get_fused_heterocycle_prefix() does NOT call name_compound."""
         src = inspect.getsource(get_fused_heterocycle_prefix)
         assert "name_compound" not in src, (
             "get_fused_heterocycle_prefix() must not call name_compound "
@@ -252,7 +252,7 @@ class TestNoRecursion:
 
 
 class TestEdgeCases:
-    """Edge cases for get_fused_heterocycle_prefix."""
+    """Edge cases for get_fused_heterocycle_prefix()."""
 
     def test_returns_none_for_unknown_smiles(self):
         """Unknown core SMILES returns None."""

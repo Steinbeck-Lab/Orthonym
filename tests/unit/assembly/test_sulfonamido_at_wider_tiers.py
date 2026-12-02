@@ -1,7 +1,7 @@
 """The wider tiers cite an -NH-SO2-R branch as the method (1) '{R}sulfonamido' prefix, as the PIN tier does.
 
- "Substituents of the types -NH-CO-R and -NH-SO2-R" (the Blue Book): "Method (1) generates
-preferred IUPAC names": '3-(methanesulfonamido)propanoic acid (PIN)' (:33019). The functional-group namer of the
+"Substituents of the types -NH-CO-R and -NH-SO2-R" (the Blue Book): "Method (1) generates
+preferred IUPAC names": '3-(methanesulfonamido)propanoic acid (PIN)'. The functional-group namer of the
 wider tiers (``n_branch_prefixes.hetero_root_prefix``) used to write method (2), '{[...sulfonyl]amino}'.
 """
 import pytest

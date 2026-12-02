@@ -24,7 +24,7 @@ from orthonym import name_compound
 from orthonym.rules.natural_products import name_natural_product
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
 
@@ -42,7 +42,7 @@ class TestNPDecorationEnumeration:
         Has -OH at C-17 (prefix when ketone present), =O at C-3 (suffix),
         and C=C between C-4 and C-5 (ene suffix).
 
-         a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
+        a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
         (stereo-undefined) input to a fully stereo-defined one -- the flat form
         is now correctly declined by name_natural_product's steroid stereo-honesty
         guard (it fabricated the natural ring configuration). RT-full verified
@@ -57,7 +57,7 @@ class TestNPDecorationEnumeration:
 
         Has two ketone groups (C-3 and C-20) and one double bond (C-4,5).
 
-         a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
+        a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
         (stereo-undefined) input to a fully stereo-defined one (a valid
         diastereomer distinct from the exact-derivative 'progesterone' lookup
         entry, so this test still exercises scaffold-based decoration
@@ -70,7 +70,7 @@ class TestNPDecorationEnumeration:
     def test_androstanedione_decoration(self):
         """Androst-4-ene-3,17-dione: two ketones + one double bond.
 
-         a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
+        a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
         (stereo-undefined) input to a fully stereo-defined one (natural ring
         config; C-4=C-5 is an enone double bond so C-5 is not a stereocentre
         here). RT-full verified. Also corrects a stale expected value: the
@@ -87,7 +87,7 @@ class TestNPDecorationEnumeration:
         Aromatic ring A is now detected via Kekulized copy (a phase-02),
         producing ene locants for the aromatic C=C bonds.
 
-         a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
+        a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
         (stereo-undefined) input to a fully stereo-defined one (matches the
         W5-A2 gold row re-assertion). RT-full verified.
         """
@@ -115,10 +115,10 @@ class TestNPDecorationEnumeration:
         : renamed from test_camphor_exact_match and the expected value
         changed from "camphor". Camphor is now an adjudicated non-PIN -- it is a
         ketone, and (the Blue Book) makes chalcone "the only
-        retained name as a preferred IUPAC name", while (:28307) is a
+        retained name as a preferred IUPAC name", while is a
         closed general-nomenclature list that excludes it. The point this test
         guards is unchanged: the name comes from the von Baeyer builder, NOT from
-        steroid enumeration. The value is the Blue Book's own form at:52648.
+        steroid enumeration. The value is the Blue Book's own form at.
         """
         result = name_compound("CC12CCC(CC1=O)C2(C)C")
         assert result == "1,7,7-trimethylbicyclo[2.2.1]heptan-2-one"
@@ -128,7 +128,7 @@ class TestNPDecorationEnumeration:
 
         Saturated steroid with single -OH and no ketone uses -ol suffix.
 
-         a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
+        a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
         (stereo-undefined) input -- the flat form is now correctly declined
         (it fabricated the natural ring configuration + the new C-3 stereo-
         centre). RT-full verified.
@@ -159,7 +159,7 @@ class TestNPDecorationEdgeCases:
     def test_ketone_only_saturated(self):
         """Saturated steroid with only ketone decoration.
 
-         a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
+        a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
         (non-stereo) input to a fully stereo-defined one -- flat is now
         correctly declined (fabricated the natural ring configuration).
         RT-full verified.
@@ -176,9 +176,9 @@ class TestNPDecorationEdgeCases:
         smiles = "CC(C)CCCC(C)C1CCC2C3CC=C4CCCCC4(C)C3CCC12C"
         result = name_compound(smiles)
         # A stereoparent name (cholestane) would imply the configuration of the ring
-        # centres this stereo-free input leaves open, the Blue Book), so the
+        # centres this stereo-free input leaves open (the Blue Book), so the
         # name is the hydro-prefixed fusion parent: "Five-membered ring
-        # requirement" (the Blue Book-23710), hydro prefixes. Was
+        # requirement" (the Blue Book), hydro prefixes. Was
         # xfail (PIN tier abstained); OPSIN 2.9.0 full InChIKey = the input's.
         assert result == (
             "10,13-dimethyl-17-(6-methylheptan-2-yl)-2,3,4,7,8,9,10,11,12,13,14,15,16,17-"
@@ -198,7 +198,7 @@ class TestNPDecorationEdgeCases:
     def test_multiple_hydroxyls(self):
         """Steroid with multiple -OH groups.
 
-         a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
+        a phase (C2a stereo honesty, fix a performance pass): re-keyed from a flat
         (stereo-undefined) input -- flat is now correctly declined (fabricated
         the natural ring configuration + both new stereocentres). RT-full
         verified.

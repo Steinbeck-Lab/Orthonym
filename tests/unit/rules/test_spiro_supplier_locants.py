@@ -1,7 +1,7 @@
 """The mixed spiro/fused locant supplier hands the cascade only ``int`` / ``(int, str)`` locants.
 
 The spiro namers carry a lettered fusion locant of the primed component as ``('7a', "'")`` (``7'a``,
- "Primed locants are placed immediately after the corresponding unprimed: 4, 4', 4a, 4'a").
+"Primed locants are placed immediately after the corresponding unprimed: 4, 4', 4a, 4'a").
 ``get_mixed_spiro_fused_iupac_locants`` is the cascade-step-6 supplier (declared ``_Locant = int |
 (int, str)``); it leaked that shape, ``p44_scorer._candidate_locants`` then compared ``'7a'`` with
 ``4``, raised TypeError, and every molecule with such a spiro ring system abstained.

@@ -1,31 +1,31 @@
 """Unnamed-breadth lane D (plan 2026-10-15-unnamed-breadth): PubChem rows that main left unnamed
-because a ring iodine in the lambda state (a benziodoxolone, a benziodoxole, a benziodole...) had no
+because a ring iodine in the lambda state (a benziodoxolone, a benziodoxole, a benziodole ...) had no
 fusion component. The unnamed panel holds the signature in its ``hal_ring`` rows (95 of 2,793). Best-effort
 must now name each row whose fused system is a benzene ring on a five- to seven-membered
 heteromonocycle with a ring iodine, with a full read-back (full InChIKey + radical identity +
 protonation site, a fresh OPSIN call).
 
-Governing rules (the Blue Book Blue Book):
-* 'Nomenclature based on halogen parent hydrides' (:39660): "For cyclic and acyclic parent
+Governing rules (the Blue Book):
+* 'Nomenclature based on halogen parent hydrides': "For cyclic and acyclic parent
   hydrides the lambda convention is used to indicate nonstandard bonding numbers." Its examples print
-  '1-methoxy-1λ3,2-benziodoxol-3(1H)-one (PIN)' (:39674) and '1H-1λ3-benziodole (PIN)' (:39692; the OCR
+  '1-methoxy-1λ3,2-benziodoxol-3(1H)-one (PIN)' and '1H-1λ3-benziodole (PIN)' (the OCR
   of that line is math markup, so the QMUL copy https://iupac.qmul.ac.uk/BlueBook/P6a.html was read:
   it prints '1H-1λ3-benziodole (PIN)').
-* 'Heteromonocyclic components fused to a benzene ring' (:11813): the locants of the
-  heteroatoms go "at the front of the name consisting of the fusion prefix 'benzo' followed by... a
-  Hantzsch-Widman systematic name... The locants cited correspond to the full bicyclic structure....
+* 'Heteromonocyclic components fused to a benzene ring': the locants of the
+  heteroatoms go "at the front of the name consisting of the fusion prefix 'benzo' followed by ... a
+  Hantzsch-Widman systematic name ... The locants cited correspond to the full bicyclic structure. ...
   locants are placed in the order corresponding to the order of citation of the heteroatoms in the
   heterocyclic component. The locant '1' is always assigned to the atom of the heterocyclic component
-  next to a fusion atom... The letter 'o' of the 'benzo' prefix is elided when followed by a vowel.
+  next to a fusion atom ... The letter 'o' of the 'benzo' prefix is elided when followed by a vowel.
   Indicated hydrogen is placed at the front of the name, when required."
-* 'Fused ring systems with skeletal atoms with nonstandard bonding numbers' (:14531) and
-   (:12452): the symbol "follows the locant of the atom with the nonstandard bonding number
+* 'Fused ring systems with skeletal atoms with nonstandard bonding numbers' and
+  : the symbol "follows the locant of the atom with the nonstandard bonding number
   in accordance with the numbering of the fused system"; the examples '1λ4,5-benzodithiepine (PIN)'
-  (:14549) and '3H-3λ3,2,4-benziodadioxepine (PIN)' (:14557) put it inside the list of heteroatom
+  and '3H-3λ3,2,4-benziodadioxepine (PIN)' put it inside the list of heteroatom
   locants of a benzo name.
-* 'added hydrogen' (:24689) for the '-3(1H)-one' of the benziodoxolone: the ketone at C3 and the
+* 'added hydrogen' for the '-3(1H)-one' of the benziodoxolone: the ketone at C3 and the
   hydrogen the mancude parent gives the iodine (a ring atom with bonding number three and two ring
-  bonds takes one ring double bond,:9158: the lambda atom joins the mancude matching).
+  bonds takes one ring double bond, the lambda atom joins the mancude matching).
 
 PIN track: a name is a PIN on the ring systems whose benzo name the book prints as a PIN
 (``data/halogen_ring_parents.py``): 1λ3,2-benziodoxole, 1λ3-benziodole, 3λ3,2,4-benziodadioxepine. The
@@ -100,14 +100,14 @@ def test_best_effort_names_row_with_full_read_back(cid, smiles):
 
 # The rows built on a ring system whose benzo name the book prints as a PIN (module docstring "PIN track").
 PIN_ROWS = {
-    "178256366",       # 1λ3,2-benziodoxole::39674, '-3(1H)-one', 1-(trifluoromethyl) for the printed 1-methoxy
+    "178256366",       # 1λ3,2-benziodoxole: '-3(1H)-one', 1-(trifluoromethyl) for the printed 1-methoxy
     "plain-methyl",    # the printed example with methyl for methoxy
-    "book-methoxy",    #:39674 verbatim
-    "book-benziodole", #:39692 verbatim
+    "book-methoxy",    # verbatim
+    "book-benziodole", # verbatim
     "178256419", "177855636", "177855566",                           # 1λ3,2-benziodoxole parents
     "1-chloro-3-one", "1-hydroxy-3-one", "1-phenyl-3-one", "5-chloro", "3-stereocentre",
     "benziodoxole-dihydro",
-    "benziodole-3-one",   # 1λ3-benziodole parent (:39692) with the ketone of the indole class: '1,2-dihydro-3H-...-3-one'
+    "benziodole-3-one",   # 1λ3-benziodole parent with the ketone of the indole class: '1,2-dihydro-3H-...-3-one'
 }
 
 
@@ -121,11 +121,11 @@ def test_default_tier_never_claims_a_pin_without_a_citation(cid, smiles):
 PIN_CASES = [
     # 'Nomenclature based on halogen parent hydrides', the Blue Book: "1-methoxy-1λ3,2-benziodoxol-3(1H)-one (PIN)"
     ("COI1OC(=O)c2ccccc12", "1-methoxy-1λ3,2-benziodoxol-3(1H)-one"),
-    #,:39692 (QMUL copy checked): "1H-1λ3-benziodole (PIN)"
+    # (QMUL copy checked): "1H-1λ3-benziodole (PIN)"
     ("[IH]1C=Cc2ccccc12", "1H-1λ3-benziodole"),
-    #, the Blue Book, example for indicated hydrogen: "3H-3λ3,2,4-benziodadioxepine (PIN)"
+    # the Blue Book, example for indicated hydrogen: "3H-3λ3,2,4-benziodadioxepine (PIN)"
     ("[IH]1OC=C2C=CC=CC2=CO1", "3H-3λ3,2,4-benziodadioxepine"),
-    # CID 178256366: the construction of:39674 with the substituents of the row; the alphanumerical order of
+    # CID 178256366: the construction of with the substituents of the row; the alphanumerical order of
     # the prefixes is methoxy < trifluoromethyl and the locant 5 is the benzene carbon of the methoxy
     ("COC1=CC2=C(C=C1)I(OC2=O)C(F)(F)F", "5-methoxy-1-(trifluoromethyl)-1λ3,2-benziodoxol-3(1H)-one"),
 ]
@@ -156,28 +156,28 @@ def test_a_parent_the_book_does_not_print_is_best_effort_only(smiles, name):
 
 # A listed parent whose principal characteristic group sits elsewhere in the molecule: the ring system is
 # then a prefix of the principal group's parent, not the parent, so the benzo name is no PIN of the molecule.
-# 'Seniority order for classes' (the Blue Book), Table 4.1 (:18162): acids are class 7, amines
-# class 19, both senior to the ketone (16) and to the heterocycle (21); (:18875): the senior parent
-# structure carries "the principal characteristic group (suffix)... in accord with the seniority of classes
+# 'Seniority order for classes' (the Blue Book), Table 4.1: acids are class 7, amines
+# class 19, both senior to the ketone (16) and to the heterocycle (21);: the senior parent
+# structure carries "the principal characteristic group (suffix) ... in accord with the seniority of classes
 # ". The PIN is '4-(3-oxo-...-1(3H)-yl)benzoic acid' and '2-(...-1-yl)ethan-1-amine'; the engine
 # spells the acid as 'carboxy' and the amine as 'aminoethyl' on the ring system, a valid name, never the PIN.
 #
 # Lane L3 changed both best-effort names (ring iodine was admitted to the ring 'a' table, so the floor
 # and the substituent writers now name the ring system, and their names come before the senior-group
 # rescue that gave the old ones):
-# acid: '1-(4-carboxyphenyl)-1λ3,2-benziodoxol-3(1H)-one'
-# -> '1-(4-carboxyphenyl)-3-oxo-1,3-dihydro-1λ3,2-benziodoxole'
-# UNVERIFIED as an improvement: both are valid names of the same structure, neither the PIN
-# (the acid is a prefix in both); machine-confirmed only that the new one reads back to the full
-# InChIKey (a fresh OPSIN 2.9.0 call). Open item: the PIN '4-(3-oxo-...-1-yl)benzoic acid' wants a
-# benzoic-acid parent for a benzoyl-bearing floor, which no producer builds yet.
-# amine: '1-(2-aminoethyl)-3,3-dimethyl-1,3-dihydro-1λ3,2-benziodoxole'
-# -> '2-(3,3-dimethyl-1λ3,2-benziodoxol-1(3H)-yl)ethan-1-amine'
-# machine-confirmed: the new name has the parent the book requires (Table 4.1 'General compound
-# classes listed in decreasing order of seniority' (the Blue Book): "19 Amines" (:18192) are
-# senior to the heterocycle, so the amine is the suffix of ethane) and the ring as a substituent with
-# the free valence on the ring heteroatom in the added-hydrogen form the book prints for
-# '1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one (PIN)' (:7467); it reads back to the full InChIKey; and
+#   acid:  '1-(4-carboxyphenyl)-1λ3,2-benziodoxol-3(1H)-one'
+#          -> '1-(4-carboxyphenyl)-3-oxo-1,3-dihydro-1λ3,2-benziodoxole'
+#          UNVERIFIED as an improvement: both are valid names of the same structure, neither the PIN
+#          (the acid is a prefix in both); machine-confirmed only that the new one reads back to the full
+#          InChIKey (a fresh OPSIN 2.9.0 call). Open item: the PIN '4-(3-oxo-...-1-yl)benzoic acid' wants a
+#          benzoic-acid parent for a benzoyl-bearing floor, which no producer builds yet.
+#   amine: '1-(2-aminoethyl)-3,3-dimethyl-1,3-dihydro-1λ3,2-benziodoxole'
+#          -> '2-(3,3-dimethyl-1λ3,2-benziodoxol-1(3H)-yl)ethan-1-amine'
+#          machine-confirmed: the new name has the parent the book requires (Table 4.1 'General compound
+# classes listed in decreasing order of seniority' (the Blue Book): "19 Amines" are
+#          senior to the heterocycle, so the amine is the suffix of ethane) and the ring as a substituent with
+#          the free valence on the ring heteroatom in the added-hydrogen form the book prints for
+# '1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one (PIN)'; it reads back to the full InChIKey; and
 # the base tree gives the old name, so this assertion fails without the lane.
 PRINCIPAL_GROUP_ELSEWHERE = [
     ("OC(=O)c1ccc(cc1)I1OC(=O)c2ccccc12", "1-(4-carboxyphenyl)-3-oxo-1,3-dihydro-1λ3,2-benziodoxole"),

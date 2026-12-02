@@ -58,7 +58,7 @@ class TestSubstitutedTerphenylRoundTrip:
         # primed form. This is a fast-fail before round-trip — if the engine
         # drops the prime, surface it immediately rather than waiting for
         # OPSIN to disagree.
-        #, the Blue Book: the composite form 1^1,2^1:2^4,3^1-terphenyl where OPSIN reads it)
+        # (the Blue Book: the composite form 1^1,2^1:2^4,3^1-terphenyl where OPSIN reads it)
         assert composite_or_primed("1,1':4',1''-terphenyl", "1^1,2^1:2^4,3^1-terphenyl") in name, (
             f"BLK-02 regression: emitted name lacks the primed-4 form "
             f"required by IUPAC P-28.2.1. Got: {name!r}"
@@ -101,7 +101,7 @@ class TestSubstitutedTerphenylRoundTrip:
         from tests.support.canary_rt75_data import _opsin_parse_batch
 
         name = name_compound(UNSUBSTITUTED_TERPHENYL_SMI)
-        expected = composite_or_primed("1,1':4',1''-terphenyl", "1^1,2^1:2^4,3^1-terphenyl")   #,:24078
+        expected = composite_or_primed("1,1':4',1''-terphenyl", "1^1,2^1:2^4,3^1-terphenyl")   #
         assert name == expected, (
             f"Unsubstituted terphenyl path regressed: got {name!r}, "
             f"expected {expected!r}"

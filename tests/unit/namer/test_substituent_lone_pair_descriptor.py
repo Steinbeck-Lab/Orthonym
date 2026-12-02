@@ -1,10 +1,10 @@
 """A sulfinyl stereodescriptor fronted on a name with locants is not labelled a PIN.
 
- (the Blue Book): stereodescriptors "are placed at the front of the complete name when
-related to the parent structure... When they relate to substituent groups, they are cited at the front
-of the corresponding prefix. They are preceded by a numerical or letter locant... when such locants are
+(the Blue Book): stereodescriptors "are placed at the front of the complete name when
+related to the parent structure ... When they relate to substituent groups, they are cited at the front
+of the corresponding prefix. They are preceded by a numerical or letter locant ... when such locants are
 present"; the book's own locanted prefix: '1-methyl-4-[(R)-phenyl(18O1)methanesulfonyl]benzene (PIN)'
-(:46030). The unlocanted single prefix is the boundary: '(S)-(methanesulfinyl)benzene (PIN)' (:46266),
+. The unlocanted single prefix is the boundary: '(S)-(methanesulfinyl)benzene (PIN)',
 where the front of the name is the front of the prefix. The stereo backstop put the bare '(R)-' of a
 sulfoxide S in front of names such as '4-(methanesulfinyl)benzoic acid' at pin_verified. The name is
 valid (OPSIN 2.9.0 reads it to the full InChIKey) but is not the PIN, so the best-effort tier keeps it
@@ -47,7 +47,7 @@ def test_the_unlocanted_single_prefix_keeps_its_pin(smiles, pin):
 
 @pytest.mark.parametrize("smiles,be_name", [
     # the best-effort tier already builds the descriptor inside the prefix (the promotion
-    # re-run's producers): the shape of:46030, kept below pin_verified there
+    # re-run's producers): the shape of, kept below pin_verified there
     ("C[S@@](=O)c1ccc(CC(=O)O)cc1", "{4-[(R)-methanesulfinyl]phenyl}acetic acid"),
     ("C[S@@](=O)c1ccncc1", "4-[(R)-methanesulfinyl]pyridine"),
 ])

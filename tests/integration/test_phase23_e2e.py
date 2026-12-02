@@ -2,7 +2,7 @@
 End-to-end integration tests for a phase: Ring System Extensions.
 
 Validates all a phase features working together through the full naming
-pipeline (SMILES -> name_compound -> IUPAC name):
+pipeline (SMILES -> name_compound() -> IUPAC name):
 
 1. Skeletal replacement nomenclature (RING-)
    - Plain replacement chains (dioxahexane, dioxaoctane)
@@ -53,7 +53,7 @@ class TestSkeletalReplacementE2E:
     @pytest.mark.parametrize(
         "smiles,expected",
         [
-            # fix a performance pass: (the Blue Book) skeletal replacement names are PINs only "when four or more heterounits are present in a unbranched chain"; "(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)":27756 (three O), "(4) 2,5,8,11-tetraoxadodecane (PIN)":27762. OPSIN 2.9.0 full-InChIKey RT of the new name: exact. The -OH is the suffix, not a chain heterounit.
+            # fix a performance pass: (the Blue Book) skeletal replacement names are PINs only "when four or more heterounits are present in a unbranched chain"; "(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)" (three O), "(4) 2,5,8,11-tetraoxadodecane (PIN)". OPSIN 2.9.0 full-InChIKey RT of the new name: exact. The -OH is the suffix, not a chain heterounit.
             ("OCCOCCOCC", "2-(2-ethoxyethoxy)ethan-1-ol"),  # was 3,6-dioxaoctan-1-ol
             ("OCCOCCOCCOCC", "2-[2-(2-ethoxyethoxy)ethoxy]ethan-1-ol"),  # was 3,6,9-trioxaundecan-1-ol
         ],
@@ -68,7 +68,7 @@ class TestSkeletalReplacementE2E:
         """A one-sulfur chain is named substitutively (was asserted to contain
         'thia'; the engine gave '4-thiaoctane'). fix a performance pass:
         (the Blue Book) needs four heterounits for the 'a' name; the ether
-        analog is 'methoxyethane (PIN)' (:27745). OPSIN 2.9.0 RT: exact."""
+        analog is 'methoxyethane (PIN)'. OPSIN 2.9.0 RT: exact."""
         result = name_compound("CCCSCCCC")
         assert result == "1-(propylsulfanyl)butane"
 
@@ -134,19 +134,19 @@ def _opsin_parse(name: str) -> str:
 # Skeletal replacement names for OPSIN round-trip
 SKELETAL_REPLACEMENT_ROUNDTRIP = [
     # PIN per R10: skeletal replacement ('a') names are PINs only "when four or
-    # more heterounits are present in a unbranched chain" the Blue Book;
-    # "(1) 1,2-dimethoxyethane (PIN)":27754; OPSIN RT exact (TRIAGE.csv; re-checked in
+    # more heterounits are present in a unbranched chain" the Blue Book
+    # "(1) 1,2-dimethoxyethane (PIN)"; OPSIN RT exact (TRIAGE.csv; re-checked in
     # Task 7/8).
     ("COCCOC", "1,2-dimethoxyethane"),
     ("CCOCCOCC", "1,2-diethoxyethane"),
-    # fix a performance pass: (the Blue Book) skeletal replacement names are PINs only "when four or more heterounits are present in a unbranched chain"; "(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)":27756 (three O), "(4) 2,5,8,11-tetraoxadodecane (PIN)":27762. OPSIN 2.9.0 full-InChIKey RT of the new name: exact.
+    # fix a performance pass: (the Blue Book) skeletal replacement names are PINs only "when four or more heterounits are present in a unbranched chain"; "(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)" (three O), "(4) 2,5,8,11-tetraoxadodecane (PIN)". OPSIN 2.9.0 full-InChIKey RT of the new name: exact.
     ("COCCOCCOC", "1-methoxy-2-(2-methoxyethoxy)ethane"),  # was 2,5,8-trioxanonane
     ("CCOCCOCCOCC", "1-ethoxy-2-(2-ethoxyethoxy)ethane"),  # was 3,6,9-trioxaundecane
 ]
 
 # Skeletal replacement with terminal OH suffix
 SKELETAL_REPLACEMENT_OH_ROUNDTRIP = [
-    # fix a performance pass: (the Blue Book) skeletal replacement names are PINs only "when four or more heterounits are present in a unbranched chain"; "(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)":27756 (three O), "(4) 2,5,8,11-tetraoxadodecane (PIN)":27762. OPSIN 2.9.0 full-InChIKey RT of the new name: exact.
+    # fix a performance pass: (the Blue Book) skeletal replacement names are PINs only "when four or more heterounits are present in a unbranched chain"; "(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)" (three O), "(4) 2,5,8,11-tetraoxadodecane (PIN)". OPSIN 2.9.0 full-InChIKey RT of the new name: exact.
     ("OCCOCCOCC", "2-(2-ethoxyethoxy)ethan-1-ol"),  # was 3,6-dioxaoctan-1-ol
     ("OCCOCCOCCOCC", "2-[2-(2-ethoxyethoxy)ethoxy]ethan-1-ol"),  # was 3,6,9-trioxaundecan-1-ol
 ]
@@ -162,8 +162,8 @@ LACTAM_ROUNDTRIP = [
 # Ring assembly names for OPSIN round-trip
 RING_ASSEMBLY_ROUNDTRIP = [
     # PIN per R6: "Citation of locants" "In preferred IUPAC names, if any locants
-    # are essential for defining the structure of the parent structure... then all locants
-    # must be cited" the Blue Book; "1,1′-biphenyl (PIN) biphenyl":2000; OPSIN RT
+    # are essential for defining the structure of the parent structure ... then all locants
+    # must be cited" the Blue Book; "1,1′-biphenyl (PIN) biphenyl"; OPSIN RT
     # exact (TRIAGE.csv; re-checked in Task 7/8).
     ("c1ccc(-c2ccccc2)cc1", "1,1'-biphenyl"),
 ]

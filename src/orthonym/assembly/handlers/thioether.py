@@ -21,7 +21,7 @@ from ..name_tree import NameTreeNode, NamingResult
 
 def _is_thioether(features: Any) -> bool:
     """Wave2 D7c: 'thioether' joined _PREFIX_ONLY_PRINCIPAL (it has no suffix
-    form,, so principal_group is never 'thioether' anymore. Mirrors
+    form), so principal_group is never 'thioether' anymore. Mirrors
     _is_sulfoxide/_is_sulfone: the handler covers the molecule-IS-the-sulfide
     case — the thioether FG is present and no senior suffix-capable group
     claimed the PCG (else the senior parent expresses the sulfanyl prefix).
@@ -59,12 +59,12 @@ def name_thioether(
     if not name:
         return None
 
-    # (the Blue Book verbatim, section heading " Names of chalcogen
+    # (the Blue Book verbatim, section heading "Names of chalcogen
     # analogues of ethers, i.e., sulfides, selenides and tellurides": "Method (1),
     # substitutive nomenclature, gives preferred IUPAC names"): the functional-class
     # "R R' sulfide" (method 2) is NOT the PIN for a chalcogen analogue of an ether.
     # The PIN is substitutive — (R'-sulfanyl)RH, on the senior parent hydride RH
-    # (the Blue Book "(methylsulfanyl)methane (PIN)... dimethyl sulfide"; the Blue Book
+    # (the Blue Book "(methylsulfanyl)methane (PIN) ... dimethyl sulfide"; the Blue Book
     # "(methylsulfanyl)benzene (PIN) (not thioanisole)"). DECLINE for the neutral
     # acyclic case so the substitutive (R)sulfanyl producer names it — the same path
     # selenium/tellurium already use (they have no functional-class handler, so
@@ -75,13 +75,13 @@ def name_thioether(
     # (methylsulfanyl)methane): those molecules are neutral, so they decline here too.
     #
     # SCOPE / degrade (0-wrong ABSOLUTE, degrade policy):
-    # - NEUTRAL only. A charged species (a dithiocarbamate ammonium, a nitrile-
-    # sulfide ylide) would route to a wrong partial substitutive name; it keeps
-    # the legacy functional-class path (byte-identical to HEAD). name_sulfide
-    # already returns None for a ring S, so on reaching here the S is acyclic.
-    # - The symmetric-diaryl multiplicative PIN method 3,
-    # 1,1'-sulfanediyldibenzene) and the skeletal-replacement chains are produced
-    # by OTHER paths that win before this handler; declining does not disturb them.
+    #   - NEUTRAL only. A charged species (a dithiocarbamate ammonium, a nitrile-
+    #     sulfide ylide) would route to a wrong partial substitutive name; it keeps
+    #     the legacy functional-class path (byte-identical to HEAD). name_sulfide
+    #     already returns None for a ring S, so on reaching here the S is acyclic.
+    # - The symmetric-diaryl multiplicative PIN (method 3,
+    #     1,1'-sulfanediyldibenzene) and the skeletal-replacement chains are produced
+    #     by OTHER paths that win before this handler; declining does not disturb them.
     _neutral = all(a.GetFormalCharge() == 0 for a in features.mol.GetAtoms())
     if _neutral:
         return None

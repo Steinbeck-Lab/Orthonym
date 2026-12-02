@@ -47,7 +47,7 @@ def test_is_phane_name(name, expected):
 
 @pytest.mark.parametrize("line,book,smiles,engine_name", FALSE_PINS, ids=lambda v: str(v)[:8])
 def test_a_non_phane_name_of_a_cyclophane_fails(line, book, smiles, engine_name):
-    # (1) with: the von Baeyer or spiro name the engine builds is not the PIN
+    # with the von Baeyer or spiro name the engine builds is not the PIN
     assert _rules(smiles, engine_name) == [RULE]
     assert _rules(smiles, book) == []                  # the book's own PIN passes
 
@@ -58,20 +58,20 @@ def test_every_book_cyclophane_pin_passes(line, name, smiles):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("c1cc2cc(c1)CCCCCCCCCCCCCCCC2", "bicyclo[16.3.1]docosa-1(22),18,20-triene"),                       #:23847
-    ("c1cc2cc(c1)CCc1cccc(c1)CC2", "tricyclo[9.3.1.1^4,8]hexadeca-1(15),4(16),5,7,11,13-hexaene"),      #:15021
-    ("c1cc2cc(c1)CCC1CCCC(CC2)C1", "tricyclo[9.3.1.1^4,8]hexadeca-1(15),11,13-triene"),                 #:23857
+    ("c1cc2cc(c1)CCCCCCCCCCCCCCCC2", "bicyclo[16.3.1]docosa-1(22),18,20-triene"),                       #
+    ("c1cc2cc(c1)CCc1cccc(c1)CC2", "tricyclo[9.3.1.1^4,8]hexadeca-1(15),4(16),5,7,11,13-hexaene"),      #
+    ("c1cc2cc(c1)CCC1CCCC(CC2)C1", "tricyclo[9.3.1.1^4,8]hexadeca-1(15),11,13-triene"),                 #
     ("c1cc2c3cc(ccc3c1)CSCc1cccc3ccc(cc13)CSC2",
-     "5,7,14,16-tetrahydro-1,17:8,10-diethenodibenzo[c,j][1,8]dithiacyclotetradecine"),                 #:23895
+     "5,7,14,16-tetrahydro-1,17:8,10-diethenodibenzo[c,j][1,8]dithiacyclotetradecine"),                 #
 ])
 def test_the_books_other_names_of_a_cyclophane_fail(smiles, name):
-    # the von Baeyer and bridged fused names the book prints beside its cyclophane PINs (, rows)
+    # the von Baeyer and bridged fused names the book prints beside its cyclophane PINs (rows)
     assert _rules(smiles, name) == [RULE]
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("C1CCCCCc2ccccc2CCCCC1", "5,6,7,8,9,10,11,12,13,14,15,16-dodecahydrobenzo[14]annulene"),     #:23839, a fusion PIN
-    ("C1CC2CCCC(C1)CCC1CCCC(C1)CC2", "tricyclo[9.3.1.1^4,8]hexadecane"),                          #:23867, a von Baeyer PIN
+    ("C1CCCCCc2ccccc2CCCCC1", "5,6,7,8,9,10,11,12,13,14,15,16-dodecahydrobenzo[14]annulene"),     #, a fusion PIN
+    ("C1CC2CCCC(C1)CCC1CCCC(C1)CC2", "tricyclo[9.3.1.1^4,8]hexadecane"),                          #, a von Baeyer PIN
     ("c1ccc(-c2ccccc2)cc1", "1,1'-biphenyl"),
 ])
 def test_names_of_structures_whose_pin_is_no_phane_pass(smiles, name):
@@ -84,7 +84,7 @@ def test_names_of_structures_whose_pin_is_no_phane_pass(smiles, name):
     ("C1CCCCCCCc2cc3CCCCc3c1c2", "an engine name"),                                 # a tetralin: not mancude as a system
 ])
 def test_a_structure_the_test_does_not_judge_is_not_decided(smiles, name):
-    # the book prints phane PINs for macrocycles of ten atoms and more (:15021): the check abstains on the others
+    # the book prints phane PINs for macrocycles of ten atoms and more: the check abstains on the others
     assert _rules(smiles, name) == []
 
 

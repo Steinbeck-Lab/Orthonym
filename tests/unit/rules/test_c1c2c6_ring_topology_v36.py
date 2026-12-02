@@ -8,17 +8,17 @@ gap). Every emitted ring name must OPSIN-round-trip to the input's full InChIKey
 a 0-wrong break and must never occur.
 
 Patterns (trace, VERIFIED):
-  A1 spiro-von-Baeyer with a BICYCLO cage: the ``-ene`` unsaturation suffix is
+  A1  spiro-von-Baeyer with a BICYCLO cage: the ``-ene`` unsaturation suffix is
       emitted OUTSIDE the spiro brackets (``...octane-6,2'-oxolane]-3-ene``), which
       is OPSIN-grammar-invalid. VERIFIED fix: splice it INSIDE the cage component
       (``...oct-3-ene-6,2'-oxolane]``). Task 2. -> GREEN.
   A2 spiro-von-Baeyer that builds a name with a wrong-numbering / other
       construction bug (no trailing-ene). Task 3 triage. -> abstain today.
-  B mixed-spiro-fused (spiro joining two fused/bridged sub-systems);
+  B   mixed-spiro-fused (spiro joining two fused/bridged sub-systems);
       ``name_mixed_spiro_fused`` has no construction path. Task 5. -> abstain today.
-  C 3+-component ortho/ortho-peri-fused mancude; ``name_ortho_fused_bicyclic`` is
+  C   3+-component ortho/ortho-peri-fused mancude; ``name_ortho_fused_bicyclic`` is
       2-component-only. Task 4. -> abstain today.
-  D bridged-fused whole-molecule; upstream parent-selection bypass (small ring
+  D   bridged-fused whole-molecule; upstream parent-selection bypass (small ring
       claims parent, ``sub_count=0``). Task 5. -> abstain today.
 """
 from __future__ import annotations
@@ -93,9 +93,9 @@ B_WITNESSES = [
 ]
 
 # UN lane U2 (spiro_carbocycle.py): a carbocyclic spiro side ring with double bonds cites them
-# with the ring's own locants, the Blue Book, "Low locants are assigned to
+# with the ring's own locants (the Blue Book, "Low locants are assigned to
 # double bonds in accordance with the fixed numbering of the spiro compound"; the spiro atom is
-# locant 1, Explanation,:10291). Each witness abstained under this file's ``_ring_rt``
+# locant 1, Explanation). Each witness abstained under this file's ``_ring_rt``
 # harness: the engine built the bare 'cyclopentene' / 'cyclohexene' (the diene too), which OPSIN
 # cannot place. Each is named now and read back to the input's full InChIKey by a fresh OPSIN call
 # outside the engine (``test_b_resolved_by_u2_names_and_rt``).
@@ -107,7 +107,7 @@ B_RESOLVED_BY_U2 = [
 # Pattern C: multi-component ortho / ortho-peri-fused mancude that genuinely abstains
 # (rt-fails) at the best-effort tier. DEFERRED (V36-C1C2C6-TASK45-BCD-FINDING.md): general
 # N-component fusion nomenclature is a documented large build (name_ortho_fused_bicyclic is
-# 2-ring-only,); the recommended path is an offline OPSIN-validated
+# 2-ring-only); the recommended path is an offline OPSIN-validated
 # fused-template index. Breadth already floor-delivered for 24/41 ortho-fused (see below).
 C_WITNESSES = [
     "c1ccc2c(c1)CO[C@H]2[C@H]1OCc2ccccc21",
@@ -142,8 +142,8 @@ C_COVERED_BY_FLOOR = [
 ]
 
 # Pattern D: a macrocycle over two six-membered rings that each carry one C=N. Neither
-# ring is mancude, so (1) (the Blue Book, "at least one ring or ring
-# system of which must be a mancude system") does not apply and (:23831)
+# ring is mancude, so (the Blue Book, "at least one ring or ring
+# system of which must be a mancude system") does not apply and
 # makes the von Baeyer name the PIN. It is named now
 # ('2,15-dioxa-12,25-diazatricyclo[22.2.2.2^11,14]triaconta-12,25-diene') and
 # round-trips: ``test_d_witness_names_and_rt``.
@@ -263,7 +263,7 @@ def test_d_witness_names_and_rt(smiles):
 def test_a2_stereo_completion_target(smiles):
     """Task-3 target, now GREEN: this spiro-von-Baeyer core was constitution-correct
     but abstained because its stereo block was missing (V36-C1C2C6-TASK3-A2-FINDING.md).
-     CP2's fused-component numbering fix delivered the closing behaviour as a
+    CP2's fused-component numbering fix delivered the closing behaviour as a
     side effect -- it now names and OPSIN-round-trips to the input's full InChIKey."""
     try:
         r = _ring_rt(smiles)
@@ -274,7 +274,7 @@ def test_a2_stereo_completion_target(smiles):
 
 @pytest.mark.parametrize("smiles", RESOLVED_BY_V38_CP2)
 def test_v38_cp2_resolved_witness_names_and_rt(smiles):
-    """ CP2 (fused-atom numbering, resolved these two previously-
+    """ CP2 (fused-atom numbering) resolved these two previously-
     abstaining witnesses: each now emits a determinate name that OPSIN-round-trips
     to the input's full InChIKey (0-wrong). A positive canary against re-breaking."""
     try:

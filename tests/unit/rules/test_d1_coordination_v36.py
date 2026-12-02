@@ -1,5 +1,5 @@
 """
- Milestone D1 -- retained metalloporphyrin/corrinoid/chlorophyll table.
+Milestone D1 -- retained metalloporphyrin/corrinoid/chlorophyll table.
 
 These are Fe/Mg/Co/Ni tetrapyrrole coordination complexes (heme, chlorophyll,
 cobalamin, siroheme, coenzyme F430). OPSIN 2.9.0 cannot parse any of their names, so

@@ -1,14 +1,14 @@
-""" organo-oxoacid handlers for the heavier pnictogens (As, Sb).
+"""organo-oxoacid handlers for the heavier pnictogens (As, Sb).
 
 Exact analogues of ``handlers.phosphonic_acid`` / ``handlers.phosphinic_acid``.
-The Blue Book gives all four as PRESELECTED names (BB L36051-36054)::
+The Blue Book gives all four as PRESELECTED names (the Blue Book)::
 
-    AsH(O)(OH)2 arsonic acid AsH2(O)OH arsinic acid
-    SbH(O)(OH)2 stibonic acid SbH2(O)OH stibinic acid
+    AsH(O)(OH)2  arsonic acid    AsH2(O)OH  arsinic acid
+    SbH(O)(OH)2  stibonic acid   SbH2(O)OH  stibinic acid
 
 and the substituent-prefix PIN forms verbatim -- ``ethylstibinic acid``
-(BB L36064), ``methyl(phenyl)arsinic acid`` (BB L36066),
-``(4-acetamido-3-methylphenyl)arsonic acid`` (BB L33010).
+(the Blue Book), ``methyl(phenyl)arsinic acid`` (the Blue Book),
+``(4-acetamido-3-methylphenyl)arsonic acid`` (the Blue Book).
 
 An arsonic acid is NOT an organometallic: never applies to it. Without
 these handlers an organyl As/Sb oxoacid perceives no principal group at all,
@@ -77,7 +77,7 @@ def _make_pnictogen_oxoacid_handlers(fg_name: str) -> Tuple[Callable, Callable]:
         pool.add(name, fg_name, features)
         # The substituent-prefix name has no numbered skeleton: the organyl carries its own
         # stereodescriptors ('[(2E)-but-2-en-1-yl]phosphonic acid'), so a front-of-name block never
-        # resolves, the Blue Book;,:2869): the caller declares the scope.
+        # resolves (the Blue Book): the caller declares the scope.
         final_name = _inject_stereo_if_missing(
             features, pool.best().name, parent_scope='retained_no_locants')
         return NamingResult(

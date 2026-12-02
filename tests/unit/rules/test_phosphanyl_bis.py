@@ -1,11 +1,11 @@
 """A phosphanyl or arsanyl group with substituents on it is a substituted group: 'bis', not 'di'.
 
- (c) (the Blue Book): a multiplied prefix that is itself substituted takes 'bis', 'tris'; the silyl group of
+(the Blue Book): a multiplied prefix that is itself substituted takes 'bis', 'tris'; the silyl group of
 the same family already did ('1,4-bis[ethyldi(methyl)silyl]benzene'), because its writer records the derivation
 (``assembly.prefix_marks.mononuclear_group_name``), and the phosphanyl and arsanyl writers returned a bare string that
-the multiplier predicate reads as simple: '3,4-di[ethyl(methyl)phosphanyl]benzoic acid'. (:7272) gives the
-group itself, '4-[ethyl(methyl)phosphanyl]-1H-imidazole (PIN)' (:39228), and the parent, 'ethyldi(methyl)phosphane
-(PIN)' (:7290).
+the multiplier predicate reads as simple: '3,4-di[ethyl(methyl)phosphanyl]benzoic acid'. gives the
+group itself, '4-[ethyl(methyl)phosphanyl]-1H-imidazole (PIN)', and the parent, 'ethyldi(methyl)phosphane
+(PIN)'.
 """
 import pytest
 

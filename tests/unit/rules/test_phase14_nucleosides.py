@@ -11,13 +11,13 @@ from orthonym.namer import name_compound
 from orthonym.rules.nucleosides import name_nucleoside
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 # K2 2026-11-01: likewise the nucleoside names (tests/unit/rules/test_nucleoside_systematic_first.py pins the offer).
 pytestmark = pytest.mark.usefixtures("np_producer_only", "nucleoside_producer_only")
 
 
 # --------------------------------------------------------------------------- #
-# Batch 1 — nucleoside / nucleotide decoration /
+# Batch 1 — nucleoside / nucleotide decoration (/)
 # --------------------------------------------------------------------------- #
 @pytest.mark.parametrize("smiles,expected", [
     # 5'-phosphate chain: di / tri across bases

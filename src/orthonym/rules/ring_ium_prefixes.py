@@ -1,10 +1,10 @@
 """The '-ium' name of a protonated ring nitrogen whose neutral molecule takes a suffix ('4-carboxypiperidin-1-ium').
 
- (the Blue Book-18170) ranks '6 Cations' before '7 Acids' and every later class, so the ring
-cation is the principal characteristic group: the parent is the ring hydride with the '-ium' suffix
-:41366), and a group the neutral molecule names as a suffix is cited as a prefix ('4-carboxy-1-methylpyridin-1-ium
-chloride (PIN)',:29914; an acyl group on a ring nitrogen is an 'acyl' prefix of the ring-ium parent,
-:41447). The neutral name cannot be reused here: its suffix ('piperidine-4-carboxylic acid') or its other parent (the
+(the Blue Book) ranks '6 Cations' before '7 Acids' and every later class, so the ring
+cation is the principal characteristic group: the parent is the ring hydride with the '-ium' suffix (
+), and a group the neutral molecule names as a suffix is cited as a prefix ('4-carboxy-1-methylpyridin-1-ium
+chloride (PIN)', an acyl group on a ring nitrogen is an 'acyl' prefix of the ring-ium parent,
+). The neutral name cannot be reused here: its suffix ('piperidine-4-carboxylic acid') or its other parent (the
 pseudoketone '2-ethoxy-1-(4-ethylpiperazin-1-yl)ethan-1-one') does not hold the '-ium'. The name is built in one
 numbering of the ring, as for a ring cation with no hydrogen (``ions._emit_ring_cumulative_suffix``, DEMOTE): the
 cation's low locant, then the prefixes, every substituent of the ring a prefix, the bare ring the stem.
@@ -45,7 +45,7 @@ def _tautomer_competes(mol, ring_system, center_idx: int) -> bool:
     1,3-thiazol-3-ium', '4-aminopyridin-1-ium', '3-hydroxypyridin-1-ium'), or the cationic nitrogen carries an sp2 or
     aryl carbon outside the ring (a protonated enamine: '1-(3-iminocyclohex-1-en-1-yl)piperidin-1-ium' is also the
     iminium of its resonance form). The hydron can then be read on another atom ('1,3-thiazolidin-2-iminium'), and
-    the Blue Book sets no skeletal 'ium' against such a cationic suffix (d), the Blue Book; decision
+    the Blue Book sets no skeletal 'ium' against such a cationic suffix (the Blue Book; decision
     'internal notes): no PIN is claimed, the molecule is left to the other producers."""
     from rdkit import Chem
     ring = set(ring_system)
@@ -66,7 +66,7 @@ def _tautomer_competes(mol, ring_system, center_idx: int) -> bool:
 def ring_acyl_token(mol, root: int, ring_atom: int, sub_atoms):
     """The acyl prefix of a carbonyl-rooted substituent ``sub_atoms`` of a ring cation ('acetyl', 'ethoxyacetyl',
     'benzoyl'), else None. (the Blue Book): the acyl prefix, not the '2-ethoxy-1-oxoethyl' of
-    general nomenclature:30430). The numbering tie key and the name read the same token
+    general nomenclature. The numbering tie key and the name read the same token
     (``ions._p74_ring_substituent_groups``)."""
     from rdkit import Chem
     a = mol.GetAtomWithIdx(root)

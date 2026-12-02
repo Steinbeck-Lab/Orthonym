@@ -1,10 +1,10 @@
 """Benzene di- and polyamides whose nitrogens carry groups: each group cited with the N-locant of its own nitrogen.
 
- 'N-Substitution', (the Blue Book): "In di- and polyamides, except for geminal
+'N-Substitution', (the Blue Book): "In di- and polyamides, except for geminal
 diamides, N locants with superscripted arabic numbers, which are the locants of the parent structure, are used to
 differentiate the nitrogen atoms"; 'N1-methylbutanediamide (PIN)', 'N3-ethyl-N1-methylnaphthalene-1,3-disulfonamide
-(PIN)'; 'benzene-1,4-dicarboxamide (PIN)' (:32718). Kept apart from ``rules.benzene`` (a module at its size budget),
-whose benzene polyamine writer, the same superscript convention) builds the name with the amide suffix.
+(PIN)'; 'benzene-1,4-dicarboxamide (PIN)'. Kept apart from ``rules.benzene`` (a module at its size budget),
+whose benzene polyamine writer (the same superscript convention) builds the name with the amide suffix.
 The prefix part of those names (``n_locant_prefix_part``) is also the one of the polycyclic polyamides
 ('N2,N6-dimethylnaphthalene-2,6-dicarboxamide', ``polycyclic_polyamide_prefixes``).
 """
@@ -41,8 +41,8 @@ def name_benzene_polyamide(chosen_suffix: str, chosen_locants: List[int], prefix
 
 def n_locant_prefix_part(ring_groups: Dict[str, List[int]], n_by_locant: Dict[int, List[str]]) -> str:
     """The prefix part of a poly-amine or polyamide name: every N group with the N-locant of its own nitrogen
-    , the Blue Book;,:32774), one name over the ring and the nitrogens multiplied
-    together, the italic N locants first,:7027;,:3195: 'N1,N4,2-trimethyl'), all prefixes in
+    (the Blue Book), one name over the ring and the nitrogens multiplied
+    together, the italic N locants first (: 'N1,N4,2-trimethyl'), all prefixes in
     one alphanumerical series: '4-chloro-N1-methyl'. '' when there is no prefix."""
     from ..assembly.identical_prefixes import shared_prefix_groups
     from ..assembly.naming_utils import (alpha_sort_key, enclose_if_compound, format_substituent_prefix,
@@ -64,7 +64,7 @@ def n_locant_prefix_part(ring_groups: Dict[str, List[int]], n_by_locant: Dict[in
         locants = sorted(ring_groups[name])
         entries.append((alpha_sort_key(name), format_substituent_prefix(name, locants, len(locants))))
     entries += shared_entries
-    # an entry is an already rendered prefix, its locants parent locants; ``[1:]`` keeps the total order
+    # an entry is an already rendered prefix, its locants parent locants``[1:]`` keeps the total order
     entries.sort(key=lambda e: (e[0], prefix_citation_sort_key(e[1], parent_locants=True)[1:]))
     return "-".join(rendered for _k, rendered in entries)
 
@@ -75,9 +75,9 @@ def polycyclic_polyamide_prefixes(mol, substituents: Dict[int, List[Dict]], atom
     carries a group ('N2,N6-dimethyl' of 'N2,N6-dimethylnaphthalene-2,6-dicarboxamide'), or None for any other case.
 
     The numbering of the ring system is fixed up to its symmetry; of the symmetry images that keep every suffix locant
-    and the locants of every ring prefix, the one chosen gives the substituted nitrogens the lowest locants
+    and the locants of every ring prefix, the one chosen gives the substituted nitrogens the lowest locants (
     after the ring locants: 'N4,2-dimethylpentane-2,4-diamine (PIN)', the Blue Book; 'N1-methylbutanediamide
-    (PIN)',:32774), then the N group cited first the lowest (g)). ``fixed``: keep the given numbering (the
+    (PIN)'), then the N group cited first the lowest. ``fixed``: keep the given numbering (the
     name cites stereodescriptors with its locants)."""
     by_locant = {pos: list(info['n_substituents']) for pos, infos in substituents.items() for info in infos
                  if info.get('is_suffix') and info.get('name') == 'carboxamide' and info.get('n_substituents')}

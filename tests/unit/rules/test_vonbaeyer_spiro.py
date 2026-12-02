@@ -14,8 +14,8 @@ the descriptor string itself denotes -- an OPSIN round-trip ``inchi_mismatch``
 
 a performance pass fix: ``_walk_ring_between_spiros`` now selects the arc with FEWER
 unvisited (linking) atoms first, matching ``_compute_spiro_segments``'s
-``min(seg_a, seg_b)``-first convention "Linear polyspiro alicyclic
-ring systems", ``the Blue Book Blue Book``: *"...proceeding
+``min(seg_a, seg_b)``-first convention ("Linear polyspiro alicyclic
+ring systems", the Blue Book: *"...proceeding
 consecutively, always by the SHORTER path..."*). This alone made both
 witnesses round-trip, but ROUTED them onto pre-existing non-canonical
 heteroatom-locant numbering (``_build_ring_chain``'s ring-order tie-break and
@@ -31,7 +31,7 @@ physical terminal ring is numbered first when the two tie in size; the
 traversal direction within each terminal ring; which middle-ring arc goes
 first when the two tie in length) -- and ``_get_polyspiro_numbering`` picks
 among them DETERMINISTICALLY via 's lowest-heteroatom-locant rule
-(then (c) lowest free-valence locant for a substituent, then a
+(then lowest free-valence locant for a substituent, then a
 canonical-rank tiebreak), mirroring ``get_spiro_numbering``'s monospiro
 sibling. Both witnesses now emit the single lowest-locant PIN
 (``1-oxadispiro[3.0.3^5.1^4]nonane`` / ``1-oxadispiro[2.0.2^4.2^3]octane``)
@@ -138,7 +138,7 @@ class TestExistingSpiroFixturesUnchanged:
     @pytest.mark.unit
     def test_polyspiro_substituent_free_valence_lowest_locant_unchanged(self):
         """a performance pass threaded ``suffix_ring_atoms`` (free-valence bias,
-         (c)) through ``_get_polyspiro_numbering`` -- previously only
+        ) through ``_get_polyspiro_numbering`` -- previously only
         the monospiro ``get_spiro_numbering`` had it. Locked in via the
         ``tests/unit/rules/test_v27_p3_spiro_engine.py`` PIN correction
         (dispiro[3.2.3^7.2^4]dodecan-5-yl, not the old arbitrary -12-yl -- both
@@ -162,7 +162,7 @@ class TestExistingSpiroFixturesUnchanged:
 class TestDeterminism:
     """a performance pass: the emitted NAME STRING (not just RT-pass) must be identical
     across many randomized SMILES atom orders -- the lowest-locant selection
-    in ``_get_polyspiro_numbering`` is a canonical-rank-keyed ``min`` over
+    in ``_get_polyspiro_numbering`` is a canonical-rank-keyed ``min()`` over
     an enumeration that does not depend on input atom order, so the same
     molecule always resolves to the same PIN regardless of how it was
     written. (a performance pass alone could only promise round-trip correctness here;

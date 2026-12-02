@@ -11,18 +11,18 @@ checks that it describes the input:
   heterocycles are considered as one component, thus permitting the construction of names that would not otherwise be
   possible." The components are therefore the catalogue's ring systems (retained names, benzo names, two-component
   names), the heteromonocycles and benzene.
-* "Seniority criteria for selecting the parent component" (:12139): the parent is the senior component of
+* "Seniority criteria for selecting the parent component": the parent is the senior component of
   all the components of the system (``fused_ring_selection._rank``). When the senior component leaves more than one
   attached component, the system is not named here.
-* "General principles" (:11911): "the locants of the attached component... are as low as possible
+* "General principles": "the locants of the attached component ... are as low as possible
   consistent with the numbering of the component, and their order conforms to the direction of lettering of the
-  parent component"; (:11938) "All letters referring to the parent component are cited, but only locants of the
-  nonfused atoms of the attached component are indicated", and (:13996) "The numerical locants of
+  parent component"; "All letters referring to the parent component are cited, but only locants of the
+  nonfused atoms of the attached component are indicated", and "The numerical locants of
   peripheral fusion carbon atoms of a component are omitted with an ortho- and ortho- and peri-fused system".
-* (b)/(c): letters as low as possible, then the attached locants as low as possible.
+* /(c): letters as low as possible, then the attached locants as low as possible.
 
 The hydrogen and substituents of a substituted member are added on the numbering of the system; a name
-that would cite an interior locant, '3a^1') is never shipped.
+that would cite an interior locant ('3a^1') is never shipped.
 """
 import itertools
 import re
@@ -111,7 +111,7 @@ class _Component:
 
 
 def _pin_component_name(name: str) -> bool:
-    """A retained or benzo name the book uses as a PIN parent,; the list of
+    """A retained or benzo name the book uses as a PIN parent (the list of
     ``bridged_fused_pin.parents``), indicated hydrogen aside."""
     from .bridged_fused_pin.parents import is_pin_parent_name
     return is_pin_parent_name(strip_indicated_hydrogen(name))
@@ -119,7 +119,7 @@ def _pin_component_name(name: str) -> bool:
 
 def _catalogue_entries():
     """``(skeleton SMILES, entry)`` of every ring system with a numbering: the heterocycle catalogue and the
-    retained hydrocarbons (naphthalene, anthracene,...; their numbering keyed by the atoms of their SMILES)."""
+    retained hydrocarbons (naphthalene, anthracene, ...; their numbering keyed by the atoms of their SMILES)."""
     from ..data.fused_heterocycles import FUSED_HETEROCYCLE_DATA
     from ..data.polycyclic_data import POLYCYCLIC_DATA
     yield from FUSED_HETEROCYCLE_DATA.items()
@@ -177,7 +177,7 @@ def _monocycle_components(mol, rings) -> List[_Component]:
             name, benzo = _identify_ring_name(mol, ring_list), False
             orders = _het_tied_ring_orderings(mol, ring_list)
             if not name and orders:
-                # (:11982): a heteromonocycle without a retained name is a component by its
+                #: a heteromonocycle without a retained name is a component by its
                 # Hantzsch-Widman name ('[1,2]oxathiole')
                 from .heterocycles import build_hw_name
                 het = [(i + 1, mol.GetAtomWithIdx(a).GetSymbol()) for i, a in enumerate(orders[0])
@@ -209,8 +209,8 @@ def _cyclic_orders(mol, ring_list) -> List[List[int]]:
 
 
 def _periphery(mol, comp_atoms, numbering) -> Optional[List[int]]:
-    """The atoms of a component's periphery in the order of its lettering: from locant 1 towards locant 2,
-    :11911: "the peripheral sides... are lettered a, b, c, etc., beginning with 'a' for the side '1,2'")."""
+    """The atoms of a component's periphery in the order of its lettering: from locant 1 towards locant 2 (
+    : "the peripheral sides ... are lettered a, b, c, etc., beginning with 'a' for the side '1,2'")."""
     from .fusion_numbering import _peripheral_cycle
     cycle = _peripheral_cycle(mol, set(comp_atoms), allow_interior=True)
     one = [a for a, loc in numbering.items() if str(loc) == '1']
@@ -244,7 +244,7 @@ def _descriptor(mol, parent, parent_numbering, attached_numbering, shared, benzo
     letters = ''.join('abcdefghijklmnopqrstuvwxyz'[i] for i in sides)
     locs = [] if benzo else [attached_numbering[a] for a in seq]
     if len(seq) >= 3:
-        locs = [loc for loc in locs if str(loc).isdigit()]   #: no fusion-carbon locants
+        locs = [loc for loc in locs if str(loc).isdigit()]   # no fusion-carbon locants
     if any(not re.fullmatch(r"\d+[a-z]?", str(loc)) for loc in locs):
         return None
     keys = [_locant_key(loc) for loc in locs]
@@ -266,7 +266,7 @@ def _covers(components, rings):
 
 
 def _parent_key(mol, comp):
-    """: criteria (a)-(g) of ``_rank``; then (h) lower locants for the heteroatoms and (i) for them in the
+    """criteria (a)-(g) of ``_rank``; then (h) lower locants for the heteroatoms and (i) for them in the
     order of seniority, read from the component's own numbering."""
     from .fused_ring_selection import _HETEROATOM_SENIORITY, _rank
     r = _rank(mol, set(comp.atoms))
@@ -327,7 +327,7 @@ def peri_fusion_name(mol) -> Optional[str]:
         return None                        # an ester is senior to the ring's own suffix: not this parent
     components = _catalogue_components(mol, rings) + _monocycle_components(mol, rings)
     keys = {id(c): _parent_key(mol, c) for c in components if not c.benzo}
-    # (:11815): a benzo name is formed only from an isolated benzo component, so the retained names and
+    #: a benzo name is formed only from an isolated benzo component, so the retained names and
     # the monocycles are tried first and the benzo names only when they leave more than two components
     plain = [c for c in components if not c.benzo_name]
     parent = _named_from(mol, plain, rings, keys) or _named_from(mol, components, rings, keys)

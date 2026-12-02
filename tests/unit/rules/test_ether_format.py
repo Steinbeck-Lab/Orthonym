@@ -7,9 +7,9 @@ Validates that:
 4. Currently-passing ether compounds are not regressed
 
 References:
-    IUPAC 2013: Compound substituents need enclosing marks
-    IUPAC 2013: Enclosing mark hierarchy (parentheses, brackets, braces)
-    IUPAC 2013: Ether nomenclature
+    IUPAC 2013 Compound substituents need enclosing marks
+    IUPAC 2013 Enclosing mark hierarchy (parentheses, brackets, braces)
+    IUPAC 2013 Ether nomenclature
 """
 
 import pytest
@@ -64,7 +64,7 @@ class TestEtherRegressionGuard:
     """Ensure currently-passing ether compounds remain correct."""
 
     @pytest.mark.parametrize("smiles,expected_substr", [
-        ("COc1ccccc1", "anisole"),  # a review RISK 7: bare anisole IS the PIN (the Blue Book / the Blue Book)
+        ("COc1ccccc1", "anisole"),  # a review RISK 7: bare anisole IS the PIN (the Blue Book)
         ("CCOc1ccccc1", "ethoxy"),         # simple ether prefix
         ("COc1ccc(C(=O)O)cc1", "methoxy"),  # substituted -> methoxy (not anisole)
     ])

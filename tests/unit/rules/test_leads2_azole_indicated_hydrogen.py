@@ -6,17 +6,17 @@ earlier reading of the decline): the ring was numbered from the substituted nitr
 its place. Two causes, one class (N-substituted triazoles and tetrazoles whose substituted nitrogen is not at 1 in the
 numbering that the heteroatoms fix):
 
-1. ``### **** NUMBERING`` (the Blue Book): "(a) fixed numbering in chains, rings, or ring systems" and
+1. ``### NUMBERING`` (the Blue Book): "(a) fixed numbering in chains, rings, or ring systems" and
    "(b) indicated hydrogen for unsubstituted compounds; a higher locant may be needed at another position to
    accommodate a substituent suffix". The numbering of a Hantzsch-Widman ring is fixed by its heteroatoms,
    and the indicated hydrogen takes the lowest locant among the numberings that keep them. The numbering function made the
    pyrrole-type atom the start of the numbering whatever the other heteroatom locants were
    (``heterocycles.orient_heterocycle_with_substituents``).
-2. ``****`` (:4916), sentence:4918: "Type 1 retained names of parent hydrides described in Chapters and
-    have unlimited substitution by substituent groups cited either as suffixes or prefixes", so the substituent that
-   stands in the place of the indicated hydrogen leaves the parent '4H-1,2,4-triazole'; ``****`` (:24639)
+2. ````, sentence: "Type 1 retained names of parent hydrides described in Chapters and
+   have unlimited substitution by substituent groups cited either as suffixes or prefixes", so the substituent that
+   stands in the place of the indicated hydrogen leaves the parent '4H-1,2,4-triazole'````
    "it is necessary to specify hydrogen atoms of ring atoms that are attached only by single bonds to adjacent ring
-   atoms" and the PIN prints the parent inside a name: 'N,1,4-triphenyl-1H-1,2,4-triazol-4-ium-3-aminide (PIN)' (:42460).
+   atoms" and the PIN prints the parent inside a name: 'N,1,4-triphenyl-1H-1,2,4-triazol-4-ium-3-aminide (PIN)'.
    The parent's name did not count a substituted nitrogen as the atom that holds the indicated hydrogen
    (``_monocycle_indicated_h_prefix``).
 
@@ -87,7 +87,7 @@ def test_the_heteroatom_locants_win_over_the_indicated_hydrogen():
 # cation through ``Orthonym.name``; the numbering of this module reaches only the neutral producer
 # (``orient_heterocycle_with_substituents(..., mancude_hydrogen=True)``, ``name_heterocycle(..., substituent_holds_h=True)``),
 # so the cation names are the book's pattern: 'N,1,4-triphenyl-1H-1,2,4-triazol-4-ium-3-aminide (PIN)' (the Blue Book:
-# the indicated hydrogen at 1, the 'ium' at 4) and '1H-imidazol-3-ium (PIN)' (:41396). (:41366,:41368): the
+# the indicated hydrogen at 1, the 'ium' at 4) and '1H-imidazol-3-ium (PIN)'.: the
 # 'ium' locant is the position of the added hydron.
 CATIONS = [
     ("C[n+]1cn(C)nc1", "1,4-dimethyl-1H-1,2,4-triazol-4-ium"),

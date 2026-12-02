@@ -2,12 +2,12 @@
 
 An acidic one keeps an -OH on the boron and is named substitutively on the boron acid, (the acid is senior to
 the anhydride): '(propanoyloxy)boronic acid (PIN)' (the Blue Book, not 'boric propanoic monoanhydride'),
-'bis(acetyloxy)borinic acid (PIN; acid is senior to anhydride)' (:32382), as the phosphorus analogue
-'(acetyloxy)phosphonic acid (PIN)' (:36999, ``phosphorus.name_acyloxy_phosphonic_acid``).
+'bis(acetyloxy)borinic acid (PIN; acid is senior to anhydride)', as the phosphorus analogue
+'(acetyloxy)phosphonic acid (PIN)' (``phosphorus.name_acyloxy_phosphonic_acid``).
 
 The neutral one, B(O-CO-R)3 of one unsubstituted acid, is named by "Anhydrides of mononuclear noncarbon
-oxoacids" (:35982): "The names of the acids are cited in alphabetical order": 'acetic boric trianhydride (PIN)'
-(:35994). The book also prints 'triacetic boric trianhydride (PIN)' at:32066; OPSIN 2.9.0 reads the form
+oxoacids": "The names of the acids are cited in alphabetical order": 'acetic boric trianhydride (PIN)'
+. The book also prints 'triacetic boric trianhydride (PIN)' at; OPSIN 2.9.0 reads the form
 only, and that section is the rule of this class.
 """
 from typing import Optional
@@ -59,7 +59,7 @@ def _boron_sites(mol):
         if any(other in side for other, _, _ in sites if other != c):
             return None
     if not sites or mol.HasSubstructMatch(_OTHER_ACID):
-        return None     # takes "the senior acid as parent" (:35990): a sulfo, phosphono or carboxy group outranks B
+        return None     # takes "the senior acid as parent": a sulfo, phosphono or carboxy group outranks B
     return hydroxy, sites
 
 

@@ -3,7 +3,7 @@ Regression tests for a phase Plan 03: Acyloxy parenthesization fixes.
 
 Tests verify that:
 1. Acyloxy compound prefixes use IUPAC complex multipliers (bis/tris)
-2. No hybrid di(/tri(format remains in generated names
+2. No hybrid di(/tri( format remains in generated names
 3. Parenthesization compounds (#11, #65, #84, #106) have correct format
 4. Stereo-prefixed compound substituents get proper bracket nesting
 
@@ -39,8 +39,8 @@ class TestAcyloxyParenthesization:
     @pytest.mark.integration
     def test_diacetate_uses_bis(self):
         """Glycerol diacetate: functional class multiplicative name with the free OH as a
-        'hydroxy' prefix on the multivalent group (esters outrank alcohols,,
-        the Blue Book / the Blue Book; 'propane-1,3-diyl bis(chloroacetate) (PIN)', the Blue Book)."""
+        'hydroxy' prefix on the multivalent group (esters outrank alcohols,
+        the Blue Book; 'propane-1,3-diyl bis(chloroacetate) (PIN)', the Blue Book)."""
         name = name_compound("CC(=O)OCC(O)COC(C)=O")
         assert name == "2-hydroxypropane-1,3-diyl diacetate", (
             f"Expected '2-hydroxypropane-1,3-diyl diacetate', got '{name}'"
@@ -48,7 +48,7 @@ class TestAcyloxyParenthesization:
 
     @pytest.mark.integration
     def test_tripropionin_uses_tris(self):
-        """Glycerol tripropionate: functional class multiplicative name,
+        """Glycerol tripropionate: functional class multiplicative name (
         the Blue Book; 'propane-1,2,3-triyl triacetate (PIN)', the Blue Book)."""
         name = name_compound("CCC(=O)OCC(COC(=O)CC)OC(=O)CC")
         assert name == "propane-1,2,3-triyl tripropanoate", (
@@ -120,7 +120,7 @@ class TestParenthesizationCompounds:
         parse it. No PIN is built for this molecule, so the default tier declines (the plan's
         decision D-b) and best-effort names it: the tier contract. The multiplying prefix
         of a compound substituent group is 'bis': (the Blue Book), "For
-        compound or complex substituent groups... the multiplicative prefixes 'bis',
+        compound or complex substituent groups ... the multiplicative prefixes 'bis',
         'tris', 'tetrakis-', etc. are used", never 'di(acetyloxy)'.
         """
         from tests.support.rt_assert import assert_tier_contract
@@ -159,8 +159,8 @@ class TestParenthesizationCompounds:
         change-asserted-value (lane l17 suite fix, item 2): the molecule is named as an ester, one acetate the principal
         group and two acetyloxy prefixes of its organyl group, so no acetyloxy is multiplied and 'tris(acetyloxy)' no longer
         arises. Primary source: "All preferred IUPAC names for esters are named by functional class
-        nomenclature" (the Blue Book; the acyloxy prefixes are for an ester beside a senior group,,
-        :31698). Independent check: ``assert_full_rt`` reads the name back with OPSIN to the full InChIKey. Mutation: the
+        nomenclature" (the Blue Book; the acyloxy prefixes are for an ester beside a senior group,
+        ). Independent check: ``assert_full_rt`` reads the name back with OPSIN to the full InChIKey. Mutation: the
         old assertion 'tris(acetyloxy)' held at the lane base, which names '1-(acetyloxy)-4-[2,3-bis(acetyloxy)-...]benzene'."""
         from tests.support.rt_assert import assert_full_rt
         smiles = "CC(=O)Oc1ccc(-c2c(O)c(O)c(-c3ccc(O)c(O)c3)c(OC(C)=O)c2OC(C)=O)cc1"
@@ -176,7 +176,7 @@ class TestParenthesizationCompounds:
 
 
 class TestNoHybridFormat:
-    """Verify that no acyloxy name uses the hybrid di(/tri(multiplier format."""
+    """Verify that no acyloxy name uses the hybrid di(/tri( multiplier format."""
 
     @pytest.mark.integration
     def test_no_hybrid_di_format_in_acyloxy(self):
@@ -233,7 +233,7 @@ class TestStereoSubstituentBrackets:
 
 
 class TestIsComplexSubstituent:
-    """Unit tests for is_complex_substituent acyloxy recognition."""
+    """Unit tests for is_complex_substituent() acyloxy recognition."""
 
     @pytest.mark.integration
     def test_acetyloxy_is_complex(self):
@@ -282,7 +282,7 @@ class TestIsComplexSubstituent:
 
 
 class TestStereoPrefix:
-    """Tests for _has_stereo_prefix lowercase e/z support."""
+    """Tests for _has_stereo_prefix() lowercase e/z support."""
 
     @pytest.mark.integration
     def test_lowercase_ez_detected(self):

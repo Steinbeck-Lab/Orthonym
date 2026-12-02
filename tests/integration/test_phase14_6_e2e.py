@@ -2,12 +2,12 @@
 End-to-end tests for a phase accuracy fixes.
 
 Tests the 6 bugs fixed in this phase:
--: Aromatic ring as alkyl chain in ion naming
--: Nitrile on benzene not named
--: Fused heterocycle substituent dropping
--: Chromene/coumarin naming failure
--: Carboxylate anion with aromatic parent (same as)
--: Thiazolidine/saturated heterocycle misidentification
+- Aromatic ring as alkyl chain in ion naming
+- Nitrile on benzene not named
+- Fused heterocycle substituent dropping
+- Chromene/coumarin naming failure
+- Carboxylate anion with aromatic parent (same as)
+- Thiazolidine/saturated heterocycle misidentification
 """
 
 from orthonym import name_compound
@@ -43,10 +43,10 @@ class TestBug3FusedHeterocycleSubstituents:
     def test_indole_acetonitrile(self):
         """Critical success criteria #3 from internal notes.
 
-        a phase Plan 02 Task 03: post-148 (a) chain-as-parent yields
+        a phase Plan 02 Task 03: post-148 chain-as-parent yields
         `2-(1H-indol-3-yl)ethanenitrile` (suffix form) instead of v17
         ring-as-parent `cyanomethyl/acetonitrile` prefix. Both are
-        IUPAC-acceptable; is correct per (a).
+        IUPAC-acceptable; is correct per.
         """
         result = name_compound('N#CCc1c[nH]c2ccccc12')
         # Should contain indol AND cyanomethyl/acetonitrile/ethanenitrile in some form
@@ -55,7 +55,7 @@ class TestBug3FusedHeterocycleSubstituents:
         has_nitrile_token = (
             'cyanomethyl' in result_lower
             or 'acetonitrile' in result_lower
-            or 'ethanenitrile' in result_lower  # a phase (a) chain-as-parent
+            or 'ethanenitrile' in result_lower  # a phase chain-as-parent
         )
         assert has_indol and has_nitrile_token, (
             f"Expected indol and nitrile token (cyanomethyl/acetonitrile/ethanenitrile), got {result}"
@@ -71,7 +71,7 @@ class TestBug3FusedHeterocycleSubstituents:
         has_acid_token = (
             'carboxymethyl' in result_lower
             or 'acetic' in result_lower
-            or 'ethanoic' in result_lower  # a phase (a) chain-as-parent
+            or 'ethanoic' in result_lower  # a phase chain-as-parent
         )
         assert has_indol and has_acid_token, (
             f"Expected indol and acid token (carboxymethyl/acetic/ethanoic), got {result}"
@@ -97,7 +97,7 @@ class TestBug6Thiazolidine:
     def test_isothiazolidine(self):
         """Isothiazolidine: 5-membered ring with N and S adjacent."""
         result = name_compound('C1CSNC1')  # S-N adjacent (canonicalizes to C1CNSC1)
-        # (the Blue Book): 'isothiazolidine... 1,2-thiazolidine (PIN)'.
+        # (the Blue Book): 'isothiazolidine ... 1,2-thiazolidine (PIN)'.
         assert result == '1,2-thiazolidine', f"Got {result}"
 
 
@@ -110,7 +110,7 @@ class TestAllSuccessCriteria:
     def test_success_criteria_3_indole_acetonitrile(self):
         """: indole-3-acetonitrile contains indol and a nitrile token.
 
-        a phase Plan 02 Task 03: post-148 (a) chain-as-parent yields
+        a phase Plan 02 Task 03: post-148 chain-as-parent yields
         `2-(1H-indol-3-yl)ethanenitrile` (suffix form). Accepting all three
         renderings (v17 cyanomethyl/acetonitrile prefix + ethanenitrile
         suffix) preserves the spirit of while accommodating the
@@ -122,7 +122,7 @@ class TestAllSuccessCriteria:
         assert (
             'cyanomethyl' in result_lower
             or 'acetonitrile' in result_lower
-            or 'ethanenitrile' in result_lower  # a phase (a) chain-as-parent
+            or 'ethanenitrile' in result_lower  # a phase chain-as-parent
         )
 
 

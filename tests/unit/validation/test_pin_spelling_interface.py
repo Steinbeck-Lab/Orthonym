@@ -100,7 +100,7 @@ def test_registered_rules_are_the_rule_ids_with_a_check(empty_registry):
 
 
 def test_registered_rules_load_the_built_in_check_modules(monkeypatch):
-    """``registered_rules`` imports the modules of ``BUILTIN_CHECK_MODULES`` (once) before it
+    """``registered_rules()`` imports the modules of ``BUILTIN_CHECK_MODULES`` (once) before it
     lists the rule ids, so a module's checks are listed without a check call first."""
     import types
     imported = []
@@ -144,7 +144,7 @@ def test_the_checks_import_no_naming_code_and_no_opsin(path):
             elif path.name == "pin_spelling.py":
                 pytest.fail(f"pin_spelling.py imports {node.module!r} relatively")
             else:
-                # inside the spelling package: its own modules, or..pin_spelling
+                # inside the spelling package: its own modules, or ..pin_spelling
                 assert node.level == 1 or (node.level == 2 and node.module == "pin_spelling"), \
                     (path.name, node.level, node.module)
 

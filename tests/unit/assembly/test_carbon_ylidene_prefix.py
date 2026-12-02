@@ -1,9 +1,9 @@
-""" free-valence morphology for CARBON substituent prefixes.
+"""free-valence morphology for CARBON substituent prefixes.
 
 a phase. A substituent prefix names a free valence, and IUPAC fixes
 its morphology by the NUMBER of free valences on the attachment atom:
 
-    -yl one free valence (single bond to the parent)
+    -yl      one free valence     (single bond to the parent)
     -ylidene two on the same atom (double bond to the parent)
     -ylidyne three on the same atom (triple bond to the parent)
 
@@ -25,7 +25,7 @@ Two things are pinned here:
 The single-bond controls are the byte-identity half: for ``free_valence == 1``
 the new gate must be a strict no-op.
 
-References: IUPAC 2013, (free valence gets the lowest locant
+References: IUPAC 2013 (free valence gets the lowest locant
 consistent with the chain numbering), (retained ``propyl``-style
 unbranched stems, hence ``propylidene`` rather than ``propan-1-ylidene``).
 """
@@ -112,7 +112,7 @@ class TestFreeValenceAtAttachment:
 
 
 class TestCarbonYlidenePrefixes:
-    """ morphology emitted from the actual attachment bond order."""
+    """morphology emitted from the actual attachment bond order."""
 
     def test_exocyclic_methylene_is_methylidene_not_methyl(self):
         """THE defect. =CH2 on a ring carbon is ``methylidene``; ``methyl``
@@ -136,7 +136,7 @@ class TestCarbonYlidenePrefixes:
 
     def test_methylidyne(self):
         """Three free valences on one carbon -- ``-ylidyne``."""
-        # HC(triple)C-: the terminal CH of a chain triple-bonded to a
+        # HC(triple)C-  :  the terminal CH of a chain triple-bonded to a
         # fragment boundary. Build it explicitly: propyne, fragment = {0}
         # (the CH), attached to C1 by a triple bond.
         mol = _mol("C#CC1CCCCC1")
@@ -148,7 +148,7 @@ class TestCarbonYlidenePrefixes:
 
     def test_boronic_acid_ylidene_is_a_built_prefix(self):
         """``(HO)2B-CH=`` on a ring carbon is a ``methylidene`` carrying the
-        ``borono`` group (the preselected prefix,:37345; it was ``dihydroxyboranyl``,
+        ``borono`` group (the preselected prefix; it was ``dihydroxyboranyl``,
         the systematic spelling), never a single-valence token.
 
         This is the witness that used to demonstrate the best-effort None
@@ -156,8 +156,8 @@ class TestCarbonYlidenePrefixes:
         builds it. Blue Book "Substituent groups for the boron
         acids" (the Blue Book): ``(HO)2B- borono (preselected prefix)
         dihydroxyboranyl`` -- ``dihydroxyboranyl`` is the systematic spelling
-        of the same group (method (2) of,:15856), and the
-        ``methylidene`` morpheme is:15876 "methylidene (preferred
+        of the same group (method (2) of), and the
+        ``methylidene`` morpheme is "methylidene (preferred
         prefix)". OPSIN reads ``(dihydroxyboranyl)methylidenecyclohexane`` back
         to the full InChIKey of the input ``OB(O)C=C1CCCCC1``.
         """
@@ -175,7 +175,7 @@ class TestCarbonYlidenePrefixes:
         mol = _mol("CC(C)C1CCCCC1")
         assert _carbon_ylidene_prefix(mol, {0, 1, 2}, 1, 1) is None
         assert _carbon_ylidene_prefix(_mol("CC1CCCCC1"), {0}, 0, 1) is None
-        #... while the multivalent asks are answered from the same fragment
+        # ... while the multivalent asks are answered from the same fragment
         # shape, so the refusal above is about the VALENCE, not the fragment.
         assert _carbon_ylidene_prefix(
             _mol("CC(C)=C1CCCCC1"), {0, 1, 2}, 1, 2) == "propan-2-ylidene"

@@ -6,21 +6,21 @@ ortho-fused skeleton with a component fused to an attached component (the steroi
 'naphtho[2',1':4,5]indeno[1,2-d][1,3]dioxole' class, the loratadine core
 'benzo[5,6]cyclohepta[1,2-b]pyridine') had no fused parent and the default tier declined it.
 
-Blue Book (VERIFIED, ``the Blue Book Blue Book``):
+Blue Book (VERIFIED, the Blue Book):
 
-* ``### **** Constructing polycomponent fusion names`` (:12706): "A component attached to a
+* ``### Constructing polycomponent fusion names``: "A component attached to a
   first-order attached component is called a 'second-order' attached component, and so on."
-* ``### **** Fusion names composed of first- and higher-order attached components`` (:12718):
+* ``### Fusion names composed of first- and higher-order attached components``:
   "numerical locants are used instead of letters and the two sets of locants are separated by a colon. The
   locants of second-order attached components are primed to contrast with those of first-order attached
   components. The locants of third-order attached components are doubly primed, and so on."
-* ``### **** Order of seniority for selecting parent components`` (b) (:12970): "the location that
+* ``### Order of seniority for selecting parent components`` (b): "the location that
   results in a name that does not require attached components higher than first-order".
-* ``### **** Order of citation of fusion prefixes`` (:13040): "Each second-order
-  attached component is cited in front of the first-order attached component to which it is fused... If there
+* ``### Order of citation of fusion prefixes``: "Each second-order
+  attached component is cited in front of the first-order attached component to which it is fused ... If there
   are two or more different components, or sets of components, attached to a lower order component, they are
   cited in alphabetical order".
-* ``## **** Order of seniority of locants (letters and numbers)`` (:13076) (a)-(h).
+* ``## Order of seniority of locants (letters and numbers)`` (a)-(h).
 
 Each expected name below is read back by OPSIN 2.9.0 to the full InChIKey of its molecule; the book names
 are the printed '(PIN)' ones (indicated hydrogen left to the caller), the line of the book in the comment.
@@ -56,7 +56,7 @@ BOOK_HIGHER_ORDER = [
 @pytest.mark.parametrize("smiles,name,line", BOOK_HIGHER_ORDER)
 def test_the_book_higher_order_names_are_rebuilt_by_the_rules(smiles, name, line):
     """The printed name of each example is the one the rules give: primed locants, colon, order of citation,
-    the lowest letters and locants of (a)-(h) (the book line is the third parameter)."""
+    the lowest letters and locants of -(h) (the book line is the third parameter)."""
     assert poly_fusion.rule_name(_skeleton(smiles)) == name
 
 
@@ -126,7 +126,7 @@ def test_an_unbracketed_oxazole_component_is_no_pin():
 
 
 #: boundary rows that stay declined by this builder (the parent name is None): the book prints names for them
-#: that need identical first-order attached components with a higher-order one (:13522 'furo[3,4-b]furo[3',2':4,5]
+#: that need identical first-order attached components with a higher-order one ('furo[3,4-b]furo[3',2':4,5]
 #: furo[2,3-e]pyridine'), a multiparent name, a benzo unit or more than six rings
 DECLINED_SKELETONS = [
     "C1COC2OC3CCC4CCCCC4C3CC2C1",         # census row 18: two pyran rings, a multiparent skeleton
@@ -154,8 +154,8 @@ def _rings(key):
     return rings, hf._stage1_components(key, rings)
 
 
-#: C1 (fix a performance pass): the locants are compared order by order, ``## **** Order of seniority of locants`` (h)
-#: (:13433): "pyrano[2'',3'':6',7']thiepino[4',5':4,5]furo[3,2-c]pyrazole (PIN) (not pyrano[3'',2'':2',3']thiepino
+#: C1 (fix a performance pass): the locants are compared order by order``## Order of seniority of locants`` (h)
+#:: "pyrano[2'',3'':6',7']thiepino[4',5':4,5]furo[3,2-c]pyrazole (PIN) (not pyrano[3'',2'':2',3']thiepino
 #: [5',4':4,5]furo[3,2-c]pyrazole; the locant set '4',5'' is lower than '5',4'')". The oxepine and thiopyran/thiepine
 #: analogues follow the same rule (OPSIN 2.9.0 reads each name to its skeleton, checked by the parent read-back).
 ORDER_BY_ORDER = [
@@ -175,7 +175,7 @@ def test_locants_are_decided_order_by_order_through_the_rules(smiles, name, reje
 
 
 def test_the_direction_of_a_higher_order_pair_is_chosen_by_the_lowest_set():
-    """C2: ``pyrrolo[3',2':4,5]cyclohepta[1,2-b]quinoline`` (:13423, 'not pyrrolo[2',3':5,4]...; the locant set
+    """C2: ``pyrrolo[3',2':4,5]cyclohepta[1,2-b]quinoline`` ('not pyrrolo[2',3':5,4]...; the locant set
     '4,5' is lower than '5,4''): a pair whose side closes back to locant 1 is read '1,6', not '6,1' (tadalafil's
     skeleton, census row 1: 'pyrazino[1',2':1,6]pyrido[3,4-b]indole')."""
     key = _skeleton("C1CCC2C(C1)NC1CN3CCNCC3CC12")
@@ -185,7 +185,7 @@ def test_the_direction_of_a_higher_order_pair_is_chosen_by_the_lowest_set():
 def test_a_descriptor_with_a_fusion_atom_locant_is_declined():
     # conanine: the reading 'naphtho[2',1':4,5]indeno[1,7a-c]pyrrole' fuses the pyrrole at the indene bond 1-7a; the book
     # prints no higher-order descriptor with a component's own fusion-atom locant, so the builder declines it and the list
-    # name stays INTRODUCTION, the Blue Book; the exact-match list parent keeps its label). Since 2026-11-02
+    # name stays (INTRODUCTION, the Blue Book; the exact-match list parent keeps its label). Since 2026-11-02
     # (user decision "decide what the Blue Book says") the PIN tier declines a list name, so the strict path is read.
     from orthonym import Orthonym
     from orthonym.rules.bridged_fused_pin.poly_fusion import _FUSION_ATOM_LOCANT

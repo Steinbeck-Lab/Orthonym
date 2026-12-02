@@ -1,13 +1,13 @@
 """Leads program L3, item 43e: an aromatic azo compound with a principal characteristic group is named
 on the parent hydride of the group, substituted by an organyl diazenyl prefix.
 
- 'Unsymmetrical monoazo compounds are named in two ways' (the Blue Book):
+'Unsymmetrical monoazo compounds are named in two ways' (the Blue Book):
 "Monoazo compounds with the general structure R-N=N-R' in which R is substituted by a principal
 characteristic group are named on the basis of the parent hydride, RH, substituted by an organyl
-diazenyl group, R'-N=N-" (:38791); '4-(phenyldiazenyl)benzene-1-sulfonic acid (PIN)' (:38798),
-'1-[(4-chloro-2-methylphenyl)diazenyl]naphthalen-2-amine (PIN)' (:38806). "The prefix 'diazenyl' is a
-preselected prefix",:38732), '(methyldiazenyl)acetic acid (PIN)' (:38740). The aniline
-parent: 'Nitrogenous compounds' (:17718, 'aniline (PIN)':17722).
+diazenyl group, R'-N=N-"; '4-(phenyldiazenyl)benzene-1-sulfonic acid (PIN)',
+'1-[(4-chloro-2-methylphenyl)diazenyl]naphthalen-2-amine (PIN)'. "The prefix 'diazenyl' is a
+preselected prefix", '(methyldiazenyl)acetic acid (PIN)'. The aniline
+parent: 'Nitrogenous compounds' ('aniline (PIN)').
 
 ``name_substituent_fragment`` had no step for a fragment rooted at an -N=N- unit: it was called once
 for the -N=N-Ph branch at the pin tier and returned None, so every aromatic azo compound with a
@@ -33,10 +33,10 @@ ROWS = [
     ("Oc1ccc(N=Nc2ccccc2)cc1", "4-(phenyldiazenyl)phenol"),
     ("OC(=O)c1ccc(N=Nc2ccccc2)cc1", "4-(phenyldiazenyl)benzoic acid"),
     # the book's rows
-    ("OS(=O)(=O)c1ccc(cc1)N=Nc1ccccc1", "4-(phenyldiazenyl)benzene-1-sulfonic acid"),                #:38798
-    ("Cc1cc(Cl)ccc1N=Nc1c(N)ccc2ccccc12", "1-[(4-chloro-2-methylphenyl)diazenyl]naphthalen-2-amine"),  #:38806
+    ("OS(=O)(=O)c1ccc(cc1)N=Nc1ccccc1", "4-(phenyldiazenyl)benzene-1-sulfonic acid"),                #
+    ("Cc1cc(Cl)ccc1N=Nc1c(N)ccc2ccccc12", "1-[(4-chloro-2-methylphenyl)diazenyl]naphthalen-2-amine"),  #
     # a sulfonyl azo compound of dev2000 (once '1-{[4-(phenylamino)phenyl]diazenyl}-3-sulfobenzene'):
-    # 'anilino' is the preferred prefix (:17800)
+    # 'anilino' is the preferred prefix
     ("O=S(=O)(O)c1cccc(N=Nc2ccc(Nc3ccccc3)cc2)c1", "3-[(4-anilinophenyl)diazenyl]benzene-1-sulfonic acid"),
     # the unsubstituted azo compound is unchanged
     ("c1ccccc1N=Nc1ccccc1", "diphenyldiazene"),
@@ -68,7 +68,7 @@ def test_the_books_hydroxynaphthyl_row_is_the_name_the_book_prints():
 
 def test_the_n_n_geometry_is_cited_at_the_front_of_the_diazenyl_prefix():
     """(E)-azobenzene-4-carboxylic acid: the descriptor of the N=N bond belongs to the prefix
-    , the Blue Book 'When they relate to substituent groups, they are cited at the
+    (the Blue Book 'When they relate to substituent groups, they are cited at the
     front of the corresponding prefix'), locant 1 of diazenyl."""
     smiles = "OC(=O)c1ccc(cc1)/N=N/c1ccccc1"
     pin = "4-[(1E)-phenyldiazenyl]benzoic acid"
@@ -105,7 +105,7 @@ def test_a_part_that_cannot_be_named_fails_the_prefix_closed(monkeypatch):
     ("c1ccccc1[N+]#N", [6, 7], 6, 5),            # a diazonium group
     ("CNN", [1, 2], 1, 0),                       # a hydrazinyl group
     # a hetero atom behind the diazenyl group is another class with its own producers: a triazene
-    # (-N=N-NR2,, an azo ether (-N=N-OR) and a thio ether (-N=N-SR)
+    # (-N=N-NR2), an azo ether (-N=N-OR) and a thio ether (-N=N-SR)
     ("CN=NN(C)C", [1, 2, 3, 4, 5], 1, 0),
     ("CN=NOC", [1, 2, 3, 4], 1, 0),
     ("CN=NSC", [1, 2, 3, 4], 1, 0),
@@ -143,8 +143,8 @@ def test_the_rows_main_names_keep_their_name(smiles, pin):
 
 def test_both_sides_carrying_the_principal_group_is_the_multiplicative_case():
     """'If both R and R' are substituted by the same number of the principal characteristic group, a
-    multiplicative name, using the prefix 'diazenediyl'... is preferred' (the Blue Book): the
-    general multiplicative detector builds it ('4,4'-diazenediyldibenzoic acid (PIN)',:38813), so
+    multiplicative name, using the prefix 'diazenediyl' ... is preferred' (the Blue Book): the
+    general multiplicative detector builds it ('4,4'-diazenediyldibenzoic acid (PIN)'), so
     the substitutive name is never offered at the pin tier."""
     d = name_default("OC(=O)c1ccc(N=Nc2ccc(C(=O)O)cc2)cc1")
     assert (d["name"], d["tier"], d["is_pin"]) == ("4,4'-diazenediyldibenzoic acid", "pin_verified", True), d

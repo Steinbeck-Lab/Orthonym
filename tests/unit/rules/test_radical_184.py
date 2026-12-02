@@ -13,10 +13,10 @@ pass ``-r`` (proven strictly additive: 66 gains / 0 changes / 0 regressions over
 
 Every assertion docstring cites the verbatim Blue Book P-number.
 
-Blue Book sources (the Blue Book Blue Book):
+Blue Book sources (the Blue Book):
   - Table 3.4 (line 17597): loss of H. -> suffix ``-yl``.
   - line 17608 (``ethan-2-id-1-yl``): the radical centre carries a locant.
-  - /: radicals from parent hydrides; lowest locant for the
+  - / radicals from parent hydrides; lowest locant for the
     radical centre.
 
 RED-by-design on HEAD (verified): ``CC[CH]CC`` / ``CCC[CH]CC`` / ``[CH3]`` all
@@ -40,18 +40,18 @@ class TestNonTerminalRadicalLocant:
     . RED on HEAD by design (gate suppression + missing locant)."""
 
     def test_pentan_3_yl(self):
-        """ / Table 3.4: the radical centre takes the lowest locant over the
+        """/ Table 3.4: the radical centre takes the lowest locant over the
         re-found chain. CC[CH]CC is the pentan-3-yl radical (radical carbon at
         C3 of a 5-carbon chain)."""
         assert Orthonym().name("CC[CH]CC") == "pentan-3-yl"
 
     def test_hexan_3_yl(self):
-        """ / Table 3.4: CCC[CH]CC -> hexan-3-yl (radical carbon at C3 of a
+        """/ Table 3.4: CCC[CH]CC -> hexan-3-yl (radical carbon at C3 of a
         6-carbon chain; numbering from either end gives 3)."""
         assert Orthonym().name("CCC[CH]CC") == "hexan-3-yl"
 
     def test_methyl_retained_no_locant(self):
-        """: the retained radical name ``methyl`` carries no locant
+        """the retained radical name ``methyl`` carries no locant
         (single carbon). Guard that the new locant primitive does NOT inject a
         spurious locant once the gate stops suppressing radical names."""
         assert Orthonym().name("[CH3]") == "methyl"
@@ -67,7 +67,7 @@ class TestOracleAdditivityBaseline:
         """RESEARCH -RADICAL-a: ``-r`` only widens acceptance of radical
         names; it never alters an existing parse. Anchor on a plain alkane:
         ``hexane`` -> a non-None SMILES via the same oracle namer builds for the
-        validity gate (OpsinOracle(opsin_jar=_find_opsin_jar))."""
+        validity gate (OpsinOracle(opsin_jar=_find_opsin_jar()))."""
         jar = jar_or_skip()  # OPSIN jar not available -> additivity baseline skipped
         oracle = OpsinOracle(opsin_jar=jar)
         smi = oracle.name_to_smiles("hexane")

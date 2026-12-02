@@ -1,6 +1,6 @@
 """v52 a phase — Blue Book PIN spelling/numbering conformance (TDD red step).
 
-Pins 13 representative rows drawn from the v52 audit of `the Blue Book Blue Book`
+Pins 13 representative rows drawn from the v52 audit of `the Blue Book`
 (benchmarks/bb_conformance/). Each assertion is the verbatim `(PIN)` string the
 Blue Book gives for that row; later tasks in -spelling make these pass.
 
@@ -16,7 +16,7 @@ def _name_or_tiered(smiles: str) -> str:
     """Name a SMILES, falling back to the tiered pipeline if name_compound abstains.
 
     SP2/SP4 rows are RT-gated (best-effort/tiered); if the public API returns
-    None, fall back to Orthonym.name_tiered(smiles)["name"] and assert on
+    None, fall back to Orthonym().name_tiered(smiles)["name"] and assert on
     whatever name string the pipeline actually emits for that row.
     """
     name = name_compound(smiles)
@@ -26,9 +26,9 @@ def _name_or_tiered(smiles: str) -> str:
 
 
 class TestSP2VonBaeyerMinimumCompoundLocants:
-    """SP2 - "If there is a choice of names and numbering..." (1)
-    "a minimum number of compound locants" (the Blue Book Blue Book,
-    :16635); (3) "compound locants are kept to a minimum" (:16689)
+    """SP2 - "If there is a choice of names and numbering ..." (1)
+    "a minimum number of compound locants" (the Blue Book,
+    ); "compound locants are kept to a minimum"
     for the ene+yne row.
     """
 
@@ -50,14 +50,14 @@ class TestSP2VonBaeyerMinimumCompoundLocants:
             "tetracyclo[7.7.1.1^3,7.1^11,15]nonadeca-3,11(18)-diene"
 
     def test_sp2_tricyclo_polycyclic_triple_branch_compound_aware(self):
-        """(1)/(2) compound-aware ranking, exercised on the
+        """/(2) compound-aware ranking, exercised on the
         tricyclo (``polycyclic.py::VonBaeyerAnalyzer``) engine rather than
         bicyclo.py -- a fused-ring analogue of the bicyclo[8.3.1] ene+yne row
         above (a one-bond ring fusion added onto the same skeleton, chosen
         so the two orientation candidates STILL tie on 's
         secondary-bridge tiers, exactly like the bicyclo case). Before the
         Fix a performance pass port, this engine used a naive cited-locant compare for
-        (1)/(2) and picked the WRONG orientation here too:
+        /(2) and picked the WRONG orientation here too:
         'tricyclo[8.3.1.0^4,7]tetradeca-1(13),4,6-trien-8-yne' (1 compound
         locant) instead of this row's 0-compound-locant PIN form. Both
         strings round-trip via OPSIN 2.9.0 to the identical InChIKey
@@ -73,21 +73,21 @@ class TestSP4ChalcogenAcidLocantOmission:
     carboxylic acids": "Normally, these [italic O/S] locants are omitted,
     because the exact position of chalcogen atoms is not known or important
     in acids; such letter locants are used mainly in naming esters."
-    (the Blue Book Blue Book,:30215, ex.:30235).
+    (the Blue Book, ex.).
 
     2026-09-25 (pre-existing-failures plan, Task 5, R13): the omission applies
-    where the position is NOT known (ex.:30235 is drawn C{O/Se}H;:31081
+    where the position is NOT known (ex. is drawn C{O/Se}H
     "the location of the sulfur atoms is unknown"). A SMILES fixes it, so the
     determined C(=Se)-OH keeps the designator, like "hexanethioic O-acid (PIN)"
-    (:30225). The SP4 rows now pin the designator.
+    . The SP4 rows now pin the designator.
     """
 
     def test_sp4_hexaneselenoic_acid(self):
-    # PIN per R13::30215 designates the tautomer with an italic element
+    # PIN per R13: designates the tautomer with an italic element
     # symbol; the designator is dropped only where "the location of the sulfur atoms is
-    # unknown" (:31081 vs "1,3-dithiodicarbonic S1,S3-acid (PIN)":31083); the
-    # determined -CS-OH is "hexanethioic O-acid (PIN)" (:30225), and "hexaneselenoic acid
-    # (PIN)" (:30235) is drawn C{O/Se}H (undetermined). C(=Se)-OH is determined, so the
+    # unknown" (vs "1,3-dithiodicarbonic S1,S3-acid (PIN)"); the
+    # determined -CS-OH is "hexanethioic O-acid (PIN)", and "hexaneselenoic acid
+    # (PIN)" is drawn C{O/Se}H (undetermined). C(=Se)-OH is determined, so the
     # PIN keeps "O-acid". OPSIN RT exact (constitution; the tautomer is fixed by the FG
     # class, not by RT).
         assert _name_or_tiered("CCCCCC(O)=[Se]") == "hexaneselenoic O-acid"
@@ -96,7 +96,7 @@ class TestSP4ChalcogenAcidLocantOmission:
         # v52 a review-fix a performance pass D5: the polyfunctional strip that used to drop
         # the O/S designator for ALL three chalcogens is now Se/Te-only (see
         # TestD5PolyfunctionalThioAcidDesignatorKept below) -- this row's own
-        # bare-form BB PIN (:30297) derives from an unspecified {O/S} drawing
+        # bare-form BB PIN derives from an unspecified {O/S} drawing
         # tautomer that a SMILES cannot recover, so the SPECIFIED =S,-OH
         # tautomer here now correctly keeps the O-acid designator.
         assert _name_or_tiered("NC(=O)C(=O)C(O)=S") == "3-amino-2,3-dioxopropanethioic O-acid"
@@ -104,11 +104,11 @@ class TestSP4ChalcogenAcidLocantOmission:
 
 class TestD1RingSuffixLocantEssentialWhenRingUnsaturated:
     """D1 (v52 a review-fix a performance pass, REGRESSION) - "Citation of locants"
-    (the Blue Book Blue Book): deny-by-default -- if ANY locant in a
+    (the Blue Book): deny-by-default -- if ANY locant in a
     scope is essential, ALL locants in that scope must be cited. A ring
     double bond (ene) makes the ring numbering essential, so the appended
     ring-suffix locant '1' must be cited too, even though it would be omitted
-    on the saturated ring (c)). BB verbatim: "...cyclohexa-2,5-
+    on the saturated ring. BB verbatim: "...cyclohexa-2,5-
     diene-1-carboxylic acid (PIN)" (the Blue Book).
     """
 
@@ -127,12 +127,12 @@ class TestD1RingSuffixLocantEssentialWhenRingUnsaturated:
 
 
 class TestD5PolyfunctionalThioAcidDesignatorKept:
-    """D5 (v52 a review-fix a performance pass, REGRESSION) -: the Task-5
+    """D5 (v52 a review-fix a performance pass, REGRESSION) - the Task-5
     "polyfunctional thio acid -> drop O-acid designator" rule is REFUTED by
     BB counter-examples that KEEP the designator on a specified =S,-OH
-    tautomer: "[(thiocarboxy)oxy]methanethioic O-acid (PIN)" (:31093),
-    "2-(thiocarboxy)benzene-1-carbothioic S-acid (PIN)" (:30309),
-    "carbonobromidothioic O-acid (PIN)" (:30846). The safe rule is to KEEP
+    tautomer: "[(thiocarboxy)oxy]methanethioic O-acid (PIN)",
+    "2-(thiocarboxy)benzene-1-carbothioic S-acid (PIN)",
+    "carbonobromidothioic O-acid (PIN)". The safe rule is to KEEP
     the thio designator in the polyfunctional path (matching the simple-acid
     path's existing behavior); only the unrefuted Se/Te strip stays.
     """
@@ -170,11 +170,11 @@ class TestD3SulfurRingSuffixNumberingOutranksEne:
 
 
 class TestD2SulfurRingSuffixLocantOneOmission:
-    """D2 (v52 a review-fix a performance pass) - (c) (the Blue Book/
+    """D2 (v52 a review-fix a performance pass) - (the Blue Book/
     the Blue Book): "the locant '1' is omitted in monosubstituted
     homogeneous monocyclic rings" (worked example 'cyclohexanethiol'). BB
     verbatim unlocanted sulfur stem: '4-(cyclohexanesulfinyl)morpholine-2-
-    carboxylic acid (PIN)' (:31394). Requires D3's numbering fix (the
+    carboxylic acid (PIN)'. Requires D3's numbering fix (the
     suffix must already be at locant 1 before its omission is decided).
     """
 
@@ -205,8 +205,8 @@ class TestD2SulfurRingSuffixLocantOneOmission:
 
 class TestD4PhenoSeTeAzineIndicatedH:
     """D4 (v52 a review-fix a performance pass, pre-existing data gap) - table
-    (the Blue Book,:11787): "X = Se phenoselenazine (10H-isomer shown;
-    the PIN is 10H-phenoselenazine)", "X = Te... the PIN is
+    (the Blue Book): "X = Se phenoselenazine (10H-isomer shown;
+    the PIN is 10H-phenoselenazine)", "X = Te ... the PIN is
     10H-phenotellurazine". These are N-cases (like phenoxazine/phenothiazine)
     where 10H- IS part of the PIN, unlike the P/As/Sb O-cases where "10H-isomer
     shown" is descriptive only.

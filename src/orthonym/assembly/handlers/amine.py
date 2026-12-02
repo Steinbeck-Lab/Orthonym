@@ -92,14 +92,14 @@ def name_amine(
         )
 
     # a phase SCORE-01: _assemble_amine_name builds the name via N-prefix
-    # string concatenation (no fragment list) -> counted coarse node ,
+    # string concatenation (no fragment list) -> counted coarse node,
     # parity-safe via fragment_legacy. A structured upgrade requires a
     # fragments-based refactor of _assemble_amine_name (deferred; documented A1).
     tree = NameTreeNode(
         parent_stem=amine_name, fragment_legacy=amine_name,
         class_id="amine", iupac_section_cite="P-62",
     )
-    # a phase: route through pool.add — direct_return handler.
+    # a phase: route through pool.add() — direct_return handler.
     pool = get_current_pool()
     pool.add(amine_name, "amine", features, tree=tree)
     best = pool.best()

@@ -1,9 +1,9 @@
 """ W8 P2 Tasks 2.2/2.3 — biphenyl ring-assembly PCG parent.
 
 A ring assembly of two benzene rings (2 rings) is senior to a single benzene ring
-for parent selection "greater number of rings"), so the PCG is a
+for parent selection ("greater number of rings"), so the PCG is a
 suffix on the assembly: biphenyl-4-ol -> [1,1'-biphenyl]-4-ol (not 4-phenylphenol),
-benzidine -> [1,1'-biphenyl]-4,4'-diamine: benzidine is Type-2
+benzidine -> [1,1'-biphenyl]-4,4'-diamine (benzidine is Type-2
 retained, general-nomenclature only). The ring-assembly builder already emits
 these (biphenyl-2-ol/-3-ol/-carbaldehyde/-4,4'-diol/-4-amine all work); the only
 blockers were two hand-curated whole-molecule retained entries ('4-phenylphenol',
@@ -42,7 +42,7 @@ def test_biphenyl_assembly_siblings_unregressed(smiles, expected):
     assert name_compound(smiles, style="pin") == expected
 
 
-# (c) (BB 7623/7625): the terminal 'a' of a numerical multiplying prefix
+# (the Blue Book): the terminal 'a' of a numerical multiplying prefix
 # is elided before a vowel-initial suffix -- 'tetra'+'ol' -> 'tetrol',
 # 'tetra'+'amine' -> 'tetramine' ([1,1'-biphenyl]-3,3',4,4'-tetramine, PIN;
 # benzenehexol, not benzenehexaol). 'di'/'tri' carry no terminal 'a', and
@@ -68,14 +68,14 @@ def test_biphenyl_multiplier_no_over_elision(smiles, expected):
 
 
 # ---------------------------------------------------------------------------
-# Task 2.4 — mixed prefix+suffix ring-assembly builder +.
+# Task 2.4 — mixed prefix+suffix ring-assembly builder (+).
 #
 # When a suffix-expressible PCG (-COOH/-CHO/-CN/-OH/-NH2) coexists with OTHER
 # substituents on a biaryl, the SENIOR PCG is the suffix on the enclosed
-# assembly parent and every other substituent is a prefix /
+# assembly parent and every other substituent is a prefix (/
 # seniority, reused from rules/seniority.py). The PCG ring is UNPRIMED so the
-# suffix gets the lowest locant (c)). PIN form has NO hyphen between
-# the prefix block and the opening bracket (the Blue Book,6'-dinitro[1,1'-biphenyl]-
+# suffix gets the lowest locant. PIN form has NO hyphen between
+# the prefix block and the opening bracket (BB: 6,6'-dinitro[1,1'-biphenyl]-
 # 2,2'-dicarboxylic acid; 4'-cyano[1,1'-biphenyl]-4-yl). All 6 targets below
 # were derived from the Blue Book and RT-verified against OPSIN 2.9 to the
 # authoritative input structures.
@@ -105,9 +105,9 @@ def test_biphenyl_multiplier_no_over_elision(smiles, expected):
      "4'-nitro[1,1'-biphenyl]-4-carboxylic acid"),
 ])
 def test_mixed_prefix_suffix_biaryl(smiles, expected):
-    # Gated public API (confirms OPSIN accepts the PIN)...
+    # Gated public API (confirms OPSIN accepts the PIN) ...
     assert name_compound(smiles, style="pin") == expected
-    #... and the gate-off raw emitter builds the exact string (leak-proof).
+    # ... and the gate-off raw emitter builds the exact string (leak-proof).
     assert RAW.name(smiles) == expected
 
 
@@ -125,7 +125,7 @@ def test_mixed_builder_no_overreach_without_pcg(smiles, expected):
 # ---------------------------------------------------------------------------
 # gate regression (introduced b0ec23eb, fixed here).
 #
-# b0ec23eb hoisted ``if any(s['name'] is None...): return None`` to the top of
+# b0ec23eb hoisted ``if any(s['name'] is None ...): return None`` to the top of
 # ``name_ring_assembly``. But ``s['name']`` is ONE producer's opinion
 # (``_name_substituent``); ``_mixed_ring_assembly_prefix_name`` names a whole
 # further set. Nitro gets None from the first and 'nitro' from the second, so
@@ -170,7 +170,7 @@ def test_name_substituent_none_does_not_veto_a_group_another_producer_names():
 
     # Producer B names it without asking producer A, which is why the assembly must not abort when A says
     # None. LEADS2 2026-11-01: A reads the group with the atom that bonds to the ring now
-    # (``name_substituent``) and names the nitro group too ('nitro',: nitro is a prefix only), so the
+    # (``name_substituent``) and names the nitro group too ('nitro', nitro is a prefix only), so the
     # two agree; the whole-molecule rows below pin the prefix-path builder for every category.
     assert RA._name_substituent(mol, list(match), attach) == 'nitro'
     assert RA._mixed_ring_assembly_prefix_name(

@@ -1,12 +1,12 @@
-"""General multiplicative detector,.
+"""General multiplicative detector.
 
 One graph-level detector for "identical parent structures linked by a di- or
 polyvalent group" that the narrow shape handlers of ``rules/multiplicative.py``
 do not claim. It runs after them (``name_multiplicative``).
 
-Blue Book (``the Blue Book``):
+Blue Book (the Blue Book):
 
-* "Preferred IUPAC multiplicative names" (:23178): "Multiplicative
+* "Preferred IUPAC multiplicative names": "Multiplicative
   nomenclature is preferred to substitutive nomenclature for generating preferred
   IUPAC names to express multiple occurrences of identical parent structures,
   other than alkanes when (1) the linking bonds (single or multiple) between the
@@ -14,46 +14,46 @@ Blue Book (``the Blue Book``):
   structural units are identical and (2) the multiplicative groups, other than the
   central multiplicative group, are symmetrically substituted; and (3) the locants
   of all substituent groups on the identical parent structures, including suffix
-  groups, are identical" (:23180-23185).
-* (:23246): "A maximum number of identical parent structures must be
+  groups, are identical".
+* "A maximum number of identical parent structures must be
   expressed by the multiplicative name."
-* (:23242): phane names when four or more rings, two of them terminal,
-  form a linear system of at least seven nodes (2),:23829);
-  skeletal replacement when its conditions are met,:23348: "four or more
-  heterounits... in an acyclic chain").
-* (:23309) /: the seniority of classes decides between a
+* phane names when four or more rings, two of them terminal,
+  form a linear system of at least seven nodes;
+  skeletal replacement when its conditions are met (: "four or more
+  heterounits ... in an acyclic chain").
+* / the seniority of classes decides between a
   parent structure and a component of the multiplicative group: every principal
   characteristic group lies in a parent unit here.
-* (:5238): a concatenated group cites "first... the central
-  multiplicative substituent group, followed by a multiplicative prefix... and
+* a concatenated group cites "first ... the central
+  multiplicative substituent group, followed by a multiplicative prefix ... and
   then, in order, and in the direction toward the identical parent structures,
-  the names of successive di- or polyvalent substituent groups"; Note (:5263) "not
+  the names of successive di- or polyvalent substituent groups"; Note "not
   prefixed by separate multiplicative prefixes".
-* (:5285): "the sequence of atoms and bonds, starting at the
+* "the sequence of atoms and bonds, starting at the
   central substituent group, are identical in each of the branches".
-* (:5297): "lowest locants to the atoms that are at the end of the
+* "lowest locants to the atoms that are at the end of the
   component nearest to the multiplied parent structure, except where the
   component has a fixed numbering. The locants attached to the multiplied parent
   structure are cited last. When there is no choice the locants are cited in
   increasing numerical order."
-* (:5776): "The numbering of the identical parent structural unit is
+* "The numbering of the identical parent structural unit is
   retained and, when there is a choice, the locants of the point of substitution
   by the linking multiplicative substituent groups on the identical parent
   structure are as low as possible"; "(the locant 1 is omitted when alone in the
   name of a mononuclear parent hydride)".
-* (:6176): substituted identical units "are treated as a compound or
-  complex group, enclosed in parentheses, square brackets, or braces... and
+* substituted identical units "are treated as a compound or
+  complex group, enclosed in parentheses, square brackets, or braces ... and
   designated by the appropriate numerical prefix 'bis', 'tris', 'tetrakis'".
-* (:6295): "Unsymmetrical central multiplicative substituent groups are
+* "Unsymmetrical central multiplicative substituent groups are
   allowed if they are formed from a multivalent substituent group to which
   subsequent groups are attached by identical bonds".
-* (:18917): "N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In >
-  Tl > O > S > Se > Te > C... applied to select the senior atom in parents and to
+* "N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In >
+  Tl > O > S > Se > Te > C ... applied to select the senior atom in parents and to
   choose between rings and chains"; rings are then chosen by.
-* (:31794): esters of a multiplied acid component cite "all
-  organyl components... in front of the name of the multiplied acid component";
+* esters of a multiplied acid component cite "all
+  organyl components ... in front of the name of the multiplied acid component";
   'dimethyl 3,3'-oxydibenzoate (PIN)', 'ethyl methyl 3,3'-oxydibenzoate (PIN)'
-  (:31801,:31803).
+  .
 
 Scope (everything else declines, so the narrow handlers and the substitutive path
 keep the molecule): neutral (nitro groups aside), no isotopes, monocyclic ring systems
@@ -62,7 +62,7 @@ parents, at most one principal characteristic group per unit (acid, ester, nitri
 aldehyde, sulfonic acid, amide with N-substituents, alcohol, thiol, amine; the ketone of
 a diacyl derivative of a chalcogen trio), a linker made of rings, unbranched carbon
 chains, chalcogen atoms, runs of up to three or an a(ba)n trio ('dithioxanediyl'),
-hetero atoms ('azanediyl', 'phosphanediyl',...), pairs of them ('hydrazine-1,2-diyl',
+hetero atoms ('azanediyl', 'phosphanediyl', ...), pairs of them ('hydrazine-1,2-diyl',
 'diazenediyl'), and the carbon, hetero-atom and ring substituents these carry
 (``_split_backbone``): the group may be joined to a unit by a double bond
 ('azanylylidene'), one E/Z double bond of the central chain is cited; no stereocentre in
@@ -85,7 +85,7 @@ logger = logging.getLogger(__name__)
 _ALLOWED_Z = frozenset({1, 5, 6, 7, 8, 9, 14, 15, 16, 17, 32, 33, 34, 35, 50, 51,
                         52, 53, 82, 83})
 _HALO = {9: "fluoro", 17: "chloro", 35: "bromo", 53: "iodo"}
-# /: low locants to ring heteroatoms as a set, then in the
+# / low locants to ring heteroatoms as a set, then in the
 # order O > S > Se > Te > N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B.
 _HW_ORDER = (8, 16, 34, 52, 7, 15, 33, 51, 83, 14, 32, 50, 82, 5)
 _RING_ELEMENTS = frozenset({6, 7, 8, 16})
@@ -105,7 +105,7 @@ _RING_SUFFIX = {"acid": "carboxylic acid", "nitrile": "carbonitrile", "ol": "ol"
                 "ester": "carboxylate", "sulfonic": "sulfonic acid",
                 "amide": "carboxamide"}
 # 'benzenesulfonic acid' is retained only unsubstituted and as a whole; a multiplied
-# unit cites the locant ('4,4'-oxydi(benzene-1-sulfonic acid) (PIN)',,
+# unit cites the locant ('4,4'-oxydi(benzene-1-sulfonic acid) (PIN)',
 # the Blue Book), so a sulfonic acid unit has no retained benzene name here
 _RETAINED_BENZENE = {"acid": "benzoic acid", "nitrile": "benzonitrile",
                      "ol": "phenol", "amine": "aniline", "aldehyde": "benzaldehyde",
@@ -122,7 +122,7 @@ _PG_KIND = {"carboxylic_acid": "acid", "nitrile": "nitrile", "thiol": "thiol",
 _HYDRIDE_PG = frozenset({"primary_phosphine", "secondary_phosphine",
                          "tertiary_phosphine"})
 # principal characteristic groups that outrank every class a hydroxy, alkoxy or amino group on a
-# hetero atom of the linker can stand for Seniority order of classes)
+# hetero atom of the linker can stand for (Seniority order of classes)
 _STRONG_PG = frozenset({"acid", "ester", "amide", "nitrile", "aldehyde", "sulfonic", "ketone"})
 _MAX_HEAVY = 160
 _MAX_SUBSETS = 64
@@ -302,15 +302,15 @@ def _is_azinium_n(atom) -> bool:
 
 def _scope_ok(mol) -> bool:
     """The charges the detector reads: the nitro group, and the 'ium' centre of an N-substituted azinium ring unit
-    , ``## **** Assemblies derived from parent cations``, the Blue Book: "Cationic
+    (``## Assemblies derived from parent cations``, the Blue Book: "Cationic
     compounds with cationic centers derived from the same parent hydride, but located in different parts of a
-    structure, are named, if possible, according to the principles of multiplicative nomenclature (see, using
-    the multiplying prefixes 'bis-', 'tris-', etc.",:42113; example:42130 '4,4'-(ethane-1,2-diyl)bis(1-methylpyridin-
+    structure, are named, if possible, according to the principles of multiplicative nomenclature, using
+    the multiplying prefixes 'bis-', 'tris-', etc."; example '4,4'-(ethane-1,2-diyl)bis(1-methylpyridin-
     1-ium) (PIN)'). The unit's parent is named from the ring with its charge (``_ring_parent_name``, 'pyridin-1-ium'),
     the group on the nitrogen is a prefix of the unit like any other, and two units are identical only when their
     charged atoms are (``_fragment_key``). Any other charge declines.
 
-    A cation ranks above every suffix group, ``## **** SENIORITY ORDER FOR CLASSES``,
+    A cation ranks above every suffix group (``## SENIORITY ORDER FOR CLASSES``,
     the Blue Book: class 6 cations, before acids, alcohols, amines), so the azinium rings are the parents and a
     suffix group on the molecule would be a prefix of them, which the units of this detector do not cite: a molecule
     with an azinium atom and a principal characteristic group declines ('4,4'-methylenebis[1-(2-hydroxyethyl)pyridin-1-
@@ -355,7 +355,7 @@ class _Kernel:
         self.order = list(order)    # cyclic order / path order
         self.pcg = frozenset(pcg)   # atoms of the suffix group outside the skeleton
         self.anchor = anchor        # skeletal atom bearing (or being) the suffix
-        self.pg = pg                # 'acid', 'nitrile', 'ol',... or None
+        self.pg = pg                # 'acid', 'nitrile', 'ol', ... or None
         self.organyl = frozenset(organyl)  # ester organyl atoms (not in the unit)
         self.organyl_o = organyl_o  # the ester oxygen bonded to the organyl
         self.elem = elem            # hydride element
@@ -418,9 +418,9 @@ def _fused_kernel_ok(mol, ring: FrozenSet[int]) -> bool:
 
 def _fused_numberings(mol, ring: FrozenSet[int]) -> Optional[List[Dict[int, Tuple[int, str]]]]:
     """The numberings of a fused ring system as ``{atom: (number, letter)}`` (``(4, 'a')`` for 4a): the numbering the
-    fusion engine gives it, ``fusion_numbering.compute_fused_numbering``) and every numbering that an
+    fusion engine gives it (``fusion_numbering.compute_fused_numbering``) and every numbering that an
     automorphism of the system's skeleton (its atoms and bonds, the elements kept) carries it to, since a system
-    that has symmetry has all of them as numberings of the same standing, the heteroatoms and the
+    that has symmetry has all of them as numberings of the same standing (the heteroatoms and the
     fusion carbon atoms take the lowest locants; no other rule separates them). None when the engine gives no
     numbering."""
     from .fusion_numbering import compute_fused_numbering
@@ -632,12 +632,12 @@ def _pcg_kernels(mol, pg: str, matches, rings: List[FrozenSet[int]]):
 def _pseudoketone_kernels(mol, rings) -> Optional[List[_Kernel]]:
     """The acyl groups of a diacyl derivative of a chalcogen chain, as ketone units.
 
-     "Diacyl derivatives of trioxidane and chalcogen analogues"
-    " Diacyl derivatives of trioxidane and chalcogen analogues" (the Blue Book), (:32358): "Anhydrides derived from peroxy acids and their chalcogen
-    analogues are named substitutively as pseudoketones (see. Multiplicative names
-    are preferred when the conditions for their use are fulfilled (see ": '1,1'-
+    "Diacyl derivatives of trioxidane and chalcogen analogues"
+    "Diacyl derivatives of trioxidane and chalcogen analogues" (the Blue Book),: "Anhydrides derived from peroxy acids and their chalcogen
+    analogues are named substitutively as pseudoketones. Multiplicative names
+    are preferred when the conditions for their use are fulfilled ": '1,1'-
     trioxidanediyldi(ethan-1-one) (PIN)', '1,1'-dithioxanediyldi(ethan-1-one) (PIN)',
-    '1,1'-trisulfanediyldi(propan-1-one) (PIN)' (:39393). A unit is an acyl group whose
+    '1,1'-trisulfanediyldi(propan-1-one) (PIN)'. A unit is an acyl group whose
     chalcogen neighbour is bonded to chalcogen atoms alone (an ester, thioester or
     anhydride has its own class and is not met here); the unbranched carbon chain is the
     parent, the ketone carbon is its position 1."""
@@ -682,7 +682,7 @@ def _hydride_kernels(mol, rings) -> Optional[List[_Kernel]]:
                                       if a.GetAtomicNum() == z and a.GetIdx() not in ring_atoms})
         done |= same
         if z in (16, 34, 52) and len(same) < 3:
-            continue    # -S-, -SS- are not parent hydrides,:27874)
+            continue    # -S-, -SS- are not parent hydrides
         order = _path_order(mol, same)
         if order is None:
             return None
@@ -710,7 +710,7 @@ def _decoration_prefix(mol, comp: Set[int], attach: int, parent: Sequence[int]) 
         return None
     at = mol.GetAtomWithIdx(attach)
     if _bond_order(mol, attach, host[0]) == 2.0:
-        # "Ketones"... the prefix 'oxo' for =O on a position that holds no
+        # "Ketones" ... the prefix 'oxo' for =O on a position that holds no
         # principal group ('3-oxopropanoic acid'); an aromatic host would need
         # hydro prefixes or added hydrogen, so it declines
         if len(comp) == 1 and at.GetAtomicNum() == 8 and at.GetDegree() == 1 \
@@ -871,8 +871,8 @@ def _name_unit(mol, k: _Kernel, attach: int, decos: List[Tuple[Set[int], int, in
     mononuclear = len(k.order) == 1 and k.kind in ("hydride", "chain")
     # (the Blue Book): "All locants are omitted in compounds or
     # substituent groups in which all substitutable positions are completely
-    # substituted... in the same way" ('1,1'-methylenebis(pentafluorodisilane)
-    # (PIN)',:6190); (:3031): "All locants are omitted for parent
+    # substituted ... in the same way" ('1,1'-methylenebis(pentafluorodisilane)
+    # (PIN)');: "All locants are omitted for parent
     # compounds when all substitutable hydrogen atoms have the same locant"
     # ('difluoroacetic acid (PIN)'). The substitutable positions are the skeleton
     # atoms that carry hydrogen in the unit parent (with its suffix); the
@@ -882,7 +882,7 @@ def _name_unit(mol, k: _Kernel, attach: int, decos: List[Tuple[Set[int], int, in
              if mol.GetAtomWithIdx(a).GetTotalNumHs() + n_deco[a] + (a == attach) > 0]
     one_position = bool(entries) and len(subst) == 1
     # (a single prefix is not a complete substitution: '1,1'-(ethane-1,2-diyl)bis-
-    # (3-methyltrisulfane) (PIN)',:23385)
+    # (3-methyltrisulfane) (PIN)')
     decorated_all = (len(entries) >= 2 and len({p for _, p in entries}) == 1
                      and all(mol.GetAtomWithIdx(a).GetTotalNumHs() == 0 for a in subst))
     names = set()
@@ -893,7 +893,7 @@ def _name_unit(mol, k: _Kernel, attach: int, decos: List[Tuple[Set[int], int, in
             continue
         if n_entries:
             # "Substituted identical parent structures" (the Blue Book): N-locants of an
-            # amide are cited inside the unit: '3,3'-sulfanediylbis(N,N-dimethylpropanamide) (PIN)' (:6227)
+            # amide are cited inside the unit: '3,3'-sulfanediylbis(N,N-dimethylpropanamide) (PIN)'
             from ..assembly.composition_primitives import _join_prefixes
             from ..assembly.naming_utils import format_substituent_prefix
             nm_groups: Dict[str, int] = {}
@@ -941,7 +941,7 @@ class _Comp:
 
 def _assembly_comps(mol, rings) -> Optional[List[_Comp]]:
     """The ring assemblies among ``rings`` (identical ring systems joined
-    directly by single bonds, as 'assembly' components, or None when a
+    directly by single bonds) as 'assembly' components, or None when a
     group of bonded same-skeleton systems is not one."""
     from .ring_assemblies import detect_ring_assembly
     keys = {rs: _canonical_fragment(mol, rs, isomeric=False) for rs in rings}
@@ -975,8 +975,8 @@ def _split_backbone(mol, link: Set[int], terminals: Sequence[int]):
     of ``link`` that runs between the atoms next to the parent units
     (``terminals``): every ring system and acyclic atom on a path between two of
     them. What hangs off it is a branch, a substituent of the multiplicative group
-    , the Blue Book: "Substitution, expressed by prefixes or
-    implied, is allowed on simple multiplicative groups";,:5285:
+    (the Blue Book: "Substitution, expressed by prefixes or
+    implied, is allowed on simple multiplicative groups";:
     "Substitution on the central substituent group and on successive substituent
     groups of a concatenated multiplicative substituent group is allowed provided
     that the sequence of atoms and bonds, starting at the central substituent group,
@@ -1021,7 +1021,7 @@ def _split_backbone(mol, link: Set[int], terminals: Sequence[int]):
         branches.append((hooks[0][1], hooks[0][0], frozenset(piece)))
     # An unbranched carbon chain that hangs off the atom next to a unit lengthens the chain
     # of the group: its principal chain holds the free valences and is the longest one
-    # "Substituent prefixes derived from acyclic parent hydrides", the Blue Book,,:15935: 'propane-1,2-diyl', 'butane-1,3-diyl' (:5232), not
+    # ("Substituent prefixes derived from acyclic parent hydrides", the Blue Book,: 'propane-1,2-diyl', 'butane-1,3-diyl', not
     # '1-methylethane-1,2-diyl'; 'propane-2,2-diyl'); it stays in the backbone. The chain
     # has two ends: where more chains hang off the atom than it has free ends, the choice
     # is open and they stay branches.
@@ -1050,11 +1050,11 @@ def _split_backbone(mol, link: Set[int], terminals: Sequence[int]):
 
 
 # hetero atoms of a linker that are a parent hydride of their own: stem and standard
-# bonding number; 'azanediyl' for -NH-, the Blue Book)
+# bonding number; 'azanediyl' for -NH- (the Blue Book)
 _ATOM_HYDRIDES = {7: ("azane", 3)}
 _ATOM_HYDRIDES.update({z: v for z, v in _HYDRIDE_NAMES.items() if z not in (16, 34, 52)})
 # (the Blue Book): two identical heteroatoms double bonded, 'diazene',
-# 'diphosphene',...; the prefix is '<name>diyl'
+# 'diphosphene', ... ; the prefix is '<name>diyl'
 _DOUBLE_PAIR = {7: "diazene", 15: "diphosphene", 33: "diarsene", 51: "distibene",
                 83: "dibismuthene"}
 _CHALC_STEM = {8: "oxidane", 16: "sulfane", 34: "selane", 52: "tellane"}
@@ -1066,7 +1066,7 @@ _MAX_RUN = 3
 def _chalcogen_run_name(z: int, n: int) -> Optional[str]:
     """The prefix for a run of ``n`` identical divalent chalcogen atoms: 'oxy',
     'peroxy', 'sulfanediyl', 'disulfanediyl', 'trisulfanediyl', 'trioxidanediyl'
-    , the Blue Book;,:7993 for the multiplied hydride)."""
+    (the Blue Book; for the multiplied hydride)."""
     from ..assembly.naming_utils import simple_multiplier_word
     if n > _MAX_RUN:
         return None
@@ -1090,7 +1090,7 @@ def _aba_name(z_end: int, z_mid: int) -> Optional[str]:
     multiplying prefix denoting the number of atoms of the terminal element followed by the
     'a' term for that element, then the 'a' term of the other element in the chain and the
     ending 'ane'. The terminal letter 'a' of an 'a' term is elided when followed by a
-    vowel"; 'dithioxane (preselected name)' (:8019)."""
+    vowel"; 'dithioxane (preselected name)'."""
     ea, eb = _A_TERM.get(z_end), _A_TERM.get(z_mid)
     if ea is None or eb is None:
         return None
@@ -1109,7 +1109,7 @@ def _linker_components(mol, link: Set[int], rings, branches=(),
                        strong_pg: bool = False, ring_subs: bool = False) -> Optional[List[_Comp]]:
     """The components of the linker. ``ring_subs``: the central group of a polyester's alcoholic component
     (``_ester_organyl_group``), whose ring systems may be fused systems and may carry substituent groups of their own
-    , the Blue Book: "Substitution, expressed by prefixes or implied, is allowed on simple
+    (the Blue Book: "Substitution, expressed by prefixes or implied, is allowed on simple
     multiplicative groups, symmetrical or unsymmetrical"); in every other use a ring is a bare monocycle."""
     comps: List[_Comp] = []
     left = set(link)
@@ -1260,10 +1260,10 @@ def _linker_components(mol, link: Set[int], rings, branches=(),
                 return None
             # A branch that opens with a heteroatom ('hydroxy', 'methoxy', 'amino') on a hetero
             # atom is a characteristic group of that atom: an ester or acid of boron, phosphorus
-            #..., a silanol, a stannanol. The perception reports none of them, and each would be
-            # cited as a suffix or class name; 'methyl bis(1-hydroxybutan-2-yl)borinate'),
+            # ..., a silanol, a stannanol. The perception reports none of them, and each would be
+            # cited as a suffix or class name ('methyl bis(1-hydroxybutan-2-yl)borinate'),
             # so the group is a prefix only where a unit holds a principal group that ranks
-            # above them all ('3,3'-(hydroxyazanediyl)dibenzoic acid',.
+            # above them all ('3,3'-(hydroxyazanediyl)dibenzoic acid').
             # An amino branch on a nitrogen of the group makes the group a hydrazine ('hydrazine-1,1-diyl',
             # Hydrazine and derivatives, the Blue Book: the prefixes "are now formed
             # systematically from hydrazine"), not 'aminoazanediyl'; the book prints no multiplicative name
@@ -1309,13 +1309,13 @@ def _sub_entries(mol, comp: _Comp, fv: Dict[int, int]) -> Optional[List[Tuple[in
 
 
 def _hchain_hydride(z: int, n: int) -> Optional[str]:
-    """The homogeneous hydride of ``n`` atoms of element ``z``, the Blue Book):
+    """The homogeneous hydride of ``n`` atoms of element ``z`` (the Blue Book):
     'disilane', 'diphosphane'; 'hydrazine' for two nitrogens (retained, preselected)."""
     from ..assembly.naming_utils import simple_multiplier_word
     if z == 7 and n == 2:
         return "hydrazine"
     # (the Blue Book): a polynuclear hydride of a Group 13 element states its number of
-    # hydrogen atoms ('diborane(4)',:37109); this spelling has no such number, so it declines
+    # hydrogen atoms ('diborane(4)'); this spelling has no such number, so it declines
     if z in (5, 13, 31, 49, 81) and n > 1:
         return None
     word = simple_multiplier_word(n)
@@ -1346,7 +1346,7 @@ def _chain_name(mol, comp: _Comp, fv: Dict[int, int], toward_parent: Optional[Se
         a = order[0]
         h = mol.GetAtomWithIdx(a).GetTotalNumHs()
         if list(orders) == [1.0, 2.0]:
-            word = "methanylylidene"       # (the Blue Book, 'oxybis(azanylylidenemethanylylidene)':5271)
+            word = "methanylylidene"       # (the Blue Book, 'oxybis(azanylylidenemethanylylidene)')
         elif list(orders) == [2.0, 2.0]:
             word = "methanediylidene"
         else:
@@ -1365,7 +1365,7 @@ def _chain_name(mol, comp: _Comp, fv: Dict[int, int], toward_parent: Optional[Se
             return _join_prefix_to_name(pre, word), False
         return word, False
     if any(o != 1.0 for o in orders):
-        # two double bonds outward: 'ethane-1,2-diylidene',:5265; ':5275' ethane-1,2-diylidenebis(azanylylideneoxy)); any mix of
+        # two double bonds outward: 'ethane-1,2-diylidene' (':5275' ethane-1,2-diylidenebis(azanylylideneoxy)); any mix of
         # a single and a double bond is 'ethan-1-yl-2-ylidene', which is not written here
         if comp.kind != "chain" or entries or list(orders) != [2.0, 2.0]:
             return None
@@ -1379,7 +1379,7 @@ def _chain_name(mol, comp: _Comp, fv: Dict[int, int], toward_parent: Optional[Se
     else:
         hydride = None
         # one double or triple bond at most ('prop-1-ene-1,3-diyl (preferred prefix)',
-        #, the Blue Book); only in the central component
+        # the Blue Book); only in the central component
         unsat = _chain_unsat(mol, order)
         if any(o not in (2.0, 3.0) for _, _, o in unsat) or len(unsat) > 1:
             return None
@@ -1418,7 +1418,7 @@ def _chain_name(mol, comp: _Comp, fv: Dict[int, int], toward_parent: Optional[Se
         elif not unsat:
             hyd = f"{stem}ane"
         elif bond_locant_omitted_on_dinuclear_chain(stem, dbl, tpl):
-            # (d) (the Blue Book): 'ethene-1,2-diyl' (:16615), the one multiple
+            # (the Blue Book): 'ethene-1,2-diyl', the one multiple
             # bond of a two-carbon chain takes no locant; the shared primitive decides it.
             hyd = stem + ("ene" if dbl else "yne")
         elif dbl:
@@ -1459,15 +1459,15 @@ def _chain_name(mol, comp: _Comp, fv: Dict[int, int], toward_parent: Optional[Se
 
 def _centre_ranks(centres, num, atoms) -> tuple:
     """The CIP descriptors of the stereocentres ``atoms`` in the order of their locants under ``num``, ranked R before
-    S NUMBERING (j), the Blue Book: "When there is a choice for lower locants related to the presence of
+    S (NUMBERING (j), the Blue Book: "When there is a choice for lower locants related to the presence of
     stereogenic centers or stereoisomers, the lower locant is assigned to CIP stereodescriptors Z, R, M, and r [...]
     that are preferred to E, S, P, and s")."""
     return tuple(0 if centres[a] == "R" else 1 for a in sorted(atoms, key=lambda a: num[a]))
 
 
 def _stereo_block(num, marks) -> str:
-    """'(1R,2R)-' for ``marks`` = [(atom, 'R' | 'S' | 'E' | 'Z',...)] cited at the locants of ``num``, in the order of
-    the locants: the descriptors of a group stand in front of its name, one parenthesis, locants first)."""
+    """'(1R,2R)-' for ``marks`` = [(atom, 'R' | 'S' | 'E' | 'Z', ...)] cited at the locants of ``num``, in the order of
+    the locants (the descriptors of a group stand in front of its name, one parenthesis, locants first)."""
     cited = sorted(((num[a][0], num[a][1], lab) for a, lab in marks))
     return "(" + render_locants(f"{n}{suf}{lab}" for n, suf, lab in cited) + ")-"
 
@@ -1479,8 +1479,8 @@ def _ring_comp_name(mol, comp: _Comp, fv: Dict[int, int], toward_parent: Optiona
     a fused system ('naphthalene-1,5-diyl') and stereocentres ('(1R,2R)-cyclohexane-1,2-diyl').
 
     The numbering is the lowest locants, in order, for the heteroatoms (fixed by the ring), the free valences
-    ,: the free valences before the detachable prefixes), all substituent prefixes together, the
-    prefix cited first (g),:3306), then CIP R before S (j),:3346). Two free valences on one atom ('cyclopropane-1,1-diyl')
+    (the free valences before the detachable prefixes), all substituent prefixes together, the
+    prefix cited first, then CIP R before S. Two free valences on one atom ('cyclopropane-1,1-diyl')
     are those of a saturated ring only."""
     if comp.subs and toward_parent is not None:
         return None
@@ -1497,7 +1497,7 @@ def _ring_comp_name(mol, comp: _Comp, fv: Dict[int, int], toward_parent: Optiona
         return None
     indicated = re.match(r"(\d+)H-", comp.ring_name or "")
     if indicated:
-        #: the name states the indicated hydrogen ('1H-pyrazole'); only the numberings that give the
+        # the name states the indicated hydrogen ('1H-pyrazole'); only the numberings that give the
         # atom that carries it that locant name this structure
         h_atoms = [a for a in comp.skel if mol.GetAtomWithIdx(a).GetAtomicNum() != 6
                    and mol.GetAtomWithIdx(a).GetTotalNumHs()]
@@ -1632,7 +1632,7 @@ def _units_and_linker(mol, units: List[_Kernel], rings, same_key_kernels):
         attach.append((host, a, _bond_order(mol, host, a)))
     if len({o for _, _, o in attach}) != 1:
         return None
-    #: another parent of the same skeleton stays in the linker
+    # another parent of the same skeleton stays in the linker
     for k in same_key_kernels:
         if k in units:
             continue
@@ -1736,11 +1736,11 @@ def _fixed_name(c: _Comp) -> Optional[str]:
 
 def _atom_comp_name(mol, comp: _Comp, fv: Dict[int, int], orders: Sequence[float]):
     """A single hetero atom with its free valences as a group: 'phosphanediyl',
-    'phosphanetriyl', the Blue Book '2,2',2''-phosphanetriyltriacetic
-    acid (PIN)'), 'methylazanediyl',:5222: "methylazanediyl (preferred
+    'phosphanetriyl' (the Blue Book '2,2',2''-phosphanetriyltriacetic
+    acid (PIN)'), 'methylazanediyl' (: "methylazanediyl (preferred
     prefix; a compound multiplicative group) (no longer methylimino)"),
-    '(chloromethyl)phosphanediyl' (:5228); one single and one double bond:
-    'azanylylidene',:5200: "the structure -N=, which now is named as the
+    '(chloromethyl)phosphanediyl'; one single and one double bond:
+    'azanylylidene' (: "the structure -N=, which now is named as the
     preselected prefix 'azanylylidene'")."""
     z = mol.GetAtomWithIdx(comp.order[0]).GetAtomicNum()
     stem = _ATOM_HYDRIDES[z][0]
@@ -1801,11 +1801,11 @@ def _name_component(mol, comps, adj, edges, where, node, parent, stereo=None, ce
 
 def _assembly_comp_name(mol, comp: _Comp, fv: Dict[int, int], parent):
     """Name a ring-assembly component, the central multiplicative group only
-    ('[1,1'-biphenyl]-4,4'-diyl'): ``### ****`` (the Blue Book)
-    numbers its free valences, (:5238) cites it first. As a later
+    ('[1,1'-biphenyl]-4,4'-diyl'): ``### `` (the Blue Book)
+    numbers its free valences, cites it first. As a later
     component of a branch, its locants toward the parent units
     are not ordered here, so it declines. Two ring systems only: for three or more
-     prefers the superscript locants (:16134,:16138) that the prefix
+    prefers the superscript locants that the prefix
     builder does not write."""
     from .ring_assemblies import name_ring_assembly_polyvalent_prefix
     if parent is not None or comp.assembly['count'] != 2 or any(n != 1 for n in fv.values()):
@@ -1826,7 +1826,7 @@ def _multiplying_group(mol, units, comps, edges, adj, where, stereo=None, centre
         return None
     root_name, _ = rn
     # a substituted central group is a compound group: enclosed ('(acetylazanediyl)',
-    # '(2-methylpropane-1,3-diyl)bis(oxy)',, the Blue Book); so is one that states a configuration
+    # '(2-methylpropane-1,3-diyl)bis(oxy)', the Blue Book); so is one that states a configuration
     root_subs = bool(comps[root[1]].subs) or bool(centres and any(a in centres for a in comps[root[1]].skel))
     if all(k[0] == "u" for k in kids):
         return root_name, len(kids), root_subs or bool(stereo), comps[root[1]]
@@ -1837,7 +1837,7 @@ def _multiplying_group(mol, units, comps, edges, adj, where, stereo=None, centre
         root_name = _enc(root_name, -1)
     elif ester_group and comps[root[1]].kind == "assembly":
         # The Blue Book writes the group of a ring assembly as it stands before the multiplying prefix
-        # ('[1,1'-biphenyl]-4,4'-diylbis(methylene)', as '[1,1'-biphenyl]-4,4'-diylbis(oxy)' of:6126). OPSIN reads it
+        # ('[1,1'-biphenyl]-4,4'-diylbis(methylene)', as '[1,1'-biphenyl]-4,4'-diylbis(oxy)' of). OPSIN reads it
         # only enclosed once more: the default tier spells the book's form (``validation.twin_spellings``,
         # 'assembly_diyl_enclosed', proves its structure); a wider tier spells the form OPSIN reads and records
         # it as no PIN spelling.
@@ -1935,7 +1935,7 @@ def _aba_chain_in(mol, comps) -> bool:
     (HS-O-SH), 'diselenoxane'; '-O-S-O-' is not one ('sulfanediylbis(oxy)').
     One that the linker names as a group of its own ('dithioxanediyl', kind 'aba')
     is not a reason to decline: three heterounits are fewer than the four that
-     asks for."""
+    asks for."""
     het = {a for c in comps if c.kind not in ("ring", "assembly", "aba") for a in c.atoms
            if mol.GetAtomWithIdx(a).GetAtomicNum() != 6}
     rank = {zz: i for i, zz in enumerate(_ABA_ORDER)}
@@ -1957,10 +1957,10 @@ def linear_ring_chain_nodes(mol, rings=None) -> int:
     acyclic atom between the two terminal ring systems one node), 0 when the ring
     systems are fewer than four or do not form one unbranched line.
 
-     "Preferred IUPAC names in phane nomenclature" (the Blue Book),
+    "Preferred IUPAC names in phane nomenclature" (the Blue Book),
     (2): "linear phanes consist of four or more rings or ring systems, two of which
     must be terminal, and together with acyclic atoms or chains must consist of at
-    least seven nodes (components)" (:23829)."""
+    least seven nodes (components)"."""
     rings = _ring_systems(mol) if rings is None else rings
     if len(rings) < 4:
         return 0
@@ -1998,21 +1998,21 @@ def linear_ring_chain_nodes(mol, rings=None) -> int:
 
 
 def _phane_or_replacement(mol, rings, link, comps, pcg_atoms=frozenset()) -> bool:
-    """True when a phane name (2)) or a skeletal replacement name
-     is the PIN instead."""
+    """True when a phane name or a skeletal replacement name
+    is the PIN instead."""
     if _max_heterounits_on_a_chain(mol, set(pcg_atoms)) >= 4:
         return True
     if _aba_chain_in(mol, comps):
         return True
     # linear phane: four or more ring systems joined in a line, at least seven
-    # nodes in all (2),:23829)
+    # nodes in all
     if linear_ring_chain_nodes(mol, rings) >= 7:
         return True
     return _has_linear_phane_chain(mol)
 
 
 def _has_linear_phane_chain(mol) -> bool:
-    """The reader of (2) (``validation.spelling.linear_phane``) finds a chain of
+    """The reader of (``validation.spelling.linear_phane``) finds a chain of
     four or more ring systems and at least seven nodes; kept on the molecule, as every
     unit set of one molecule asks the same question."""
     if mol.HasProp("_mg_linear_phane"):
@@ -2140,7 +2140,7 @@ def _try_unit_set(mol, units: List[_Kernel], rings, same_key) -> Optional[str]:
         orders.append((atoms, dummy))
     if len(set(keys)) != 1 or "" in keys:
         return None
-    #: alpha-amino acid units are named by the amino acid rules
+    # alpha-amino acid units are named by the amino acid rules
     for i, k in enumerate(units):
         if k.kind == "chain" and k.pg in ("acid", "ester") and len(k.order) >= 2:
             alpha = k.order[1] if k.order[0] == k.anchor else k.order[-2]
@@ -2153,7 +2153,7 @@ def _try_unit_set(mol, units: List[_Kernel], rings, same_key) -> Optional[str]:
     comps, edges, adj, where = tree
     # (the Blue Book): a chain of alternating heteroatoms ending in
     # two identical atoms is a parent hydride of its own ('disiloxane (preselected
-    # name)':7631, 'disilathiane':8020); a heteroatom linker bonded directly to
+    # name)', 'disilathiane'); a heteroatom linker bonded directly to
     # two hydride units makes such a chain.
     if units[0].kind == "hydride":
         unit_of = {a: i for i, k in enumerate(units) for a in k.skel}
@@ -2248,7 +2248,7 @@ def name_general_multiplicative(mol) -> Optional[str]:
 class _EsterOxygen:
     """The oxygen of an ester group as the unit of a multivalent organyl group: in the functional class name of an
     ester the alcoholic component takes the place that the identical parent structures take in a multiplicative name
-     "Introduction", (2), the Blue Book: "A subset of functional class nomenclature in which the identical
+    ("Introduction", (2), the Blue Book: "A subset of functional class nomenclature in which the identical
     structural units are linked by a di- or polyvalent nonacidic residue (this subset is only used to name esters"), so
     the group that links them is named as the central multiplicative group is."""
     __slots__ = ("core", "pg")
@@ -2262,13 +2262,13 @@ def name_ester_organyl_group(mol, ester_matches) -> Optional[str]:
     """The multivalent organyl group of the ester groups ``ester_matches`` (``(acyl C, =O, O, alcohol C)`` tuples), as
     the first word of the functional class name of a polyester that has one alcoholic component, or None.
 
-     "Polyesters formed from a single 'alcoholic' component" (the Blue Book): "Esters derived from a
+    "Polyesters formed from a single 'alcoholic' component" (the Blue Book): "Esters derived from a
     single 'polyhydroxylic' component are named by placing the name of the 'polyhydroxylic' component denoted by a
     multivalent organyl group (alkyl, aryl, etc.) in front of the name(s) of the acid component"; the group is one
     parent ('2-chloropropane-1,3-diyl') or a multiplicative group when the parents that carry the ester groups are
-    identical arms of a central unit ('1,2-phenylenedi(propane-3,1-diyl) diacetate [PIN; see (2) and
-    ]',:31829; '2-[3-(formyloxy)propyl]cyclohexane-1,1-diyldi(propane-3,1-diyl) diacetate (PIN)',:31878). The
-    conditions of (:23178) for the arms are those of ``_multiplying_group``: identical linking bonds,
+    identical arms of a central unit ('1,2-phenylenedi(propane-3,1-diyl) diacetate [PIN; see and
+    ]'; '2-[3-(formyloxy)propyl]cyclohexane-1,1-diyldi(propane-3,1-diyl) diacetate (PIN)'). The
+    conditions of for the arms are those of ``_multiplying_group``: identical linking bonds,
     symmetrically substituted arms, identical locants.
 
     The group is named only for a whole molecule (``name_general_multiplicative`` gives the reason), with the alcoholic
@@ -2333,7 +2333,7 @@ def _ester_organyl_group(mol, ester_matches) -> Optional[str]:
                 or at.GetFormalCharge()):
             return None
         if at.GetAtomicNum() == 6 and _is_acid_group_carbon(at):
-            return None     # an acid ranks above the esters, Table 4.1): it would be the parent
+            return None     # an acid ranks above the esters (Table 4.1): it would be the parent
     centres = _link_centres(mol, link)
     if centres is None:
         return None
@@ -2426,7 +2426,7 @@ def _name_general_multiplicative(mol) -> Optional[str]:
             return None
         # A ring assembly is a parent of its own: a unit ring in one
         # declines. One that holds no principal characteristic group lies in the
-        # linker, where it is the central multiplicative group,
+        # linker, where it is the central multiplicative group (
         # '10,10'-[[1,1'-biphenyl]-4,4'-diylbis(oxy)]di(decanoic acid) (PIN)',
         # the Blue Book).
         if any(k.skel in assembled for k in kernels):
@@ -2454,7 +2454,7 @@ def _name_general_multiplicative(mol) -> Optional[str]:
             return None
         # three chalcogen atoms between the acyl groups (trioxidane and its analogues); with
         # two the compound is an anhydride of a peroxy acid, 'acetic peroxyanhydride (PIN)',
-        # 'acetic dithioperoxyanhydride (PIN)', the Blue Book,:32357)
+        # 'acetic dithioperoxyanhydride (PIN)' (the Blue Book)
         if mol.GetNumAtoms() - sum(len(k.core) for k in pk) != 3:
             return None
         return _try_unit_set(mol, pk, rings, pk)

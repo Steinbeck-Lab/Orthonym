@@ -3,14 +3,14 @@
 The decomposition cuts an amide at its C-N bond. A secondary amine fragment is named
 ``N-ethylethanamine`` or ``N-methylcyclohexanamine``: one substituent cited with the locant N
 and one substituent that is the parent amine's own group. Both stay on the nitrogen of the
-amide, so each is cited with the locant N Substitution of primary amides,
-, the Blue Book: R' and R'' of R-CO-NR'R'' "are cited as prefixes preceded
-by the locant N"; examples ``N,N-diethylfuran-2-carboxamide (PIN)``:32797 and
-``N-methyl-N-phenylbenzamide (PIN)``:32871), identical ones multiplied and different ones in
+amide, so each is cited with the locant N (Substitution of primary amides,
+the Blue Book: R' and R'' of R-CO-NR'R'' "are cited as prefixes preceded
+by the locant N"; examples ``N,N-diethylfuran-2-carboxamide (PIN)`` and
+``N-methyl-N-phenylbenzamide (PIN)``), identical ones multiplied and different ones in
 alphanumerical order. The amine of an N-alkoxy amide is named the same way
-(``N-methoxymethanamine (PIN)``,,:38380), and its alkoxy substituent is cited
+(``N-methoxymethanamine (PIN)``), and its alkoxy substituent is cited
 as a prefix on the amide nitrogen like any other: "N-SUBSTITUTION OF AMINES AND IMINES BY
-HETEROATOMS" (:26588), "Substitution of amines is permitted by -OR... groups" (:26596).
+HETEROATOMS", "Substitution of amines is permitted by -OR ... groups".
 """
 
 import re
@@ -30,9 +30,9 @@ from ..assembly.naming_utils import (
 
 # The retained contracted R-O- prefixes are simple prefixes cited bare, so an N-substituent
 # 'methoxy' stands in front of its parent amine unenclosed: 'N-methoxymethanamine (PIN)'
-# "N,O-Disubstitution of hydroxylamine", the Blue Book, example:38380).
-# "Retained names" (:27665) lists methoxy, ethoxy, propoxy, butoxy and phenoxy
-# (the vocabulary of naming_utils) and 'tert-butoxy' (:27679).
+# ("N,O-Disubstitution of hydroxylamine", the Blue Book, example).
+# "Retained names" lists methoxy, ethoxy, propoxy, butoxy and phenoxy
+# (the vocabulary of naming_utils) and 'tert-butoxy'.
 _BARE_ALKOXY = "|".join(sorted(_RETAINED_CONTRACTED_ALKOXY | {"tert-butoxy"}, key=len, reverse=True))
 
 # the first substituent word of an unenclosed name: 'ethyl' of 'ethylethanamine',

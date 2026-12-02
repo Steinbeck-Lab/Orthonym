@@ -1,9 +1,9 @@
 """The amine (aniline) suffix of a benzene ring when the amine is the forced principal group ('4-carboxyanilinium').
 
 The amine is the principal group beside an acid only when the charged router forces it for a protonated aryl amine:
-the cation is senior to the acids, the Blue Book-18170) and is named from the amine by
-'aniline -> anilinium':41415, 'N,N,N-trimethylanilinium (PIN)':41455); a group the neutral molecule names
-as a suffix is then its prefix ('carboxy',:29910). Both questions of ``benzene.
+the cation is senior to the acids (the Blue Book) and is named from the amine by
+'aniline -> anilinium' ('N,N,N-trimethylanilinium (PIN)'); a group the neutral molecule names
+as a suffix is then its prefix ('carboxy'). Both questions of ``benzene.
 benzene_prefix_suffix_promotion`` (the suffix of the name, the ring atoms of the numbering) read ``amine_takes_suffix``.
 """
 

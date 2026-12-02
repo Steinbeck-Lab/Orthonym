@@ -1,10 +1,10 @@
 """The twin of an additive organometallic name: its halide ligands spelled 'chloro', not 'chlorido'.
 
- Compounds with at least one metal-carbon single bond (the Blue Book) names a compound of a
+Compounds with at least one metal-carbon single bond (the Blue Book) names a compound of a
 Group 3-12 metal by its ligands cited in alphanumerical order, then the metal: '[Ti(CH3)Cl3]
-trichlorido(methanido)titanium, trichlorido(methyl)titanium' (:39789). Definitions of terms (:39761):
+trichlorido(methanido)titanium, trichlorido(methyl)titanium'. Definitions of terms:
 "The names of anionic ligands, whether organic or inorganic, end in 'o'. If the anion name ends in 'ate',
-'ite', or 'ide', the final letter 'e' is replaced by 'o', giving 'ato', 'ito', or 'ido'", and (:39767) "Because
+'ite', or 'ide', the final letter 'e' is replaced by 'o', giving 'ato', 'ito', or 'ido'", and "Because
 of a long established tradition, names for substituent groups as defined in Section can also be used as
 ligand names".
 
@@ -18,7 +18,7 @@ The twin is the name with each 'chlorido', 'bromido', 'fluorido', 'iodido' spell
 'fluoro', 'iodo'; 'hydrido' is a word OPSIN reads and stays. It is a rewrite of the tokens of the name, applied
 to the additive names of the transition-metal producer only: a name of the shape of
 ``namer._ORGANOMETALLIC_ADDITIVE_PIN_RE`` without a hapto, kappa or mu descriptor (a name with one has no
-spelling OPSIN reads, and ships at no tier:, the Blue Book, gives it no PIN, user decision 2026-11-01).
+spelling OPSIN reads, and ships at no tier: the Blue Book, gives it no PIN, user decision 2026-11-01).
 The standard InChIKey does not see the
 bonds of a metal, so the read-back of the twin checks the ligands and their number; the producer certifies
 the bonds (``rules.organometallics._sigma_additive_ligands_certified``).
@@ -34,7 +34,7 @@ HAPTO_DESCRIPTOR = re.compile(r"[ηκμ]")
 
 
 #: an adduct name: components joined by em dashes, then the proportions ('tricyclohexylphosphane—benzylidene...
-#: ruthenium (2/1)',
+#: ruthenium (2/1)')
 _ADDUCT = re.compile(r"(?P<body>[^—]+(?:—[^—]+)+)(?P<ratio> \(\d+(?:/\d+)+\))")
 
 

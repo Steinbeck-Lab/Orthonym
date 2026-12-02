@@ -1,19 +1,19 @@
 """SL lane M, fix a performance pass: (1) a tie between parents of an amine nitrogen is no PIN; (2) the best-effort
 tier prefers the clean name of a junior parent to a chain-parent name that breaks a spelling rule.
 
-(1) "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS" (the Blue Book,:21604) and
- (:21698) choose the senior parent by the number of prefixes and their locants. When the candidate
+(1) "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS" (the Blue Book) and
+choose the senior parent by the number of prefixes and their locants. When the candidate
 parents through the nitrogen -- the benzylic carbons of N-benzyl-N-methyl-(4-chlorobenzyl)amine, the CH2Cl and
-the CH2Ph of ClCN(C)Cc1ccccc1 -- tie on both, (:21791) "the lower locant or set of locants for
-substituents cited as prefixes... in their order of citation in the name" decides, and the N-locants of the
-nitrogen's own prefixes are part of that order ('N' is lower than a numeral,,:3195). The selector's
-last key (the alphanumerical key of the prefixes,,:22234) does not read them. That choice is not the
+the CH2Ph of ClCN(C)Cc1ccccc1 -- tie on both, "the lower locant or set of locants for
+substituents cited as prefixes ... in their order of citation in the name" decides, and the N-locants of the
+nitrogen's own prefixes are part of that order ('N' is lower than a numeral). The selector's
+last key (the alphanumerical key of the prefixes) does not read them. That choice is not the
 rule's, so the name is not certified as the PIN: the default tier declines it, the best-effort tier keeps it
 below pin_verified. Neither reading of is built here. The tests read the structure
 (``chains.amine_parent_tie``), not a name string.
 
 (2) A name already below the PIN is not read by the spelling checks (they run on a would-be pin_verified
-name), so a chain-parent name that broke (:7232), (:7272) or (:44643) shipped.
+name), so a chain-parent name that broke, or shipped.
 ``assembly.spelling_offer`` names the junior parents of the pool in turn.
 
 Changed asserted values: none, every row is new.
@@ -63,7 +63,7 @@ NOT_TIED = [
     "CN(C)Cc1ccccc1",                                      # one benzylic carbon, two methyls: decides
     "CNCc1ccccc1",
     "CN(Cc1ccccc1)Cc1ccccc1",                              # the two benzylic carbons are one chain by symmetry
-    "CCN(C)Cc1ccccc1",                                     # (b): the longer chain
+    "CCN(C)Cc1ccccc1",                                     # the longer chain
     "CCN(CC)Cc1ccccc1",
     "CN(C)C(c1ccccc1)c1ccccc1",
     "CN(C)CCc1ccccc1",
@@ -153,8 +153,8 @@ def test_the_pin_tier_is_not_touched(smiles, rule):
 
 
 #: changed asserted values (YBR 2026-11-29): the PIN tier declined these two only because the producer wrote the
-#: N-prefix bare ('N-2-methoxyethyl...'); with the locanted/compound prefix enclosed, the Blue Book;
-#: 'N-(propan-2-yl)acetamide (PIN)',:32784) the chain-parent amine is the PIN longer chain; order). The
+#: N-prefix bare ('N-2-methoxyethyl...'); with the locanted/compound prefix enclosed (the Blue Book;
+#: 'N-(propan-2-yl)acetamide (PIN)') the chain-parent amine is the PIN (longer chain; order). The
 #: names read back to the structures (OPSIN, pin_verified) and pass every spelling check; a mutation test (the
 #: enclosure in naming_utils._wrap_n_substituent reverted) brings back the decline.
 @pytest.mark.parametrize("smiles, pin", [
@@ -230,7 +230,7 @@ def test_the_flag_of_an_earlier_naming_is_cleared_before_the_next():
     assert seen == [None] and out is row
 
 
-# ---- the second cited simple prefix keeps its multiplier outside the marks,:7272) ----
+# ---- the second cited simple prefix keeps its multiplier outside the marks ----
 
 @pytest.mark.parametrize("part, expected", [
     ("diphenyl", "di(phenyl)"), ("triphenyl", "tri(phenyl)"), ("dimethyl", "di(methyl)"),
@@ -250,8 +250,8 @@ def test_the_multiplier_of_a_second_simple_prefix_stays_outside_the_marks(part, 
     ("CN(C)C(C)(c1ccccc1)c1ccccc1", "N,N-dimethyl-1,1-diphenylethan-1-amine"),   # two positions: locants cited
 ])
 def test_the_amine_producer_spells_the_second_multiplied_prefix_by_the_book(smiles, expected):
-    """ (:7272): "When the simple substituent groups are accompanied by multiplicative prefixes such
+    """(): "When the simple substituent groups are accompanied by multiplicative prefixes such
     as 'di' and 'tri', the multiplicative prefixes are not included in the parentheses" ('ethyldi(methyl)phosphane
-    (PIN)',:7290); the locants of the C-prefix are omitted by the licence of as for the rows above."""
+    (PIN)'); the locants of the C-prefix are omitted by the licence of as for the rows above."""
     assert Orthonym().name_tiered(smiles)["name"] == expected
     assert Orthonym().name_tiered(smiles)["tier"] == "pin_verified"

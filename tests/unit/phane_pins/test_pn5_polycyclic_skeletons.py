@@ -12,7 +12,7 @@ THREE_RINGS = "c1c2cc3cc1CC1c4ccc(cc4)C3Cc3cc(cc1c3)CC2"
 
 @pytest.mark.parametrize("line,name,smiles", substituted("skeleton"), ids=lambda v: str(v)[:30])
 def test_book_and_derived_polycyclic_skeletons(line, name, smiles):
-    #:15065 bicyclo[6.6.0],:19659 spiro[7.7], and the [2.2.2](1,3,5)cyclophane
+    # bicyclo[6.6.0], spiro[7.7], and the [2.2.2](1,3,5)cyclophane
     assert general_phane_name(mol(smiles)) == name
 
 
@@ -35,14 +35,14 @@ def test_two_cyclophanes_joined_by_a_chain_are_no_bicycle():
 
 @pytest.mark.parametrize("line,name,smiles", substituted("skeleton"), ids=lambda v: str(v)[:30])
 def test_the_vocabulary_of_non_pin_forms_does_not_read_a_skeleton_word(line, name, smiles):
-    # (:14878) names a skeleton of superatoms by von Baeyer nomenclature; 'bicyclo[6.6.0]' there is no
-    # ortho-fused ring system, which (:23831) would give a fusion name
+    # names a skeleton of superatoms by von Baeyer nomenclature; 'bicyclo[6.6.0]' there is no
+    # ortho-fused ring system, which would give a fusion name
     from orthonym.rules.pin_vocabulary import non_pin_vocabulary
     assert non_pin_vocabulary(name) is None
 
 
 @pytest.mark.parametrize("name", [
-    "bicyclo[4.4.0]decane",                                  # (:24217): decahydronaphthalene is the PIN
+    "bicyclo[4.4.0]decane",                                  #: decahydronaphthalene is the PIN
     "bicyclo[4.4.0]decylphosphane",                          # 'phosphane' is no phane
     "bicyclo[4.4.0]decylphane",                              # no node count in front of 'phane'
 ])

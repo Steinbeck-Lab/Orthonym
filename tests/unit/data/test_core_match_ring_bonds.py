@@ -1,7 +1,7 @@
 """The catalogue core matcher accepts a match only when the matched ring system has
 exactly the ring bonds of the catalogue pattern.
 
-A catalogue name denotes its whole ring system, the fusion names; the existing
+A catalogue name denotes its whole ring system (the fusion names; the existing
 coverage guard already stops a smaller pattern inside a larger system). A substructure
 match can also map every atom of a ring system and still miss a ring bond: mancude
 cyclopenta[a]indene (12 atoms, 3 rings, 14 bonds) contains the 12-atom perimeter of

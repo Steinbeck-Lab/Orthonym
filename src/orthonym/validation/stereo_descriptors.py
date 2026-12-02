@@ -2,10 +2,10 @@
 
 A name that OPSIN reads only without its stereodescriptors (a lowercase ``r``/``s``, a
 descriptor OPSIN 2.9.0 does not know) is shipped by the default tier's stereo-layer carve-out
-after the stereo-stripped parse proved the constitution , and the best-effort tier's
+after the stereo-stripped parse proved the constitution, and the best-effort tier's
 cis/trans offer starts from the same name. Neither may ship a name whose descriptors are
-wrong, so both ask:func:`stereo_block_units` for the reading by which the name describes the
-input. ``orthonym.namer`` imports:func:`stereo_block_units` and
+wrong, so both ask :func:`stereo_block_units` for the reading by which the name describes the
+input. ``orthonym.namer`` imports :func:`stereo_block_units` and
 :func:`stereo_descriptors_verified` as ``_stereo_block_units`` and
 ``_stereo_descriptors_verified``; its callers resolve those names at call time.
 """
@@ -19,8 +19,8 @@ from rdkit import Chem
 
 #: One CIP descriptor of a stereodescriptor block: an optional locant (digits, an
 #: optional letter like '4a', primes) and the code. The locant is absent only
-#: where the stereogenic unit has none: "preceded by a numerical or letter
-#: locant... when such locants are present"), e.g. the sulfur of
+#: where the stereogenic unit has none ("preceded by a numerical or letter
+#: locant ... when such locants are present"), e.g. the sulfur of
 #: 'ethyl (R)-4-nitrobenzene-1-sulfinate'.
 _CIP_DESCRIPTOR_TOKEN_RE = re.compile(r"^(\d+[a-z]?['′]*)?([RSrsEZ])$")
 
@@ -30,7 +30,7 @@ def _cip_descriptor_tokens(blocks) -> Optional[list]:
     ``rules.stereochemistry.strip_stereo_blocks`` removed, in that order), primes
     dropped from the locant (``None`` for a locant-free code); ``None`` when a block
     holds anything else (a relative-configuration word such as 'rel' / 'cis', 'R*',
-    'RS',...): such a descriptor does not assert one configuration of one stereogenic
+    'RS', ...): such a descriptor does not assert one configuration of one stereogenic
     unit, so it cannot be checked."""
     by_block = []
     for block in blocks:
@@ -92,8 +92,8 @@ _BLOCK_MULTIPLIERS: Optional[Tuple[Tuple[str, int], ...]] = None
 
 
 def _block_multiplier_words() -> Tuple[Tuple[str, int], ...]:
-    """The multiplying prefixes of ``data.multipliers`` (``di``... ``icosa`` and
-    ``bis``... ``icosakis``, as ``(word, count)``, the longest word first."""
+    """The multiplying prefixes of ``data.multipliers`` (``di`` ... ``icosa`` and
+    ``bis`` ... ``icosakis``) as ``(word, count)``, the longest word first."""
     global _BLOCK_MULTIPLIERS
     if _BLOCK_MULTIPLIERS is None:
         from ..data.multipliers import COMPLEX_MULTIPLIERS, SIMPLE_MULTIPLIERS
@@ -107,9 +107,9 @@ def _block_multiplier_words() -> Tuple[Tuple[str, int], ...]:
 def _block_multiplicity(name: str, start: int) -> int:
     """How many copies of its group a descriptor block that starts at ``start`` in
     ``name`` is cited for: the product of the multiplying prefixes (``bis``, ``tris``,
-    ... or ``di``, ``tri``,... written directly before the opening mark) of every
+    ... or ``di``, ``tri``, ... written directly before the opening mark) of every
     enclosing group. ``bis[(1r,4r)-4-methylcyclohexyl]phosphane`` (the Blue Book,
-     "Achiral cyclic compounds") cites ``(1r,4r)`` for both rings; a block
+    "Achiral cyclic compounds") cites ``(1r,4r)`` for both rings; a block
     outside every multiplied group is cited once.
 
     The groups are found with ``assembly.naming_utils.enclosing_opener``; the block's
@@ -132,7 +132,7 @@ def _block_multiplicity(name: str, start: int) -> int:
 
 def _stereo_unit_given_by_parse(mol, omol, inv, unit) -> bool:
     """Does the OPSIN parse ``omol`` of the stereo-stripped name already specify the
-    unit ``unit`` of ``mol`` (a retained parent's own configuration, a 17β,...)?
+    unit ``unit`` of ``mol`` (a retained parent's own configuration, a 17β, ...)?
     ``inv`` maps an atom index of ``mol`` to the index of its atom in ``omol``."""
     kind, idx = unit
     if kind == 'a':
@@ -180,7 +180,7 @@ def _given_codes_agree(mol, omol, inv, given, codes, ocodes) -> bool:
 def stereo_block_units(name: str, smiles: Optional[str], reduced: str,
                        kept: Tuple[int, ...] = (), words: bool = False) -> Optional[List[StereoBlockUnits]]:
     """The reading by which ``name`` describes the stereo of ``smiles``, or ``None``
-    when there is none. One:class:`StereoBlockUnits` per descriptor block of
+    when there is none. One :class:`StereoBlockUnits` per descriptor block of
     ``name``, in the order ``rules.stereochemistry.strip_stereo_blocks`` removes them;
     the stereo-layer carve-out and the best-effort prefix-order fallback ask only
     whether the reading exists (:func:`stereo_descriptors_verified`), and a caller
@@ -222,7 +222,7 @@ def stereo_block_units(name: str, smiles: Optional[str], reduced: str,
     3. every stereo unit of the input that the CIP labelling labels (the units a
        token can name, as in 2.) is either one of those cited units or one that the
        OPSIN parse of ``reduced`` already specifies (the retained parent's implied
-       configuration, a 17β,...): a name that cites a block for fewer copies than
+       configuration, a 17β, ...): a name that cites a block for fewer copies than
        the input holds leaves a labelled unit uncited and has no reading;
     4. the input with exactly the cited units made unspecified has the FULL
        InChIKey of ``reduced``'s OPSIN parse -- so each unit the parse specifies is
@@ -482,7 +482,7 @@ def _swap_is_symmetric(smiles: str, reduced: str, by_block) -> bool:
 def _opsin_placed_blocks(name: str, located, by_block):
     """``(kept, reduced)``: ``kept`` = the blocks OPSIN reads (the stereo-free name with that block alone parses),
     ``reduced`` = ``name`` without the other blocks, which OPSIN must read too. OPSIN places each kept block on its
-    own group; the unread blocks, searched by locant, must not be:func:`swap_open` among themselves. ``None`` when
+    own group; the unread blocks, searched by locant, must not be :func:`swap_open` among themselves. ``None`` when
     that does not hold."""
     from .opsin_roundtrip import _extended_smiles
     kept = tuple(i for i in range(len(located)) if _extended_smiles(without_blocks(name, located, (i,))))
@@ -495,7 +495,7 @@ def _opsin_placed_blocks(name: str, located, by_block):
 
 def checked_block_units(name: str, smiles: Optional[str], reduced: str,
                         symmetric: bool = True) -> Optional[List[StereoBlockUnits]]:
-    """:func:`stereo_block_units` for a name whose blocks are not:func:`swap_open` or swap only between equivalent
+    """:func:`stereo_block_units` for a name whose blocks are not :func:`swap_open` or swap only between equivalent
     groups (:func:`_swap_is_symmetric`); for any other, the reading with the blocks OPSIN reads placed by OPSIN and only the others searched (their units; a kept block
     has none), or ``None`` (C2b, 2026-11-19). ``symmetric=False`` leaves out the symmetric-swap reading: it checks each
     shared locant on its own, so two equivalent groups can each take half of two blocks
@@ -575,6 +575,6 @@ def carve_out_reduced(name: str, parses=None, smiles: Optional[str] = None) -> s
 def stereo_descriptors_verified(name: str, smiles: Optional[str],
                                  reduced: str) -> bool:
     """Is every stereodescriptor of ``name`` right for ``smiles``, ``reduced`` being
-    the name with its descriptor blocks stripped? True iff:func:`checked_block_units`
-    finds a reading; the conditions are stated at:func:`stereo_block_units`."""
+    the name with its descriptor blocks stripped? True iff :func:`checked_block_units`
+    finds a reading; the conditions are stated at :func:`stereo_block_units`."""
     return checked_block_units(name, smiles, reduced) is not None

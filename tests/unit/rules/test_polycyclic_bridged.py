@@ -54,7 +54,7 @@ def bicyclo_222_octane():
 
 
 # ============================================================================
-# Tests for get_ring_count
+# Tests for get_ring_count()
 # ============================================================================
 
 class TestGetRingCount:
@@ -88,7 +88,7 @@ class TestGetRingCount:
 
 
 # ============================================================================
-# Tests for classify_bridged_system
+# Tests for classify_bridged_system()
 # ============================================================================
 
 class TestClassifyBridgedSystem:
@@ -139,7 +139,7 @@ class TestClassifyBridgedSystem:
 
 
 # ============================================================================
-# Tests for is_tricyclo_system
+# Tests for is_tricyclo_system()
 # ============================================================================
 
 class TestIsTricycloSystem:
@@ -162,7 +162,7 @@ class TestIsTricycloSystem:
 
 
 # ============================================================================
-# Tests for find_all_bridgeheads
+# Tests for find_all_bridgeheads()
 # ============================================================================
 
 class TestFindAllBridgeheads:
@@ -194,7 +194,7 @@ class TestFindAllBridgeheads:
 
 
 # ============================================================================
-# Tests for analyze_polycyclic_system
+# Tests for analyze_polycyclic_system()
 # ============================================================================
 
 class TestAnalyzePolycyclicSystem:
@@ -352,7 +352,7 @@ class TestZeroLengthBridges:
         """Cubane descriptor must contain 'pentacyclo[' and zero-length bridges.
 
         13B(d): PIN superscript typography for secondary bridges
-        (``0^low,high`` per and a 0-atom main bridge from the
+        (``0^low,high`` per) and a 0-atom main bridge from the
         maximal main ring => three zero-length SECONDARY-bridge entries plus the
         zero main bridge.
         """

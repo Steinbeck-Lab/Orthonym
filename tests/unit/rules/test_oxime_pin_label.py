@@ -1,11 +1,11 @@
 """The 'oxime' of functional class nomenclature is not a preferred IUPAC name.
 
- 'Oximes' (the Blue Book): "For general nomenclature they are named according to the
+'Oximes' (the Blue Book): "For general nomenclature they are named according to the
 principles of functional class nomenclature by placing the class name 'oxime' as a separate word after the
 name of the aldehyde or ketone. Preferred IUPAC names are formed substitutively as N-hydroxy derivatives of
-imines";:38462 "In these recommendations preferred IUPAC names for oximes are generated substitutively as
+imines"; "In these recommendations preferred IUPAC names for oximes are generated substitutively as
 N-hydroxy derivatives of imines rather than by functional class nomenclature as in previous
-recommendations" (the example:38468: 'N-hydroxypentan-2-imine (PIN)... pentan-2-one oxime').
+recommendations" (the example: 'N-hydroxypentan-2-imine (PIN) ... pentan-2-one oxime').
 
 The oxime handler builds the substitutive name for a parent whose imine name it can cite 'N-hydroxy' in
 (a plain or substituted alkane or cycloalkane parent, with the configuration of the C=N, one oxime or two:
@@ -54,7 +54,7 @@ def test_a_functional_class_oxime_is_kept_below_the_pin_at_best_effort(what, smi
     ("CC1CCCCC1=NO", "N-hydroxy-2-methylcyclohexan-1-imine"),
 ])
 def test_the_substitutive_oxime_keeps_its_pin(smiles, pin):
-    """ (:38462,:38468): the PIN of an oxime is the N-hydroxy imine."""
+    """(): the PIN of an oxime is the N-hydroxy imine."""
     for res in (name_default(smiles), name_breadth(smiles)):
         assert (res.get("name"), res.get("tier"), res.get("is_pin")) == (pin, "pin_verified", True), res
     assert_full_rt(pin, smiles)

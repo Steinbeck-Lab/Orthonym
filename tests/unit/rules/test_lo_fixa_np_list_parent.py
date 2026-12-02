@@ -2,36 +2,36 @@
 numbering nothing but OPSIN gives, and the PINs the LO3 builder offer ships for four ketone / saturated
 bicycle rows.
 
-(1) Lycopodane (gold row P7A-LYCOPODANE, ``benchmarks/the gold set/packs/np_p7.json``). LO4b
+(1) Lycopodane (gold row P7A-LYCOPODANE``benchmarks/the gold set/packs/np_p7.json``). LO4b
 (``) lets the bridged fused builder name a ring system with a tetravalent fusion atom
-, the Blue Book 'naphtho[1,8a-b]azirine (PIN)'). The natural-product route offers the
+(the Blue Book 'naphtho[1,8a-b]azirine (PIN)'). The natural-product route offers the
 builder's name before its own (``dispatch_table._systematic_pin_before_natural_product``, commit
-``:,:50943, "Preferred IUPAC names (PINs) are not identified for the compounds in this
+``:, "Preferred IUPAC names (PINs) are not identified for the compounds in this
 Chapter"), so 'lycopodane' became '(1S,8aR,9S,12aS)-dodecahydro-1,9-ethanopyrido[2,1-j]quinoline'. The
 numbering of such a parent is OPSIN's alone (the engine's ``compute_fused_numbering`` has no grid for the
 atom; ``periphery_numbering_ok`` only checks that the locants run round the periphery, LO4b record, Left 4),
-and the list name is the book's own string "Semisystematic names of recommended parent
-structures are listed in Table 10.1",:51375; Table 10.1 (a):51396 lists lycopodane). The book names no PIN
+and the list name is the book's own string ("Semisystematic names of recommended parent
+structures are listed in Table 10.1"; Table 10.1 (a) lists lycopodane). The book names no PIN
 for either, so the route keeps the list name there. The exact-list parents named on a parent with no
-such atom (kaurane, sparteine, trichothecane,...: gold rows corrected in `` and LO4c) are not
+such atom (kaurane, sparteine, trichothecane, ...: gold rows corrected in `` and LO4c) are not
 touched, and neither is a decorated parent.
 
 (2) Four gold rows the LO3 offer now names with the Blue Book spelling (their gold strings were recorded as
 not the PIN in ``default_tier_non_pin_rows.json``):
 
-* '2H-1-benzopyran-3(4H)-one' (and its 6-bromo derivative): 'Added indicated hydrogen' (:24687),
-  sentence:24689 "This method is preferred over the use of nondetachable hydro prefixes for
-  preferred IUPAC names."; (:24872),:24876 "the use of nondetachable hydro prefixes is not used in
-  preferred IUPAC names", example:24880 '1,4-dihydronaphthalen-1-one / naphthalen-1(4H)-one (PIN)'. The
+* '2H-1-benzopyran-3(4H)-one' (and its 6-bromo derivative): 'Added indicated hydrogen',
+  sentence "This method is preferred over the use of nondetachable hydro prefixes for
+  preferred IUPAC names.";, "the use of nondetachable hydro prefixes is not used in
+  preferred IUPAC names", example '1,4-dihydronaphthalen-1-one / naphthalen-1(4H)-one (PIN)'. The
   indicated hydrogen cannot sit on the ketone atom (3H-1-benzopyran is not a permissible mancude structure,
-  checked below without any code of the engine; the book's wording:24860), so (:24841) ->
-   (:24806) (1), (3): the lowest indicated hydrogen, 2H, and added indicated hydrogen for the
+  checked below without any code of the engine; the book's wording), so ->
+  (1), (3): the lowest indicated hydrogen, 2H, and added indicated hydrogen for the
   3-one, (4H).
-* '2-methylhexahydro-1H-pyrrolizine', '7-methyloctahydroindolizine': Table 2.8 (20) (:11622) 'indolizine
-  (PIN)', (21) (:11628) 'pyrrolizine (1H-isomer shown; the PIN is 1H-pyrrolizine)'; (:17026)
-  "Total hydrogenation is indicated by the appropriate multiplicative prefixes... but locants are omitted
-  (see ", as '(3aR,7aS)-octahydro-1H-indole (PIN)' (:49612) and 'tetradecahydroacridine (PIN)'
-  (:49652); 'pyrrolizidine' and 'indolizidine' are no parent of the book (0 hits).
+* '2-methylhexahydro-1H-pyrrolizine', '7-methyloctahydroindolizine': Table 2.8 (20) 'indolizine
+  (PIN)', (21) 'pyrrolizine (1H-isomer shown; the PIN is 1H-pyrrolizine)'
+  "Total hydrogenation is indicated by the appropriate multiplicative prefixes ... but locants are omitted
+  ", as '(3aR,7aS)-octahydro-1H-indole (PIN)' and 'tetradecahydroacridine (PIN)'
+  ; 'pyrrolizidine' and 'indolizidine' are no parent of the book (0 hits).
 """
 import itertools
 
@@ -73,11 +73,11 @@ def test_the_unchecked_numbering_predicate_sees_only_the_tetravalent_parent():
 
 
 def test_a_table_10_1_parent_on_an_unchecked_numbering_keeps_its_list_name_on_the_strict_path():
-    """The list name is no PIN: INTRODUCTION (the Blue Book;:50943) "Preferred IUPAC names (PINs) are
+    """The list name is no PIN: INTRODUCTION (the Blue Book) "Preferred IUPAC names (PINs) are
     not identified for the compounds in this Chapter." (lead decision 2026-10-17): label systematic_verified,
     verified 'identity'. Since 2026-11-02 (user decision "decide what the Blue Book says") the PIN tier declines it
     (it was emitted there as an exception); the strict path still builds it. The name is the book's own string
-    (Table 10.1 (a),:51396), unchanged."""
+    (Table 10.1 (a)), unchanged."""
     from tests.support.default_tier import assert_default_tier_declines, strict_path_row
     assert_default_tier_declines(LYCOPODANE)
     row = strict_path_row(LYCOPODANE)
@@ -176,9 +176,9 @@ def test_2H_pyrano_pyran_pattern_two_indicated_hydrogens_exist_where_the_count_s
 
 
 def test_cyclopenta_phenanthrene_takes_any_single_indicated_hydrogen_so_14H_accommodates_the_14_ol():
-    # ci-061 (tests/integration/test_ci_benchmark.py): the steroid skeleton in its fixed numbering (a),
+    # ci-061 (tests/integration/test_ci_benchmark.py): the steroid skeleton in its fixed numbering (
     # the Blue Book); an independent count with no engine code. Every one of the 17 carbon atoms can be the
-    # one sp3 atom of the mancude parent, so 14H is permissible:24768, the 14-ol is on a fusion
+    # one sp3 atom of the mancude parent, so 14H is permissible (the 14-ol is on a fusion
     # atom that has no hydrogen in the parent), and with the double bond C8=C9 left, the other 14 atoms are the
     # hydro positions of '1,2,3,4,5,6,7,10,11,12,13,15,16,17-tetradecahydro-14H-'.
     edges = ("1-2 2-3 3-4 4-5 5-10 10-1 5-6 6-7 7-8 8-9 9-10 8-14 14-13 13-12 12-11 11-9 13-17 17-16 16-15 "

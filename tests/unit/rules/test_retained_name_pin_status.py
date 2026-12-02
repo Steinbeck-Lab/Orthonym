@@ -1,28 +1,28 @@
 """Retained trivial names that are NOT preferred IUPAC names (Phase C, Task 10).
 
 Orthonym was emitting retained trivial names as if they were PINs. Origin: probing
-``OC(=O)c1ccncc1`` gave ``isonicotinic acid`` while ``the Blue Book Blue Book``
+``OC(=O)c1ccncc1`` gave ``isonicotinic acid`` while the Blue Book
 reads verbatim ``isonicotinic acid pyridine-4-carboxylic acid (PIN)``.
 
-Most of these sit in ONE Blue Book example block under §**** "Retained names"
-(``:26762``), which prints the non-preferred name immediately ABOVE the ``(PIN)``. Line
+Most of these sit in ONE Blue Book example block under "Retained names"
+, which prints the non-preferred name immediately ABOVE the ``(PIN)``. Line
 numbers below were each verified individually with ``sed -n '<N>p'``:
 
-=========================== =========== ==================================
-non-preferred (BB line) PIN line PIN
-=========================== =========== ==================================
-``carvacrol`` ``:26790`` ``:26792`` ``2-methyl-5-(propan-2-yl)phenol``
-``thymol`` ``:26794`` ``:26796`` ``5-methyl-2-(propan-2-yl)phenol``
-``resorcinol`` ``:26802`` ``:26804`` ``benzene-1,3-diol``
-``hydroquinone`` ``:26806`` ``:26808`` ``benzene-1,4-diol``
-``1-naphthol`` ``:26818`` ``:26820`` ``naphthalen-1-ol``
-=========================== =========== ==================================
+===========================  ===========  ==================================
+non-preferred (BB line)      PIN line     PIN
+===========================  ===========  ==================================
+``carvacrol`` ``2-methyl-5-(propan-2-yl)phenol``
+``thymol`` ``5-methyl-2-(propan-2-yl)phenol``
+``resorcinol`` ``benzene-1,3-diol``
+``hydroquinone`` ``benzene-1,4-diol``
+``1-naphthol`` ``naphthalen-1-ol``
+===========================  ===========  ==================================
 
 ``2-naphthol``, ``pyrogallol`` and ``quinol`` are a DIFFERENT evidence class: they appear
 **nowhere** in the Blue Book (grep validated against the known positive ``1-naphthol``,
-found at ``:26818``), so they have no standing as PINs at all and the systematic form
+found at), so they have no standing as PINs at all and the systematic form
 governs by default. ``indane`` / ``indoline`` / ``isoindoline`` are a third class, named
-verbatim as non-preferred by **** (``:24256``).
+verbatim as non-preferred by.
 
 ★ THREE MEASURED LESSONS, each of which changed the fix:
 
@@ -89,14 +89,14 @@ class TestTheSuffixPromotionHalf:
 
     def test_amino_plus_ol_now_renders(self, namer):
         """Before the promotion this failed closed to a double prefix. `-ol` is senior
-        to `-amine`: hydroxy class 17 > amine class 19, the Blue Book),
+        to `-amine` (hydroxy class 17 > amine class 19, the Blue Book),
         which is why the ol promotion is ordered FIRST — the amine promotion is guarded
         by `not suffix_groups`.
 
         : the `-ol` is the principal characteristic group, so it must also claim the
         LOWER of the two symmetry-equivalent locants BEFORE the amino prefix is considered
-        (c) "principal characteristic groups... (suffixes)", the Blue Book; naphthalene
-        example `6-carboxynaphthalen-2-yl`:3262). Was `1-aminonaphthalen-4-ol` (ol on the
+        ("principal characteristic groups ... (suffixes)", the Blue Book; naphthalene
+        example `6-carboxynaphthalen-2-yl`). Was `1-aminonaphthalen-4-ol` (ol on the
         higher locant 4) — the PCG-anchor fix in `get_polycyclic_substituents` gives the
         `-ol` locant 1. Both forms round-trip identically via OPSIN; this is a RULE call."""
         assert namer.name("Nc1ccc(O)c2ccccc12") == "4-aminonaphthalen-1-ol"
@@ -135,7 +135,7 @@ class TestDenyMechanismIsReached:
         """ Phase C: the indane-family rename has LANDED.
 
         The first attempt was reverted because the ``name`` field doubles as the
-        'spirobi' component; ``_name_spirobi_core`` now derives the hydro
+        'spirobi' component``_name_spirobi_core`` now derives the hydro
         prefixes from the graph and hoists them outside the bracket, so the two
         consumers no longer conflict. See ``test_spirobi_hydro_hoisting.py``.
 
@@ -199,7 +199,7 @@ class TestSuffixPriorityOrder:
         return re.findall(r"'([^']+)'", body)
 
     def test_ol_sits_between_carbaldehyde_and_amine(self):
-        """ seniority:... > carbaldehyde > ol > amine."""
+        """seniority: ... > carbaldehyde > ol > amine."""
         pr = self._priority()
         assert "ol" in pr, f"the -ol suffix guard was removed: {pr}"
         assert "carbaldehyde" in pr and "amine" in pr, pr
@@ -240,9 +240,9 @@ class TestUnchangedControls:
 
 
 class TestDihydroindenolSuffix:
-    # (the Blue Book,:26829): hydroxy compounds are named substitutively with
-    # the suffix 'ol'; parent '2,3-dihydro-1H-indene (PIN)' (:16988), prefix analogue
-    # '2,3-dihydro-1H-inden-2-yl (preferred prefix)' (:17374). The fused path got the
+    # (the Blue Book): hydroxy compounds are named substitutively with
+    # the suffix 'ol'; parent '2,3-dihydro-1H-indene (PIN)', prefix analogue
+    # '2,3-dihydro-1H-inden-2-yl (preferred prefix)'. The fused path got the
     # '-ol' promotion the polycyclic path had (it was a strict xfail here before).
     def test_dihydroindenol_uses_the_ol_suffix(self, namer):
         assert namer.name("OC1Cc2ccccc2C1") == "2,3-dihydro-1H-inden-2-ol"
@@ -251,19 +251,19 @@ class TestDihydroindenolSuffix:
 class TestIndaneFamilyUnblocked:
     """indane / indoline / isoindoline -- derived, attempted, reverted, then SHIPPED.
 
-    **** (``:24256``) names all three verbatim as non-preferred: *"The retained
+    names all three verbatim as non-preferred: *"The retained
     names for the partially saturated heterocycles, indane, indoline, isoindoline, and
     chromane, isochromane and their chalcogen analogues are not used as preferred IUPAC
-    names…"*, and ``:16988``/``:16992``/``:16999`` print the PINs. The diagnosis was never
+    names…"*, and print the PINs. The diagnosis was never
     in doubt; the BLOCKER was.
 
     ★ THE FIRST RENAME WAS REJECTED BY THE GATE -- 1 protect + 3 target regressions.
     Root cause: ``fused_heterocycles``'s ``name`` field feeds TWO consumers. Standalone
     naming wants the saturated PIN, but ``rules/spiro.py:_name_spirobi_core`` embedded it
-    as the SPIRO COMPONENT, and **** (``:10146``) requires the bracket to hold the
+    as the SPIRO COMPONENT, and requires the bracket to hold the
     *component ring system*, with hydrogen cited OUTSIDE it. Every worked example is
-    mancude -- ``1,1'-spirobi[indene] (PIN)`` (``:10164``),
-    ``1H,1'H-2,2'-spirobi[naphthalene] (PIN)`` (``:10158``). The bare rename produced
+    mancude -- ``1,1'-spirobi[indene] (PIN)``,
+    ``1H,1'H-2,2'-spirobi[naphthalene] (PIN)``. The bare rename produced
     ``1,2'-spirobi[2,3-dihydro-1H-indene]``.
 
     ⚠ AND THE SHORTCUT WOULD HAVE BEEN WORSE. Putting the mancude component in the
@@ -275,7 +275,7 @@ class TestIndaneFamilyUnblocked:
     ``_name_spirobi_core`` computes the maximum noncumulative double-bond assignment over
     the ASSEMBLED skeleton (the spiro atom excluded, since its four single ring bonds make
     it sp3 by construction) and hoists the hydro prefixes plus any indicated hydrogen in
-    front of the spiro locants, per (``:10152``) and the ``:46336`` template. The
+    front of the spiro locants, per and the template. The
     derivation and its five Blue-Book-PIN validations live in
     ``tests/unit/rules/test_spirobi_hydro_hoisting.py``.
 
@@ -300,7 +300,7 @@ class TestIndaneFamilyUnblocked:
         """The row the first rename attempt regressed.
 
         Kept as the tripwire it always was: hydro must never appear INSIDE the
-        spirobi bracket /. Now also asserts the WHOLE name, so
+        spirobi bracket (/). Now also asserts the WHOLE name, so
         a regression to the retained ``spirobi[indane]`` form -- or to the
         unsaturated ``spirobi[1H-indene]`` shortcut -- fails here too.
         """
@@ -316,23 +316,23 @@ class TestIndaneFamilyUnblocked:
 class TestChalcogenChromanePin:
     """Chalcogen analogues of chromane / isochromane (a phase, Task 11B3).
 
-    **, Table 3.1** ("Retained names of partially saturated polycyclic
-    parent hydrides") names each PIN verbatim, and its header (``:16980``) marks
+    Table 3.1** ("Retained names of partially saturated polycyclic
+    parent hydrides") names each PIN verbatim, and its header marks
     every Table-3.1 name *"not used as preferred IUPAC names"*:
 
-    ================== ========== ==========================================
-    retained (non-PIN) BB line PIN
-    ================== ========== ==========================================
-    selenochromane ``:17008`` ``3,4-dihydro-2H-1-benzoselenopyran``
-    tellurochromane ``:17010`` ``3,4-dihydro-2H-1-benzotelluropyran``
-    isothiochromane ``:17018`` ``3,4-dihydro-1H-2-benzothiopyran``
-    isoselenochromane ``:17020`` ``3,4-dihydro-1H-2-benzoselenopyran``
-    isotellurochromane ``:17022`` ``3,4-dihydro-1H-2-benzotelluropyran``
-    ================== ========== ==========================================
+    ==================  ==========  ==========================================
+    retained (non-PIN)  BB line     PIN
+    ==================  ==========  ==========================================
+    selenochromane ``3,4-dihydro-2H-1-benzoselenopyran``
+    tellurochromane ``3,4-dihydro-2H-1-benzotelluropyran``
+    isothiochromane ``3,4-dihydro-1H-2-benzothiopyran``
+    isoselenochromane ``3,4-dihydro-1H-2-benzoselenopyran``
+    isotellurochromane ``3,4-dihydro-1H-2-benzotelluropyran``
+    ==================  ==========  ==========================================
 
-    Reinforced by **** body (``:16509``: chromane, isochromane and
+    Reinforced by body (: chromane, isochromane and
     "their chalcogen analogues" are modified from the mancude parent by hydro
-    prefixes), **(d)** (``:1736``) and **** (``:24256``).
+    prefixes), and.
 
     ★ THE FIX IS TWO-PART, mirroring the S/O siblings exactly (lesson 3 above).
     The retained name is emitted from the OPSIN-import alias surface

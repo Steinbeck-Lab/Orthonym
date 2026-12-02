@@ -24,12 +24,12 @@ logger = logging.getLogger(__name__)
 def _is_lactam(features: Any) -> bool:
     """Predicate: features.mol contains a monocyclic lactam (SMARTS check) and no senior group owns the suffix.
 
-    A lactam is a heterocyclic pseudoketone "Cyclic anhydrides, esters and amides are named as
+    A lactam is a heterocyclic pseudoketone ("Cyclic anhydrides, esters and amides are named as
     pseudoketones; the resulting names are preferred IUPAC names"; "Method (1) generates preferred
     IUPAC names"), class 16 of Table 4.1, so a SEPARATE acid, ester, acid halide, amide, hydrazide, nitrile or aldehyde is the principal
-    group and the ring C=O is the prefix 'oxo' "In cyclic pseudoketones, the prefix 'oxo' and/or
+    group and the ring C=O is the prefix 'oxo' ("In cyclic pseudoketones, the prefix 'oxo' and/or
     acyl group prefixes are used to denote a carbonyl group"): '5-oxopyrrolidine-2-carboxylic acid', not
-    '5-carboxypyrrolidin-2-one'. The same guard the lactone handler applies: "A lactone, as a
+    '5-carboxypyrrolidin-2-one'. The same guard the lactone handler applies ("A lactone, as a
     pseudoketone, ranks lower in the seniority of classes than an acid or an ester"); dispatch then reaches
     the general suffix assembler.
     """
@@ -78,7 +78,7 @@ def name_lactam(
 
     pool = get_current_pool()
     pool.add(lactam_name, "lactam", features)
-    # composer.py:852 inline: _inject_stereo_if_missing(features, pool.best.name, atom_to_locant=None)
+    # composer.py:852 inline: _inject_stereo_if_missing(features, pool.best().name, atom_to_locant=None)
     final_name = _inject_stereo_if_missing(
         features, pool.best().name, atom_to_locant=None,
     )

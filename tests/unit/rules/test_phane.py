@@ -9,7 +9,7 @@ Test classes:
 - TestIsCyclophane: topology gate (corrected SSSR criterion)
 - TestClassifyPhaneTopology: sub-class enum dispatch
 - TestBuildCompositeLocant: composite-locant emitter
-- TestNameCyclophane: top-level handler emission
+- TestNameCyclophane         : top-level handler emission
 
 Source: 155-internal notes ////; internal notes-A.md
 Critical Finding 0 (corrected SSSR-based criterion); internal notes.
@@ -56,7 +56,7 @@ class TestIsCyclophane:
     1. >= 2 disjoint SSSR rings of size <= 8 (small rings).
     2. >= 1 macrocyclic SSSR ring of size > 8.
     3. Shortest atom-disjoint chain between two small rings has
-       >= 2 intermediate atoms minimum bridge length).
+       >= 2 intermediate atoms (minimum bridge length).
     4. Chain shares atoms with at least one macrocyclic SSSR ring.
     5. Mutually exclusive with ring-assembly / spiro / fused / multiplicative.
     """
@@ -100,7 +100,7 @@ class TestIsCyclophane:
 
 @pytest.mark.unit
 class TestClassifyPhaneTopology:
-    """Sub-class enum dispatch per 155-CONTEXT.md D-04 + 155-AUDIT-A.md §4."""
+    """Sub-class enum dispatch per 155-internal notes + internal notes-A.md """
 
     @pytest.mark.parametrize(
         "smiles,expected_topology,label",
@@ -130,7 +130,7 @@ class TestClassifyPhaneTopology:
 
 @pytest.mark.unit
 class TestBuildCompositeLocant:
-    """Composite-locant emitter per 155-CONTEXT.md D-05 + 155-AUDIT-A.md §5."""
+    """Composite-locant emitter per 155-internal notes + internal notes-A.md """
 
     def test_ascii_style(self) -> None:
         assert _build_composite_locant(1, 4, style="ascii") == "1(4)"
@@ -159,7 +159,7 @@ class TestNameCyclophane:
     """Top-level handler per 155-internal notes + + internal notes-A.md
 
     Wave-8 P8: `name_cyclophane` now delegates to `build_phane_pin` (the
-    /.3 simplified-skeletal PIN engine) for the monocyclic
+    simplified-skeletal PIN engine) for the monocyclic
     all-benzene-homophane class, RETIRING the semi-systematic bracket-prefix
     form for these cases (`[2.2]paracyclophane` -> PIN
     `1,4(1,4)-dibenzenacyclohexaphane`). See

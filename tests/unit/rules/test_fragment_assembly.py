@@ -97,7 +97,7 @@ class TestEsterAssembly:
 # ============================================================================
 
 class TestAcidToAte:
-    """Tests for _acid_to_ate helper."""
+    """Tests for _acid_to_ate() helper."""
 
     def test_benzoic_acid(self):
         assert _acid_to_ate("benzoic acid") == "benzoate"
@@ -120,7 +120,7 @@ class TestAcidToAte:
 # ============================================================================
 
 class TestAlcoholToAlkyl:
-    """Tests for _alcohol_to_alkyl helper."""
+    """Tests for _alcohol_to_alkyl() helper."""
 
     def test_methanol(self):
         assert _alcohol_to_alkyl("methanol") == "methyl"
@@ -195,7 +195,7 @@ class TestAmideAssembly:
 # ============================================================================
 
 class TestAcidToAmide:
-    """Tests for _acid_to_amide helper."""
+    """Tests for _acid_to_amide() helper."""
 
     def test_butanoic_acid(self):
         assert _acid_to_amide("butanoic acid") == "butanamide"
@@ -208,7 +208,7 @@ class TestAcidToAmide:
 # ============================================================================
 
 class TestAcidToAcyl:
-    """Tests for _acid_to_acyl helper."""
+    """Tests for _acid_to_acyl() helper."""
 
     def test_propanoic_acid(self):
         assert _acid_to_acyl("propanoic acid") == "propanoyl"
@@ -228,8 +228,8 @@ class TestAcidToAcylOylEndings:
 
     Blue Book 2013, prefix list: "H2N-CO- carbamoyl (preferred
     prefix)" (the Blue Book); "H2N-C(=NH)- carbamimidoyl (preferred
-    prefix)" (:17772); "oxamoyl (preferred prefix)" (:17784); "sulfamoyl
-    (preselected prefix)" (:31330); "butanimidoyl (PIN)" (:40610).
+    prefix)"; "oxamoyl (preferred prefix)"; "sulfamoyl
+    (preselected prefix)"; "butanimidoyl (PIN)".
     The shared converter used to strip '-ic' to '-yl' ('carbamyl').
     """
 
@@ -270,7 +270,7 @@ class TestAcidToAcylOylEndings:
 # ============================================================================
 
 class TestAmineToPrefix:
-    """Tests for _amine_to_prefix helper."""
+    """Tests for _amine_to_prefix() helper."""
 
     def test_methylamine(self):
         assert _amine_to_prefix("methylamine") == "methyl"
@@ -364,7 +364,7 @@ class TestEdgeCases:
 # ============================================================================
 
 class TestJoinComponents:
-    """Tests for _join_components hyphenation helper."""
+    """Tests for _join_components() hyphenation helper."""
 
     def test_letter_digit_boundary(self):
         assert _join_components("carbonyl", "2-amino") == "carbonyl-2-amino"
@@ -416,7 +416,7 @@ class TestJoinComponents:
 # ============================================================================
 
 class TestDoubleSuffixGuardAte:
-    """Tests for double-suffix prevention in _acid_to_ate."""
+    """Tests for double-suffix prevention in _acid_to_ate()."""
 
     def test_already_ate_returns_unchanged(self):
         assert _acid_to_ate("propanoate") == "propanoate"
@@ -434,7 +434,7 @@ class TestDoubleSuffixGuardAte:
         assert _acid_to_ate("hexanoate") == "hexanoate"
 
 class TestDoubleSuffixGuardAmide:
-    """Tests for double-suffix prevention in _acid_to_amide."""
+    """Tests for double-suffix prevention in _acid_to_amide()."""
 
     def test_already_amide_returns_unchanged(self):
         assert _acid_to_amide("propanamide") == "propanamide"
@@ -511,7 +511,7 @@ class TestGlycosideAssemblyHyphenation:
 # ============================================================================
 
 class TestLooksLikeAcidName:
-    """Tests for _looks_like_acid_name shared pre-validator."""
+    """Tests for _looks_like_acid_name() shared pre-validator."""
 
     def test_propanoic_acid_returns_true(self):
         assert _looks_like_acid_name("propanoic acid") is True
@@ -548,7 +548,7 @@ class TestLooksLikeAcidName:
 
 
 class TestLooksLikeConvertibleName:
-    """Tests for _looks_like_convertible_name broader validator."""
+    """Tests for _looks_like_convertible_name() broader validator."""
 
     def test_acid_name_returns_true(self):
         assert _looks_like_convertible_name("propanoic acid") is True
@@ -722,7 +722,7 @@ class TestOpsinAcidStemAcylConversion:
 
 
 class TestAssemblyTokenValidation:
-    """Tests for _validate_assembly_tokens ."""
+    """Tests for _validate_assembly_tokens."""
 
     def test_all_fragments_represented(self):
         """Assembly containing tokens from all fragments passes validation."""

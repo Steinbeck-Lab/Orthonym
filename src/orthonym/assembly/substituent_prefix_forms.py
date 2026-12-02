@@ -1,6 +1,6 @@
 """a phase substituent prefix-form table for non-principal FG-bearing substituents.
 
-Per IUPAC 2013 § + §, a NON-PRINCIPAL functional group MUST be
+Per IUPAC 2013 §+ §a NON-PRINCIPAL functional group MUST be
 expressed via its IUPAC-defined prefix form when it appears as a substituent:
 
     -C(=O)OCH3 -> methoxycarbonyl
@@ -25,11 +25,11 @@ amide carbamoyl forms + carbamate orientation-checking form);
 mirrors ``rules/polyfunctional.get_fg_prefix_form`` per internal notes + RESEARCH
 
 All functions are PURE: read-only on (mol, atoms, principal_chain);
-no side effects; no pool.add; no MolecularFeatures mutation. Per internal notes
- inheritance from a phase + a phase.
+no side effects; no pool.add(); no MolecularFeatures mutation. Per internal notes
+inheritance from a phase + a phase.
 
 None-guard for principal_chain: per RESEARCH, every lifted function adds
-``chain_set = set(principal_chain) if principal_chain else set`` at entry,
+``chain_set = set(principal_chain) if principal_chain else set()`` at entry,
 allowing the Tier-0.5 caller to pass principal_chain=None for sub-fragment
 context (the substituent has no principal-chain).
 """
@@ -141,7 +141,7 @@ def _has_unrecognised_class_group(mol, atoms) -> bool:
     other than a nitro group.
 
     Such a group is a characteristic group that can outrank the principal group of the
-    molecule "Seniority order for classes", the Blue Book). A group the
+    molecule ("Seniority order for classes", the Blue Book). A group the
     perception recognises is ranked by the producer that chose the parent, so naming it here
     as part of a prefix is consistent with that choice. A group it does not know (an O-alkyl
     thiocarbamate 'COC(=S)N-', an O-alkyl dithiocarbonate) is invisible to the ranking and
@@ -190,7 +190,7 @@ def _structural_aryloxy_prefix(mol, aryl_atoms, attach_carbon: int) -> Optional[
     ``aryl_atoms`` is the whole aryl fragment (the ring system and everything hanging off
     it), ``attach_carbon`` the aromatic carbon bonded to the ether oxygen. The group is
     named as a substituent through the shared cascade and cited as an R-oxy prefix, a
-    decorated benzene contracting to 'phenoxy', the Blue Book)."""
+    decorated benzene contracting to 'phenoxy' (the Blue Book)."""
     from ..errors import is_refusal_sentinel
     from .substituent_enumerator import alkoxy_prefix_from_substituent, name_substituent
 
@@ -209,7 +209,7 @@ def get_alkoxy_prefix(
     ether_atoms: tuple,
     principal_chain: Optional[List[int]] = None,
 ) -> Optional[str]:
-    """Determine the alkoxy prefix for an ether (IUPAC /.
+    """Determine the alkoxy prefix for an ether (IUPAC /).
 
     The ether SMARTS ``[OX2]([CX4])[CX4]`` matches both carbons.
     We need to determine which side is the substituent (smaller/not in chain)
@@ -264,7 +264,7 @@ def get_alkoxy_prefix(
 
     # Case A: O -> aromatic ring C. A BARE phenyl -> retained 'phenoxy'
     #. A SUBSTITUTED aryloxy ring MUST carry its ring substituents
-    # /: the old unconditional 'phenoxy' silently DROPPED them
+    # (/): the old unconditional 'phenoxy' silently DROPPED them
     # (4-chlorophenoxy -> 'phenoxy'), an atom-drop the OPSIN self-consistency
     # gate suppresses to 'unknown' WITH Java and SHIPS wrong without it. The old
     # blanket fallback also mis-named EVERY other aromatic ether 'phenoxy'
@@ -294,7 +294,7 @@ def get_alkoxy_prefix(
                 return dec[:-6] + "phenoxy"
             if dec.endswith("yl"):
                 # decorated heteroaryl: 'pyridin-2-yl' -> '(pyridin-2-yl)oxy'
-                # / the Blue Book "(pyridin-2-yl)oxy (preferred prefix)";
+                # (/ the Blue Book "(pyridin-2-yl)oxy (preferred prefix)";
                 # the Blue Book "(5-chloropyridin-2-yl)oxy"). The locant-bearing free
                 # valence keeps the whole '-yl' inside marks (F-spell-oxy).
                 from .substituent_enumerator import alkoxy_prefix_from_substituent
@@ -303,7 +303,7 @@ def get_alkoxy_prefix(
         # dec is None -> a BARE ring (decorated_ring_substituent_name only handles
         # DECORATED rings). Bare benzene contracts to the retained 'phenoxy'; a bare
         # heteroaryl or fused-aryl ring is named from its full aromatic ring SYSTEM
-        # as '<ring>-yloxy' (W8-P2 Task 2.1, / instead of being
+        # as '<ring>-yloxy' (W8-P2 Task 2.1, /) instead of being
         # dropped (the drop shipped a bare-parent name like 'ethanoic acid' gate-off).
         # Atom-drop veto: name ONLY when the perceived aromatic ring system is exactly
         # the collected fragment — any undecorated extra atom means an unhandled
@@ -323,7 +323,7 @@ def get_alkoxy_prefix(
             # branch above names. Declining here made the caller drop the whole aryloxy
             # group ('butanoic acid' for 4-[(5-chloroquinolin-8-yl)oxy]butanoic acid), so the
             # group is named from its structure through the substituent namer instead:
-            # '[(5-chloroquinolin-8-yl)oxy]', the Blue Book; the Blue Book
+            # '[(5-chloroquinolin-8-yl)oxy]' (the Blue Book
             # '(5-chloropyridin-2-yl)oxy'). Fail closed (None) when it cannot be named.
             return _structural_aryloxy_prefix(mol, frag, sub_carbon)
         if all_carbon_6 and len(_sys) == 6:
@@ -332,7 +332,7 @@ def get_alkoxy_prefix(
         _nm = get_ring_substituent_name(mol, tuple(_sys), sub_carbon)
         if _nm and _nm.endswith("yl") and _nm != "phenyl":
             # '(naphthalen-1-yl)oxy' / '(quinolin-2-yl)oxy' — the bare ring
-            # '-yl' keeps its enclosing marks, the Blue Book);
+            # '-yl' keeps its enclosing marks (the Blue Book);
             # a locant-free carbocycle concatenates ('cyclohexyloxy', the Blue Book)
             # (F-spell-oxy).
             from .substituent_enumerator import alkoxy_prefix_from_substituent
@@ -347,7 +347,7 @@ def get_alkoxy_prefix(
     if _aryl_ether is not None:
         return _aryl_ether
 
-    # /: the R side of the ether may itself be an
+    # / the R side of the ether may itself be an
     # ether/thioether-bearing (replacement-numbered) chain, e.g.
     # -O-CH2CH2-O-CH3 -> '(2-methoxyethoxy)'. A bare carbon count would DROP
     # the interior heteroatom (constitutionally WRONG: -> 'propoxy'). When the
@@ -401,7 +401,7 @@ def get_alkoxy_prefix(
     # four C4H9 groups, so (CH3)3C-O-, (CH3)2CH-CH2-O-, CH3-CH2-CH(CH3)-O- and
     # CH3-[CH2]3-O- were ALL named 'butoxy': one string for four different
     # molecules. The Blue Book gives each its own preferred prefix
-    #, BB 27665-27691) and composed_alkoxy_prefix spells that table.
+    # (the Blue Book) and composed_alkoxy_prefix spells that table.
     from .substituent_enumerator import (
         composed_alkoxy_prefix,
         composed_prefix_organyl_name,
@@ -417,14 +417,14 @@ def get_alkoxycarbonyl_prefix(
     ester_atoms: tuple,
     principal_chain: Optional[List[int]] = None,
 ) -> Optional[str]:
-    """Generate alkoxycarbonyl prefix for ester-as-non-principal-group (IUPAC.
+    """Generate alkoxycarbonyl prefix for ester-as-non-principal-group (IUPAC).
 
-    Per IUPAC, when an ester group ``-C(=O)-O-R`` is not the principal
+    Per IUPAC when an ester group ``-C(=O)-O-R`` is not the principal
     characteristic group, it is expressed as an alkoxycarbonyl prefix::
 
-        -COOCH3 -> methoxycarbonyl
-        -COOC2H5 -> ethoxycarbonyl
-        -COOPh -> phenoxycarbonyl
+        -COOCH3   -> methoxycarbonyl
+        -COOC2H5  -> ethoxycarbonyl
+        -COOPh    -> phenoxycarbonyl
 
     Lifted from rules/polyfunctional._get_alkoxycarbonyl_prefix verbatim with a
     NEW None-guard at function entry per a phase RESEARCH: when
@@ -454,16 +454,16 @@ def get_alkoxycarbonyl_prefix(
 
     # Guard 2: orientation check — alkoxycarbonyl only applies when the
     # carbonyl C is on or bonded to the principal chain, meaning the ester
-    # extends as -C(=O)-O-R away from the chain. When the ester O is on
+    # extends as -C(=O)-O-R away from the chain.  When the ester O is on
     # the chain instead (chain-O-C(=O)-R), the ester is an acyloxy
-    # substituent, handled by _check_for_acyloxy in composer.py.
+    # substituent, handled by _check_for_acyloxy() in composer.py.
     carbonyl_c = ester_atoms[0]
     ester_o = ester_atoms[2] if len(ester_atoms) > 2 else None
     if chain_set and ester_o is not None:
         c_on_chain = carbonyl_c in chain_set
         o_on_chain = ester_o in chain_set
         if c_on_chain:
-            # W2F-P2 method (1), BB 31958-31962): a CHAIN-MEMBER
+            # W2F-P2 (method (1), the Blue Book): a CHAIN-MEMBER
             # ester carbonyl is expressed substitutively as oxo + alkoxy on the
             # acid parent ('5-butoxy-2-methyl-5-oxopentanoic acid'), never as
             # R-oxycarbonyl (double-counts the carbonyl carbon = names a
@@ -506,7 +506,7 @@ def get_alkoxycarbonyl_prefix(
     alkyl_set = set(alkyl_atoms)
 
     # The two retained shapes, proved on the fragment itself: an UNSUBSTITUTED phenyl
-    # ('phenoxycarbonyl') and an UNSUBSTITUTED benzyl ('(benzyloxy)carbonyl', BB 18116).
+    # ('phenoxycarbonyl') and an UNSUBSTITUTED benzyl ('(benzyloxy)carbonyl', the Blue Book).
     # They used to be recognised from the first alkyl atom alone, so a tolyl, a naphthyl,
     # a 4-methylbenzyl or a 2-phenylethyl ester was spelled 'phenoxycarbonyl' or
     # '(benzyloxy)carbonyl' with the rest of the group dropped.
@@ -529,7 +529,7 @@ def get_alkoxycarbonyl_prefix(
             return "(benzyloxy)carbonyl"
 
     # Guard 3: the alkyl (OR) fragment must be pure carbon (no heteroatoms)
-    # for simple alkoxycarbonyl naming. Heteroatom-containing fragments
+    # for simple alkoxycarbonyl naming.  Heteroatom-containing fragments
     # (e.g., amino acid side chains) need complex naming beyond the scope
     # of this prefix generator.
     has_heteroatom = any(
@@ -568,7 +568,7 @@ def get_alkoxycarbonyl_prefix(
     # the group actually BEING that chain, and every other group is named from its
     # structure, through the same BB-cited primitives the composed prefixes use:
     # "Partial esters of polybasic acids" (the Blue Book), method (1),
-    # '2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)'; (BB 27667-27691) for the
+    # '2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)'; (the Blue Book) for the
     # alkoxy part, with its retained contractions ('tert-butoxy') and the enclosing marks
     # of a compound alkoxy ('[(propan-2-yl)oxy]carbonyl').
     from .substituent_naming import fragment_is_linear_terminal_alkyl
@@ -587,8 +587,8 @@ def get_alkoxycarbonyl_prefix(
         return f"{enclose_if_compound(alkoxy)}carbonyl"
 
     # Build the alkoxycarbonyl name from ALKOXY_NAMES (same table as ethers).
-    # "Parentheses" (the Blue Book): "Parentheses are used around compound... prefixes":
-    # '[(pentyloxy)carbonyl]', while the contracted 'methoxy'... 'butoxy' are simple.
+    # "Parentheses" (the Blue Book): "Parentheses are used around compound ... prefixes":
+    # '[(pentyloxy)carbonyl]', while the contracted 'methoxy' ... 'butoxy' are simple.
     from .naming_utils import enclose_if_compound
     if carbon_count in ALKOXY_NAMES:
         return f"{enclose_if_compound(ALKOXY_NAMES[carbon_count])}carbonyl"
@@ -630,7 +630,7 @@ def get_alkoxycarbonimidoyl_prefix(
     principal_chain: Optional[List[int]] = None,
 ) -> Optional[str]:
     """Generate R-oxycarbonimidoyl prefix for an imidate (iminoester) as a
-    non-principal group (IUPAC /.
+    non-principal group (IUPAC /).
 
     Per the Blue Book, ``carbonimidoyl`` is the divalent acyl prefix
     ``-C(=NH)-`` (cf. ``C-hydroxycarbonimidoyl`` for ``-C(=NH)-OH``,
@@ -638,12 +638,12 @@ def get_alkoxycarbonimidoyl_prefix(
     principal characteristic group (e.g. a senior carboxylic acid outranks it),
     is therefore expressed as an ``R-oxycarbonimidoyl`` prefix::
 
-        -C(=NH)OCH3 -> methoxycarbonimidoyl
-        -C(=NH)OC2H5 -> ethoxycarbonimidoyl
-        -C(=NH)OPh -> phenoxycarbonimidoyl
+        -C(=NH)OCH3   -> methoxycarbonimidoyl
+        -C(=NH)OC2H5  -> ethoxycarbonimidoyl
+        -C(=NH)OPh    -> phenoxycarbonimidoyl
         -C(=NH)OCH2Ph -> (benzyloxy)carbonimidoyl
 
-    This is the exact analogue of:func:`get_alkoxycarbonyl_prefix` (the ester
+    This is the exact analogue of :func:`get_alkoxycarbonyl_prefix` (the ester
     row): the OR fragment is named identically (that side is C=O vs C=NH
     agnostic); only the double-bonded heteroatom differs, so the suffix is
     ``carbonimidoyl`` instead of ``carbonyl``. All of the ester row's guards
@@ -656,7 +656,7 @@ def get_alkoxycarbonimidoyl_prefix(
             ``[CX3](=[NX2H1])[OX2][#6]``:
             ``(carbonyl_C, imino_N, ester_O, alkyl_C)``. Note position [1] is
             the imino nitrogen (not a carbonyl oxygen); the shared ester helpers
-            :func:`parse_ester_fragments` /:func:`is_lactone` use only tuple
+            :func:`parse_ester_fragments` / :func:`is_lactone` use only tuple
             positions [0] and [2], so the tuple is directly reusable.
         principal_chain: Atom indices of the principal chain; may be None for
             the Tier-0.5 sub-fragment caller (mirrors the ester generator).
@@ -752,7 +752,7 @@ def get_alkoxycarbonimidoyl_prefix(
     # (composed_prefix_organyl_name -> composed_alkoxy_prefix), NEVER a carbon
     # COUNT: a count cannot tell propyl from propan-2-yl / prop-2-en-1-yl, so the
     # refuted ALKOXY_NAMES[count] table named four different C3/C4 groups with
-    # one string (this file's own C4d/F-spell-oxy notes,:319/:1213). The
+    # one string (this file's own C4d/F-spell-oxy notes). The
     # primitive returns the correct alkoxy or None (fail closed). ``sub_carbon``
     # is the SMARTS alkyl_C (deterministic), NOT ``alkyl_atoms[0]`` — that is a
     # set-ordered BFS whose first element varies with SMILES numbering.
@@ -778,8 +778,8 @@ def get_alkoxycarbonimidoyl_prefix(
     from .naming_utils import needs_brackets
     if needs_brackets(alkoxy):
         return None
-    # / (BB 30020, 33425; the (PIN) example
-    # '4-(C-hydroxycarbonimidoyl)benzoic acid' at BB 30033): the italic 'C'
+    # / (the Blue Book; the (PIN) example
+    # '4-(C-hydroxycarbonimidoyl)benzoic acid' at the Blue Book): the italic 'C'
     # locant is REQUIRED on a substituted carbonimidoyl prefix "to prevent
     # possible ambiguity with N-substitution" (=N-OR). Every BB
     # substituted-carbonimidoyl prefix carries it (C-hydroxy/C-amino/C-chloro/
@@ -793,12 +793,12 @@ def get_sulfinyl_prefix(
     principal_chain: Optional[List[int]] = None,
     suffix: str = "sulfinyl",
 ) -> Optional[str]:
-    """Generate (alkyl)sulfinyl prefix for sulfoxide as non-principal group (IUPAC.
+    """Generate (alkyl)sulfinyl prefix for sulfoxide as non-principal group (IUPAC).
 
     -6I added the ``suffix`` param (default "sulfinyl" -> backward-
     compatible); pass "seleninyl"/"tellurinyl" for the Se/Te oxide analogues.
 
-    IUPAC: ``R-S(=O)-R'`` when not the principal group is expressed as
+    IUPAC ``R-S(=O)-R'`` when not the principal group is expressed as
     an (alkyl)sulfinyl prefix on the parent chain.
 
     SMARTS ``[SX3](=[OX1])([#6])[#6]`` matches (S, O, C1, C2).
@@ -843,7 +843,7 @@ def get_sulfinyl_prefix(
         sub_carbon = c1 if frag1 <= frag2 else c2
 
     # Wave2: the PIN prefix is the ACID-STEM form built on the
-    # parent hydride ('methanesulfinyl', BB 18284/28150-verbatim family;
+    # parent hydride ('methanesulfinyl', the Blue Book-verbatim family;
     # 'methylsulfinyl' is the non-PIN alternative). The side classifier also
     # supplies the constitution guard the old carbons_only count lacked (a
     # branched or hetero-bearing R' was silently flattened to a linear alkyl
@@ -889,9 +889,9 @@ def get_sulfonyl_prefix(
     principal_chain: Optional[List[int]] = None,
     suffix: str = "sulfonyl",
 ) -> Optional[str]:
-    """Generate (alkyl)sulfonyl prefix for sulfone as non-principal group (IUPAC.
+    """Generate (alkyl)sulfonyl prefix for sulfone as non-principal group (IUPAC).
 
-    IUPAC: ``R-S(=O)(=O)-R'`` when not the principal group is expressed
+    IUPAC ``R-S(=O)(=O)-R'`` when not the principal group is expressed
     as an (alkyl)sulfonyl prefix on the parent chain. -6I added the
     ``suffix`` param (default "sulfonyl"); pass "selenonyl"/"telluronyl" for the
     Se/Te oxide analogues.
@@ -938,19 +938,19 @@ def get_sulfonyl_prefix(
         sub_carbon = c1 if frag1 <= frag2 else c2
 
     # Wave2: ACID-STEM PIN form + constitution guard — see
-    # get_sulfinyl_prefix ('2-(methanesulfonyl)ethan-1-ol', BB 28150 verbatim).
+    # get_sulfinyl_prefix ('2-(methanesulfonyl)ethan-1-ol', the Blue Book verbatim).
     return _acid_stem_oxide_prefix(mol, sub_carbon, sulfur_idx, suffix)
 
 
 def _acyl_on_chalcogen_name(mol, acyl_c: int, chalcogen_idx: int) -> Optional[str]:
     """Name the R-CO- group bonded to a chalcogen as an acyl prefix stem
-     'acetylsulfanyl', BB 18128).
+    ('acetylsulfanyl', the Blue Book).
 
     v1 scope (None outside it, fail-closed): the acyl carbon carries exactly
     one terminal =O, the single chalcogen link, and at most one R; R is either
     an unsubstituted LINEAR acyclic all-carbon chain -> retained formyl/acetyl
     or systematic alkanoyl via rules/acid_halides._build_acyl_name
-     — the single acyl-name authority, NOT a local table — or an
+    — the single acyl-name authority, NOT a local table — or an
     unsubstituted phenyl -> retained 'benzoyl'.
     """
     atom = mol.GetAtomWithIdx(acyl_c)
@@ -974,7 +974,7 @@ def _acyl_on_chalcogen_name(mol, acyl_c: int, chalcogen_idx: int) -> Optional[st
         if b.GetBondTypeAsDouble() in (1.0, 1.5) and other.GetSymbol() == "C":
             r_side.append(other.GetIdx())
             continue
-        return None  # =S, N, second O-function, charged O,... -> fail-closed
+        return None  # =S, N, second O-function, charged O, ... -> fail-closed
     if len(oxo) != 1 or len(r_side) > 1:
         return None
 
@@ -1044,9 +1044,9 @@ def get_sulfanyl_prefix(
     suffix: str = "sulfanyl",
 ) -> Optional[str]:
     """Generate (alkyl)sulfanyl/selanyl/tellanyl prefix for a chalcogen ether as
-    non-principal group (IUPAC /.
+    non-principal group (IUPAC /).
 
-    IUPAC: ``R-S-R'`` (or ``R-Se-R'`` / ``R-Te-R'``) when not the
+    IUPAC ``R-S-R'`` (or ``R-Se-R'`` / ``R-Te-R'``) when not the
     principal group is expressed as an (alkyl)chalcogenyl prefix on the parent
     chain. The algorithm is chalcogen-agnostic (it walks the C neighbours of the
     chalcogen atom at ``thioether_atoms[0]``); only the suffix differs:
@@ -1121,7 +1121,7 @@ def get_sulfanyl_prefix(
         frag2 = _count_fragment_atoms(mol, c2, {sulfur_idx})
         sub_carbon = c1 if frag1 <= frag2 else c2
 
-    # W2F-P2, BB 18128): acyl-on-chalcogen. When the substituent-side
+    # W2F-P2 (the Blue Book): acyl-on-chalcogen. When the substituent-side
     # carbon bears a =O/=S it is an ACYL group (thioester S-side); the alkyl
     # counter below would collapse the carbonyl into the alkyl count
     # ('ethylsulfanyl' for CH3-CO-S- — a DIFFERENT molecule). Name it as the
@@ -1144,20 +1144,20 @@ def get_sulfanyl_prefix(
             # Outside the v1 scope of ``_acyl_on_chalcogen_name`` (a substituted or ring acyl:
             # 'hydroxyacetyl', 'cyclohexanecarbonyl'): the shared acyl-prefix authority of the
             # chalcogen cations (the neutral acid named, then acid -> acyl). Such an acyl is a
-            # compound prefix, enclosed before the chalcogen stem, section
-            # " Parentheses", the Blue Book: "Parentheses are used around compound
-            #... and complex... prefixes"). The acyl name may carry marks of its own (a
+            # compound prefix, enclosed before the chalcogen stem (section
+            # "Parentheses", the Blue Book: "Parentheses are used around compound
+            # ... and complex ... prefixes"). The acyl name may carry marks of its own (a
             # stereodescriptor '(2E,4E)-hexa-2,4-dienoyl', a substituent '3-(4-chlorophenyl)
             # propanoyl'): its enclosing mark then takes the next place of the order of
-            # (" Multiple types of enclosing marks",:7446: "the nesting order is as
-            # follows: {[({})]}, etc."), and (:7509) says "When the nesting
+            # ("Multiple types of enclosing marks",: "the nesting order is as
+            # follows: {[({[( )]})]}, etc."), and () says "When the nesting
             # order given in results in consecutive enclosing marks of the same level,
             # the next level of enclosing mark is used": '[(2E,4E)-hexa-2,4-dienoyl]sulfanyl',
             # as the book prints an acyl group on sulfur '1-[(acetylperoxy)sulfanyl]ethan-1-one
-            # (PIN)' (section " Diacyl derivatives of trioxidane and chalcogen
-            # analogues",:32358, example:32368). A literal '(' put a parenthesis
+            # (PIN)' (section "Diacyl derivatives of trioxidane and chalcogen
+            # analogues", example). A literal '(' put a parenthesis
             # directly inside a parenthesis.
-            # A simple acyl prefix stays bare: 'carbamoylamino (preferred prefix)' (:33344), not '(carbamoyl)'.
+            # A simple acyl prefix stays bare: 'carbamoylamino (preferred prefix)', not '(carbamoyl)'.
             from ..rules.ions import _acyl_on_chalcogen_prefix
             from .naming_utils import enclose_if_compound
             acyl = _acyl_on_chalcogen_prefix(mol, sub_carbon, sulfur_idx)
@@ -1167,7 +1167,7 @@ def get_sulfanyl_prefix(
             return None
         return f"{acyl}{suffix}"
 
-    # C2-A /: name the arm RECURSIVELY as a substituent
+    # C2-A (/): name the arm RECURSIVELY as a substituent
     # group instead of by carbon-count. The old get_alkyl_name(carbon_count)
     # collapsed every arm to a saturated linear alkyl — allyl -> 'propyl',
     # isobutyl -> 'butyl', 2-hydroxyethyl -> 'ethyl', phenyl -> 'hexyl' — all
@@ -1186,12 +1186,12 @@ def get_sulfanyl_prefix(
     if not arm:
         return None  # fail closed: un-nameable arm -> caller drops ->
 
-    #: a COMPLEX arm (locants / compound: prop-2-en-1-yl, 2-methylpropyl,
+    # a COMPLEX arm (locants / compound: prop-2-en-1-yl, 2-methylpropyl,
     # 2-hydroxyethyl, penta-1,4-dien-3-yl) is enclosed BEFORE the chalcogen stem
-    # (BB 25713 '(prop-2-en-1-yl)cyclohexane'; BB 27836 '[(penta-1,4-dien-3-yl)
+    # (the Blue Book '(prop-2-en-1-yl)cyclohexane'; the Blue Book '[(penta-1,4-dien-3-yl)
     # sulfanyl]cyclobutane'). A SIMPLE arm (methyl/ethyl/propyl/phenyl/cyclopentyl)
     # stays bare -> 'methylsulfanyl' (byte-identical to the old plain-alkyl output;
-    # BB 27828). The caller (format_fg_prefix / composer) supplies the OUTER
+    # the Blue Book). The caller (format_fg_prefix / composer) supplies the OUTER
     # enclosure + locant and escalates '(...)sulfanyl' -> '[(...)sulfanyl]'.
     if is_complex_substituent(arm):
         arm = apply_enclosing_marks(arm, -1)
@@ -1203,7 +1203,7 @@ def get_alkoxysulfinyl_prefix(
     s_idx: int,
     attach_idx: int,
 ) -> Optional[str]:
-    """Build the O-alkyl (alkoxy)sulfinyl compound prefix /.
+    """Build the O-alkyl (alkoxy)sulfinyl compound prefix (/).
 
     For an S(=O) centre attached to the parent through ``attach_idx`` and
     carrying exactly ONE ``-O-alkyl`` arm and the single ``=O`` oxo (no C
@@ -1273,7 +1273,7 @@ def get_phosphoryl_prefix(
     p_idx: int,
     attach_idx: int,
 ) -> Optional[str]:
-    """Build the [(...)phosphoryl] additive compound prefix /.
+    """Build the [(...)phosphoryl] additive compound prefix (/).
 
     For a ``P(=O)`` centre attached to the parent through ``attach_idx``, name
     every remaining (non-oxo, non-attachment) P substituent as a substitutive
@@ -1379,8 +1379,8 @@ def _alkoxy_name_for_branch(
     # propan-2-yl became n-'propoxy'. Only methyl was right, and only by
     # coincidence. PERCEIVE the branch instead, through the same BB-cited
     # primitives the rest of the composed-prefix system uses --
-    # tabulates the morphology (BB 27667-27691) and composed_alkoxy_prefix
-    # spells it, including the retained contraction tert-butoxy (BB 27679,
+    # tabulates the morphology (the Blue Book) and composed_alkoxy_prefix
+    # spells it, including the retained contraction tert-butoxy (the Blue Book,
     # "not tert-butyloxy").
     if not visited:
         return None
@@ -1405,7 +1405,7 @@ def _name_alkyl_branch_from_atom(
     Used by the 3 NEW a phase Plan-02-02 generators to name the alkyl
     portion attached to the amide-N or carbamate-N/O. The carbon count is
     derived from a BFS over the fragment (carbons only); ``get_alkyl_name``
-    maps the count to the IUPAC stem ("methyl", "ethyl", "propyl",...).
+    maps the count to the IUPAC stem ("methyl", "ethyl", "propyl", ...).
 
     Heteroatom-bearing alkyl fragments return None (the caller falls through
     to a different prefix form).
@@ -1484,13 +1484,13 @@ def get_n_alkyl_carbamoyl_prefix(
 ) -> Optional[str]:
     """Generate (alkyl)carbamoyl prefix for secondary-amide-as-substituent.
 
-    Per IUPAC, when a secondary amide ``-C(=O)NHR`` is not the
+    Per IUPAC when a secondary amide ``-C(=O)NHR`` is not the
     principal group AND attached to the parent through the carbonyl-C,
     the prefix form is ``(alkyl)carbamoyl`` -- the carbamoyl N is the sole
     substitutable locus, so its italic N-locant is omitted::
 
-        -C(=O)NHCH3 -> methylcarbamoyl
-        -C(=O)NHC2H5 -> ethylcarbamoyl
+        -C(=O)NHCH3   -> methylcarbamoyl
+        -C(=O)NHC2H5  -> ethylcarbamoyl
 
     Returns None for:
 
@@ -1547,20 +1547,20 @@ def get_n_alkyl_carbamoyl_prefix(
     if not alkyl_name:
         return None
 
-    # (the Blue Book) "Parentheses (round brackets)... are used
-    # to enclose multiplied components that are:... (b) simple substituent
+    # (the Blue Book) "Parentheses (round brackets) ... are used
+    # to enclose multiplied components that are: ... (b) simple substituent
     # prefixes modified by 'ene' and 'yne' endings and that have locants"
-    # (:7104, example 'di(prop-1-en-2-yl)' (preferred prefix)). Until the bond-
+    # (example 'di(prop-1-en-2-yl)' (preferred prefix)). Until the bond-
     # order guard above was fixed, every name reaching this interpolation was a
     # bare saturated stem ('propyl') that needs no marks; now that an alkenyl /
     # alkynyl / located prefix can arrive, it must be enclosed or the locant
     # runs into the 'carbamoyl' that follows it. enclose_if_compound is a no-op
     # for a simple stem, so every pre-existing name stays byte-identical.
     #
-    #: the N-substituent of a 'carbamoyl' prefix is cited WITHOUT
+    # the N-substituent of a 'carbamoyl' prefix is cited WITHOUT
     # an italic N-locant -- the carbamoyl N is the sole substitutable locus, so
     # the locant is omitted per. BB PINs: 'methylcarbamoyl',
-    # '(4-nitrophenyl)carbamoyl' (:30400), 'phenylcarbamoyl' (:30396). The
+    # '(4-nitrophenyl)carbamoyl', 'phenylcarbamoyl'. The
     # italic-N form ('N-methylcarbamoyl') appears NOWHERE in the Blue Book.
     return f"{enclose_if_compound(alkyl_name)}carbamoyl"
 
@@ -1572,14 +1572,14 @@ def get_n_n_dialkyl_carbamoyl_prefix(
 ) -> Optional[str]:
     """Generate (dialkyl)carbamoyl prefix for tertiary-amide-as-substituent.
 
-    Per IUPAC (italic N-locants omitted,; the second
-    substituent of a mixed pair is enclosed per::
+    Per IUPAC (italic N-locants omitted, the second
+    substituent of a mixed pair is enclosed per)::
 
-        -C(=O)N(CH3)2 -> dimethylcarbamoyl
-        -C(=O)N(CH3)(C2H5) -> ethyl(methyl)carbamoyl (alphabetized)
-        -C(=O)N(C2H5)2 -> diethylcarbamoyl
+        -C(=O)N(CH3)2      -> dimethylcarbamoyl
+        -C(=O)N(CH3)(C2H5) -> ethyl(methyl)carbamoyl  (alphabetized)
+        -C(=O)N(C2H5)2     -> diethylcarbamoyl
 
-    BB PIN witness: ``5-methyl-2-[methyl(phenyl)carbamoyl]benzoic acid`` (:32957).
+    BB PIN witness: ``5-methyl-2-[methyl(phenyl)carbamoyl]benzoic acid``.
 
     Returns None for cyclic tertiary amide, backbone amide, or N-attached
     orientation (same gates as ``get_n_alkyl_carbamoyl_prefix``).
@@ -1618,16 +1618,16 @@ def get_n_n_dialkyl_carbamoyl_prefix(
     # 'di', NOT 'bis': (the Blue Book) reserves 'bis'/'tris' for
     # "(a) compound or complex (i.e. substituted) prefixes" -- every clause of
     # it is gated on the component being SUBSTITUTED, and an unsubstituted
-    # alkenyl prefix is not. (b) (:7104) supplies the parentheses, and
-    # BB:38230 carries the PIN '1,1-dimethyl-3,4-di(prop-1-en-2-yl)germolane'.
+    # alkenyl prefix is not. supplies the parentheses, and
+    # the Blue Book carries the PIN '1,1-dimethyl-3,4-di(prop-1-en-2-yl)germolane'.
     if alkyl1 == alkyl2:
         from .naming_utils import multiplied_component
         return f"{multiplied_component(2, alkyl1, enclose_if_compound(alkyl1))}carbamoyl"
 
     # Mixed pair, alphabetized ascending -> '{lower}({higher})carbamoyl'.
-    #: the first cited N-substituent has no enclosing marks unless
+    # the first cited N-substituent has no enclosing marks unless
     # it carries a locant (enclose_if_compound); the second is ALWAYS enclosed,
-    # escalating (-> [ if it already contains parentheses.
+    # escalating ( -> [ if it already contains parentheses.
     if alpha_sort_key(alkyl1) < alpha_sort_key(alkyl2):
         first, second = alkyl1, alkyl2
     else:
@@ -1637,7 +1637,7 @@ def get_n_n_dialkyl_carbamoyl_prefix(
 
 
 def _urea_distal_n(mol, urea_atoms, principal_chain) -> Optional[int]:
-    """ proximal/distal disambiguation for a urea substituent.
+    """proximal/distal disambiguation for a urea substituent.
 
     A urea substituent ``parent-N(H?)-C(=O)-N(H?)(R?)`` attaches to the parent
     through the PROXIMAL N; the DISTAL N carries the substituents that decorate
@@ -1718,13 +1718,13 @@ def _carbamoyl_with_distal_substituents(
     Unsubstituted distal N -> ``"carbamoyl"``. Substituted -> the substituents
     cited with plain di-/tri- multipliers, alphanumerically ordered, prefixed
     to ``carbamoyl`` (``methylcarbamoyl`` / ``dimethylcarbamoyl``; the enclosed
-    carbamoyl form drops N-locants per BB 33354). Any un-nameable substituent
+    carbamoyl form drops N-locants per the Blue Book). Any un-nameable substituent
     -> None (fail closed).
 
     ``stem`` selects the acyl: ``"carbamoyl"`` for urea or
-    ``"carbamothioyl"`` for thiourea:33489 lists the
+    ``"carbamothioyl"`` for thiourea (lists the
     unsubstituted ``carbamothioylamino``; ``carbamothioyl`` itself is a
-    retained preferred prefix per:30869 and:33198,
+    retained preferred prefix per and
     *"carbamothioyl (not thiocarbamoyl) for -CS-NH2"*). Defaulted so the urea
     caller is byte-identical.
     """
@@ -1755,7 +1755,7 @@ def _carbamoyl_with_distal_substituents(
 def get_n_substituted_carbamoylamino_prefix(
     mol, atoms: tuple, principal_chain: Optional[List[int]] = None
 ) -> Optional[str]:
-    """: ``-NH-CO-NR2`` substituent -> ``(carbamoyl-decorated)amino``.
+    """``-NH-CO-NR2`` substituent -> ``(carbamoyl-decorated)amino``.
 
     Replaces the fixed ``PREFIX_FORMS['urea'] = 'carbamoylamino'`` with a
     dynamic builder that enumerates the distal N's substituents:
@@ -1763,7 +1763,7 @@ def get_n_substituted_carbamoylamino_prefix(
       * unsubstituted distal N -> ``"carbamoylamino"`` (BB preselected prefix,
         NOT 'ureido'/'3-methylureido');
       * substituted distal N -> ``"(methylcarbamoyl)amino"`` /
-        ``"(dimethylcarbamoyl)amino"`` (compound-prefix enclosure,;
+        ``"(dimethylcarbamoyl)amino"`` (compound-prefix enclosure);
       * un-nameable distal substituent or ambiguous orientation -> None
         (fail closed).
     """
@@ -1825,12 +1825,12 @@ def _chalcogen_of_thiourea_match(mol, atoms: tuple) -> Optional[str]:
 def get_n_substituted_carbamothioylamino_prefix(
     mol, atoms: tuple, principal_chain: Optional[List[int]] = None
 ) -> Optional[str]:
-    """: ``-NH-CS-NR2`` substituent -> ``(carbamothioyl…)amino``.
+    """``-NH-CS-NR2`` substituent -> ``(carbamothioyl…)amino``.
 
     Residue R3 root cause. This row used to be the STATIC lookup
     ``PREFIX_FORMS['thiourea']`` -> ``"carbamothioylamino"``, returned
     unconditionally and ignoring ``atoms`` entirely. ``carbamothioylamino`` is
-    the MONOVALENT group ``H2N-CS-NH-``, the Blue Book:33489).
+    the MONOVALENT group ``H2N-CS-NH-`` (the Blue Book).
     When the 4-atom core bridges two parts of the molecule — both nitrogens
     substituted — the static string named a two-attachment bridge with a
     one-attachment prefix: everything past the distal nitrogen was orphaned and
@@ -1848,23 +1848,23 @@ def get_n_substituted_carbamothioylamino_prefix(
     urea.
 
       * unsubstituted distal N -> ``"carbamothioylamino"``
-        (the enumerated preferred prefix,:33489; BB example:33501
+        (the enumerated preferred prefix; BB example
         ``3-(carbamothioylamino)propanoic acid (PIN)``);
       * substituted distal N -> ``"(methylcarbamothioyl)amino"`` /
         ``"(dimethylcarbamothioyl)amino"``. enumerates NO
         substituted-distal-N row — the form is derived across the
-         chalcogen-replacement relationship (:33439) from the oxo
+        chalcogen-replacement relationship from the oxo
         `(PIN)` example ``2-[(methylcarbamoyl)amino]naphthalene-1-carboxylic
-        acid`` (:33354);
+        acid``;
       * both nitrogens substituted / ambiguous orientation -> None. The caller
         falls through and the molecule re-parents onto the retained thiourea
-         :18875 over: amides class 11:18184 outrank
-        carbon rings class 40:18216).
+        (over amides class 11 outrank
+        carbon rings class 40).
 
     Se/Te analogues return None. enumerates only the sulfur
     prefix, and no ``carbamoselenoyl``/``carbamotelluroyl`` spelling appears
     anywhere in the Blue Book, so inventing one would risk a wrong name; the
-    Se/Te RETAINED PARENT is built instead:33451
+    Se/Te RETAINED PARENT is built instead (
     ``N-(butan-2-yl)selenourea (PIN)``).
     """
     if not atoms:
@@ -1893,19 +1893,19 @@ def _compute_branch_b_carbamoyloxy_name(
 ) -> Optional[str]:
     """Compute Branch B carbamoyloxy name with N-substitution.
 
-    The carbamoyl N-locant is omitted / — the carbamoyl N
+    The carbamoyl N-locant is omitted (/ — the carbamoyl N
     is the sole substitutable locus); the ester-O linkage is named ``...oxy``
     . The carbamoyl unit is enclosed before ``oxy``, escalating
-    ``(-> [ -> {`` per when it already carries lower marks; a mixed N,N
+    ``( -> [ -> {`` per when it already carries lower marks; a mixed N,N
     pair sets off the second substituent per.
 
     For ``-OC(=O)NR1R2`` substituents (attached through the ester-O):
 
-      * ``-OC(=O)NH2`` → ``"carbamoyloxy"``
-      * ``-OC(=O)NHCH3`` → ``"(methylcarbamoyl)oxy"``
-      * ``-OC(=O)NHC2H5`` → ``"(ethylcarbamoyl)oxy"``
-      * ``-OC(=O)N(CH3)2`` → ``"(dimethylcarbamoyl)oxy"``
-      * ``-OC(=O)N(CH3)(C2H5)`` → ``"[ethyl(methyl)carbamoyl]oxy"`` (alphabetized)
+      * ``-OC(=O)NH2``           → ``"carbamoyloxy"``
+      * ``-OC(=O)NHCH3``         → ``"(methylcarbamoyl)oxy"``
+      * ``-OC(=O)NHC2H5``        → ``"(ethylcarbamoyl)oxy"``
+      * ``-OC(=O)N(CH3)2``       → ``"(dimethylcarbamoyl)oxy"``
+      * ``-OC(=O)N(CH3)(C2H5)``  → ``"[ethyl(methyl)carbamoyl]oxy"``  (alphabetized)
 
     Attached with a locant the whole unit escalates one more level, e.g.
     ``4-[(dimethylcarbamoyl)oxy]butanoic acid`` (BB shape, cf. verbatim
@@ -2018,7 +2018,7 @@ def get_carbamoyloxy_prefix(
         if n_on_chain and o_on_chain:
             return None  # backbone carbamate
         if n_on_chain:
-            # Branch A: -NHC(=O)OR → "(R-oxycarbonyl)amino" (IUPAC
+            # Branch A: -NHC(=O)OR → "(R-oxycarbonyl)amino" (IUPAC)
             alkoxy_part = _alkoxy_name_for_branch(mol, alkyl_c, exclude_for_alkyl)
             if not alkoxy_part:
                 return None
@@ -2040,12 +2040,12 @@ def get_carbamoyloxy_prefix(
 def get_guanidine_prefix(mol, atoms, principal_chain=None) -> Optional[str]:
     """Prefix for an unsubstituted guanidine group cited as a substituent.
 
-     (the Blue Book): "In the presence of a characteristic group
+    (the Blue Book): "In the presence of a characteristic group
     having seniority over guanidine [...], the following prefixes are used. The prefix
     guanidino may be used in general nomenclature." H2N-C(=NH)-NH- is 'carbamimidoylamino
-    (preferred prefix)' (:34268); (H2N)2C=N- is '(diaminomethylidene)amino (preferred
-    prefix)' (:34270-34272; '4-[(diaminomethylidene)amino]butanoic acid (PIN)':34282).
-    7. Prefixes (g) (:1700): "The prefix 'guanidino' is no longer acceptable in preferred
+    (preferred prefix)'; (H2N)2C=N- is '(diaminomethylidene)amino (preferred
+    prefix)' ('4-[(diaminomethylidene)amino]butanoic acid (PIN)').
+    7. Prefixes (g): "The prefix 'guanidino' is no longer acceptable in preferred
     IUPAC names".
 
     ``atoms`` is the guanidine match ``[NX3][CX3](=[NX2])[NX3]``. The attachment N is the
@@ -2084,7 +2084,7 @@ def get_substituent_prefix_form(
     atoms: tuple,
     principal_chain: Optional[List[int]] = None,
 ) -> Optional[str]:
-    """Dispatcher across the 14-row IUPAC / prefix-form table.
+    """Dispatcher across the 14-row IUPAC /prefix-form table.
 
     Returns the IUPAC-canonical prefix-form string for ``fg_name`` applied to
     ``atoms``, or ``None`` if no prefix-form rule applies (caller falls back
@@ -2129,7 +2129,7 @@ def get_substituent_prefix_form(
         return get_sulfinyl_prefix(mol, atoms, principal_chain, suffix="tellurinyl")
     if fg_name == "tellurone":
         return get_sulfonyl_prefix(mol, atoms, principal_chain, suffix="telluronyl")
-    if fg_name in ("sulfonic_ester", "sulfinic_ester"):     #: '(methanesulfonyl)oxy', 'methoxysulfonyl'
+    if fg_name in ("sulfonic_ester", "sulfinic_ester"):     # '(methanesulfonyl)oxy', 'methoxysulfonyl'
         from .sulfur_acid_ester_prefixes import get_sulfur_acid_ester_prefix
         return get_sulfur_acid_ester_prefix(mol, atoms, principal_chain, "sulfonyl" if fg_name == "sulfonic_ester" else "sulfinyl")
     if fg_name == "thioether":
@@ -2154,7 +2154,7 @@ def get_substituent_prefix_form(
     if fg_name == "nitrile":
         return PREFIX_FORMS.get("nitrile")  # "cyano"
     if fg_name == "urea":
-        # (the Blue Book,33354): dynamic N-substituted
+        # (the Blue Book): dynamic N-substituted
         # urea prefix. Distal-N substituents decorate the carbamoyl acyl:
         # -NH-CO-NH2 -> carbamoylamino; -NH-CO-NHMe -> (methylcarbamoyl)amino;
         # -NH-CO-NMe2 -> (dimethylcarbamoyl)amino. Un-nameable/ambiguous -> None.
@@ -2191,8 +2191,8 @@ def get_substituent_prefix_form(
                 if _a.GetDegree() == 2 and _a.GetTotalNumHs() == 1:
                     return "hydroxyamino"
                 # -N(OH)2: the amino group substituted by two hydroxy, the
-                # doubled form of the preselected 'hydroxyamino',
-                # the Blue Book; substituted amino prefixes,
+                # doubled form of the preselected 'hydroxyamino' (
+                # the Blue Book; substituted amino prefixes
                 # 'dimethylamino'). Each OH is its own hydroxylamine match on
                 # the one N, so both return this word for one prefix; it was
                 # dropped ('pentanoic acid' for 2-(dihydroxyamino)pentanoic acid).
@@ -2286,13 +2286,13 @@ def _check_substituent_prefix_form(
     Per a phase internal notes + IUPAC / prefix-form rules, a
     substituent fragment that ENTIRELY contains one of the 14 non-principal
     functional groups is named via the IUPAC-canonical prefix form (e.g.,
-    ``-C(=O)OCH3 → "methoxycarbonyl"`` per, short-circuiting the
+    ``-C(=O)OCH3 → "methoxycarbonyl"`` per), short-circuiting the
     Tier-4 recursive ``name_substituent_fragment`` path that produces
     ``"methyl formatyl"`` / ``"hydroxymethyl"`` incorrectly per RESEARCH
     root-cause bug trace.
 
     PURE: read-only on (mol, frag_atoms_set, attach_idx); no mutation;
-    no ``pool.add``; no ``MolecularFeatures`` touch.
+    no ``pool.add()``; no ``MolecularFeatures`` touch.
 
     Args:
         mol: RDKit Mol (the full molecule, not the substituent fragment).
@@ -2363,7 +2363,7 @@ def _check_substituent_prefix_form(
             # lives OUTSIDE the fragment. The strict match_set==frag_atoms_set
             # test below would then reject the match and the fragment would fall
             # through to a lower tier that DROPS the S and its =O atoms (naming a
-            # bare 'methyl' for -S(=O)(=O)-CH3 -> a DIFFERENT molecule,
+            # bare 'methyl' for -S(=O)(=O)-CH3 -> a DIFFERENT molecule
             # class). Accept the match when the S is the attach atom and every
             # match atom except that single parent-side carbon is inside the
             # fragment; name it (R)sulfinyl / (R)sulfonyl with the parent carbon
@@ -2398,7 +2398,7 @@ def _check_substituent_prefix_form(
                         return prefix
                 continue
             # FG must EQUAL the fragment (no extra atoms). This is the
-            # IUPAC / prefix-form precondition: the substituent
+            # IUPAC /prefix-form precondition: the substituent
             # fragment must be the FG itself, not a larger group containing
             # the FG (internal notes strict scope).
             if match_set != frag_atoms_set:
@@ -2428,7 +2428,7 @@ def _check_substituent_prefix_form(
                     and attach_idx is not None
                     and len(match) >= 1 and attach_idx != match[0]):
                 continue
-            # Wave-2 completion C2, same bug shape as the ether
+            # Wave-2 completion C2 (same bug shape as the ether
             # guard above): the isocyanate/isothiocyanate SMARTS includes the
             # linker carbon at match[0]; a benzyl fragment {CH2,N,C,S} passed
             # the strict-scope test and returned bare 'isothiocyanato',
@@ -2438,7 +2438,7 @@ def _check_substituent_prefix_form(
                     and attach_idx is not None
                     and len(match) >= 2 and attach_idx != match[1]):
                 continue
-            # (same bug shape as the ether + isocyanate guards above,:
+            # (same bug shape as the ether + isocyanate guards above):
             # the (R)sulfinyl / (R)sulfonyl prefix form attaches through the SULFUR
             # (match[0] for both the sulfoxide `[SX3](=O)([#6])[#6]` and sulfone
             # SMARTS). When the fragment attaches via a CARBON CARRIER instead
@@ -2455,7 +2455,7 @@ def _check_substituent_prefix_form(
                     and len(match) >= 1 and attach_idx != match[0]):
                 continue
             # (same bug shape as the ether/isocyanate/sulfoxide guards above,
-            # /: the {alkoxy}carbonyl / {alkoxy}carbonimidoyl
+            # /): the {alkoxy}carbonyl / {alkoxy}carbonimidoyl
             # prefix attaches through the carbonyl/imidoyl CARBON (match[0] of the
             # ester [CX3](=O)[OX2][#6] and iminoester [CX3](=[NX2H1])[OX2][#6]
             # SMARTS). When the 4-atom fragment attaches via the ALKYL carbon

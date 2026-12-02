@@ -1,24 +1,24 @@
 """Fix a performance pass of lane ION: the review of the ion names, class by class.
 
-* the triazenium PIN is not taken by the diazenium row: (the Blue Book) 'Azo imides... Method (1)
-  in gives preferred IUPAC names', its example (:43121) 'the preferred name is based on the unbroken nitrogen
+* the triazenium PIN is not taken by the diazenium row: (the Blue Book) 'Azo imides ... Method (1)
+  in gives preferred IUPAC names', its example 'the preferred name is based on the unbroken nitrogen
   chain'; the molecules keep the names and the PIN label that main gives them at both tiers;
 * the trivalent '-ous' acids of P, As and Sb are named by the substituent prefix, never as a suffix:
-  (:35453) "Substitution of mononuclear noncarbon oxoacids with hydrogen atoms attached to the central atom": the Note
-  (:35457) rejects the suffix method, 'ethylphosphonic acid (PIN) (not ethanephosphonic acid)' (:35461), 'diphenylarsinous
-  acid (PIN)' (:35465), and the anion takes 'ite' for 'ous acid', 'disodium methylphosphonite (PIN)' (:35904,
-   :40955); where the book's form cannot be built the name is labelled below the PIN;
-* the first group cited on a mononuclear parent has no enclosing marks unless it includes a locant, (:7272),
-  'acetyl(methyl)chloranium (PIN)' (:41488): 'acetyl(dimethylamino)azanide';
-* the junction cation of a spiro system is the ylium of the lambda5 hydride, (:41752), '5λ5-arsaspiro[4.4]
-  nonan-5-ylium (PIN)' (:41802), at both tiers;
-* the italic designator of 's-indacene' is set off by a hyphen from the hydro prefixes, (d) (:6960);
+  "Substitution of mononuclear noncarbon oxoacids with hydrogen atoms attached to the central atom": the Note
+  rejects the suffix method, 'ethylphosphonic acid (PIN) (not ethanephosphonic acid)', 'diphenylarsinous
+  acid (PIN)', and the anion takes 'ite' for 'ous acid', 'disodium methylphosphonite (PIN)' (
+  ); where the book's form cannot be built the name is labelled below the PIN;
+* the first group cited on a mononuclear parent has no enclosing marks unless it includes a locant,
+  'acetyl(methyl)chloranium (PIN)': 'acetyl(dimethylamino)azanide';
+* the junction cation of a spiro system is the ylium of the lambda5 hydride, '5λ5-arsaspiro[4.4]
+  nonan-5-ylium (PIN)', at both tiers;
+* the italic designator of 's-indacene' is set off by a hyphen from the hydro prefixes;
 * a zwitterion whose anion is an amide or a sulfonamide nitrogen has no PIN in the book: its name is valid and is
   labelled below the PIN;
-* the sulfinyl anion is 'oxo(phenyl)-λ4-sulfanide (PIN)', (:40880), and not the sulfanuide of the same ion;
+* the sulfinyl anion is 'oxo(phenyl)-λ4-sulfanide (PIN)', and not the sulfanuide of the same ion;
   the anion of another centre with a double bond has no example and is labelled below the PIN;
 * the descriptor of an isotopically modified name stands before the whole locant of the parent, 'lambda' number
-  included: (:43718) 'when the name, or a part of a name, includes a preceding locant, a hyphen is inserted'.
+  included: 'when the name, or a part of a name, includes a preceding locant, a hyphen is inserted'.
 """
 import pytest
 
@@ -53,9 +53,9 @@ def test_the_ous_acids_and_their_anions_are_functional_parents(smiles, pin):
 
 @pytest.mark.parametrize("smiles", ["CC(=O)NCP(O)O", "C(C(=O)NCP(O)O)N", "C(C(=O)NCP(=O)(O)O)N"])
 def test_an_organyl_prefix_that_names_an_isomer_is_not_offered(smiles):
-    """The functional-parent offer of (:35453) reads back. The substituent namer names '-CH2-NH-C(=O)CH3' as
+    """The functional-parent offer of reads back. The substituent namer names '-CH2-NH-C(=O)CH3' as
     '(2-amino-2-oxoethyl)methyl', an isomer: with no validity gate behind it the offer shipped that name. Declined, the
-    molecule is named by the assemblies that follow it (the suffix form of the rejected method, Note:35457, or the
+    molecule is named by the assemblies that follow it (the suffix form of the rejected method, Note, or the
     substitutive form of the wider tier), and the name is read back by OPSIN independently of the namer."""
     from orthonym.namer import Orthonym
     row = Orthonym(_disable_opsin_validity_gate=True).name_tiered(smiles)
@@ -153,8 +153,8 @@ def test_the_anion_of_another_hypervalent_centre_is_no_pin(smiles, name):
     ("CC1([2H])CC[N+]2(C1)CCCC2", "2-methyl(2-2H)-5λ5-azaspiro[4.4]nonan-5-ylium"),
 ])
 def test_the_isotope_descriptor_goes_before_the_lambda_locant_of_the_parent(smiles, pin):
-    """P-82.2.1 (BlueBookV2.md:43718): 'when the name, or a part of a name, includes a preceding locant, a hyphen is
-    inserted', '(15N)-1H-indole (PIN)' (:43790). The locant '5λ5' of the parent is one locant: the descriptor stands
+    """(the Blue Book): 'when the name, or a part of a name, includes a preceding locant, a hyphen is
+    inserted', '(15N)-1H-indole (PIN)'. The locant '5λ5' of the parent is one locant: the descriptor stands
     before it, as before '5-azaspiro' (main: '(2,2-2H2)-5-azaspiro[4.4]nonan-5-ium'), never between the 5 and its λ."""
     assert_pin_at_both_tiers(smiles, pin)
 

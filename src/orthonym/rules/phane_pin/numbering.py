@@ -1,47 +1,47 @@
 """Numbering of a simplified phane skeleton and of its amplificants.
 
-The key compares two numberings term by term, lower first,:3189). Each part is a rule of the
+The key compares two numberings term by term, lower first. Each part is a rule of the
 Blue Book (the Blue Book, each line read with ``sed -n``):
 
-* K1 (:14965) "the numbering that gives the lowest set of locants for the superatoms is
+* K1 "the numbering that gives the lowest set of locants for the superatoms is
   selected";
-* K2 (:14989) "the lower available superatom locant is assigned to an amplificant that
-  appears earlier in the seniority of rings and ring systems (see ";
-* K3 (:15043), (:15091), (:19707) "The senior cyclic phane
+* K2 "the lower available superatom locant is assigned to an amplificant that
+  appears earlier in the seniority of rings and ring systems ";
+* K3, "The senior cyclic phane
   system has the lower set of attachment locants when compared term by term in their order of
   citation in the name";
-* K4 (:14953), (:15003), (:15033): the same locants in the order in
+* K4,: the same locants in the order in
   which they are cited, the first cited being adjacent to the lower skeleton locant of its
   neighbours;
-* K5 (:15232): the set of locants of the skeleton heteroatoms, whatever the element;
-* K6 (:15246) "Lowest locants are assigned to heteroatoms considered in the order of their
+* K5: the set of locants of the skeleton heteroatoms, whatever the element;
+* K6 "Lowest locants are assigned to heteroatoms considered in the order of their
   seniority: O > S > Se > Te > N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl";
-* K6b (b) (:3246): the locants of the indicated hydrogen of the amplificants, before the principal groups;
-* K7 (c) (:3256): the locants of the principal characteristic groups (heteroatoms of the parent
-  come first,:3225: "heteroatoms in chains are now considered to be a part of the parent hydride; as
+* K6b: the locants of the indicated hydrogen of the amplificants, before the principal groups;
+* K7: the locants of the principal characteristic groups (heteroatoms of the parent
+  come first,: "heteroatoms in chains are now considered to be a part of the parent hydride; as
   such, they have seniority over suffixes for numbering");
-* K8 (e)(i) (:3289): the hydro prefixes of the amplificants and the 'ene' and 'yne' endings as one set, by
+* K8 (i): the hydro prefixes of the amplificants and the 'ene' and 'yne' endings as one set, by
   their primary locants first, then by the composite locants;
-  (e)(ii) (:3290) and (:16489): "Locants as low as possible are given to multiple
+  (e)(ii) and: "Locants as low as possible are given to multiple
   bonds as a set, even though this may at times give 'yne' endings lower locants than 'ene' endings. If
   a choice remains, preference for low locants is given to the double bonds";
-* K9 (:15115): the locants of the detachable prefixes as one set, first by their primary
-  locants and, if these are identical, by the complete composite locants (f),:3301);
-* K10 (g) (:3307) "lowest locants for the substituent cited first as a prefix in the name";
-* K11 (j) (:3346): the CIP descriptors Z, R before E, S at the lower locants (``stereo.rank_key``), those of the
+* K9: the locants of the detachable prefixes as one set, first by their primary
+  locants and, if these are identical, by the complete composite locants;
+* K10 "lowest locants for the substituent cited first as a prefix in the name";
+* K11: the CIP descriptors Z, R before E, S at the lower locants (``stereo.rank_key``), those of the
   skeleton and those inside the prefixes, each at the locant of the atom its prefix is attached to;
   (h) and (i), the valence states and the isotopes, take no part in a name built here;
 * K12 the book states no rule for the prefixes cited after the first, so the comparison of K10 goes on in
   the order of citation (ASSUMED reading: it is what leaves one name for one structure). It stands after
   K11: a decision that (j) takes is never taken by the citation order of the later prefixes.
 
-Numbering of an amplificant is that of its hydride,:14967): of the valid numberings
+Numbering of an amplificant is that of its hydride: of the valid numberings
 (``AmplificantHydride.numberings``) the ones that give its indicated hydrogen the lowest locants stay (the indicated
 hydrogen belongs to the parent name, ``indicated_numberings``), then the one with the lowest attachment locants is
 taken; among those, the one that gives the suffix groups and then the prefixes the lowest composite locants.
 
 A locant is ``(primary, number, letter)``: ``(4, 0, "")`` for a skeletal atom or a superatom, ``(1, 4, "")``
-for atom 4 of the amplificant at superatom 1 (written ``1^4``,,:15111).
+for atom 4 of the amplificant at superatom 1 (written ``1^4``).
 """
 from __future__ import annotations
 
@@ -90,7 +90,7 @@ def render_locant(locant: LocantKey) -> str:
 
 def skeleton_numberings(skel: PhaneSkeleton) -> Iterator[Dict[Node, int]]:
     """Every numbering of the skeleton: for a cycle each node as the first and both directions
-     leaves them all), for a path the two directions."""
+    (leaves them all), for a path the two directions."""
     nodes, n = skel.nodes, len(skel.nodes)
     if skel.kind is SkeletonKind.PATH:
         yield {node: k + 1 for k, node in enumerate(nodes)}
@@ -108,7 +108,7 @@ def skeleton_numberings(skel: PhaneSkeleton) -> Iterator[Dict[Node, int]]:
 
 
 def _von_baeyer_numberings(skel: PhaneSkeleton) -> Iterator[Dict[Node, int]]:
-    """ (:9589) "The bicyclic ring system is numbered starting with one of the bridgeheads and proceeding
+    """() "The bicyclic ring system is numbered starting with one of the bridgeheads and proceeding
     first along the longer segment of the main ring to the second bridgehead, then back to the first bridgehead
     along the unnumbered segment of the main ring. Numbering is completed by numbering the main bridge beginning
     with the atom next to the first bridgehead." The main ring holds the two longest bridges; bridges of equal
@@ -125,7 +125,7 @@ def _von_baeyer_numberings(skel: PhaneSkeleton) -> Iterator[Dict[Node, int]]:
 
 
 def _spiro_numberings(skel: PhaneSkeleton) -> Iterator[Dict[Node, int]]:
-    """ (:9961) "Numbering starts in the smaller ring": at an atom next to the spiro atom, round that ring,
+    """() "Numbering starts in the smaller ring": at an atom next to the spiro atom, round that ring,
     through the spiro atom, and round the second ring."""
     adj = {node: list(nbs) for node, nbs in skel.adj.items()}
     (spiro,) = [n for n in skel.nodes if len(adj[n]) == 4]
@@ -140,7 +140,7 @@ def _spiro_numberings(skel: PhaneSkeleton) -> Iterator[Dict[Node, int]]:
 
 
 def best_attachment(skel: PhaneSkeleton, amp: Amplificant, neighbours: List[Node]):
-    """,,: the numbering of the amplificant with the lowest attachment set, among the
+    """the numbering of the amplificant with the lowest attachment set, among the
     numberings its parent name allows (the lowest indicated hydrogen first, ``indicated_numberings``), cited in the order
     of the skeleton locants of its neighbours; the tied numberings are kept."""
     atoms = [skel.edge[(("amp", amp.k), nb)][0] for nb in neighbours]
@@ -234,8 +234,8 @@ def atom_locant(skel: PhaneSkeleton, pos: Dict[Node, int], chosen: Mapping[int, 
 
 
 def citation_key(name: str) -> tuple:
-    """The order in which prefix names are cited: alphanumerical, descriptors ignored); names that differ only in
-    their descriptors by the CIP rank of the descriptors, Z before E and R before S (j): the prefix cited first takes
+    """The order in which prefix names are cited: alphanumerical (descriptors ignored); names that differ only in
+    their descriptors by the CIP rank of the descriptors, Z before E and R before S (the prefix cited first takes
     the lower locant, ``cip_descriptor_rank_key``); then the string."""
     from ...assembly.general_engine import _alpha_key
     from ...assembly.naming_utils import cip_descriptor_rank_key
@@ -303,7 +303,7 @@ def numbering_key(skel: PhaneSkeleton, pos: Dict[Node, int], plan: Optional[Plan
     multiple = [(n, 0, "") for n in enes + ynes]
     together = hydro + multiple
     # as for the prefixes (K9): the primary locants of the set first, then the composite locants (the example of
-    #:49696 numbers the pyridine ring so that the 'ene' has locant 2 and not 11, though the hydro prefixes of the
+    # numbers the pyridine ring so that the 'ene' has locant 2 and not 11, though the hydro prefixes of the
     # other numbering have lower superscripts)
     k8 = ((tuple(sorted(loc[0] for loc in together)), tuple(sorted(together))), tuple(sorted(multiple)),
           tuple((n, 0, "") for n in enes))

@@ -1,6 +1,6 @@
 """The tie-break of ``perception/chains.py`` computes its key once per symmetry class of the tied chains and only
 for the classes with the lowest prefix locants (still-unnamed PubChem plan of 2026-11-11, Topic 1). /
- (the Blue Book): among chains that tie on every criterion, the prefixes decide; chains that an
+(the Blue Book): among chains that tie on every criterion, the prefixes decide; chains that an
 automorphism of the molecule maps onto each other give one name, so naming the prefixes of each is repeated work.
 The chosen chain and the name are the ones the plain ``min`` over every chain gives (``ORTHONYM_P2_VERIFY=1`` checks
 that inside the selector)."""

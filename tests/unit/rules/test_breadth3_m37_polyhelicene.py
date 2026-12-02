@@ -1,7 +1,7 @@
-"""Breadth job 3, class M37: the polyhelicene series, the Blue Book
+"""Breadth job 3, class M37: the polyhelicene series (the Blue Book
 "... named by citing a numerical prefix ('hexa', 'hepta', etc.) denoting the total
 number of benzene rings forming a helical arrangement followed by the term
-'helicene'"; 'hexahelicene (PIN)':11483, numbering. Only hexahelicene
+'helicene'"; 'hexahelicene (PIN)', numbering). Only hexahelicene
 was catalogued, so the dev2000 [9]helicene row abstained at every tier.
 
 Every name is read back by a FRESH OPSIN call that does not go through the engine

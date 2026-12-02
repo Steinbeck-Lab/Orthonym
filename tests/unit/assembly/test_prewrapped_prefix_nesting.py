@@ -1,8 +1,8 @@
 """Suite fix j4 (TRIAGE g3 C10c): a substituent name its producer already wrapped
 in plain parentheses gets its outer mark from its content.
 
- (the Blue Book): "When multiple types of enclosing marks are
-required, the nesting order is as follows: {[({})]}".: the
+(the Blue Book): "When multiple types of enclosing marks are
+required, the nesting order is as follows: {[({[( )]})]}". the
 parentheses of a stereodescriptor count. The benzene amido branch returned
 '((2R)-2-chloropropanamido)', which format_substituent_prefix cited unchanged,
 so '(' sat directly around '(' -- '4-((2S,3R)-...-4-oxobutanamido)benzamido'
@@ -22,7 +22,7 @@ from orthonym.assembly.naming_utils import format_substituent_prefix
      [4], 1,
      "4-{4-amino-3-methoxy-2-[4-(4-nitrobenzamido)benzamido]-4-oxobutanamido}"),
     # content at nesting depth 0 keeps its parentheses (fusion brackets and
-    # indicated hydrogen do not count, /.1.2)
+    # indicated hydrogen do not count)
     ("(2-methylpropyl)", [3], 1, "3-(2-methylpropyl)"),
     ("(furo[3,2-b]pyridin-2-yl)", [2], 1, "2-(furo[3,2-b]pyridin-2-yl)"),
     ("(1H-indol-3-yl)", [2], 1, "2-(1H-indol-3-yl)"),

@@ -1,6 +1,6 @@
 """``rules.isotopes._unit_combo_pool``: the locant specifications tried for one multiplied unit.
 
- (the descriptor stands inside the multiplier's marks) and (no locant first, then the lowest
+(the descriptor stands inside the multiplier's marks) and (no locant first, then the lowest
 locants): the pool is the first ``_UNIT_LOCANT_COMBO_CAP * 40`` tuples of the product of every nuclide's
 choices, sorted by the number of cited locants and then by the locants. A nuclide with u labels per unit has
 every u-combination of the ``k_max`` positions among its choices (142,506 for u=5 at k_max=30), and only the
@@ -61,7 +61,7 @@ def test_pool_does_not_depend_on_the_order_of_the_calls():
 
 
 def test_no_locant_comes_first_then_the_lowest_locants():
-    """: the choice with no locant leads, then the lowest locants: the shared locant 1, then the
+    """the choice with no locant leads, then the lowest locants: the shared locant 1, then the
     positions 1,2 and 1,3 of two labels before the shared locant 2."""
     pool = iso._unit_combo_pool([((2, "H"), 2, 2)], 4)
     assert pool[:5] == [(None,), (1,), ((1, 2),), ((1, 3),), ((1, 4),)]

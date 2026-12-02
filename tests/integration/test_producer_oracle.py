@@ -5,14 +5,14 @@ file does not use them: it wraps the producer functions at test time, in the pro
 records for each ``name_tiered`` call which producer returned which string, in call order, and
 which steps rewrote a string. For every row that names a molecule, the producer the row reports
 must be the first producer that returned the string that ships (a step that rewrote a string passes
-its producer on), where "returned" counts only a string built for the whole input. A fragment's name, a
+its producer on), where "returned" counts only a string built for the whole input.  A fragment's name, a
 builder that a handler calls inside itself, and a call made by the strict twin (which names for
-comparison only) are not producers of the shipped name. A named row with ``producer`` None
+comparison only) are not producers of the shipped name.  A named row with ``producer`` None
 fails.
 
 The rows are ``tests/fixtures/producer_oracle.jsonl`` (SMILES and a tier, no name): 240
 molecules of the dev set, the Blue Book and the gold rows, chosen so that every producer id has
-rows. Every case is one molecule; the cases at index 0, 10, 20,... run in the public
+rows.  Every case is one molecule; the cases at index 0, 10, 20, ... run in the public
 pull-request run and the others are ``slow`` (the nightly run).
 """
 import json
@@ -204,7 +204,7 @@ class _Oracle:
         for nm in _RESCUES:
             wrap(Orthonym, nm, method_seam("rescue:" + nm, None))
 
-        # the two lists, where name takes them as the last resort (the same functions are
+        # the two lists, where name() takes them as the last resort (the same functions are
         # also asked as checks, by other callers)
         def list_seam(label):
             def fn(orig):
@@ -264,7 +264,7 @@ class _Oracle:
     # -- reading -------------------------------------------------------------------------------
     def expected(self, row):
         """(the id of the producer of the string that ships, every id that returned it), or
-        (None, ), from the events of the run that built ``row``, in call order: the first
+        (None, ()), from the events of the run that built ``row``, in call order: the first
         whole-molecule producer to return a string keeps it, and a step that turns a string that has
         a producer into another string passes the producer on (unless another already has it)."""
         entry = self.rows.get(id(row))

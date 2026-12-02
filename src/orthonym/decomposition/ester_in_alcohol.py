@@ -1,12 +1,12 @@
 """The ester name 'R <acid>-ate' whose alcohol part R holds a senior ester of a ring-nitrogen carboxylic acid.
 
 The acid on a ring nitrogen is a carboxylic acid (the Blue Book, 'tetraazane-1-carboxylic acid (PIN) [not
-(triazan-1-yl)carbamic acid; the carboxylic acid is senior to the carbonic acid derivative]';
+(triazan-1-yl)carbamic acid; the carboxylic acid is senior to the carbonic acid derivative]'
 'pyrrolidine-1-carboxylic acid (PIN)'), and of the esters of a polyester the senior one is the parent of the PIN:
- applies "seniority of rings, ring systems, and chains... (see through " ('phenyl
-3-(benzoyloxy)benzoate (PIN) [not 3-(phenoxycarbonyl)phenyl benzoate...]'). So '1-(tert-butoxycarbonyl)piperidin-4-yl
+applies "seniority of rings, ring systems, and chains ... (see through)" ('phenyl
+3-(benzoyloxy)benzoate (PIN) [not 3-(phenoxycarbonyl)phenyl benzoate ...]'). So '1-(tert-butoxycarbonyl)piperidin-4-yl
 benzoate' names the right molecule but not by its PIN, 'tert-butyl 4-(benzoyloxy)piperidine-1-carboxylate' (piperidine
-is senior to benzene,. The decomposition ester assembler builds the name on the ester it cut; when a
+is senior to benzene). The decomposition ester assembler builds the name on the ester it cut; when a
 ring-nitrogen ester of the molecule outranks it (``rules.ester_seniority`` with the ring-nitrogen acid ranked by its
 ring), the name is labelled below the PIN (label only, ``metrics.provenance.record_non_pin_label``)."""
 from typing import Optional
@@ -50,7 +50,7 @@ def senior_ring_n_ester_outranks(parent_smiles: Optional[str], acid_smiles: Opti
 
 def ring_n_ester_is_senior(mol, c_idx: int) -> bool:
     """True when the ester of the ring-nitrogen carboxylic acid whose carbonyl carbon is ``c_idx`` outranks every other
-    carboxylic ester of ``mol``, by:func:`_key`): its ester is then the parent of the PIN ('tert-butyl
+    carboxylic ester of ``mol`` (by :func:`_key`): its ester is then the parent of the PIN ('tert-butyl
     4-(acetyloxy)piperidine-1-carboxylate')."""
     ring_n = [m for m in mol.GetSubstructMatches(_RING_N_ESTER) if m[1] == c_idx]
     others = [m for m in mol.GetSubstructMatches(_CARBOXYLIC_ESTER) if m[1] != c_idx]
@@ -75,9 +75,9 @@ _ANY_ESTER = Chem.MolFromSmarts('[CX3](=O)[OX2][#6]')
 def ring_n_diester_matches(mol) -> Optional[list]:
     """The two ester matches (carbonyl C, =O, O, organyl C) of a molecule whose carboxylic esters are one ester of a
     ring-nitrogen carboxylic acid and one ester of a carboxylic acid on the same ring system, or None. The two acids are
-    one diacid, 'pyrrolidine-1,2-dicarboxylic acid' 'pyrrolidine-1-carboxylic acid (PIN)'), and the
-    molecule is its mixed diester, '1-tert-butyl 2-methyl pyrrolidine-1,2-dicarboxylate',
-    the Blue Book, organyl locants as in '1,1-diethyl 3-methyl butane-1,1,3-tricarboxylate (PIN)':31783)."""
+    one diacid, 'pyrrolidine-1,2-dicarboxylic acid' ('pyrrolidine-1-carboxylic acid (PIN)'), and the
+    molecule is its mixed diester, '1-tert-butyl 2-methyl pyrrolidine-1,2-dicarboxylate' (
+    the Blue Book, organyl locants as in '1,1-diethyl 3-methyl butane-1,1,3-tricarboxylate (PIN)')."""
     ri = mol.GetRingInfo()
     matches = [m for m in mol.GetSubstructMatches(_ANY_ESTER)
                if not any(m[0] in r and m[2] in r for r in ri.AtomRings())]

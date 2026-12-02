@@ -3,16 +3,16 @@
 All expected names OPSIN-RT verified. Covers:
   * organometallic silane ligand extension: O-attached (R-oxy) + branched
     alkyl ligands via the substituent chokepoint, with join enclosing marks
-     Si-senior parents).
+    (Si-senior parents).
   * decorated-aryloxy recognizer + locant-blind decomposition-join decline
-     2-(3-cyanophenoxy)-4-(propan-2-yl)benzonitrile BB verbatim).
+    (2-(3-cyanophenoxy)-4-(propan-2-yl)benzonitrile BB verbatim).
   * isothiocyanate/isocyanate attach-via-N guard + enclosing marks
-     (isothiocyanatomethyl)benzene BB verbatim).
+    ((isothiocyanatomethyl)benzene BB verbatim).
   * O-attach recursion in name_substituent_fragment (one-level nested
     alkoxy; deeper nesting fails closed).
-  * carbonic-family composite-N exact-SMILES rows /.2.2/.3.3).
-  * isocyanide prefix-only principal isocyanomethane).
-  * nitroso N-branch recognizer N-methyl-N-nitrosourea BB verbatim).
+  * carbonic-family composite-N exact-SMILES rows.
+  * isocyanide prefix-only principal (isocyanomethane).
+  * nitroso N-branch recognizer (N-methyl-N-nitrosourea BB verbatim).
   * mixed primary+secondary diamine union.
 """
 
@@ -29,8 +29,8 @@ class TestSilaneLigands:
     # enclosed with parentheses even for simple substituents. When the simple
     # substituent groups are accompanied by multiplicative prefixes such as 'di'
     # and 'tri', the multiplicative prefixes are not included in the parentheses."):
-    # 'trichloro(iodomethyl)silane (PIN)':25870, '[2-(1,3-dioxolan-2-yl)ethyl]
-    # tri(methyl)silane (PIN)':35326, 'tert-butyldi(methyl)phosphane (PIN)':16286.
+    # 'trichloro(iodomethyl)silane (PIN)', '[2-(1,3-dioxolan-2-yl)ethyl]
+    # tri(methyl)silane (PIN)', 'tert-butyldi(methyl)phosphane (PIN)'.
     @pytest.mark.parametrize("smiles,expected", [
         ("CC(C)(C)[Si](C)(C)OCC1CO1",
          "tert-butyldi(methyl)(oxiranylmethoxy)silane"),
@@ -41,7 +41,7 @@ class TestSilaneLigands:
         assert name_compound(smiles) == expected
 
     @pytest.mark.parametrize("smiles,expected", [
-        ("CC[Si](C)(C)C", "ethyltri(methyl)silane"),   #:7272
+        ("CC[Si](C)(C)C", "ethyltri(methyl)silane"),   #
         ("C[Si](C)(C)C", "tetramethylsilane"),
         ("C[Si](C)(C)O", "trimethylsilanol"),   # G2 suffix diversion
         ("CC[Sn](CC)(CC)CC", "tetraethylstannane"),
@@ -95,12 +95,12 @@ class TestIsothiocyanatoMethyl:
 class TestNestedAlkoxy:
     @pytest.mark.parametrize("smiles,expected", [
         # Slice S3, Task S3.1b: a substituted contracted alkoxy is a compound prefix and takes
-        # parentheses the Blue Book,:15762,:7232;
-        # '1-(chloromethoxy)-4-nitrobenzene (PIN)':27711), as the depth-two name below and
+        # parentheses (the Blue Book,
+        # '1-(chloromethoxy)-4-nitrobenzene (PIN)'), as the depth-two name below and
         # the gold '[(methoxymethoxy)methyl]benzene' already enclose it.
         ("COCOCC", "(methoxymethoxy)ethane"),
         # (the Blue Book): the compound prefix is enclosed
-        # ('5-(methoxymethyl)oxolan-2-yl',:54971)
+        # ('5-(methoxymethyl)oxolan-2-yl')
         ("CCCC(CCC)OCOC", "4-(methoxymethoxy)heptane"),
         ("CCCCCCCCC(OC)CCCCCCCC", "9-methoxyheptadecane"),
     ])
@@ -108,7 +108,7 @@ class TestNestedAlkoxy:
         assert name_compound(smiles) == expected
 
     def test_depth_two_heals(self, opsin_gate):
-        # Wave2-P1ChainsA Task 12 /: the get_alkoxy_prefix
+        # Wave2-P1ChainsA Task 12 (/): the get_alkoxy_prefix
         # + _name_ether_substituted_chain recursion now expresses depth-2 nesting
         # for an ether-bearing R side. -O-CH2-O-CH2-O-CH3 on heptadecane-C9 ->
         # '9-[(methoxymethoxy)methoxy]heptadecane' (OPSIN-RT verified). Was
@@ -153,8 +153,8 @@ class TestNitrosoUrea:
 
     @pytest.mark.parametrize("smiles,expected", [
         ("NC(N)=O", "urea"),
-        # Monosubstituted urea omits the italic-N locant,:2943);
-        # the disubstituted form keeps both (:33327).
+        # Monosubstituted urea omits the italic-N locant;
+        # the disubstituted form keeps both.
         ("CNC(N)=O", "methylurea"),
         ("CNC(=O)NC", "N,N'-dimethylurea"),
     ])
@@ -165,8 +165,8 @@ class TestNitrosoUrea:
 @pytest.mark.unit
 class TestMixedDiamines:
     @pytest.mark.parametrize("smiles,expected", [
-        # a phase Thread A, the Blue Book) + the low-locant
-        # tie-break (f)/(g) /: a single N-substituent on a
+        # a phase Thread A (the Blue Book) + the low-locant
+        # tie-break (/(g) /): a single N-substituent on a
         # symmetric terminal diamine takes numeric-superscript N1 (the reversal
         # is a legal tie-break that gives the cited prefix the lowest locant),
         # not the non-lowest N2/N3 the old numbering left. Each still OPSIN
@@ -181,7 +181,7 @@ class TestMixedDiamines:
     @pytest.mark.parametrize("smiles,expected", [
         ("NCCCN", "propane-1,3-diamine"),
         ("NCCN", "ethane-1,2-diamine"),
-        # a phase Thread A, the Blue Book): simple
+        # a phase Thread A (the Blue Book): simple
         # polyamines use numeric-superscript italic-N locants, not bare primes.
         ("CNCCNC", "N1,N2-dimethylethane-1,2-diamine"),
         ("CCNCCCNC", "N1-ethyl-N3-methylpropane-1,3-diamine"),
@@ -194,7 +194,7 @@ class TestMixedDiamines:
         assert name_compound(smiles) == expected
 
     def test_complex_polyamine_now_heals(self, opsin_gate):
-        # parent-choice cascade) HEALED in Wave-3: the
+        # (parent-choice cascade) HEALED in Wave-3: the
         # polyamine parent-selection now emits the exact Blue Book PIN
         # (BBv2 L26381 'N1-(aminomethyl)ethane-1,2-diamine (PIN)'); OPSIN-RT
         # clean. Was previously fail-closed (deferred) — no longer.

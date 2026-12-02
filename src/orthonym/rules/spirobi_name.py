@@ -1,11 +1,11 @@
 """The 'spirobi' name of a monospiro ring system of two identical polycyclic components.
 
- (the Blue Book) "Monospiro ring systems consisting of two identical polycyclic ring
+(the Blue Book) "Monospiro ring systems consisting of two identical polycyclic ring
 components are named by placing the nondetachable prefix 'spirobi' before the name of the component
 ring system enclosed in square brackets. The established numbering system of the polycyclic ring system
 component is retained with one system having primed locants. The location of the spiro atom is
 indicated in the name by the appropriate locants (unprimed first) placed at the front of the name."
- (:10152): indicated hydrogen still to cite goes in front of the spiro atom locants, which the
+: indicated hydrogen still to cite goes in front of the spiro atom locants, which the
 separable form ``spiro[A-a,b'-B]`` the callers keep for that case does not build either.
 """
 import re

@@ -6,7 +6,7 @@ from tests.support.read_back import same_key
 
 
 def test_build_bicyclo_substituent_prefix_isopropyl_not_n_propyl():
-    # Function-level fail-first oracle (ledger ruling R3): namer.name abstains
+    # Function-level fail-first oracle (ledger ruling R3): namer.name() abstains
     # at HEAD (hides the wrong candidate), so a name-level test alone is
     # not fail-first. Call the composer helper directly on the isopropyl
     # fragment and assert it never returns the n-propyl ('2-propyl') form.

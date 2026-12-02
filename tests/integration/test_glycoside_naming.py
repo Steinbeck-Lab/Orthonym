@@ -1,6 +1,6 @@
 """Integration tests for end-to-end glycoside naming.
 
-Tests the full pipeline from SMILES to glycoside name using name_compound
+Tests the full pipeline from SMILES to glycoside name using name_compound()
 from orthonym.namer. Validates that known sugar moieties produce glycosyloxy
 prefixes, format is correct, no systematic oxane names appear, and non-glycoside
 molecules are unaffected.
@@ -34,7 +34,7 @@ class TestBasicGlycosideNaming:
         assert name == "phenyl β-D-glucopyranoside"
 
     def test_methyl_alpha_d_glucoside(self):
-        """Methyl α-D-glucopyranoside: functional-class form (WSD-08 flip)."""
+        """Methyl α-D-glucopyranoside: functional-class form (-08 flip)."""
         name = name_compound("OC[C@H]1O[C@H](OC)[C@H](O)[C@@H](O)[C@@H]1O")
         assert name is not None
         assert name != "unknown"
@@ -54,20 +54,20 @@ class TestBasicGlycosideNaming:
         assert name == "phenyl α-L-rhamnopyranoside"
 
     def test_ethyl_glucoside(self):
-        """Ethyl β-D-glucopyranoside: functional-class form (WSD-08 flip)."""
+        """Ethyl β-D-glucopyranoside: functional-class form (-08 flip)."""
         name = name_compound("OC[C@H]1O[C@@H](OCC)[C@H](O)[C@@H](O)[C@@H]1O")
         assert name is not None
         assert name != "unknown"
         assert name == "ethyl β-D-glucopyranoside"
 
     def test_naphthyl_glucoside(self):
-        """Naphthalen-2-yl β-D-glucopyranoside: functional-class form (WSD-08 flip)."""
+        """Naphthalen-2-yl β-D-glucopyranoside: functional-class form (-08 flip)."""
         name = name_compound(
             "OC[C@H]1O[C@@H](Oc2ccc3ccccc3c2)[C@H](O)[C@@H](O)[C@@H]1O"
         )
         assert name is not None
         assert name != "unknown"
-        # (the Blue Book; the naphthyl entry is:16382) retains the traditional ring prefixes "only for
+        # (the Blue Book; the naphthyl entry is) retains the traditional ring prefixes "only for
         # general nomenclature": '2-naphthyl (also 1-isomer) naphthalen-2-yl (also
         # 1-isomer; preferred prefixes)' -- the preferred prefix is naphthalen-2-yl.
         assert name == "naphthalen-2-yl β-D-glucopyranoside"
@@ -84,7 +84,7 @@ class TestGlycosideSeniorAglyconeProtect:
     on the legacy substitutive ``(glycosyloxy)R`` form: the
     ``-ose`` ending is retained and the aglycone is cited as an O-substituent
     prefix. The structural seniority guard (rank >= primary_alcohol == 54)
-    fails closed for ketone/acid/aldehyde aglycones ."""
+    fails closed for ketone/acid/aldehyde aglycones."""
 
     def test_aldehyde_aglycone_stays_legacy(self):
         """4-Formylphenyl β-D-glucoside (aldehyde aglycone) keeps legacy form.
@@ -220,7 +220,7 @@ class TestGlycosideBenchmarkCoverage:
 
 
 # ============================================================================
-# a phase (-04): systematic monosaccharide + free uronic  +
+# a phase (-04): systematic monosaccharide + free uronic +
 # disaccharide, end-to-end via the carbohydrate dispatch tier
 # ============================================================================
 
@@ -236,7 +236,7 @@ class TestSystematicCarbohydrateDispatch:
 
     def test_uronic_free_acid_d10(self):
         """A free glucuronic acid emits the OPSIN-parseable free-acid form
-        ``β-D-glucopyranuronic acid`` (D-10 / WSC-04 SC#1), NOT the
+        ``β-D-glucopyranuronic acid`` (/ -04 SC#1), NOT the
         unparseable ``β-D-glucuronopyranose`` (-> 'unknown')."""
         name = name_compound(
             "O=C(O)[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O"
@@ -263,7 +263,7 @@ class TestSystematicCarbohydrateDispatch:
 
     def test_maltose_glycosylglycose(self):
         """alpha-Maltose -> glycosylglycose, ASCII (1->4) arrow;
-        the DEFINED reducing-end anomer is cited (W6B-T10,."""
+        the DEFINED reducing-end anomer is cited (W6B-T10)."""
         name = name_compound(
             "OC[C@H]1O[C@H](O[C@H]2[C@H](O)[C@@H](O)[C@@H](O)O[C@@H]2CO)"
             "[C@H](O)[C@@H](O)[C@@H]1O"

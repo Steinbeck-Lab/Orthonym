@@ -9,7 +9,7 @@ different Kekulé forms across processes; post- fix, the canonical-
 locant table produces deterministic output.
 
 Per internal notes: budget < 2 minutes for 5 seeds × ≥ 11 fixtures = 55
-parameterized tests. Any cross-seed drift is a HARD pytest.fail.
+parameterized tests. Any cross-seed drift is a HARD pytest.fail().
 
 For a phase Plan-03-00b shipping, the harness covers ONLY the
 estradiol-derivative canary fixture (name_stability_265) because that is
@@ -133,7 +133,7 @@ _ETHYNYL_XFAIL_REASON = (
 # name only when the pipeline can build the preferred IUPAC name (PIN); otherwise, it
 # declines." User decision 2026-09-30 ("Ship it in 1.0.2"): these fixtures' names carry
 # a whole-graph R/S block on the steroid stereoparent, which the code records as not
-# the PIN, the Blue Book), so the default tier declines them
+# the PIN (the Blue Book), so the default tier declines them
 # (NO_VERIFIED_PIN). The subprocess then also prints the strict path's name (the
 # emission rule switched off) and the best-effort name: the strict path's name carries
 # the substring and is the best-effort name, and it is the output compared across seeds.

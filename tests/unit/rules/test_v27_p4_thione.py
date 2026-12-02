@@ -1,4 +1,4 @@
-""" a phase — added-indicated-H ring THIONE / SELONE suffix chalcogen
+""" a phase — added-indicated-H ring THIONE / SELONE suffix (chalcogen
 replacement). Extends the suffix-agnostic cyclic-oxo added-IH engine from =O/=NH
 to =S/=Se, so ring thiones emit the PIN `-thione` suffix instead of the non-PIN
 `sulfanylidene` substitutive prefix.

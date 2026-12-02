@@ -7,7 +7,7 @@ indicated hydrogen come from the tetrapyrrole recommendations that cites (refere
 
 *.1 "... the name "porhyrin" [sic] implies that the saturated nitrogen atoms are at positions 21
   and 23 unless specifically indicated otherwise.";
-*.2 "The 1-24 numbering system... is adopted for the porphyrin nucleus": ring A is N21 with C1-C4,
+*.2 "The 1-24 numbering system ... is adopted for the porphyrin nucleus": ring A is N21 with C1-C4,
   C5 is a meso carbon, ring B is N22 with C6-C9, C10 meso, ring C is N23 with C11-C14, C15 meso, ring D
   is N24 with C16-C19, C20 meso;
 *.7 "Systematic Names for Substituted Porphyrins": when there is a choice, the lowest locants go to
@@ -22,21 +22,21 @@ prefixes. The producer returns ``None`` (the cascade goes on with today's names)
 is not a free-base, prefix-only, mancude porphyrin; ``decline_reason`` names the class.
 
 LABEL: Blue Book INTRODUCTION says "Preferred IUPAC names (PINs) are not identified for the
-compounds in this Chapter" (Chapter, which holds. The default tier labels the names of this
+compounds in this Chapter" (Chapter which holds). The default tier labels the names of this
 module ``pin_verified`` because the natural-product route that calls it does so (the route policy of
 ``routing/dispatch_table.py::_handle_natural_product``), exactly as for the bare ``porphyrin`` and the
-steroid names. That label is the route's policy, not a Blue Book PIN ruling, and the.. systematic
+steroid names. That label is the route's policy, not a Blue Book PIN ruling, and the..systematic
 name of a substituted porphyrin is not derived here.
 
 ANION: ``name_porphyrin_dianion`` names the dianion that a metal ion leaves behind, the free base
 minus the two hydrons of its implied N-H (.1: N21 and N23). Anions derived from parent
 hydrides and their derivatives: "An anion derived formally by the removal of one or more hydrons from
-any position of a neutral parent hydride is preferably named by using the suffix '-ide'... Numerical
+any position of a neutral parent hydride is preferably named by using the suffix '-ide' ... Numerical
 prefixes 'di', 'tri', etc. are used to denote multiplicity; locants identify positions of the negative
 charges." The parent hydride is ``porphyrin`` (21H,23H), the hydrons come from 21 and 23, so the
 parent of the anion is ``porphyrin-21,23-diide`` and the substituent prefixes are cited before it, as
 before a parent with a suffix. The anion has no PIN: the compounds of carry no PIN label
- INTRODUCTION, quoted above), so the caller labels the name a verified systematic name.
+(INTRODUCTION, quoted above), so the caller labels the name a verified systematic name.
 """
 from functools import lru_cache
 from typing import Dict, List, Optional, Tuple
@@ -44,7 +44,7 @@ from typing import Dict, List, Optional, Tuple
 from rdkit import Chem
 
 PARENT_NAME = "porphyrin"
-#: the parent of the anion that loses the two hydrons of the implied N-H (N21 and N23)
+# the parent of the anion that loses the two hydrons of the implied N-H (N21 and N23)
 ANION_PARENT_NAME = PARENT_NAME + "-21,23-diide"
 
 #.2, Fig. 2, written out. alpha: 1, 4, 6, 9, 11, 14, 16, 19; beta: 2, 3, 7, 8, 12, 13, 17, 18;
@@ -65,7 +65,7 @@ _IMPLIED_NH = (21, 23)
 def _core_query() -> Chem.Mol:
     """The 24-atom core as a query: element C for 1-20, N for 21-24, any bond (Kekule and aromatic drawings
     match alike). Each query atom's map number is its locant. ``MolToSmarts`` followed by a parse reorders
-    the atoms, so a locant is always read from ``GetAtomMapNum``, never from an atom index."""
+    the atoms, so a locant is always read from ``GetAtomMapNum()``, never from an atom index."""
     skeleton = Chem.RWMol()
     for locant in range(1, 25):
         atom = Chem.Atom(7 if locant in _NITROGEN_LOCANTS else 6)
@@ -185,7 +185,7 @@ def decline_reason(mol, *, bare_ok: bool = False) -> Optional[str]:
     from ..perception.functional_groups import detect_functional_groups
     from .seniority import get_principal_group
     if get_principal_group(mol, detect_functional_groups(mol))[0] is not None:
-        return "suffix_group"   # another parent is senior,: a different name
+        return "suffix_group"   # another parent is senior: a different name
     if _has_stereo(mol):
         return "stereo"
     if mol.GetNumHeavyAtoms() == 24 and not bare_ok:
@@ -199,7 +199,7 @@ def decline_reason(mol, *, bare_ok: bool = False) -> Optional[str]:
 def _name_on_parent(mol, parent_name: str) -> Optional[str]:
     """The name of a prefix-only porphyrin ``mol`` (a molecule ``decline_reason`` accepts) on the parent
     ``parent_name``. Among the numberings that put the drawn N-H on N21 and N23 (.1) the lowest
-    locants decide (.7 (c), (d) = (c)/(f), (g)): the locants of the detachable prefixes
+    locants decide (.7 (c), (d) = /(f), (g)): the locants of the detachable prefixes
     together, then of the prefix cited first in alphanumerical order. (a) indicated hydrogen and (b)
     suffixes are equal for every candidate (no suffix group is in scope). The name is the shared
     assembler's; no string operation is applied to it."""
@@ -258,7 +258,7 @@ def _conjugate_acid_of_core_dianion(mol):
 
 def name_porphyrin_dianion(mol) -> Optional[str]:
     """``5,10,15,20-tetraphenylporphyrin-21,23-diide`` for the dianion of a prefix-only free-base
-    porphyrin, quoted in the module docstring), else None.
+    porphyrin (quoted in the module docstring), else None.
 
     The anion is named as its free base is, on the parent ``porphyrin-21,23-diide``: the hydrons that
     leave are the two of the implied N-H (N21 and N23,.1), so the locants of the diide are the

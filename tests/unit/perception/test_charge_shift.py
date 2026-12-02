@@ -2,8 +2,8 @@
 
 the contributor guide core principle 4 "Determinism": a cation whose +1 sits on one of several nitrogen atoms is one species
 whatever SMILES draws it. The hydron site that names it is the one of "General rule for systematically
-naming cationic centers in parent hydrides" (the Blue Book),:41368: "A cation derived formally by adding one or
-more hydrons to any position of a neutral parent hydride... is named by replacing the final letter 'e' of the parent
+naming cationic centers in parent hydrides" (the Blue Book),: "A cation derived formally by adding one or
+more hydrons to any position of a neutral parent hydride ... is named by replacing the final letter 'e' of the parent
 hydride name, if any, by the suffix 'ium'". The oracle for the forms is RDKit's own enumeration on constructed molecules
 small enough to finish; the ladders, the user molecules and the fixture rows of the flags-0 family are the large cases.
 Rows taken from the benchmark corpora are in tests_local/unit/perception/test_charge_shift_local.py.
@@ -254,7 +254,7 @@ def test_n_azides_keep_their_form(row):
 
 @pytest.mark.parametrize("row", rows("user_molecules.tsv"), ids=lambda r: r["id"])
 def test_user_molecules_regression_pin(row):
-    # a pin of the helper's own answer: RDKit never finished on them.  is a proof; None would be undecided
+    # a pin of the helper's own answer: RDKit never finished on them. [] is a proof; None would be undecided
     assert _helper(row["smiles"]) == set()
 
 

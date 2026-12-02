@@ -1,7 +1,7 @@
 """'...furan-3a(4H)-ol' becomes '...furan-3a(4H)-yl' in the ester and amide decomposition.
 
 ``_alcohol_to_alkyl`` read the locant of a '-ol' name as digits only, so a fusion letter or the
-'added indicated hydrogen' of a ring parent, the Blue Book: 'quinolin-2(1H)-one')
+'added indicated hydrogen' of a ring parent (the Blue Book: 'quinolin-2(1H)-one')
 fell through to the contracted elision and dropped the hyphen: '...3a(4H)yl acetate',
 'decahydronaphthalen-4ayl'."""
 import pytest

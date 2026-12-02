@@ -28,12 +28,12 @@ class TestDKPRetainedName:
     def test_bare_dkp_ring_retained_name(self):
         """Piperazine-2,5-dione is named by the ring-ketone path, not a lookup row.
 
-         fix a performance pass (wp6-tests), TEST-BUG: "O=C1CNCC(=O)N1" is piperazine-2,6-dione
+        fix a performance pass (wp6-tests), TEST-BUG: "O=C1CNCC(=O)N1" is piperazine-2,6-dione
         (both carbonyls on one ring N; InChIKey CYJAWBVQRMVFEO); its wrong-structure
         'piperazine-2,5-dione' lookup row was deleted on purpose (8a0a9bc0e,
         data/retained_names.py PA1 sweep), so the lookup correctly returns None. The
         2,5-dione (glycine anhydride) is O=C1CNC(=O)CN1. Both engine names are OPSIN
-        2.9.0 full-InChIKey exact ring-ketone suffix names). The test id is
+        2.9.0 full-InChIKey exact (ring-ketone suffix names). The test id is
         kept."""
         assert get_retained_name(Chem.CanonSmiles("O=C1CNCC(=O)N1")) is None
         assert get_retained_name(Chem.CanonSmiles("O=C1CNC(=O)CN1")) is None
@@ -137,11 +137,11 @@ class TestTropaneNPNaming:
         producer used to return the bare 'tropane' (OPSIN: C8H15N; the input is
         C17H20N2O2): its "no decorations" test omitted `esters`.
         (the Blue Book): every substituent is cited, so it now declines and
-        the decomposition names the ester by functional class,
-        (:31663): "All preferred IUPAC names for esters are named by functional
+        the decomposition names the ester by functional class
+        : "All preferred IUPAC names for esters are named by functional
         class nomenclature." The alcohol's descriptor set is the Blue Book's own
         for this alcohol, '(1R,3r,5S)-8-methyl-8-azabicyclo[3.2.1]octan-3-yl
-        (2S)-3-hydroxy-2-phenylpropanoate... tropan-3α-yl...' (:48828).
+        (2S)-3-hydroxy-2-phenylpropanoate ... tropan-3α-yl ...'.
         OPSIN 2.9.0 parses no lowercase r/s, so the name is verified by the
         stereo-stripped full-InChIKey round trip plus the centres labeller
         (namer._pseudoasymmetric_name_verified; the controller's ruling of
@@ -227,7 +227,7 @@ class TestErgosteneDerivative:
         assert "ergost" in name.lower(), f"Expected 'ergost' in: {name}"
 
     @pytest.mark.integration
-    @pytest.mark.usefixtures("np_producer_only")   # NPL 2026-11-01: the producer's 'ergost' name INTRODUCTION, the Blue Book)
+    @pytest.mark.usefixtures("np_producer_only")   # NPL 2026-11-01: the producer's 'ergost' name (INTRODUCTION, the Blue Book)
     def test_ergostene_name_compound(self):
         """name_compound on ergostene SMILES produces name containing 'ergost'."""
         name = name_compound(self.ERGOSTENE_SMILES)

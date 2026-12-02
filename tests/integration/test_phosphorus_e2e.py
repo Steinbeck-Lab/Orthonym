@@ -110,7 +110,7 @@ class TestPhosphorusEdgeCases:
 
         The bare 'ethyl methyl phosphate' is the ANION (OPSIN full-InChIKey RT
         FAILS vs the neutral input P(=O)(OCC)(OC)[O-]); the neutral diester acid
-        is 'ethyl methyl hydrogen phosphate' /, RT-OK).
+        is 'ethyl methyl hydrogen phosphate' (/RT-OK).
         """
         result = name_compound("COP(=O)(OCC)O")
         assert result == "ethyl methyl hydrogen phosphate"
@@ -122,33 +122,33 @@ class TestPhosphorusEdgeCases:
 
 
 class TestPhosphanylPrefix:
-    """E2E tests for phosphanyl prefix naming (,)."""
+    """E2E tests for phosphanyl prefix naming ()."""
 
     def test_diphenylphosphanyl_on_benzene(self):
-        """Triphenylphosphane is a retained name ."""
+        """Triphenylphosphane is a retained name."""
         result = name_compound("c1ccc(P(c2ccccc2)c3ccccc3)cc1")
         assert result == "triphenylphosphane"
 
     def test_diphenylphosphanyl_on_substituted_ring(self):
-        """PPh2 on methylbenzene : the phosphane is the parent (P is senior to C,
-        , the Blue Book), so the name is '(4-methylphenyl)di(phenyl)phosphane';
+        """PPh2 on methylbenzene: the phosphane is the parent (P is senior to C,
+        the Blue Book), so the name is '(4-methylphenyl)di(phenyl)phosphane';
         'phenyl' is enclosed after the multiplier as in '(arsanylmethyl)di(phenyl)phosphane
         (PIN)', the Blue Book."""
         result = name_compound("Cc1ccc(P(c2ccccc2)c3ccccc3)cc1")
         assert result == "(4-methylphenyl)di(phenyl)phosphane"
 
 class TestBisPhosphanyl:
-    """E2E tests for bis/tris multiplied phosphanyl groups ."""
+    """E2E tests for bis/tris multiplied phosphanyl groups."""
 
     def test_bis_diphenylphosphanyl_benzene(self):
-        """Two identical PPh2 groups on benzene use the bis multiplier .
+        """Two identical PPh2 groups on benzene use the bis() multiplier ().
 
-        The two phosphanes are the parent: P is senior to C,
+        The two phosphanes are the parent: P is senior to C (
         the Blue Book), and identical
         parents linked by a substituent group take a multiplicative name, as printed
         for '(ethane-1,2-diyl)bis(dimethylphosphane) (PIN)' (the Blue Book),
-        '(dibenzo[b,d]furan-3,7-diyl)bis(phosphane) (PIN)' (:39196) and
-        '(1,2-phenylene)bis(arsane) (PIN)' (:39198). Was the substitutive
+        '(dibenzo[b,d]furan-3,7-diyl)bis(phosphane) (PIN)' and
+        '(1,2-phenylene)bis(arsane) (PIN)'. Was the substitutive
         '1,2-bis(diphenylphosphanyl)benzene' (PIN class program batch 2, Task 10)."""
         result = name_compound(
             "c1ccc(P(c2ccccc2)c3ccccc3)c(P(c4ccccc4)c5ccccc5)c1"
@@ -157,10 +157,10 @@ class TestBisPhosphanyl:
 
 
 class TestPhosphorusOnComplexSubstrate:
-    """E2E tests for phosphorus on complex substrates (,)."""
+    """E2E tests for phosphorus on complex substrates ()."""
 
     def test_diphenylphosphinic_acid_e2e(self):
-        """Diphenylphosphinic acid via e2e ."""
+        """Diphenylphosphinic acid via e2e."""
         assert name_compound("O=P(O)(c1ccccc1)c2ccccc2") == "diphenylphosphinic acid"
 
 
@@ -191,9 +191,9 @@ class TestPhosphiteAndPhosphonateEsterE2E:
         r = name_compound(smi)
         assert r is not None and "phosphonate" in r
         assert "cyano" in r and "isocyano" in r
-        # "Parentheses are used around compound... prefixes"
+        # "Parentheses are used around compound ... prefixes"
         # (the Blue Book, under ENCLOSING MARKS): the compound organyl
-        # ligand is enclosed, as in '(naphthalen-2-yl)phosphonate (PIN)' (:44383), and
-        # the two propan-2-yl owners are 'di(propan-2-yl)' (:36921). OPSIN full
+        # ligand is enclosed, as in '(naphthalen-2-yl)phosphonate (PIN)', and
+        # the two propan-2-yl owners are 'di(propan-2-yl)'. OPSIN full
         # InChIKey exact.
         assert r == "di(propan-2-yl) (1-cyano-1-isocyanoethyl)phosphonate"

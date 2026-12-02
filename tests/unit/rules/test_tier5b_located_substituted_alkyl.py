@@ -1,28 +1,28 @@
 """
 Wave2 Tier 5b — located acyclic alkyl N-substituents WITH simple internal
-substituents / /.
+substituents (/ /).
 
 Reproduce-first: both master-plan witnesses were fail-closed 'unknown' at HEAD
 (NOT the plan-claimed halogen double-count):
 
   CC(Br)C(C(C)Cl)NC(C)=O -> N-(2-bromo-4-chloropentan-3-yl)acetamide
-  CC(CO)NC(C)=O -> N-(1-hydroxypropan-2-yl)acetamide
+  CC(CO)NC(C)=O          -> N-(1-hydroxypropan-2-yl)acetamide
 
 Root cause: `_located_acyclic_alkyl_name` (the tier-1.8 located-alkyl deriver)
 rejected ANY heteroatom in the fragment, and the polyfunctional acyclic path
 is terminal-attachment-only, so heteroatom-bearing internally-attached
-N-fragments had no producer. Fix: the deriver's CHAIN stays all-carbon, but
+N-fragments had no producer.  Fix: the deriver's CHAIN stays all-carbon, but
 degree-1 halogens and hydroxyl oxygens are now allowed as BRANCHES (named by
 the shared substituent namer: bromo/chloro/hydroxy; a degree-1 -NH2 'amino'
-joined them in d4917ae85). Everything else (ethers, secondary amines,
+joined them in d4917ae85).  Everything else (ethers, secondary amines,
 carbonyl — the intra-fragment double-bond check, charges) still declines
 fail-closed.
 
 Locant rules exercised: free valence lowest; direction tie broken
-by lowest branch-locant set at first point of difference, shipped
+by lowest branch-locant set at first point of difference (shipped
 T3c); NEW final tie-break — equal locant sets assign the lowest locant to the
-substituent cited first in alphanumerical order (`### **** NUMBERING`
-item (g), BB 3307 -- has no lettered sub-items): the Br/Cl
+substituent cited first in alphanumerical order (`### NUMBERING`
+item (g), the Blue Book -- has no lettered sub-items): the Br/Cl
 pentan-3-yl witness must number bromo=2, never '4-bromo-2-chloro...'.
 """
 
@@ -100,9 +100,9 @@ def test_tier5b_deriver_amino_propanyl():
     # a detachable 'amino' prefix, exactly as it does hydroxy and the halogens
     # (substituent_naming.py: "a PROOF of the admissible shape, not a deny-list"; a
     # secondary amine, nitro, nitrile, imine and N-oxide still decline). The name is the
-    # amino analogue of the Blue Book's '1-hydroxypropan-2-yl (preferred prefix)',
+    # amino analogue of the Blue Book's '1-hydroxypropan-2-yl (preferred prefix)'
     # "THE PRINCIPAL SUBSTITUENT CHAIN", example (the Blue Book), with
-    # the chain chosen by "lowest locants for substituents" (:22768). OPSIN
+    # the chain chosen by "lowest locants for substituents". OPSIN
     # 2.9.0 reads '(1-aminopropan-2-yl)benzene' back to CC(CN)c1ccccc1's full InChIKey
     # (an InChIKey), so the prefix carries the amine.
     mol = Chem.MolFromSmiles("C(C)CN")

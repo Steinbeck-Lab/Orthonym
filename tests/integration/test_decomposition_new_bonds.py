@@ -193,7 +193,7 @@ class TestSulfonamideAssembly:
 
 @pytest.mark.integration
 class TestEndToEndDecomposition:
-    """End-to-end tests calling try_decompose on representative molecules."""
+    """End-to-end tests calling try_decompose() on representative molecules."""
 
     def setup_method(self):
         _fragment_guard.visited = set()
@@ -356,8 +356,8 @@ class TestCombinedMultiBondDecomposition:
         )
 
         # 2. Decomposition may return None due to depth limit on fragment naming.
-        # The key validation is that bond detection works correctly (above).
-        # If decomposition succeeds, the result should be a real name.
+        #    The key validation is that bond detection works correctly (above).
+        #    If decomposition succeeds, the result should be a real name.
         result = try_decompose(mol)
         if result is not None:
             assert result != "unknown", (

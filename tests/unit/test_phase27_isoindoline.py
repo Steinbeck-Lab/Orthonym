@@ -25,8 +25,8 @@ class TestIsoindolineDioneLocants:
     def test_hydroxy_phthalimide(self):
         """Hydroxy-substituted phthalimide has correct locants.
 
-         Phase C: the ring-system stem follows its PIN parent,
-        the Blue Book / the Blue Book).
+        Phase C: the ring-system stem follows its PIN parent (
+        the Blue Book).
 
         ⚠ The `6-hydroxy` this test used to demand was ALREADY WRONG and this test
         was ALREADY FAILING before the rename -- a HEAD A/B shows HEAD emitting
@@ -40,7 +40,7 @@ class TestIsoindolineDioneLocants:
         # PIN tier used to pass this with '5-hydroxy-2,3-dihydro-1H-isoindole-
         # 1,3-dione', which DROPS the 2-(2,6-dioxopiperidin-3-yl) group
         # (C8H5NO3 for C13H10N2O5). The PIN tier now fails closed on that
-        # branch, the Blue Book), so the locant rule is checked on
+        # branch (the Blue Book), so the locant rule is checked on
         # the best-effort name, which is RT-exact (full InChIKey) and complete.
         from tests.support.rt_assert import assert_tier_contract
         _pin, name = assert_tier_contract("O=C1CCC(N2C(=O)c3ccc(O)cc3C2=O)C(=O)N1")
@@ -52,7 +52,7 @@ class TestIsoindolineDioneLocants:
     def test_phthalimide_with_pyrazole(self):
         """Phthalimide bearing pyrazole substituent."""
         # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE row 87)
-        # change-asserted-value: R21: (the Blue Book) "Cyclic imides are preferably named as heterocyclic pseudoketones"; "2-phenyl-1H-isoindole-1,3(2H)-dione (PIN)... N-phenylphthalimide" (:33853); (:24689) added indicated hydrogen is preferred over hydro prefixes for PINs; the pyrazolyl keeps its indicated hydrogen
+        # change-asserted-value: R21: (the Blue Book) "Cyclic imides are preferably named as heterocyclic pseudoketones"; "2-phenyl-1H-isoindole-1,3(2H)-dione (PIN) ... N-phenylphthalimide"; added indicated hydrogen is preferred over hydro prefixes for PINs; the pyrazolyl keeps its indicated hydrogen
         #. OPSIN RT exact.
         name = name_compound("Cc1cc(N2C(=O)c3ccccc3C2=O)n(C)n1")
         assert name == "2-(1,3-dimethyl-1H-pyrazol-5-yl)-1H-isoindole-1,3(2H)-dione"
@@ -118,9 +118,9 @@ class TestIsoindolineIndex200:
         """Index 200: full name with all substituents correctly placed."""
         # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE rows 146-147)
         # change-asserted-value: "NUMBERING" (the Blue Book) numbers the
-        # suffix "(c)" (:3256) before the prefixes "(f)" (:3301), so the -one takes 1:
+        # suffix "(c)" before the prefixes "(f)", so the -one takes 1:
         # (3S)-5-hydroxy-7-methoxy-3,6-dimethyl-2,3-dihydro-1H-isoindol-1-one, cf.
-        # "3-imino-2,3-dihydro-1H-isoindol-1-one (PIN)" (:29609). OPSIN RT exact.
+        # "3-imino-2,3-dihydro-1H-isoindol-1-one (PIN)". OPSIN RT exact.
         # The old 4-methoxy / 6-hydroxy held only in the wrong 3-one numbering.
         name = name_compound("COc1c(C)c(O)cc2c1C(=O)N[C@H]2C")
         assert name == "(3S)-5-hydroxy-7-methoxy-3,6-dimethyl-2,3-dihydro-1H-isoindol-1-one"

@@ -1,10 +1,10 @@
 """Different anions on glycerol: the anion cited first takes the lowest locants.
 
- (the Blue Book): "names of anions are cited in alphanumerical order preceded
-by a locant" -- method (1), the PIN -- with the exact molecule printed at:31840 'propane-1,2,3-triyl
+(the Blue Book): "names of anions are cited in alphanumerical order preceded
+by a locant" -- method (1), the PIN -- with the exact molecule printed at 'propane-1,2,3-triyl
 1,2-diacetate 3-propanoate (PIN)'. Both numberings of the glycerol give the ester set {1,2,3}; the
-tie goes to the anion cited first, as for a prefix cited first (g),:3307), and the book's
-three-anion row agrees: '... 2-acetate 1-hexadecanoate 3-[(9Z)-octadec-9-enoate] (PIN)' (:31846).
+tie goes to the anion cited first, as for a prefix cited first, and the book's
+three-anion row agrees: '... 2-acetate 1-hexadecanoate 3-[(9Z)-octadec-9-enoate] (PIN)'.
 The engine numbered by atom order ('2,3-diacetate 1-propanoate'). OPSIN 2.9.0 parses no multi-anion
 locant ester name, so the label stays below pin_verified; the assertion is on the producer's
 string, whatever the input atom order.

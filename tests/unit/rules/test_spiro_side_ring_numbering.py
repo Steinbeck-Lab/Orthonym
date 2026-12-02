@@ -1,7 +1,7 @@
 """Task C increment 2: saturated heteromonocyclic spiro SIDE-RING numbering.
 
 ``rules.spiro._name_side_ring`` used to number a fully-saturated heterocyclic
-side ring (imidazolidine, piperidine, pyrrolidine, 1,3-diazinane,...) with an
+side ring (imidazolidine, piperidine, pyrrolidine, 1,3-diazinane, ...) with an
 independent ring walk that disagreed with the stem name: for imidazolidine it
 placed the two ring nitrogens at locants 1 and 4 (the NAME fixes them at 1,3)
 and handed the spiro CARBON a locant that landed on a nitrogen (``3'``), so the
@@ -9,11 +9,11 @@ assembled ``spiro[chromane-4,3'-imidazolidine]`` was rejected by OPSIN (a spiro
 junction cannot sit on an N) and the molecule abstained.
 
 ``_number_hetero_side_ring`` now numbers the side ring so (a) the heteroatoms
-take their canonical lowest locants consistent with the stem /.4)
+take their canonical lowest locants consistent with the stem
 and (b) the spiro junction takes the lowest locant among those,
 DETERMINISTICALLY (independent of RDKit atom order).
 
-Governing rules: IUPAC 2013 /.4,,.
+Governing rules: IUPAC 2013.
 """
 import pytest
 from rdkit import Chem
@@ -35,7 +35,7 @@ CASES = [
     ("C[C@H](NC(=O)CN1C(=O)N[C@@]2(CCc3ccccc32)C1=O)c1ccc2c(c1)CCCC2",
      "imidazolidine"),
     # tetrahydroquinoline spiro 1,3-diazinane: the Hantzsch-Widman component's
-    # locants are bracketed inside the spiro name, the Blue Book)
+    # locants are bracketed inside the spiro name (the Blue Book)
     ("Cc1ccc2c(c1)C[C@@]1(CN2C)C(=O)NC(=O)N(CCc2ccc(F)cc2)C1=O",
      "[1,3]diazinane"),
 ]
@@ -74,7 +74,7 @@ def test_side_ring_numbering_is_deterministic():
     n2 = name_mixed_spiro_fused(Chem.MolFromSmiles(canon))[0]
     # (the Blue Book): the indole component is cited as its mancude
     # parent with the hydro prefixes in front ('4'a,5',6',7',8',8'a-hexahydro-1'H-
-    # spiro[imidazolidine-4,2'-quinoxaline] (PIN)',:17050). Was
+    # spiro[imidazolidine-4,2'-quinoxaline] (PIN)'). Was
     # "spiro[2,3-dihydro-1H-indole-3,3'-pyrrolidine]".
     assert n1 == n2 == "1,2-dihydrospiro[indole-3,3'-pyrrolidine]"
 

@@ -1,11 +1,11 @@
 """The probe name of the decomposition engine, read the way the PIN tier reads it for an ester molecule.
 
- "All preferred IUPAC names for esters are named by functional class nomenclature". The decomposition engine
+"All preferred IUPAC names for esters are named by functional class nomenclature". The decomposition engine
 splits a molecule only when the name the pipeline gives it without the split (``namer.name_pipeline_only``) is poor.
 The ring cascade of a wider tier names an ester molecule with the ester as a prefix (acyloxy, alkoxycarbonyl:
 '2-methyl-3-methylidene-2-{4-methyl-5-[(phenylacetyl)oxy]pent-3-en-1-yl}bicyclo[2.2.1]heptane'), a valid name that the
 PIN tier declines, so at the PIN tier the probe gives no name and the ester is split ('2-methyl-5-(2-methyl-3-
-methylidenebicyclo[2.2.1]heptan-2-yl)pent-2-en-1-yl phenylacetate').:func:`probe_name` is the probe of a wider tier read
+methylidenebicyclo[2.2.1]heptan-2-yl)pent-2-en-1-yl phenylacetate'). :func:`probe_name` is the probe of a wider tier read
 the same way: such a name is no name for the split's decision, and it stays the molecule's name when the split names
 nothing (the pipeline then names the molecule as before).
 
@@ -19,9 +19,9 @@ memo scope beside the probe's memoized name, so a probe served from the cache re
 """
 import contextvars
 
-#: the watch of:func:`probe_name`: a two-item list while a probe runs, else None (the first item: the cascade cited the
+#: the watch of :func:`probe_name`: a two-item list while a probe runs, else None (the first item: the cascade cited the
 #: principal ester as a prefix; the second: and the probe's name is no name at the PIN tier either, see
-#::func:`record_principal_ester_prefix`)
+#: :func:`record_principal_ester_prefix`)
 _WATCH: contextvars.ContextVar = contextvars.ContextVar("orthonym_ester_prefix_probe", default=None)
 _NAMESPACE = "name_pipeline_only.ester_prefix"
 _NAMESPACE_PIN_TIER = "name_pipeline_only.ester_prefix_pin_tier"
@@ -38,7 +38,7 @@ def record_principal_ester_prefix(pin_tier: bool = False) -> None:
 
 
 def probe_watched() -> bool:
-    """Whether a probe of:func:`probe_name` runs."""
+    """Whether a probe of :func:`probe_name` runs."""
     return _WATCH.get() is not None
 
 
@@ -72,9 +72,9 @@ def names_another_molecule(name: str, mol) -> bool:
     cyclohexyl butanedioate, an ether). The engine keeps the pipeline's name only when it is good enough, and a name of
     another molecule is no name of this one: the split is made, and the ester is named by functional class
     , not cited as a prefix of a name that no longer holds it. Scoped to esters, the class this module reads
-     SENIORITY ORDER FOR CLASSES, Table 4.1: class 9 esters rank above class 11 amides, class 17 hydroxy compounds
+    (SENIORITY ORDER FOR CLASSES, Table 4.1: class 9 esters rank above class 11 amides, class 17 hydroxy compounds
     and class 19 amines, so the name that holds the ester only in a prefix is a name of a lower class); a carbamate is an
-    ester of carbamic acid, named by its own route, the Blue Book), and is not counted.
+    ester of carbamic acid, named by its own route (the Blue Book), and is not counted.
 
     Three answers are possible of OPSIN (``decomposition.engine.name_constitution_verdict``); only "another molecule"
     rejects the name. A name OPSIN cannot judge (no JVM, the name not read, the coverage oracle off) stays, as in the

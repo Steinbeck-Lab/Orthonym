@@ -16,34 +16,34 @@ a molecule the first run names returns before the re-run, so its name is untouch
 and in every best-effort / complete / aromatic-general / strict-twin run, ``pin_tier_ring_prefix``
 makes the same ``promote_at_pin_tier`` call as before (it returns None at once outside the re-run).
 
-What it admits (the Blue Book, " NUMBERING":3219, items (b) indicated hydrogen, (c) free valence
-(``cyclohex-3-en-1-yl (preferred prefix)``:3268), (e) hydro/ene, (f) prefixes, (g) the prefix cited first):
+What it admits (the Blue Book, "NUMBERING", items (b) indicated hydrogen, (c) free valence
+(``cyclohex-3-en-1-yl (preferred prefix)``), (e) hydro/ene, (f) prefixes, (g) the prefix cited first):
 
-* ``stem`` a monocycle named by the PIN stem tables (``_monocycle_core_tail``);
-* ``book`` a monocycle named by ``rules.monocycle_forms``:8482,:15800);
+* ``stem``     a monocycle named by the PIN stem tables (``_monocycle_core_tail``);
+* ``book`` a monocycle named by ``rules.monocycle_forms``;
 * ``terminal`` an all-carbon monocycle with ene/yne locants (a ring with heteroatoms would be an
   'a'-replacement spelling and is refused);
-* ``poly`` a fused core named by ``rules.fused_forms`` / the retained-name catalogues when a fusion
-  name exists:23708), or a von Baeyer core when none does and no bridged fused name is
-  preferred to it:23831; no ring multiple bond: (c):3256 before (e):3289,
-  ``bicyclo[2.2.2]oct-5-en-2-yl (preferred prefix)``:17293);
-* ``azine`` a six-membered azine with ring ketones / N-H / a saturated free-valence atom: added
-  hydrogen:24695, ``pyridin-1(2H)-yl (preferred prefix)``) and hydro prefixes at the
-  saturated positions:24766).
+* ``poly``     a fused core named by ``rules.fused_forms`` / the retained-name catalogues when a fusion
+  name exists, or a von Baeyer core when none does and no bridged fused name is
+  preferred to it (no ring multiple bond: before (e),
+  ``bicyclo[2.2.2]oct-5-en-2-yl (preferred prefix)``);
+* ``azine``    a six-membered azine with ring ketones / N-H / a saturated free-valence atom: added
+  hydrogen (``pyridin-1(2H)-yl (preferred prefix)``) and hydro prefixes at the
+  saturated positions.
 
 What it declines (the breadth path then runs as before and the name stays ``pin_unverified``):
-a carbohydrate ring:52681), a ring assembly:15542), a fragment that holds an
+a carbohydrate ring, a ring assembly, a fragment that holds an
 instance of the molecule's principal characteristic group, a ring skeleton repeated outside the
-fragment when the molecule has no principal group (the parent is then chosen by /, not
+fragment when the molecule has no principal group (the parent is then chosen by / not
 here), a fragment whose ring system is the parent ring (no functional parent: ``parent_ring_outside``;
-an amine: ``amine_parent_ok``,:26247), a ring nitrogen on a urea / carbamate carbon
-(``acylated_ring_nitrogen``: ``piperidine-1-carboxamide (PIN)``:32685), a sugar ring of unspecified
+an amine: ``amine_parent_ok``), a ring nitrogen on a urea / carbamate carbon
+(``acylated_ring_nitrogen``: ``piperidine-1-carboxamide (PIN)``), a sugar ring of unspecified
 configuration, an exocyclic =O/=S on the ring unless a group of a class senior to ketones sits outside the
-fragment, Table 4.1:18182-:18189: cyclic esters and amides are class 16), a charged core,
+fragment (Table 4.1: cyclic esters and amides are class 16), a charged core,
 an attachment that is not a single bond, a ring heteroatom of nonstandard bonding number (S(=O)(=O),
-P(=O): the lambda convention,, is not written here), an aromatic ring atom with an exocyclic
+P(=O): the lambda convention, is not written here), an aromatic ring atom with an exocyclic
 double bond (the stem tables carry no hydro prefixes: ``2-oxo-1H-imidazol-3-yl`` for ``2-oxo-2,3-dihydro-
-1H-imidazol-3-yl``,:24862), a name carrying non-PIN vocabulary.
+1H-imidazol-3-yl``), a name carrying non-PIN vocabulary.
 """
 from __future__ import annotations
 
@@ -114,7 +114,7 @@ def ring_prefix_after_chokepoint(mol, frag_atoms, attach_idx, mancude, wider):
     as a general-tier ring is in ``composer`` (``general_tier_ring_prefix``). A fused parent keeps its ring-bearing
     branch ('4-methylpiperazin-1-yl', '4-methoxyoxan-4-yl') that way: with no name for the branch the fused assembly
     fails closed and the von Baeyer name wins, where "Five-membered ring requirement" (the Blue Book,
-    :23710) prefers the fusion name when it is allowed. The strict name is the PIN by construction (module docstring),
+    ) prefers the fusion name when it is allowed. The strict name is the PIN by construction (module docstring),
     so it carries no general-tier label; the wider producer is not asked a second time."""
     from ..rules.pin_vocabulary import at_pin_tier
     name = None if mancude else pin_tier_ring_prefix(mol, frag_atoms, attach_idx, wider)
@@ -190,8 +190,8 @@ def strict_acyl_branch_name(mol, fset, attach_idx) -> Optional[str]:
     """The acyl prefix of a ring-bearing branch attached through an acyclic carbonyl carbon ('benzoyl',
     '3-(trifluoromethyl)benzoyl', 'phenylcarbamoyl', 'phenoxycarbonyl'), built by the book's acyl writer
     (``acyl_prefix.ring_acyl_branch_prefix``): names the acyl group of a ring acid by its acid name
-    ('benzoyl' from the retained 'benzoic acid',, substitution allowed), (method (1),
-    :32922) an amide branch '(R)carbamoyl'. Its ring part is named by the side-group namer, at the PIN tier through
+    ('benzoyl' from the retained 'benzoic acid', substitution allowed), (method (1),
+    ) an amide branch '(R)carbamoyl'. Its ring part is named by the side-group namer, at the PIN tier through
     this module's strict producer, so a part a breadth producer had to build is still recorded and labels the name.
     None when the branch holds an instance of the principal characteristic group, is charged or has another
     attachment."""
@@ -250,9 +250,9 @@ def acyl_carbonyl_atoms(mol, sub_infos) -> Set[int]:
 
 
 def ketone_or_book_acyl_group(mol, start_idx, ring_atoms):
-    """``benzene_acid_suffixes.identify_chalcogen_acyl_group`` (-C(=S)-R,, then any other ketone-acyl
+    """``benzene_acid_suffixes.identify_chalcogen_acyl_group`` (-C(=S)-R), then any other ketone-acyl
     branch -C(=O)-R of a benzene ring by the book's acyl writer (``acyl_prefix.ring_acyl_branch_prefix``): the acyl
-    name of the acid R-COOH, a substituted 'benzoyl',: '4-[3-(trifluoromethyl)benzoyl]benzoic
+    name of the acid R-COOH, a substituted 'benzoyl' ('4-[3-(trifluoromethyl)benzoyl]benzoic
     acid'), '<ring>-carbonyl' ('naphthalene-2-carbonyl'). None when the branch holds an instance of the principal
     characteristic group (the multiplicative name is the PIN then: '4,4'-carbonyldibenzoic acid (PIN; multiplicative
     name)', not '4-(4-carboxybenzoyl)benzoic acid', the Blue Book) or the writer has no name."""
@@ -283,7 +283,7 @@ def single_attachment(mol, frag_set: Set[int], attach_idx: int) -> bool:
 
 
 def charged_core(mol, core) -> bool:
-    """True when a core atom is charged or a radical ium/ide names are not built here)."""
+    """True when a core atom is charged or a radical (ium/ide names are not built here)."""
     return any(mol.GetAtomWithIdx(a).GetFormalCharge() != 0
                or mol.GetAtomWithIdx(a).GetNumRadicalElectrons() for a in core)
 
@@ -314,13 +314,13 @@ def _sugar_rings(mol, within=None):
 
 def carbohydrate_core(mol, core) -> bool:
     """True when the core holds a pyranose / furanose pattern. "Carbohydrates"
-    (the Blue Book): carbohydrate names are the PINs, the systematic oxane name is not (:53767)."""
+    (the Blue Book): carbohydrate names are the PINs, the systematic oxane name is not."""
     return next(_sugar_rings(mol, set(core)), None) is not None
 
 
 def unspecified_carbohydrate(mol) -> bool:
     """True when the molecule has a pyranose / furanose ring with a stereocentre left unspecified. The
-    Blue Book names carbohydrates by their configuration ff.) and no rule read for this
+    Blue Book names carbohydrates by their configuration (ff.) and no rule read for this
     producer makes the systematic oxane name of a sugar of unknown configuration the PIN, so no prefix of
     such a molecule is promoted (the molecule stays with the first run)."""
     rings = list(_sugar_rings(mol))
@@ -331,7 +331,7 @@ def unspecified_carbohydrate(mol) -> bool:
 
 
 def principal_group(mol):
-    """``(class, instances)`` of the molecule's principal characteristic group, ``(None, )`` if none."""
+    """``(class, instances)`` of the molecule's principal characteristic group, ``(None, ())`` if none."""
     from ..perception.functional_groups import detect_functional_groups
     from ..rules.seniority import get_principal_group
     try:
@@ -367,9 +367,9 @@ def skeleton_twin(mol, frag_set: Set[int], attach_idx: int) -> bool:
     """True when the fragment's ring system has the skeleton of a ring system outside the fragment.
 
     Called when the molecule has no principal group: the parent is then the senior ring or ring system
-    ,:19420 ff.) and, for equal skeletons,; the substituent namer does not decide that
+    and, for equal skeletons, the substituent namer does not decide that
     (``4-chloro-7-[(3-chloro-4-nitroquinolin-7-yl)sulfanyl]-3-nitroquinoline`` is not the PIN, BB
-    ``3-chloro-7-[(4-chloro-3-nitroquinolin-7-yl)sulfanyl]-4-nitroquinoline``:22088)."""
+    ``3-chloro-7-[(4-chloro-3-nitroquinolin-7-yl)sulfanyl]-4-nitroquinoline``)."""
     systems = _ring_systems(mol)
     mine = [s for s in systems if attach_idx in s and s <= frag_set]
     if not mine:
@@ -394,9 +394,9 @@ _SUBSTITUENT_ONLY: FrozenSet[str] = frozenset({
     "disulfide", "peroxide", "sulfone", "sulfoxide", "selenone", "selenoxide", "isocyanide", "cyanate",
     "thiocyanate", "isocyanate", "isothiocyanate"})
 
-#: classes that name the PARENT of a molecule without a principal group, the Blue Book:
-#: ``{7-[(anthracen-2-yl)diazenyl]naphthalen-2-yl}(phenyl)diazene (PIN)``:38829; phenylhydrazine (PIN)
-#::38535; O-substituted hydroxylamines): a ring-yl prefix of such a molecule is not built here unless a
+#: classes that name the PARENT of a molecule without a principal group (the Blue Book:
+#: ``{7-[(anthracen-2-yl)diazenyl]naphthalen-2-yl}(phenyl)diazene (PIN)``; phenylhydrazine (PIN)
+#:; O-substituted hydroxylamines): a ring-yl prefix of such a molecule is not built here unless a
 #: class that names a parent of its own (urea, thiourea, guanidine, carbamate...) is present
 _PARENT_NAMING: FrozenSet[str] = frozenset({"azo", "diazenyl", "hydrazine_fg", "aminooxy"})
 
@@ -412,8 +412,8 @@ def functional_group_classes(mol) -> Optional[FrozenSet[str]]:
 
 def parent_ring_outside(mol, frag_set: Set[int]) -> bool:
     """For a molecule with no functional parent: True when a ring system outside the fragment is strictly
-    senior, "... (a) to (g)", the Blue Book ff.) to every ring system the
-    fragment holds. The parent is then the senior ring system of the molecule: ring before
+    senior ("... (a) to (g)", the Blue Book) to every ring system the
+    fragment holds. The parent is then the senior ring system of the molecule (ring before
     chain), so a fragment that is senior or tied cannot be a prefix of it; the ring-system score is the
     one the namer's own parent choice uses (``rules.ring_selection.ring_system_score``)."""
     from ..rules.ring_selection import ring_system_score
@@ -427,8 +427,8 @@ def amine_parent_ok(mol, frag_set: Set[int], attach_idx: int, pg, pg_matches) ->
     """When the fragment hangs on the nitrogen of the principal amine, True only when another ring system
     bonded to that nitrogen is strictly senior to the fragment's. "Selection of the principal
     chain or senior ring system in secondary and tertiary amines" (the Blue Book): the amine is
-    named on "a principal chain and a senior ring system (see ", the ring before the chain, and
-     ranks the rings (``N-(furan-2-yl)-1H-pyrrol-2-amine``). A fragment that is the senior ring
+    named on "a principal chain and a senior ring system ", the ring before the chain, and
+    ranks the rings (``N-(furan-2-yl)-1H-pyrrol-2-amine``). A fragment that is the senior ring
     is the parent, not a prefix; the name that cites it as a prefix names the junior ring as the parent
     (``N-(benzimidazol-5-yl)-N,1-dimethylpiperidin-4-amine`` for a benzimidazole beside a piperidine)."""
     nitrogen = _outside_neighbour(mol, frag_set, attach_idx)
@@ -447,7 +447,7 @@ def amine_parent_ok(mol, frag_set: Set[int], attach_idx: int, pg, pg_matches) ->
 
 def tied_amine_parent(mol, pg, pg_matches) -> bool:
     """True when two ring systems bonded to the principal amine nitrogen tie on the ring-system score:
-    the parent is then chosen by "the senior parent structure that has the lower locant or
+    the parent is then chosen by ("the senior parent structure that has the lower locant or
     set of locants for substituents cited as prefixes", the Blue Book), which the re-run's ring
     selection does not compare ('...-N-(4-methoxypyridin-3-yl)pyridin-3-amine' with locants {N,N,6} where
     the other pyridine gives {N,N,4}); such a molecule keeps the first run's result."""
@@ -469,11 +469,11 @@ _INDICATED_OR_ADDED_H = re.compile(r"\d+[a-z]?H(?:,\d+[a-z]?H)*-|\(\d+[a-z]?H(?:
 def n_yl_without_added_hydrogen(mol, attach_idx: int, core_tail: str) -> bool:
     """True when the free valence sits on a ring nitrogen and the tail is a hydro form that cites neither
     indicated hydrogen nor added hydrogen: a ring nitrogen with no hydrogen in the mancude parent takes
-    'added indicated hydrogen', the Blue Book "When no hydrogen atoms are present... it is
-    necessary to use 'added indicated hydrogen'";,:24687 "preferred over the use of nondetachable
-    hydro prefixes... for preferred IUPAC names"): '3,4-dihydroquinolin-1(2H)-yl (PIN)' (:7467),
+    'added indicated hydrogen' (the Blue Book "When no hydrogen atoms are present ... it is
+    necessary to use 'added indicated hydrogen'"; "preferred over the use of nondetachable
+    hydro prefixes ... for preferred IUPAC names"): '3,4-dihydroquinolin-1(2H)-yl (PIN)',
     'hexahydropyrrolo[1,2-a]pyrazin-2(1H)-yl', not '1,2,3,4-tetrahydroquinolin-1-yl' or
-    'octahydropyrrolo[1,2-a]pyrazin-2-yl'. ('2,3-dihydro-1H-isoindol-2-yl (preferred prefix)',:17380, cites
+    'octahydropyrrolo[1,2-a]pyrazin-2-yl'. ('2,3-dihydro-1H-isoindol-2-yl (preferred prefix)', cites
     its indicated hydrogen.)"""
     return (mol.GetAtomWithIdx(attach_idx).GetSymbol() == 'N' and 'hydro' in core_tail
             and _INDICATED_OR_ADDED_H.search(core_tail) is None)
@@ -500,7 +500,7 @@ _STANDARD_VALENCE = {'N': 3, 'O': 2, 'S': 2, 'Se': 2, 'Te': 2, 'P': 3, 'As': 3, 
 
 def hypervalent_core(mol, core) -> bool:
     """True when a ring atom has a bonding number other than its standard one (a ring sulfone, a
-    phosphine oxide): the name needs the lambda convention, the Blue Book)."""
+    phosphine oxide): the name needs the lambda convention (the Blue Book)."""
     for a in core:
         atom = mol.GetAtomWithIdx(a)
         standard = _STANDARD_VALENCE.get(atom.GetSymbol())
@@ -529,8 +529,8 @@ def ring_has_multiple_bond(mol, core) -> bool:
 
 def ortho_fused_pair(mol, core) -> bool:
     """True when two rings of the core, each of five or more members, share exactly one bond: a bridged
-    fused name exists and is preferred to the von Baeyer name, the Blue Book;
-    ``hexadecahydro-1H-8,12-methanobenzo[13]annulene (PIN)`` against ``tricyclo[12.3.1.0^5,10]octadecane``,:23875)."""
+    fused name exists and is preferred to the von Baeyer name (the Blue Book;
+    ``hexadecahydro-1H-8,12-methanobenzo[13]annulene (PIN)`` against ``tricyclo[12.3.1.0^5,10]octadecane``)."""
     info = mol.GetRingInfo()
     atom_rings, bond_rings = info.AtomRings(), info.BondRings()
     for i in range(len(atom_rings)):
@@ -548,8 +548,8 @@ def cage_core_ok(mol, core) -> bool:
 
 
 def oxo_class_ok(mol, frag_set: Set[int], core) -> bool:
-    """ (the Blue Book;:18182 class 9 and:18184 class 11 name cyclic esters and amides
-    as heterocycles 'see 16',:18189 class 16 ketones): a ring-yl with an exocyclic =O/=S/=N on a ring atom
+    """(the Blue Book; class 9 and class 11 name cyclic esters and amides
+    as heterocycles 'see 16', class 16 ketones): a ring-yl with an exocyclic =O/=S/=N on a ring atom
     is a prefix ``oxo`` only when a group of a class senior to class 16 sits outside the fragment (an acyclic
     acid, carboxylate, ester, amide, nitrile, aldehyde). Otherwise the ring ketone competes for the parent
     and decides, which this producer does not."""
@@ -624,8 +624,8 @@ class StrictRingPolicy:
             branch = poly_branch(mol, core, attach_idx, carriers, core_tail)
             fusable = is_fusable_system(mol, sorted(core))
             if branch == 'cage':
-                # a von Baeyer core only where no fusion name exists,:23708) and no
-                # bridged fused name is preferred,:23831); no ring multiple bond
+                # a von Baeyer core only where no fusion name exists and no
+                # bridged fused name is preferred; no ring multiple bond
                 if fusable or not cage_core_ok(mol, core):
                     return False
             elif branch not in ('pah', 'fhet', 'fform') or not fusable:
@@ -637,7 +637,7 @@ class StrictRingPolicy:
         return oxo_class_ok(mol, self.frag_set, core)
 
     def renumber(self, mol, core, attach_idx, pos, named):
-        """``pos`` resolved by (g) (the Blue Book, "lowest locants for the substituent cited
+        """``pos`` resolved by (the Blue Book, "lowest locants for the substituent cited
         first as a prefix in the name") among the numberings that tie on (a)-(f), or None when the tie
         cannot be resolved by it (the descriptors of a stereocentre would take their locants from the
         input atom order)."""
@@ -662,7 +662,7 @@ def chalcogen_rooted_acyl(mol, acyl_c) -> bool:
 
 def acid_is_principal(mol) -> bool:
     """True when the principal characteristic group of ``mol`` ranks above the amides (an acid, anhydride, ester or
-    acid halide,: an amide of the molecule is then a prefix."""
+    acid halide): an amide of the molecule is then a prefix."""
     from ..rules.seniority import SENIORITY_ORDER, seniority_index
     pg = principal_group(mol)[0]
     return pg in SENIORITY_ORDER and seniority_index(pg) < seniority_index('primary_amide')

@@ -1,13 +1,13 @@
-"""The simplified skeleton of a phane,.
+"""The simplified skeleton of a phane.
 
 the Blue Book, each line read with ``sed -n``:
 
-* (:14847): the skeleton is named by the number of its nodes, superatoms included, and
+* the skeleton is named by the number of its nodes, superatoms included, and
   the term 'phane'; every ring or ring system of the skeleton is one superatom and every
   other skeletal atom is one node.
-* (:14902) allows a mancude ring or ring system, a bridged fused ring system, a
+* allows a mancude ring or ring system, a bridged fused ring system, a
   saturated monocycle, a von Baeyer hydrocarbon and a spiro alkane as the parent of an
-  amplificant; (a)(2) (:14910) disallows "spiro ring systems with at least one fused
+  amplificant; (2) disallows "spiro ring systems with at least one fused
   ring system or polycycloalkane ring system".
 
 The nodes are those of ``validation.spelling.cyclophane``: the rings of up to eight atoms that share
@@ -71,7 +71,7 @@ class PhaneSkeleton:
 
 def chain_atom_ok(atom: Chem.Atom) -> bool:
     """An acyclic skeletal atom a phane name can express: carbon, or a heteroatom with a nondetachable 'a'
-    prefix,:15192) in its standard valence and without a charge. lists Al, Ga, In and
+    prefix in its standard valence and without a charge. lists Al, Ga, In and
     Tl, which have no 'a' prefix in the replacement table: they are not built."""
     symbol = atom.GetSymbol()
     if symbol == "C":
@@ -130,8 +130,8 @@ def _core(nodes: List[Node], bonds) -> Set[Node]:
 
 def perceive_cyclic(mol: Chem.Mol) -> Optional[PhaneSkeleton]:
     """The skeleton of ``mol`` when its simplified graph is one simple cycle (a monocyclic phane skeleton), a
-    bicycle of two cycles that share a path (von Baeyer, or two cycles that share an acyclic atom
-    (monospiro,; else None. None as well when a node is not an allowed amplificant, an amplificant
+    bicycle of two cycles that share a path (von Baeyer) or two cycles that share an acyclic atom
+    (monospiro); else None. None as well when a node is not an allowed amplificant, an amplificant
     is attached twice to one atom or by a multiple bond, or an acyclic skeletal atom is not one a phane name
     expresses."""
     systems = small_ring_systems(mol)
@@ -164,7 +164,7 @@ def perceive_cyclic(mol: Chem.Mol) -> Optional[PhaneSkeleton]:
         if bicyclo_bridges(adj, core) is None:
             return None
     elif degrees == [2] * (len(core) - 1) + [4]:
-        # two cycles that share one node; the node is an acyclic atom (the book's:19659)
+        # two cycles that share one node; the node is an acyclic atom (the book's)
         kind = SkeletonKind.SPIRO
         order = sorted(core)
         (spiro,) = [n for n in core if len(adj[n]) == 4]

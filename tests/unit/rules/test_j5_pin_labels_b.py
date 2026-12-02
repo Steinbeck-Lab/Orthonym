@@ -4,18 +4,18 @@ PIN tier) with an independent full-InChIKey OPSIN round trip.
 
 Blue Book basis per group:
 - azido prefix on a substituent chain: AZIDES (the Blue Book), '(2-azido
-  ethyl)benzene (PIN)' (:25995); 'azidomethyl' is compound, (:7232).
-- one level of enclosing marks per fragment, escalated: (:7444).
-- decorated biphenylyl substituents are the ring assembly: (:15560),
-  '(4'-cyano[1,1'-biphenyl]-4-yl)oxy... (PIN)' (:7455).
-- concatenated alkyloxy prefixes are compound: (:27667),,
-  '(benzyloxy)carbonyl (preferred prefix)' (:18116).
-- N-substituted cycloalkanamines omit the ring locant: (c) (:2913),
-  '*N*-butylcyclopropanamine (PIN)' (:26292).
-- carbamic acid substituents take no N locant: (:30758,:30762).
-- BF4-/PF6-: method (1) (:41097); the sodium salt is a wholly inorganic metal
-  compound, labelled systematic_verified (branch review fixes;:2062), and the
-  carbon-free anion itself too (texts, labels and spelling;:2056/:2058).
+  ethyl)benzene (PIN)'; 'azidomethyl' is compound,.
+- one level of enclosing marks per fragment, escalated:.
+- decorated biphenylyl substituents are the ring assembly:,
+  '(4'-cyano[1,1'-biphenyl]-4-yl)oxy ... (PIN)'.
+- concatenated alkyloxy prefixes are compound:,
+  '(benzyloxy)carbonyl (preferred prefix)'.
+- N-substituted cycloalkanamines omit the ring locant:,
+  '*N*-butylcyclopropanamine (PIN)'.
+- carbamic acid substituents take no N locant:.
+- BF4-/PF6-: method (1); the sodium salt is a wholly inorganic metal
+  compound, labelled systematic_verified (branch review fixes), and the
+  carbon-free anion itself too (texts, labels and spelling).
 """
 import pytest
 
@@ -38,7 +38,7 @@ PIN_NAMES = [
     # (TRIAGE j12 finding 3)
     ("[N-]=[N+]=NCC(C)Cc1ccccc1", "(3-azido-2-methylpropyl)benzene"),
     ("O=[N+]([O-])CC(C)Cc1ccccc1", "(2-methyl-3-nitropropyl)benzene"),
-    # monosubstituted benzene escalates its outer mark (the longest chain,,
+    # monosubstituted benzene escalates its outer mark (the longest chain,
     # comes before criterion (k): the butyl chain carries the nitromethyl branch)
     ("O=[N+]([O-])CC(CC)Cc1ccccc1", "[2-(nitromethyl)butyl]benzene"),
     # decorated biphenylyl
@@ -76,16 +76,16 @@ def test_pin_name(smiles, expected):
 def test_the_sodium_salt_of_a_p72_3_anion_is_a_preselected_name():
     # Changed asserted label (2026-11-02, user decision "decide what the Blue Book says",
     # replacing the paper-run label pin_verified of 2026-09-30): a carbon-free compound
-    # has a preselected name at most, never a PIN PREFERRED IUPAC NAMES,
+    # has a preselected name at most, never a PIN (PREFERRED IUPAC NAMES,
     # the Blue Book: the label 'PIN' goes to compounds "that also contain at least
-    # one carbon atom in their structure";:2058); the default tier declines it and the
+    # one carbon atom in their structure"); the default tier declines it and the
     # best-effort tier gives the name unchanged. See also PRESELECTED
     # NAMES (the Blue Book): "Preselected names are names for structures or
     # structural components chosen among two or more names for noncarboncontaining
     # (inorganic) parents to be used as the basis for preferred IUPAC names for
-    # organic derivatives"; (:4667) "preferred IUPAC names have not yet been
+    # organic derivatives"; "preferred IUPAC names have not yet been
     # determined for inorganic components". (The PIN examples of carry
-    # carbon: 'sodium trimethylboranuide (PIN)',:41116.)
+    # carbon: 'sodium trimethylboranuide (PIN)',.)
     assert_preselected_at_both_tiers("[Na+].[B-](F)(F)(F)F", "sodium tetrafluoroboranuide")
 
 
@@ -94,7 +94,7 @@ def test_the_p72_3_anion_itself_is_a_preselected_name():
     # preselected name at most. Changed asserted label (2026-11-02, user decision
     # "decide what the Blue Book says"; was pin_verified, the path label of 2026-09-30). PREFERRED IUPAC NAMES
     # (the Blue Book) adds the label 'PIN' to compounds "that also contain at
-    # least one carbon atom in their structure";:2058 the PIN rules for compounds
-    # "that do not contain carbon... will be discussed in a further publication";
-    # 'F6I- hexafluoro-λ5-iodanuide (preselected name)' (:41112). Name unchanged.
+    # least one carbon atom in their structure"; the PIN rules for compounds
+    # "that do not contain carbon ... will be discussed in a further publication";
+    # 'F6I- hexafluoro-λ5-iodanuide (preselected name)'. Name unchanged.
     assert_preselected_at_both_tiers("F[P-](F)(F)(F)(F)F", "hexafluoro-λ5-phosphanuide")

@@ -1,9 +1,9 @@
 """One alphanumerically ordered block of locanted prefixes, N locants and numbers together.
 
- / (f): detachable prefixes are cited in alphanumerical order of their names, whatever
+/ detachable prefixes are cited in alphanumerical order of their names, whatever
 their locants are; 'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)' (the Blue Book) and
-'3-chloro-N-(2-chlorophenyl)naphthalene-2-sulfonamide (PIN)' (:32881) put the italic N and the numbers
-in ONE list. encloses a complex prefix, multiplies identical ones,
+'3-chloro-N-(2-chlorophenyl)naphthalene-2-sulfonamide (PIN)' put the italic N and the numbers
+in ONE list. encloses a complex prefix, multiplies identical ones
 escalates to square brackets around an inner parenthesis.
 
 For pieces that are all ``N`` this is ``rules.amides.format_n_substitution`` ('N-methyl',
@@ -26,7 +26,7 @@ from ..errors import is_refusal_sentinel
 
 
 def locanted_prefix_block(pieces: "List[Tuple[str, str]]") -> Optional[str]:
-    """``[(name, locant),...]`` -> 'N-methyl-1-phenyl' (no trailing hyphen), or None for a refusal sentinel."""
+    """``[(name, locant), ...]`` -> 'N-methyl-1-phenyl' (no trailing hyphen), or None for a refusal sentinel."""
     groups: "OrderedDict[str, List[str]]" = OrderedDict()
     for name, loc in pieces:
         if is_refusal_sentinel(name):

@@ -94,11 +94,11 @@ def _verify_partition(mol, name, pairs, allow_charged: bool = False,
     today: ``verify_certificate`` (the object-shape wrapper below, for a
     ``GeneralEngineResult``) and the universal recursive namer
     (``assembly/universal_substituent.py``), whose ``UniversalResult.bindings``
-    is *already* ``Tuple[Tuple[str, FrozenSet[int]],...]`` -- exactly ``pairs``.
+    is *already* ``Tuple[Tuple[str, FrozenSet[int]], ...]`` -- exactly ``pairs``.
 
     Args:
-      * ``name`` -- the emitted name string (token-in-name check target).
-      * ``pairs`` -- any iterable of ``(token, atom_ids)`` 2-tuples. Materialised
+      * ``name``   -- the emitted name string (token-in-name check target).
+      * ``pairs``  -- any iterable of ``(token, atom_ids)`` 2-tuples. Materialised
         here (``list``), so a one-shot generator is fine (iterated three times).
       * ``allow_charged`` -- lifts the G1 net-formal-charge refusal, for a caller
         that owns the charge axis by a stronger, earlier check (the universal
@@ -111,7 +111,7 @@ def _verify_partition(mol, name, pairs, allow_charged: bool = False,
     Checks, in order: P1 atom partition (every reference-set heavy atom bound by
     exactly one token, no double-count, no phantom/non-reference atom),
     token-in-name (each non-empty token is a substring of ``name``, tolerating
-    the (a)/ terminal-'e' elision before a vowel-initial ionic
+    the /terminal-'e' elision before a vowel-initial ionic
     suffix), element_soundness chemistry-soundness (a confidently all-carbon token may not
     bind a heteroatom), G1 charge scope.
     """
@@ -135,7 +135,7 @@ def _verify_partition(mol, name, pairs, allow_charged: bool = False,
         return E1Verdict(False, f"bindings reference non-heavy/missing "
                                 f"atoms: {sorted(phantom)}")
     # Token-in-name: every non-empty token is a literal substring of ``name``.
-    # ELISION-ROBUST on THIS axis only (a) /: a parent-hydride
+    # ELISION-ROBUST on THIS axis only (/): a parent-hydride
     # token's terminal 'e' is elided before a vowel-initial ionic/cumulative
     # suffix (``2-azapropane`` -> ``...2-azapropan-2-ium``), so the FULL token
     # is legitimately absent while its stem (token without the trailing 'e') is
@@ -175,7 +175,7 @@ def _verify_partition(mol, name, pairs, allow_charged: bool = False,
 def verify_atom_coverage(mol, name, atom_id_groups, allow_charged: bool = True):
     """Producer-side atom-COVERAGE close (the task-W2 reusable template).
 
-    A thin wrapper over:func:`_verify_partition` for the recurring producer
+    A thin wrapper over :func:`_verify_partition` for the recurring producer
     situation the W2 jar-absent-proper fix addresses: *"here are the atom groups
     my emitted ``name`` accounts for — confirm together they cover EVERY heavy
     atom of ``mol``, else I must decline (fail-closed) rather than ship a name
@@ -205,9 +205,9 @@ def verify_atom_coverage(mol, name, atom_id_groups, allow_charged: bool = True):
     Args:
       * ``atom_id_groups`` -- iterable of iterables of heavy-atom indices, one per
         name-piece the producer emitted (ring atoms, each named substituent's
-        atoms, suffix atoms,...). Their UNION is the accounted set.
+        atoms, suffix atoms, ...). Their UNION is the accounted set.
 
-    Returns an:class:`E1Verdict`; ``.ok`` is False (with an ``unbound heavy
+    Returns an :class:`E1Verdict`; ``.ok`` is False (with an ``unbound heavy
     atoms`` reason) when any heavy atom is left unaccounted. Callers decline
     (return ``None`` / abstain) on a non-ok verdict.
     """

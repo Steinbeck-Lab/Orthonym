@@ -1,5 +1,5 @@
 """
-Tests for retained names dictionary expansion (a phase,).
+Tests for retained names dictionary expansion (a phase).
 
 Verifies:
 - Dictionary has at least 290 entries (240 original + 50+ new)
@@ -28,7 +28,7 @@ class TestCanonicalSMILESKeys:
     """Verify all dictionary keys are canonical SMILES."""
 
     def test_all_keys_are_canonical(self):
-        """Every key must equal its own Chem.CanonSmiles result."""
+        """Every key must equal its own Chem.CanonSmiles() result."""
         non_canonical = []
         for key in RETAINED_NAMES:
             try:
@@ -126,7 +126,7 @@ class TestValueQuality:
         # The giveaway was the hard-coded `N-acetyl` alternative: a special case standing
         # in for the general rule that was missing.
         #
-        # Replaced with the actual Blue Book rule /: an italic element
+        # Replaced with the actual Blue Book rule (/): an italic element
         # locant is an element symbol, optionally primed, followed by `-` or `,`, at the
         # name start or after a separator. Validated empirically both ways — it accepts
         # every legitimate name in the table (0 unexplained rows, down from 1) and still
@@ -239,7 +239,7 @@ class TestNewEntries:
         #, so get_retained_name -> None (stays in the RAW retained_names alias;
         # see test_new_entry_exists line 149). Parallel to coumarin/putrescine below.
         #: 'coumarin' (O=c1ccc2ccccc2o1) de-headlined (pin:false) — PIN is
-        # 2H-1-benzopyran-2-one (d)), so get_retained_name -> None (stays in the
+        # 2H-1-benzopyran-2-one, so get_retained_name -> None (stays in the
         # RAW retained_names alias; see test_new_entry_exists). Parallel to putrescine.
         # F-T9/DD6: 'putrescine' (NCCCCN) is general-only — denied from the
         # gated headline path (PIN butane-1,4-diamine), so get_retained_name -> None.
@@ -252,7 +252,7 @@ class TestNewEntries:
         ("c1ccc(Cc2ccccc2)cc1", "diphenylmethane"),
     ])
     def test_get_retained_name_function(self, smiles, expected_name):
-        """get_retained_name must return correct name for new entries."""
+        """get_retained_name() must return correct name for new entries."""
         canonical = Chem.CanonSmiles(smiles)
         result = get_retained_name(canonical)
         assert result == expected_name, (

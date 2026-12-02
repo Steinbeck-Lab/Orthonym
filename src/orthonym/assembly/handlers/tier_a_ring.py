@@ -4,7 +4,7 @@ Per internal notes (gap-closure) + -02 Option A: encodes the
 Tier-A pool-compete cascade as a SINGLE composite handler so the
 dispatch_inner first-match-wins interface (internal notes) stays untouched.
 
-LIFT SOURCE: composer.py:996-1322 (verbatim, with ``return pool.best.name``
+LIFT SOURCE: composer.py:996-1322 (verbatim, with ``return pool.best().name``
 or ``return candidate_name`` replaced by ``return NamingResult(name=...,
 tree=<coarse NameTreeNode>, atom_to_locant_hint=None)`` — a phase SCORE-01
 attaches a coarse tree at EVERY return site, including the early returns).
@@ -100,7 +100,7 @@ def _spiro_principal_suffix_preference(features: Any, current_name: str) -> Opti
 
 def _complex_parent_is_spiro(mol: Any, complex_result: Any,
                              principal_group_atoms: Any = None) -> bool:
-    """True when the complex-ring parent holds a spiro atom (a spiro union,,
+    """True when the complex-ring parent holds a spiro atom (a spiro union),
     its assembly left the substituents to the prefix enricher, and a principal
     characteristic group has an atom outside the ring skeleton (the =O of a
     ketone, the -OH of an alcohol): that group is then cited as a prefix. A
@@ -133,7 +133,7 @@ def _is_tier_a_ring(features: Any) -> bool:
 
 
 def _benzene_is_phenol(features: Any) -> bool:
-    """a phase -01 : True iff a hydroxyl (-OH) is directly bonded to
+    """a phase -01: True iff a hydroxyl (-OH) is directly bonded to
     an aromatic ring carbon of the benzene parent.
 
     Phenol benzene is EXCLUDED from the backstop inject allowlist (peptides /
@@ -166,7 +166,7 @@ _INDICATED_HYDROGEN_IN_TEXT = re.compile(r'\d+[a-z]?H(?:,|-)')
 _ADDED_HYDROGEN_GROUP = re.compile(r'\(\d+[a-z]?H(?:,\d+[a-z]?H)*\)')
 
 #: The principal-group classes whose ring C=O (C=S, C=Se, C=Te) a fusion parent cites as the
-#: '-one' ('-thione',...) suffix.
+#: '-one' ('-thione', ...) suffix.
 _RING_KETONE_PGS = ('ketone', 'thioketone', 'selenoketone', 'telluroketone')
 
 
@@ -176,7 +176,7 @@ def _parent_part_spells_ring_hydrogen(name: str) -> bool:
     enclosing mark that wraps a substituent prefix. A substituent's own hydrogen
     ('4-[(5-acetyl-1H-pyrrol-2-yl)methyl]...', '7-(1H-pyrrol-3-yl)...') belongs to that substituent's
     ring and says nothing about the parent. A reading of the finished name, never a rewrite of it."""
-    #: one depth over '(', '[' and '{'; a closer with no opener leaves the depth at 0 (clamp)
+    # one depth over '(', '[' and '{'; a closer with no opener leaves the depth at 0 (clamp)
     return (any(_ADDED_HYDROGEN_GROUP.match(name, i)
                 for i, _ch, before, _after in bracket_depths(name, '([{', clamp=True) if before == 0)
             or _INDICATED_HYDROGEN_IN_TEXT.search(top_level_text(name, '([{', clamp=True)) is not None)
@@ -188,8 +188,8 @@ def _complex_ring_hydrogen_unspelled(features: Any, complex_result: Any,
     the indicated or added hydrogen that the shared rule (``rules.ring_hydrogen``) places under
     the numbering the name was built with.
 
-     (the Blue Book, 'Added indicated hydrogen'): a ketone of a mancude parent is
-    'quinolin-2(1H)-one (PIN)' (:28334), 'naphthalen-1(2H)-one (PIN)' (:24699); (:3721)
+    (the Blue Book, 'Added indicated hydrogen'): a ketone of a mancude parent is
+    'quinolin-2(1H)-one (PIN)', 'naphthalen-1(2H)-one (PIN)'
     "in a preferred IUPAC name a locant and the symbol 'H' must be cited". 'quinolin-2-one' and
     'phthalazin-1-one' describe the right molecule (OPSIN adds the hydrogen itself) but are not
     the PIN, and the fusion producer that writes them (``fused_rings._apply_suffix_to_core``)
@@ -269,7 +269,7 @@ def _note_principal_group_off_every_ring(features: Any) -> None:
     cite it only as a prefix, and the PIN tier names such a molecule on the parent that carries the group
     by a route after this cascade ('4-([2,2'-bithiophen]-5-yl)-2-hydroxybut-3-yn-1-yl acetate', where the wider tier's
     split spelled '2-hydroxy-4-[5-(thiophen-2-yl)thiophen-2-yl]but-3-yn-1-yl acetate'). Noted for ``assembly.pin_first``,
-    as:func:`_note_parent_without_the_principal_group`."""
+    as :func:`_note_parent_without_the_principal_group`."""
     from ...metrics.provenance import wider_tier_ctx
     from ..fragment_naming import is_top_level_naming
     pg, pg_atoms = getattr(features, 'principal_group', None), getattr(features, 'principal_group_atoms', None)
@@ -307,8 +307,8 @@ def _record_ester_cited_as_prefix(polycyclic: bool = False) -> None:
 
 def _note_principal_ester_cited_as_prefix(features: Any, polycyclic: bool = False) -> None:
     """The ring cascade's name of a molecule whose principal group is an exocyclic ester cites that ester as a prefix
-     "All preferred IUPAC names for esters are named by functional class nomenclature"; the acyloxy /
-    alkoxycarbonyl prefixes are for an ester beside a senior group,,:31698): the name is valid, not
+    ("All preferred IUPAC names for esters are named by functional class nomenclature"; the acyloxy /
+    alkoxycarbonyl prefixes are for an ester beside a senior group): the name is valid, not
     preferred ('3-[(3-hydroxy-2-phenylpropanoyl)oxy]-8-methyl-8-azabicyclo[3.2.1]octane',
     '2-{[4-(methoxycarbonyl)phenoxy]carbonyl}naphthalene'), and ships at the general tier, never as pin_verified."""
     from ..fragment_naming import is_top_level_naming
@@ -414,7 +414,7 @@ def name_tier_a_ring(
             atom_to_locant_hint=None,
         )
 
-    # v52 P4 /: the -ol/-amine sibling of the KIH preempt. A
+    # v52 P4 (/): the -ol/-amine sibling of the KIH preempt. A
     # mancude naphthalene bearing an -ol/-amine (di-) suffix that requires 'added
     # indicated hydrogen' — naphthalen-4a(2H)-ol, naphthalene-2,4a(2H)-diamine,
     # naphthalene-4a,8a-diol. The default carbocyclic paths fail closed (the bare
@@ -432,7 +432,7 @@ def name_tier_a_ring(
             atom_to_locant_hint=None,
         )
 
-    # B1b /: the suffix-free sibling of the KIH preempt above.
+    # B1b (/): the suffix-free sibling of the KIH preempt above.
     # A bare, unsubstituted, all-carbon fused ring system that is a hydro form of
     # a mancude parent carrying INTRINSIC indicated hydrogen — e.g.
     # 10,11-dihydro-5H-dibenzo[a,d][7]annulene (the amitriptyline core),
@@ -450,7 +450,7 @@ def name_tier_a_ring(
             atom_to_locant_hint=None,
         )
 
-    # Lever C (, /: a ring-attached ANILIDE — a senior secondary/
+    # Lever C (/): a ring-attached ANILIDE — a senior secondary/
     # tertiary amide whose acyl is a simple unsubstituted carbocycle (benzoyl,
     # cyclohexanecarbonyl) and whose only junior FGs live inside the N-aryl
     # substituent — must be named as the amide parent (benzamide /
@@ -491,13 +491,13 @@ def name_tier_a_ring(
     # preempt the parent decision. With >=2 ring systems, skip it when
     # the parent is NOT the fused/complex system:
     # (a) the among-rings senior system is a MONOCYCLE
-    # (2-(1-benzofuran-2-yl)pyridine: pyridine is the parent), or
-    # (b) the principal characteristic group sits on a ring system other
-    # than the senior one — that system is the parent).
+    #       (2-(1-benzofuran-2-yl)pyridine: pyridine is the parent), or
+    #   (b) the principal characteristic group sits on a ring system other
+    # than the senior one (— that system is the parent).
     _skip_complex_non_senior = False
     _ring_systems = getattr(features, 'ring_systems', None) or []
 
-    # / + (BB 33859 imido preferred prefix): classification
+    # / + (the Blue Book imido preferred prefix): classification
     # already chose a PAH parent (features.polycyclic_name set via the namer L1
     # among-rings exemption) BECAUSE the principal characteristic group sits ON
     # the PAH core while a senior fused-heterocyclic ring is only a SUBSTITUENT
@@ -525,7 +525,7 @@ def name_tier_a_ring(
     if features.is_cyclic and len(_ring_systems) >= 2:
         _senior = getattr(features, 'senior_ring_system', None)
         # The among-rings decision applies to SEPARATE ring systems
-        # only. Spiro rings share an ATOM (one ring SYSTEM per yet may
+        # only. Spiro rings share an ATOM (one ring SYSTEM per) yet may
         # arrive as two entries here — skipping the complex path for them
         # dropped half the molecule ('(3R,6S)-oxan-3-ol' for a dioxaspiro
         # parent, self-test RT True->False). Any atom overlap between ring
@@ -607,9 +607,9 @@ def name_tier_a_ring(
                     elif _complex_parent_is_spiro(
                             features.mol, complex_result,
                             getattr(features, 'principal_group_atoms', None)):
-                        # /: the principal characteristic group
+                        # / the principal characteristic group
                         # is cited as the suffix of the parent hydride, e.g.
-                        # 'spiro[4.5]decane-1,7-dione (PIN)',
+                        # 'spiro[4.5]decane-1,7-dione (PIN)' (
                         # the Blue Book). The spiro assembly above cites
                         # every group as a prefix, so with no suffix form this
                         # name ('3',4,4'-trihydroxy-...-spiro[...]') is not the
@@ -639,7 +639,7 @@ def name_tier_a_ring(
     # valid fallback below this point: the generic paths name a single ring
     # and silently drop the others (branched trispiro -> 'cyclononane'), or
     # re-perceive a wrong core. If the spiro subsystem itself declined (tri+
-    # polyspiro descriptors, compound-locant unsaturation,...), refuse via
+    # polyspiro descriptors, compound-locant unsaturation, ...), refuse via
     # the G0 UNSUPPORTED_RING_SYSTEM signal — jar-independent, never a wrong
     # name. Fused/bridged hybrids are untouched (their own paths run below).
     if not _complex_ring_accepted and not getattr(features, 'chain_is_parent', False):
@@ -837,7 +837,7 @@ def name_tier_a_ring(
             # (the Blue Book): "All preferred IUPAC names for
             # esters are named by functional class nomenclature"; the acyloxy /
             # alkoxycarbonyl prefixes are for an ester beside a senior group
-            #,:31698). No producer in this ring cascade builds
+            #. No producer in this ring cascade builds
             # the functional class name, so when the whole molecule's principal
             # group is an exocyclic ester, this name cites it as a prefix: valid,
             # not preferred ('3-[(3-hydroxy-2-phenylpropanoyl)oxy]-8-methyl-8-
@@ -856,7 +856,7 @@ def name_tier_a_ring(
             best.handler, best.confidence, best.factors.get('ratio', 0),
         )
         # BYTE-IDENTICAL FIX: truncate rejected Tier-A candidates so the
-        # outer fallback doesn't see them via pool.best.
+        # outer fallback doesn't see them via pool.best().
         del _tier_a_pool._candidates[_tier_a_pool_count_before_complex:]
 
     # All sub-paths fell through; signal dispatch_inner to continue.

@@ -8,10 +8,10 @@ converter splices into the prefix is borrowed from the CAPPED molecule's own num
 That numbering is chosen to favour the capped molecule's principal characteristic group,
 which is exactly the numbering forbids for a substituent:
 
-     criterion (h) / (the Blue Book): "The principal substituent chain has
+    criterion (h) / (the Blue Book): "The principal substituent chain has
     the lowest locants for free valences of any kind."
 
-     "GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS", method (2): "The locants
+    "GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS", method (2): "The locants
     for the atoms of free valences are as low as is consistent with any established
     numbering of the parent hydride and, except for mononuclear parent hydrides or the
     suffix 'ylidyne', the locant '1' must be cited."
@@ -89,7 +89,7 @@ R82_PROBE = "CCC(C)(CCCCCCCCC(C(C)C)N)c1ccccc1"
 
 
 def test_amino_branched_alkyl_is_numbered_from_the_free_valence():
-    """: the free valence takes the lowest locant, so the chain is
+    """the free valence takes the lowest locant, so the chain is
     numbered from the attachment end and the amine follows -- not the reverse."""
     mol, sub_atoms, attach = _fragment_off_ring(R82_PROBE)
     got = _located_acyclic_alkyl_name(mol, sub_atoms, attach)
@@ -170,7 +170,7 @@ def test_located_branches_fail_closed_without_a_proven_attach_locant(parent, n):
     # gain: a one-position stem drops the locant it could never
     # justify. These were '1-carbamoylmethyl' / '1-cyanomethyl' / '1-oxomethyl'.
     # (the Blue Book) method (1) for chains: '5-(2-amino-2-
-    # oxoethyl)furan-2-carboxylic acid (PIN)' (:32940); the free valence of the
+    # oxoethyl)furan-2-carboxylic acid (PIN)'; the free valence of the
     # two-carbon fragment can only be at C-1, so the locant '2' is forced.
     ("acetamide", 2, "2-amino-2-oxoethyl"),
     ("acetonitrile", 2, "cyanomethyl"),

@@ -1,7 +1,7 @@
 """A name built on a Chapter semisystematic name is not a PIN.
 
- INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the compounds in this
-Chapter" carbohydrates, amino acids, cyclitols, / nucleosides and nucleotides). The
+INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the compounds in this
+Chapter" (carbohydrates, amino acids, cyclitols, /nucleosides and nucleotides). The
 name is unchanged; its label is lowered, the PIN tier declines it and the best-effort tier ships it.
 """
 import pytest
@@ -18,7 +18,7 @@ pytestmark = pytest.mark.unit
     "D-glucose", "β-D-glucopyranose", "4-(β-D-glucopyranosyloxy)benzaldehyde",
     "methyl β-D-glucopyranosiduronic acid", "L-alanine", "myo-inositol",
     "adenosine 5'-(tetrahydrogen triphosphate)", "N-glycylglycine",
-    # K3 2026-11-01: the oligonucleotide names of (:55055) and (:55065); no Blue Book (PIN) name has one
+    # K3 2026-11-01: the oligonucleotide names of and; no Blue Book (PIN) name has one
     "adenylyl-(3'→5')-uridine", "thymidylyl-(3'→5')-thymidine", "inosinylyl-(3'→5')-xanthosine",
     "2'-deoxy-P-thioguanylyl-(3'→5')-2'-deoxy-P-thiouridylyl-(3'→5')-2'-deoxyguanosine",
     "xanthylyl-(3'→5')-xanthosine", "xanthosine 3'-(trihydrogen diphosphate)",
@@ -80,7 +80,7 @@ def test_the_word_list_of_the_check_is_the_words_of_the_amino_acid_tables():
 
 
 @pytest.mark.parametrize("name", [
-    # E-AA (2026-10-31): names of the amino-acid tables and their ion forms, beyond Table 10.4,:50943)
+    # E-AA (2026-10-31): names of the amino-acid tables and their ion forms, beyond Table 10.4
     "pidolate", "L-alaninium chloride", "lysinium(1+)", "glycinium", "homocystine", "cysteamine", "sodium glutamate",
 ])
 def test_a_name_of_the_amino_acid_tables_is_flagged(name):
@@ -107,10 +107,10 @@ def test_the_stems_of_the_check_are_the_stems_of_the_natural_product_tables():
 
 
 @pytest.mark.parametrize("name", [
-    # NPL 2026-11-01: names INTRODUCTION, the Blue Book), a stem with an ending or a locant too
+    # NPL 2026-11-01: names (INTRODUCTION, the Blue Book), a stem with an ending or a locant too
     "5α-cholestan-3β-ol", "androst-4-ene-3,17-dione", "(1R,3s,5S)-trop-6-en-3-ol", "17-methylmorphin-7-ene",
     "cinchon-9-ene", "abietane", "cholesterol", "lysergic acid", "2-methylbornane",
-    # the anion and the ester of a table acid cite the same parent,:50941)
+    # the anion and the ester of a table acid cite the same parent
     "isolysergate", "methyl lysergate", "sodium dihydroisolysergate", "dihydrolysergate",
 ])
 def test_a_natural_product_name_is_flagged(name):
@@ -131,7 +131,7 @@ def test_a_systematic_name_beside_a_natural_product_stem_is_not_flagged(name):
     ("CN1C[C@@H](C=C2[C@H]1Cc1c[nH]c3cccc2c13)C(=O)OC", "methyl lysergate"),
 ])
 def test_the_anion_and_the_ester_of_a_table_acid_are_not_pins(smiles, expected):
-    """ (:50941) covers the salt and the ester of a acid as it covers the acid: the name ships below
+    """() covers the salt and the ester of a acid as it covers the acid: the name ships below
     the PIN and the PIN tier declines it."""
     row = tier_row(smiles, "best-effort")
     assert (row["name"], row["is_pin"]) == (expected, False)

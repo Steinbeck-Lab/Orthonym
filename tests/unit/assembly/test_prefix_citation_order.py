@@ -1,4 +1,4 @@
-""": identical-Roman-letter prefixes cited lowest-locant-first
+"""identical-Roman-letter prefixes cited lowest-locant-first
 (Wave-2 P0c Task 7). BB the Blue Book + worked example line 3531.
 """
 from orthonym.assembly.naming_utils import prefix_citation_sort_key
@@ -14,7 +14,7 @@ class TestPrefixCitationSortKey:
 
     def test_leading_parent_locants_do_not_decide(self):
         # The prefix's PARENT locant ('4-') is stripped; only the group's
-        # own contained locants participate: "the group that
+        # own contained locants participate ("the group that
         # CONTAINS the lowest locants").
         #
         # -FIX Item 2: the convention is now DECLARED at the call rather
@@ -38,15 +38,15 @@ class TestPrefixCitationSortKey:
         bare_a = prefix_citation_sort_key("4-(pentan-2-yl)")
         bare_b = prefix_citation_sort_key("1-(pentan-3-yl)")
         assert rendered_a < rendered_b        # by the GROUP's own locants: 2 < 3
-        assert bare_b < bare_a                # by the leading locant: 1 < 4
+        assert bare_b < bare_a                # by the leading locant:      1 < 4
 
     def test_the_key_is_total_so_a_tie_cannot_reach_atom_order(self):
         """Tiers 1-2 can tie; the full-string tier must still separate them, or a
-        stable ``sorted`` resolves the tie by RDKit neighbour order."""
+        stable ``sorted()`` resolves the tie by RDKit neighbour order."""
         a = prefix_citation_sort_key("cyclohexylmethyl")
         b = prefix_citation_sort_key("(cyclohexyl)methyl")
         assert a[:2] == b[:2]                 # tiers 1-2 tie
-        assert a != b                         #...tier 3 does not
+        assert a != b                         # ...tier 3 does not
 
     def test_alpha_still_dominates(self):
         # Different letters: alphabetical order decides as before.

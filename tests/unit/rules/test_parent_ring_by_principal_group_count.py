@@ -16,7 +16,7 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
      "4-[2-(1-carboxynaphthalen-2-yl)ethyl]benzene-1,2-dicarboxylic acid"),
     # a tie: the senior ring (naphthalene) is the parent
     ("Oc1ccc(CCc2ccc3ccccc3c2O)cc1", "2-[2-(4-hydroxyphenyl)ethyl]naphthalen-1-ol"),
-    # a tie with a heterocycle: (:19422) compares the rings, a heterocycle is senior:19445, "2-[(naphthalen-2-yl)methyl]pyridine (PIN)")
+    # a tie with a heterocycle: compares the rings, a heterocycle is senior ("2-[(naphthalen-2-yl)methyl]pyridine (PIN)")
     ("Oc1ccc(Cc2ccc3ccccc3c2O)cn1", "5-[(1-hydroxynaphthalen-2-yl)methyl]pyridin-2-ol"),
 ])
 def test_parent(smiles, name):

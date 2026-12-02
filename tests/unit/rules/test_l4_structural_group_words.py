@@ -7,9 +7,9 @@ another molecule (OPSIN reads each of the old names as a different constitution)
   8-methylnonyl was 'decyloxycarbonyl', isopropyl 'propoxycarbonyl', allyl 'propoxycarbonyl',
   vinyl 'ethoxycarbonyl', 4-methylphenyl '(benzyloxy)carbonyl' (measured at the commit this
   lane branched from). "Partial esters of polybasic acids and their salts"
-  (the Blue Book): "Method (1) generates preferred IUPAC names." (:31940), the ester
-  cited as a prefix ('2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)',:31950); the alkoxy
-  part follows "Retained names" (:27665).
+  (the Blue Book): "Method (1) generates preferred IUPAC names.", the ester
+  cited as a prefix ('2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)'); the alkoxy
+  part follows "Retained names".
 * ``_assemble_ester`` glued the alcohol's own name in front of the acid word when the alcohol's
   oxygen was a 'hydroxy' prefix, or when it had several hydroxy groups:
   (the Blue Book), "All preferred IUPAC names for esters are named by functional class
@@ -19,13 +19,13 @@ another molecule (OPSIN reads each of the old names as a different constitution)
   word of an aglycone with other hydroxy groups is built from the aglycone's STRUCTURE
   (``_aglycone_polyol_group``) and shipped only after it round-trips to the parent:
   "Names" (the Blue Book), "Glycosides are named by using functional class
-  nomenclature.... The class name is preceded, as a separate word, by the name of the
+  nomenclature. ... The class name is preceded, as a separate word, by the name of the
   substituent group that is part of the acetal or ketal function." Only a group senior to
-  hydroxy turns a glycoside substitutive,:53915: "not 4-acetylphenyl
+  hydroxy turns a glycoside substitutive (: "not 4-acetylphenyl
   beta-D-glucopyranoside; a ketone is senior to a hydroxy compound").
 * ``get_alkoxy_prefix`` declined a decorated fused or heterocyclic aryl and its caller dropped
   the whole aryloxy group ('butanoic acid' for 4-[(5-chloroquinolin-8-yl)oxy]butanoic acid):
-   (the Blue Book); the Blue Book '(5-chloropyridin-2-yl)oxy'.
+  (the Blue Book); the Blue Book '(5-chloropyridin-2-yl)oxy'.
 
 Each row names the molecule at the default tier (the suite runs with the OPSIN gate off, so the
 raw producer output is what is asserted) and checks the name with a FRESH OPSIN parse against the
@@ -54,7 +54,7 @@ ROWS = [
      "2-{[(4-methylphenyl)methoxy]carbonyl}benzoic acid"),
     ("O=C(OCCc1ccccc1)c1ccccc1C(=O)O", "2-[(2-phenylethoxy)carbonyl]benzoic acid"),
     # the unbranched chain keeps its count spelling, enclosed as a compound prefix from five carbons
-    # "Parentheses", the Blue Book; 'methoxy'... 'butoxy' are contracted,
+    # ("Parentheses", the Blue Book; 'methoxy' ... 'butoxy' are contracted)
     ("CCCCCCCCCCOC(=O)c1ccccc1C(=O)O", "2-[(decyloxy)carbonyl]benzoic acid"),
     ("CCCCOC(=O)c1ccccc1C(=O)O", "2-(butoxycarbonyl)benzoic acid"),
     # --- aryl ether: a decorated fused / heterocyclic aryl is named, never dropped -----------
@@ -66,7 +66,7 @@ ROWS = [
      "heptan-2-yl [(5-chloroquinolin-8-yl)oxy]acetate"),
     ("CCCCCCCCCCCCC1=C(OC(C)=O)C(=O)c2ccccc2C1=O",
      "3-dodecyl-1,4-dioxo-1,4-dihydronaphthalen-2-yl acetate"),
-    # PB: the cation is the senior class, class 6 cations before class 7 acids and their
+    # PB: the cation is the senior class (class 6 cations before class 7 acids and their
     # esters), so the ester is cited as an acyloxy prefix of the methanaminium parent
     # ('N,N,N-trimethylmethanaminium (PIN)', the Blue Book), as main names 'CC(=O)OC[N+](C)(C)C'
     ("CCC(C(CC)C(=O)OC[N+](C)(C)C)C(=O)N",
@@ -123,11 +123,11 @@ UNRECOGNISED_GROUP_IN_ARYL = [
 # Changed asserted value (lane/l17 item 3 fix a performance pass). The row 'COC(=S)NCc1ccc(OC2OC(C)C(O)C(O)C2O)cc1' stood in the list
 # above: no PIN, because the producer that chose the parent could not rank the O-alkyl thiocarbamate. The group is now read:
 # (the Blue Book) names the acids by functional replacement in carbamic acid ('carbamothioic O-acid (PIN)',
-#:30774) and "Esters of carbonic acid, cyanic acid, and polycarbonic acids modified by functional
-# replacement" (:32023): "Names of acids modified by functional replacement are used to generate preferred IUPAC names of
-# corresponding esters. Element symbols O, S, etc. and locants are used to designate the location of organyl groups";
-# Table 4.1 (:18182,:18190) ranks the ester (class 9) above the hydroxy compound (class 17). So the parent is the ester,
-# 'O-methyl...carbamothioate', and the sugar is a prefix of its N group; the name is a PIN and OPSIN 2.9.0 reads it back to
+#) and "Esters of carbonic acid, cyanic acid, and polycarbonic acids modified by functional
+# replacement": "Names of acids modified by functional replacement are used to generate preferred IUPAC names of
+# corresponding esters. Element symbols O, S, etc. and locants are used to designate the location of organyl groups"
+# Table 4.1 ranks the ester (class 9) above the hydroxy compound (class 17). So the parent is the ester,
+# 'O-methyl ...carbamothioate', and the sugar is a prefix of its N group; the name is a PIN and OPSIN 2.9.0 reads it back to
 # the input's InChIKey (assert_full_rt, an independent parse). The base 5cd9d81c3a name of the row is a non-PIN with the
 # hydroxy compound as the parent ('...oxan-2-yl)oxy]phenyl}methyl)amino]...'), so the old assertion held there.
 THIOCARBAMATE_WITH_SUGAR = "COC(=S)NCc1ccc(OC2OC(C)C(O)C(O)C2O)cc1"
@@ -160,7 +160,7 @@ def test_unrecognised_senior_group_in_an_aryl_is_not_labelled_a_pin(smiles):
 ])
 def test_a_multiplied_ol_is_not_read_as_one_group_word(alcohol):
     """A multiplied '-ol' (the multiplier's final 'a' elided before the vowel, "Elision of
-    vowels", (c), the Blue Book) names an alcohol with several hydroxy groups; no
+    vowels", the Blue Book) names an alcohol with several hydroxy groups; no
     monovalent group word can be read from it ('pentane-1,2,3,4,5-pentyl' was shipped)."""
     from orthonym.decomposition.fragment_assembly import (
         _alcohol_to_alkyl,

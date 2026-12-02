@@ -8,7 +8,7 @@ and the name described a different molecule that then withheld.
 Rule: "GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS" (the Blue Book), method (1)
 "is recommended primarily for saturated acyclic and monocyclic hydrocarbon substituent groups":
 a count word spells a saturated unbranched carbon chain. "Substituents derived from
-unsaturated acyclic compounds" (:17205) gives the form for the rest ('prop-2-en-1-yl').
+unsaturated acyclic compounds" gives the form for the rest ('prop-2-en-1-yl').
 """
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ def test_unsaturated_cyano_fragment_is_not_counted():
     change-asserted-value (lane/l17 fix a performance pass): the expectation was '' (the substituent primitive declined a nitrile
     on a chain, and the count tail refused). The primitive now spells the cyano group as a prefix:
     (the Blue Book) "the -CN group is designated by the preferred prefix 'cyano'", on the unsaturated group of
-     (:17205) 'prop-2-en-1-yl', numbered from the free valence: '1-cyano-2-methylprop-2-en-1-yl'. It is
+    'prop-2-en-1-yl', numbered from the free valence: '1-cyano-2-methylprop-2-en-1-yl'. It is
     never the count word. Independent check: a fresh OPSIN call reads '1-cyano-2-methylprop-2-en-1-yl acetate' to the
     input's full InChIKey. Mutation: without Pass 1a of
     ``substituent_naming._name_polyfunctional_acyclic_substituent_impl`` the function returns '' again."""

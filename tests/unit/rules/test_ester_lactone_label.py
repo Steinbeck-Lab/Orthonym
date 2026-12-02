@@ -1,6 +1,6 @@
 """The ring oxygen of a lactone is not "another ester" of the alcohol component (lane TI2).
 
- "When anions are different, two methods are used" (the Blue Book): an ester whose alcohol
+"When anions are different, two methods are used" (the Blue Book): an ester whose alcohol
 component carries another ester of a different anion, cited as a prefix, is named by method (2) below the PIN,
 ``(acetyloxy)methyl formate``. The lactone of a coumarin or a pyranone is a ring of the alcohol component, named as
 a pseudoketone ('2-oxo-2H-1-benzopyran-7-yl'), not an acyloxy prefix, so the name of its ester is not labelled
@@ -32,5 +32,5 @@ def test_an_ester_of_a_coumarin_is_not_labelled_below_the_pin():
 
 
 def test_an_ester_of_an_alcohol_with_an_acyloxy_group_still_is():
-    # '(acetyloxy)methyl formate' is the example of the book, method (2):31840
+    # '(acetyloxy)methyl formate' is the example of the book, method (2)
     assert _label("O=COCOC(C)=O", "(acetyloxy)methyl formate") == ("(acetyloxy)methyl formate",)

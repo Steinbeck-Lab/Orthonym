@@ -1,4 +1,4 @@
-"""/2 neutral nitrile-oxide functional-class suffix (W2F p4).
+"""neutral nitrile-oxide functional-class suffix (W2F p4).
 
 BB (the Blue Book): R-C#NO 'nitrile oxides' are named by method
 (1) — the word 'oxide' appended to the nitrile name — which yields the PIN.
@@ -24,7 +24,7 @@ from orthonym.assembly.handlers.nitrile_oxide import (
 
 
 class _Feat:
-    """Minimal features stub carrying only.mol (all the handler's decline paths
+    """Minimal features stub carrying only .mol (all the handler's decline paths
     read on the ester/acid guards need)."""
     def __init__(self, mol):
         self.mol = mol
@@ -59,7 +59,7 @@ class TestNitrileOxide:
 
     def test_ester_names_correctly(self):
         #: the Blue Book verbatim PIN. The senior nitrile oxide demotes
-        # the ester to the '(methoxycarbonyl)' prefix, enclosed;
+        # the ester to the '(methoxycarbonyl)' prefix (enclosed);
         # the aromatic benzene ring is named as a benzonitrile, not cyclohexane.
         mol = Chem.MolFromSmiles("COC(=O)C1=CC=C(C#[N+][O-])C=C1")
         assert _is_nitrile_oxide(_Feat(mol)) is True
@@ -88,7 +88,7 @@ class TestNitrileOxide:
 
 
 class TestNitrileChalcogenides:
-    """: the heavier-chalcogen analogues R-C#[N+]-[X-] (X = S/Se/Te)
+    """the heavier-chalcogen analogues R-C#[N+]-[X-] (X = S/Se/Te)
     are named the same way as the nitrile oxide, the chalcogen word replacing
     'oxide' (verified RT-clean with the OPSIN gate ON)."""
 

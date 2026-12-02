@@ -1,8 +1,8 @@
 """A macrocyclic lactone with a ketone and a double bond is numbered by its '-one' suffixes first.
 
- NUMBERING (the Blue Book), item "(c) principal characteristic groups and free valences (suffixes)"
-(:3256), ranks before unsaturation; Lactones (:32084): "(1) as heterocyclic pseudoketones by adding
-the suffix 'one', 'dione'... Method (1) gives preferred IUPAC names", so the lactone C=O and a ring ketone are
+NUMBERING (the Blue Book), item "(c) principal characteristic groups and free valences (suffixes)"
+, ranks before unsaturation; Lactones: "(1) as heterocyclic pseudoketones by adding
+the suffix 'one', 'dione' ... Method (1) gives preferred IUPAC names", so the lactone C=O and a ring ketone are
 the two '-one' carbons of one suffix set. The numbering of the replacement name took the lactone atoms as the
 whole set (symmetric between the two ring directions), so the ene locant decided and the ring was numbered
 the other way round: '1-oxacyclotetradec-4-ene-2,4-dione' (the 4-ene collides with the 4-one; the oxo/ene

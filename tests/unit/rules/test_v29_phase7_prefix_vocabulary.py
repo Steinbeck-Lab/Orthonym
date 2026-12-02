@@ -19,7 +19,7 @@ expressed by the preferred prefix 'oxo' if located at an end of a carbon
 chain, or, otherwise, by the preferred prefix 'formyl'".
 
 None of ``formaldehydyl``, ``acetaldehydyl``, ``ethaneyl``, ``ethaneperoxyl``
-or ``hydroxylylidene`` occurs anywhere in ``the Blue Book Blue Book``.
+or ``hydroxylylidene`` occurs anywhere in the Blue Book.
 """
 
 import pytest
@@ -37,7 +37,7 @@ from orthonym.assembly.substituent_naming import (
 # --------------------------------------------------------------------------
 
 def test_formaldehyde_yields_formyl_not_formaldehydyl():
-    """ (the Blue Book): a -CHO not at a chain end is 'formyl'.
+    """(the Blue Book): a -CHO not at a chain end is 'formyl'.
 
     Formaldehyde has ONE carbon, so the only substituent derivable from it is
     -CHO; the conversion is unambiguous. (the Blue Book) confirms the
@@ -52,7 +52,7 @@ def test_formyl_from_formic_acid_still_works():
 
 
 def test_hydrogen_cyanide_yields_cyano_not_hydrogen_cyanidyl():
-    """ (the Blue Book): the -CN group's preferred prefix is 'cyano'.
+    """(the Blue Book): the -CN group's preferred prefix is 'cyano'.
 
     The sibling defect named verbatim in rules/ring_assemblies.py's veto
     comment. the Blue Book derives nitriles "from hydrocyanic acid, H-C=N"; HCN has
@@ -65,7 +65,7 @@ def test_hydrogen_cyanide_yields_cyano_not_hydrogen_cyanidyl():
     "water", "ammonia", "carbon dioxide", "hydrogen peroxide",
 ])
 def test_inorganic_parents_fail_closed(name):
-    """Not parent hydrides -> no '-yl' form (was 'wateryl', 'ammoniayl',...)."""
+    """Not parent hydrides -> no '-yl' form (was 'wateryl', 'ammoniayl', ...)."""
     assert parent_to_prefix(name, 1, attach_locant=ATTACH_LOCANT_UNKNOWN) is None
 
 
@@ -76,7 +76,7 @@ def test_inorganic_parents_fail_closed(name):
 def test_space_bearing_parent_still_converts(parent, clen, expected):
     """Guard against over-reach: a "contains a space" rule would break these.
 
-     residue Task A re-pointed this from 'henicosyl prop-2-enoate' ->
+    residue Task A re-pointed this from 'henicosyl prop-2-enoate' ->
     '23-carboxytricosyl'. That output is no longer emitted, but NOT because of
     the space: the carboxy locant 23 was read off the whole-fragment carbon
     COUNT, which is not a proof of the fragment's shape. The multi-word parents
@@ -135,7 +135,7 @@ def test_caller_propagates_none_rather_than_emitting_a_word():
 
 # residue Task A: the multi-FG branches that used to drive these cases now
 # decline -- every locant in 'ethane-1,2-diol' belongs to the CAPPED molecule's
-# numbering, the Blue Book), and the count/name pair is not injective over
+# numbering (the Blue Book), and the count/name pair is not injective over
 # fragments. The ELISION rule itself is unchanged and still live, so the cases
 # are re-pointed at `_elide_parent_hydride_ending`, which performs it.
 ELISION_CASES = [
@@ -148,7 +148,7 @@ ELISION_CASES = [
 
 @pytest.mark.parametrize("stem,expected", ELISION_CASES)
 def test_final_e_is_elided_before_yl(stem, expected):
-    """ method (1) (the Blue Book): 'yl' REPLACES the ending 'ane'."""
+    """method (1) (the Blue Book): 'yl' REPLACES the ending 'ane'."""
     assert _elide_parent_hydride_ending(stem) == expected
 
 
@@ -188,7 +188,7 @@ UNCHANGED = [
     ("acetic acid", 2, "acetyl"),
     # the unit that has no substituent, and a hydrazine whose one substituent is an ylidene (it can
     # stand on the far nitrogen only: "Omission of locants", the Blue Book,
-    # 'ethylidenehydrazinyl (preferred prefix) (not 2-ethylidenehydrazin-1-yl)',:2959) -- must survive
+    # 'ethylidenehydrazinyl (preferred prefix) (not 2-ethylidenehydrazin-1-yl)') -- must survive
     ("hydrazine", 0, "hydrazinyl"),
     ("ethylidenehydrazine", 2, "ethylidenehydrazinyl"),
     ("(propan-2-ylidene)hydrazine", 3, "(propan-2-ylidene)hydrazinyl"),
@@ -226,11 +226,11 @@ def test_borrowed_locant_conversions_fail_closed(name, clen, _was):
 # PS lane 2: the ring rule of ('-ine' to '-inyl') is for ring hydrides. An imine and a
 # substituted hydrazine are not, and the name of the capped molecule no longer says which nitrogen
 # a substituent is on. (the Blue Book), Table 7.2 "Suffixes for Radicals of Amines,
-# Imines and Amides" (:40622): '-iminyl' is the suffix of a radical, so 'methaniminyl' is not a
-# substituent group; R-CH=N- is '(R-ylidene)amino' "Substitutive names for imines",
-#:26529). "Citation of locants" (:2869) and "Omission of locants" (:2953):
+# Imines and Amides": '-iminyl' is the suffix of a radical, so 'methaniminyl' is not a
+# substituent group; R-CH=N- is '(R-ylidene)amino' ("Substitutive names for imines",
+#). "Citation of locants" and "Omission of locants":
 # 'methylhydrazinyl' omits a locant that tells two isomers apart ('4-(1-acetyl-2-ethylhydrazin-1-yl)
-# benzoic acid (PIN)',,:34042). ``n_unit_prefix`` builds these prefixes from the
+# benzoic acid (PIN)'). ``n_unit_prefix`` builds these prefixes from the
 # structure (tests/unit/assembly/test_n_unit_prefix.py).
 NO_RING_RULE = [
     "methylhydrazine", "phenylhydrazine", "tetramethylhydrazine",

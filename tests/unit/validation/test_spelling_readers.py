@@ -1,12 +1,12 @@
 """The lexical readers behind the spelling checks (``validation/spelling/lexer.py``, ``units.py``).
 
- (the Blue Book) "the presence of square brackets and/or parentheses that are an
+(the Blue Book) "the presence of square brackets and/or parentheses that are an
 integral part of the name of a parent structure does not affect the nesting order":
-/.2 (:7465,:7469) added indicated hydrogen and fusion, spiro, ring-assembly and von
-Baeyer descriptors are ignored; /.4 (:7478,:7501) compound locants, stereo and
-isotope descriptors count. (:3477) "The name of a prefix for a substituent is considered
-to begin with the first letter of its complete name"; (:2869) a unit is "the parent
-structure or... a unit of structure as defined by its appropriate enclosing marks".
+added indicated hydrogen and fusion, spiro, ring-assembly and von
+Baeyer descriptors are ignored; compound locants, stereo and
+isotope descriptors count. "The name of a prefix for a substituent is considered
+to begin with the first letter of its complete name"; a unit is "the parent
+structure or ... a unit of structure as defined by its appropriate enclosing marks".
 """
 import pytest
 
@@ -59,9 +59,9 @@ def test_marks_that_do_not_pair_raise():
 
 @pytest.mark.parametrize("prefix,key", [
     ("(4-chlorophenyl)", "chlorophenyl"),          # complete name
-    ("(dimethylamino)", "dimethylamino"),          #:3491 'dimethylpentyl' begins with 'd'
+    ("(dimethylamino)", "dimethylamino"),          # 'dimethylpentyl' begins with 'd'
     ("tert-butyl", "butyl"),                       # italic prefixes not alphabetized
-    ("[(2S)-butan-2-yl]", "butanyl"),              #:3446 stereodescriptors not alphabetized
+    ("[(2S)-butan-2-yl]", "butanyl"),              # stereodescriptors not alphabetized
     ("(2H-1-benzopyran-3-yl)", "benzopyranyl"),    # indicated hydrogen and locants dropped
 ])
 def test_the_alphanumerical_key_is_the_complete_prefix_name(prefix, key):
@@ -114,7 +114,7 @@ def test_a_numbering_model_reads_the_locant_sets_of_a_unit():
 
 def test_the_model_keeps_the_prefixes_of_its_locant_sets_in_their_order():
     """``feats['prefix_src']`` is the prefix of each ``feats['prefix']`` entry, in the same order,
-    so a check that pairs the two (the principal-chain check of / reads the
+    so a check that pairs the two (the principal-chain check of /) reads the
     model's own selection; an element-locant prefix ('N-...') is in neither list."""
     from orthonym.validation.spelling.models import read_units, ring_or_chain_model
     _s, _encs, units = read_units("N,N-diethyl-3-methyl-2-propylpentanamide")
@@ -139,8 +139,8 @@ def test_the_p10_and_coordination_marks_are_recognised(name):
 
 
 @pytest.mark.parametrize("name,content", [
-    # (:43718) the nuclide symbols in parentheses are "preceded by any necessary
-    # locant(s), letters, and/or numerals"; an element locant: '(N-2H1)acetamide (PIN)' (:43828)
+    # the nuclide symbols in parentheses are "preceded by any necessary
+    # locant(s), letters, and/or numerals"; an element locant: '(N-2H1)acetamide (PIN)'
     ("1-phenyl(N-2H1)methanamine", "N-2H1"),
     ("(N,N-2H2)ethanamine", "N,N-2H2"),
     ("(2-13C)propane", "2-13C"),
@@ -153,8 +153,8 @@ def test_an_isotope_descriptor_is_not_a_substituent_prefix(name, content):
 @pytest.mark.parametrize("word,split", [
     # radical parents and the ion endings: the rest that begins with an ending is the
     # parent's own name ('methoxyl (PIN)' the Blue Book, 'bis(chloromethyl)aminoxyl (PIN)'
-    #:40703, 'methoxyboranylidene':36271, 'oxidoazaniumylidyne':43386, 'phenyldisulfanylium'
-    #:41668)
+    #, 'methoxyboranylidene', 'oxidoazaniumylidyne', 'phenyldisulfanylium'
+    #)
     ("pentyloxyl", ([(None, "pentyl")], "oxyl")),
     ("methoxyl", ([], "methoxyl")),
     ("aminoxyl", ([], "aminoxyl")),
@@ -169,14 +169,14 @@ def test_an_isotope_descriptor_is_not_a_substituent_prefix(name, content):
     ("bromolane", ([], "bromolane")),
     # and the ordinary splits stay
     ("chloromethyl", ([(None, "chloro"), (None, "methyl")], "")),
-    ("benzylsilylidene", ([(None, "benzyl"), (None, "silylidene")], "")),   #:40490
+    ("benzylsilylidene", ([(None, "benzyl"), (None, "silylidene")], "")),   #
 ])
 def test_a_rest_that_begins_with_an_ending_or_a_ring_stem_is_the_parent(word, split):
     assert split_simple(word) == split
 
 
 def test_a_compound_locant_is_never_compared():
-    """ (the priority of compound locants) does not apply to the reader: a unit whose
+    """(the priority of compound locants) does not apply to the reader: a unit whose
     locants include a compound locant ('1(10)') has no numbering model, so never compares it."""
     from orthonym.validation.spelling.models import read_units, ring_or_chain_model
     found = {e.content: e.kind for e in enclosures(normalise("5-methylcyclodeca-1(10),2-diene"))}
@@ -186,7 +186,7 @@ def test_a_compound_locant_is_never_compared():
 
 
 @pytest.mark.parametrize("name", ["4,4-dimethylpiperazin-4-ium-1-ylium",       # the Blue Book
-                                  "anthracen-9(10H)-yl-10-ylidene"])            #:24711
+                                  "anthracen-9(10H)-yl-10-ylidene"])            #
 def test_a_unit_with_two_kinds_of_suffix_has_no_numbering_model(name):
     from orthonym.validation.spelling.models import read_units, ring_or_chain_model
     _s, _encs, units = read_units(name)
@@ -195,7 +195,7 @@ def test_a_unit_with_two_kinds_of_suffix_has_no_numbering_model(name):
 
 def test_the_replacement_prefixes_the_reader_knows_are_those_of_tables_1_5_and_2_4():
     """The reader keeps its own map of 'a' prefixes (a check must not inherit a defect of the
-    writer's tables); it must equal Table 1.5 and Table 2.4, 'aluma',
+    writer's tables); it must equal Table 1.5 and Table 2.4 ('aluma',
     'indiga', the Blue Book) together, without 'carba', so the copies cannot drift apart."""
     from orthonym.data.hw_heteroatoms import HW_PREFIXES
     from orthonym.rules.ring_replacement import TABLE_1_5

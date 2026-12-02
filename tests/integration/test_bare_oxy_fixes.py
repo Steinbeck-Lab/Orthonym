@@ -1,5 +1,5 @@
 """
-Integration tests for bare oxy / format fix verification .
+Integration tests for bare oxy / format fix verification.
 
 Tests that benzene.py and polyfunctional.py no longer produce bare "oxy"
 prefixes for compounds where a nameable alkyl chain exists. Also verifies

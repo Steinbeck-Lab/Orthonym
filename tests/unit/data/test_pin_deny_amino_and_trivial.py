@@ -10,14 +10,14 @@ names is verified through the CLI, recorded in
 Blue Book basis (each row also carries its citation in
 ``data/iupac_2013_pin_list.json``):
 
-* "INTRODUCTION" (the Blue Book), sentence:50943 -- "Preferred
+* "INTRODUCTION" (the Blue Book), sentence -- "Preferred
   IUPAC names (PINs) are not identified for the compounds in this Chapter."
   So Chapter 10 names are *prescribed retained names*, never PINs, and a name
   absent from the tables is licensed by nothing.
-* "Systematic substitutive names" (:54247), sentence:54251 --
+* "Systematic substitutive names", sentence --
   "When not denoted by a retained name, amino acids receive systematic
   substitutive names constructed by applying the principles, rules and
-  conventions of substitutive nomenclature." Precedent at:54253: the names
+  conventions of substitutive nomenclature." Precedent at: the names
   'norvaline' and 'norleucine' "are not recommended".
 """
 
@@ -40,7 +40,7 @@ GATED_AMINO_ACIDS = ["sarcosine", "taurine", "homotaurine", "statine",
                      "diaminopimelic acid", "abrine",
                      # User decision A (2026-09-26): amino acids substituted on their
                      # NITROGEN take the systematic name at the PIN tier; each has 0
-                     # Blue Book hits, the Blue Book). Replacements (OPSIN
+                     # Blue Book hits (the Blue Book). Replacements (OPSIN
                      # 2.9.0 full-InChIKey exact) in the rows' notes and in
                      # tests/unit/rules/test_decision_a_n_substituted_amino_acids.py.
                      "tricine", "taurocyamine", "hypotaurocyamine", "strombine",
@@ -222,7 +222,7 @@ class TestNotOverGated:
     """Names the audit flagged that this task must NOT withdraw."""
 
     def test_tert_butylbenzene_is_a_pin_construction(self):
-        """the Blue Book '1,2-di-*tert*-butylbenzene (PIN)' and:3507
+        """the Blue Book '1,2-di-*tert*-butylbenzene (PIN)' and
         '1-(butan-2-yl)-3-*tert*-butylbenzene (PIN)'. Raw grep gives 0 hits --
         the italic markup hides it -- so the audit read it as absent."""
         from orthonym.data import ALL_RETAINED_NAMES
@@ -239,12 +239,12 @@ class TestNotOverGated:
         "tellurocystine",     # 'tellurium compound (not supported)'
         "carnitine",          # L/D: no PIN verified (the stereo-free one takes the
                               # PIN); kept, labelled non-PIN (amino_acids.NON_PIN_AMINO_ACID_NAMES)
-        # (saccharin left this list in PS lane 1:, the Blue Book, makes the sultam PIN a
+        # (saccharin left this list in PS lane 1: the Blue Book, makes the sultam PIN a
         # heterone ('1λ6,2-thiazinane-1,1-dione (PIN)', the Blue Book), so 'saccharin' is no PIN and the
         # default tier declines it rather than label a non-PIN; see test_retained_trivial_names_not_pins.py)
         "triphenylmethane",   # 'unknown organic compound'
         "morphine",           # fallback uses 'morphin-7-ene', but the BB's own
-                              # renderings (the Blue Book, the Blue Book) both use
+                              # renderings (the Blue Book) both use
                               # '7,8-didehydromorphinan' -- replacement unverified
     ])
     def test_no_verified_replacement_means_not_gated(self, name):
@@ -261,8 +261,8 @@ class TestNotOverGated:
     def test_guanidino_is_not_a_preferred_prefix(self):
         """Answers the audit's open question, and explains the glycocyamine row.
 
-         (the Blue Book): 'In the presence of a characteristic group
-        having seniority over guanidine (see item 11 in, the following
+        (the Blue Book): 'In the presence of a characteristic group
+        having seniority over guanidine (see item 11 in), the following
         prefixes are used. The prefix guanidino may be used in general
         nomenclature.' the Blue Book marks 'carbamimidoylamino (preferred prefix)'.
         The introduction is blunter still, item (g) at the Blue Book: "The prefix
@@ -292,18 +292,18 @@ class TestFattyAcidEsterStemsAreOutOfDenyListReach:
     * "Retained names as preferred IUPAC names" (the Blue Book)
       -- "Only the following five carboxylic acids retained names and are also
       preferred IUPAC names": formic, oxalic, acetic, benzoic, oxamic.
-    * (:29733) -- general nomenclature WITH substitution: 2-furoic,
+    * -- general nomenclature WITH substitution: 2-furoic,
       isophthalic, phthalic, terephthalic.
-    * (:29745) -- "retained for general nomenclature with
+    * -- "retained for general nomenclature with
       functionalization but no substitution is allowed": acrylic, adipic,
       butyric, cinnamic, fumaric, glutaric, malonic, methacrylic, isonicotinic,
       maleic, 2-naphthoic, nicotinic, oleic, PALMITIC, propionic, STEARIC,
       succinic, peracetic, perbenzoic, performic, EDTA.
-    * (:29811) -- citric, lactic, glyceric, pyruvic, tartaric.
+    * -- citric, lactic, glyceric, pyruvic, tartaric.
 
-     "Systematic names" (heading:29858) then states the disposal rule
-    outright, at:29860: "Except for formic acid, acetic acid, oxalic acid (see
-    , and oxamic acid (see, systematically formed names
+    "Systematic names" (heading) then states the disposal rule
+    outright, at: "Except for formic acid, acetic acid, oxalic acid (see
+    ), and oxamic acid, systematically formed names
     are preferred IUPAC names; the names given in are retained names
     for use in general nomenclature."
 
@@ -340,7 +340,7 @@ class TestFattyAcidEsterStemsAreOutOfDenyListReach:
     under the same disposal rule and are still present in the map. They
     were left deliberately: a saturated row that falls through lands on the
     correct systematic stem, but an unsaturated row that fell through would land
-    on the SATURATED get_acid_stem and name a different molecule. Withdrawing
+    on the SATURATED get_acid_stem() and name a different molecule. Withdrawing
     them therefore needs the unsaturated producer proven first, which is a
     separate task with a wrong-molecule risk rather than a spelling risk.
     """
@@ -356,8 +356,8 @@ class TestFattyAcidEsterStemsAreOutOfDenyListReach:
     def test_saturated_fatty_stems_are_gone_from_the_count_map(self):
         """The count map must not hand a non-PIN stem to the ester acyl word.
 
-         (the Blue Book): "Except for formic acid, acetic acid,
-        oxalic acid..., and oxamic acid..., systematically formed names are
+        (the Blue Book): "Except for formic acid, acetic acid,
+        oxalic acid ..., and oxamic acid ..., systematically formed names are
         preferred IUPAC names; the names given in are retained names
         for use in general nomenclature."
         """
@@ -385,7 +385,7 @@ class TestFattyAcidEsterStemsAreOutOfDenyListReach:
                 "not, silently reverting the Task J2 fix.")
 
     def test_the_five_retained_pin_acids_are_untouched(self):
-        """ (:29715): exactly five acids are retained AS PINs."""
+        """(): exactly five acids are retained AS PINs."""
         from orthonym.data.trivial_acids import get_acylate_name
         assert get_acylate_name("acetic") == "acetate"
         assert get_acylate_name("benzoic") == "benzoate"

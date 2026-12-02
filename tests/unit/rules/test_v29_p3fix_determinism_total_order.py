@@ -1,36 +1,36 @@
 """-FIX Item 2 — the citation tie-break must be a TOTAL order.
 
-a phase replaced several raw ``sorted`` calls with ``prefix_citation_sort_key``
+a phase replaced several raw ``sorted()`` calls with ``prefix_citation_sort_key``
 to get Blue Book citation order. The key was right about the letters and wrong
 about the locants, and — decisively — it was **non-injective**: two prefixes that
-differ only in their own internal locant compared EQUAL, so ``sorted`` (stable)
+differ only in their own internal locant compared EQUAL, so ``sorted()`` (stable)
 fell back to Counter/dict insertion order, which is RDKit neighbour order, which
 is how the SMILES happened to be written. One molecule, two spellings, two names.
 
 Measured before the fix, all three the same molecule::
 
-    CCC(C)CSSSCCC(C)C -> 1-(2-methylbutyl)-3-(3-methylbutyl)trisulfane
-    CC(C)CCSSSCC(CC)C -> 1-(3-methylbutyl)-3-(2-methylbutyl)trisulfane
+    CCC(C)CSSSCCC(C)C  -> 1-(2-methylbutyl)-3-(3-methylbutyl)trisulfane
+    CC(C)CCSSSCC(CC)C  -> 1-(3-methylbutyl)-3-(2-methylbutyl)trisulfane
 
-The nomenclature rule, with its heading — ``### **** ALPHANUMERICAL ORDER``
-→ ``****`` (``the Blue Book``): "*When two or more prefixes consist
+The nomenclature rule, with its heading — ``### ALPHANUMERICAL ORDER``
+→ ```` (the Blue Book): "*When two or more prefixes consist
 of identical Roman letters, priority for order of citation is given to the group
 that contains the lowest locant(s) at the first point of difference.*" Its own
-first example is exactly this pair (``the Blue Book``):
+first example is exactly this pair (the Blue Book):
 
     4-(2-methylbutyl)-N-(3-methylbutyl)aniline (PIN)
     "(for ordering the substituents '2' is lower than '3'; the fact that 'N' is
      lower than '4' is irrelevant)"
 
-and ``the Blue Book`` fixes the COMPARISON to be term-by-term in order of
+and the Blue Book fixes the COMPARISON to be term-by-term in order of
 appearance rather than on a sorted set:
 
     1-(2-methylpentan-3-yl)-1-(3-methylpentan-2-yl)cyclopentane (PIN)
-    "[not...; the locant set '2,3' is lower than '3,2']"
+    "[not ...; the locant set '2,3' is lower than '3,2']"
 
 Root cause of the non-injectivity: ``prefix_citation_sort_key`` was stripping the
 prefix's LEADING locant set before collecting locants, so ``2-methylbutyl`` and
-``3-methylbutyl`` both keyed to ``('methylbutyl', )``. That strip is correct for
+``3-methylbutyl`` both keyed to ``('methylbutyl', ())``. That strip is correct for
 the OTHER convention this one function is called with — a fully rendered prefix
 string like ``3,5-dichloro``, whose leading locants are PARENT locants assigned BY
 citation order and so may not decide it — and wrong for a bare substituent name,
@@ -76,17 +76,17 @@ def test_the_citation_key_is_injective():
 
 
 @pytest.mark.parametrize("pair,expected", [
-    # BB 3521, the rule's own first example: '2' is lower than '3'.
+    # the Blue Book, the rule's own first example: '2' is lower than '3'.
     (['3-methylbutyl', '2-methylbutyl'], ['2-methylbutyl', '3-methylbutyl']),
-    # BB 3529: `1-(pentan-2-yl)-4-(pentan-3-yl)benzene (PIN)`.
+    # the Blue Book: `1-(pentan-2-yl)-4-(pentan-3-yl)benzene (PIN)`.
     (['pentan-3-yl', 'pentan-2-yl'], ['pentan-2-yl', 'pentan-3-yl']),
-    # BB 3531: the locant set '2,2' is lower than '3,3'.
+    # the Blue Book: the locant set '2,2' is lower than '3,3'.
     (['3-methylpentan-3-yl', '2-methylpentan-2-yl'],
      ['2-methylpentan-2-yl', '3-methylpentan-3-yl']),
-    # BB 3533: compared IN ORDER OF APPEARANCE -- '2,3' is lower than '3,2'.
+    # the Blue Book: compared IN ORDER OF APPEARANCE -- '2,3' is lower than '3,2'.
     (['3-methylpentan-2-yl', '2-methylpentan-3-yl'],
      ['2-methylpentan-3-yl', '3-methylpentan-2-yl']),
-    # BB 3527: `6-(1-chloroethyl)-5-(2-chloroethyl)-1H-indole (PIN)`
+    # the Blue Book: `6-(1-chloroethyl)-5-(2-chloroethyl)-1H-indole (PIN)`
     # "(the locant '1' is lower than '2')".
     (['2-chloroethyl', '1-chloroethyl'], ['1-chloroethyl', '2-chloroethyl']),
 ])
@@ -103,9 +103,9 @@ def test_a_double_digit_locant_is_compared_as_a_NUMBER_not_a_string():
 
 
 def test_letters_still_win_over_locants():
-    """ only applies once the Roman letters are IDENTICAL; it must not
-    reorder prefixes that differ in letters (``### **** ALPHANUMERICAL
-    ORDER`` preamble, ``the Blue Book``)."""
+    """only applies once the Roman letters are IDENTICAL; it must not
+    reorder prefixes that differ in letters (``### ALPHANUMERICAL
+    ORDER`` preamble, the Blue Book)."""
     got = sorted(['2-methylbutyl', 'ethyl'], key=prefix_citation_sort_key)
     assert got == ['ethyl', '2-methylbutyl'], got
 
@@ -116,14 +116,14 @@ def test_letters_still_win_over_locants():
 
 
 def test_the_trisulfane_witness_is_cited_in_the_blue_book_order():
-    """Not just stable — stable on the RIGHT one. BB 3521: '2' before '3'.
+    """Not just stable — stable on the RIGHT one. the Blue Book: '2' before '3'.
 
     The terminal locants are no longer cited: "Three or more homogeneous
     contiguous chalcogen atoms", "...are treated as parent hydrides in
     substitutive nomenclature" (the Blue Book), whose PIN examples give the two
     terminal substituents of a trichalcogenane no locants -- 'dimethyltrisulfane (PIN)'
-    (:39339) and, with two different substituents, 'methyl(phenyl)triselane (PIN)'
-    (:39341). The substitutable positions of HS-S-SH are the two terminal ones only
+    and, with two different substituents, 'methyl(phenyl)triselane (PIN)'
+    . The substitutable positions of HS-S-SH are the two terminal ones only
     (the middle S carries no H), so nothing needs a locant. The order the test guards
     is kept: the '2-' prefix is cited before the '3-' one. The old spelling and the new
     both read back to the input's full InChIKey with OPSIN 2.9.0
@@ -135,7 +135,7 @@ def test_the_trisulfane_witness_is_cited_in_the_blue_book_order():
 
 
 def test_the_locant_tier_is_in_order_of_appearance_not_sorted():
-    """``the Blue Book`` compares the locants term-by-term AS CITED:
+    """the Blue Book compares the locants term-by-term AS CITED:
 
         1-(2-methylpentan-3-yl)-1-(3-methylpentan-2-yl)cyclopentane (PIN)
         "[not 1-(3-methylpentan-2-yl)-1-(2-methylpentan-3-yl)cyclopentane;
@@ -155,7 +155,7 @@ def test_the_locant_tier_is_in_order_of_appearance_not_sorted():
 
 
 def test_the_aniline_site_cites_by_the_groups_own_locant_not_the_parent_one():
-    """``****``'s own first example (``the Blue Book``) is an aniline:
+    """````'s own first example (the Blue Book) is an aniline:
 
         4-(2-methylbutyl)-N-(3-methylbutyl)aniline (PIN)
         "(for ordering the substituents '2' is lower than '3'; the fact that 'N'

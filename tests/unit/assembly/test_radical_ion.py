@@ -1,12 +1,12 @@
 """A radical centre that is also an ionic centre: the one-atom parent of a radical ion.
 
-``### **** RADICAL IONS DERIVED FROM PARENT HYDRIDES`` (the Blue Book), sentence:43422: "A radical ion
+``### RADICAL IONS DERIVED FROM PARENT HYDRIDES`` (the Blue Book), sentence: "A radical ion
 derived formally by the removal of one or more hydrogen atoms from a single skeleton atom or from different skeletal
 atoms of an ionic or zwitterionic parent hydride is named by adding to its name the suffixes 'yl' or 'ylidene' with
 appropriate multiplying prefixes before 'yl' or 'ylidene', with elision of the final letter 'e' of the name of the ionic
-parent hydride." The book's examples are '(CH3)3B•- trimethylboranuidyl (PIN)' (:43430) and, under ````
-(:43463), '(N,N-diethylethanaminiumyl)boranuidyl (PIN)'. The suffixes of two or three hydrogens removed from one atom are
-'-ylidene' and '-ylidyne' (``### **** Specific method and retained names``,:40474).
+parent hydride." The book's examples are '(CH3)3B•- trimethylboranuidyl (PIN)' and, under
+, '(N,N-diethylethanaminiumyl)boranuidyl (PIN)'. The suffixes of two or three hydrogens removed from one atom are
+'-ylidene' and '-ylidyne' (``### Specific method and retained names``).
 
 The floor builds nothing for a charged radical centre; ``assembly/radical_ion.py`` is an offer of the radical last resort
 (``assembly/radical_offer.py``), made after every name of the floor's routes, and its name ships only when OPSIN ``-r``
@@ -45,7 +45,7 @@ ROWS = [
     ("CCCCC[I-]", ("pentyliodanuidyl", "pentyl-λ1-iodanuidyl")),
     # a cation that holds one bond fewer than its hydride: 'ylium'
     ("C[Si+]C", "dimethylsilyliumyl"),
-    # the zwitterion of: the ammonium is a substituent of the boranuide
+    # the zwitterion of the ammonium is a substituent of the boranuide
     ("[B-][NH+](C(C)C)C(C)C", "[di(propan-2-yl)azaniumyl]boranuidylidyne"),
     ("CC[N+](CC)(CC)[B-]", "(triethylazaniumyl)boranuidylidyne"),
 ]
@@ -67,7 +67,7 @@ def test_the_diyl_and_triyl_spellings_follow_the_ylidene_and_ylidyne_ones():
     ("CCCCC[I-]", 5, "iodanuide"),     # I holds one bond and one radical electron: 2 = 1 + 1
     ("C[Si+]C", 1, "silylium"),        # Si holds two bonds and one radical electron: 3 = 4 - 1
     ("[NH-]", 0, "azanide"),           # N holds one hydrogen and one radical electron: 2 = 3 - 1
-    ("[CH2+]", 0, "methylium"),        # the book's 'methyliumyl (PIN)',:43443)
+    ("[CH2+]", 0, "methylium"),        # the book's 'methyliumyl (PIN)'
     ("[NH3+]", 0, "azanium"),
 ])
 def test_the_ionic_suffix_follows_the_charge_and_the_bonding_number(smiles, atom, expected):

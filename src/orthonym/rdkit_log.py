@@ -14,7 +14,7 @@ _STREAMS = ("rdApp.debug", "rdApp.info", "rdApp.warning", "rdApp.error")
 
 
 def _enabled() -> set:
-    """The RDKit log streams that are on now, from ``rdBase.LogStatus`` lines such as
+    """The RDKit log streams that are on now, from ``rdBase.LogStatus()`` lines such as
     ``rdApp.warning:enabled``."""
     return {line.split(":", 1)[0] for line in rdBase.LogStatus().splitlines()
             if line.endswith(":enabled")}

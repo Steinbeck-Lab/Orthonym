@@ -109,9 +109,9 @@ def test_task1_candidate_a_rt_passes_byte_identical(monkeypatch):
 def test_task1_polycyclic_leak_no_unverifiable_stereo_ships(smiles, head_leak):
     """0-wrong hardening (gate ON = production). At HEAD each of these von-Baeyer
     inputs SHIPS a pseudoasymmetric stereo descriptor (``head_leak``) that OPSIN
-    cannot round-trip — a residual 0-wrong leak reaching T1 via the BBR-GATE
+    cannot round-trip — a residual 0-wrong leak reaching via the BBR-GATE
     stereo carve-out. After the fix the injector returns the stereo-STRIPPED flat
-    name; the default-tier SELF-01 gate (namer.py:1089) then abstains rather than
+    name; the default-tier gate (namer.py:1089) then abstains rather than
     ship a less-specific molecule. The invariant either way: NO name carrying a
     stereo descriptor that fails to round-trip may ship (abstain, or a fully
     round-tripping name, are both acceptable — a malformed-stereo ship is not)."""
@@ -152,7 +152,7 @@ def test_task2b_detect_bridged_fused_correctly_false():
     # (b) bridged-fused / macrocyclic-bridged witness
     "C1=NC2CCCCCCCCOC3C=NC(CCCCCCCCOC1CC2)CC3",
     # (a) in-scope force-add-branch witnesses (aromatic-fused-bridged alkaloid cage,
-    # macrocyclic cyclophane) — genuinely out of von-Baeyer reach
+    #     macrocyclic cyclophane) — genuinely out of von-Baeyer reach
     "CN1CC[C@]23C(=O)C[C@H]4C(=CCO[C@H]5CC(=O)N(c6cc(O)ccc62)[C@H]3[C@H]54)C1",
     "c1cc2cc(c1)Oc1ccc(cc1)C[C@@H]1NCCc3ccc(cc31)Oc1cccc3c1[C@@H](C2)NCC3",
 ])

@@ -1,6 +1,6 @@
 """Total skeletal ('a') replacement-prefix construction for RING systems.
 
- (von Baeyer) and (spiro): a skeletal non-carbon
+(von Baeyer) and (spiro): a skeletal non-carbon
 ring atom is expressed by a replacement ('a') prefix carrying its locant --
 ``3-oxabicyclo[2.2.1]heptane``, ``2-oxa-6-thiaspiro[4.5]decane``.
 
@@ -28,12 +28,12 @@ analyzers (``vonbaeyer_universal.analyze_cage_universal`` and
 ``analyze_spiro_universal``) apply exactly this rule, so the two siblings no
 longer disagree: before this module, the cage path *dropped* the atom and the
 spiro path *invented* a morpheme for it (``polycyclic_bridged``'s
-``get_heteroatom_prefix`` falls back to ``symbol.lower + 'a'``, spelling
+``get_heteroatom_prefix`` falls back to ``symbol.lower() + 'a'``, spelling
 ``3-znaspiro[5.5]undecane``).
 
 The table is CLOSED, so fail-closed is the only sound design
 -----------------------------------------------------------
-The Blue Book's replacement-prefix set is Table 1.5, [BBv2:6436-6443])
+The Blue Book's replacement-prefix set is Table 1.5 ([BBv2:6436-6443])
 and it is a fixed list, not a generative rule. verbatim: *"Nondetachable
 prefixes, called 'a' prefixes, are used to designate the replacing skeletal atoms
 with their standard bonding number. Those related to these recommendations are
@@ -42,7 +42,7 @@ prefix for an arbitrary element: "element-blind" replacement is genuinely
 unachievable and refusing off-table elements is the correct end state rather than a
 temporary limitation.
 
-(Earlier revisions of this docstring cited " / Table 2.8" for the
+(Earlier revisions of this docstring cited "/ Table 2.8" for the
 replacement set. Table 2.8 is *"Retained names of heterocyclic parent ring
 components"* [BBv2:11511] -- an unrelated table. Corrected against the book.)
 
@@ -58,23 +58,23 @@ This is the trap that governs which of Table 1.5's 25 rows this module may emit.
 The Blue Book gives three seniority orders over 'a'-prefix elements and they do
 NOT cover the same elements:
 
-=============== =========================================== ======== ==========
-rule governs elements citation
-=============== =========================================== ======== ==========
-       general / chains, "naming and numbering" **25** [BBv2:6446]
-         citation order INSIDE a von Baeyer name **22** [BBv2:9765]
-       numbering seniority when there is a CHOICE **18** [BBv2:9789]
-=============== =========================================== ======== ==========
+===============  ===========================================  ========  ==========
+rule             governs                                      elements  citation
+===============  ===========================================  ========  ==========
+general / chains, "naming and numbering" **25** [BBv2:6446]
+citation order INSIDE a von Baeyer name **22** [BBv2:9765]
+numbering seniority when there is a CHOICE **18** [BBv2:9789]
+===============  ===========================================  ========  ==========
 
- drops ``At``, ``Po`` and ``C``; drops those three **and** the
+drops ``At````Po`` and ``C``; drops those three **and** the
 four halogens. Emitting a replacement prefix needs BOTH a citation position and a
 numbering rank, so the set this module may spell is the intersection --
 's 18 elements -- and the ring halogens admitted by
 ``lambda_convention.FUSED_RING_LAMBDA_HALOGENS`` (iodine, since lane L3: its citation
 position is 's, its numbering rank the one of that order, ahead of oxygen -- the order the
-book itself gives for a numbering choice among heteroatoms with the halogens first, (b)
+book itself gives for a numbering choice among heteroatoms with the halogens first
 (the Blue Book: "low locants are assigned in accord with the following decreasing seniority order
-of heteroatoms: F > Cl > Br > I > O > S >...") and (:8806: "the locant '1' is given to the
+of heteroatoms: F > Cl > Br > I > O > S > ...") and (: "the locant '1' is given to the
 heteroatom first cited in the order of seniority given above" -- and a name that carries it is recorded
 as not the PIN, since itself gives the halogens no rank), which together are exactly
 ``HETEROATOM_PREFIXES`` below. The remaining rows of Table 1.5 (six) stay in
@@ -85,7 +85,7 @@ inventing a rule; a halogen is admitted by a measurement (a panel whose names re
 not by a reading.
 
 Relationship to ``rules/skeletal_replacement.py``: that module is the ACYCLIC
- chain namer (``2,5,8-trioxanonane``). Same nomenclature family, different
+chain namer (``2,5,8-trioxanonane``). Same nomenclature family, different
 parent class and a different numbering source; they share no state. Its own
 element table is deliberately NOT extended alongside this one: whether skeletal
 replacement or the substitutive parent hydride (``alumane`` / ``gallane`` /
@@ -118,10 +118,10 @@ from ..data.locant_text import render_locants
 # Transcribed verbatim from [BBv2:6436-6443]. The table is printed as a 5x5 grid
 # whose column headers ARE the standard bonding numbers, so each row below carries
 # the number from its own column -- the second value is Blue Book data, never a
-# periodic-table default.: 'a' prefixes designate the replacing
+# periodic-table default. 'a' prefixes designate the replacing
 # skeletal atoms "with their standard bonding number", which is what makes an
 # atom whose actual bonding number differs need the lambda convention
-#, e.g. the PIN ``6lambda5-phosphaspiro[4.5]decane`` [BBv2:6452]).
+# (e.g. the PIN ``6lambda5-phosphaspiro[4.5]decane`` [BBv2:6452]).
 #
 # This constant is the BOOK'S TABLE, not the set this module may emit -- see
 # ``HETEROATOM_PREFIXES``. It exists so every one of the 25 rows has an explicit,
@@ -213,9 +213,9 @@ VB_INADMISSIBLE = {element: reason for element, reason in VB_INADMISSIBLE.items(
 # THE ADMITTED RING HALOGENS (iodine; ``lambda_convention.FUSED_RING_LAMBDA_HALOGENS`` is the one home
 # of the admission, read by the benzoheterocycle producer and the mancude-parent valence as well). The
 # book gives a halogen its citation position, "Heterogeneous heterocyclic von Baeyer systems"
-# (the Blue Book): the 'a' prefixes are "cited in the order: F > Cl > Br > I > O > S >...", and
-# the same sequence heads Table 2.4 (:8236) and the heteroatom order of (:12139). Its
-# numbering tie-break, (:9789), lists eighteen elements and no halogen, so an admitted
+# (the Blue Book): the 'a' prefixes are "cited in the order: F > Cl > Br > I > O > S > ...", and
+# the same sequence heads Table 2.4 and the heteroatom order of. Its
+# numbering tie-break, lists eighteen elements and no halogen, so an admitted
 # halogen takes the rank of the citation order: ahead of oxygen, the keys -4 (F) to -1 (I) that
 # ``hw_heteroatoms.HETEROATOM_PRIORITY`` gives the halogens, so no key of the other elements moves.
 # The rank decides a numbering only where the locant SET of ties, and a name that rests on
@@ -235,15 +235,15 @@ HETEROATOM_PREFIXES: Dict[str, Tuple[str, int]] = {
 class ReplacementPrefix:
     """Result of ``build_replacement_prefix``.
 
-    ``prefix`` the replacement block exactly as it is concatenated onto the
+    ``prefix``      the replacement block exactly as it is concatenated onto the
                     ring descriptor -- ``"3-oxa"``, ``"2,4-dioxa"``,
                     ``"5-oxa-3-sila"``, ``""`` when nothing is expressed. NO
-                    trailing hyphen: the 'a'-prefix attaches directly
+                    trailing hyphen (the 'a'-prefix attaches directly
                     to the descriptor, ``2-oxabicyclo[2.2.2]octane``). Always
                     byte-identical to the legacy inline builder, except that a count
                     past 20 is the composed multiplying prefix (``docosasila``),
                     never the digits it used to spell (``22sila``).
-    ``per_atom`` ``(atom_idx, morpheme)`` for every heteroatom the prefix
+    ``per_atom``    ``(atom_idx, morpheme)`` for every heteroatom the prefix
                     spells CORRECTLY, ascending by atom index. One entry per
                     atom, so a consumer can bind each spelled morpheme to the
                     single atom it claims.
@@ -262,11 +262,11 @@ class ReplacementPrefix:
                     and for spiro compounds having only monocyclic components and
                     consisting entirely of heteroatoms of the same kind are names
                     formed by citing the appropriate prefix, such as 'bicyclo',
-                    'spiro', etc., and descriptor... followed by a numerical prefix
+                    'spiro', etc., and descriptor ... followed by a numerical prefix
                     for the total number of heteroatoms and the name of the
                     mononuclear parent hydride; alternative names for use in general
                     nomenclature are formed by skeletal replacement ('a')
-                    nomenclature", e.g. ``bicyclo[4.2.1]nonasilane`` (:9810). That
+                    nomenclature", e.g. ``bicyclo[4.2.1]nonasilane``. That
                     name is not built here, so **a caller that claims a PIN must
                     refuse when this is set**, as it refused before the count past 20
                     had a spelled word.
@@ -303,17 +303,17 @@ def _ring_count(mol, ring_atoms: Set[int]) -> int:
 
 
 def vb_lambda_for_atom(mol, atom_idx: int) -> Optional[int]:
-    """λ bonding number /; placement; per-topology
-     / / / for a ring 'a'-prefix atom, or None.
+    """λ bonding number (/ placement per-topology
+    / / /) for a ring 'a'-prefix atom, or None.
 
     Correction: earlier comments in this fix's history cited for the
     λ-convention itself. That section heading is "If there is a choice of names
     and numbering..." (the Blue Book) -- it governs CHOICE, not the λ symbol. The
     nonstandard-bonding-number concept is (standard) /
     (nonstandard); the symbol's placement (immediately after the locant, no
-    hyphen) is; and each parent-hydride topology has its own
-    governing subsection: (acyclic), (monocyclic),
-    (von Baeyer ring 'a'-prefix -- the context THIS function serves),
+    hyphen) is and each parent-hydride topology has its own
+    governing subsection: (acyclic), (monocyclic)
+    (von Baeyer ring 'a'-prefix -- the context THIS function serves)
     (spiro).
 
     Refines the shared ``nonstandard_bonding_number`` with the SKELETAL-DEGREE
@@ -344,9 +344,9 @@ def vb_lambda_for_atom(mol, atom_idx: int) -> Optional[int]:
     if atom.GetSymbol() in FUSED_RING_LAMBDA_HALOGENS:
         # a ring halogen has the standard bonding number 1 and a ring degree of two or more, so its
         # bonding number is never the standard one and (the Blue Book: "The symbol
-        # lambda-n is used to describe heteroatoms having nonstandard bonding numbers... placed
+        # lambda-n is used to describe heteroatoms having nonstandard bonding numbers ... placed
         # immediately after the locant") has it cited whatever the degree forces: '1lambda3-iodane'
-        # (:7968), '1lambda3-iodinane (PIN)',:9158), '2lambda3-iodabicyclo[2.2.1]heptane'
+        #, '1lambda3-iodinane (PIN)', '2lambda3-iodabicyclo[2.2.1]heptane'
         # read by OPSIN as the name without the symbol, the same structure
         return lam
     valences = [v for v in GetPeriodicTable().GetValenceList(atom.GetAtomicNum())
@@ -399,7 +399,7 @@ def build_replacement_prefix(
             # ``ring_halogen_ion`` has no name this builder can spell; the neutral 'ioda' name would
             # denote a different species. The simple ions are spelled here as their ring atom, with the
             # lambda of their hydride, and carry their charge in the ending of the caller
-            # ('ylium', 'ide'
+            # ('ylium' 'ide')
             unexpressed.append(atom_idx)
             continue
         if symbol not in HETEROATOM_PREFIXES:
@@ -435,7 +435,7 @@ def build_replacement_prefix(
         count = len(entries)
         if count > 1:
             # Table 1.4 stops at 20; past that the multiplying prefix is composed
-            #, 'Derivation of basic numerical terms', the Blue Book),
+            # ('Derivation of basic numerical terms', the Blue Book),
             # so a 22-Si bicyclo[10.9.1] (MAX_CAGE_ATOMS is 40) is ``docosasila``,
             # never the digits ``22sila``.
             parts.append(f"{locant_str}-{multiplying_prefix(count)}{stem}")
@@ -445,14 +445,14 @@ def build_replacement_prefix(
 
     if any(element in FUSED_RING_LAMBDA_HALOGENS for element in by_element):
         # valid, read back by the callers, never labelled the PIN: the numbering rank of a halogen is
-        # the book's citation order and not a rule of, and the book prints no replacement
+        # the book's citation order and not a rule of and the book prints no replacement
         # name of a von Baeyer, spiro or monocyclic system with a halogen (name-scoped record)
         from ..metrics.provenance import record_non_pin_fragment
         record_non_pin_fragment('-'.join(parts))
 
     # (the Blue Book): a von Baeyer or spiro skeleton of one noncarbon element has a
     # preselected name this module does not build; see ``preselected_only``. A monocycle of one element
-    # keeps its Hantzsch-Widman or 'a' name up to 20 atoms,:23573).
+    # keeps its Hantzsch-Widman or 'a' name up to 20 atoms.
     homogeneous_noncarbon = (
         len(by_element) == 1 and not unexpressed
         and all(mol.GetAtomWithIdx(i).GetSymbol() != 'C' for i in ring_atoms)

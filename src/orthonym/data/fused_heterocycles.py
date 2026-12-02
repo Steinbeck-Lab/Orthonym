@@ -44,7 +44,7 @@ from ..metrics.provenance import (  # a lever: breadth flags enter the fused_cor
 # - Maps canonical SMILES atom index -> IUPAC peripheral locant
 # - Fusion atoms get string locants like '3a', '7a', '4a', '8a'
 # - Peripheral atoms get integer locants 1, 2, 3, etc.
-# - Used by match_fused_heterocycle_core for correct substituent position naming
+# - Used by match_fused_heterocycle_core() for correct substituent position naming
 
 FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     # 1H-indole
@@ -65,9 +65,9 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     },
     # 1H-isoindole: the indicated-hydrogen tautomer that carries a suffix at C1.
     # (the Blue Book) names "1H-isoindole" among the retained
-    # mancude parents, and (b) moves indicated hydrogen "to accommodate a
+    # mancude parents, and moves indicated hydrogen "to accommodate a
     # substituent suffix", so the phthalimide skeleton is "1H-isoindole-1,3(2H)-
-    # dione", e.g. "2-phenyl-1H-isoindole-1,3(2H)-dione (PIN)" (:33853). Without
+    # dione", e.g. "2-phenyl-1H-isoindole-1,3(2H)-dione (PIN)". Without
     # this tautomer entry the added-indicated-hydrogen ketone engine had only
     # 2H-isoindole (indicated H on N2, where no carbonyl can sit) and declined.
     # Numbering C1 (CH2), N2, C3, C3a, C4-C7, C7a; OPSIN reads '1H-isoindole' as
@@ -256,7 +256,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 10,
         'iupac_locants': {0: 3, 1: 2, 2: 1, 3: '8a', 4: 8, 5: 7, 6: 6, 7: 5, 8: '4a', 9: 4},
     },
-    # row (11) (the Blue Book-11563): "naphthyridine
+    # row (11) (the Blue Book): "naphthyridine
     # (1,5-isomer shown; the PIN is 1,5-naphthyridine; other isomers are 1,6-;
     # 1,7-; 1,8-; 2,6-; 2,7-)". Without these two entries the algorithmic fusion
     # path named them 'pyrido[2,3-b]pyridine' / 'pyrido[4,3-c]pyridine'.
@@ -316,9 +316,9 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 14,
         'iupac_locants': {0: 2, 1: 3, 2: 4, 3: '4a', 4: '10a', 5: 1, 6: 10, 7: '9a', 8: 9, 9: 8, 10: 7, 11: 6, 12: '5a', 13: 5},
     },
-    # v52 a review-fix a performance pass D4 table, the Blue Book,
-    #:11787): "X = Se phenoselenazine (10H-isomer shown; the PIN is
-    # 10H-phenoselenazine)", "X = Te... the PIN is 10H-phenotellurazine".
+    # v52 a review-fix a performance pass D4 (table, the Blue Book,
+    #): "X = Se phenoselenazine (10H-isomer shown; the PIN is
+    # 10H-phenoselenazine)", "X = Te ... the PIN is 10H-phenotellurazine".
     # These are N-cases exactly like phenoxazine/phenothiazine above (10H-
     # IS part of the PIN) -- contrast the P/As/Sb O-cases just above
     # (phenoxaphosphinine/phenoxarsinine/phenoxastibinine/phenothiarsinine),
@@ -352,7 +352,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 2, 1: 3, 2: 4, 3: '4a', 4: '9a', 5: 1, 6: 9, 7: '8a', 8: 8, 9: 7, 10: 6, 11: 5, 12: '10a', 13: 10},
     },
     # 6H-benzo[c]chromene -> PIN 6H-dibenzo[b,d]pyran (the Blue Book '6H-dibenzo[b,d]pyran (PIN)
-    #... not... 6H-benzo[c]chromene'). Same ring system + numbering (OPSIN extendedsmi verified) -> rename only.
+    # ... not ... 6H-benzo[c]chromene'). Same ring system + numbering (OPSIN extendedsmi verified) -> rename only.
     'c1ccc2c(c1)COc1ccccc1-2': {
         'name': '6H-dibenzo[b,d]pyran',
         'tautomer_locant': 6,
@@ -424,7 +424,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 9,
         'iupac_locants': {0: 5, 1: 4, 2: '3a', 3: 3, 4: 2, 5: 1, 6: '7a', 7: 7, 8: 6},
     },
-    # coumarin -> PIN 2H-1-benzopyran-2-one (d) line 1736: '1-benzopyran' is
+    # coumarin -> PIN 2H-1-benzopyran-2-one (line 1736: '1-benzopyran' is
     # the PIN ring parent, not 'chromene'; '2H-1-benzopyran-2-one' OPSIN-RT-verified)
     'O=c1ccc2ccccc2o1': {
         'name': '2H-1-benzopyran-2-one',
@@ -443,8 +443,8 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 5, 1: 6, 2: 7, 3: '7a', 4: '3a', 5: 4, 6: 3, 7: 2, 8: 1},
         'systematic': '2,3-dihydro-1-benzofuran',
     },
-    # 2H-chromene -> PIN 2H-1-benzopyran (d) line 1736; line 24647 '2H-1-benzopyran (PIN)';
-    # line 19453 '2H-1-benzopyran (PIN) 2H-chromene'). Same ring system => iupac_locants unchanged.
+    # 2H-chromene -> PIN 2H-1-benzopyran (line 1736; line 24647 '2H-1-benzopyran (PIN)';
+    # line 19453 '2H-1-benzopyran (PIN)  2H-chromene'). Same ring system => iupac_locants unchanged.
     'C1=Cc2ccccc2OC1': {
         'name': '2H-1-benzopyran',
         'tautomer_locant': 2,
@@ -504,7 +504,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     # for the general fusion engine -- the bare parents below are exact-match
     # only.
     # 2H-furo[2,3-d][1,3]dioxole -- (the Blue Book '2H-furo[2,3-d][1,3]dioxole (PIN)'
-    # [dioxole (2 heteroatoms) preferred to furan (1 heteroatom)]).
+    #   [dioxole (2 heteroatoms) preferred to furan (1 heteroatom)]).
     'c1cc2c(o1)OCO2': {
         'name': '2H-furo[2,3-d][1,3]dioxole',
         'tautomer_locant': 2,
@@ -513,7 +513,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 5, 1: 6, 2: '6a', 3: '3a', 4: 4, 5: 3, 6: 2, 7: 1},
     },
     # 5H-pyrido[2,3-d][1,2]oxazine -- (the Blue Book
-    # '5H-pyrido[2,3-d][1,2]oxazine (PIN)' [oxazine (2 het) preferred to pyridine]).
+    #   '5H-pyrido[2,3-d][1,2]oxazine (PIN)' [oxazine (2 het) preferred to pyridine]).
     'C1=NOCc2cccnc21': {
         'name': '5H-pyrido[2,3-d][1,2]oxazine',
         'tautomer_locant': 5,
@@ -522,8 +522,8 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 8, 1: 7, 2: 6, 3: 5, 4: '4a', 5: 4, 6: 3, 7: 2, 8: 1, 9: '8a'},
     },
     # 2H,4H-[1,3]oxathiolo[5,4-b]pyrrole -- verbatim (PIN) at the Blue Book. Two
-    # indicated H (CH2 at 2, NH at 4); tautomer_locant stores the lower (2) --
-    # the baked `name` carries the full '2H,4H' string on the bare-parent path.
+    #   indicated H (CH2 at 2, NH at 4); tautomer_locant stores the lower (2) --
+    #   the baked `name` carries the full '2H,4H' string on the bare-parent path.
     'c1cc2c([nH]1)OCS2': {
         'name': '2H,4H-[1,3]oxathiolo[5,4-b]pyrrole',
         'tautomer_locant': 2,
@@ -531,7 +531,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 8,
         'iupac_locants': {0: 5, 1: 6, 2: '6a', 3: '3a', 4: 4, 5: 3, 6: 2, 7: 1},
     },
-    # imidazo[1,2-b][1,2,4]triazine -- verbatim (PIN) at the Blue Book (c),
+    # imidazo[1,2-b][1,2,4]triazine -- verbatim (PIN) at the Blue Book (
     # the Blue Book "the locant '4a' is lower than '8a'"). Fully mancude, no indicated H.
     'c1cnn2ccnc2n1': {
         'name': 'imidazo[1,2-b][1,2,4]triazine',
@@ -542,7 +542,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     },
     # 3H,5H-[1,3,2]oxathiazolo[4,5-d][1,2,3]oxathiazole -- verbatim (PIN) at
     # the Blue Book ("locants '1,2,3' are lower than '1,3,2'"). Two indicated H
-    # (NH at 3 and 5); tautomer_locant stores the lower (3).
+    #   (NH at 3 and 5); tautomer_locant stores the lower (3).
     '[nH]1oc2os[nH]c=2s1': {
         'name': '3H,5H-[1,3,2]oxathiazolo[4,5-d][1,2,3]oxathiazole',
         'tautomer_locant': 3,
@@ -551,7 +551,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 5, 1: 6, 2: '6a', 3: 1, 4: 2, 5: 3, 6: '3a', 7: 4},
     },
     # [1,3]selenazolo[5,4-d][1,3]thiazole -- verbatim (PIN) at the Blue Book
-    # (f); S,N senior to Se,N so [1,3]thiazole is the base). No iH.
+    # (S,N senior to Se,N so [1,3]thiazole is the base). No iH.
     'c1nc2[se]cnc2s1': {
         'name': '[1,3]selenazolo[5,4-d][1,3]thiazole',
         'tautomer_locant': None,
@@ -560,7 +560,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 2, 1: 3, 2: '3a', 3: 4, 4: 5, 5: 6, 6: '6a', 7: 1},
     },
     # 1H-thieno[2,3-d]imidazole -- verbatim (PIN) at the Blue Book.
-    # NH indicated H at 1. Replaces the systematic path's wrong '[3,2-d]'/no-iH spelling.
+    #   NH indicated H at 1. Replaces the systematic path's wrong '[3,2-d]'/no-iH spelling.
     'c1nc2sccc2[nH]1': {
         'name': '1H-thieno[2,3-d]imidazole',
         'tautomer_locant': 1,
@@ -581,7 +581,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     # pure carbocycle and confirmed to route through this same lookup (indene /
     # pyrene positives).
     # 2H-furo[3,2-b]pyran -- (the Blue Book '2H-furo[3,2-b]pyran (PIN)
-    # [pyran (6 ring) preferred to furan (5 ring)]'). iH at 2.
+    #   [pyran (6 ring) preferred to furan (5 ring)]'). iH at 2.
     'C1=COC2=CCOC2=C1': {
         'name': '2H-furo[3,2-b]pyran',
         'tautomer_locant': 2,
@@ -598,8 +598,8 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 6, 1: 5, 2: 4, 3: '3a', 4: '7a', 5: 7, 6: 1, 7: 2, 8: 3},
     },
     # pyrrolo[3,2-b]pyrrole -- verbatim (PIN) at the Blue Book. Fully
-    # mancude (both N are pyridine-type =N-, no NH; pentalene analog) -> no
-    # indicated hydrogen, so gold correctly carries none.
+    #   mancude (both N are pyridine-type =N-, no NH; pentalene analog) -> no
+    #   indicated hydrogen, so gold correctly carries none.
     'C1=CC2=NC=CC2=N1': {
         'name': 'pyrrolo[3,2-b]pyrrole',
         'tautomer_locant': None,
@@ -608,8 +608,8 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 2, 1: 3, 2: '3a', 3: 4, 4: 5, 5: 6, 6: '6a', 7: 1},
     },
     # 1H-cyclopenta[8]annulene -- verbatim (PIN) at the Blue Book. Pure
-    # carbocycle; iH at 1. Confirmed to reach this lookup via the carbocyclic
-    # route (indene / pyrene are named through the same table).
+    #   carbocycle; iH at 1. Confirmed to reach this lookup via the carbocyclic
+    #   route (indene / pyrene are named through the same table).
     'C1=CC=CC2=C(C=C1)C=CC2': {
         'name': '1H-cyclopenta[8]annulene',
         'tautomer_locant': 1,
@@ -618,7 +618,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 6, 1: 7, 2: 8, 3: 9, 4: '9a', 5: '3a', 6: 4, 7: 5, 8: 3, 9: 2, 10: 1},
     },
     # 1H,3H-thieno[3,4-c]thiophene -- verbatim (PIN) at the Blue Book.
-    # Two indicated H (CH2 at 1 and 3); tautomer_locant stores the lower (1).
+    #   Two indicated H (CH2 at 1 and 3); tautomer_locant stores the lower (1).
     # (the Blue Book lists a separate 2lambda4,5lambda4 form -- not this molecule.)
     'c1scc2c1CSC2': {
         'name': '1H,3H-thieno[3,4-c]thiophene',
@@ -691,7 +691,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'name': '2,3-dihydro-1H-isoindole',
         'tautomer_locant': None,
         'ring_system': 'benzo-5-saturated',
-        # (a) fixed numbering (the Blue Book): in isoindole C1 bonds
+        # fixed numbering (the Blue Book): in isoindole C1 bonds
         # C7a and C3 bonds C3a. The two benzylic carbons (frag atoms 6 and 8) used
         # to be labelled 1/3 SWAPPED relative to their fusion neighbours — atom 6
         # (bonded to the '3a' fusion atom 4) was called 1 and atom 8 (bonded to the
@@ -722,7 +722,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     },
     # chromane -> PIN 3,4-dihydro-2H-1-benzopyran (the Blue Book). The cyclic-oxo
     # engine now names chromanone derivatives correctly (carbonyl-at-IH mancude parent,
-    #, so the rename is safe.
+    #), so the rename is safe.
     'c1ccc2c(c1)CCCO2': {
         'name': '3,4-dihydro-2H-1-benzopyran',
         'tautomer_locant': None,
@@ -763,7 +763,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 10,
         'iupac_locants': {0: 6, 1: 7, 2: 8, 3: '8a', 4: '4a', 5: 5, 6: 4, 7: 3, 8: 2, 9: 1},
     },
-    # isochromene -> PIN 1H-2-benzopyran (d); the Blue Book 'the PIN is 1H-2-benzopyran').
+    # isochromene -> PIN 1H-2-benzopyran (the Blue Book 'the PIN is 1H-2-benzopyran').
     # New catalog entry (was named only via the OPSIN-import alias); locants from OPSIN extendedsmi (O at 2).
     'C1=Cc2ccccc2CO1': {
         'name': '1H-2-benzopyran',
@@ -935,7 +935,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     # "Multiparent systems with one interparent component" (the Blue Book): 'furo[3,2-b:4,5-b']difuran
     # (PIN, a multiparent name) [not difuro[3,2-b:2',3'-d]furan (a multiplicative prefix name); the multiparent method
     # applies to situations in which there are three identical fused rings or ring systems according to the principle
-    # that a maximum of parent components is preferred to a maximum of attached components]' (:13592). Numbering from
+    # that a maximum of parent components is preferred to a maximum of attached components]'. Numbering from
     # OPSIN 2.9.0 `furo[3,2-b:4,5-b']difuran -o extendedsmi` (O at 1, 4 and 7).
     'c1cc2oc3ccoc3c2o1': {
         'name': "furo[3,2-b:4,5-b']difuran",
@@ -1012,9 +1012,9 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 6, 1: 7, 2: 8, 3: '8a', 4: 1, 5: 2, 6: 3, 7: 4, 8: 5},
     },
     # phenanthridine. Not one of the traditional numberings of (the Blue Book),
-    # so it is numbered by (:12501) "around the system... Each fusion carbon
+    # so it is numbered by "around the system ... Each fusion carbon
     # atom is given the same number as the immediately preceding nonfusion skeletal atom":
-    # 4, 4a, N5, 6, 6a, 7... 10, 10a, 10b (OPSIN 2.9.0's $_AV locants agree). The map had
+    # 4, 4a, N5, 6, 6a, 7 ... 10, 10a, 10b (OPSIN 2.9.0's $_AV locants agree). The map had
     # phenanthrene's fusion letters 4b/8a/10a, which no peripheral order gives with N5.
     'c1ccc2c(c1)cnc1ccccc12': {
         'name': 'phenanthridine',
@@ -1024,7 +1024,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 8, 1: 9, 2: 10, 3: '10a', 4: '6a', 5: 7, 6: 6, 7: 5, 8: '4a', 9: 4, 10: 3, 11: 2, 12: 1, 13: '10b'},
     },
     # 9H-pyrido[3,4-b]indole (beta-carboline): 'beta-carboline' is no retained name in
-    # (the Blue Book-11718, 0 hits for 'carboline'), so the PIN is the fusion name; its numbering is the
+    # (the Blue Book, 0 hits for 'carboline'), so the PIN is the fusion name; its numbering is the
     # carbazole-like one of beta-carboline ('7-methoxy-1-methyl-9H-pyrido[3,4-b]indole', harmine)
     'c1ccc2c(c1)[nH]c1cnccc12': {
         'name': '9H-pyrido[3,4-b]indole',
@@ -1058,7 +1058,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         # 'dibenzofuran' is general/retained-style. dibenzofuran is NOT in
         # Table 2.8 retained heterocycles, so PIN style needs the descriptor.
         # BB verbatim: 'dibenzo[b,d]furan-1-yl (PIN)' (line 7475, 'not
-        #...dibenzofuran'). The fixed skeleton always fuses on sides b (2,3)
+        # ...dibenzofuran'). The fixed skeleton always fuses on sides b (2,3)
         # and d (4,5), so [b,d] is a constant of this entry.
         'name': 'dibenzo[b,d]furan',
         'tautomer_locant': None,
@@ -1066,7 +1066,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 13,
         'iupac_locants': {0: 3, 1: 2, 2: 1, 3: '9b', 4: '4a', 5: 4, 6: 5, 7: '5a', 8: 6, 9: 7, 10: 8, 11: 9, 12: '9a'},
     },
-    # dibenzo[b,d]thiophene (same skeleton, S substitutes for O at idx 6 -> identical grid)
+    # dibenzo[b,d]thiophene  (same skeleton, S substitutes for O at idx 6 -> identical grid)
     # PIN needs the [b,d] descriptor; not in Table 2.8. BB verbatim
     # 'dibenzo[b,d]thiophene] (PIN)' (line 11250).
     'c1ccc2c(c1)sc1ccccc12': {
@@ -1109,7 +1109,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: '=O', 1: 9, 2: '9a', 3: 1, 4: 2, 5: 3, 6: 4, 7: '4a', 8: '4b', 9: 5, 10: 6, 11: 7, 12: 8, 13: '8a'},
         'is_retained_name': True,
     },
-    # phenanthridin-6(5H)-one: the phenanthridine numbering,:12501), C6a next
+    # phenanthridin-6(5H)-one: the phenanthridine numbering, C6a next
     # to the carbonyl carbon C6 and C7 next to C6a; OPSIN 2.9.0's $_AV locants agree. The map
     # had the second benzo ring numbered from the wrong end (7 next to C10a) and the fusion
     # letters 4b/10a/10b of no peripheral order.
@@ -1139,7 +1139,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 2, 1: 3, 2: 4, 3: 5, 4: 6, 5: 7, 6: 8, 7: 9, 8: '9a', 9: 1},
     },
     # 1H-pyrrolizine: entry (21) (the Blue Book) "pyrrolizine (1H-isomer
-    # shown; the PIN is 1H-pyrrolizine)"; (:14607) "In preferred IUPAC names, all
+    # shown; the PIN is 1H-pyrrolizine)"; "In preferred IUPAC names, all
     # indicated hydrogen atoms must be cited". Locant 1 is the CH2 of this structure.
     'C1=Cn2cccc2C1': {
         'name': '1H-pyrrolizine',
@@ -1149,7 +1149,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 2, 1: 3, 2: 4, 3: 5, 4: 6, 5: 7, 6: '7a', 7: 1},
     },
     # 3H-pyrrolizine: the retained name of every tautomer is 'pyrrolizine' (Table 2.8,
-    # the Blue Book "the PIN is 1H-pyrrolizine";:11903 no fusion name for a
+    # the Blue Book "the PIN is 1H-pyrrolizine"; no fusion name for a
     # system with a retained name, so not '3H-pyrrolo[1,2-a]pyrrole'); map: OPSIN 2.9.0
     # '3H-pyrrolizine' $_AV (C1, C2, C3, N4, C5, C6, C7, C7a)
     'C1=Cc2cccn2C1': {
@@ -1165,8 +1165,8 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'tautomer_locant': None,
         'ring_system': 'tricyclic',
         'parent_atoms': 15,
-        # the ring chalcogen is position 10, flanked by C4a and C10a,
-        #:12493, traditional xanthene numbering); it was labelled '10a' and its
+        # the ring chalcogen is position 10, flanked by C4a and C10a (
+        #, traditional xanthene numbering); it was labelled '10a' and its
         # fusion neighbour '4b'
         'iupac_locants': {0: '=O', 1: 9, 2: '9a', 3: 1, 4: 2, 5: 3, 6: 4, 7: '4a', 8: 10, 9: '10a', 10: 5, 11: 6, 12: 7, 13: 8, 14: '8a'},
         'is_retained_name': True,
@@ -1177,13 +1177,13 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'tautomer_locant': None,
         'ring_system': 'tricyclic',
         'parent_atoms': 15,
-        # the ring chalcogen is position 10, flanked by C4a and C10a,
-        #:12493, traditional xanthene numbering); it was labelled '10a' and its
+        # the ring chalcogen is position 10, flanked by C4a and C10a (
+        #, traditional xanthene numbering); it was labelled '10a' and its
         # fusion neighbour '4b'
         'iupac_locants': {0: '=O', 1: 9, 2: '9a', 3: 1, 4: 2, 5: 3, 6: 4, 7: '4a', 8: 10, 9: '10a', 10: 5, 11: 6, 12: 7, 13: 8, 14: '8a'},
         'is_retained_name': True,
     },
-    # 1,10-phenanthroline: as phenanthridine above,:12501), the fusion carbon
+    # 1,10-phenanthroline: as phenanthridine above, the fusion carbon
     # atoms are 4a, 6a, 10a, 10b (OPSIN 2.9.0's $_AV locants agree), not 4a, 4b, 8a, 10a.
     'c1cnc2c(c1)ccc1cccnc12': {
         'name': '1,10-phenanthroline',
@@ -1220,7 +1220,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     },
     # 2-benzothiophene (PIN). (the Blue Book): a benzene ring ortho-fused to a
     # heteromonocycle is named as a benzoheterocycle with the heteroatom locants cited
-    # ("for preferred IUPAC names locants must be cited"); 'hexahydro-2-benzothiophene-1,3-dione (PIN)' (:32546).
+    # ("for preferred IUPAC names locants must be cited"); 'hexahydro-2-benzothiophene-1,3-dione (PIN)'.
     # Numbering from OPSIN 2.9.0 (-oextendedsmi), checked by
     # tests/unit/data/test_catalogue_numbering_opsin.py.
     'c1ccc2cscc2c1': {
@@ -1232,7 +1232,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     },
     # 1,2-benzothiazole (PIN). (the Blue Book): a benzene ring ortho-fused to a
     # heteromonocycle is named as a benzoheterocycle with the heteroatom locants cited
-    # ("for preferred IUPAC names locants must be cited"); the Hantzsch-Widman component,:11982).
+    # ("for preferred IUPAC names locants must be cited"); the Hantzsch-Widman component.
     # Numbering from OPSIN 2.9.0 (-oextendedsmi), checked by
     # tests/unit/data/test_catalogue_numbering_opsin.py.
     'c1ccc2sncc2c1': {
@@ -1244,7 +1244,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     },
     # 1-benzoselenophene (PIN). (the Blue Book): a benzene ring ortho-fused to a
     # heteromonocycle is named as a benzoheterocycle with the heteroatom locants cited
-    # ("for preferred IUPAC names locants must be cited"); as '1-benzofuran (PIN)' (:11827).
+    # ("for preferred IUPAC names locants must be cited"); as '1-benzofuran (PIN)'.
     # Numbering from OPSIN 2.9.0 (-oextendedsmi), checked by
     # tests/unit/data/test_catalogue_numbering_opsin.py.
     'c1ccc2[se]ccc2c1': {
@@ -1256,7 +1256,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     },
     # 2-benzoselenophene (PIN). (the Blue Book): a benzene ring ortho-fused to a
     # heteromonocycle is named as a benzoheterocycle with the heteroatom locants cited
-    # ("for preferred IUPAC names locants must be cited"); as '2-benzofuran (PIN)' (:11829).
+    # ("for preferred IUPAC names locants must be cited"); as '2-benzofuran (PIN)'.
     # Numbering from OPSIN 2.9.0 (-oextendedsmi), checked by
     # tests/unit/data/test_catalogue_numbering_opsin.py.
     'c1ccc2c[se]cc2c1': {
@@ -1266,7 +1266,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 9,
         'iupac_locants': {0: 5, 1: 6, 2: 7, 3: '7a', 4: 1, 5: 2, 6: 3, 7: '3a', 8: 4},
     },
-    # Wave2 benzo-heterocycles + fused indicated-H):
+    # Wave2 (benzo-heterocycles + fused indicated-H):
     # bare fused-name catalog entries that were fail-closed 'unknown' at HEAD.
     # OPSIN-RT + numbering verified (extendedsmi mapped onto RDKit-canonical,
     # confirmed via methyl-isomer attachment). The benzoxepines/benzothiepine
@@ -1342,7 +1342,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 8,
         'iupac_locants': {0: 5, 1: 4, 2: '3a', 3: 3, 4: 2, 5: 1, 6: '6a', 7: 6},
     },
-    # 1,6-dihydropyrrolo[2,3-b]pyrrole (Wave-2 completion,.
+    # 1,6-dihydropyrrolo[2,3-b]pyrrole (Wave-2 completion).
     # The two-NH compound is the DIHYDRO derivative: the bare mancude
     # 'pyrrolo[2,3-b]pyrrole' is a different molecule (4 noncumulative double
     # bonds, no NH) — the ledger's bare-name expectation was a lenient OPSIN
@@ -1355,7 +1355,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 5, 1: 4, 2: '3a', 3: 3, 4: 2, 5: 1, 6: '6a', 7: 6},
     },
     # 1,3-dihydro-2-benzofuran (phthalan) — the 1,3-dihydro form of 2-benzofuran
-    # (parallel to the cataloged 2,3-dihydro-1-benzofuran). PIN per BB;
+    # (parallel to the cataloged 2,3-dihydro-1-benzofuran). PIN per BB
     # iupac_locants OPSIN-derived (O at 2, CH2 at 1 and 3).
     'c1ccc2c(c1)COC2': {
         'name': '1,3-dihydro-2-benzofuran',
@@ -1503,15 +1503,15 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 3, 1: 4, 2: 5, 3: '5a', 4: 6, 5: 7, 6: 8, 7: 9, 8: 10, 9: '10a', 10: 1, 11: 2},
     },
     # ===================================================================
-    # Aromatic [n]annulene benzo/dibenzo-fused parents, fusion
+    # Aromatic [n]annulene benzo/dibenzo-fused parents (fusion
     # nomenclature). A monocyclic mancude component of ring size > 6 is named
-    # as an [n]annulene "Monocyclic hydrocarbons (annulenes)",
-    # the Blue Book-11968: "Monocyclic parent components are named as
+    # as an [n]annulene ("Monocyclic hydrocarbons (annulenes)",
+    # the Blue Book: "Monocyclic parent components are named as
     # [n]annulenes where n represent the number of carbon atoms. The series
     # starts at n = 7, because the retained name 'benzene' is preferred for
     # n = 6."). When the annulene has an ODD number of ring carbons its C_nH_n+1
     # formula carries one indicated hydrogen, assigned the lowest locant
-    #, the Blue Book). These entries join the SAME lookup that
+    # (the Blue Book). These entries join the SAME lookup that
     # names heptalene (7-7) and 1H-cyclopenta[8]annulene (5-8) above -- a
     # data-only addition, no rule change. Every key is the RDKit-canonical
     # SMILES and every iupac_locants map + tautomer_locant was derived from
@@ -1522,7 +1522,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     #
     # benzo[8]annulene -- 6-8 ortho-fused, 12 C, EVEN -> fully mancude, no
     # indicated H. Verbatim (PIN) at the Blue Book
-    # (6,9-epoxy-1,4-methanobenzo[8]annulene) and:2662.
+    # (6,9-epoxy-1,4-methanobenzo[8]annulene) and.
     'C1=CC=Cc2ccccc2C=C1': {
         'name': 'benzo[8]annulene',
         'tautomer_locant': None,
@@ -1561,7 +1561,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     # and d edges of a central [7]annulene), 15 C, indicated H at 5 (the central
     # -CH2- of the seven-membered ring). The mancude core of the tricyclic
     # antidepressant / antihistamine scaffolds (imipramine, amitriptyline,
-    # cyproheptadine, loratadine, dibenzosuberone). PIN parent per;
+    # cyproheptadine, loratadine, dibenzosuberone). PIN parent per
     # the [a,d] fusion descriptor + numbering are OPSIN-authoritative and
     # RT-verified (== 5H-dibenzo[a,d]cycloheptene).
     'C1=Cc2ccccc2Cc2ccccc21': {
@@ -1572,7 +1572,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 10, 1: 11, 2: '11a', 3: 1, 4: 2, 5: 3, 6: 4, 7: '4a', 8: 5, 9: '5a', 10: 6, 11: 7, 12: 8, 13: 9, 14: '9a'},
     },
     # ===================================================================
-    # Boron fused-ring parents fusion + 'bora' skeletal
+    # Boron fused-ring parents (fusion + 'bora' skeletal
     # replacement). Orthonym had ZERO boron entries in this catalog, so every
     # boron-heterocyclic parent fail-closed ('unknown organic compound') even
     # though OPSIN names and round-trips them. These join the SAME lookup that
@@ -1581,9 +1581,9 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     # ring atom unchanged).
     #
     # Ring names: the O,O,B heterocyclic ring is a Hantzsch-Widman ring --
-    # 'oxa' (O) + 'bora' (B, the 'a'-term for boron,,
-    # heteroatoms cited in element-seniority order O-before-B /:
-    # O > S >... > B), so the locant set '1,3,2' = O(1),O(3),B(2). Ring size
+    # 'oxa' (O) + 'bora' (B, the 'a'-term for boron),
+    # heteroatoms cited in element-seniority order O-before-B (/
+    # O > S > ... > B), so the locant set '1,3,2' = O(1),O(3),B(2). Ring size
     # gives the HW stem: 5-ring '-ole' (dioxaborole), 6-ring '-inine'
     # (dioxaborinine / oxaborinine), 7-ring '-epine' (dioxaborepine). Each is
     # ortho-/peri-fused to a benzo/naphtho/phenanthro carbocyclic component by
@@ -1592,14 +1592,14 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     # authoritative). 9-borafluorene is 'bora' skeletal replacement of
     # C9 in the retained fusion parent fluorene (a dibenzo[b,d]borole).
     #
-    # INDICATED HYDROGEN, the Blue Book): "In names, the indicated
-    # hydrogen... must be used to describe... the preferred IUPAC name." The
+    # INDICATED HYDROGEN (the Blue Book): "In names, the indicated
+    # hydrogen ... must be used to describe ... the preferred IUPAC name."  The
     # boron of an O-B-O / C-B / O-B ring is the single sp3 (saturated) atom the
     # mancude parent needs, so its position carries the cited indicated H
     # (2H-/5H-/6H-/10H-). The H-LESS spelling (e.g. '1,3,2-benzodioxaborole') is
     # GENERAL nomenclature only (the Blue Book); the PIN cites the nH- (verbatim BB
     # examples: '2-phenyl-2H,4H-[1,3,2]dioxaborolo[4,5-d]imidazole (PIN)' the Blue Book;
-    # '5H-dibenzo[b,d]borole (PIN)' the Blue Book,. The indicated H is at
+    # '5H-dibenzo[b,d]borole (PIN)' the Blue Book). The indicated H is at
     # the boron in every entry here and is retained when that position is
     # substituted (2-methyl-2H-1,3,2-benzodioxaborole), exactly as the Blue Book keeps
     # 2H with a 2-phenyl. Every canonical-SMILES key + every iupac_locants map was
@@ -1635,10 +1635,10 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 2, 1: 1, 2: '9a', 3: 9, 4: 8, 5: 7, 6: '6a', 7: 6, 8: 5, 9: 4, 10: '3a', 11: '9b', 12: 3},
     },
     # naphtho[1,8-cd][1,2]oxathiole, 2H-naphtho[1,8-cd][1,2]thiazole, naphtho[1,8-cd][1,2]dithiole -- a
-    # five-membered ring peri-fused across the 1,8 positions of naphthalene; the fusion atoms 2a,
-    # 5a, 8a, 8b). The parents of the sultone and the sultam the book names by method (1),:
+    # five-membered ring peri-fused across the 1,8 positions of naphthalene (the fusion atoms 2a,
+    # 5a, 8a, 8b). The parents of the sultone and the sultam the book names by method (1)
     # '2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2-dione (PIN)' (the Blue Book) and
-    # '1λ6-naphtho[1,8-cd][1,2]thiazole-1,1(2H)-dione (PIN)' (:33254). Keys and locants from OPSIN 2.9.0
+    # '1λ6-naphtho[1,8-cd][1,2]thiazole-1,1(2H)-dione (PIN)'. Keys and locants from OPSIN 2.9.0
     # ``-oextendedsmi`` of each name.
     'c1cc2c3c(cccc3c1)SO2': {
         'name': 'naphtho[1,8-cd][1,2]oxathiole',
@@ -1887,7 +1887,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     # [1]benzofuro[3,2-b]pyridine. (the Blue Book): "Locants
     # that describe structural features of components, such as positions of
     # heteroatoms, are kept with the name of the component and are enclosed
-    # within square brackets" -- '[1]benzopyrano[2,3-c]pyrrole (PIN)' (:12157).
+    # within square brackets" -- '[1]benzopyrano[2,3-c]pyrrole (PIN)'.
     'c1ccc2c(c1)oc1cccnc12': {
         'name': '[1]benzofuro[3,2-b]pyridine',
         'tautomer_locant': None,
@@ -1956,7 +1956,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'parent_atoms': 9,
         'iupac_locants': {0: 2, 1: 3, 2: 4, 3: '4a', 4: 5, 5: 6, 6: 7, 7: '7a', 8: 1},
     },
-    # thiochromene -> PIN 2H-1-benzothiopyran (d); the Blue Book 'the PIN is 2H-1-benzothiopyran')
+    # thiochromene -> PIN 2H-1-benzothiopyran (the Blue Book 'the PIN is 2H-1-benzothiopyran')
     'C1=Cc2ccccc2SC1': {
         'name': '2H-1-benzothiopyran',
         'tautomer_locant': 2,
@@ -1965,7 +1965,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 3, 1: 4, 2: '4a', 3: 5, 4: 6, 5: 7, 6: 8, 7: '8a', 8: 1, 9: 2},
     },
     # 4H-1-benzothiopyran (4H isomer) — the mancude oxo-parent for thiochroman-4-one
-    # (carbonyl at the 4H indicated position,. Locants from OPSIN extendedsmi (S@1).
+    # (carbonyl at the 4H indicated position). Locants from OPSIN extendedsmi (S@1).
     'C1=CSc2ccccc2C1': {
         'name': '4H-1-benzothiopyran',
         'tautomer_locant': 4,
@@ -2096,7 +2096,7 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
         'iupac_locants': {0: 3, 1: 4, 2: '4a', 3: 5, 4: 6, 5: 7, 6: 8, 7: '8a', 8: 1, 9: 2},
     },
 
-    # ── Wave-2 completion C /.5/.6/.8 BB-cited multi-component
+    # ── Wave-2 completion C (BB-cited multi-component
     # fusion parents; the general multi-prime descriptor ENGINE remains
     # unbuilt — these are the specific BB-named parents, locants
     # OPSIN-extendedsmi-derived; pentaphene/hexahelicene precedent). ──
@@ -2224,9 +2224,9 @@ FUSED_HETEROCYCLE_DATA: Dict[str, Dict[str, Any]] = {
     # and the [3,2-b] fusion-locant variant names a DIFFERENT structure
     # (verified non-match) -- only the [3,4-b] form round-trips to this core.
     'c1nnc2n1NCS2': {
-        # no hyphen between 'dihydro' and the component's bracketed locants,
+        # no hyphen between 'dihydro' and the component's bracketed locants (
         # the Blue Book; 'octahydro[1,4]dioxocino[2,3-c][1,6]dioxecine-2,5,9,12-tetrone
-        # (PIN)':32191)
+        # (PIN)')
         'name': '5,6-dihydro[1,2,4]triazolo[3,4-b][1,3,4]thiadiazole',
         'tautomer_locant': None,
         'ring_system': 'triazolothiadiazole',
@@ -2285,13 +2285,13 @@ def get_fused_heterocycle_prefix(
 
     Static O(1) dict lookup — no recursive naming calls.
     Returns the IUPAC systematic prefix form:
-      stem-locant-yl (e.g., "quinolin-2-yl", "1H-indol-3-yl")
+      stem-locant-yl  (e.g., "quinolin-2-yl", "1H-indol-3-yl")
 
     Args:
         core_smiles: Canonical SMILES of the matched fused heterocycle core.
         attachment_atom_idx: Mol atom index where the ring attaches to parent.
         atom_mapping: Mapping from mol atom index → IUPAC locant (from
-            match_fused_heterocycle_core).
+            match_fused_heterocycle_core()).
 
     Returns:
         Prefix string like "quinolin-2-yl" or None if core_smiles not recognized
@@ -2342,7 +2342,7 @@ def get_substituted_fused_het_prefix(
     if locant is None:
         return None
 
-    # (a) (the Blue Book): a hyphen separates a locant from a
+    # (the Blue Book): a hyphen separates a locant from a
     # word, so the inner prefixes meet the stem with a hyphen only when the stem
     # starts with a digit ('5-methyl-1H-indol-3-yl'); a stem that starts with a
     # letter or a bracket follows them directly ('3-methylisoquinolin-6-yl',
@@ -2390,12 +2390,12 @@ def _get_substructure_patterns() -> Dict[str, Chem.Mol]:
 # ever discarded; candidates are scanned in catalog insertion order with the
 # same strict-`>` largest-match-wins / first-at-max tie-break as the old loop.
 # Proofs (each a necessary condition for pattern ⊑ query):
-# * cycle rank: circuit rank is monotonic under subgraph (the cycle space of
-# a subgraph is a subspace of the host's) ⇒ rank(pattern) ≤ rank(query).
-# * per-element heavy-atom count: each pattern atom maps to a distinct query
-# atom of the SAME element ⇒ count(e, pattern) ≤ count(e, query) ∀e
-# (this subsumes the heteroatom-set ⊆ condition used for bucketing).
-# * total heavy-atom count: ≤, for the same reason.
+#   * cycle rank: circuit rank is monotonic under subgraph (the cycle space of
+#     a subgraph is a subspace of the host's) ⇒ rank(pattern) ≤ rank(query).
+#   * per-element heavy-atom count: each pattern atom maps to a distinct query
+#     atom of the SAME element ⇒ count(e, pattern) ≤ count(e, query) ∀e
+#     (this subsumes the heteroatom-set ⊆ condition used for bucketing).
+#   * total heavy-atom count: ≤, for the same reason.
 # A HARD old-vs-new equivalence test (tests/unit/data/) gates this.
 # =========================================================================
 
@@ -2555,11 +2555,11 @@ def get_fused_heterocycle_name(mol: Chem.Mol) -> Optional[Tuple[str, Optional[in
         or None if no tautomeric hydrogen.
 
     Example:
-        >>> mol = Chem.MolFromSmiles('c1ccc2[nH]ccc2c1') # indole
+        >>> mol = Chem.MolFromSmiles('c1ccc2[nH]ccc2c1')  # indole
         >>> get_fused_heterocycle_name(mol)
         ('1H-indole', 1)
 
-        >>> mol = Chem.MolFromSmiles('c1ccc2ncccc2c1') # quinoline
+        >>> mol = Chem.MolFromSmiles('c1ccc2ncccc2c1')  # quinoline
         >>> get_fused_heterocycle_name(mol)
         ('quinoline', None)
     """
@@ -2583,7 +2583,7 @@ def _match_covers_ring_systems(mol, atom_mapping) -> bool:
 
     Mirrors ``rules.fused_rings._core_covers_ring_system`` (kept local to avoid a
     data->rules import); ``get_ring_systems`` is imported lazily (perception does
-    not import data, so there is no cycle). ``int`` keys in ``atom_mapping`` are
+    not import data, so there is no cycle).  ``int`` keys in ``atom_mapping`` are
     the matched core atoms; a pendant ring joined by a single (non-ring) bond is a
     SEPARATE ring system, so a legitimate cyclic substituent does not trip this.
 
@@ -2676,7 +2676,7 @@ def _input_indicated_h_locants(
     map for ONE reference tautomer) is applied by ``match_fused_heterocycle_core``
     via a substructure match that ignores H position, so a DIFFERENT tautomer of
     the same skeleton (NH on another ring atom) matches and inherits the reference
-    tautomer's baked indicated-H locant — a wrong PIN . This returns the
+    tautomer's baked indicated-H locant — a wrong PIN. This returns the
     input's true saturated positions so the caller can detect that mismatch.
 
     A saturated (indicated-H) position is a ring atom of an iH-capable element
@@ -2771,7 +2771,7 @@ def _correct_indicated_h_tautomer(
     mol: Chem.Mol, name: str, atom_mapping: Dict[int, Union[int, str]],
     core_smiles: Optional[str] = None,
 ) -> Optional[str]:
-    """Guard a catalog core hit against the wrong-tautomer defect .
+    """Guard a catalog core hit against the wrong-tautomer defect.
 
     The substructure matcher accepts a hit by heavy-atom skeleton and returns the
     reference tautomer's baked indicated-H locant. When the INPUT is a different
@@ -2819,12 +2819,12 @@ def match_fused_heterocycle_core(
 
     Thin coverage-guarded wrapper over ``_match_fused_heterocycle_core_impl``: a
     catalog match is accepted ONLY if it covers the whole fused ring system it
-    touches — a base/retained ring system name must span the entire fused
-    system, not a sub-part). Without this, a larger non-cataloged PAH whose
+    touches (— a base/retained ring system name must span the entire fused
+    system, not a sub-part).  Without this, a larger non-cataloged PAH whose
     skeleton contains a cataloged subset (pentacene contains tetracene, picene
     contains chrysene) spuriously matched the smaller entry. 13B(a) S1.
 
-     : also verifies the input's indicated hydrogen matches the matched
+    : also verifies the input's indicated hydrogen matches the matched
     entry's, correcting a clean single-locant tautomer swap (``1H-`` -> ``3H-``)
     and rejecting an ambiguous mismatch — see ``_correct_indicated_h_tautomer``.
     """
@@ -2856,7 +2856,7 @@ def _fused_core_memo_key(mol: Chem.Mol) -> tuple:
     """The complete memo key for the ``fused_core`` cache (extracted so it is
     independently testable).
 
-     (a review P3 Crit-1): the non-canonical SMILES ALONE does NOT pin the
+    (a review P3 Crit-1): the non-canonical SMILES ALONE does NOT pin the
     index->atom correspondence -- RDKit's non-canonical writer DFS-walks from
     atom 0 taking the lowest-index neighbour, so any two labelings that make
     the same branch choices produce the SAME string with DIFFERENT atom
@@ -2866,7 +2866,7 @@ def _fused_core_memo_key(mol: Chem.Mol) -> tuple:
     the engine presents one molecule as both MolFromSmiles(input) and
     MolFromSmiles(canonical) within one scope). Pin the labeling with the atom
     OUTPUT ORDER ``MolToSmiles`` just recorded -- same key construction the
-     M1 substituent memo uses (assembly/substituent_enumerator.py). Same
+    M1 substituent memo uses (assembly/substituent_enumerator.py). Same
     string + same output order == identical indexed graph.
 
     a lever: also carry the four breadth flags. The matched result's index-keyed
@@ -2904,7 +2904,7 @@ def _match_fused_heterocycle_core_impl(
     ``ORTHONYM_MEMO=on`` vs ``off`` emits the identical name over 258 PubChem-ORDERED
     fused molecules (atom order != RDKit DFS — the class that exposed the bug), and
     ``ORTHONYM_MEMO=verify`` records **0** ``fused_core`` mismatches over the same set
-    via ``memo.verify_mismatch_count`` (the raised ``MemoMismatch`` is swallowed by
+    via ``memo.verify_mismatch_count()`` (the raised ``MemoMismatch`` is swallowed by
     the naming cascade, so the COUNTER — not the exception — is the real detector,
     Crit-2). A cache MISS or no open scope simply recomputes; a hit can never ship a
     wrong name once the key is complete. Deterministic: the key (string + output
@@ -2943,12 +2943,12 @@ def _match_fused_heterocycle_core_compute(
         core_smiles is the canonical SMILES of the matched core.
 
     Example:
-        >>> mol = Chem.MolFromSmiles('Cc1ccc2[nH]ccc2c1') # 5-methylindole
+        >>> mol = Chem.MolFromSmiles('Cc1ccc2[nH]ccc2c1')  # 5-methylindole
         >>> name, mapping, smiles = match_fused_heterocycle_core(mol)
         >>> name
         '1H-indole'
-        >>> mapping[1] # mol atom idx 1 (where methyl attaches)
-        5 # IUPAC position 5 - correct for 5-methylindole!
+        >>> mapping[1]  # mol atom idx 1 (where methyl attaches)
+        5  # IUPAC position 5 - correct for 5-methylindole!
     """
     if mol is None:
         return None
@@ -2970,7 +2970,7 @@ def _match_fused_heterocycle_core_compute(
     # re-run per ring-bearing fragment throughout the recursive substituent
     # enumeration; a large cyclic glyco-/thio-peptide re-invokes it THOUSANDS of
     # times (measured: vancomycin 1059, thiopeptide 1198 vs chlorophyll 128).
-    # The call budget is armed at the outermost name and shared with the
+    # The call budget is armed at the outermost name() and shared with the
     # von-Baeyer analyze site, so the call-count explosion class exhausts it.
     spend_analysis_call()
 
@@ -3068,7 +3068,7 @@ def _match_fused_heterocycle_core_compute(
 
 
 def _coerce_locant_for_compare(locant):
-    """Coerce a catalog locant ('4a', 3,...) to the int / (int, str) form that
+    """Coerce a catalog locant ('4a', 3, ...) to the int / (int, str) form that
     ``compare_locant_sets`` orders. Returns None for an unparseable value."""
     import re as _re
     if isinstance(locant, int):
@@ -3082,7 +3082,7 @@ def _coerce_locant_for_compare(locant):
 
 def _loc_to_float(coerced) -> float:
     """Normalize a coerced locant (int, or (base, suffix) tuple from
-    _coerce_locant_for_compare) to a single sortable float so the (g)
+    _coerce_locant_for_compare) to a single sortable float so the
     alpha-tiebreak tuple is uniformly comparable across automorphic matches."""
     if isinstance(coerced, tuple):
         base, suffix = coerced
@@ -3092,12 +3092,12 @@ def _loc_to_float(coerced) -> float:
 
 def _select_lowest_locant_match(mol, matches, iupac_locants):
     """Pick the automorphic substructure match giving the substituent-bearing
-    core atoms the lowest locants / / (a)).
+    core atoms the lowest locants (/ /).
 
-     Phase E1 / DD4. For an asymmetric core there is exactly one match, so
+    Phase E1 / DD4. For an asymmetric core there is exactly one match, so
     this returns ``matches[0]`` (byte-identical to the legacy first-match
     behaviour). For a C2v/Cs-symmetric core (acridine, carbazole,
-    phenanthridine,...) with a substituent, the multiple automorphic matches
+    phenanthridine, ...) with a substituent, the multiple automorphic matches
     map the substituted atom onto its symmetry orbit; choosing the match that
     minimizes the substituent locant set yields the deterministic PIN
     numbering instead of an input-order-dependent first match.
@@ -3117,7 +3117,7 @@ def _select_lowest_locant_match(mol, matches, iupac_locants):
         if any(nb.GetIdx() not in core_atoms
                for nb in mol.GetAtomWithIdx(idx).GetNeighbors())
     }
-    # (b) before (c)/(f) (the Blue Book, "indicated hydrogen";
+    # before (c)/(f) (the Blue Book, "indicated hydrogen";
     # '2H-pyran-6-carboxylic acid (PIN)', '1H-phenalen-4-ol (PIN)'): among the
     # numberings a symmetric core allows, the indicated hydrogen the INPUT carries
     # gets the lowest locant before any substituent does -- '1H-benzimidazol-6-ol',
@@ -3160,7 +3160,7 @@ def _select_lowest_locant_match(mol, matches, iupac_locants):
                 locs.append(coerced)
         if not scorable:
             continue
-        # (f) lowest substituent-locant SET, then (g)/ lowest
+        # lowest substituent-locant SET, then /lowest
         # locant to the alphabetically-first substituent (the alpha tier breaks a
         # mirror-orientation tie deterministically AND PIN-correctly, e.g.
         # 4-bromo-6-methyldibenzofuran rather than the input-order-dependent
@@ -3180,12 +3180,12 @@ def core_numberings(
     mol: Chem.Mol, core_smiles: str, atom_mapping: Dict[int, Union[int, str]]
 ) -> List[Tuple[List[int], Dict[int, Union[int, str]], str]]:
     """Every established numbering of an already-matched catalog core, over the
-    SAME molecule atoms: ``[(match, atom_mapping, core_name),...]``.
+    SAME molecule atoms: ``[(match, atom_mapping, core_name), ...]``.
 
     ``match_fused_heterocycle_core`` picks one automorphism by the substituent
     locant set and the alphanumerical tier (``_select_lowest_locant_match``); it
     cannot see which exocyclic group will be the principal characteristic group,
-    so a caller that knows that (c), suffixes before prefixes) re-selects
+    so a caller that knows that (suffixes before prefixes) re-selects
     among these. Each core name is re-checked with
     ``_correct_indicated_h_tautomer`` for its numbering; a numbering it rejects is
     left out. Empty for an unknown core.
@@ -3221,12 +3221,12 @@ def numbering_held_by_drawn_alternation(mol, core_smiles: str,
     '5-methylheptalene' where the other drawing is '1-methylheptalene'. The two
     drawings are distinct compounds (``rules.isotopes._kekule_forms_of_one_compound``,
     a 4n circuit), which the Blue Book tells apart by a Delta descriptor:
-     "Localized double bonds" (the Blue Book), "If it is necessary
+    "Localized double bonds" (the Blue Book), "If it is necessary
     to identify isomers that differ only by virtue of the location of localized
     double bonds, this differentiation is indicated by the use of the Greek letter
-    Delta" (:14597), '1,6-dimethyl-Delta1(10a)-heptalene (PIN)' (:14601). A name
+    Delta", '1,6-dimethyl-Delta1(10a)-heptalene (PIN)'. A name
     that carries the higher locant and no Delta is then not the PIN of that drawing
-     (f),:3301, lowest locants to the detachable prefixes). Decided by
+    (lowest locants to the detachable prefixes). Decided by
     matching the core with its bonds made generic: the substituted core atoms' locant
     set under the drawn match against the lowest one under any match of the
     skeleton. False for an aromatic core, a core with a saturated position, or when
@@ -3295,11 +3295,11 @@ def _build_core_result(
 
     if data.get('non_pin'):
         # 'quinolizidine', 'pyrrolizidine', 'indolizidine': 0 hits in the Blue Book. The
-        # parents are quinolizine (the Blue Book-11584, 'the PIN is 4H-quinolizine'),
+        # parents are quinolizine (the Blue Book, 'the PIN is 4H-quinolizine'),
         # pyrrolizine (the Blue Book, 'the PIN is 1H-pyrrolizine') and indolizine (the Blue Book),
-        # and saturated compounds take 'hydro' prefixes, the Blue Book;
+        # and saturated compounds take 'hydro' prefixes (the Blue Book;
         # '(3aR,7aS)-octahydro-1H-indole (PIN)' the Blue Book). The PIN forms (octahydro-2H-
-        # quinolizine,...) are not built here, so a name that carries the catalog
+        # quinolizine, ...) are not built here, so a name that carries the catalog
         # name is labelled below pin_verified (name-scoped provenance record). The
         # record drops the final 'e', which elides before a vowel suffix
         # ('quinolizidin-1-yl', 'quinolizidin-1-one').

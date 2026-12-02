@@ -1,6 +1,6 @@
 """A chain ester whose acid side holds another ester is not named with that ester's C=O dropped (``rules.esters``).
 
- Esters cited as prefixes: an ester group is cited as a prefix ('alkoxy...oxo', 'alkoxycarbonyl') only
+Esters cited as prefixes: an ester group is cited as a prefix ('alkoxy...oxo', 'alkoxycarbonyl') only
 "when another group is present that has priority for citation as the principal group". Systems composed of
 rings and chains: the ring is senior to the chain, so for a chain ester and a ring ester the ring ester is the parent
 ('methyl 4-(3-methoxy-3-oxopropyl)benzoate'), and the chain ester is cited as '3-methoxy-3-oxopropyl'.
@@ -24,7 +24,7 @@ _DIESTER = "COC(=O)CCc1ccc(cc1)C(=O)OC"
 _ROW16 = ("COC(=O)[C@H](C)CNC(=O)[C@H](Cc1ccc(OC)c(Cl)c1)NC(=O)/C=C/C[C@H](OC(=O)[C@@H](O)CC(C)C)"
           "[C@H](C)[C@H]1O[C@@H]1c1ccccc1")
 # The alcohol group runs through its free valence: "THE PRINCIPAL SUBSTITUENT CHAIN" (the Blue Book), (b)
-# "the greater number of skeletal atoms, i.e., the longest chain", before (d) the multiple bonds (:22639). The chain
+# "the greater number of skeletal atoms, i.e., the longest chain", before (d) the multiple bonds. The chain
 # through the attachment carbon has seven atoms (hept-5-en-3-yl); the five atoms of the chain counted from the free
 # valence ('...-5-oxo-1-{1-[...oxiranyl]ethyl}pent-3-en-1-yl', this row's earlier name) are the shorter chain.
 _ROW16_PIN = ("(2S,3S,5E)-7-{[(2S)-3-(3-chloro-4-methoxyphenyl)-1-{[(2R)-3-methoxy-2-methyl-3-oxopropyl]amino}-1-oxopropan-2-yl]"
@@ -47,7 +47,7 @@ def test_second_ester_is_not_dropped(smiles, name):
 def test_second_ester_is_not_dropped_by_the_valid_and_complete_tiers():
     """Both ester groups stay in the name at these tiers, and the name is now the book's: the chain ester is the
     'alkoxy...oxo' prefix of the benzoate ('methyl 4-(3-methoxy-3-oxopropyl)benzoate', retained 'benzoic
-    acid';:31709, ``assembly.alkoxy_oxo_branch``), where the decomposition used to write
+    acid'``assembly.alkoxy_oxo_branch``), where the decomposition used to write
     'benzene-1-carboxylate'."""
     for tier in ("valid", "complete"):
         row = tier_row(_DIESTER, tier)
@@ -98,9 +98,9 @@ def test_controls_are_unchanged(smiles, name, label, tier):
 
 # Controls the PIN tier does not name (it abstains), so the guard did not open a new route to a name that drops an atom: the
 # wider tiers name them as esters, in the form of a preferred name that the PIN tier did not certify (the label is
-# ``pin_unverified``, not ``pin_verified``; ``is_pin`` is False). "General methodology" (the Blue Book):
+# ``pin_unverified``, not ``pin_verified````is_pin`` is False). "General methodology" (the Blue Book):
 # "All preferred IUPAC names for esters are named by functional class nomenclature"; the 'acyloxy' of "Esters
-# cited as prefixes" (:31696) is for an ester beside a group senior to it, and here the other group is an ester of its own
+# cited as prefixes" is for an ester beside a group senior to it, and here the other group is an ester of its own
 # acid (the 'methyl' of the acetoxy acid's ester is the alcohol word). lane/l17 item 2: the wider tiers named these two with
 # the ester only in a prefix ('1-(acetyloxy)-2-methoxy-2-oxoethane', a name of a lower class, Table 4.1 class 9 esters above
 # class 17 hydroxy compounds); the ester name is read back by OPSIN to the input (``assert_full_rt``).
@@ -116,7 +116,7 @@ def test_non_pin_controls_name_the_ester(smiles, name, tier):
     # change-asserted-value (2026-11-09): the strict path now builds these ('rules.esters.name_independent_esters' ->
     # 'name_polyfunctional_ester_via_acid'), so the same names are certified PINs: (the Blue Book),
     # the senior ester is the functional class name, the other ester its acyloxy prefix ('phenyl 3-(benzoyloxy)benzoate
-    # (PIN)',:31873); independent check = OPSIN read-back (assert_full_rt); mutation = dropping the via-acid call
+    # (PIN)'); independent check = OPSIN read-back (assert_full_rt); mutation = dropping the via-acid call
     # restores 'pin_unverified'.
     row = tier_row(smiles, tier)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row

@@ -82,7 +82,7 @@ def _assert_equiv(smi):
     map may differ by a symmetry of that core only: since E1/DD4 (the substituent-
     locant minimization, ``_select_lowest_locant_match``) the matcher picks, among
     the core's automorphic matches, the one giving the substituents the lowest
-    locants (f)/(g), the Blue Book), where the verbatim full
+    locants (/(g), the Blue Book), where the verbatim full
     scan below keeps ``matches[0]`` ('6-methyl' vs '5-methyl' on a symmetric
     [1,3,2]benzodioxathiole). So: same name and core, a map that is one of the
     core's automorphic maps onto this molecule, the orientation of that placement
@@ -97,7 +97,7 @@ def _assert_equiv(smi):
     if old is not None:
         # ``match_fused_heterocycle_core`` post-processes the matcher's hit with the
         # indicated-hydrogen tautomer guard (ba6c75456, the Blue Book
-        #:14607): a hit whose baked indicated-H locant is not the input's is re-anchored
+        #): a hit whose baked indicated-H locant is not the input's is re-anchored
         # to the atom that bears it. The verbatim pre-Phase-173 loop has no such step, and
         # since the 7H-purine entry sits beside 9H-purine the full scan's first
         # match names the 7H tautomer '9H-purine'. The oracle gets the same guard so the
@@ -130,8 +130,8 @@ def _assert_equiv(smi):
     ("c1ncc2nc[nH]c2n1", "9H-purine"),
 ])
 def test_purine_tautomer_is_named_at_its_indicated_hydrogen(smi, expected):
-    """ (16) "purine (special numbering, 7H-isomer shown; the PIN is
-    7H-purine)" (the Blue Book), with (:14607): the indicated hydrogen
+    """(16) "purine (special numbering, 7H-isomer shown; the PIN is
+    7H-purine)" (the Blue Book), with: the indicated hydrogen
     sits at the atom that bears it, so the N7-H input is '7H-purine' although the 9H
     entry is the first catalogue hit. OPSIN 2.9.0 reads '7H-purine' back to the input's
     full InChIKey AND fixed-H InChI (the standard key alone cannot tell the tautomers

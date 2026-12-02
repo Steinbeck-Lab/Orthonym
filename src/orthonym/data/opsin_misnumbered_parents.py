@@ -11,7 +11,7 @@ does under OPSIN main.
 
 OPSIN main builds from PR #316 ("Accept locant 8 for the pyrrolizine ring-fusion carbon", cb88edec) up to the fix
 of dan2097/opsin#359 (a2f1a995, 2026-11-19) read locant 8 of pyrrolizine as its fusion carbon 7a. A bridged
-pyrrolizine numbers its first bridge atom 8, the Blue Book: "Bridge atoms are numbered continuing
+pyrrolizine numbers its first bridge atom 8 (the Blue Book: "Bridge atoms are numbered continuing
 from the highest locant of the fused ring system"), so such a build reads the right name as another structure. A
 bridged pyrrolizine is therefore not named while the OPSIN in use fails the probe
 (``opsin_capabilities.bridged_pyrrolizine_reads_right``); OPSIN 2.9.0 and the fixed main read the names as written.

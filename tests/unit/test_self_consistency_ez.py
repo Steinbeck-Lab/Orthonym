@@ -1,18 +1,18 @@
-"""C6  — `_self_consistency_verdict` must catch an EQUAL-count stereo CONFLICT even on a
+"""C6 — `_self_consistency_verdict` must catch an EQUAL-count stereo CONFLICT even on a
 conjugated/aromatic double bond, where the RegistrationHash TAUTOMER_HASH layer is E/Z-blind
 (fumarate vs maleate hash equal). The fix decides an equal-count, same-EXACT-constitution case
 by a sound per-element atom-mapped compare, while preserving tautomer/mobile-H tolerance (the
 gate is deliberately tautomer-insensitive).
 
- a phase ABANDONED stereo-omission tolerance: a name whose OPSIN re-perception specifies
+a phase ABANDONED stereo-omission tolerance: a name whose OPSIN re-perception specifies
 FEWER stereo features than the input (nb < na) describes a less-specific WRONG molecule, so
 `_name_omits_input_stereo` (namer.py) makes it a "mismatch", not an "ok". This module's tests
 reflect that current contract — see `test_ez_omission_is_mismatch` /
 `test_tetrahedral_omission_is_mismatch` below (this docstring previously claimed the opposite,
 "a less-specific name is valid", which was already dead by the time it was written here).
 
- a phase (C3): the na==0 case (stereo-unspecified input vs a stereo-implying name) is
-likewise NOT tolerated — it FABRICATES configuration the input does not define "CIP
+a phase (C3): the na==0 case (stereo-unspecified input vs a stereo-implying name) is
+likewise NOT tolerated — it FABRICATES configuration the input does not define ("CIP
 Priority and Sequence Rules" / "Configuration Specification", the Blue Book)
 and is now a "mismatch". See tests/unit/test_gate_stereo_fabrication.py.
 `_self_consistency_verdict` is the stereo decision on the DEFAULT (PIN) path.

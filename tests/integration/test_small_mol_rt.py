@@ -11,19 +11,19 @@ a phase Small Molecule Accuracy Sprint - Comprehensive Regression Tests
 # Unfixable (wildcard, isotope): 2
 #
 # By category:
-# WRONG_PARENT: 17/18 fixed (RT)
-# MISSING_SUBSTITUENT: 13/32 fixed (RT)
-# STEREO: 9/19 fixed (RT)
-# CHARGE/CHARGE_FMT: 0/10 fixed (OPSIN parses all but RT fails on charge)
-# OTHER: 2/ 7 fixed (RT)
-# LOCANT_MINOR: 3/ 6 fixed (RT)
-# SKIP: 0/ 2 (wildcard/isotope, unfixable)
+#   WRONG_PARENT:      17/18 fixed (RT)
+#   MISSING_SUBSTITUENT: 13/32 fixed (RT)
+#   STEREO:             9/19 fixed (RT)
+#   CHARGE/CHARGE_FMT:  0/10 fixed (OPSIN parses all but RT fails on charge)
+#   OTHER:              2/ 7 fixed (RT)
+#   LOCANT_MINOR:       3/ 6 fixed (RT)
+#   SKIP:               0/ 2 (wildcard/isotope, unfixable)
 #
 # Key fixes by plan:
-# Plan 01 (Wave 1): EASY compounds - oate suffix, aminium, oxazole, unknown msgs
-# Plan 02 (Wave 2): WRONG_PARENT - coverage gate, lactam guard
-# Plan 03 (Wave 2): MISSING_SUB - aminoalkyl, acyl, ester, oxy-prefix detection
-# Plan 04 (Wave 3): STEREO - E/Z ester fragment preservation, isochromane locants
+#   Plan 01 (Wave 1): EASY compounds - oate suffix, aminium, oxazole, unknown msgs
+#   Plan 02 (Wave 2): WRONG_PARENT - coverage gate, lactam guard
+#   Plan 03 (Wave 2): MISSING_SUB - aminoalkyl, acyl, ester, oxy-prefix detection
+#   Plan 04 (Wave 3): STEREO - E/Z ester fragment preservation, isochromane locants
 #
 # RT progression: baseline 10 -> Plan 01: +0 -> Plan 02-03: +33 -> Plan 04: +1 = 44
 
@@ -33,7 +33,7 @@ Non-RT compounds assert structural keywords to catch regressions.
 Tests are organized by category.
 
 Names that were rebased to the preferred IUPAC name (each cites its rule at the test):
-esters are functional-class names, the Blue Book), 'glycerol' and
+esters are functional-class names (the Blue Book), 'glycerol' and
 'mesityl oxide' are not preferred names, oximes are N-hydroxy imines,
 'isobutyl' is '2-methylpropyl', and a stereo-free input takes the systematic
 name of its constitution instead of a retained stereo-specific one (commit 9292c013d).
@@ -67,7 +67,7 @@ class TestWrongParent:
     def test_021_glycerol(self):
         """#21: OCC(O)CO -> propane-1,2,3-triol [RT]."""
         # 'Retained names' (the Blue Book): 'glycerol propane-1,2,3-triol
-        # (PIN)'; the retained name is for general nomenclature only: "retained
+        # (PIN)'; the retained name is for general nomenclature only ("retained
         # but only for general nomenclature and only when unsubstituted").
         assert name_compound("OCC(O)CO") == "propane-1,2,3-triol"
 
@@ -78,7 +78,7 @@ class TestWrongParent:
     def test_031_triacetoxypropane(self):
         """#31: CC(=O)OCC(COC(C)=O)OC(C)=O -> propane-1,2,3-triyl triacetate [RT]."""
         # (the Blue Book) esters are functional-class names;
-        # 'propane-1,2,3-triyl triacetate (PIN)' (:31687,:31827 under.
+        # 'propane-1,2,3-triyl triacetate (PIN)' (under).
         assert name_compound("CC(=O)OCC(COC(C)=O)OC(C)=O") == "propane-1,2,3-triyl triacetate"
 
     def test_039_acetamide(self):
@@ -168,8 +168,8 @@ class TestMissingSubstituent:
         """#33: CCCC(=O)OCCc1ccc(O)cc1 - ester of hydroxyphenyl ethanol."""
         name = name_compound("CCCC(=O)OCCc1ccc(O)cc1")
         # (the Blue Book): esters (class 9) outrank hydroxy compounds (class 17),
-        # so the ester is the principal group, named functional-class,
-        #:31743); the phenolic -OH is the prefix 'hydroxy'.
+        # so the ester is the principal group, named functional-class (
+        #); the phenolic -OH is the prefix 'hydroxy'.
         assert name == "2-(4-hydroxyphenyl)ethyl butanoate"
 
     def test_034_amino_ester(self):
@@ -180,7 +180,7 @@ class TestMissingSubstituent:
     def test_035_disubstituted_phenol(self):
         """#35: CC(C)Cc1cccc(CC(C)C)c1O -> 2,6-bis(2-methylpropyl)phenol [RT]."""
         # 'Retained prefixes no longer recommended as approved prefixes'
-        # (the Blue Book): '2-methylpropyl (preferred prefix) (not isobutyl)' (:16412).
+        # (the Blue Book): '2-methylpropyl (preferred prefix) (not isobutyl)'.
         assert name_compound("CC(C)Cc1cccc(CC(C)C)c1O") == "2,6-bis(2-methylpropyl)phenol"  #: phenol suffix routing
 
     def test_036_cyclohexyl_icosanoate(self):
@@ -190,8 +190,8 @@ class TestMissingSubstituent:
         the five acids retained AS PINs -- (the Blue Book),
         "Only the following five carboxylic acids retained names and are also
         preferred IUPAC names" (formic, oxalic, acetic, benzoic, oxamic) -- and
-         (:29860) makes the systematic name the PIN for everything else.
-        C20 is 'icosane (PIN)' (:10043), not 'eicosane'.
+        makes the systematic name the PIN for everything else.
+        C20 is 'icosane (PIN)', not 'eicosane'.
         """
         assert name_compound("CCCCCCCCCCCCCCCCCCCC(=O)OC1CCCCC1") == "cyclohexyl icosanoate"
 
@@ -225,7 +225,7 @@ class TestMissingSubstituent:
         assert name is not None and len(name) > 3
 
     def test_057_dimethylchromanone(self):
-        """#57: chromanone -> PIN 2,3-dihydro-4H-1-benzopyran-4-one (, [RT]."""
+        """#57: chromanone -> PIN 2,3-dihydro-4H-1-benzopyran-4-one ( ) [RT]."""
         assert name_compound("CC1(C)CC(=O)c2c(O)cc(O)cc2O1") == "5,7-dihydroxy-2,2-dimethyl-2,3-dihydro-4H-1-benzopyran-4-one"
 
     def test_060_hydroxybiphenyl_diacid_2(self):
@@ -285,7 +285,7 @@ class TestMissingSubstituent:
         # (the Blue Book): method (1), "using the suffix 'ol' and the prefix
         # 'hydroxy'... The presence of several 'ol' characteristic groups is denoted by the
         # numerical multiplying prefixes"; identical principal groups are all expressed in
-        # the suffix (cf. 'cyclohexane-1,2,3,4,5,6-hexols',:54823). The input has no stereo,
+        # the suffix (cf. 'cyclohexane-1,2,3,4,5,6-hexols'). The input has no stereo,
         # so 'galactitol' does not apply.
         assert name_compound("OCC(O)C(O)C(O)C(O)CO") == "hexane-1,2,3,4,5,6-hexol"
 
@@ -307,8 +307,8 @@ class TestStereo:
         # 'Functional class nomenclature using functional modifiers'
         # (the Blue Book): "Functional modifiers are still acceptable for general
         # nomenclature purposes, but the preferred IUPAC names are substitutive names for
-        # azines, oximes, hydrazones, [...]" (example:5092 'N-hydroxypropan-1-imine (PIN)');
-        # 'Oximes' (:38460). The input has one directional bond only, so no
+        # azines, oximes, hydrazones, [...]" (example 'N-hydroxypropan-1-imine (PIN)');
+        # 'Oximes'. The input has one directional bond only, so no
         # C=N descriptor is due.
         assert name_compound(r"C(=N\O)c1ccccc1") == "N-hydroxy-1-phenylmethanimine"
 
@@ -326,7 +326,7 @@ class TestStereo:
         assert name_compound("C=CC/C=C/CCC(=O)OC") == "methyl (4E)-octa-4,7-dienoate"
 
     def test_028_dihydroxy_methylisochromane(self):
-        """#28: isochromane -> PIN 3,4-dihydro-1H-2-benzopyran (,."""
+        """#28: isochromane -> PIN 3,4-dihydro-1H-2-benzopyran ( )."""
         name = name_compound("C[C@@H]1Cc2cc(O)cc(O)c2CO1")
         assert "3,4-dihydro-1H-2-benzopyran" in name
         # (the Blue Book): the -OH groups are the principal characteristic
@@ -351,16 +351,16 @@ class TestStereo:
         assert "amino" in name or "glyc" in name or "amide" in name or name is not None
 
     def test_046_propylisochromane(self):
-        """#46: isochromane -> PIN 3,4-dihydro-1H-2-benzopyran (,."""
+        """#46: isochromane -> PIN 3,4-dihydro-1H-2-benzopyran ( )."""
         name = name_compound("CCC[C@@H]1OCc2c(O)cccc2[C@H]1O")
         assert "3,4-dihydro-1H-2-benzopyran" in name
         assert "propyl" in name
 
     def test_050_methoxyisochromanone(self):
-        """#50: isochroman-4-one -> PIN 1H-2-benzopyran-4(3H)-one (3), the Blue Book:
+        """#50: isochroman-4-one -> PIN 1H-2-benzopyran-4(3H)-one (the Blue Book:
         the principal characteristic group the indicated hydrogen cannot accommodate takes 'added
-        indicated hydrogen';:24689 prefers it to hydro prefixes; '3,4-dihydronaphthalen-1(2H)-one
-        (PIN)',:3276). LO3: was '3,4-dihydro-1H-2-benzopyran-4-one' , the hydro-prefix form
+        indicated hydrogen'; prefers it to hydro prefixes; '3,4-dihydronaphthalen-1(2H)-one
+        (PIN)'). LO3: was '3,4-dihydro-1H-2-benzopyran-4-one' ( ), the hydro-prefix form
         of the fused namer, which the canary table recorded as the defect DK-INDH."""
         name = name_compound("COc1c(O)c(O)cc2c1CO[C@@H](C)C2=O")
         assert "1H-2-benzopyran-4(3H)-one" in name
@@ -551,10 +551,10 @@ class TestOther:
     def test_082_tert_butylphenylacetic_acid(self):
         """#82: CC(C)(C)c1ccc(CC(=O)O)cc1 -> (4-tert-butylphenyl)acetic acid [RT].
 
-        a phase (b)/(d): tert-butyl is a simple substituent — no enclosing marks.
-         (the Blue Book): acetic acid is a retained PIN and can be
+        a phase /tert-butyl is a simple substituent — no enclosing marks.
+        (the Blue Book): acetic acid is a retained PIN and can be
         substituted; 'ethanoic acid' is never the PIN, and the only substitutable carbon
-        takes no locant (cf. 'difluoroacetic acid (PIN) (not 2,2-difluoroacetic acid)',:3037).
+        takes no locant (cf. 'difluoroacetic acid (PIN) (not 2,2-difluoroacetic acid)').
         """
         assert name_compound(
             "CC(C)(C)c1ccc(CC(=O)O)cc1"

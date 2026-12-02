@@ -1,10 +1,10 @@
 """The N-substituted amido prefix of a tertiary acyl nitrogen whose acyl carries a ring (lane/l17 item 4).
 
- Substituents of the types -NH-CO-R and -NH-SO2-R (the Blue Book): "When a group having preference
-for citation as a principal characteristic group is present, the group R-CO-NH-, or R-SO2-NH-... of an N-substituted
+Substituents of the types -NH-CO-R and -NH-SO2-R (the Blue Book): "When a group having preference
+for citation as a principal characteristic group is present, the group R-CO-NH-, or R-SO2-NH- ... of an N-substituted
 amide is named in two ways: (1) substitutively, by using a prefix formed by changing the final letter 'e' in the
-complete name of the amide to 'o'... Method (1) generates preferred IUPAC names." The book's own example is
-'2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)' (:33040): the acyl nitrogen takes the name of the whole amide,
+complete name of the amide to 'o' ... Method (1) generates preferred IUPAC names." The book's own example is
+'2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)': the acyl nitrogen takes the name of the whole amide,
 the ring on the acyl among its prefixes ('[N-methyl-2-(4-methylpiperazin-1-yl)acetamido]acetic acid').
 
 Two defects kept the prefix from such a molecule:
@@ -16,7 +16,7 @@ Two defects kept the prefix from such a molecule:
 * the peptide handler's sub-namer is the PIN tier's at every tier, so at a wider tier it cited the acyl as a bare
   'N-<acyl>' float (a locant N on '(methylamino)acetic acid', which has no nitrogen suffix: Position of locants,
   the Blue Book, "Locants (numerals and/or letters) are placed immediately before that part of the name to which
-  they relate"; the locant N of an N-substituted amide is that of its amide suffix, N-Substitution,:32774)
+  they relate"; the locant N of an N-substituted amide is that of its amide suffix, N-Substitution)
   before the tier's own engine could build the amido prefix.
 """
 import re
@@ -54,8 +54,8 @@ _TARGETS = [
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 @pytest.mark.parametrize("smiles,name", _TARGETS)
 def test_a_tertiary_acyl_nitrogen_with_a_ring_on_the_acyl_is_the_amido_prefix(smiles, name, tier):
-    """ (the Blue Book), method (1): the prefix is the complete name of the amide with the final 'e'
-    changed to 'o'; '2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)' (:33040)."""
+    """(the Blue Book), method (1): the prefix is the complete name of the amide with the final 'e'
+    changed to 'o'; '2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)'."""
     row = tier_row(smiles, tier)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
     assert_full_rt(row["name"], smiles)
@@ -72,7 +72,7 @@ _NH_ANALOGS = [
 # the NH analogs on an amino acid: a ring that has no producer in the first run of the PIN tier, on the acetyl group of an
 # N-acylglycine / -leucine / -methionine. The molecule holds no dipeptide of amino acid residues (the piperazine nitrogen
 # is no amino group of a residue, ``rules.peptides.peptide_of_residues``), so the name of the re-run is kept, as for
-# '[2-(pyrrolidin-1-yl)acetamido]acetic acid' "Method (1) generates preferred IUPAC names",:32998)
+# '[2-(pyrrolidin-1-yl)acetamido]acetic acid' ("Method (1) generates preferred IUPAC names")
 _NH_AMINO_ACIDS = [
     ("OC(=O)CNC(=O)CN1CCN(C)CC1", "[2-(4-methylpiperazin-1-yl)acetamido]acetic acid"),
     ("CC(C)C[C@H](NC(=O)CN1CCN(C)CC1)C(O)=O", "(2S)-4-methyl-2-[2-(4-methylpiperazin-1-yl)acetamido]pentanoic acid"),
@@ -117,8 +117,8 @@ def test_the_wider_tiers_below_best_effort_name_the_glycine_target_the_same(tier
 
 @pytest.mark.parametrize("smiles,name", _TARGETS + _NH_ANALOGS)
 def test_no_wider_tier_name_cites_a_bare_n_acyl_on_a_parent_without_a_nitrogen_suffix(smiles, name):
-    """ (the Blue Book): a locant is placed before the part of the name it relates to, and the locant N
-    of an N-substituted amide is that of its amide suffix,:32774); the acid, ester or ring parent
+    """(the Blue Book): a locant is placed before the part of the name it relates to, and the locant N
+    of an N-substituted amide is that of its amide suffix; the acid, ester or ring parent
     of the molecule has no nitrogen suffix: the best-effort name is no 'N-[(...)acetyl](methylamino)acetic acid'."""
     for tier in ("valid", "complete", "best-effort"):
         row = tier_row(smiles, tier)
@@ -126,7 +126,7 @@ def test_no_wider_tier_name_cites_a_bare_n_acyl_on_a_parent_without_a_nitrogen_s
 
 
 def test_a_float_on_a_retained_residue_is_not_displaced_by_a_name_that_is_not_in_pin_form():
-    """ Derivatives formed by substitution (the Blue Book): "Retained names are used to indicate carbon,
+    """Derivatives formed by substitution (the Blue Book): "Retained names are used to indicate carbon,
     nitrogen, oxygen and sulfur substitution", so the locant N of 'N-acylglutamyl-D-proline' cites a nitrogen of the
     name. The wider tier's own name of that peptide is the last-resort floor ('...-1,5-dioxopentyl]-2-carboxypyrrolidine'),
     in no PIN form, and the float stays."""
@@ -189,7 +189,7 @@ _RENAMED_AT_BEST_EFFORT = [
      "cyclohex-2-en-1-ylidene]propanoic acid", "pin_unverified"),
     # a sulfo-substituted acyl on the tertiary nitrogen of an aspartic acid: the float 'N-(4-amino-4-oxo-2-sulfobutanoyl)-
     # 2-(octadecylamino)butanedioic acid' cited N on a parent with no nitrogen suffix; the acylamino prefix of method (2)
-    #,:32991) is a valid name below the PIN
+    # is a valid name below the PIN
     ("CCCCCCCCCCCCCCCCCCN(C(CC(=O)O)C(=O)O)C(=O)C(CC(=O)N)S(=O)(=O)O",
      "2-[(4-amino-4-oxo-2-sulfobutanoyl)(octadecyl)amino]butanedioic acid", "systematic_verified"),
     # an N-acylglutamine: the amido prefix on the pentanoic acid parent, not the 'pentanoyl]amino' acylamino form
@@ -213,7 +213,7 @@ _DEPSIPEPTIDE = ("CCC(C)[C@H](C(=O)O[C@@H](C(=O)N(C)[C@H](C(=O)O)C(C)C)C(C)C)N(C
 
 @pytest.mark.parametrize("tier", ["complete", "best-effort"])
 def test_a_depsipeptide_cites_no_n_on_a_parent_without_a_nitrogen_suffix_at_the_tiers_that_build_the_name(tier):
-    """ (the Blue Book): the locant N relates to the amide or amine suffix of a parent, and the acid has
+    """(the Blue Book): the locant N relates to the amide or amine suffix of a parent, and the acid has
     none. The best-effort engine, with the unverified opt-in, names the sub-molecule with the last-resort floor
     ('1-oxopentane'): the engine of the tier below (complete) builds the name, and the float is withdrawn at both."""
     smiles, name = _DEPSIPEPTIDE
@@ -227,8 +227,8 @@ def test_a_depsipeptide_cites_no_n_on_a_parent_without_a_nitrogen_suffix_at_the_
 # valid and complete (lane/l17 item 4): (smiles, the name at valid, the name at complete or _SAME). Five names changed
 # against the tree before the fragment cache kept its refusals per vocabulary, none was lost: the two piperazinyl and
 # depsipeptide rows at both tiers, and the sulfo-substituted aspartic acid at complete.
-# The two indole rows after lane/l17 item 7: the amide parent is chosen among the amide groups class 11,
-# "the maximum number of substituents corresponding to the principal characteristic group (suffix)",,
+# The two indole rows after lane/l17 item 7: the amide parent is chosen among the amide groups (class 11,
+# "the maximum number of substituents corresponding to the principal characteristic group (suffix)"),
 # so the name ends in 'propanamide' and no longer in the suffix-less 'indole' parent (read back whole by OPSIN to the
 # input's full InChIKey: the stereo labels are machine-confirmed).
 _SAME = object()
@@ -251,9 +251,9 @@ _PASS_3_ROWS = [
      "1-amino-4-(2-amino-1,3-diazaprop-1-en-1-ium-1-yl)-1-oxobutane",
      _SAME),
     ("C[C@]12CC[C@@H]3[C@@H]([C@@H]1CC[C@@]2(C)O)CCC4=CC(=CC[C@@]34C)NOCC(=O)NCC(=O)O",
-     # cage-loop: the steroid ring takes its fusion name:23710, "Fusion nomenclature gives preferred IUPAC
+     # cage-loop: the steroid ring takes its fusion name ("Fusion nomenclature gives preferred IUPAC
      # names only to compounds having at least two rings of at least five or more members"); at complete the N-acyl
-     # glycine takes its acetic acid name names are not PINs;:2648 '2,2',2''-nitrilotriacetic acid (PIN)'
+     # glycine takes its acetic acid name (names are not PINs; '2,2',2''-nitrilotriacetic acid (PIN)'
      # over 'N,N-bis(carboxymethyl)glycine'). Both read back to the full InChIKey on OPSIN 2.9.0.
      "N-[({[(8S,9R,10S,13S,14S,17R)-17-hydroxy-10,13,17-trimethyl-6,7,8,9,10,11,12,13,14,15,16,17-dodecahydro-1H-cyclope"
      "nta[a]phenanthren-3-yl]amino}oxy)acetyl]glycine",
@@ -261,7 +261,7 @@ _PASS_3_ROWS = [
      "enta[a]phenanthren-3-yl]amino}oxy)acetamido]acetic acid"),
     (_DEPSIPEPTIDE[0], _DEPSIPEPTIDE[1], _DEPSIPEPTIDE[1]),
     ("COc1c(C(SCC(NC(=O)CCC(N)C(=O)O)C(=O)NCC(=O)O)C(O)C=O)cc2c(c1OC)OCO2",
-     # cage-loop: the fusion name '2H-1,3-benzodioxole':23710); OPSIN 2.9.0 full InChIKey exact
+     # cage-loop: the fusion name '2H-1,3-benzodioxole'; OPSIN 2.9.0 full InChIKey exact
      "6-[1-({2-(4-amino-4-carboxybutanamido)-3-[(carboxymethyl)amino]-3-oxopropyl}sulfanyl)-2-h"
      "ydroxy-3-oxopropyl]-4,5-dimethoxy-2H-1,3-benzodioxole",
      _SAME),
@@ -358,7 +358,7 @@ _ASP_LEU_MET_LEU = "CC(C)CC(C(=O)NC(CCSC)C(=O)NC(CC(C)C)C(=O)O)NC(=O)C(CC(=O)O)N
 def test_the_acid_name_of_a_second_cooh_is_not_turned_into_the_amido_prefix_of_the_acyl():
     """With the refusals of the fragment cache kept per vocabulary, the best-effort vocabulary names the tripeptide acid
     HO-CO-CH(R)-NH-CO-CH(R')-NH-CO-CH(NH2)-CH2-COOH as '3-amino-4-[...]-4-oxobutanoic acid', the '...oic acid' of which is
-    the side-chain COOH of the Asp residue, not the carboxyl of the acyl. '...-4-oxobutanamido' method (1),
+    the side-chain COOH of the Asp residue, not the carboxyl of the acyl. '...-4-oxobutanamido' (method (1),
     the Blue Book, "changing the final letter 'e' in the complete name of the amide to 'o'") is the prefix of
     another molecule, the round trip voided that candidate and the molecule fell to the last-resort chain
     '...-1-oxa-6,9,12-triazahexadec-1-ene'. The prefix is the name of the amide of THIS acyl only where OPSIN reads it so."""

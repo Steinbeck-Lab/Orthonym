@@ -1,4 +1,4 @@
-"""a phase dispatch table for class-first routing .
+"""a phase dispatch table for class-first routing.
 
 Authoritative source for outer-cascade dispatch decisions. The DISPATCH_TABLE
 is built at module-import time by 19 explicit ``_register_dispatch(...)`` calls
@@ -11,7 +11,7 @@ Architecture (158-internal notes):
   class. sibling-phase slots are commented out per // (NOT
   registered in DISPATCH_TABLE; reserved for a phase / 162 / 163).
 - ClassDispatchEntry — frozen dataclass; immutable; serializable for the
-   audit log.
+  audit log.
 - DISPATCH_TABLE: OrderedDict[StoutClass, ClassDispatchEntry] — +
   priority-ordered; OrderedDict makes priority order explicit even though
   Python 3.7+ dict preserves insertion order.
@@ -31,13 +31,13 @@ Anti-pattern hygiene (internal notes-CFR.md AP-block):
 -: handler logic in shim -> all handler shims are 1-line wrappers (the
   ANION_SMALL / POLY_ANION / MULTI_COMPONENT_NEUTRAL shims preserve the
   byte-identical neutralize-recurse + try/except logic verbatim per the audit + RESEARCH § "Code Examples").
--: predicate side effects -> ``side_effect_inventory`` MUST be ````
+-: predicate side effects -> ``side_effect_inventory`` MUST be ``()``
   for every entry (hard invariant).
 -: padding with inner ``_classify`` classes -> Path-(b) reconciliation
   per RESEARCH; inner classes are a phase / territory.
 -: predicate that mutates ``mol`` / ``MolecularFeatures`` / global state
   -> the integrity test ``test_side_effect_inventory_is_empty`` (Plan-03)
-  parametrizes over ``list(StoutClass)`` and asserts ```` for every entry.
+  parametrizes over ``list(StoutClass)`` and asserts ``()`` for every entry.
 
 IUPAC P-section cites for each StoutClass live in the per-row docstring
 (the audit column "iupac_section").
@@ -58,7 +58,7 @@ logger = logging.getLogger(__name__)
 # per ``namer.py:853`` precedent to avoid the circular
 # ``orthonym.routing -> orthonym.rules -> orthonym.namer -> orthonym.routing``
 # load order. ``rdkit.Chem`` is a third-party module so eager import is safe.
-from rdkit import Chem  # noqa: F401 -- type annotation only
+from rdkit import Chem  # noqa: F401  -- type annotation only
 from ..perception.molcache import inchikey_of
 
 # ---------------------------------------------------------------------------
@@ -87,78 +87,78 @@ class StoutClass(_StrEnumBase):
 
     Per internal notes + the audit Path-(b) reconciliation: 18 outer-cascade
     entries (rows 1-18 of the audit) + 1 GENERAL catch-all = 19 enum members.
-     sibling-phase slots are commented out (the audit) and inserted by
+    sibling-phase slots are commented out (the audit) and inserted by
     a phase / 162 / 163 as 1-line ``_register_dispatch(...)`` additions.
     """
 
     # --- Tier-1 charged-species + dot-disconnected (the audit rows 1-8) ---
     SALT = "salt"                             # row 1; namer.py:852-854; //
-    RADICAL = "radical"                       # row 2; namer.py:855-857;
-    ZWITTERION = "zwitterion"                 # row 3; namer.py:858-860;
-    ANION_RETAINED = "anion_retained"         # row 4; namer.py:861-871;
-    CATION_RETAINED = "cation_retained"       # row 5; namer.py:872-875;
-    CATION_QUATERNARY = "cation_quaternary"   # a phase.1 quaternary aminium; priority 480, tier 1 — below ZWITTERION@300/LIPID@250, above CATION_RETAINED@500)
-    ELEMENT_ATOM = "element_atom"             # lane LONE (was METAL_ATOM, ZN7): one atom without hydrogen of any element -- an atom, a monoatomic ion or an isotope: the element name ('thallium', 'neon', 'sodium(1+)', '(65Zn)zinc'), the radical of a mononuclear parent hydride ('chloranyl', or the hydrogen names of; priority 150, tier 1 -- after SALT@100, before RADICAL@200, which claims a bare atom that RDKit gives radical electrons. Predicate-IS-handler: rules.metal_atoms.lone_atom_name.
-    ESTER_ANION_ZWITTERION = "ester_anion_zwitterion"  # a phase B1 choline-family acid-ester-anion zwitterion; priority 301, tier 1 — right after ZWITTERION@300). A mono-ester P-oxoacid DIANION whose owner arm carries a quaternary cation (e.g. R-O-PO3^2-) has NET CHARGE != 0, so `detect_species_type` returns 'ion' (not 'zwitterion') and ZWITTERION@300's predicate never sees it, even though `charged_router`'s OWN internal zwitterion test (site presence, not net charge) already names it correctly once reached. This entry is the missing dispatch-level door for that net-charged variant; predicate-IS-handler pattern (mirrors ANION_RETAINED@400).
-    MIXED_SIGN_ZWITTERION = "mixed_sign_zwitterion"  # charged Slice B azaniumyl PIN; priority 302, tier 1 — right after ESTER_ANION_ZWITTERION@301). The GENERAL net-charged door for a single-fragment, metal-free MIXED-SIGN organic (>=1 cation site AND >=1 anion site) that `detect_species_type` buckets as 'ion' (net charge != 0), e.g. a protonated diamino-acid `[NH3+]CCCC([NH3+])C(=O)[O-]` (net +1) -> `2,5-bis(azaniumyl)pentanoate`. `charged_router.route_charged` routes such a fragment to `_route_zwitterion` (its zwitterion test is site-presence, not net charge), which builds the RT-gated azaniumyl PIN; predicate-IS-handler (mirrors ESTER_ANION_ZWITTERION@301). Net-zero mixed-sign is already ZWITTERION@300's; this is strictly the net-charged variant.
-    ANION_SMALL = "anion_small"               # row 6; namer.py:877-914;
-    POLY_ANION = "poly_anion"                 # row 7; namer.py:916-956;
+    RADICAL = "radical"                       # row 2; namer.py:855-857
+    ZWITTERION = "zwitterion"                 # row 3; namer.py:858-860
+    ANION_RETAINED = "anion_retained"         # row 4; namer.py:861-871
+    CATION_RETAINED = "cation_retained"       # row 5; namer.py:872-875
+    CATION_QUATERNARY = "cation_quaternary"   # a phase.1 (quaternary aminium; priority 480, tier 1 — below ZWITTERION@300/LIPID@250, above CATION_RETAINED@500)
+    ELEMENT_ATOM = "element_atom"             # lane LONE (was METAL_ATOM, ZN7): one atom without hydrogen of any element -- an atom, a monoatomic ion or an isotope: the element name ('thallium', 'neon', 'sodium(1+)', '(65Zn)zinc'), the radical of a mononuclear parent hydride ('chloranyl') or the hydrogen names of priority 150, tier 1 -- after SALT@100, before RADICAL@200, which claims a bare atom that RDKit gives radical electrons. Predicate-IS-handler: rules.metal_atoms.lone_atom_name.
+    ESTER_ANION_ZWITTERION = "ester_anion_zwitterion"  # a phase B1 (choline-family acid-ester-anion zwitterion; priority 301, tier 1 — right after ZWITTERION@300). A mono-ester P-oxoacid DIANION whose owner arm carries a quaternary cation (e.g. R-O-PO3^2-) has NET CHARGE != 0, so `detect_species_type` returns 'ion' (not 'zwitterion') and ZWITTERION@300's predicate never sees it, even though `charged_router`'s OWN internal zwitterion test (site presence, not net charge) already names it correctly once reached. This entry is the missing dispatch-level door for that net-charged variant; predicate-IS-handler pattern (mirrors ANION_RETAINED@400).
+    MIXED_SIGN_ZWITTERION = "mixed_sign_zwitterion"  # charged Slice B (azaniumyl PIN; priority 302, tier 1 — right after ESTER_ANION_ZWITTERION@301). The GENERAL net-charged door for a single-fragment, metal-free MIXED-SIGN organic (>=1 cation site AND >=1 anion site) that `detect_species_type` buckets as 'ion' (net charge != 0), e.g. a protonated diamino-acid `[NH3+]CCCC([NH3+])C(=O)[O-]` (net +1) -> `2,5-bis(azaniumyl)pentanoate`. `charged_router.route_charged` routes such a fragment to `_route_zwitterion` (its zwitterion test is site-presence, not net charge), which builds the RT-gated azaniumyl PIN; predicate-IS-handler (mirrors ESTER_ANION_ZWITTERION@301). Net-zero mixed-sign is already ZWITTERION@300's; this is strictly the net-charged variant.
+    ANION_SMALL = "anion_small"               # row 6; namer.py:877-914
+    POLY_ANION = "poly_anion"                 # row 7; namer.py:916-956
     MULTI_COMPONENT_NEUTRAL = "multi_component_neutral"  # row 8; namer.py:967-998
 
     # --- Tier-2 multiplicative + class-routed handlers (the audit rows 9-16) ---
-    MULTIPLICATIVE = "multiplicative"         # row 9; namer.py:1040-1043;
-    CARBOHYDRATE_LOOKUP = "carbohydrate_lookup"  # row 10; namer.py:1051-1062;
-    NATURAL_PRODUCT = "natural_product"       # row 11; namer.py:1070-1073;
-    PEPTIDE = "peptide"                       # row 12; namer.py:1078-1083;
+    MULTIPLICATIVE = "multiplicative"         # row 9; namer.py:1040-1043
+    CARBOHYDRATE_LOOKUP = "carbohydrate_lookup"  # row 10; namer.py:1051-1062
+    NATURAL_PRODUCT = "natural_product"       # row 11; namer.py:1070-1073
+    PEPTIDE = "peptide"                       # row 12; namer.py:1078-1083
     RETAINED_NAME = "retained_name"           # row 13; namer.py:1085-1088; +
-    AMINO_ACID = "amino_acid"                 # row 14; namer.py:1090-1094;
-    SKELETAL_REPLACEMENT = "skeletal_replacement"  # row 15; namer.py:1099-1102;
-    CYCLOPHANE = "cyclophane"                 # row 16; namer.py:1110-1113;
+    AMINO_ACID = "amino_acid"                 # row 14; namer.py:1090-1094
+    SKELETAL_REPLACEMENT = "skeletal_replacement"  # row 15; namer.py:1099-1102
+    CYCLOPHANE = "cyclophane"                 # row 16; namer.py:1110-1113
     LINEAR_PHANE = "linear_phane"             # linear phane PINs (priority 1650, tier 2, only when the OPSIN in use reads phane names; after CYCLOPHANE, before INOSITOL)
 
     # --- Decomposition + general catch-all (the audit rows 17-18 + GENERAL) ---
     DECOMPOSITION_PRE_GENERAL = "decomposition_pre_general"  # row 17; namer.py:1118-1122
-    GENERAL = "general"                       # row 18; namer.py:1124-1131;
+    GENERAL = "general"                       # row 18; namer.py:1124-1131
 
     # --- sibling-phase reservations (the audit); commented-out -> NOT registered ---
-    INORGANIC_ACID = "inorganic_acid"             # /; priority 40, before ORGANOMETALLIC@50)
-    ORGANOMETALLIC = "organometallic"             # a phase; priority 50)
-    LIPID = "lipid"                               # a phase lipid backbone; priority 250, tier 1 — before ZWITTERION@300, RESOLVED A1)
-    MONONUCLEAR_HYDRIDE = "mononuclear_hydride"    # a phase/7 / λ-convention + Group-15 As/Sb/Bi; priority 45, between INORGANIC_ACID@40 and ORGANOMETALLIC@50)
-    CHALCOGEN_CHAIN = "chalcogen_chain"           # a phase homogeneous chalcogen-chain parent hydrides: trisulfane/trioxidane; priority 46)
-    POLYAZANE = "polyazane"                       # a phase /.3 hydrazine/diazene/triazane/azo; priority 47)
-    FREE_HOMONUCLEAR_G14_HYDRIDE = "free_homonuclear_g14_hydride"  # Wave-3 / disilane/trisilane/digermene; priority 47.7)
-    DINUCLEAR_HYDRIDE = "dinuclear_hydride"        # a phase Group-14/Group-15 catenated hydride: germylstibane; priority 48)
-    KETENE = "ketene"                               # Wave-2 completion ethenone/dibromoethenone; priority 49)
-    RING_CHALCOGEN_OXIDE = "ring_chalcogen_oxide"   # Wave-2 completion / dibenzothiophene 5-oxide/5,5-dioxide; priority 49.5)
+    INORGANIC_ACID = "inorganic_acid"             # (/priority 40, before ORGANOMETALLIC@50)
+    ORGANOMETALLIC = "organometallic"             # a phase (priority 50)
+    LIPID = "lipid"                               # a phase (lipid backbone; priority 250, tier 1 — before ZWITTERION@300, RESOLVED A1)
+    MONONUCLEAR_HYDRIDE = "mononuclear_hydride"    # a phase/7 (/ λ-convention + Group-15 As/Sb/Bi; priority 45, between INORGANIC_ACID@40 and ORGANOMETALLIC@50)
+    CHALCOGEN_CHAIN = "chalcogen_chain"           # a phase (homogeneous chalcogen-chain parent hydrides: trisulfane/trioxidane; priority 46)
+    POLYAZANE = "polyazane"                       # a phase (hydrazine/diazene/triazane/azo; priority 47)
+    FREE_HOMONUCLEAR_G14_HYDRIDE = "free_homonuclear_g14_hydride"  # Wave-3 (/disilane/trisilane/digermene; priority 47.7)
+    DINUCLEAR_HYDRIDE = "dinuclear_hydride"        # a phase (Group-14/Group-15 catenated hydride: germylstibane; priority 48)
+    KETENE = "ketene"                               # Wave-2 completion (ethenone/dibromoethenone; priority 49)
+    RING_CHALCOGEN_OXIDE = "ring_chalcogen_oxide"   # Wave-2 completion (/dibenzothiophene 5-oxide/5,5-dioxide; priority 49.5)
     AZINE_NITROGEN_SUFFIX = "azine_nitrogen_suffix"  # 'quinoline-1(2H)-carboxylic acid'; priority 49.65
-    HYDRO_FUSED_PEROXOL = "hydro_fused_peroxol"     # W2E-P1FG 1,2,3,4-tetrahydronaphthalene-1-peroxol; priority 49.6)
-    THIOIMIDE = "thioimide"                          # W2E-D3 acyclic N-H thioimide R-C(=S)-NH-C(=S)-R' -> N-(ethanethioyl)ethanethioamide; priority 49.7 — after HYDRO_FUSED_PEROXOL@49.6, before ORGM@50)
-    NITRAMIDE_SUBSTITUTED = "nitramide_substituted"  # B3 substitutive nitramide/N-nitro: N-(hydroxymethyl)nitramide / N,N-bis(hydroxymethyl)nitramide / N,N'-dinitromethanediamine; priority 49.75 — after THIOIMIDE@49.7, before CYCLIC_POLYESTER@49.8)
-    N_HETERO_AMINE = "n_hetero_amine"  # NAZ N-substitution of amines, carboxamides and sulfonamides by azido, alkoxy/sulfanyl and, on an amide, the nitro/nitroso/halogen groups: N-azido-N-methylmethanamine / N-chloro-N-methylacetamide; priority 98000, tier 1 -- after every class-routed namer, before DECOMPOSITION_PRE_GENERAL; the amides of the acids stay NITRAMIDE_SUBSTITUTED@49.75)
+    HYDRO_FUSED_PEROXOL = "hydro_fused_peroxol"     # W2E-P1FG (1,2,3,4-tetrahydronaphthalene-1-peroxol; priority 49.6)
+    THIOIMIDE = "thioimide"                          # W2E-D3 (acyclic N-H thioimide R-C(=S)-NH-C(=S)-R' -> N-(ethanethioyl)ethanethioamide; priority 49.7 — after HYDRO_FUSED_PEROXOL@49.6, before ORGM@50)
+    NITRAMIDE_SUBSTITUTED = "nitramide_substituted"  # B3 (substitutive nitramide/N-nitro: N-(hydroxymethyl)nitramide / N,N-bis(hydroxymethyl)nitramide / N,N'-dinitromethanediamine; priority 49.75 — after THIOIMIDE@49.7, before CYCLIC_POLYESTER@49.8)
+    N_HETERO_AMINE = "n_hetero_amine"  # NAZ (N-substitution of amines, carboxamides and sulfonamides by azido, alkoxy/sulfanyl and, on an amide, the nitro/nitroso/halogen groups: N-azido-N-methylmethanamine / N-chloro-N-methylacetamide; priority 98000, tier 1 -- after every class-routed namer, before DECOMPOSITION_PRE_GENERAL; the amides of the acids stay NITRAMIDE_SUBSTITUTED@49.75)
     CHALCONE = "chalcone"                            # ring-substituted chalcone ('2',4'-dihydroxy-3,3'-dimethoxychalcone'; priority 49.9 -- after CYCLIC_POLYESTER@49.8, before ORGM@50). Predicate-IS-handler: rules.chalcones.name_substituted_chalcone.
-    CYCLIC_POLYESTER = "cyclic_polyester"            # W3-P08 lactide / cyclic di-/polyester -> 1,4-dioxane-2,5-dione; priority 49.8 — after THIOIMIDE@49.7, before ORGM@50)
-    DIAZENIUM_IDE = "diazenium_ide"                  # the 1,2-dipole R2N(+)=N(-) of a diazene '1-phenyldiazen-1-ium-2-ide'; priority 48.37, after CUMULATIVE_ZWITTERION@48.35 and YLIDE@48.36, whose names are the PIN of the unbroken nitrogen chain,; the species is 'neutral' to the perception of the ions, so no handler of the ions sees it). Predicate-IS-handler: rules.diazenium_ide.emit_diazenium_ide.
-    AZINIC_DERIVATIVE = "azinic_derivative"          # Wave-2 completion C ethylideneazinic acid; priority 48.3), and its anion the azinate (rules.azinate)
-    HETERONE = "heterone"                            # Wave-2 completion C dimethylsilanone/phosphanone; priority 48.4)
-    SULFINE = "sulfine"                              # Wave-2 completion C propylidene-lambda4-sulfanone; priority 48.5)
-    CUMULATIVE_ZWITTERION = "cumulative_zwitterion"  # W4-I4 same-parent -ium-...-ide on a homogeneous heteroatom chain: 1,2,2,2-tetramethylhydrazin-2-ium-1-ide / triaz-2-en-2-ium-1-ide / dioxidan-2-ium-1-ide; priority 48.35 — before HETERONE@48.4)
-    YLIDE = "ylide"                                  # W4-I4 onium cation + adjacent carbanion: 2-(trimethylazaniumyl)propan-2-ide /...phosphaniumyl / dimethyloxidaniumyl / dimethylsulfaniumyl; priority 48.36 — before HETERONE@48.4)
-    PSEUDOKETONE_HETERO = "pseudoketone_hetero"      # Wave-2 completion C (b)/ 1-silylethan-1-one; priority 48.6)
-    ACYL_CHALCOGENCHAIN_PSEUDOKETONE = "acyl_chalcogenchain_pseudoketone"  # W3-P14 acyl on a homogeneous >=3-chalcogen chain: CH3CH2-CO-O-O-OH -> 1-trioxidanylpropan-1-one; priority 48.65 — after PSEUDOKETONE_HETERO@48.6, before HETEROIMINE@48.7)
-    LAMBDA5_PHOSPHANIMINE = "lambda5_phosphanimine"  # W4-I4 phosphine imide R3X=N-R at lambda5: N-ethyl-P,P,P-triphenyl-lambda5-phosphanimine; priority 48.66 — before HETEROIMINE@48.7)
-    HETEROIMINE = "heteroimine"                      # W2E-P1FG X=NH -> 1-methylphosphanimine; priority 48.7)
-    LAMBDA_SULFANE_IMINE_OXIDE = "lambda_sulfane_imine_oxide"  # W3-P13 -.8 mononuclear S/Se/Te imine/oxide: sulfimide/sulfoximide/sulfonediimine/sulfur di-/tri-imide; priority 48.75 — after HETEROIMINE@48.7, before KETENE@49)
-    POLYCHALCOGEN_OXIDE = "polychalcogen_oxide"      # W3-P13 di-/polysulfoxide-sulfone: CH3-S(=O)-S(=O)-CH3 -> 1,2-dimethyl-1lambda4,2lambda4-disulfane-1,2-dione; priority 46.5 — after CHALCOGEN_CHAIN@46, before POLYAZANE@47)
-    CATENATED_HYDRIDE = "catenated_hydride"          # Wave-2 completion / disiloxane/trisiloxane/disilazane; priority 47.5 — after CHALCOGEN_CHAIN@46/POLYAZANE@47, before ORGM@50)
-    HETEROCHALCOGEN_ABA = "heterochalcogen_aba"      # W3-P14 / pure-chalcogen a[ba]n parent hydride: HS-O-SH -> dithioxane, CH3-S-O-SH -> methyldithioxane; priority 47.55 — after CATENATED_HYDRIDE@47.5, BEFORE SKELETAL_REPLACEMENT so the preselected dithioxane parent pre-empts the '3-oxa-2,4-dithiapentane' skeletal name)
-    HOMONUCLEAR_PNICTOGEN_CHAIN = "homonuclear_pnictogen_chain"  # W3-P14 homonuclear Group-15 catenated hydride: PP -> diphosphane, pentaarsane, dibismuthane; priority 47.6 — pnictogen analogue of POLYAZANE@47)
-    PNICTOGEN_CARBOXYLIC_ACID = "pnictogen_carboxylic_acid"  # W3-P14 added-carbon -carboxylic acid on a P/As/Sb parent hydride: H2P-COOH -> phosphanecarboxylic acid; priority 47.65 — ahead of the generic acid namer in GENERAL)
-    MONONUCLEAR_HYDRIDE_ADDED_CARBON = "mononuclear_hydride_added_carbon"  # v52 P3 / added-carbon -carbaldehyde/-carbonitrile on a bare Si/Ge/Sn/Pb/P/As/Sb/Bi parent hydride: H2P-CHO -> phosphanecarbaldehyde, H3Si-CN -> silanecarbonitrile; priority 47.66 — right after PNICTOGEN_CARBOXYLIC_ACID@47.65, ahead of the generic chain namer in GENERAL)
-    INOSITOL = "inositol"                          # a phase follow-on cyclitol retained names myo-/scyllo-/.../chiro-inositol; name-exact, OPSIN-unparseable; priority 1700 — above CYCLOPHANE, below DECOMP_PRE_GENERAL; no free dense slot)
-    OXOACID_ANION = "oxoacid_anion"                 # ChEBI C1 anions of the inorganic oxoacids named from their acid: 'hydrogen arsorite', 'orthoperiodate'; priority 98400 — after every class namer)
-    HYDRIDE_ION = "hydride_ion"                     # ChEBI C1 /// ions and radicals of homogeneous parent-hydride chains: trisulfanediide, alumaniumyl, λ4-sulfanyl; priority 98500 — after every class namer, before DECOMPOSITION_PRE_GENERAL)
-    NUCLEOSIDE = "nucleoside"                       # a phase / decorated nucleosides/nucleotides: 5'-mono/di/tri-phosphate + O-acyl ester; priority 1800 — after RETAINED so bare nucleosides + AMP/adenylic stay retained; before DECOMP_PRE_GENERAL; strip-and-recognise, OPSIN-RT, fail-closed)
+    CYCLIC_POLYESTER = "cyclic_polyester"            # W3-P08 (lactide / cyclic di-/polyester -> 1,4-dioxane-2,5-dione; priority 49.8 — after THIOIMIDE@49.7, before ORGM@50)
+    DIAZENIUM_IDE = "diazenium_ide"                  # the 1,2-dipole R2N(+)=N(-) of a diazene ('1-phenyldiazen-1-ium-2-ide'; priority 48.37, after CUMULATIVE_ZWITTERION@48.35 and YLIDE@48.36, whose names are the PIN of the unbroken nitrogen chain, the species is 'neutral' to the perception of the ions, so no handler of the ions sees it). Predicate-IS-handler: rules.diazenium_ide.emit_diazenium_ide.
+    AZINIC_DERIVATIVE = "azinic_derivative"          # Wave-2 completion C (ethylideneazinic acid; priority 48.3), and its anion the azinate (rules.azinate)
+    HETERONE = "heterone"                            # Wave-2 completion C (dimethylsilanone/phosphanone; priority 48.4)
+    SULFINE = "sulfine"                              # Wave-2 completion C (propylidene-lambda4-sulfanone; priority 48.5)
+    CUMULATIVE_ZWITTERION = "cumulative_zwitterion"  # W4-I4 (same-parent -ium-...-ide on a homogeneous heteroatom chain: 1,2,2,2-tetramethylhydrazin-2-ium-1-ide / triaz-2-en-2-ium-1-ide / dioxidan-2-ium-1-ide; priority 48.35 — before HETERONE@48.4)
+    YLIDE = "ylide"                                  # W4-I4 (onium cation + adjacent carbanion: 2-(trimethylazaniumyl)propan-2-ide / ...phosphaniumyl / dimethyloxidaniumyl / dimethylsulfaniumyl; priority 48.36 — before HETERONE@48.4)
+    PSEUDOKETONE_HETERO = "pseudoketone_hetero"      # Wave-2 completion C (/1-silylethan-1-one; priority 48.6)
+    ACYL_CHALCOGENCHAIN_PSEUDOKETONE = "acyl_chalcogenchain_pseudoketone"  # W3-P14 (acyl on a homogeneous >=3-chalcogen chain: CH3CH2-CO-O-O-OH -> 1-trioxidanylpropan-1-one; priority 48.65 — after PSEUDOKETONE_HETERO@48.6, before HETEROIMINE@48.7)
+    LAMBDA5_PHOSPHANIMINE = "lambda5_phosphanimine"  # W4-I4 (phosphine imide R3X=N-R at lambda5: N-ethyl-P,P,P-triphenyl-lambda5-phosphanimine; priority 48.66 — before HETEROIMINE@48.7)
+    HETEROIMINE = "heteroimine"                      # W2E-P1FG (X=NH -> 1-methylphosphanimine; priority 48.7)
+    LAMBDA_SULFANE_IMINE_OXIDE = "lambda_sulfane_imine_oxide"  # W3-P13 (-.8 mononuclear S/Se/Te imine/oxide: sulfimide/sulfoximide/sulfonediimine/sulfur di-/tri-imide; priority 48.75 — after HETEROIMINE@48.7, before KETENE@49)
+    POLYCHALCOGEN_OXIDE = "polychalcogen_oxide"      # W3-P13 (di-/polysulfoxide-sulfone: CH3-S(=O)-S(=O)-CH3 -> 1,2-dimethyl-1lambda4,2lambda4-disulfane-1,2-dione; priority 46.5 — after CHALCOGEN_CHAIN@46, before POLYAZANE@47)
+    CATENATED_HYDRIDE = "catenated_hydride"          # Wave-2 completion (/disiloxane/trisiloxane/disilazane; priority 47.5 — after CHALCOGEN_CHAIN@46/POLYAZANE@47, before ORGM@50)
+    HETEROCHALCOGEN_ABA = "heterochalcogen_aba"      # W3-P14 (/pure-chalcogen a[ba]n parent hydride: HS-O-SH -> dithioxane, CH3-S-O-SH -> methyldithioxane; priority 47.55 — after CATENATED_HYDRIDE@47.5, BEFORE SKELETAL_REPLACEMENT so the preselected dithioxane parent pre-empts the '3-oxa-2,4-dithiapentane' skeletal name)
+    HOMONUCLEAR_PNICTOGEN_CHAIN = "homonuclear_pnictogen_chain"  # W3-P14 (homonuclear Group-15 catenated hydride: PP -> diphosphane, pentaarsane, dibismuthane; priority 47.6 — pnictogen analogue of POLYAZANE@47)
+    PNICTOGEN_CARBOXYLIC_ACID = "pnictogen_carboxylic_acid"  # W3-P14 (added-carbon -carboxylic acid on a P/As/Sb parent hydride: H2P-COOH -> phosphanecarboxylic acid; priority 47.65 — ahead of the generic acid namer in GENERAL)
+    MONONUCLEAR_HYDRIDE_ADDED_CARBON = "mononuclear_hydride_added_carbon"  # v52 P3 (/added-carbon -carbaldehyde/-carbonitrile on a bare Si/Ge/Sn/Pb/P/As/Sb/Bi parent hydride: H2P-CHO -> phosphanecarbaldehyde, H3Si-CN -> silanecarbonitrile; priority 47.66 — right after PNICTOGEN_CARBOXYLIC_ACID@47.65, ahead of the generic chain namer in GENERAL)
+    INOSITOL = "inositol"                          # a phase follow-on (cyclitol retained names myo-/scyllo-/.../chiro-inositol; name-exact, OPSIN-unparseable; priority 1700 — above CYCLOPHANE, below DECOMP_PRE_GENERAL; no free dense slot)
+    OXOACID_ANION = "oxoacid_anion"                 # ChEBI C1 (anions of the inorganic oxoacids named from their acid: 'hydrogen arsorite', 'orthoperiodate'; priority 98400 — after every class namer)
+    HYDRIDE_ION = "hydride_ion"                     # ChEBI C1 (///ions and radicals of homogeneous parent-hydride chains: trisulfanediide, alumaniumyl, λ4-sulfanyl; priority 98500 — after every class namer, before DECOMPOSITION_PRE_GENERAL)
+    NUCLEOSIDE = "nucleoside"                       # a phase (/decorated nucleosides/nucleotides: 5'-mono/di/tri-phosphate + O-acyl ester; priority 1800 — after RETAINED so bare nucleosides + AMP/adenylic stay retained; before DECOMP_PRE_GENERAL; strip-and-recognise, OPSIN-RT, fail-closed)
     # a phase FRN attaches via SENIORITY_ORDER extension (for chalcogen
     # acid/amide/aldehyde/ketone analogs that route through GENERAL) +
     # INNER_DISPATCH entry for imidate (functional-class naming for
@@ -176,7 +176,7 @@ class StoutClass(_StrEnumBase):
 class ClassDispatchEntry:
     """a phase +: frozen dataclass row of DISPATCH_TABLE.
 
-    ``side_effect_inventory`` MUST be ```` per the hard invariant; the
+    ``side_effect_inventory`` MUST be ``()`` per the hard invariant; the
     integrity test ``test_side_effect_inventory_is_empty`` (Plan-03) asserts
     this for every entry. explicitly bans any predicate that mutates
     ``mol``, ``MolecularFeatures``, module-global state, or thread-local state.
@@ -194,7 +194,7 @@ class ClassDispatchEntry:
 
 @dataclass(frozen=True)
 class ClassDispatchResult:
-    """a phase: returned by ``ClassFirstRouter.dispatch``.
+    """a phase: returned by ``ClassFirstRouter.dispatch()``.
 
     Caller invokes ``result.handler(...)`` to get the name string. Frozen so
     a single dispatch result can be safely passed across recursive call
@@ -261,19 +261,19 @@ def _register_dispatch(
 # Every predicate body is 1-3 lines per internal notes +. Lazy imports
 # live INSIDE bodies per PATTERNS to avoid circular load order. The
 # ``**kwargs`` tail absorbs ``_skip_decomposition`` (and any future kwargs)
-# threaded by ``ClassFirstRouter.dispatch``; no predicate reads it except
+# threaded by ``ClassFirstRouter.dispatch()``; no predicate reads it except
 # ``_is_decomposition_pre_general`` (option (b)).
 # ---------------------------------------------------------------------------
 
 
 def _is_salt(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """Tier-1; mirrors namer.py:852 (audit § 1 row 1; § 2.1 purity proof)."""
+    """Tier-1; mirrors namer.py:852 (the audit row 1; purity proof)."""
     from orthonym.perception.ions import detect_species_type
     return detect_species_type(mol) == 'salt'
 
 
 def _is_radical(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """Tier-1; mirrors namer.py:855 (audit § 1 row 2; § 2.2 purity proof)."""
+    """Tier-1; mirrors namer.py:855 (the audit row 2; purity proof)."""
     from orthonym.perception.ions import detect_species_type
     return detect_species_type(mol) == 'radical'
 
@@ -330,7 +330,7 @@ def _is_mixed_sign_zwitterion(mol, smiles, canonical_smiles, features=None, **kw
     for a shape ``route_charged`` (-> the fail-closed, full-InChIKey RT-gated
     azaniumyl builder) will also name -- nothing is stolen from ANION_SMALL /
     POLY_ANION / GENERAL for a net-charged shape route_charged declines. Pure
-    read-only . Requires BOTH a cation and an anion site, so a pure anion
+    read-only. Requires BOTH a cation and an anion site, so a pure anion
     (ANION_SMALL) or pure cation (CATION_*) never matches here.
     """
     from orthonym.perception.ions import detect_species_type, get_ion_sites
@@ -359,7 +359,7 @@ def _is_mixed_sign_zwitterion(mol, smiles, canonical_smiles, features=None, **kw
     # its own central atom (chlorite [O-][Cl+][O-], nitrate once its charge
     # centres are correctly un-masked from "internal") has NO neutral
     # parent for route_charged's generic neutralize/re-enter/re-suffix cascade
-    # to recurse into, yet is EXACTLY the shape name_anion's early
+    # to recurse into, yet is EXACTLY the shape name_anion()'s early
     # carbon-free _name_inorganic_oxoacid_anion branch (+ INORGANIC_ANIONS
     # retained table) already names correctly. Try it as a second, narrower,
     # equally RT-gated fallback -- never widens beyond what the handler below
@@ -387,7 +387,7 @@ def _is_anion_retained(mol, smiles, canonical_smiles, features=None, *, _style: 
 
 
 def _is_cation_retained(mol, smiles, canonical_smiles, features=None, *, _style: str = "pin", **kwargs) -> bool:
-    """Tier-1; mirrors namer.py:872-875 (audit § 1 row 5; § 2.5 purity proof)."""
+    """Tier-1; mirrors namer.py:872-875 (the audit row 5; purity proof)."""
     from orthonym.perception.ions import detect_species_type, get_ion_sites
     if detect_species_type(mol) != 'ion':
         return False
@@ -406,7 +406,7 @@ def _is_cation_quaternary(mol, smiles, canonical_smiles, features=None, **kwargs
     zwitterion is owned by ZWITTERION@300), a single fragment (a dot-disconnected
     salt is out of scope), and the cation N satisfies the quaternary shape
     (symbol N, formal charge +1, 0 H, degree >= 4, via ``classify_cation ==
-    'quaternary'``). Pure read-only : does NOT mutate ``mol`` / ``features``.
+    'quaternary'``). Pure read-only (): does NOT mutate ``mol`` / ``features``.
 
     Registered BELOW LIPID@250 / ZWITTERION@300 (so phosphatidylcholine + betaine
     are reached first — RESEARCH Pitfall 3) and ABOVE CATION_RETAINED@500 (so it
@@ -426,7 +426,7 @@ def _is_cation_quaternary(mol, smiles, canonical_smiles, features=None, **kwargs
 
 def _is_element_atom(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
     """Tier-1; lane LONE (rules/metal_atoms.py): the molecule is one atom without hydrogen with a name
-    (``lone_atom_name``). Predicate-IS-handler, pure : the name is a function of the structure."""
+    (``lone_atom_name``). Predicate-IS-handler, pure: the name is a function of the structure."""
     from orthonym.rules.metal_atoms import lone_atom_name
     return lone_atom_name(mol) is not None
 
@@ -452,7 +452,7 @@ def _is_anion_small(mol, smiles, canonical_smiles, features=None, **kwargs) -> b
 
 
 def _is_poly_anion(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """Tier-1; mirrors namer.py:916-956 (audit § 1 row 7; § 2.7 purity proof)."""
+    """Tier-1; mirrors namer.py:916-956 (the audit row 7; purity proof)."""
     from orthonym.perception.ions import detect_species_type, get_ion_sites
     if detect_species_type(mol) != 'ion':
         return False
@@ -520,7 +520,7 @@ def _is_carbohydrate_lookup(mol, smiles, canonical_smiles, features=None, **kwar
 
     1. cataloged sugars (``lookup_sugar`` is not None — unchanged fast-path);
     2. a clean/decorated SINGLE sugar ring the systematic-mono engine can name
-       (``name_monosaccharide_systematic`` is not None — deoxy/amino/uronic,);
+       (``name_monosaccharide_systematic`` is not None — deoxy/amino/uronic);
     3. >= 2 LINKED recognized sugar rings the disaccharide assembler can name
        (``oligosaccharides.name_disaccharide`` via ``_classify_units`` is not None,
        ).
@@ -544,9 +544,9 @@ def _is_carbohydrate_lookup(mol, smiles, canonical_smiles, features=None, **kwar
         if name_monosaccharide_systematic(mol) is not None:
             return True
     # W6 structural detectors (cheap RDKit ring-walks, NO OPSIN — the handler
-    # RT-gates every name). These run EVEN when the sugar-ring SMARTS pre-gate
+    # RT-gates every name).  These run EVEN when the sugar-ring SMARTS pre-gate
     # misses: a fully-O-methylated ring has no free ring-OH for the SMARTS, yet is
-    # a bona-fide O-methyl sugar. Each fast-fails on a non-sugar ring shape.
+    # a bona-fide O-methyl sugar.  Each fast-fails on a non-sugar ring shape.
     from orthonym.data.sugar_names import (
         _find_sugar_acyl_esters,  # W6B- O-acyl ester (acetate/benzoate/...)
         _find_sugar_oxoacid_ester,  # W6-P1 phosphate/sulfate ester
@@ -615,8 +615,8 @@ def _is_carbohydrate_lookup(mol, smiles, canonical_smiles, features=None, **kwar
 
 
 def _is_lipid(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """Tier-1; predicate IS handler (a phase. PURE: no mol mutation beyond
-    the idempotent CIP prop that the deriver owns . RESOLVED A1: registered
+    """Tier-1; predicate IS handler (a phase). PURE: no mol mutation beyond
+    the idempotent CIP prop that the deriver owns. RESOLVED A1: registered
     Tier-1 @250 so phosphatidylcholine (zwitterion) is reached before ZWITTERION@300,
     which returns '' (not None) and would otherwise terminate the cascade."""
     if mol is None:
@@ -644,12 +644,12 @@ def _natural_product_name(mol) -> Optional[str]:
 
 
 def _is_natural_product(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """Tier-2; predicate IS handler (audit § 1 row 11; § 2.11 purity proof)."""
+    """Tier-2; predicate IS handler (the audit row 11; purity proof)."""
     return _natural_product_name(mol) is not None
 
 
 def _is_peptide(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """Tier-2; mirrors namer.py:1078-1083 (audit § 1 row 12; § 2.12 purity proof)."""
+    """Tier-2; mirrors namer.py:1078-1083 (the audit row 12; purity proof)."""
     from orthonym.rules.amino_acids import is_peptide
     return is_peptide(mol)
 
@@ -682,7 +682,7 @@ def _is_retained_name(mol, smiles, canonical_smiles, features=None, *, _style: s
 
 
 def _is_amino_acid(mol, smiles, canonical_smiles, features=None, *, _style: str = "pin", **kwargs) -> bool:
-    """Tier-2; predicate IS handler (audit § 1 row 14; § 2.14 purity proof)."""
+    """Tier-2; predicate IS handler (the audit row 14; purity proof)."""
     if _style == "systematic":
         return False
     from orthonym.rules.amino_acids import name_amino_acid
@@ -690,14 +690,14 @@ def _is_amino_acid(mol, smiles, canonical_smiles, features=None, *, _style: str 
 
 
 def _is_skeletal_replacement(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """Tier-2; predicate IS handler (audit § 1 row 15; § 2.15 purity proof)."""
+    """Tier-2; predicate IS handler (the audit row 15; purity proof)."""
     from orthonym.rules.skeletal_replacement import try_skeletal_replacement_name
     return try_skeletal_replacement_name(mol) is not None
 
 
 def _is_cyclophane(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
     """Tier-2; predicate IS handler (the audit row 16; purity proof). With an OPSIN that reads phane names the
-    predicate also holds for a structure the producer of ``rules.phane_pin`` names (1))."""
+    predicate also holds for a structure the producer of ``rules.phane_pin`` names."""
     from orthonym.rules.phane import name_cyclophane
     if name_cyclophane(mol) is not None:
         return True
@@ -709,7 +709,7 @@ def _is_cyclophane(mol, smiles, canonical_smiles, features=None, **kwargs) -> bo
 
 
 def _is_linear_phane(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """Tier-2; the linear phane is the parent of the structure (2),, read from the structure
+    """Tier-2; the linear phane is the parent of the structure, read from the structure
     by ``validation.spelling.linear_phane``, and the OPSIN in use reads phane names."""
     if mol.GetRingInfo().NumRings() < 4:
         return False
@@ -735,7 +735,7 @@ def _is_decomposition_pre_general(mol, smiles, canonical_smiles, features=None, 
                                   _skip_decomposition: bool = False, **kwargs) -> bool:
     """Tier-2; mirrors namer.py:1118-1122 (the audit row 17; purity proof).
 
-     option (b) flag-threading: ``_skip_decomposition`` is forwarded by
+    option (b) flag-threading: ``_skip_decomposition`` is forwarded by
     the dispatcher as a kwarg; the predicate reads it directly rather than
     binding ``self`` via ``functools.partial``. The truthy-decompose check
     runs in the HANDLER (not predicate) so the predicate stays cheap-pure
@@ -746,7 +746,7 @@ def _is_decomposition_pre_general(mol, smiles, canonical_smiles, features=None, 
     """
     if _skip_decomposition:
         return False
-    # hygiene: do not run try_decompose in the predicate body. The
+    # hygiene: do not run try_decompose() in the predicate body. The
     # handler shim runs it once and returns its result; if None, the GENERAL
     # entry's catch-all fires. This is byte-identical to the cascade at
     # namer.py:1118-1122 because in the truthy-check ALSO ran the
@@ -776,7 +776,7 @@ def _is_organometallic(mol, smiles, canonical_smiles, features=None, **kwargs) -
     """
     if mol is None:
         return False
-    # W3-P07 /: a PSEUDOESTER R-CO-O-Z (Z a Group-13/14/15
+    # W3-P07 (/): a PSEUDOESTER R-CO-O-Z (Z a Group-13/14/15
     # organyl, e.g. CH3-CO-O-Si(CH3)3) is named as an ESTER ('trimethylsilyl
     # acetate'), NOT as a organometallic parent hydride. The ester is the
     # senior characteristic group; ORGM@50 would otherwise claim the Si FIRST and
@@ -792,8 +792,8 @@ def _is_organometallic(mol, smiles, canonical_smiles, features=None, **kwargs) -
     # would otherwise claim it FIRST and DROP the charge (`C[Si-](C)C` ->
     # 'trimethylsilane' instead of 'trimethylsilanide'; `C[B-](C)(C)C` -> 'unknown'
     # instead of 'tetramethylboranuide'). Decline here so the charged path wins:
-    # - 'heteroatom_hydride_anion' (P/As/Sb/Si/Ge/Sn/Pb) -> the -ide path;
-    # - 'uide_anion' (B/Si/P/… ate-complex) -> the -uide path.
+    #   - 'heteroatom_hydride_anion' (P/As/Sb/Si/Ge/Sn/Pb) -> the -ide path;
+    #   - 'uide_anion'               (B/Si/P/… ate-complex) -> the -uide path.
     # PURE: only read-only perception/classification calls, no mutation (/).
     from orthonym.perception.ions import detect_species_type, get_ion_sites
     if detect_species_type(mol) == 'ion':
@@ -819,9 +819,9 @@ def _is_organometallic(mol, smiles, canonical_smiles, features=None, **kwargs) -
     from orthonym.perception.metals import detect_metal_complex
     if detect_metal_complex(mol) is None:
         return False
-    # (`## ****`, the Blue Book): an acyclic chain of four or more
-    # heterounits has an 'a' PIN, and the heteroatom hub (Si, B,...) is one of the heterounits.
-    # `## ****` (:39737) names the organometallic parent hydrides substitutively, and the 'a'
+    # (`## `, the Blue Book): an acyclic chain of four or more
+    # heterounits has an 'a' PIN, and the heteroatom hub (Si, B, ...) is one of the heterounits.
+    # `## ` names the organometallic parent hydrides substitutively, and the 'a'
     # rule overrides that name, so the skeletal route (priority 1500) must be reached. Only the
     # PIN is asked for: asked the default tier's way, with the provenance of the probe dropped, the
     # general tier's non-PIN fallback name of a lambda chain ('C[Si]C' -> '2λ2-silapropane') neither
@@ -925,7 +925,7 @@ def _handle_mixed_sign_zwitterion(mol, smiles, canonical_smiles, features=None, 
         return name
     # B3: mirrors the predicate's second fallback above -- a bare
     # carbon-free oxoanion (chlorite, nitrate) has no route_charged neutral
-    # parent; name_anion's inorganic-oxoacid / retained-table branch does.
+    # parent; name_anion()'s inorganic-oxoacid / retained-table branch does.
     from orthonym.rules.ions import name_anion
     anion_name = name_anion(mol, style=style)
     if anion_name and _full_inchikey_rt_ok(mol, anion_name):
@@ -951,7 +951,7 @@ def _handle_element_atom(mol, smiles, canonical_smiles, features=None, *,
                          style: str = "pin", **kwargs) -> Optional[str]:
     """Lane LONE: the name of a lone atom, ion or isotope ('zinc(2+)', 'neon', 'chloranyl', '(36Cl)chloranide');
     the namer's gates read it back to the standard InChIKey of the atom or ion, and the tier row labels it (no
-    PIN:."""
+    PIN:)."""
     from orthonym.rules.metal_atoms import lone_atom_name
     return lone_atom_name(mol)
 
@@ -998,7 +998,7 @@ def _handle_anion_small(mol, smiles, canonical_smiles, features=None, *,
     handler stays a thin shim over name_anion + the neutralize-recurse
     fallback.
 
-     a phase (glucosinolate/thiohydroximate O-sulfate anion):
+    a phase (glucosinolate/thiohydroximate O-sulfate anion):
     acid-ester anion (phosphate/sulfate ester ``[O-]``, including the oxime-N-owner
     sibling ``name_oxime_o_sulfate_anion``) is tried FIRST here, mirroring the
     ordering ``name_anion`` already applies INTERNALLY to its own single-anion
@@ -1008,7 +1008,7 @@ def _handle_anion_small(mol, smiles, canonical_smiles, features=None, *,
     ordering ever applies, and for ``CC(=NOS(=O)(=O)[O-])S`` route_charged's
     alkoxide/neutralize-reenter-suffix seam does not own this class and
     mis-names it (wrong ``'ethane-1-thiolate'``, caught only by the top-level
-     gate -> silent abstention). ``name_acid_ester_anion`` is narrow and
+    gate -> silent abstention). ``name_acid_ester_anion`` is narrow and
     atom-coverage-audited (fail-closed ``None`` off anything but the exact
     P/S-ester-anion shape), so it cannot fire for, and cannot change, any other
     anion class -- verified byte-identical for the four Slice-A regressions
@@ -1095,7 +1095,7 @@ def _handle_anion_small(mol, smiles, canonical_smiles, features=None, *,
         # bugs (e.g. an AttributeError or a malformed SuffixInfo from the
         # routing change) as a quiet cascade-to-GENERAL with zero telemetry.
         # Surface it LOUDLY (WARNING + stack) but still fall through, because
-        # name has no top-level safety net and the contract is no-crash.
+        # name() has no top-level safety net and the contract is no-crash.
         logger.warning("anion_small handler UNEXPECTED error (possible bug): %s: %s",
                        type(exc).__name__, exc, exc_info=True)
     return None  # signal dispatcher to continue cascade
@@ -1104,7 +1104,7 @@ def _handle_anion_small(mol, smiles, canonical_smiles, features=None, *,
 def _handle_poly_anion(mol, smiles, canonical_smiles, features=None, *,
                        style: str = "pin", **kwargs) -> Optional[str]:
     """POLY_ANION: the ion pipeline of ``_name_poly_anion``, and at the best-effort tier the
-     adduct of the drawing's own ions for a drawing of several fragments.
+    adduct of the drawing's own ions for a drawing of several fragments.
 
     A drawing of several fragments whose ions all carry one sign (the sulfonate anions of a
     mixture of photoacid generators: net charge -2 to -16, no cation) is not one poly-anion: its
@@ -1113,7 +1113,7 @@ def _handle_poly_anion(mol, smiles, canonical_smiles, features=None, *,
     dashes") names one by one. The pipeline below neutralises the drawing and names the acids, a
     name that reads back to other species, and its nested namings of drug-size components run the
     hang budgets of the whole molecule out: ``PerfBudgetExceeded`` unwound to the outermost
-    ``name``, which abstained before the late recovery could offer the adduct of the ions as
+    ``name()``, which abstained before the late recovery could offer the adduct of the ions as
     drawn. At the best-effort tier the pipeline now runs with the budgets of one compound
     (``own_hang_budgets``), a trip is a producer that names nothing, and when it names nothing the
     adduct of the CHARGED drawing is offered (``rules.adducts.name_adduct``), read back to the
@@ -1197,17 +1197,17 @@ def _name_poly_anion(mol, smiles, canonical_smiles, features=None, *,
     routed = route_charged(mol, style)
     if routed:
         return routed
-    # B3 (mirrors the sibling ANION_SMALL@600 fallback at:901-904): try
-    # the full retained+systematic name_anion cascade -- which already owns
+    # B3 (mirrors the sibling ANION_SMALL@600 fallback at): try
+    # the full retained+systematic name_anion() cascade -- which already owns
     # a carbon-free bare-oxoanion branch (_name_inorganic_oxoacid_anion,
     # ions.py:927) plus the INORGANIC_ANIONS retained-name table -- BEFORE
     # falling into the carboxylate-specific neutralize-recurse rebuild below.
     # Zero new producer code; this only reaches species route_charged already
     # declined on.
     # a review #3 (hardening): mirror the SAME full-InChIKey RT gate the
-    # MIXED_SIGN_ZWITTERION door applies to this identical name_anion
-    # fallback (_handle_mixed_sign_zwitterion,:832-835 / its predicate
-    #:359-361) -- in-handler, not relying solely on the outer gate
+    # MIXED_SIGN_ZWITTERION door applies to this identical name_anion()
+    # fallback (_handle_mixed_sign_zwitterion, / its predicate
+    #) -- in-handler, not relying solely on the outer gate
     # (constitution-only) to catch a wrong/neutralised emission here.
     from orthonym.rules.charged_router import _full_inchikey_rt_ok
     from orthonym.rules.ions import name_anion
@@ -1258,7 +1258,7 @@ def _name_poly_anion(mol, smiles, canonical_smiles, features=None, *,
             neutral_namer = Orthonym(style=style, _disable_opsin_validity_gate=True)
             neutral_name = neutral_namer.name(neutral_smi)
             if neutral_name:
-                # IUPAC: acid suffix -> carboxylate for deprotonated sites
+                # IUPAC acid suffix -> carboxylate for deprotonated sites
                 carboxylate_count = sum(
                     1 for a in sites['anions']
                     if classify_anion(mol, a) == 'carboxylate'
@@ -1268,7 +1268,7 @@ def _name_poly_anion(mol, smiles, canonical_smiles, features=None, *,
                         neutral_name, carboxylate_count
                     )
                     if anion_name:
-                        #: junior anionic groups -> anionic prefix
+                        # junior anionic groups -> anionic prefix
                         # (carboxylato/oxido), not neutral carboxy/hydroxy.
                         from orthonym.rules.ions import (
                             _apply_anionic_substituent_prefixes,
@@ -1298,7 +1298,7 @@ def _name_poly_anion(mol, smiles, canonical_smiles, features=None, *,
                         return full
                 # 0-wrong: `neutral_name` names the RE-PROTONATED skeleton, a
                 # different (neutral) molecule; no anionic suffix was applied to
-                # it, the Blue Book: the anion replaces the
+                # it (the Blue Book: the anion replaces the
                 # 'ic acid' ending by 'ate'; the acid name never denotes the
                 # anion). Same decline as ions.name_anion's multi-anion branch:
                 # fall through instead of returning it.
@@ -1311,7 +1311,7 @@ def _name_poly_anion(mol, smiles, canonical_smiles, features=None, *,
         # (code review 2026-06-02): surface a genuinely-unexpected exception
         # loudly instead of the old silent ``except Exception: pass`` that masked
         # -routing logic bugs as a quiet cascade-to-GENERAL. Still falls
-        # through (no top-level safety net in name; contract is no-crash).
+        # through (no top-level safety net in name(); contract is no-crash).
         logger.warning("poly_anion handler UNEXPECTED error (possible bug): %s: %s",
                        type(exc).__name__, exc, exc_info=True)
     return None
@@ -1319,7 +1319,7 @@ def _name_poly_anion(mol, smiles, canonical_smiles, features=None, *,
 
 def _handle_multi_component_neutral(mol, smiles, canonical_smiles, features=None, *,
                                     style: str = "pin", **kwargs) -> Optional[str]:
-    """ adduct assembly first; frozen space-join for identical-only
+    """adduct assembly first; frozen space-join for identical-only
     sets; otherwise fail-closed (None -> cascade-continue).
 
     Wave-2 P0A replaces the legacy per-component ' '.join: distinct
@@ -1329,7 +1329,7 @@ def _handle_multi_component_neutral(mol, smiles, canonical_smiles, features=None
     OPSIN validity gate stays on). The ONLY preserved legacy behavior is
     the all-identical-fragments space-join ('CCO.OCC' -> 'ethanol
     ethanol', the Plan-01 byte-identical representative): identical
-    entities are not an adduct of SEPARATE molecular entities
+    entities are not an adduct of SEPARATE molecular entities (
     definition). The old silent skip of unnameable fragments (a
     structure-dropping hazard) is removed — partial sets refuse.
     """
@@ -1377,7 +1377,7 @@ def _handle_multi_component_neutral(mol, smiles, canonical_smiles, features=None
     # identical entities and shipped labelled PIN, so it was reverted.)
     joined = ' '.join([frag_name] * len(frags))
     # The Blue Book has no construction that repeats a name for identical
-    # components, the Blue Book, defines adducts of SEPARATE
+    # components (the Blue Book, defines adducts of SEPARATE
     # molecular entities), so the space-join is a correct systematic name that is
     # not a PIN: recorded as not the PIN, the default tier declines it and
     # best-effort ships it labelled systematic_verified (the paper's label
@@ -1402,8 +1402,8 @@ def _handle_carbohydrate_lookup(mol, smiles, canonical_smiles, features=None, *,
     """Catalog-first carbohydrate cascade (a phase +).
 
     The cascade at namer.py:1051-1062 inlined a plain lookup-then-join. This
-    handler keeps that fast-path FIRST  and extends it with two new
-    engines, behind the broadened predicate:func:`_is_carbohydrate_lookup`:
+    handler keeps that fast-path FIRST and extends it with two new
+    engines, behind the broadened predicate :func:`_is_carbohydrate_lookup`:
 
     1. **Catalog (``lookup_sugar``) FIRST.** If it returns ``(anomer, config,
        base_name)``:
@@ -1416,7 +1416,7 @@ def _handle_carbohydrate_lookup(mol, smiles, canonical_smiles, features=None, *,
          ``"urono" in base_name`` we route to
          :func:`~orthonym.data.sugar_names.uronic_free_acid_name`, which emits
          the free-acid form ``beta-D-glucopyranuronic acid``.
-         A ``None`` from it cascade-continues (fail-closed,).
+         A ``None`` from it cascade-continues (fail-closed).
        * **Otherwise** the existing plain ``"-".join(parts)`` is UNCHANGED, so
          every non-uronic cataloged sugar (incl. simple glycosides handled
          elsewhere and the cataloged amino sugars) stays byte-identical.
@@ -1426,22 +1426,22 @@ def _handle_carbohydrate_lookup(mol, smiles, canonical_smiles, features=None, *,
        free deoxy/amino/uronic single sugar ring names systematically
        (``6-deoxy-beta-D-glucopyranose``) rather than as a substituted oxane.
 
-    3. **Disaccharide / oligosaccharide .** On a further miss, try
+    3. **Disaccharide / oligosaccharide.** On a further miss, try
        :func:`~orthonym.rules.oligosaccharides.name_disaccharide` for the
-        glycosyl-glycoside / glycosylglycose form.
+       glycosyl-glycoside / glycosylglycose form.
 
     The first non-None wins; otherwise ``None`` (cascade-continue -> the existing
     pipeline names it byte-identically). All imports are lazy/in-function.
     """
     # Catalog-join (//F-CATALOG-JOIN) then systematic monosaccharide
-    #  — factored into sugar_names.name_free_sugar so the free-sugar-ester
+    # — factored into sugar_names.name_free_sugar so the free-sugar-ester
     # path names its residual through the SAME cascade (DRY). Byte-identical.
     from orthonym.data.sugar_names import name_free_sugar
     free = name_free_sugar(mol, canonical_smiles)
     if free is not None:
         return free
 
-    # W6-P1: free-sugar mono-phosphate / sulfate ester (BB /.1.3).
+    # W6-P1: free-sugar mono-phosphate / sulfate ester (BB).
     # Fires only on a single sugar ring bearing exactly one O-phosphate/O-sulfate;
     # fail-closed (None) otherwise -> disaccharide, then cascade-continue.
     from orthonym.data.sugar_names import name_sugar_ester
@@ -1459,8 +1459,8 @@ def _handle_carbohydrate_lookup(mol, smiles, canonical_smiles, features=None, *,
     if decorated is not None:
         return decorated
 
-    # W6-P2: glycosylamine (anomeric -NH2, and glycosyl halide
-    # (anomeric halogen,. Each fail-closed on any non-exact shape.
+    # W6-P2: glycosylamine (anomeric -NH2) and glycosyl halide
+    # (anomeric halogen). Each fail-closed on any non-exact shape.
     from orthonym.data.sugar_names import name_glycosyl_halide, name_glycosylamine
     for _fn in (name_glycosylamine, name_glycosyl_halide):
         _nm = _fn(mol, canonical_smiles)
@@ -1473,7 +1473,7 @@ def _handle_carbohydrate_lookup(mol, smiles, canonical_smiles, features=None, *,
     if ome is not None:
         return ome
 
-    # W6B-T8: open-chain aldonate / aldarate(partial) ester /.5.3).
+    # W6B-T8: open-chain aldonate / aldarate(partial) ester.
     from orthonym.data.sugar_names import name_aldonate_ester
     aldonate = name_aldonate_ester(mol, canonical_smiles)
     if aldonate is not None:
@@ -1507,7 +1507,7 @@ def _handle_carbohydrate_lookup(mol, smiles, canonical_smiles, features=None, *,
     if noyl is not None:
         return noyl
 
-    # W8-P7b.4: C-substituted monosaccharide /.3.2) -> <n>-C-<sub>- or
+    # W8-P7b.4: C-substituted monosaccharide -> <n>-C-<sub>- or
     # <n>-deoxy-<n>-<sub>-<sugar>. Fail-closed (None) on any non-exact shape; the
     # substituted-centre config + locant are RT-verified (fail-closed w/o Java).
     from orthonym.data.sugar_names import name_c_substituted_sugar
@@ -1537,7 +1537,7 @@ def _handle_carbohydrate_lookup(mol, smiles, canonical_smiles, features=None, *,
     if _is_sugar_o_ether_leak(mol):
         return ''
 
-    # Disaccharide / oligosaccharide .
+    # Disaccharide / oligosaccharide.
     from orthonym.rules.oligosaccharides import name_disaccharide
     disacc = name_disaccharide(mol)
     if disacc is not None:
@@ -1585,8 +1585,8 @@ def _handle_natural_product(mol, smiles, canonical_smiles, features=None, *,
                             style: str = "pin", **kwargs) -> Optional[str]:
     """Mirrors namer.py:1071-1073, with the systematic PIN offered first.
 
-     (the Blue Book): "When the full structure is known, a 'systematic name'
-    may be generated in accordance with Rules described in Chapters through...
+    (the Blue Book): "When the full structure is known, a 'systematic name'
+    may be generated in accordance with Rules described in Chapters through ...
     Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter."
     So where the strict path builds the to name of a molecule this route would
     name ('morphine', '(5R,6S,9R,13S,14R)-4,5-epoxy-17-ethylmorphin-7-ene-3,6-diol'),
@@ -1603,13 +1603,13 @@ def _handle_natural_product(mol, smiles, canonical_smiles, features=None, *,
     declines a natural-product name only where no systematic PIN is built"). A parent of
     the exact-match list (``NAME_EXACT_NP_PARENTS``, 'hasubanan') keeps its name and the label
     the namer gives list names, systematic_verified, verified 'identity' (``namer._np_exact_list_name``;
-    , the Blue Book, "Preferred IUPAC names (PINs) are not identified for the compounds in
+    the Blue Book, "Preferred IUPAC names (PINs) are not identified for the compounds in
     this Chapter"); the default tier emits it as its exception for list names
     (``namer._default_tier_emits``). Every other natural-product name is returned as before."""
     systematic = _systematic_pin_before_natural_product(mol, canonical_smiles)
     if systematic is not None:
         return systematic
-    # the systematic name of Chapters to is offered next,:50943; user decision 2026-10-31), also for a
+    # the systematic name of Chapters to is offered next (user decision 2026-10-31), also for a
     # list parent, except where its numbering is OPSIN's alone (``_keeps_list_parent_name``)
     if not _keeps_list_parent_name(mol, canonical_smiles or Chem.MolToSmiles(mol)):
         from orthonym.rules.natural_products import systematic_name_before_natural_product
@@ -1635,11 +1635,11 @@ def _handle_natural_product(mol, smiles, canonical_smiles, features=None, *,
 
 def _systematic_pin_before_natural_product(mol, canonical_smiles: Optional[str] = None) -> Optional[str]:
     """The bridged fused PIN of a molecule the natural-product route names, or
-    None. (the Blue Book) "A bridged fused system (see Section
+    None. (the Blue Book) "A bridged fused system (see Section)
     is used to generate names for structures that cannot be named by normal fusion
-    nomenclature"; (:23843) "fused ring systems > bridged fused systems >
+    nomenclature"; "fused ring systems > bridged fused systems >
     non-fused bridged systems". The 4,5-epoxymorphinans (morphine, codeine, thebaine,
-    nalbuphine,...) and the bridged terpenoid skeletons the natural-product tables
+    nalbuphine, ...) and the bridged terpenoid skeletons the natural-product tables
     name are such systems; the builder (``rules.bridged_fused_pin``) names them on a
     certified parent or declines.
 
@@ -1667,8 +1667,8 @@ def _keeps_list_parent_name(mol, canonical_smiles: str) -> bool:
     nothing but OPSIN gives (``has_unchecked_parent_numbering``: a tetravalent fusion atom,
     which ``compute_fused_numbering`` has no grid for). the Blue Book "
     Semisystematic names of recommended parent structures are listed in Table 10.1": the list
-    name is the book's own string, and the book names no PIN for these compounds,
-    :50943), so a systematic name replaces it only where every part of that name, the
+    name is the book's own string, and the book names no PIN for these compounds (
+    ), so a systematic name replaces it only where every part of that name, the
     numbering included, is the engine's. 'lycopodane' keeps its name; the exact-list parents
     named on a skeleton with no such parent (kaurane, sparteine, trichothecane) take theirs, as
     before. A decorated parent is not a list name and is not asked. The general tiers read no
@@ -1726,18 +1726,18 @@ def _rt_full_match(name: str, mol) -> bool:
 
 def _breaks_pin_spelling(name: str, mol) -> bool:
     """True when the PIN spelling check finds a rule ``name`` breaks other than. The marker
-    ("INTRODUCTION", the Blue Book: no PINs are identified for the compounds of Chapter lowers every
+    ("INTRODUCTION", the Blue Book: no PINs are identified for the compounds of Chapter) lowers every
     name of an amino acid or peptide, retained or systematic, so it says nothing of the form of a substitutive name;
-    any other failure is a rule of the systematic name itself "Maximum number of substituents
-    corresponding to the principal characteristic group",:18875: a parent that carries fewer amide groups than
+    any other failure is a rule of the systematic name itself ("Maximum number of substituents
+    corresponding to the principal characteristic group",: a parent that carries fewer amide groups than
     another chain of the structure). Fail-open: a check that raises finds no failure."""
     try:
         from orthonym.validation.pin_spelling import check_pin_spelling
         rules = {f.rule for f in check_pin_spelling(mol, name)} - {"P-100"}
         if rules == {"P-51.4.1.1"}:
-            # the 'a' PIN of a long chain,:23348) is built by no producer, so neither the substitutive name
-            # nor the peptide name is the PIN; (:50943) leaves that choice open. The peptide name stands for a
-            # chain of retained residues,:54698), the substitutive name for any other,:54251)
+            # the 'a' PIN of a long chain is built by no producer, so neither the substitutive name
+            # nor the peptide name is the PIN; leaves that choice open. The peptide name stands for a
+            # chain of retained residues, the substitutive name for any other
             from orthonym.rules.peptides import retained_residue_name_applies
             return retained_residue_name_applies(mol)
         return bool(rules)
@@ -1761,21 +1761,21 @@ def _handle_peptide(mol, smiles, canonical_smiles, features=None, *,
                     style: str = "pin", **kwargs) -> Optional[str]:
     """: peptide / N-acyl-amino-acid PINs are the SUBSTITUTIVE form.
 
-    Chapter identifies NO preferred IUPAC names, the Blue Book:
+    Chapter identifies NO preferred IUPAC names (the Blue Book:
     "Preferred IUPAC names (PINs) for the natural products in Chapter are
     not identified"), and 's exhaustive PIN functional-parent lists exclude
     every amino acid -- so the retained acyl-prefix peptide name (glycylglycine)
     and retained amino-acid parents are NON-PIN. PREFER the general substitutive
     amido PIN by re-naming with the PEPTIDE class excluded (which routes the
     molecule through the general/composer path -> '(pyrrolidine-2-carboxamido)
-    acetic acid', '(2S)-2-[(2S)-2-aminopropanamido]propanoic acid',...). The
+    acetic acid', '(2S)-2-[(2S)-2-aminopropanamido]propanoic acid', ...). The
     sub-name is RT-gated AND independently full-InChIKey re-verified (the
     general/composer path can SILENTLY DROP a backbone substituent --
     universal_pipeline_unnameable_substituent --
     and ship a partial name the PIN-path gate misses, the E1-scoping hole; e.g.
     Arg-Gly -> 'aminoguanidinoacetic acid', a DIFFERENT molecule). A residue the
     general path cannot yet build a clean PIN for (branched/exotic side chains --
-    leucyl, arginyl,...) fails that check and falls back to the retained peptide
+    leucyl, arginyl, ...) fails that check and falls back to the retained peptide
     name, so the peptide never silently abstains (breadth-preserving). 0-wrong is
     unaffected."""
     from orthonym.errors import is_failure_name
@@ -1812,9 +1812,9 @@ def _handle_peptide(mol, smiles, canonical_smiles, features=None, *,
                 try:
                     # User decision A (2026-09-26): an amino acid substituted on its
                     # nitrogen takes the systematic substitutive name at the PIN tier
-                    #, the Blue Book "Method (1) generates preferred
+                    # (the Blue Book "Method (1) generates preferred
                     # IUPAC names"; '[(methanesulfinothioyl)amino]acetic acid (PIN)'
-                    #:33213). Pass 1 withholds the bare 'N-<acyl>' float onto a
+                    #). Pass 1 withholds the bare 'N-<acyl>' float onto a
                     # non-suffix nitrogen ('N-acetamidoacetylglycine'), so the composer can
                     # build '(2-acetamidoacetamido)acetic acid'.
                     _refused: list = []
@@ -1828,9 +1828,9 @@ def _handle_peptide(mol, smiles, canonical_smiles, features=None, *,
                         # Pass 2 (only when pass 1 failed because the gate withheld a
                         # float): the float ships as an honest demotion -- still validated,
                         # but not a PIN ('N-(4-hydroxyoctanoyl)glycine', a general
-                        # name,:54480). A molecule that has a peptide name keeps it where the
+                        # name). A molecule that has a peptide name keeps it where the
                         # float would cite N on an amino acid with a systematic name
-                        #,.
+                        #.
                         _peptide_name = name_peptide(mol)
                         _PEPTIDE_NAME_STANDS = bool(
                             _peptide_name and not is_failure_name(_peptide_name))
@@ -1846,12 +1846,12 @@ def _handle_peptide(mol, smiles, canonical_smiles, features=None, *,
                             # parent that has no amide or amine suffix, where N relates to no part of the name:
                             # Position of locants (the Blue Book, "Locants (numerals and/or letters)
                             # are placed immediately before that part of the name to which they relate"); the
-                            # locant N of an N-substituted amide is the nitrogen of its amide suffix,
-                            # N-Substitution (:32774). The molecule is named once more by the tier's own engine,
+                            # locant N of an N-substituted amide is the nitrogen of its amide suffix
+                            # N-Substitution. The molecule is named once more by the tier's own engine,
                             # the float withheld, and, when that name is not accepted, by the engine of the tier
                             # below that has no unverified opt-in (best-effort offers complete's). The name that
                             # is accepted is the one the engine builds: the amido prefix of (method
-                            # (1) generates preferred IUPAC names,:32998) where it can, or a method (2) acylamino
+                            # (1) generates preferred IUPAC names) where it can, or a method (2) acylamino
                             # name, which is a valid systematic name and not a PIN ('2-[(4-amino-4-oxo-2-
                             # sulfobutanoyl)(octadecyl)amino]butanedioic acid'); the float stays the name of a
                             # molecule that no engine names otherwise (an offer, not a return).
@@ -1872,7 +1872,7 @@ def _handle_peptide(mol, smiles, canonical_smiles, features=None, *,
                                     _NACYL_FLOAT_REFUSALS.reset(_tok)
                                 # It wins when it is in PIN form: a name that cites 'oxo' for an acyl or a recorded
                                 # non-PIN part (the last-resort floor, '1-oxopentane') does not displace a float
-                                # whose parent is a retained residue ('N-acylglutamyl-D-proline',.
+                                # whose parent is a retained residue ('N-acylglutamyl-D-proline').
                                 if _usable(_wider) and not _pv.name_carries_non_pin_part(
                                         _pv.get_provenance(), _wider):
                                     _subst, _demoted = _wider, False
@@ -1940,7 +1940,7 @@ def _handle_peptide(mol, smiles, canonical_smiles, features=None, *,
     if _retained and not is_failure_name(_retained):
         # The retained acyl-prefix peptide name ('prolylalanylalanine') is kept
         # for breadth, but it is not a PIN: controller ruling (2026-09-24, TRIAGE.md
-        # 'Controller rulings'): "D-a does NOT extend to peptides... the PIN is the
+        # 'Controller rulings'): "D-a does NOT extend to peptides ... the PIN is the
         # substitutive name"; (the Blue Book) identifies no PIN for
         # Chapter. Name-scoped record: a shipped name that carries this string
         # is labelled below pin_verified; the name itself is unchanged.
@@ -1967,7 +1967,7 @@ def _handle_retained_name(mol, smiles, canonical_smiles, features=None, *,
         from orthonym.rules.benzo_peri_parents import benzo_peri_fused_name
         return benzo_peri_fused_name(mol)
     from orthonym.rules.benzene_unnumbered import retained_benzene_group_is_labelled
-    if name and retained_benzene_group_is_labelled(mol, name):      #: 'benzonitrile' numbers no group carbon
+    if name and retained_benzene_group_is_labelled(mol, name):      # 'benzonitrile' numbers no group carbon
         return None
     if name:
         # (the Blue Book): the systematic name of a retained amino acid ('aminoacetic acid') is
@@ -1978,7 +1978,7 @@ def _handle_retained_name(mol, smiles, canonical_smiles, features=None, *,
             offered = systematic_amino_acid_name(mol)
             if offered:
                 return offered
-        # INTRODUCTION (:50943): likewise the systematic name of a retained nucleoside or nucleotide
+        # INTRODUCTION: likewise the systematic name of a retained nucleoside or nucleotide
         # ('adenosine', '5'-adenylic acid') is offered first (rules.nucleosides.systematic_nucleoside_name)
         from orthonym.rules.nucleosides import RETAINED_NUCLEOSIDE_NAMES
         if name in RETAINED_NUCLEOSIDE_NAMES:
@@ -2020,7 +2020,7 @@ def _handle_cyclophane(mol, smiles, canonical_smiles, features=None, *,
 
     Wave-8 P8 (Task 8.12): OPSIN 2.9.0 still cannot parse ANY phane name, so
     there is no RT oracle -- but `rules.phane.build_phane_pin` now builds a
-    BB-name-exact, correct-by-construction /.3 simplified-skeletal PIN
+    BB-name-exact, correct-by-construction simplified-skeletal PIN
     for the monocyclic all-benzene-homophane class (verified against the Blue
     Book directly; guarded by `_phane_formula_veto`, a source-level atom-
     conservation check, since the RT-gate would otherwise fail OPEN with no
@@ -2055,7 +2055,7 @@ def _handle_cyclophane(mol, smiles, canonical_smiles, features=None, *,
 
 def _handle_linear_phane(mol, smiles, canonical_smiles, features=None, *,
                          style: str = "pin", **kwargs) -> Optional[str]:
-    """: the linear phane name of ``rules.phane_pin``, kept only when OPSIN reads it back to the input. A
+    """the linear phane name of ``rules.phane_pin``, kept only when OPSIN reads it back to the input. A
     structure the producer cannot name, or whose name the round trip voids, goes on to the next class."""
     from orthonym.rules.phane_pin import linear_phane_name, verified_or_none
     return verified_or_none(linear_phane_name(mol), smiles)
@@ -2078,7 +2078,7 @@ def _handle_inositol(mol, smiles, canonical_smiles, features=None, *,
 
 
 def _is_nucleoside(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """ a phase — decorated nucleoside / nucleotide recogniser /.
+    """ a phase — decorated nucleoside / nucleotide recogniser (/).
     Fires only for a furanose-N-glycoside bearing a recognised sugar decoration
     (5'-phosphate chain or O-acyl ester) whose bare nucleoside is a retained
     name; bare nucleosides + the retained adenylic/inosinic monophosphates are
@@ -2090,7 +2090,7 @@ def _is_nucleoside(mol, smiles, canonical_smiles, features=None, **kwargs) -> bo
 
 def _handle_nucleoside(mol, smiles, canonical_smiles, features=None, *,
                        style: str = "pin", **kwargs) -> Optional[str]:
-    """ a phase — decorated nucleoside/nucleotide name /. INTRODUCTION (the Blue Book)
+    """ a phase — decorated nucleoside/nucleotide name (/). INTRODUCTION (the Blue Book)
     identifies no PIN for it, so the systematic name of the molecule is offered first
     (``rules.nucleosides.systematic_nucleoside_name``); the nucleoside name is the fallback. A linear 3'->5' chain
     of nucleosides has the name of ``rules.oligonucleotides`` (adenylyl-(3'->5')-uridine) in its place."""
@@ -2147,14 +2147,14 @@ def _is_inorganic_acid(mol, smiles, canonical_smiles, features=None, **kwargs) -
 
 
 def _handle_inorganic_acid(mol, smiles, canonical_smiles, features=None, **kwargs) -> Optional[str]:
-    """Return the retained free-inorganic-oxoacid PIN /, else None
+    """Return the retained free-inorganic-oxoacid PIN (/), else None
     (cascade-continuation per internal notes)."""
     from orthonym.rules.inorganic_acids import name_inorganic_acid
     return name_inorganic_acid(mol)
 
 
 def _is_mononuclear_hydride(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """ a phase/7 / /; priority 45 (after
+    """ a phase/7 (/ /); priority 45 (after
     INORGANIC_ACID@40 so an oxoacid is never claimed here, before ORGANOMETALLIC@50
     so a Group-15 As/Sb/Bi parent hydride is named substitutively, not as ORGM).
 
@@ -2170,7 +2170,7 @@ def _is_mononuclear_hydride(mol, smiles, canonical_smiles, features=None, **kwar
 
 
 def _handle_mononuclear_hydride(mol, smiles, canonical_smiles, features=None, **kwargs) -> Optional[str]:
-    """Return the λ-convention mononuclear-hydride PIN /, else
+    """Return the λ-convention mononuclear-hydride PIN (/), else
     None (cascade-continuation per internal notes)."""
     from orthonym.rules.mononuclear_hydrides import name_mononuclear_hydride
     return name_mononuclear_hydride(mol)
@@ -2194,7 +2194,7 @@ def _handle_chalcogen_chain(mol, smiles, canonical_smiles, features=None, **kwar
 def _is_polychalcogen_oxide(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
     """W3-P13; priority 46.5. A di-/polysulfoxide-sulfone: a chain
     of >=2 identical S/Se/Te (each lambda4/lambda6) every one bearing >=1 =O
-    (CH3-S(=O)-S(=O)-CH3 ->...disulfane-1,2-dione). PURE graph classifier,
+    (CH3-S(=O)-S(=O)-CH3 -> ...disulfane-1,2-dione). PURE graph classifier,
     fail-closed."""
     if mol is None:
         return False
@@ -2210,7 +2210,7 @@ def _handle_polychalcogen_oxide(mol, smiles, canonical_smiles, features=None, **
 
 
 def _is_polyazane(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """ a phase /.3); priority 47. A polyazane-family parent hydride
+    """ a phase; priority 47. A polyazane-family parent hydride
     (hydrazine/diazene/triazane/azo). PURE graph classifier, fail-closed."""
     if mol is None:
         return False
@@ -2219,13 +2219,13 @@ def _is_polyazane(mol, smiles, canonical_smiles, features=None, **kwargs) -> boo
 
 
 def _handle_polyazane(mol, smiles, canonical_smiles, features=None, **kwargs) -> Optional[str]:
-    """Return the polyazane-family PIN /.3), else None (cascade-continuation)."""
+    """Return the polyazane-family PIN, else None (cascade-continuation)."""
     from orthonym.rules.polyazane import name_polyazane
     return name_polyazane(mol)
 
 
 def _is_free_homonuclear_g14_hydride(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """Wave-3 /; priority 47.7. A free homonuclear Group-14
+    """Wave-3 (/); priority 47.7. A free homonuclear Group-14
     catenated parent hydride (disilane / trisilane / digermene). PURE graph
     classifier, fail-closed."""
     if mol is None:
@@ -2235,8 +2235,8 @@ def _is_free_homonuclear_g14_hydride(mol, smiles, canonical_smiles, features=Non
 
 
 def _handle_free_homonuclear_g14_hydride(mol, smiles, canonical_smiles, features=None, **kwargs) -> Optional[str]:
-    """Return the free homonuclear Group-14 catenated-hydride PIN /
-    , else None (cascade-continuation per internal notes)."""
+    """Return the free homonuclear Group-14 catenated-hydride PIN (/
+    ), else None (cascade-continuation per internal notes)."""
     from orthonym.rules.multiplicative import name_free_homonuclear_group14_hydride
     return name_free_homonuclear_group14_hydride(mol)
 
@@ -2331,7 +2331,7 @@ def _handle_ylide(mol, smiles, canonical_smiles, features=None,
 
 def _is_heterone(mol, smiles, canonical_smiles, features=None,
                  **kwargs) -> bool:
-    """Wave-2 completion C /; priority 48.4. Si/Ge/P/As
+    """Wave-2 completion C (/); priority 48.4. Si/Ge/P/As
     =O heterone parents (dimethylsilanone). PURE graph classifier."""
     if mol is None:
         return False
@@ -2363,7 +2363,7 @@ def _handle_sulfine(mol, smiles, canonical_smiles, features=None,
 
 def _is_pseudoketone_hetero(mol, smiles, canonical_smiles, features=None,
                             **kwargs) -> bool:
-    """Wave-2 completion C (b)/; priority 48.6. Acyl
+    """Wave-2 completion C (/); priority 48.6. Acyl
     on Si/Ge/P/As hub (1-silylethan-1-one). PURE graph classifier."""
     if mol is None:
         return False
@@ -2430,7 +2430,7 @@ def _handle_heteroimine(mol, smiles, canonical_smiles, features=None,
 
 def _is_lambda_sulfane_imine_oxide(mol, smiles, canonical_smiles, features=None,
                                    **kwargs) -> bool:
-    """W3-P13 -.8); priority 48.75. Mononuclear S/Se/Te hub of
+    """W3-P13 (-.8); priority 48.75. Mononuclear S/Se/Te hub of
     non-standard valence bearing >=1 imine (=N-H/=N-R) plus optional =O and
     organyls: sulfimide/sulfoximide/sulfonediimine/sulfur di-/tri-imide
     (S,S-diethyl-N-phenyl-lambda4-sulfanimine). PURE graph classifier."""
@@ -2448,7 +2448,7 @@ def _handle_lambda_sulfane_imine_oxide(mol, smiles, canonical_smiles, features=N
 
 def _is_ring_chalcogen_oxide(mol, smiles, canonical_smiles, features=None,
                              **kwargs) -> bool:
-    """Wave-2 completion /; priority 49.5. A neutral ring
+    """Wave-2 completion (/); priority 49.5. A neutral ring
     S/Se/Te bearing 1-2 exocyclic =O on an otherwise-bare nameable ring system
     (dibenzothiophene 5-oxide / 5,5-dioxide). Fail-closed classifier+namer."""
     if mol is None:
@@ -2466,7 +2466,7 @@ def _handle_ring_chalcogen_oxide(mol, smiles, canonical_smiles, features=None,
 
 
 def _is_chalcone(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """; priority 49.9. A (E)-chalcone with ring substituents of the classes the retained name
+    """priority 49.9. A (E)-chalcone with ring substituents of the classes the retained name
     takes ('2',4'-dihydroxy-3,3'-dimethoxychalcone'); the bare chalcone is the retained table's. PURE graph
     classifier, fail-closed."""
     from orthonym.rules.chalcones import name_substituted_chalcone
@@ -2498,7 +2498,7 @@ def _handle_cyclic_polyester(mol, smiles, canonical_smiles, features=None,
 
 
 def _is_azine_nitrogen_suffix(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """ added hydrogen for a suffix on the ring nitrogen of an azine; priority 49.65."""
+    """added hydrogen for a suffix on the ring nitrogen of an azine; priority 49.65."""
     from orthonym.rules.ring_nitrogen_suffix import name_azine_nitrogen_suffix
     return mol is not None and name_azine_nitrogen_suffix(mol) is not None
 
@@ -2570,7 +2570,7 @@ def _handle_nitramide_substituted(mol, smiles, canonical_smiles, features=None, 
 
 def _is_n_hetero_amine(mol, smiles, canonical_smiles, features=None,
                        *, _style: str = "pin", **kwargs) -> bool:
-    """; priority 98000. An amine, carboxamide or sulfonamide whose nitrogen carries one
+    """priority 98000. An amine, carboxamide or sulfonamide whose nitrogen carries one
     azido, alkoxy/sulfanyl-type or (on an amide) nitro, nitroso or halogen group. Predicate-IS-handler:
     it asks the namer the handler asks, so it is True only for a shape the handler names."""
     if mol is None:
@@ -2587,7 +2587,7 @@ def _handle_n_hetero_amine(mol, smiles, canonical_smiles, features=None, *,
 
 
 def _is_catenated_hydride(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """Wave-2 completion /; priority 47.5. An alternating
+    """Wave-2 completion (/); priority 47.5. An alternating
     homonuclear Group-14 OR Group-15 hub + bridge catenated hydride
     (disiloxane/trisiloxane/disilazane/diphosphaselenane). PURE graph
     classifier, fail-closed."""
@@ -2605,7 +2605,7 @@ def _handle_catenated_hydride(mol, smiles, canonical_smiles, features=None, **kw
 
 
 def _is_heterochalcogen_aba(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """W3-P14 /; priority 47.55. A pure-chalcogen a[ba]n
+    """W3-P14 (/); priority 47.55. A pure-chalcogen a[ba]n
     parent hydride (HS-O-SH -> dithioxane, CH3-S-O-S-CH3 -> dimethyldithioxane).
     PURE graph classifier, fail-closed; pre-empts SKELETAL_REPLACEMENT."""
     if mol is None:
@@ -2615,7 +2615,7 @@ def _is_heterochalcogen_aba(mol, smiles, canonical_smiles, features=None, **kwar
 
 
 def _handle_heterochalcogen_aba(mol, smiles, canonical_smiles, features=None, **kwargs) -> Optional[str]:
-    """Return the pure-chalcogen a[ba]n PIN /: dithioxane),
+    """Return the pure-chalcogen a[ba]n PIN (/ dithioxane),
     else None (cascade-continuation)."""
     from orthonym.rules.catenated_hydrides import name_heterochalcogen_aba
     return name_heterochalcogen_aba(mol)
@@ -2656,7 +2656,7 @@ def _handle_pnictogen_carboxylic_acid(mol, smiles, canonical_smiles, features=No
 
 
 def _is_mononuclear_hydride_added_carbon(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """v52 P3 /; priority 47.66. An added-carbon
+    """v52 P3 (/); priority 47.66. An added-carbon
     -carbaldehyde/-carbonitrile on a bare Si/Ge/Sn/Pb/P/As/Sb/Bi parent hydride
     (H2P-CHO -> phosphanecarbaldehyde, H3Si-CN -> silanecarbonitrile). PURE
     graph classifier, fail-closed."""
@@ -2668,7 +2668,7 @@ def _is_mononuclear_hydride_added_carbon(mol, smiles, canonical_smiles, features
 
 def _handle_mononuclear_hydride_added_carbon(mol, smiles, canonical_smiles, features=None, **kwargs) -> Optional[str]:
     """Return the added-carbon -carbaldehyde/-carbonitrile PIN on a bare
-    Group-14/-15 parent hydride /, else None
+    Group-14/-15 parent hydride (/), else None
     (cascade-continuation)."""
     from orthonym.rules.mononuclear_hydrides import name_mononuclear_hydride_added_carbon
     return name_mononuclear_hydride_added_carbon(mol)
@@ -2680,7 +2680,7 @@ def _handle_organometallic(mol, smiles, canonical_smiles, features=None, *,
 
     Cascade-continuation on None per internal notes: if name_organometallic
     returns None (compound not actually ORGM or cannot be named), the CFR
-    cascade falls through to SALT@100 →... → GENERAL.
+    cascade falls through to SALT@100 → ... → GENERAL.
     """
     from orthonym.assembly.default_tier_offer import default_tier_first, defer_handler, handler_admitted
     from orthonym.assembly.default_tier_scope import wider_tier_running
@@ -2688,7 +2688,7 @@ def _handle_organometallic(mol, smiles, canonical_smiles, features=None, *,
     from orthonym.assembly.strict_ring_prefix import principal_group
     from orthonym.perception.metals import has_only_class_2_metals
     # (the Blue Book): a compound of the elements of Groups 13 through 16 is named substitutively, and
-    # (Table 4.1,:18158) puts a principal characteristic group (a suffix: classes 1-20) above the compound
+    # (Table 4.1) puts a principal characteristic group (a suffix: classes 1-20) above the compound
     # classes of those elements (classes 22-34): '3-[(trimethylsilyl)oxy]propan-1-amine', not
     # '(3-aminopropoxy)tri(methyl)silane'. The routes after this handler name the molecule on the carbon parent; where
     # the wider tier runs, the organometallic reading stays the last offer (:func:`defer_handler`).
@@ -2731,8 +2731,8 @@ _register_dispatch(
 
 
 # --- a phase/7: MONONUCLEAR_HYDRIDE at priority 45 (intercepts BETWEEN ---
-# INORGANIC_ACID@40 and ORGANOMETALLIC@50). A mononuclear parent hydride /
-# /: an all-halogen hub on any of S/Se/Te/P/As/Sb/Bi/I (SF6 ->
+# INORGANIC_ACID@40 and ORGANOMETALLIC@50). A mononuclear parent hydride (/
+# /): an all-halogen hub on any of S/Se/Te/P/As/Sb/Bi/I (SF6 ->
 # hexafluoro-lambda6-sulfane, PF5 -> pentafluoro-λ5; standard valence PCl3 ->
 # trichlorophosphane, SF2 -> difluorosulfane, AsCl3 -> trichloroarsane), OR an
 # organyl/bare Group-15 As/Sb/Bi hub (C[As](C)C -> trimethylarsane, [AsH3] ->
@@ -2785,7 +2785,7 @@ _register_dispatch(
 
 
 # --- a phase: POLYAZANE at priority 47 (after CHALCOGEN_CHAIN@46). ---
-# The polyazane parent-hydride family /: NN -> hydrazine,
+# The polyazane parent-hydride family (/): NN -> hydrazine,
 # N=N -> diazene, NNN -> triazane, N=NN -> triazene, CN=NC -> dimethyldiazene,
 # PhN=NPh -> diphenyldiazene (all 'unknown' before this phase). Graph classifier
 # over N-N bonds; fail-closed on amines/diamines/hydroxylamine/hydrazones/azides;
@@ -2801,9 +2801,9 @@ _register_dispatch(
 
 # --- Wave-2 completion: CATENATED_HYDRIDE at priority 47.5 (after POLYAZANE@47, ---
 # before DINUCLEAR_HYDRIDE@48 / ORGM@50). Alternating homonuclear Group-14 OR
-# Group-15/bridge catenated parent hydride /: [SiH3]O[SiH3]
+# Group-15/bridge catenated parent hydride (/): [SiH3]O[SiH3]
 # -> disiloxane, [SiH3]O[SiH2]O[SiH3] -> trisiloxane, [SiH3]N[SiH3] -> disilazane,
-# [SnH3]O[SnH3] -> distannoxane, P[Se]P -> diphosphaselenane (BB 8020 PIN). These
+# [SnH3]O[SnH3] -> distannoxane, P[Se]P -> diphosphaselenane (the Blue Book PIN). These
 # are exactly what skeletal_replacement Gate 3b declines (terminal Group-14/15)
 # to avoid the dimethoxysilane structure-loss. Graph classifier, fail-closed;
 # cascade-continuation on None. ---
@@ -2819,7 +2819,7 @@ _register_dispatch(
 
 # --- W3-P14: HETEROCHALCOGEN_ABA at priority 47.55 (after CATENATED_HYDRIDE@47.5, ---
 # before HOMONUCLEAR_PNICTOGEN_CHAIN@47.6). A pure-chalcogen a[ba]n parent hydride
-# /: HS-O-SH -> dithioxane, CH3-S-O-SH -> methyldithioxane,
+# (/): HS-O-SH -> dithioxane, CH3-S-O-SH -> methyldithioxane,
 # CH3-S-O-S-CH3 -> dimethyldithioxane. These preselected parent hydrides receive
 # the PIN and MUST pre-empt SKELETAL_REPLACEMENT (CH3-S-O-S-CH3 would else be
 # the valid-but-non-PIN '3-oxa-2,4-dithiapentane'). NARROW (every backbone atom a
@@ -2876,7 +2876,7 @@ _register_dispatch(
 # --- v52 P3 T6: MONONUCLEAR_HYDRIDE_ADDED_CARBON at priority 47.66 (right ---
 # after PNICTOGEN_CARBOXYLIC_ACID@47.65, before FREE_HOMONUCLEAR_G14_HYDRIDE@47.7).
 # An added-carbon -carbaldehyde/-carbonitrile on a bare Si/Ge/Sn/Pb/P/As/Sb/Bi
-# parent hydride the Blue Book / the Blue Book): H2P-CHO ->
+# parent hydride (the Blue Book): H2P-CHO ->
 # phosphanecarbaldehyde, H3Si-CN -> silanecarbonitrile. Runs AHEAD of the
 # generic chain namer (GENERAL), which otherwise picks the CHO/CN carbon
 # as a one-carbon parent and emits the non-PIN '1-phosphanylmethanal' /
@@ -2895,7 +2895,7 @@ _register_dispatch(
 
 # --- Wave-3: FREE_HOMONUCLEAR_G14_HYDRIDE at priority 47.7 (after ---
 # CATENATED_HYDRIDE@47.5, before DINUCLEAR_HYDRIDE@48 / ORGM@50). A free-molecule
-# homonuclear Group-14 catenated parent hydride /: disilane,
+# homonuclear Group-14 catenated parent hydride (/): disilane,
 # trisilane, digermane, and the unsaturated digermene / disilene. These
 # reached the terminal 'inorganic compound (not supported)' fallback before
 # (detect_metal_complex declines the multimetal single fragment, ORGM@50 never
@@ -2912,7 +2912,7 @@ _register_dispatch(
 
 # --- a phase: DINUCLEAR_HYDRIDE at priority 48 (after POLYAZANE@47, before ---
 # ORGANOMETALLIC@50). A two-atom Group-14/Group-15 catenated parent hydride
-# two-class-2-metal substitutive): [GeH3][SbH2] -> germylstibane,
+# (two-class-2-metal substitutive): [GeH3][SbH2] -> germylstibane,
 # [SiH3][AsH2] -> silylarsane, [PbH3][BiH2] -> plumbylbismuthane (Group-15 is the
 # -senior parent; Group-14 is the -yl substituent). All 'X compound (not
 # supported)' before this phase (detect_metal_complex returns None for the
@@ -3010,7 +3010,7 @@ _register_dispatch(
 )
 # --- W3-P13: LAMBDA_SULFANE_IMINE_OXIDE at priority 48.75 (after HETEROIMINE@48.7,
 # before KETENE@49). The mononuclear lambda-sulfane imine/oxide family
-# -.8): a single non-ring S/Se/Te hub of non-standard valence bearing
+# (-.8): a single non-ring S/Se/Te hub of non-standard valence bearing
 # >=1 imine (=N-H/=N-R) plus optional =O and organyls — sulfimide / sulfonediimine
 # / sulfoximide / sulfur di-/tri-imide. =O outranks =N: oxo -> -one/-dione
 # suffix + (R-imino) prefix; imine-only -> -imine/-diimine/-triimine suffix. All
@@ -3046,7 +3046,7 @@ _register_dispatch(
 # --- Wave-2 completion: RING_CHALCOGEN_OXIDE at priority 49.5 (after
 # KETENE@49, before ORGANOMETALLIC@50). A neutral ring S/Se/Te with 1-2
 # exocyclic =O on an otherwise-bare ring system, named additively on the
-# intact ring parent /: dibenzo[b,d]thiophene 5-oxide /
+# intact ring parent (/): dibenzo[b,d]thiophene 5-oxide /
 # 5,5-dioxide (the ring-S sibling of pyridine 1-oxide). The de-oxidised base
 # must resolve both a name AND an authoritative chalcogen locant; anything
 # else cascades. Fail-closed; cascade-continuation on None. ---
@@ -3059,7 +3059,7 @@ _register_dispatch(
 )
 # --- W2E-P1FG: HYDRO_FUSED_PEROXOL at priority 49.6 (before ORGM@50). The
 # -OOH suffix on an sp3 carbon of a partially saturated fused carbocycle
-# (1,2,3,4-tetrahydronaphthalene-1-peroxol, BB verbatim — the
+# (1,2,3,4-tetrahydronaphthalene-1-peroxol, BB verbatim) — the
 # fallback ring-parent path silently DROPPED the -OOH before this. Fail-
 # closed classifier+namer; cascade-continuation on None. ---
 _register_dispatch(
@@ -3078,7 +3078,7 @@ _register_dispatch(
 )
 # --- W2E-D3: THIOIMIDE at priority 49.7 (after HYDRO_FUSED_PEROXOL@49.6,
 # before ORGM@50). The acyclic N-H thioimide R-C(=S)-NH-C(=S)-R' (BB verbatim
-#: CH3-CS-NH-CS-CH3 -> N-(ethanethioyl)ethanethioamide). The
+# CH3-CS-NH-CS-CH3 -> N-(ethanethioyl)ethanethioamide). The
 # O-imide analogue is named by the decomposition engine, which never reaches
 # the thio case because its amide-bond SMARTS requires C(=O); this dedicated
 # graph classifier + namer fills exactly that gap. Fail-closed; cascade-
@@ -3098,7 +3098,7 @@ _register_dispatch(
 # a fragment, dropping the nitro-amide unit -- 'unknown organic compound'
 # after). Mirrors THIOIMIDE's excise/N-substituent-cascade pattern
 #. NAZ: the same route names the amides of every other
-# acid -- nitrous amide and the amides of the halogen acids,.
+# acid -- nitrous amide and the amides of the halogen acids.
 # Fail-closed; cascade-continuation on None. ---
 _register_dispatch(
     class_id=StoutClass.NITRAMIDE_SUBSTITUTED, priority=49.75, tier=1,
@@ -3110,7 +3110,7 @@ _register_dispatch(
 )
 # --- CHALCONE at priority 49.9 (after CYCLIC_POLYESTER@49.8, before ORGANOMETALLIC@50). The
 # (E)-1,3-diarylprop-2-en-1-one of two benzene rings with hydroxy / alkoxy / sulfanyl / amino ring
-# substituents is named on the retained parent, '2',4'-dihydroxy-3,3'-dimethoxychalcone (PIN)').
+# substituents is named on the retained parent ('2',4'-dihydroxy-3,3'-dimethoxychalcone (PIN)').
 # Graph classifier, fail-closed; cascade-continuation on None. ---
 _register_dispatch(
     class_id=StoutClass.CHALCONE, priority=49.9, tier=1,
@@ -3140,8 +3140,8 @@ _register_dispatch(
 # Per internal notes: ferrocene/ruthenocene/all sandwich complexes are
 # dot-separated [M+n].[ligand-]...[ligand-] SMILES that would otherwise
 # route to SALT@100 and produce nonsense (verified empirically:
-# Orthonym.name('[Fe+2].c1cc[cH-]c1.c1cc[cH-]c1') returns
-# 'iron(II) dipentanide' today; Orthonym.name('C[Li]') returns
+# Orthonym().name('[Fe+2].c1cc[cH-]c1.c1cc[cH-]c1') returns
+# 'iron(II) dipentanide' today; Orthonym().name('C[Li]') returns
 # 'methane'; etc. per RESEARCH executive summary line 89).
 # Priority 50 sits BELOW the prior CFR minimum (SALT@100); free per a phase
 # audit log. Cascade-continuation on None preserved per.
@@ -3411,7 +3411,7 @@ _register_dispatch(
 # radical centres: 'trisulfanediide', 'alumaniumyl', 'λ4-sulfanyl', 'azanebis(ylium)' (rules/hydride_ions.py).
 # Carbon-free: preselected at most; the read-back decides. Fail-closed; cascade-continuation on None. ---
 def _is_hydride_ion(mol, smiles, canonical_smiles, features=None, **kwargs) -> bool:
-    """A homogeneous parent-hydride chain with ionic and/or radical centres to."""
+    """A homogeneous parent-hydride chain with ionic and/or radical centres (to)."""
     if mol is None:
         return False
     from orthonym.rules.hydride_ions import name_hydride_ion
@@ -3448,5 +3448,5 @@ _register_dispatch(
     side_effect_inventory=(),
 )
 
-# --- Lock the table at module-import end (; mutation prevention) ---
+# --- Lock the table at module-import end (mutation prevention) ---
 _REGISTRATION_FROZEN = True

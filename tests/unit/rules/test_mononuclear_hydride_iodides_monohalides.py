@@ -1,6 +1,6 @@
 """Iodides and monohalides of a mononuclear parent hydride.
 
- "Halogen atoms attached to heteroatoms" (the Blue Book),: "The prefixes 'bromo', 'chloro',
+"Halogen atoms attached to heteroatoms" (the Blue Book), "The prefixes 'bromo', 'chloro',
 'fluoro', and 'iodo' are used to name halogen compounds when the halogen atoms are attached to B, Al, In, Ga, Tl, Si,
 Ge, Sn, Pb, and Bi." Iodine is a hub element of its own (λ3-iodane), so an iodide had several hub atoms and no name; a
 terminal iodine is now an 'iodo' substituent of the one hub that is no halogen. A hub that is no halogen takes one
@@ -47,8 +47,8 @@ def test_a_diatomic_interhalogen_is_still_not_named_here(smiles):
 
 @pytest.mark.opsin_gate
 def test_a_one_halogen_sulfur_hub_gives_no_pin():
-    """ names halogen compounds with halogen prefixes only on B, Al, In, Ga, Tl, Si, Ge, Sn, Pb, Bi; 'CH3-S-Cl
-    methyl thiohypochlorite (PIN; see ' (the Blue Book), so a chlorosulfanyl prefix is no PIN."""
+    """names halogen compounds with halogen prefixes only on B, Al, In, Ga, Tl, Si, Ge, Sn, Pb, Bi; 'CH3-S-Cl
+    methyl thiohypochlorite (PIN; see)' (the Blue Book), so a chlorosulfanyl prefix is no PIN."""
     from orthonym import cli
     smiles = "ClSC1CCCC2CCCCC12"
     assert cli._tiered_namer("pin", "pin").name_tiered(smiles)["tier"] == "abstain"
@@ -59,7 +59,7 @@ def test_a_one_halogen_sulfur_hub_gives_no_pin():
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles", ["IS(I)(I)C1CCCC2CCCCC12", "IS(I)(I)(I)(I)C1CCCC2CCCCC12"])
 def test_an_iodo_sulfur_group_of_a_larger_molecule_gives_no_pin(smiles):
-    """ (the Blue Book): halogens on phosphorus or chalcogen atoms make acid halides or esters of inorganic
+    """(the Blue Book): halogens on phosphorus or chalcogen atoms make acid halides or esters of inorganic
     acids; the iodide rule names such a hub only as a carbon-free compound or part, never as the group of a larger one."""
     from orthonym import cli
     assert cli._tiered_namer("pin", "pin").name_tiered(smiles)["tier"] == "abstain"

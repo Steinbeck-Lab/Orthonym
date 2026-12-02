@@ -7,7 +7,7 @@ used to paper over those cases, that ``None`` is honest and load-bearing.
 Eight of the seventeen call sites consumed it as::
 
     sub_name = _name_r_group(mol, nidx, exclude_atoms=core)
-    if sub_name: # <-- the refusal vanishes here
+    if sub_name:                      # <-- the refusal vanishes here
         n_subs.append(sub_name)
 
 which is indistinguishable, downstream, from a nitrogen that never carried a
@@ -100,7 +100,7 @@ def _heavy(smiles):
 def test_helper_refuses_rather_than_shortening_the_list():
     """A refused substituent yields None -- NOT a shorter list.
 
-    This is the whole point of the helper: ```` must keep meaning "this
+    This is the whole point of the helper: ``[]`` must keep meaning "this
     nitrogen is genuinely unsubstituted", so the refusal needs its own value.
     """
     mol = Chem.MolFromSmiles(UREA_R3)
@@ -118,7 +118,7 @@ def test_helper_refuses_rather_than_shortening_the_list():
 
 
 def test_helper_returns_empty_list_for_a_genuinely_unsubstituted_nitrogen():
-    """ and None must not be conflated in the other direction either."""
+    """[] and None must not be conflated in the other direction either."""
     mol = Chem.MolFromSmiles("NC(=O)N")           # urea itself
     core_match = mol.GetSubstructMatch(Chem.MolFromSmarts("[NX3][CX3](=O)[NX3]"))
     n1, c, o, n2 = core_match
@@ -161,8 +161,8 @@ def test_carbamic_acid_builder_refuses_instead_of_dropping_the_phosphate_arm():
     arm, so it no longer refuses: it must name ALL 11 heavy atoms, never the bare
     parent. Spelling: (the Blue Book) retains 'carbamic acid'
     with substitution allowed and cites its N-substituents without a locant --
-    '(CH3)2N-COOH dimethylcarbamic acid (PIN)' (:30762), 'phenylcarbamic acid
-    (PIN)' (:6798). OPSIN 2.9.0 full-InChIKey exact (TRIAGE 'Suite fix --
+    '(CH3)2N-COOH dimethylcarbamic acid (PIN)', 'phenylcarbamic acid
+    (PIN)'. OPSIN 2.9.0 full-InChIKey exact (TRIAGE 'Suite fix --
     j5-pin-labels-b').
     """
     features = _features_for(CARBAMIC_PHOSPHATE, "_name_carbamic_acid")

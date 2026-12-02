@@ -7,17 +7,17 @@ Plan-02 fallthrough gap so dispatch_inner first-match-AND-succeeds-wins
 
 LIFT SOURCE: composer.py:951-1055 chain-fallback section (verbatim, with
 helper calls re-routed from local composer scope to
-``from._handler_shared import _generate_chain_parent, _generate_ring_parent,
+``from ._handler_shared import _generate_chain_parent, _generate_ring_parent,
 _generate_suffix, _generate_prefixes, _generate_stereodescriptors,
 _assemble_fragments``; final ``return candidate_name`` replaced by a
-pool-carried ``NamingResult(name=best.name, tree=best.tree,...)``).
+pool-carried ``NamingResult(name=best.name, tree=best.tree, ...)``).
 
 IUPAC cite: + + (catch-all substitutive nomenclature).
 
 a phase SCORE-01: emits a STRUCTURED NameTreeNode derived from its own
 fragment list via ``fragments_to_tree`` (Path A), attached through the
 CandidatePool ``tree=`` carry. The returned tree is read off the winning
-candidate (``best.tree``) so a higher-priority handler's win is never
+candidate (``best().tree``) so a higher-priority handler's win is never
 mislabelled with a general_acyclic tree.
 
 CRITICAL: this handler lifts ONLY the chain-fallback section. The
@@ -100,7 +100,7 @@ def name_general_acyclic(
     )
 
     # === Body: verbatim lift of composer.py:951-1055 (chain-fallback section) ===
-    # A principal ester is named by functional class, 'alkyl alkanoate', the Blue Book): one
+    # A principal ester is named by functional class, 'alkyl alkanoate' (the Blue Book): one
     # substitutive name here drops the alcohol. Off-chain amides likewise: decline, the decomposition engine names them.
     from ...rules.polyfunctional_parts import chain_fallback_declines
     if chain_fallback_declines(features):
@@ -169,7 +169,7 @@ def name_general_acyclic(
         if stereo:
             fragments.append(stereo)
     # an imidic, sulfonimidic or hydroxamic acid cites the substituent of its N among the prefixes and, on a ring, the
-    # descriptor of its C=N; ``rules/n_substituted_acids.py``)
+    # descriptor of its C=N (``rules/n_substituted_acids.py``)
     fragments = with_n_group_fragments(features, fragments)
     if fragments is None:
         return None
@@ -295,7 +295,7 @@ def name_general_acyclic(
         return None  # task-W2 Witness-B: name silently DROPPED atoms → decline
     # A measured complete atom partition (every heavy atom bound to a fragment of
     # this name) replaces the pool's character-count RATIO_REJECT_FLOOR, which is
-    # only a stand-in for coverage: numerical-term parent names with
+    # only a stand-in for coverage: numerical-term parent names (with
     # Table 1.4, the Blue Book) are short by design -- 'octacontane' is
     # 11 characters for 80 carbons (ratio 0.092 < 0.10) and 'pentactane' 10 for
     # 500 -- so the floor threw the only candidate away and the engine abstained on
@@ -304,15 +304,15 @@ def name_general_acyclic(
     _coverage_measured = _coverage is not None and _coverage.ok
 
     # a phase: route chain-naming through pool.
-    # pool.best returns the first direct-return winner, else the FIRST added
+    # pool.best() returns the first direct-return winner, else the FIRST added
     # candidate. If a higher-priority handler already added one above,
-    # pool.best is that one (chain naming computed but not returned).
-    # If no other handler fired (this is the only candidate), pool.best
+    # pool.best() is that one (chain naming computed but not returned).
+    # If no other handler fired (this is the only candidate), pool.best()
     # is the chain candidate.: chain has priority=fallback in 145.1
     # (preserves byte-identical); a phase raises priority for competition.
     pool = get_current_pool()
     # a phase SCORE-01: derive a structured tree from the SAME fragment list
-    # built above and attach it to the chain candidate. Reading best.tree
+    # built above and attach it to the chain candidate. Reading best().tree
     # (NOT the local `tree`) guarantees the returned tree corresponds to the
     # RETURNED name: if a higher-priority handler's candidate wins, best.tree is
     # that handler's tree (or None -> coarse-bucket counted in Plan 04), never a
@@ -333,7 +333,7 @@ def name_general_acyclic(
     # acyclic parent). Per the -04 handler contract ("return None on
     # gate-fail, never raise"), return None to cascade rather than crash on
     # ``best.name`` — that AttributeError was masked by name_compound's broad
-    # except but propagated raw (NoneType.name) through the direct.name /
+    # except but propagated raw (NoneType .name) through the direct .name() /
     # raise_on_limit API.
     if best is None:
         return None

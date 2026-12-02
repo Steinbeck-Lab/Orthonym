@@ -1,11 +1,11 @@
 """Roadmap item 12a (task t4): a nitrile carbon is a 'cyano' branch, not a chain member.
 
 The nitrile carbon of R-C#N was walked into the chain spine and its nitrogen left as the off-spine
-'1-azamethan-1-ylidyne' (an 'a' chain ending on N,, the Blue Book, section
- General rules). "When a group is present that has priority for citation as the principal
-characteristic group..., the –CN group is designated by the preferred prefix 'cyano'"
-,:34734). Only a carbon R qualifies: a cyanate or a thiocyanate has its own prefixes
-,:30981; not built) and cyanogen is no 'cyano'.
+'1-azamethan-1-ylidyne' (an 'a' chain ending on N, the Blue Book, section
+General rules). "When a group is present that has priority for citation as the principal
+characteristic group ..., the –CN group is designated by the preferred prefix 'cyano'"
+. Only a carbon R qualifies: a cyanate or a thiocyanate has its own prefixes
+(not built) and cyanogen is no 'cyano'.
 """
 import pytest
 from rdkit import Chem
@@ -36,7 +36,7 @@ def test_a_cyanate_a_thiocyanate_and_cyanogen_keep_their_spelling(smiles, name):
 
 def test_the_chain_rung_keeps_the_methyl_spelling():
     """Under ``mechanical_forms(keep_forms={'chain'})`` the one-carbon parent is 'cyanomethyl',
-    not 'cyanomethan-1-yl' (a), the Blue Book)."""
+    not 'cyanomethan-1-yl' (the Blue Book)."""
     from orthonym.assembly.book_prefixes import mechanical_forms
     mol = Chem.MolFromSmiles("N#CCc1ccccc1")
     with mechanical_forms(keep_forms=frozenset({"chain"})):

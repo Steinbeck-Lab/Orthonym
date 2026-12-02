@@ -111,10 +111,10 @@ class TestPseudoasymmetric:
 # VERIFIED (rdCIPLabeler probe, 2026-06-02, per the "verify don't trust numbers"
 # directive / A1): the genuine pseudo-asymmetric set = the molecules where
 # rdCIPLabeler ITSELF assigns lowercase r/s on the WHOLE molecule. The fix
-#  defaults to that verdict, so these MUST keep lowercase (regression
+# defaults to that verdict, so these MUST keep lowercase (regression
 # gate, assert NOW). NOTE: the (1r,3r)-1-amino-3-fluorocyclobutane the SPEC
 # called a "false leak" is in fact GENUINE (rdCIPLabeler -> r,r; a 1,3-
-# disubstituted cyclobutane is pseudo-asymmetric per — OPSIN
+# disubstituted cyclobutane is pseudo-asymmetric per) — OPSIN
 # rejecting it in BOTH casings is OPSIN's documented CIP-sequence-rule
 # limitation, not ours. The ACTUAL false leak is the ceramide
 # cyclohexane-1,2,3,4,5,6-hexayl substituent series (name shows 2s/5r but
@@ -136,7 +136,7 @@ _GENUINE_PSEUDO_ASYM = [
 
 @pytest.mark.unit
 class TestSUB04GenuinePseudoAsymmetricCasing:
-    """The genuine lowercase set — the SUB-04 ZERO-regression gate (assert NOW)."""
+    """The genuine lowercase set — the ZERO-regression gate (assert NOW)."""
 
     @pytest.mark.parametrize("label,smiles", _GENUINE_PSEUDO_ASYM)
     def test_genuine_pseudo_keeps_lowercase_at_perception(self, label, smiles):

@@ -9,7 +9,7 @@ numberings tied on heteroatom locants; the old single-pick
 physical atom happened to sort first by RDKit atom index -- an artifact of
 input SMILES atom order, not chemistry (~4/12 random respellings of
 c1ncc2sccc2n1 gave the wrong 'thieno[2,3-e]pyrimidine' instead of the
-correct 'thieno[3,2-d]pyrimidine',: lowest letter).
+correct 'thieno[3,2-d]pyrimidine', lowest letter).
 
 Governing rule: "General principles" (the Blue Book).
 """

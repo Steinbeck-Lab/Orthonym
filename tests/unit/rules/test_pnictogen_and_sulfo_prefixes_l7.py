@@ -1,7 +1,7 @@
 """P and As groups and a junior sulfonic acid as prefixes beside a carboxylic acid, on chains, benzene and naphthalene.
 
 '4-(dihydroxyarsanyl)benzoic acid (PIN) [-COOH is senior to -As(OH)2]' (the Blue Book); 'dihydroxyphosphanyl
-(preselected prefix)',:36247); '3-(hydroxyphosphanyl)propanoic acid (PIN)' (:27272). (:18170): a
+(preselected prefix)'; '3-(hydroxyphosphanyl)propanoic acid (PIN)'.: a
 carboxylic acid is senior to a sulfonic acid, which is then the prefix 'sulfo'.
 """
 import pytest

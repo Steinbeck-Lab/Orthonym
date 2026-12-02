@@ -31,7 +31,7 @@ from orthonym.namer import name_compound
 
 
 # ============================================================================
-# Tests for get_bicyclo_numbering
+# Tests for get_bicyclo_numbering()
 # ============================================================================
 
 class TestBicycloNumbering:
@@ -109,7 +109,7 @@ class TestBicycloNumbering:
 
 
 # ============================================================================
-# Tests for get_bicyclo_substituents
+# Tests for get_bicyclo_substituents()
 # ============================================================================
 
 class TestBicycloSubstituents:
@@ -178,7 +178,7 @@ class TestBicycloSubstituents:
 
 
 # ============================================================================
-# Tests for detect_bicyclo_unsaturation
+# Tests for detect_bicyclo_unsaturation()
 # ============================================================================
 
 class TestBicycloUnsaturation:
@@ -225,7 +225,7 @@ class TestBicycloUnsaturation:
 
 
 # ============================================================================
-# Tests for Complete Bicyclo Naming via name_compound
+# Tests for Complete Bicyclo Naming via name_compound()
 # ============================================================================
 
 class TestCompleteBicycloNaming:
@@ -398,7 +398,7 @@ class TestBicycloNameFormat:
 
 class TestWSD01VonBaeyerFGSuffix:
     """-01 (a phase): a COOH/CN/CHO/amine on a von Baeyer cage emits the
-    correct FG suffix at the correct locant, not a phantom 'methyl' ,
+    correct FG suffix at the correct locant, not a phantom 'methyl',
     and the alcohol/amine are suffixes not prefixes (/)."""
 
     @pytest.mark.unit
@@ -432,10 +432,10 @@ class TestWSD01VonBaeyerFGSuffix:
         """: renamed from test_protect_camphor_retained, which asserted
         'camphor'. Camphor is a KETONE and the retained-ketone rule is a closed list
         that excludes it: (the Blue Book) makes chalcone "the only
-        retained name as a preferred IUPAC name", and (:28307) closes with
+        retained name as a preferred IUPAC name", and closes with
         "Substitutive names, systematically constructed, are the preferred IUPAC
         names for ketones". So the von Baeyer name this class builds IS the PIN --
-        and the Blue Book prints it verbatim at:52648,
+        and the Blue Book prints it verbatim at,
         "(1R,4R)-1,7,7-trimethylbicyclo[2.2.1]heptan-2-one".
         """
         assert (name_compound('CC1(C)C2CCC1(C)C(=O)C2')

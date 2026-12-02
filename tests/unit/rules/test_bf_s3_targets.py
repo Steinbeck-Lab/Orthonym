@@ -1,11 +1,11 @@
 """Slice S3 targets: suffixes that need hydrogen the mancude bridged parent does not have.
 
 Task S3.3: a ketone on a ring atom of the fused parent (indicated hydrogen that holds it,
-, or 'added indicated hydrogen',; S3.4: cyclic anhydrides, esters, amides
+or 'added indicated hydrogen'); S3.4: cyclic anhydrides, esters, amides
 and imides as pseudoketones; S3.5: a monovalent suffix or free valence on an atom
-with no hydrogen in the mancude parent. Blue Book rows (the Blue Book)::24792 '1,2,3,7,8,8a-
-hexahydro-4H-3a,7-methanoazulene-4,9-dione (PIN)',:24800 '5,6-dihydro-1H,3H,4H-3a,6a-
-methanocyclopenta[c]furan-1,3-dione (PIN)',:32535 'tetrahydro-4,8-ethanopyrano[4,3-c]pyran-
+with no hydrogen in the mancude parent. Blue Book rows (the Blue Book): '1,2,3,7,8,8a-
+hexahydro-4H-3a,7-methanoazulene-4,9-dione (PIN)', '5,6-dihydro-1H,3H,4H-3a,6a-
+methanocyclopenta[c]furan-1,3-dione (PIN)', 'tetrahydro-4,8-ethanopyrano[4,3-c]pyran-
 1,3,5,7-tetrone (PIN)'. The dev rows (a dev split 1, milestone1500 2, dev2000 4) and the class
 rows (census, the real-data sample, the pubchem10k imides) abstain at the PIN tier at the base
 or (S3.5) ship there a name that is not the book's form. Every expected name was read back by
@@ -59,7 +59,7 @@ CLASS_TARGETS = [
     pytest.param('C1[C@@H]2C[C@@H]3C[C@H]1CC(=[18O])[C@H]3C2',
                  '(2R,3aR,5S,7aS)-octahydro-7H-2,5-methanoinden-7-(18O)one'),  # sample
     pytest.param('C[C@@H]1CCC23CC[C@H](C2[C@@]1(C(C[C@@](C(=O)[C@@H]3C)(C)SC4=CC=C(C=C4)Cl)OCOC)C)OC',
-                 '(1R,4R,6R,9R,10R)-6-[(4-chlorophenyl)sulfanyl]-1-methoxy-8-(methoxymethoxy)-4,6,9,10-tetramethyloctahydro-3a,9-propanocyclopenta[8]annulen-5(4H)-one'),  # sample; '(methoxymethoxy)': Task S3.1b,
+                 '(1R,4R,6R,9R,10R)-6-[(4-chlorophenyl)sulfanyl]-1-methoxy-8-(methoxymethoxy)-4,6,9,10-tetramethyloctahydro-3a,9-propanocyclopenta[8]annulen-5(4H)-one'),  # sample; '(methoxymethoxy)': Task S3.1b
     pytest.param('O=C1[C@@H]2[C@H](C(=O)N1c1ccccc1O)[C@@H]1C=C[C@H]2C1',
                  '(3aR,4S,7R,7aS)-2-(2-hydroxyphenyl)-3a,4,7,7a-tetrahydro-1H-4,7-methanoisoindole-1,3(2H)-dione'),  # census
     pytest.param('O=C1C2C3CC(c4ccccc4)C(C3)C2C(=O)N1c1ccc(F)cc1',

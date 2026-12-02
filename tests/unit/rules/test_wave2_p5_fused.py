@@ -13,7 +13,7 @@ from tests.support.default_tier import (  # noqa: E402
 # molecules below the test asserts that decline, the strict path's name and label,
 # and the same name at the best-effort tier (tests/support/default_tier.py).
 # 'C1=CC2=CC=CC3=CC=CC(=C1)N23' left this list (issue 216): its PIN is the fusion name
-# 'pyrido[2,1,6-de]quinolizine', the pattern of '...[1,4]azaphosphinino[2,1,6-de]quinolizine (PIN)',
+# 'pyrido[2,1,6-de]quinolizine', the pattern of '...[1,4]azaphosphinino[2,1,6-de]quinolizine (PIN)' (
 # the Blue Book), which cites no interior locant.
 DEFAULT_TIER_DECLINES = frozenset({
     "C1=CC2=CC=CN3C=CC=C(C1)C23",
@@ -32,7 +32,7 @@ class TestWave2P5FusedVerify:
     """C5 fused rows already correct at HEAD — lock them against regression."""
 
     @pytest.mark.parametrize("smiles,expected", [
-        ("c1ccc2nc[nH]c2c1", "1H-1,3-benzimidazole"),          # (j)
+        ("c1ccc2nc[nH]c2c1", "1H-1,3-benzimidazole"),          #
     ])
     def test_already_correct(self, smiles, expected):
         assert _dt_name_compound(smiles) == expected
@@ -44,7 +44,7 @@ class TestWave2P5FusedVerify:
         ("c1ccc2ncccc2c1", "c1ccc2c(c1)nccc2"),
     ])
     def test_parent_selection_ab_order_invariant(self, s1, s2):
-        #: parent/orientation selection must not depend on the
+        # parent/orientation selection must not depend on the
         # RDKit atom order induced by the input SMILES spelling.
         assert _dt_name_compound(s1) == _dt_name_compound(s2)
 
@@ -60,7 +60,7 @@ class TestP52BenzoGhiPerylene:
 @pytest.mark.unit
 class TestP25MultiparentDifuranC:
     def test_benzo_difuran_c_prime(self):
-        #: multiparent name preferred to a fused-ring name.
+        # multiparent name preferred to a fused-ring name.
         # OPSIN-RT-verified: benzo[1,2-b:4,5-c']difuran -> c1cc2cc3cocc3cc2o1
         assert name_compound("c1cc2cc3cocc3cc2o1") == "benzo[1,2-b:4,5-c']difuran"
 
@@ -72,7 +72,7 @@ class TestP25MultiparentDifuranC:
 @pytest.mark.unit
 class TestP25MultiparentDifuranB:
     def test_benzo_difuran_b_prime(self):
-        #: multiparent, one interparent (benzene) component; primed letters, colon-separated.
+        # multiparent, one interparent (benzene) component; primed letters, colon-separated.
         # OPSIN-RT-verified: benzo[1,2-b:4,5-b']difuran -> c1cc2cc3occc3cc2o1
         assert name_compound("c1cc2cc3occc3cc2o1") == "benzo[1,2-b:4,5-b']difuran"
 
@@ -86,7 +86,7 @@ class TestP25MultiparentDifuranB:
 @pytest.mark.unit
 class TestP25MultiparentTriplePrimed:
     def test_dicyclobuta_difuran(self):
-        #: three+ interparent components, double-primed benzo interparent.
+        # three+ interparent components, double-primed benzo interparent.
         # OPSIN-RT-verified BB-verbatim PIN.
         expected = "benzo[1'',2'':3,4;4'',5'':3',4']dicyclobuta[1,2-b:1',2'-c']difuran"
         assert name_compound("O1C2=C(C=C1)C=1C2=CC2=C(C3=COC=C32)C1") == expected
@@ -94,7 +94,7 @@ class TestP25MultiparentTriplePrimed:
 
 @pytest.mark.unit
 class TestP25ParentSelectionTiebreakGtoJ:
-    """ (g)-(j) parent-selection tiebreaks. No OPSIN-parseable
+    """-(j) parent-selection tiebreaks. No OPSIN-parseable
     example isolates a (g)-(j) decision, so this locks: (1) the (a)-(f)-decided
     examples are unchanged after the stubs become computed; (2) the computed
     (g)-(j) fields are spelling-invariant (determinism-sensitive scorer)."""
@@ -130,7 +130,7 @@ class TestP25ParentSelectionTiebreakGtoJ:
 
 @pytest.mark.unit
 class TestP25InteriorAtomNumberingFailClosed:
-    """/.2.1/.2.2/.2.3/.3.3.2 — interior-atom numbering needs
+    """— interior-atom numbering needs
     superscript interior locants (3a^1 / 2a^1H). OPSIN 2.9 CANNOT parse any
     name carrying such a token (verified: '2a1H-cyclopenta[cd]pyrene' and
     'pyracylene' both yield blank), so a general interior-atom numbering has
@@ -139,7 +139,7 @@ class TestP25InteriorAtomNumberingFailClosed:
 
     The default tier names the parents the Blue Book prints, with the
     superscript locant of (the Blue Book,
-    '1,3a^1,4,9-tetraazaphenalene (PIN)':14491), and checks each name through
+    '1,3a^1,4,9-tetraazaphenalene (PIN)'), and checks each name through
     its twin spelling with the former locant ('1,9b,4,9-tetraazaphenalene');
     those rows are in tests/unit/rules/test_twin_interior.py. The two skeletons
     below are not printed, so they keep the contract.
@@ -227,12 +227,12 @@ class TestP25InteriorAtomNumberingFailClosed:
 
 @pytest.mark.unit
 class TestP25ThreeComponentOrthoPeri:
-    """ / — three-component ortho/peri-fused systems.
+    """/ — three-component ortho/peri-fused systems.
 
     REPRODUCE-FIRST DIVERGENCE (recorded): the plan's Task 8 premise was that
     the sibling p5_bridged plan builds these two targets and this plan only
     verifies. In fact p5_bridged DEFERRED both to the fusion engine (this plan):
-    its `test_trioxa_methano_cyclopentaazulene` is xfail'd "blocked on... p5_fused"
+    its `test_trioxa_methano_cyclopentaazulene` is xfail'd "blocked on ... p5_fused"
     and its `test_indeno_naphthalene_is_fusion_not_bridged` asserts the bridged
     constructor DECLINES so the fusion engine names it. Both PINs are
     OPSIN-RT-verified, so this plan CATALOGS them (closed-structure exact match,
@@ -252,17 +252,17 @@ class TestP25ThreeComponentOrthoPeri:
 
     def test_p25_5_header_skeleton_is_named_by_its_retained_parent(self, monkeypatch):
         # The skeleton of the header evidence has a fusion name of the ordinary class: the parent
-        # component is the senior one, (b) "a component containing the greater number of rings"
+        # component is the senior one, "a component containing the greater number of rings"
         # (the Blue Book; chrysene and triphenylene have four), (j) "the lower locants for the peripheral
-        # fusion carbon atoms" (:12418; chrysene 4a,4b,6a,10a,10b,12a against triphenylene 4a,4b,8a,8b,12a,12b),
-        # so 'benzo[g]chrysene' with 'benzo' lettered g:11911). The proposed
+        # fusion carbon atoms" (chrysene 4a,4b,6a,10a,10b,12a against triphenylene 4a,4b,8a,8b,12a,12b),
+        # so 'benzo[g]chrysene' with 'benzo' lettered g. The proposed
         # benzo[4,5-b]naphtho[2,3-d]anthracene parses to a DIFFERENT structure and is not built; the name
         # that is built reads back to the input's full InChIKey (fresh OPSIN call outside the engine).
         # Before DT4 F1 (change-asserted-value: the old value was 'declines' because no builder named a
         # four-ring hydrocarbon parent) this asserted a decline; with the retained-parent builder disabled it
         # declines again (test_bf_f1_carbocyclic_retained_parent.py, mutation test).
         # WHAT WOULD MAKE THIS WRONG: a seniority criterion between chrysene and triphenylene that
-        # (a)-(j) ranks the other way.
+        # -(j) ranks the other way.
         import orthonym.namer as _namer
         from tests.support.rt_assert import name_is_rt_exact
         if not _namer._validity_gate_jar_present():
@@ -277,18 +277,18 @@ class TestP25ThreeComponentOrthoPeri:
 @pytest.mark.unit
 class TestP31HeteroatomicRingAssembly:
     def test_bi_oxaphosphinine(self):
-        #: heteroatomic ring assembly named by a-replacement;
+        # heteroatomic ring assembly named by a-replacement;
         # low locants to ring junctions -> heteroatoms -> unsaturation.
         # OPSIN-RT-verified: 4,4'-bi-1,4-oxaphosphinine -> O1C=CP(C=C1)P1C=COC=C1
         # (leads L2, 2026-10-09: the spelling was '4,4'-bi(4H-1,4-oxaphosphinine)'.)
         # (the Blue Book): remaining saturated ring positions are designated as indicated
         # hydrogen "placed together with the appropriate locant(s) at the front of the name of
-        # the assembly" (:15599 '6H,6'H-2,2'-bipyran (PIN) (not 2,2'-bi-6H-pyran)'). The
-        # junction P holds no hydrogen, so no indicated hydrogen is cited (:15603
+        # the assembly" ('6H,6'H-2,2'-bipyran (PIN) (not 2,2'-bi-6H-pyran)'). The
+        # junction P holds no hydrogen, so no indicated hydrogen is cited (
         # '1,1'-bipyrrole (PIN) (no indicated hydrogen needed)'), and a component name that
-        # starts with a locant follows the multiplier after a hyphen (a),:6938 'to
+        # starts with a locant follows the multiplier after a hyphen ('to
         # separate locants from words or word fragments'; printed in the example of
-        #,:20912 '2,2'-bi-3,1,5-benzoxadiarsepine (PIN)').
+        # '2,2'-bi-3,1,5-benzoxadiarsepine (PIN)').
         # Earlier fixes kept: (1) stem 'oxaphosphine' -> 'oxaphosphinine' (HW Table 2.7 class 6C
         # '-inine' unsaturated ending).
         assert name_compound("O1C=CP(C=C1)P1C=COC=C1") == "4,4'-bi-1,4-oxaphosphinine"

@@ -1,7 +1,7 @@
 """Each acid word of an anhydride carries its own descriptors (program 20, 2026-11-08).
 
- "Mixed anhydrides" (the Blue Book) names an anhydride by its acid words; (:32376) gives
-'bis[(2S)-2-aminopropanoic] hexanedioic dianhydride', each acid word with its own descriptors; (:44643) puts a
+"Mixed anhydrides" (the Blue Book) names an anhydride by its acid words; gives
+'bis[(2S)-2-aminopropanoic] hexanedioic dianhydride', each acid word with its own descriptors; puts a
 descriptor before the part of the name it relates to. The engine used to put one block in front of the whole name:
 '(2S)-acetic 2-methylbutanoic anhydride' (labelled pin_verified, the descriptor on 'acetic') and
 '(2S)-methanesulfonic (2S)-2-methylbutanoic anhydride' (cited twice).

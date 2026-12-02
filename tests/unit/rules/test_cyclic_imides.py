@@ -1,6 +1,6 @@
-"""Tests for cyclic imides (IUPAC.
+"""Tests for cyclic imides (IUPAC).
 
- (the Blue Book): "Cyclic imides are preferably named as heterocyclic
+(the Blue Book): "Cyclic imides are preferably named as heterocyclic
 pseudoketones." The PIN is therefore the ring-DIONE, and the trivial imide
 names are general-nomenclature only:
   * succinimide -> pyrrolidine-2,5-dione (PIN, the Blue Book)
@@ -29,7 +29,7 @@ class TestCyclicImideRetainedNames:
     """Retained name lookup tests for cyclic imides."""
 
     def test_succinimide_demoted_to_general(self):
-        """: succinimide is general-only; the PIN retained lookup no
+        """succinimide is general-only; the PIN retained lookup no
         longer serves it (the systematic PIN pyrrolidine-2,5-dione wins), but it
         stays reachable via GENERAL_RETAINED_NAMES / --trivial."""
         canonical = Chem.CanonSmiles("O=C1CCC(=O)N1")
@@ -40,7 +40,7 @@ class TestCyclicImideRetainedNames:
         """Maleimide is demoted (PIN deny row): general nomenclature only."""
         # 2026-09-26 (pre-existing-failures plan, Task 12 fix a performance pass, item 4) change-asserted-value:
         # (the Blue Book) "Cyclic imides are preferably named as heterocyclic pseudoketones";
-        # "1H-pyrrole-2,5-dione (PIN) pyrrole-2,5-dione" (:33843); (:24721) added indicated
+        # "1H-pyrrole-2,5-dione (PIN) pyrrole-2,5-dione"; added indicated
         # hydrogen is not cited when the suffix pair only removes ring double bonds. OPSIN 2.9.0 RT exact.
         # Code-level mutation: without the deny row the lookup returns 'maleimide'.
         canonical = Chem.CanonSmiles("O=C1C=CC(=O)N1")
@@ -48,7 +48,7 @@ class TestCyclicImideRetainedNames:
         assert get_general_retained_name(canonical) == "maleimide"
 
     def test_glutarimide_demoted_to_general(self):
-        """: glutarimide is general-only; PIN is piperidine-2,6-dione."""
+        """glutarimide is general-only; PIN is piperidine-2,6-dione."""
         canonical = Chem.CanonSmiles("O=C1CCCC(=O)N1")
         assert get_retained_name(canonical) is None
         assert get_general_retained_name(canonical) == "glutarimide"
@@ -56,7 +56,7 @@ class TestCyclicImideRetainedNames:
     def test_phthalimide_retained_name_lookup(self):
         """Phthalimide is now demoted (PIN deny row): the fused added-H PIN exists."""
         # 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value:
-        # R21: (the Blue Book) "Cyclic imides are preferably named as heterocyclic pseudoketones"; "2-phenyl-1H-isoindole-1,3(2H)-dione (PIN)... N-phenylphthalimide" (:33853); (:24689) added indicated hydrogen is preferred over hydro prefixes for PINs. Code-level mutation: without the deny row the lookup returns 'phthalimide'.
+        # R21: (the Blue Book) "Cyclic imides are preferably named as heterocyclic pseudoketones"; "2-phenyl-1H-isoindole-1,3(2H)-dione (PIN) ... N-phenylphthalimide"; added indicated hydrogen is preferred over hydro prefixes for PINs. Code-level mutation: without the deny row the lookup returns 'phthalimide'.
         canonical = Chem.CanonSmiles("O=C1NC(=O)c2ccccc21")
         assert get_retained_name(canonical) is None
 
@@ -66,21 +66,21 @@ class TestCyclicImideNaming:
     """End-to-end naming tests for cyclic imides."""
 
     def test_succinimide(self):
-        """: O=C1CCC(=O)N1 -> pyrrolidine-2,5-dione (PIN, the Blue Book)."""
+        """O=C1CCC(=O)N1 -> pyrrolidine-2,5-dione (PIN, the Blue Book)."""
         assert name_compound("O=C1CCC(=O)N1") == "pyrrolidine-2,5-dione"
 
     def test_maleimide(self):
         """O=C1C=CC(=O)N1 -> 1H-pyrrole-2,5-dione (PIN, the Blue Book)."""
         # 2026-09-26 (pre-existing-failures plan, Task 12 fix a performance pass, item 4) change-asserted-value:
         # (the Blue Book) "Cyclic imides are preferably named as heterocyclic pseudoketones";
-        # "1H-pyrrole-2,5-dione (PIN) pyrrole-2,5-dione" (:33843); (:24721) added indicated
+        # "1H-pyrrole-2,5-dione (PIN) pyrrole-2,5-dione"; added indicated
         # hydrogen is not cited when the suffix pair only removes ring double bonds. OPSIN 2.9.0 RT exact.
         assert name_compound("O=C1C=CC(=O)N1") == "1H-pyrrole-2,5-dione"
 
     def test_phthalimide(self):
         """Phthalimide -> the heterocyclic pseudoketone PIN."""
         # 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value:
-        # R21: (the Blue Book) "Cyclic imides are preferably named as heterocyclic pseudoketones"; "2-phenyl-1H-isoindole-1,3(2H)-dione (PIN)... N-phenylphthalimide" (:33853); (:24689) added indicated hydrogen is preferred over hydro prefixes for PINs. OPSIN RT exact.
+        # R21: (the Blue Book) "Cyclic imides are preferably named as heterocyclic pseudoketones"; "2-phenyl-1H-isoindole-1,3(2H)-dione (PIN) ... N-phenylphthalimide"; added indicated hydrogen is preferred over hydro prefixes for PINs. OPSIN RT exact.
         assert name_compound("O=C1NC(=O)c2ccccc21") == "1H-isoindole-1,3(2H)-dione"
 
     def test_n_methyl_succinimide_not_retained(self):
@@ -108,7 +108,7 @@ class TestCyclicImideNaming:
         """Alternative SMILES input for maleimide -> the same dione PIN."""
         # 2026-09-26 (pre-existing-failures plan, Task 12 fix a performance pass, item 4) change-asserted-value:
         # (the Blue Book) "Cyclic imides are preferably named as heterocyclic pseudoketones";
-        # "1H-pyrrole-2,5-dione (PIN) pyrrole-2,5-dione" (:33843); (:24721) added indicated
+        # "1H-pyrrole-2,5-dione (PIN) pyrrole-2,5-dione"; added indicated
         # hydrogen is not cited when the suffix pair only removes ring double bonds. OPSIN 2.9.0 RT exact.
         assert name_compound("C1=CC(=O)NC1=O") == "1H-pyrrole-2,5-dione"
 
@@ -130,12 +130,12 @@ class TestCyclicImideNaming:
         ("O=C1C(=O)N(Cc2ccccc2)c2ccccc21", "1-benzyl-1H-indole-2,3-dione"),
     ])
     def test_n_indicated_h_dione_keeps_the_parent_indicated_hydrogen(self, smiles, expected):
-        """ (the Blue Book): "'Added indicated hydrogen' atoms
+        """(the Blue Book): "'Added indicated hydrogen' atoms
         are not cited when the accommodation of a pair of principal
         characteristic groups or free valences simply removes a double bond
         (directly or after rearrangement of double bonds) from the parent ring
-        structure." BB (PIN) rows: '1-hydroxy-1H-pyrrole-2,5-dione' (:29597),
-        '1H-pyrrole-2,5-dione' (:33843). These names were
+        structure." BB (PIN) rows: '1-hydroxy-1H-pyrrole-2,5-dione',
+        '1H-pyrrole-2,5-dione'. These names were
         '...-2,5-dihydro-1H-pyrrole-2,5-dione' and '3H-indole-2,3(1H)-dione'
         before fix a performance pass. OPSIN 2.9.0 full-InChIKey round trip: exact."""
         from tests.support.rt_assert import assert_full_rt
@@ -154,10 +154,10 @@ class TestCyclicImideNaming:
     def test_pendant_ring_keeps_the_added_hydrogen_form(self, smiles, expected):
         """A ring ketone with a pendant ring takes the same added-hydrogen name as its
         alkyl analogue ('1-methylpyrimidine-2,4(1H,3H)-dione'). Pyrimidine is a
-        retained parent ('pyrimidine (PIN)',, the Blue Book), so the
+        retained parent ('pyrimidine (PIN)', the Blue Book), so the
         Hantzsch-Widman '1H-1,3-diazine-2,4-dione' it used to get is not a PIN; the
-        added hydrogen follows: 'pyrimidine-4,6(1H,5H)-dione (PIN)'
-        (:24709), 'pyridin-2(1H)-one (PIN)' (:21316). Were '1-benzyl-1H-1,3-diazine-
+        added hydrogen follows 'pyrimidine-4,6(1H,5H)-dione (PIN)'
+        , 'pyridin-2(1H)-one (PIN)'. Were '1-benzyl-1H-1,3-diazine-
         2,4-dione', '1-(oxolan-2-yl)-1H-1,3-diazine-2,4-dione', the rest-of-suite s37
         name '...-1H-1,3-diazine-2,4-dione' and '5-phenyl-1H-pyridin-2-one'. OPSIN
         2.9.0 full-InChIKey round trip: exact."""

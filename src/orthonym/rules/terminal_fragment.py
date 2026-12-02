@@ -8,7 +8,7 @@ ATOM DROPS, median -8 heavy atoms, and that they are multi-blocked at the code
 site: mean 2.69 distinct producer-refusal codes per row, best single-site fix 10/132
 (8%). All 17 ``substituent_skip`` sites ``continue`` when a narrow producer
 declines a fragment, which removes that fragment's atoms from the name; because
-the pool holds one candidate and ``best`` returns the first one added, each
+the pool holds one candidate and ``best()`` returns the first one added, each
 skip is terminal and then correctly rejects the atom-short name.
 
 So the lever is not a fix list. It is one fallback that always accounts for every
@@ -26,7 +26,7 @@ or when the result fails its audit. It never raises: 17 call sites depend on it
 degrading rather than crashing.
 
 This is the best-effort tier. The backbone choice is deterministic, NOT the
- seniority cascade: a deterministic-and-complete name beats a
+seniority cascade: a deterministic-and-complete name beats a
 PIN-optimal-or-absent one here, and tier labels express preference, never
 correctness.
 """
@@ -51,7 +51,7 @@ from .ring_replacement import build_replacement_prefix
 from ..data.locant_text import render_locants
 
 # Monovalent halogens (F/Cl/Br/I/At) are NEVER skeletal replacement-chain atoms
-# / skeletal replacement uses only C and the 'a'-elements). A
+# (/ skeletal replacement uses only C and the 'a'-elements). A
 # halogen is a terminal substituent expressed as a fluoro/chloro/... prefix, so
 # the backbone walk must not step onto one -- doing so miscounts the chain length
 # and drops halogens (``-O-CH2-CF3`` -> ``3,3-difluoro-1-oxabutan-1-yl``, a
@@ -69,13 +69,13 @@ MAX_FRAGMENT_ATOMS = 40
 class TerminalFragmentName:
     """One audited terminal fragment name.
 
-    ``name`` the emitted substituent prefix token ('2-oxabutyl').
-    ``numbering`` atom idx -> backbone locant, the SAME map the name was
+    ``name``       the emitted substituent prefix token ('2-oxabutyl').
+    ``numbering``  atom idx -> backbone locant, the SAME map the name was
                    spelled from (never re-derived), so a consumer can place
                    further locants consistently.
-    ``basis`` which generator produced it: 'chain' (this task), later
+    ``basis``      which generator produced it: 'chain' (this task), later
                    'ring' or 'composite'.
-    ``atoms`` every fragment atom the name accounts for. The completeness
+    ``atoms``      every fragment atom the name accounts for. The completeness
                    invariant is ``atoms == frozenset(frag_atoms)``; it is
                    asserted before returning, because an atom-short name is
                    exactly the defect this module removes.
@@ -91,7 +91,7 @@ def _canonical_ranks(mol) -> Sequence[int]:
     """Spelling-independent atom ordering, for deterministic tie-breaks.
 
     Atom-index order varies with the SMILES spelling, and ordering by it is how a
-    latent (g) tie became a live nondeterminism once before (a phase).
+    latent tie became a live nondeterminism once before (a phase).
     """
     return list(Chem.CanonicalRankAtoms(mol, breakTies=True))
 
@@ -172,8 +172,8 @@ def _single_heteroatom_branch_prefix(mol, comp: Set[int]) -> Optional[str]:
     which is a **wrong molecule**, not merely an ugly name. Asked what it denotes,
     OPSIN answers:
 
-        (1-oxamethyl)benzene -> OC1=CC=CC=C1 i.e. PHENOL
-        (2-(1-oxamethyl)butyl)benzene -> OC(CC1=CC=CC=C1)CC i.e. an ALCOHOL
+        (1-oxamethyl)benzene           -> OC1=CC=CC=C1        i.e. PHENOL
+        (2-(1-oxamethyl)butyl)benzene  -> OC(CC1=CC=CC=C1)CC  i.e. an ALCOHOL
 
     So ``1-oxamethyl`` denotes ``-OH``: emitting it for ``=O`` loses the double bond
     *and* the carbon, turning a ketone into an alcohol. Measured, the construction was
@@ -259,13 +259,13 @@ def _assemble_prefixes(tokens) -> str:
     ascending; distinct tokens are ordered by the project's key, which
     already strips multiplying prefixes, Greek letters and CIP descriptors.
 
-    Multiplier table selection is (b)/(a) (the Blue Book):
+    Multiplier table selection is /(the Blue Book):
     a compound/complex branch token -- already wrapped in marks by
     the caller (``enclose_if_compound``), so it opens with '(', '[' or '{' --
     is multiplied through the shared primitive
     (``naming_utils.multiplied_component``): ``bis``/``tris`` for a substituted
     prefix, the basic ``di``/``tri`` for a simple one with locants
-    ('di(propan-2-yl)', (a)).
+    ('di(propan-2-yl)').
 
     NO trailing hyphen. Hyphens separate one prefix from the NEXT prefix, never a
     prefix from the stem it qualifies: the substituent group CC(C)C- is
@@ -292,7 +292,7 @@ def _chain_stem_with_unsaturation(n: int, ene: List[int],
                                   yne: List[int]) -> Optional[str]:
     """'butyl' / 'but-3-en-1-yl' / 'penta-1,3-dien-1-yl' / 'hexa-1,3-dien-5-yn-1-yl'.
 
-    : 'ene' always precedes 'yne', with elision of the final 'e' of
+    'ene' always precedes 'yne', with elision of the final 'e' of
     'ene'. The attachment locant is cited explicitly ('-1-yl') whenever an
     unsaturation locant is present -- OPSIN-verified: '(2-oxabut-3-en-1-yl)benzene'
     parses, and the bare '...enyl' contraction is not used here because the
@@ -349,7 +349,7 @@ def _chain_stem_with_unsaturation(n: int, ene: List[int],
 
 
 def _dinuclear_locants_omitted(mol, backbone, ene, yne, has_replacement: bool, book: bool) -> bool:
-    """ (the Blue Book) for a two-carbon backbone with its one multiple bond: no
+    """(the Blue Book) for a two-carbon backbone with its one multiple bond: no
     isomer by moving the decorations, so the group cites no locant (``locant_omission``)."""
     from ..assembly.locant_omission import two_carbon_chain_locants_omitted
     return bool(book and not has_replacement and len(backbone) == 2 and (ene or yne)
@@ -373,13 +373,13 @@ def _dinuclear_chain_stem(n: int, ene: List[int], yne: List[int], has_replacemen
                           has_branches: bool, book: bool, omit_locants: bool = False) -> Optional[str]:
     """The free-valence stem of a bare two-carbon chain with its one multiple bond, or ``None``.
 
-     (d) (the Blue Book) with the printed '2-chloroethen-1-yl' (:3003): the one
+    (the Blue Book) with the printed '2-chloroethen-1-yl': the one
     multiple bond of a two-carbon chain takes no locant ('ethen', 'ethyn'); the free-valence
-    locant only with a branch prefix, the bare group in the book's spelling ('ethenyl':24547).
+    locant only with a branch prefix, the bare group in the book's spelling ('ethenyl').
     The omission is one decision, made by ``composition_primitives``. A chain with replacement
     ('a') atoms is another parent and is left to the caller. ``omit_locants`` is
-    (:2953), the decorations cannot be moved to make an isomer: no locant at all, 'ethynyl',
-    'oxoethenyl' (:2983)."""
+    , the decorations cannot be moved to make an isomer: no locant at all, 'ethynyl',
+    'oxoethenyl'."""
     from ..assembly.composition_primitives import bond_locant_omitted_on_dinuclear_chain
     from ..data.chain_names import get_chain_prefix
     if has_replacement or not bond_locant_omitted_on_dinuclear_chain(get_chain_prefix(n), ene, yne):
@@ -394,14 +394,14 @@ def _book_chain_name(mol, backbone: Sequence[int], replacement_prefix: str,
     """The book's spelling of a decorated carbon backbone, or ``None`` to keep the
     locant-for-every-prefix assembly (roadmap N5f).
 
-    * a one-carbon backbone is a methyl group: no locants (a),
-      the Blue Book), the second and further prefixes enclosed,
-      :7272): 'trifluoromethyl', '(cyclopropylamino)methyl';
+    * a one-carbon backbone is a methyl group: no locants (
+      the Blue Book), the second and further prefixes enclosed (
+      ): 'trifluoromethyl', '(cyclopropylamino)methyl';
     * every substitutable position of the backbone carries the same prefix: no
-      locants,:3007): 'pentafluoroethyl'.
+      locants: 'pentafluoroethyl'.
 
     ``unit_cites_locant`` is the caller's fact that ``stem`` itself cites a locant
-    (an ene/yne locant), passed through to:func:`positions_alike_prefix`."""
+    (an ene/yne locant), passed through to :func:`positions_alike_prefix`."""
     from ..assembly.book_prefixes import (
         book_forms_enabled, methyl_group_name, positions_alike_prefix)
     if not book_forms_enabled() or replacement_prefix or not raw_names:
@@ -423,8 +423,8 @@ def _join_prefix_block(block: str, stem: str) -> str:
     A hyphen goes in IFF the stem begins with a LOCANT, because a locant is
     always separated from preceding alphabetic text:
 
-        '2-methyl' + 'propyl' -> '2-methylpropyl' (isobutyl)
-        '3-methyl' + '2-oxabutyl' -> '3-methyl-2-oxabutyl'
+        '2-methyl'  + 'propyl'      -> '2-methylpropyl'     (isobutyl)
+        '3-methyl'  + '2-oxabutyl'  -> '3-methyl-2-oxabutyl'
 
     Both malformed directions were produced while getting this right: always
     appending a hyphen gave '2-methyl-propyl', and never appending one gave
@@ -471,9 +471,9 @@ def ring_assembly_branch_name(mol, frag_atoms, attach_idx: int) -> Optional[str]
     """The decorated-chain composer's name of a fragment that holds a ring assembly, when the name cites the assembly,
     else ``None``.
 
-     "Substituent prefixes derived from ring assemblies" (the Blue Book): the prefix of an assembly is
-    '[2,2'-bipyridin]-5-yl (preferred prefix)' (:16130), whose locants "must be cited in preferred IUPAC names"
-    ,:15567). This writer spells the rings one by one ('5-(thiophen-2-yl)thiophen-2-yl'), so a branch that
+    "Substituent prefixes derived from ring assemblies" (the Blue Book): the prefix of an assembly is
+    '[2,2'-bipyridin]-5-yl (preferred prefix)', whose locants "must be cited in preferred IUPAC names"
+    . This writer spells the rings one by one ('5-(thiophen-2-yl)thiophen-2-yl'), so a branch that
     holds an assembly is offered to the composer first. A composer name that cites no assembly (the composer's chain
     core runs from the free valence, so it can be the shorter chain) is no gain: the writer's own name stands. So does
     the writer's name where the attachment atom lies inside the chain (:func:`_chain_runs_from_attachment`) and at the
@@ -502,11 +502,11 @@ def _same_reach_name(mol, frag_atoms, attach_idx: int) -> Optional[TerminalFragm
     ``name_substituent`` calls this writer after the ring composer and before the chain
     composer (``_recursive_chain_fragment_substituent_name``), which names a decorated
     chain with the recursive prefixes ('propan-2-yl', '1H-1,2,4-triazol-...' numbered by
-    . A ring this writer used to decline in its replacement spelling (an aromatic
+    ). A ring this writer used to decline in its replacement spelling (an aromatic
     triazole) but now names by its Hantzsch-Widman name would let it take a fragment
     the chain composer names better: measured on 'Cc1nnc(C(C)C)n1C1CC2CCC(C1)N2CC[C@H]
     (NC(=O)C1CCC(F)(F)CC1)c1ccc(O)cc1' at the best-effort tier, '5-methyl-3-(1-methyl
-    ethyl)-4H-1,2,4-triazol-4-yl' (g), the Blue Book, wants methyl at 3)
+    ethyl)-4H-1,2,4-triazol-4-yl' (the Blue Book, wants methyl at 3)
     in place of the chain composer's '3-methyl-5-(propan-2-yl)-4H-1,2,4-triazol-4-yl'.
     So the fragment is named mechanically first (one more run of this writer, not one
     per level: the nested calls run inside it); when that declines, this writer
@@ -696,11 +696,11 @@ def _book_hetero_fragment(mol, frag: Set[int], attach_idx: int
                           ) -> Optional[TerminalFragmentName]:
     """A fragment attached through a heteroatom, composed from its parts (roadmap N5c):
 
-    * -O-R 'R-oxy' with the retained contractions the Blue Book,
-       :27667: 'methoxy', '2-chloroethoxy', 'phenoxy', '(propan-2-yl)oxy');
-      -O-CO-R the acyloxy prefix:31698);
-    * -S-R '(R)sulfanyl', -Se-R '(R)selanyl', -Te-R '(R)tellanyl':27649);
-    * -N< 'amino' with its substituents, the second enclosed,;
+    * -O-R 'R-oxy' with the retained contractions (the Blue Book,
+      'methoxy', '2-chloroethoxy', 'phenoxy', '(propan-2-yl)oxy');
+      -O-CO-R the acyloxy prefix;
+    * -S-R '(R)sulfanyl', -Se-R '(R)selanyl', -Te-R '(R)tellanyl';
+    * -N< 'amino' with its substituents, the second enclosed (
       'methylamino', 'methyl(phenyl)amino', 'acetylamino').
 
     The parts are named by this module's own recursion (an acyl part by
@@ -767,7 +767,7 @@ def _book_hetero_fragment(mol, frag: Set[int], attach_idx: int
         names.append((nm, is_acyl))
     if sym in MONONUCLEAR_HEAD:
         # a mononuclear parent hydride: its prefixes without locants, the second and
-        # further enclosed:7272): 'trimethylsilyl',
+        # further enclosed: 'trimethylsilyl',
         # '*tert*-butyldi(methyl)silyl', 'dimethylphosphanyl'
         from ..assembly.composer import _assemble_decorated_amino_prefix
         token = _assemble_decorated_amino_prefix(
@@ -785,7 +785,7 @@ def _book_hetero_fragment(mol, frag: Set[int], attach_idx: int
                 token = None
         if not token and not any(acyl for _, acyl in names):
             # C6H5-N<: 'anilino' is the preferred prefix, 'phenylamino' the general one
-            #, the Blue Book;,:26308 'N-methylanilino')
+            # (the Blue Book; 'N-methylanilino')
             from .anilino_nitrogen import anilino_for_branches
             token = anilino_for_branches(
                 mol, attach_idx, [(c, n) for (_, c), (n, _) in zip(parts, names)])
@@ -801,12 +801,12 @@ def _book_hetero_fragment(mol, frag: Set[int], attach_idx: int
             cited = cite_organyl_in_composed_prefix(nm)
             token = f"{cited}{CHALCOGEN_HEAD[sym]}" if cited else None
             if token and is_acyl:
-                # Lane L2: an acyl-oxy / acyl-sulfanyl prefix is compound,
-                # the Blue Book; '2-(acetyloxy)ethane-1-sulfonic acid (PIN)':31713)
+                # Lane L2: an acyl-oxy / acyl-sulfanyl prefix is compound (
+                # the Blue Book; '2-(acetyloxy)ethane-1-sulfonic acid (PIN)')
                 from ..assembly.prefix_derivation import built
                 token = built(token, substituted=True, enclosed=True)
     if sym == "B" and len(parts) == 2 and all(len(c) == 1 and _plain_oh(mol.GetAtomWithIdx(j)) for j, c in parts):
-        token = "borono"   # -B(OH)2: "The name borono... is retained and is the preselected name":36341)
+        token = "borono"   # -B(OH)2: "The name borono ... is retained and is the preselected name"
     if not token:
         return None
     from ..assembly.book_prefixes import note_book_form
@@ -842,7 +842,7 @@ def _group_part_names(mol, shape):
 
 def _ylidene_part_name(mol, part) -> Optional[str]:
     """'(E)-phenylmethylidene' for the part of an N=C group: a carbon with single-bonded
-    branches (one-carbon parent, (a) the Blue Book)."""
+    branches (one-carbon parent, the Blue Book)."""
     from ..assembly.book_prefixes import methyl_group_name
     atoms = set(part.atoms)
     c = part.attach
@@ -897,9 +897,9 @@ def _book_group_fragment(mol, frag: Set[int], attach_idx: int, late: bool = Fals
                          ) -> Optional[TerminalFragmentName]:
     """A fragment that is a diazenyl, hydrazinyl or peroxy group attached by a single bond
     ('phenyldiazenyl', '2-methylhydrazinyl', '(tert-butyl)peroxy', 'hydroperoxy'),
-    composed from its parts (roadmap item 12a; the Blue Book,
-    :27858,:27944), not spelled as the 'a' chain '2-phenyl-1,2-diazaeth-1-en-1-yl'
-    that (:6465) does not allow. The N=N geometry of a diazenyl group is cited
+    composed from its parts (roadmap item 12a; the Blue Book
+    ), not spelled as the 'a' chain '2-phenyl-1,2-diazaeth-1-en-1-yl'
+    that does not allow. The N=N geometry of a diazenyl group is cited
     at the front, '(1E)-'; ``None`` for any other shape."""
     from ..assembly.hetero_group_prefixes import LATE_KINDS, compose_group, group_shape
     if not forms_enabled("chain"):
@@ -942,7 +942,7 @@ def _book_ylidene_branch(mol, battach: int, comp: Set[int], backbone_atom: int
                          ) -> Optional[str]:
     """The prefix of a branch joined to the backbone by a double bond that is an imino or
     hydrazinylidene group ('hydroxyimino', '(methoxyimino)', 'dimethylhydrazinylidene';
-     the Blue Book, Changes from the 1979 edition 7(j):1703), or
+    the Blue Book, Changes from the 1979 edition 7(j)), or
     ``None``. This module has no other -ylidene constructor."""
     from ..assembly.hetero_group_prefixes import compose_group, group_shape
     if not forms_enabled("chain"):
@@ -1011,7 +1011,7 @@ def _ps_in(mol, path) -> bool:
     the centre of such a group or the O or NH that links one. The centre is never a skeletal
     atom of a chain: (the Blue Book) allows an 'a' chain "when none of the
     heteroatoms constitute all or part of the principal characteristic group", and a sulfonamide
-    or phosphonate group is a characteristic group with a prefix of its own,:32971;
+    or phosphonate group is a characteristic group with a prefix of its own (
     ``rules.oxoacid_group_prefix``), so the chain is not one the book allows."""
     if not _ps_on():
         return False
@@ -1029,9 +1029,9 @@ def _ps_on() -> bool:
 
 def _book_oxoacid_fragment(mol, frag: Set[int], attach_idx: int
                            ) -> Optional[TerminalFragmentName]:
-    """A P or S oxoacid group (sulfo, phosphono, '[ethoxy(hydroxy)phosphoryl]oxy',...) is one
-    prefix read from the structure, the Blue Book;,:36484),
-    never an 'a' chain that threads its central atom,:6465); the kind 'ps'."""
+    """A P or S oxoacid group (sulfo, phosphono, '[ethoxy(hydroxy)phosphoryl]oxy', ...) is one
+    prefix read from the structure (the Blue Book),
+    never an 'a' chain that threads its central atom; the kind 'ps'."""
     from ..assembly.book_prefixes import forms_enabled
     from .oxoacid_group_prefix import (
         is_oxoacid_centre, is_oxoacid_linker, note_ps_form, oxoacid_group_prefix_ex,
@@ -1050,8 +1050,8 @@ def _book_oxoacid_fragment(mol, frag: Set[int], attach_idx: int
 
 def _book_retained_fragment(mol, frag: Set[int], attach_idx: int
                             ) -> Optional[TerminalFragmentName]:
-    """'benzyl' or 'tert-butyl' for an unsubstituted group on a single bond,
-    the Blue Book-:24414), decided from the atoms by
+    """'benzyl' or 'tert-butyl' for an unsubstituted group on a single bond (
+    the Blue Book), decided from the atoms by
     ``book_prefixes.retained_group_prefix``; ``None`` for any other fragment. This writer
     spells single-bond prefixes only."""
     from ..assembly.book_prefixes import note_book_form, retained_group_prefix
@@ -1115,7 +1115,7 @@ def _plain_chain_group(mol, frag: Set[int], trusted_links: bool = False) -> bool
             continue
         ends = (mol.GetAtomWithIdx(i), mol.GetAtomWithIdx(j))
         if all(e.GetSymbol() == "C" and not e.IsInRing() for e in ends):
-            continue    # the unsaturation of the chain (d)); the deriver declines one its chain leaves out
+            continue    # the unsaturation of the chain; the deriver declines one its chain leaves out
         if not (b.GetBondType() == Chem.BondType.DOUBLE and any(
                 e.GetSymbol() == "O" and e.GetDegree() == 1 for e in ends)):
             return False
@@ -1142,17 +1142,17 @@ def _book_principal_chain_fragment(mol, frag: Set[int], attach_idx: int
     oxohexan-2-yl' where the backbone walk below writes '1-methylpropyl', '1-methyl-2-oxo
     ethyl', '1-[(4-hydroxyphenyl)methyl]-4-methyl-2-oxopentyl'.
 
-     "THE PRINCIPAL SUBSTITUENT CHAIN" (the Blue Book), (b): "the greater number of
-    skeletal atoms, i.e., the longest chain"; (:22660): "This criterion is applicable
-    to both methods (1) and (2) of "; (:40549) "Method (1) generates preferred
-    IUPAC names": 'propan-2-yl (PIN) 1-methylethyl' (:40558); "Retained prefixes no longer
-    recommended as approved prefixes" (:16398): 'butan-2-yl (preferred prefix) 1-methylpropyl'.
+    "THE PRINCIPAL SUBSTITUENT CHAIN" (the Blue Book), (b): "the greater number of
+    skeletal atoms, i.e., the longest chain";: "This criterion is applicable
+    to both methods (1) and (2) of "; "Method (1) generates preferred
+    IUPAC names": 'propan-2-yl (PIN) 1-methylethyl'; "Retained prefixes no longer
+    recommended as approved prefixes": 'butan-2-yl (preferred prefix) 1-methylpropyl'.
     The chain, its numbering and the citation of its prefixes are the shared deriver's
-    (``substituent_naming._located_acyclic_alkyl_name``, (b)-(m)); this writer only
+    (``substituent_naming._located_acyclic_alkyl_name``, -(m)); this writer only
     takes its name for a single-bond group whose attachment is an acyclic carbon. The groups
     that link their chain by an ether or ester oxygen or an amide nitrogen are its own too
     (``_trusted_chain_link``): the alcohol group of a polyester is '1-{butanoyl[2-(butanoyloxy)
-    ethyl]amino}-3-butoxypropan-2-yl', the Blue Book, the alcoholic
+    ethyl]amino}-3-butoxypropan-2-yl' (the Blue Book, the alcoholic
     component by "seniority of rings, ring systems, and chains"), not the two carbons of
     '2-{...amino}-1-(butoxymethyl)ethyl'. ``None`` where the deriver declines (a chain that
     starts at the free valence and is unsaturated, a branch it cannot name): the backbone walk then names the group as before."""
@@ -1221,7 +1221,7 @@ def _terminal_fragment_name_impl(
         oxoacid = _book_oxoacid_fragment(mol, frag, attach_idx)
         if oxoacid is not None:
             return oxoacid
-    # SCOPE, mirroring terminal_ring.py:582: a charged skeletal atom is,
+    # SCOPE, mirroring terminal_ring.py:582: a charged skeletal atom is
     # not replacement nomenclature, and naming it neutral denotes a different
     # species.
     if any(mol.GetAtomWithIdx(a).GetFormalCharge() != 0 for a in frag):
@@ -1229,7 +1229,7 @@ def _terminal_fragment_name_impl(
     # Stereochemistry. The COMPOSITE path (ring parent, below) emits NO
     # stereodescriptor, so it still refuses any defined stereo -- dropping a
     # centre/geometry there names a different molecule cannot catch. The
-    # ACYCLIC path below now emits BOTH backbone C=C geometry (nE/nZ,
+    # ACYCLIC path below now emits BOTH backbone C=C geometry (nE/nZ
     # internal-C=C) AND backbone R/S centres (B3), so a defined atom
     # stereocentre no longer forces a blanket refusal there -- it is cited in the
     # leading (...) block, and any centre it cannot place (off-backbone) still
@@ -1256,18 +1256,18 @@ def _terminal_fragment_name_impl(
     # ring) is stop_at_ring=False -> byte-identical.
     # Roadmap N5e: an acyl group attached through its carbonyl carbon takes its acyl
     # name ('carbamoyl', '(R)carbamoyl', 'azetidine-1-carbonyl', 'methoxycarbonyl',
-    # 'benzoyl'; (2) the Blue Book), never an 'a' chain that writes the
+    # 'benzoyl'; the Blue Book), never an 'a' chain that writes the
     # carbonyl oxygen as a chain end ('2-oxaeth-1-en-1-yl', '1-oxo-2-azaethyl').
     acyl = _book_acyl_fragment(mol, frag, attach_idx)
     if acyl is not None:
         return acyl
-    # a chain the book allows as an 'a' chain the Blue Book) stays one
+    # a chain the book allows as an 'a' chain (the Blue Book) stays one
     licensed_a = False
     if book and any(mol.GetAtomWithIdx(a).GetAtomicNum() != 6 for a in frag):
         _bb = _backbone_from(mol, frag, attach_idx, _canonical_ranks(mol),
                              stop_at_ring=not _is_acyclic(mol, frag))
         _het = [a for a in _bb if mol.GetAtomWithIdx(a).GetAtomicNum() != 6]
-        # (:6465) ends and (:23348) four or more hetero atoms, at least one C
+        # ends and four or more hetero atoms, at least one C
         licensed_a = bool(_het) and not _ps_in(mol, _bb) and (a_chain_licensed(mol, _bb) or (
             len(_het) >= 4 and len(_het) < len(_bb)
             and all(mol.GetAtomWithIdx(e).GetSymbol() in ("C", "P", "As", "Sb", "Bi", "Si", "Ge",
@@ -1296,7 +1296,7 @@ def _terminal_fragment_name_impl(
     if (book and mol.GetAtomWithIdx(attach_idx).GetAtomicNum() == 6
             and (not a_chain_licensed(mol, backbone) or _ps_in(mol, backbone))
             and hetero_roots_composable(mol, backbone, forms_enabled('chain'), _ps_on())):
-        # Roadmap N5c: (the Blue Book) and (:23348) allow an
+        # Roadmap N5c: (the Blue Book) and allow an
         # 'a' chain only with C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga, In, Tl)
         # ends, at least one carbon atom and four or more heterounits; otherwise the
         # backbone is the carbon chain and every heteroatom roots a substituent prefix.
@@ -1333,7 +1333,7 @@ def _terminal_fragment_name_impl(
     # --- backbone stereo -> one leading (nR,nZ,...) block ------------------
     # BOTH atom R/S centres (B3) and backbone C=C geometry (internal-C=C)
     # are cited, merged and locant-ordered. Locant = the atom's backbone locant
-    # (for a C=C, the lower endpoint,. A centre/geometry on the
+    # (for a C=C, the lower endpoint). A centre/geometry on the
     # backbone is cited here; one wholly inside a branch is cited by that
     # branch's own recursion (which routes back through this function); anything
     # that can be placed on NEITHER fails closed. 's isomeric round-trip
@@ -1382,7 +1382,7 @@ def _terminal_fragment_name_impl(
                 continue  # inside a branch -> its own recursion emits the E/Z
             elif book and not _licensed_backbone and forms_enabled('chain') and _ylidene_geometry(mol, b, numbering, branches):
                 # roadmap item 12a: the =N- group's bond to the backbone is cited with the
-                # backbone atom's locant, (1) method (a) (the Blue Book)
+                # backbone atom's locant, method (a) (the Blue Book)
                 if not b.HasProp('_CIPCode') or b.GetProp('_CIPCode') not in ('E', 'Z'):
                     return None
                 _bb_end = b.GetBeginAtomIdx() if b.GetBeginAtomIdx() in numbering \
@@ -1415,7 +1415,7 @@ def _terminal_fragment_name_impl(
     stem = _dinuclear_chain_stem(len(backbone), ene, yne, bool(rp.prefix), bool(branches), book, _omit) or stem
     name = f"{rp.prefix}{stem}" if rp.prefix else stem
     if rp.prefix and not a_chain_licensed(mol, backbone):
-        # (the Blue Book), (:23348): an 'a' chain the book does
+        # (the Blue Book),: an 'a' chain the book does
         # not allow is valid but never part of a PIN; the block and the stem root are in
         # every name built on this chain
         from ..data.chain_names import get_chain_prefix
@@ -1440,7 +1440,7 @@ def _terminal_fragment_name_impl(
             raw_names.append(_het)
             continue
         # 0-WRONG guard: a branch joined to the backbone by a NON-single bond is a
-        # =/# -attached substituent (methylidene, cyclohexylidene,...). Recursing
+        # =/# -attached substituent (methylidene, cyclohexylidene, ...). Recursing
         # it yields a `-yl` (single free valence) token that ASSERTS a single bond
         # -- a wrong CONSTITUTION (`-CH=C<ring` named `...(cyclohexan-1-yl)...`).
         # This module has no -ylidene/-ylidyne constructor, so fail closed. Fixes
@@ -1470,7 +1470,7 @@ def _terminal_fragment_name_impl(
                         "refusing the whole fragment", locant)
             return None
         accounted |= set(sub.atoms)
-        # (the Blue Book): "Parentheses (round brackets)...
+        # (the Blue Book): "Parentheses (round brackets) ...
         # are used around compound and complex prefixes"
         # -- a recursively-named branch must be enclosed BEFORE it is spliced
         # in as a token, or the assembled name reads as an unparseable run-on

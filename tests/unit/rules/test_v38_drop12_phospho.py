@@ -4,10 +4,10 @@ A phosphono / phosphonato group that must be cited as a NESTED substituent
 prefix was DROPPED because the bare P-oxo fragment ``O=P(O)O`` has no carbon and
 the whole-molecule namer rejects it as ``inorganic compound (not supported)``.
 Two substituent chokepoints delegated the fragment to that reject:
-``assembly/substituent_naming.py::name_substituent_fragment``  and
+``assembly/substituent_naming.py::name_substituent_fragment`` and
 ``assembly/substituent_enumerator.py::name_substituent`` (P-rooted block). Both
 now dispatch a carbon-free P-oxo fragment to the RETAINED prefixes
-(``phosphono`` / ``phosphonato``, both RT-proven) via
+(``phosphono`` / ``phosphonato`` both RT-proven) via
 ``rules/phosphorus.carbon_free_phospho_prefix`` BEFORE the inorganic reject.
 
 Measured deliverable (HEAD A/B, gate-ON): a nicotinic-acid mononucleotide-class
@@ -72,11 +72,11 @@ def _phospho_frag(smiles: str):
 # Nicotinic acid mononucleotide-class (charged pyridinium nucleotide).
 PYRIDINIUM_NT = "O=C(O)c1ccc[n+]([C@@H]2O[C@H](COP(=O)(O)O)[C@@H](O)[C@H]2O)c1"
 # 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value: the
-# oxolanyl prefix holds its stereodescriptor parentheses (counted,,
+# oxolanyl prefix holds its stereodescriptor parentheses (counted,
 # the Blue Book) AND its own '[(phosphonooxy)methyl]', so it is enclosed
-# in braces by the order "{[({})]}" (:7446), as in
+# in braces by the order "{[({[( )]})]}" (), as in
 # '10-{[(3S)-1-phosphabicyclo[2.2.2]octan-3-yl]methyl}-10H-phenoxazine (PIN)'
-# (:7489); the old '[' put a bracket directly around a bracket. OPSIN RT exact.
+#; the old '[' put a bracket directly around a bracket. OPSIN RT exact.
 PYRIDINIUM_NT_NAME = (
     "3-carboxy-1-{(2R,3R,4S,5R)-3,4-dihydroxy-5-[(phosphonooxy)methyl]"
     "oxolan-2-yl}pyridin-1-ium"
@@ -119,7 +119,7 @@ def test_pyridinium_nucleotide_pinned_name():
 def test_carbon_free_phospho_prefix_renders(smiles, prefix):
     mol, frag, p = _phospho_frag(smiles)
     assert carbon_free_phospho_prefix(mol, frag, p) == prefix
-    #...and the same fragment routed through the enumerator chokepoint.
+    # ...and the same fragment routed through the enumerator chokepoint.
     assert name_substituent(mol, frag, p) == prefix
 
 
@@ -168,7 +168,7 @@ def test_never_wrong(smiles):
 
 @pytest.mark.roundtrip
 def test_target_pins_are_rt_valid():
-    # medronic acid PIN candidates diphosphonic / phosphono form).
+    # medronic acid PIN candidates (diphosphonic / phosphono form).
     assert _rt_ok(MEDRONIC, "(phosphonomethyl)phosphonic acid")
     assert _rt_ok(MEDRONIC, "methylenediphosphonic acid")
     # bis-nucleotide best-effort target (needs general-fallback tier to emit).
@@ -201,13 +201,13 @@ def test_determinism(smiles):
     ("OP(=O)(O)OCC", "ethyl dihydrogen phosphate"),
     ("CP(=O)(O)O", "methylphosphonic acid"),
     # leads program L4, item 30b: (the Blue Book) 'ethylphosphonic acid (PIN)
-    # (not ethanephosphonic acid)' (:35461): the acid is a functional parent, not a suffix; the
+    # (not ethanephosphonic acid)': the acid is a functional parent, not a suffix; the
     # old string was '2-hydroxyethane-1-phosphonic acid' (OPSIN reads both to one InChIKey).
     ("OCCP(=O)(O)O", "(2-hydroxyethyl)phosphonic acid"),
     # change-asserted-value (lane/l17 fix a performance pass; it already failed at c302d83df4, from item 12): '2-(phosphonooxy)ethan-1-ol'
-    # -> '2-hydroxyethyl dihydrogen phosphate' (pin_verified). Quote: (the Blue Book) ranks "9 Esters" (:18182)
-    # above "17 Hydroxy compounds" (:18190); (:35916) names 'methyl dihydrogen phosphate (PIN)' (:35940), and the book's own
-    # name of a hydroxy organyl of that ester is '(2S)-2,3-dihydroxypropyl dihydrogen phosphate',:55148; gives no
+    # -> '2-hydroxyethyl dihydrogen phosphate' (pin_verified). Quote: (the Blue Book) ranks "9 Esters"
+    # above "17 Hydroxy compounds"; names 'methyl dihydrogen phosphate (PIN)', and the book's own
+    # name of a hydroxy organyl of that ester is '(2S)-2,3-dihydroxypropyl dihydrogen phosphate' (gives no
     # PIN there). Independent check: ``test_the_dihydrogen_phosphate_of_ethylene_glycol_reads_back`` below. Mutation: with
     # ``seniority._OXOACID_ESTERS_PROMOTED`` empty the old name returns and this row fails.
     ("OCCOP(=O)(O)O", "2-hydroxyethyl dihydrogen phosphate"),

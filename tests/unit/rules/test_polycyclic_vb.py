@@ -5,7 +5,7 @@ Tests cover the VonBaeyerAnalyzer class and associated functions
 for generating correct IUPAC von Baeyer descriptors (through)
 for polycyclic bridged systems (bicyclo through pentacyclo+).
 
-Reference: IUPAC 2013 Blue Book, through.
+Reference: IUPAC 2013 Blue Book through.
 """
 
 import pytest
@@ -27,20 +27,20 @@ from orthonym.rules.polycyclic import (
 #
 # Root cause of InChI mismatch: NOT bridge citation order.
 # Failures dominated by:
-# - Missing unsaturation naming (aromatic rings described as saturated)
+#   - Missing unsaturation naming (aromatic rings described as saturated)
 # - Wrong substituent naming (polyfunctional failures)
 # These are pre-existing naming issues outside a phase VB scope.
 #
 # OPSIN parse failures (2/38):
-# - Compound 10: OPSIN cannot parse descriptor
-# - Compound 13: OPSIN cannot parse descriptor
+#   - Compound 10: OPSIN cannot parse descriptor
+#   - Compound 13: OPSIN cannot parse descriptor
 #
 # Algorithm status:
-# - Independent/dependent classification: IMPLEMENTED
-# - Numbering order : IMPLEMENTED
-# - Citation order : IMPLEMENTED
-# - IUPAC vs OPSIN conflict: NONE FOUND
-# - VB invariant: ENFORCED at runtime
+#   - Independent/dependent classification: IMPLEMENTED
+# - Numbering order: IMPLEMENTED
+# - Citation order: IMPLEMENTED
+#   - IUPAC vs OPSIN conflict: NONE FOUND
+#   - VB invariant: ENFORCED at runtime
 # =============================================================================
 
 
@@ -362,7 +362,7 @@ class TestVBNumbering:
 # ============================================================================
 
 class TestFullNameGeneration:
-    """Test generate_polycyclic_name for complete base names."""
+    """Test generate_polycyclic_name() for complete base names."""
 
     @pytest.mark.unit
     def test_norbornane_full_name(self, norbornane):
@@ -377,7 +377,7 @@ class TestFullNameGeneration:
         """Adamantane -> tricyclo[3.3.1.1^3,7]decane.
 
         13B(d): secondary-bridge locants now use the PIN superscript typography
-        (``1^3,7``) per /; was the older ``1(3,7)``
+        (``1^3,7``) per / was the older ``1(3,7)``
         parenthesis form. OPSIN round-trips both.
         """
         name = generate_polycyclic_name(adamantane)
@@ -407,11 +407,11 @@ class TestFullNameGeneration:
 
 
 # ============================================================================
-# is_polycyclic_system Detection Tests
+# is_polycyclic_system() Detection Tests
 # ============================================================================
 
 class TestIsPolycyclicSystem:
-    """Test is_polycyclic_system detection function."""
+    """Test is_polycyclic_system() detection function."""
 
     @pytest.mark.unit
     def test_adamantane_is_polycyclic(self, adamantane):
@@ -595,7 +595,7 @@ class TestCycloPrefixesExtended:
 
     @pytest.mark.unit
     def test_ring_count_above_20_is_composed_not_numeric(self):
-        """Ring count > 20 COMPOSES a real word +.
+        """Ring count > 20 COMPOSES a real word (+).
 
         This test previously asserted the malformed ``"25cyclo"`` that the old
         f-string fallback produced. That was never a word, and it shipped: the
@@ -618,7 +618,7 @@ class TestCycloPrefixesExtended:
 
     @pytest.mark.unit
     def test_bicyclo_not_dicyclo(self):
-        """ (the Blue Book): 'bicyclo' (not dicyclo)."""
+        """(the Blue Book): 'bicyclo' (not dicyclo)."""
         from orthonym.rules.polycyclic import cyclo_ring_count_word
         assert cyclo_ring_count_word(2) == "bicyclo"
 
@@ -657,7 +657,7 @@ class TestCycloPrefixesExtended:
         # A formable count still builds normally...
         assert analyzer._build_descriptor(21, [3, 2, 1], [], {}) == (
             "henicosacyclo[3.2.1]")
-        #...and an unformable one refuses the molecule.
+        # ...and an unformable one refuses the molecule.
         with pytest.raises(OrthonymLimitError):
             analyzer._build_descriptor(10000, [3, 2, 1], [], {})
 

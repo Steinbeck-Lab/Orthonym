@@ -9,7 +9,7 @@ itself (``jvm_bridge.refusal_kind`` reads its message):
 
 * An isotope descriptor is one grammar symbol (``isotopeSpecification``, ``regexTokens.xml``), whatever
   nuclide and locants it cites. A name OPSIN cannot tokenise with a descriptor and a locant at an offset
-  ("<name> is unparsable...") cannot be tokenised with another locant there: the offset is dead for every
+  ("<name> is unparsable ...") cannot be tokenised with another locant there: the offset is dead for every
   locant.
 * The locants of a descriptor are looked up in the one fragment of the part of the name that follows it
   (``StructureBuildingMethods.applyIsotopeSpecifications``, ``Fragment.getAtomByLocantOrThrow``: "Could not
@@ -19,7 +19,7 @@ itself (``jvm_bridge.refusal_kind`` reads its message):
   data has fragments with gaps in their integer locants, measured in 2.9.0: ``(34-2H1)gorgostane`` is read
   and ``(29-2H1)gorgostane`` is not (the side chain of gorgostane has 33 and 34 and no 29-32); rotenane and
   aurone read ``(21-2H1)`` after 8 and 9 (the "2^1" of a substituent position); arginine reads ``(99-13C)``
-  (the guanidino carbon) and not ``(6-13C)``. A cap is taken only when the first:data:`GAP_WINDOW`
+  (the guanidino carbon) and not ``(6-13C)``. A cap is taken only when the first :data:`GAP_WINDOW`
   locants above the first absent one, and the limit of the search, are refused for a missing locant too:
   that sees the gaps of gorgostane, rotenane and aurone (the widest measured, 13) and not the far locant
   of arginine. Orthonym names no gorgostane, rotenane or aurone parent, and a search reaches arginine's 99
@@ -112,7 +112,7 @@ def _refused_for_the_locant(name: str, token) -> bool:
 
 def locants_absent_above(skel: str, off: int, descriptor_of: Callable, first_absent: int, limit: int,
                          suffix: str = "") -> bool:
-    """Is every one of the:data:`GAP_WINDOW` locants above ``first_absent`` (the first one OPSIN did not
+    """Is every one of the :data:`GAP_WINDOW` locants above ``first_absent`` (the first one OPSIN did not
     find at ``off``), and the ``limit``, refused for a locant OPSIN does not find too? False when OPSIN
     reads one of them or refuses it for another reason: the part has a gap in its numbering, and no cap is
     known."""
@@ -126,7 +126,7 @@ def locants_absent_above(skel: str, off: int, descriptor_of: Callable, first_abs
 
 def integer_locant_reach(skel: str, off: int, descriptor_of: Callable, limit: int,
                          suffix: str = "") -> Tuple[bool, Optional[int]]:
-    """Where OPSIN reads a descriptor that cites the locants ``1``, ``2``,... (each followed by ``suffix``:
+    """Where OPSIN reads a descriptor that cites the locants ``1``, ``2``, ... (each followed by ``suffix``:
     ``"'"`` for the primed locants of a ring assembly) at offset ``off`` of ``skel``, asked in order up to
     ``limit``: ``(dead, cap)``. ``dead``: no descriptor is read at the offset; ``cap``: the highest locant of
     the series the part has (0 when it has none), None when nothing is known. ``descriptor_of(token)``
@@ -152,12 +152,12 @@ class LocantReach:
     """The offsets and locants of one placement search that OPSIN has shown it cannot read.
 
     ``descriptor_of(locant)`` spells the descriptor of the search for one locant, ``limit`` is the highest
-    integer locant the search tries. The search asks:meth:`beyond` before it builds a candidate and
-    tells:meth:`learn` about every one that was not read back.
+    integer locant the search tries. The search asks :meth:`beyond` before it builds a candidate and
+    tells :meth:`learn` about every one that was not read back.
 
     A refusal of the grammar at an offset makes the offset dead for every locant. The refusal of an integer
     locant for want of the locant (the first absent one) refuses that locant again in the next spelling of
-    the descriptor. The locants above it are refused once the:data:`GAP_WINDOW` locants above it have been
+    the descriptor. The locants above it are refused once the :data:`GAP_WINDOW` locants above it have been
     asked by the search itself and were all refused for a missing locant, and so is the limit: the integer
     locants of a fragment are 1..n with the exceptions this module states, and a locant that is read, or refused
     for another reason, above the first absent one leaves the offset uncapped. So a search that ends
@@ -214,7 +214,7 @@ class LocantReach:
 
     def _composite_beyond(self, off: int, locant: "CompositeLocant") -> bool:
         """Has OPSIN been shown unable to read the composite locant ``locant`` at ``off``? The locants of an
-        amplificant are 1... n for each superatom: a place where its first atom is not read holds no
+        amplificant are 1 ... n for each superatom: a place where its first atom is not read holds no
         phane parent for any superatom, and the first atom of an amplificant past which one is not read has no more
         (a locant with a letter is asked for itself). So the composites asked at a place that reads none cost one
         read for all of them."""

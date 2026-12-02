@@ -1,7 +1,7 @@
 """Test helper: switch off the spelling checks of one Blue Book rule id for one test.
 
 ``validation.pin_spelling`` keeps its checks in a registry keyed by rule id ("",
-"",...). A known-positive test that shows what a producer screen alone stops must
+"", ...). A known-positive test that shows what a producer screen alone stops must
 switch off a label check that would stop the same name (for example the check of the
 linear phane lane). This helper is the one place that touches the registry, so a test does not
 depend on its layout.

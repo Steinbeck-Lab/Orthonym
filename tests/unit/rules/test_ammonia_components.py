@@ -2,8 +2,8 @@
 
 A mixture names its components as compounds of their own: "Mixed organic - inorganic adducts"
 (the Blue Book), "names are formed by citing the names of individual compounds, connected by long (em) dashes".
-'ammonia' is a retained name whose "use as preferred IUPAC names is deferred... thus, no PIN label will be assigned in
-names including them" "Retained names",:7954). The adducts cited ammonia only beside the metals of the
+'ammonia' is a retained name whose "use as preferred IUPAC names is deferred ... thus, no PIN label will be assigned in
+names including them" ("Retained names"). The adducts cited ammonia only beside the metals of the
 AMMINE mechanism (zinc and the bonded metals, ``data/metal_scope.py``); Groups 1 and 2 are admitted to it now, so a
 drawing with ammonia beside a sodium or a calcium ion is named. Every name still reads back to the drawing.
 """

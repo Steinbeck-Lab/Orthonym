@@ -1,4 +1,4 @@
-"""-06  — substituted cycloalkene keeps its ring double-bond +
+"""-06 — substituted cycloalkene keeps its ring double-bond +
 substituent locants (no over-elision).
 
 Wave-0 scaffold (a phase). TARGET + de-collision assertions are xfail until the
@@ -7,7 +7,7 @@ Wave-0 scaffold (a phase). TARGET + de-collision assertions are xfail until the
 topological-symmetry predicate (shared by Rules 4/5/6). The SYMMETRY CONTROLS are
 non-xfail regression guards (genuinely symmetric rings must keep eliding locant 1).
 
-Blue Book (d)/(e): the ene-locant is omitted ONLY for unsubstituted
+Blue Book /the ene-locant is omitted ONLY for unsubstituted
 cycloalkenes; the verbatim PIN for the substituted case is `3-bromocyclohex-1-ene`.
 """
 

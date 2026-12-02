@@ -5,8 +5,8 @@ parent hydrides of their own that ``rules/seniority.SENIORITY_ORDER`` does not r
 ``get_principal_group`` answers None for a molecule that carries one and the builder read "no
 principal group, the ring is the parent". (the Blue Book): "The preferred
 IUPAC name for the 'amidine' related to carbonic acid, H2N-C(=NH)-NH2, is the retained name
-'guanidine'"; (:34266): "In the presence of a characteristic group having seniority
-over guanidine (see item 11 in, the following prefixes are used": 'carbamimidoylamino'
+'guanidine'";: "In the presence of a characteristic group having seniority
+over guanidine (see item 11 in), the following prefixes are used": 'carbamimidoylamino'
 (preferred prefix). The substituent namer spells 'guanidinyl', which the Blue Book does not print,
 and the cyanamide group as 'carbamoyl' (another molecule), so the builder declines when no ranked
 group is present (the guanidine, urea or carbamate is then the parent) and for a cyanamide. When a
@@ -24,7 +24,7 @@ from tests.support.rt_assert import assert_full_rt, name_best_effort
 @pytest.mark.opsin_gate
 def test_a_cyclic_carbamate_is_a_pseudoketone_not_an_unranked_parent():
     """The guanidine/urea/carbamate guard looks at connecting atoms outside the ring system, so a
-    cyclic carbamate or urea of the ring system is still named:29314)."""
+    cyclic carbamate or urea of the ring system is still named."""
     s = "O=C1Nc2ccc(Cl)cc2[C@@](C#CC2CC2)(C(F)(F)F)O1"
     got = build_fused(Chem.MolFromSmiles(s))
     assert got is not None and got[0].endswith("-1,4-dihydro-2H-3,1-benzoxazin-2-one"), got
@@ -35,7 +35,7 @@ def test_a_cyclic_carbamate_is_a_pseudoketone_not_an_unranked_parent():
     "Cc1cc2nc(N=C(N)N)nc(C)c2cc1C", "NC(=N)NC1CCC2CCCC2C1", "N#CNc1ccc2OCOc2c1",
 ])
 def test_a_parent_of_its_own_outside_the_ring_system_declines(smiles):
-    """guanidine, cyanamide (and urea, carbamate): (:34266) spells the prefix
+    """guanidine, cyanamide (and urea, carbamate): spells the prefix
     'carbamimidoylamino', never the 'guanidinyl' the substituent namer gives; whether the ring or
     that parent is the parent of the molecule is the engine's choice."""
     assert build_fused(Chem.MolFromSmiles(smiles)) is None
@@ -48,7 +48,7 @@ def test_a_parent_of_its_own_outside_the_ring_system_declines(smiles):
 def test_the_engine_never_spells_guanidinyl(smiles):
     row = default_tier_row(smiles)
     # the prefix 'guanidinyl' never ships as a PIN; guanidine as the PARENT is the PIN when no senior group
-    # is present ('N,N'-dimethylguanidine (PIN)',, the Blue Book; the lowest locant is N)
+    # is present ('N,N'-dimethylguanidine (PIN)', the Blue Book; the lowest locant is N)
     assert row["tier"] != "pin_verified" or "guanidinyl" not in (row["name"] or ""), row
     if row["tier"] == "pin_verified":
         assert row["name"] == "N-(4,6,7-trimethylquinazolin-2-yl)guanidine", row
@@ -60,8 +60,8 @@ def test_the_engine_never_spells_guanidinyl(smiles):
 
 # a senior group (the acid) makes the ring system the parent and the group a prefix:
 # (the Blue Book, "In the presence of a characteristic group having seniority over guanidine
-# (see item 11 in, the following prefixes are used": 'carbamimidoylamino'); urea, 'carbamoylamino'
-# (seniority.py prefix table,:33320)
+# (see item 11 in), the following prefixes are used": 'carbamimidoylamino'); urea, 'carbamoylamino'
+# (seniority.py prefix table)
 SENIOR_GROUP_PRESENT = [
     ("OC(=O)c1ccc2c(c1)CCC2NC(N)=N", "1-(carbamimidoylamino)-2,3-dihydro-1H-indene-5-carboxylic acid"),
     ("OC(=O)C1CC2CCCCC2C1NC(N)=O", "1-(carbamoylamino)octahydro-1H-indene-2-carboxylic acid"),
@@ -84,7 +84,7 @@ def test_the_guanidine_beside_a_senior_group_is_cited_as_carbamimidoylamino():
     non-PIN fragment, so the default tier declined). A substituted amino group is spelled by the
     enumerator's namer now (``polycyclics.exocyclic_substituent_name``):
     (the Blue Book) "In the presence of a characteristic group having seniority over guanidine (see
-    item 11 in, the following prefixes are used", ':34268 carbamimidoylamino (preferred prefix)'."""
+    item 11 in), the following prefixes are used", ':34268 carbamimidoylamino (preferred prefix)'."""
     smiles = "OC(=O)c1ccc2c(c1)CCC2NC(N)=N"
     got = build_fused(Chem.MolFromSmiles(smiles))
     name = "1-(carbamimidoylamino)-2,3-dihydro-1H-indene-5-carboxylic acid"

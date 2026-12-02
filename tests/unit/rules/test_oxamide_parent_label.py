@@ -1,5 +1,5 @@
 """A diamide of oxalic acid takes the retained parent 'oxamide' in the PIN: 'oxamide (PIN) (substitution allowed; see
-' (the Blue Book), 'N1,N2-bis(cyanomethyl)oxamide (PIN)' (:33087). A name on 'ethanediamide' is
+)' (the Blue Book), 'N1,N2-bis(cyanomethyl)oxamide (PIN)'. A name on 'ethanediamide' is
 kept below the PIN label (validation/spelling/checks_oxamide_parent.py); OPSIN 2.9.0 does not read 'N1,N2-...oxamide',
 so the name itself does not change."""
 import pytest
@@ -51,7 +51,7 @@ def test_a_salt_part_on_ethanediamide_is_kept_below_the_pin_label():
 
 
 def test_one_group_on_oxamide_cites_no_locant():
-    """Every N-H of oxamide is equivalent, so one group takes no locant ('methylurea (PIN)',,
+    """Every N-H of oxamide is equivalent, so one group takes no locant ('methylurea (PIN)',
     the Blue Book); OPSIN reads the name as written."""
     from orthonym.cli import _tiered_namer
     row = _tiered_namer("pin", "pin").name_tiered("CC1=C(C=C(C=C1)NC(=O)C(=O)N)C")

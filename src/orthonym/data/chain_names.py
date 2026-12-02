@@ -4,20 +4,20 @@ Centralized IUPAC chain naming module.
 Provides authoritative chain prefix generation for all carbon chain lengths
 from 1 to 9999, following IUPAC 2013 Blue Book nomenclature rules.
 
-IUPAC Long Chain Naming System, the Blue Book; numerical terms
-, Table 1.4 at:2794):
-- 1-20: Individual retained prefixes (meth, eth, prop,... icos)
+IUPAC Long Chain Naming System (the Blue Book; numerical terms
+Table 1.4 at):
+- 1-20: Individual retained prefixes (meth, eth, prop, ... icos)
 - 21+: the basic numerical term of the number with its terminal 'a' elided
   before 'ane'. The term is built from the basic terms of Table 1.4 cited in the
   order opposite to the digits (units, tens, hundreds, thousands):
   - Units (1-9), in association: hen, do, tri, tetra, penta, hexa, hepta,
-    octa, nona,:2807: '1' is 'hen' and '2' is 'do' in
+    octa, nona (: '1' is 'hen' and '2' is 'do' in
     association, except 'undeca', 'dicta' and 'dilia')
-  - Tens (10-90): deca, icosa, triaconta, tetraconta,... nonaconta
-  - Hundreds (100-900): hecta, dicta, tricta, tetracta,... nonacta
-  - Thousands (1000-9000): kilia, dilia, trilia, tetralia,... nonalia
+  - Tens (10-90): deca, icosa, triaconta, tetraconta, ... nonaconta
+  - Hundreds (100-900): hecta, dicta, tricta, tetracta, ... nonacta
+  - Thousands (1000-9000): kilia, dilia, trilia, tetralia, ... nonalia
 
-Joining,:2811): "The composite terms are formed by direct joining
+Joining: "The composite terms are formed by direct joining
 of the basic terms, without hyphen(s). The letter 'i' in 'icosa' is elided after
 a vowel." So there is no linking letter: 101 henhecta (Table 1.4), 111
 undecahecta, 363 trihexacontatricta, 486 hexaoctacontatetracta, 1001 henkilia
@@ -25,7 +25,7 @@ undecahecta, 363 trihexacontatricta, 486 hexaoctacontatetracta, 1001 henkilia
 22 docosa, 120 icosahecta.
 
 References:
-    IUPAC 2013 Blue Book,, Table 1.4 (basic numerical terms)
+    IUPAC 2013 Blue Book, Table 1.4 (basic numerical terms)
     IUPAC 2013 Blue Book, (derivation of basic numerical terms)
     IUPAC 2013 Blue Book, (unbranched acyclic hydrocarbons)
 
@@ -69,7 +69,7 @@ FIRST_20 = {
 # ============================================================================
 
 # Units digit (1-9) in association with other numerical terms
-#: 'hen' for 1 and 'do' for 2).
+# ('hen' for 1 and 'do' for 2).
 UNIT_TERMS = {
     1: "hen", 2: "do", 3: "tri", 4: "tetra", 5: "penta",
     6: "hexa", 7: "hepta", 8: "octa", 9: "nona",
@@ -153,7 +153,7 @@ def get_chain_prefix(n: int) -> str:
     if n <= 20:
         return FIRST_20[n]
 
-    #: the numerical term with its terminal 'a' elided before 'ane'.
+    # the numerical term with its terminal 'a' elided before 'ane'.
     # For n >= 21 the term always ends in the 'a' of its highest-digit term.
     return numerical_term(n)[:-1]
 
@@ -184,16 +184,16 @@ def multiplying_prefix(n: int, kind: str = "simple", table=None) -> str:
     """The multiplying prefix for ``n`` identical features, for every ``n`` from 2 to 9999.
 
     The one home of the rule, so no producer ever spells a count as digits
-    (``21oxa``, ``33yne``, ``22kis``), a form OPSIN cannot read. "Basic
+    (``21oxa````33yne````22kis``), a form OPSIN cannot read. "Basic
     multiplicative prefixes" (the Blue Book, Table 1.4): the basic terms are
-    ``di tri tetra... icosa``, and the numerical terms above 20 are composed by
-     "Derivation of basic numerical terms" (:2811), as ``numerical_term``
+    ``di tri tetra ... icosa``, and the numerical terms above 20 are composed by
+    "Derivation of basic numerical terms", as ``numerical_term``
     does: 21 ``henicosa``, 22 ``docosa``, 33 ``tritriaconta``, 101 ``henhecta``.
 
     ``kind="simple"`` gives that term (the prefix of a suffix, a replacement 'a'
     prefix, an 'ene'/'yne' ending, a simple substituent: ``tritriacontayne``,
     ``henicosaoxa``). ``kind="complex"`` gives the term for compound or complex
-    entities, "Numerical terms for compound or complex features" (:2826):
+    entities, "Numerical terms for compound or complex features":
     "formed by adding the ending 'kis' to the basic multiplicative prefix ending in
     'a'", with 'bis' and 'tris' for 2 and 3: 4 ``tetrakis``, 21 ``henicosakis``,
     231 ``hentriacontadictakis``.
@@ -358,7 +358,7 @@ def get_enoate_name(n: int, unsaturation=None) -> str:
         n: Number of carbons including the carbonyl carbon.
         unsaturation: Optional list of ``(double_bond_locant, 'E'|'Z'|'')`` tuples
             (locants counted from the carbonyl carbon = 1). None/empty → the
-            saturated ``-anoate`` form (identical to:func:`get_anoate_name`).
+            saturated ``-anoate`` form (identical to :func:`get_anoate_name`).
 
     Returns:
         e.g. ``'octadecanoate'`` (saturated), ``'(9Z)-octadec-9-enoate'`` (1 db),

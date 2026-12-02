@@ -6,50 +6,50 @@ the terminal-fragment writer, ``rules.terminal_fragment``) spell a branch that n
 names as a skeletal replacement ('a') chain: ``=N-OH`` as '2-oxa-1-azaethan-1-ylidene',
 ``-N=N-Ph`` as '2-phenyl-1,2-diazaeth-1-en-1-yl', ``-OOH`` as '1,2-dioxaethan-1-yl'. An
 'a' chain "must be terminated by a C atom or one of the following heteroatoms: P, As,
-Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga, In, or Tl", the Blue Book, section
- General rules), so none of these is a book name. The book names each one by a
+Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga, In, or Tl" (the Blue Book, section
+General rules), so none of these is a book name. The book names each one by a
 substituent prefix:
 
-* ``=N-OH``, ``=N-OR``, ``=N-R`` 'hydroxyimino', '(methoxyimino)', '(methylimino)'
-  , oximes: ':38485' "4-[(ethoxyimino)methyl]benzene-1-sulfonic acid
-  (PIN)",:38460 "3-(hydroxyimino)butanal (PIN)"; ``imino`` is "used only to designate
-  =NH as a substituent", Changes from the 1979 edition 7(b),:1695, so a substituted
+* ``=N-OH``, ``=N-OR``, ``=N-R``  'hydroxyimino', '(methoxyimino)', '(methylimino)'
+  (oximes: ':38485' "4-[(ethoxyimino)methyl]benzene-1-sulfonic acid
+  (PIN)", "3-(hydroxyimino)butanal (PIN)"``imino`` is "used only to designate
+  =NH as a substituent", Changes from the 1979 edition 7(b), so a substituted
   imine nitrogen is cited as the prefix of its substituent plus 'imino');
-* ``=N-NR2`` '(R2)hydrazinylidene': "'hydrazinylidene' for H2N-N=" (Changes from the
-  1979 edition 7(j),:1703), "(dimethylcarbamoyl)hydrazinylidene (preferred prefix)"
-  ,:24611);
-* ``-N=N-R`` '(R)diazenyl': "The prefix 'diazenyl' is a preselected prefix"
-  Substitution of diazene,:38732), "(methyldiazenyl)acetic acid (PIN)" (:38740);
-* ``-NR-NR2`` '(locants)hydrazin-1-yl': 'hydrazinyl (preselected prefix)',:16037,
-  :2911); a substituent on a hydrazine unit cites its locant and the free valence's
-  ,:2869; '4-(1-acetyl-2-ethylhydrazin-1-yl)benzoic acid (PIN)',
-  "Substituent groups derived from hydrazides",:34042; '2-nitrohydrazin-1-yl (preselected
+* ``=N-NR2``  '(R2)hydrazinylidene': "'hydrazinylidene' for H2N-N=" (Changes from the
+  1979 edition 7(j)), "(dimethylcarbamoyl)hydrazinylidene (preferred prefix)"
+  ;
+* ``-N=N-R`` '(R)diazenyl': "The prefix 'diazenyl' is a preselected prefix" (
+  Substitution of diazene), "(methyldiazenyl)acetic acid (PIN)";
+* ``-NR-NR2`` '(locants)hydrazin-1-yl': 'hydrazinyl (preselected prefix)' (
+  ); a substituent on a hydrazine unit cites its locant and the free valence's
+  ('4-(1-acetyl-2-ethylhydrazin-1-yl)benzoic acid (PIN)'
+  "Substituent groups derived from hydrazides"; '2-nitrohydrazin-1-yl (preselected
   prefix)', "Substituent groups derived from the hydrazides of nitric acid and
-  nitrous acid",:36437), and the locants are left out only where no isomer can be generated
-  ,:2953: 'ethylidenehydrazinyl (preferred prefix) (not 2-ethylidenehydrazin-1-yl)',
-  :2959;,:3007, a unit in which every position holds the same substituent);
-* ``-OO-R`` '(R)peroxy' and ``-OOH`` 'hydroperoxy': "The prefix 'peroxy', not 'dioxy',
+  nitrous acid"), and the locants are left out only where no isomer can be generated
+  (: 'ethylidenehydrazinyl (preferred prefix) (not 2-ethylidenehydrazin-1-yl)',
+  ;, a unit in which every position holds the same substituent);
+* ``-OO-R``  '(R)peroxy' and ``-OOH`` 'hydroperoxy': "The prefix 'peroxy', not 'dioxy',
   is retained for the group -OO-" and "The prefix 'hydroperoxy' is formed by
-  concatenation to describe the group -OOH as a substituent" Hydroperoxides,
-  :27944); "the prefixes 'R'-peroxy' (not R'-dioxy)" Peroxides, disulfides,
-  diselenides, and ditellurides,:27858), "(methylperoxy)ethane (PIN)" (:27870);
-* ``-N=CR2`` with a defined C=N geometry '[(E)-R2-methylidene]amino' ? the
+  concatenation to describe the group -OOH as a substituent" (Hydroperoxides,
+  ); "the prefixes 'R'-peroxy' (not R'-dioxy)" (Peroxides, disulfides,
+  diselenides, and ditellurides), "(methylperoxy)ethane (PIN)";
+* ``-N=CR2`` with a defined C=N geometry '[(E)-R2-methylidene]amino' (? the
   amino prefix with its ylidene substituent, as ``universal_substituent._hetero_root_leaf``
   builds it for the geometry-free case; the descriptor is cited at the front of the
-  ylidene prefix,,:44643);
-* ``-NR2(+)-O(-)`` '(R2)(oxido)azaniumyl' Amine oxides, imine oxides, and
-  chalcogen analogues,:26648 "[dimethyl(oxido)azaniumyl]methyl");
-* ``=N(+)(R)-O(-)`` '(R)(oxido)azaniumylidene',:43386);
-* ``-N=O`` 'nitroso' Nitro and nitroso compounds: "the prefixes 'nitro' and
-  'nitroso'",:25935);
-* ``-O-N<`` '(R-amino)oxy', an oxime ether '[(R-ylidene)amino]oxy',
-  :27633 'R-oxy'; the nitrogen prefix of an oxime is the amino prefix with its ylidene
+  ylidene prefix);
+* ``-NR2(+)-O(-)`` '(R2)(oxido)azaniumyl' (Amine oxides, imine oxides, and
+  chalcogen analogues, "[dimethyl(oxido)azaniumyl]methyl");
+* ``=N(+)(R)-O(-)`` '(R)(oxido)azaniumylidene';
+* ``-N=O`` 'nitroso' (Nitro and nitroso compounds: "the prefixes 'nitro' and
+  'nitroso'");
+* ``-O-N<`` '(R-amino)oxy', an oxime ether '[(R-ylidene)amino]oxy' (
+  'R-oxy'; the nitrogen prefix of an oxime is the amino prefix with its ylidene
   substituent as above);
-* ``=[OR]+`` '(R)oxidaniumylidene',:42350 "(methyloxidaniumylidene)");
-* ``=[NR2]+`` '(R2)azaniumylidene': "(1) all prefix names are formed by adding the
-  suffixes 'yl', 'ylidene', etc. to the cation name" Cationic prefix names,
-  :42298), 'azaniumyl (preselected prefix)' (:42303). The preferred prefix of =N(CH3)2+
-  is 'N-methylmethanaminiumylidene' (:42322); the composed form built here is valid,
+* ``=[OR]+`` '(R)oxidaniumylidene' ("(methyloxidaniumylidene)");
+* ``=[NR2]+``  '(R2)azaniumylidene': "(1) all prefix names are formed by adding the
+  suffixes 'yl', 'ylidene', etc. to the cation name" (Cationic prefix names,
+  ), 'azaniumyl (preselected prefix)'. The preferred prefix of =N(CH3)2+
+  is 'N-methylmethanaminiumylidene'; the composed form built here is valid,
   never a PIN, and is recorded as a non-PIN fragment.
 
 ``group_shape`` reads the structure and returns the parts the host must name (each by its
@@ -87,8 +87,8 @@ class GroupPart:
 @dataclass(frozen=True)
 class GroupShape:
     kind: str                       # imino | hydrazinylidene | diazenyl | hydrazinyl | peroxy
-    # | hydroperoxy | azaniumylidene | oxidaniumylidene | iminyl
-    # | nitroso | oxidoazaniumyl | oxidoazaniumylidene | aminooxy
+    #                                 | hydroperoxy | azaniumylidene | oxidaniumylidene | iminyl
+    #                                 | nitroso | oxidoazaniumyl | oxidoazaniumylidene | aminooxy
     parts: Tuple[GroupPart, ...]
     unit: FrozenSet[int]            # the atoms of the group itself (not of any part)
     charged: FrozenSet[int] = frozenset()  # atoms whose (genuine ionic) charge the prefix spells
@@ -147,20 +147,20 @@ def _parts_off(mol, host: int, group: FrozenSet[int], unit: FrozenSet[int],
 def _hydrazide_acyl(mol, part: GroupPart) -> bool:
     """True when ``part`` is an acyl group joined to a nitrogen of a hydrazine unit, so that the
     group has a hydrazido prefix, which is the PIN form: R-CO-NH-NH- and R-SO2-NH-NH-
-     "When a group having priority for citation as a principal characteristic group is
+    ("When a group having priority for citation as a principal characteristic group is
     present, a hydrazide group of the type R-CO-NH-NH- or R-SO2-NH-NH- (or the analogous selenium
-    or tellurium group) is named: (1)... 'acetohydrazido'... (2) as an acylhydrazinyl substituent
-    group... Method (1) generates preferred IUPAC names", the Blue Book, under
-    "Substituent groups derived from hydrazides"), R-C(=NH)-NH-NH-,:34548:
-    '3-(methanimidohydrazido)propanoic acid (PIN)',:34559), and the groups whose second atom on
+    or tellurium group) is named: (1) ... 'acetohydrazido' ... (2) as an acylhydrazinyl substituent
+    group ... Method (1) generates preferred IUPAC names", the Blue Book, under
+    "Substituent groups derived from hydrazides"), R-C(=NH)-NH-NH- (:
+    '3-(methanimidohydrazido)propanoic acid (PIN)'), and the groups whose second atom on
     the carbonyl is a hetero atom other than an amino nitrogen: '3-(hydrazinecarbohydrazido)
-    propanoic acid (PIN)' (:38712), 'diazenecarbohydrazido (preferred prefix)' (:38912), an
-    ester oxygen, '4-{[(hydrazinecarbonyl)oxy]formohydrazido}butanoic acid (PIN)' (:34129,
+    propanoic acid (PIN)', 'diazenecarbohydrazido (preferred prefix)', an
+    ester oxygen, '4-{[(hydrazinecarbonyl)oxy]formohydrazido}butanoic acid (PIN)' (
     's analogy for the alkoxycarbonyl group, ASSUMED). The acylhydrazinyl form is valid,
     never the PIN. The one acyl group whose hydrazinyl form is the PIN is carbamoyl, an amino
-    nitrogen with no N-N or N=N bond on the carbonyl: 'semicarbazido... 2-carbamoylhydrazin-1-yl
-    (preferred prefix)' "Semicarbazides",:38640; '3-(2-carbamoylhydrazin-1-yl)
-    propanoic acid (PIN)',:38644)."""
+    nitrogen with no N-N or N=N bond on the carbonyl: 'semicarbazido ... 2-carbamoylhydrazin-1-yl
+    (preferred prefix)' ("Semicarbazides"; '3-(2-carbamoylhydrazin-1-yl)
+    propanoic acid (PIN)')."""
     atom = mol.GetAtomWithIdx(part.attach)
     if atom.GetSymbol() not in ("C", "S", "Se", "Te"):
         return False
@@ -214,7 +214,7 @@ def group_shape(mol, root: int, group: FrozenSet[int], parent: int,
                 if sum(len(p.atoms) for p in parts) + 2 != len(group):
                     return None
                 return GroupShape("hydrazinylidene", tuple(parts), frozenset({root, x}))
-            # any other X (a ring nitrogen, a nitro group, a carbon, O, S...): '(X-yl)imino'
+            # any other X (a ring nitrogen, a nitro group, a carbon, O, S ...): '(X-yl)imino'
             atoms = _side(mol, x, group, frozenset({root}))
             if atoms != group - {root}:
                 return None
@@ -267,7 +267,7 @@ def group_shape(mol, root: int, group: FrozenSet[int], parent: int,
                           acylhydrazide=any(_hydrazide_acyl(mol, p) for p in p2))
 
     if sym == "N" and atom.GetFormalCharge() == 1 and order == 1 and atom.GetTotalValence() == 4:
-        # R2N+(-O-)-: 'dimethyl(oxido)azaniumyl', the Blue Book)
+        # R2N+(-O-)-: 'dimethyl(oxido)azaniumyl' (the Blue Book)
         oxides = [j for j in inner if mol.GetAtomWithIdx(j).GetSymbol() == "O"
                   and mol.GetAtomWithIdx(j).GetFormalCharge() == -1
                   and mol.GetAtomWithIdx(j).GetDegree() == 1
@@ -284,7 +284,7 @@ def group_shape(mol, root: int, group: FrozenSet[int], parent: int,
 
     if sym == "N" and atom.GetFormalCharge() == 1 and order == 2:
         # =[NH2+], =[NHR+], =[NR2+]: valence four, one double bond; =[N+](R)-O(-) is the
-        # nitrone group, '(R)(oxido)azaniumylidene' Dipolar substituent groups,
+        # nitrone group, '(R)(oxido)azaniumylidene' (Dipolar substituent groups,
         # the Blue Book '2-(oxidoazaniumylidyne)ethyl')
         if atom.GetTotalValence() != 4 or len(inner) > 2:
             return None
@@ -359,7 +359,7 @@ def compose_group(shape: GroupShape, names: Sequence[str]) -> Optional[str]:
     if shape.kind == "hydrazinyl":
         token = _hydrazinyl(shape, names)
         if token and shape.acylhydrazide:
-            # (:34020): the hydrazido prefix is the PIN form of R-CO-NH-NH-, this
+            #: the hydrazido prefix is the PIN form of R-CO-NH-NH-, this
             # acylhydrazinyl one is the book's second, non-preferred method
             from ..metrics.provenance import record_non_pin_fragment
             record_non_pin_fragment(token)
@@ -385,17 +385,17 @@ def _hydrazinyl(shape: GroupShape, names: Sequence[str]) -> Optional[str]:
     essential for defining the structure of the parent structure or of a unit of structure as
     defined by its appropriate enclosing marks, then all locants must be cited", so a unit
     that cites one locant cites the free valence's too: '4-(1-acetyl-2-ethylhydrazin-1-yl)
-    benzoic acid (PIN)' (:34042), '3-(2-carbamoylhydrazin-1-yl)propanoic acid (PIN)' (:38644),
-    '2-nitrohydrazin-1-yl (preselected prefix)' (:36437). (b) "The locant '1' is
-    omitted... in monosubstituted homogeneous chains consisting of only two identical atoms"
-    (:2903) is the unsubstituted unit alone, 'hydrazinyl (not hydrazin-1-yl)' (:2911): the
-    free valence is the one substituent. "Omission of locants" (:2871) leaves the
+    benzoic acid (PIN)', '3-(2-carbamoylhydrazin-1-yl)propanoic acid (PIN)',
+    '2-nitrohydrazin-1-yl (preselected prefix)'. "The locant '1' is
+    omitted ... in monosubstituted homogeneous chains consisting of only two identical atoms"
+    is the unsubstituted unit alone, 'hydrazinyl (not hydrazin-1-yl)': the
+    free valence is the one substituent. "Omission of locants" leaves the
     locants out in two cases here. "Locants are omitted when no isomer can be
     generated by moving suffixes and/or prefixes (if any) from their position to another or
-    by interchanging them between two different positions" (:2953): an ylidene can stand on
+    by interchanging them between two different positions": an ylidene can stand on
     the far nitrogen only, 'ethylidenehydrazinyl (preferred prefix) (not 2-ethylidenehydrazin-
-    1-yl)' (:2959). "All locants are omitted in compounds or substituent groups in
-    which all substitutable positions are completely substituted... in the same way" (:3007):
+    1-yl)'. "All locants are omitted in compounds or substituent groups in
+    which all substitutable positions are completely substituted ... in the same way":
     three identical substituents, 'trimethylhydrazinyl'."""
     if not names:
         return "hydrazinyl"
@@ -415,7 +415,7 @@ def _hydrazinyl(shape: GroupShape, names: Sequence[str]) -> Optional[str]:
 
 
 def hydrazine_substituents(cited: Sequence[Tuple[Optional[int], str]]) -> str:
-    """The substituent prefixes of a hydrazine unit, each with its locant,
+    """The substituent prefixes of a hydrazine unit, each with its locant (
     the Blue Book: deny by default), in alphanumerical order and with identical ones
     multiplied: '2,2-dimethyl', '1,2-dimethyl', '2-phenyl'. ``cited`` holds one
     ``(locant, '-yl' prefix name)`` per substituent; the head ('hydrazinyl',

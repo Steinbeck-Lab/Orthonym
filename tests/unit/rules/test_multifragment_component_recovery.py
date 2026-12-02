@@ -1,6 +1,6 @@
 """ abstain-recovery — salt / charged multi-fragment component coverage.
 
-A salt (``cation anion`` binary name, abstained whenever ONE
+A salt (``cation anion`` binary name) abstained whenever ONE
 component was named WRONG by the ordinary per-component namer -- even though the
 same component names correctly standalone via the full engine. Measured root
 cause: ``name_cation`` returns a CONFIDENTLY-WRONG name for a complex organic
@@ -16,12 +16,12 @@ the ordinary name does not round-trip, replace it with the best-effort
 per-component name (which the fresh instance's own gate already RT-verifies).
 Replace ONLY when best-effort yields a verified alternative, so a correct
 ordinary name is never discarded -- the PIN tier and every canary salt stay
-byte-identical. Metal / inorganic table words (sodium, chloride,...) are
+byte-identical. Metal / inorganic table words (sodium, chloride, ...) are
 untouched (curated single source of truth, covered by the joined gate).
 
 0-WRONG ABSOLUTE: every component round-trips AND the whole salt OPSIN-round-
 trips to the full multi-fragment InChIKey, else the salt abstains. Governing
-rules: (binary salt name), (-ium cation suffix),
+rules: (binary salt name), (-ium cation suffix)
 (von Baeyer cage parent).
 """
 import pytest
@@ -67,7 +67,7 @@ class TestCageCationSaltRecovery:
         # the bridged fused name on the two-component carbocyclic parent
         # cyclohepta[b]naphthalene (bridged fused S2b, c29608b8f): a bridged fused
         # system is senior to a von Baeyer system (the Blue Book) and its
-        # saturated positions take 'hydro' prefixes,:24221;:24233
+        # saturated positions take 'hydro' prefixes (
         # 'decahydronaphthalene (PIN) bicyclo[4.4.0]decane'); best-effort tier
         # (systematic_verified). Was '16-methyl-16-azatetracyclo[11.2.1.0^3,12.0^5,10]
         # hexadeca-5,7,9-trien-16-ium chloride' (with the quick-wins superscripts
@@ -82,8 +82,8 @@ class TestCageCationSaltRecovery:
         # A fused triaza-tetracyclo (fused-heteroaromatic) cage cation + chloride.
         smi = "C1C2=CC=CC=C2C3=NC(=O)C4=C([NH+]31)N=CC=C4.[Cl-]"
         name = be.name(smi)
-        # the fixed von Baeyer numbering first, the Blue Book), with the
-        # lowest superscripts,:9685; quick-wins F-Q1), then the heteroatoms;
+        # the fixed von Baeyer numbering first (the Blue Book), with the
+        # lowest superscripts (quick-wins F-Q1), then the heteroatoms;
         # was '3-oxo-2,8,10-triazatetracyclo[8.7.0.0^4,9.0^12,17]...-10-ium chloride'
         assert name == (
             "8-oxo-1,3,9-triazatetracyclo[8.7.0.0^2,7.0^11,16]"

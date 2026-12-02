@@ -1,27 +1,27 @@
 """A pseudoester of one polyvalent hub group is named as one functional class ester (lane/l17 item 11).
 
- "Polyesters formed from a single 'alcoholic' component" (the Blue Book), (:31819):
+"Polyesters formed from a single 'alcoholic' component" (the Blue Book),:
 "When anions are identical functional class multiplicative nomenclature is used. Names are formed by citing the
 multivalent group, the multiplicative prefix, and the multiplied anionic component name. Multiplicative prefixes
 'di', 'tri', etc. are used when anions are unsubstituted; when substituted, prefixes 'bis', 'tris', etc." --
 'ethane-1,2-diyl diacetate (PIN)', 'propane-1,3-diyl bis(chloroacetate) (PIN)'. The Group 13 and 14 hydrides give the
-same kind of group: the book's own 'dimethyl dibutylstannanediyl dibutanedioate (PIN; see '
-"Substitutive nomenclature: suffix mode",:38202) and 'Al(O-CO-[CH2]16-CH3)3 alumanetriyl tri(octadecanoate) (a
-pseudoester)' "Compounds with groups of higher seniority",:37526). The groups are named on the parent
-hydrides ('silanediyl', 'stannanetetrayl', 'alumanetriyl':,.
+same kind of group: the book's own 'dimethyl dibutylstannanediyl dibutanedioate (PIN; see)' (
+"Substitutive nomenclature: suffix mode") and 'Al(O-CO-[CH2]16-CH3)3 alumanetriyl tri(octadecanoate) (a
+pseudoester)' ("Compounds with groups of higher seniority"). The groups are named on the parent
+hydrides ('silanediyl', 'stannanetetrayl', 'alumanetriyl':).
 
-Labels. The hydrides of Si, Ge, Sn and Pb are the parents of PINs "PREFERRED IUPAC NAMES",:2056) and the book
-prints the PIN of the stannanediyl ester of a dibasic acid (:38202) and of the distannoxanediyl dipropanoate (:38252),
+Labels. The hydrides of Si, Ge, Sn and Pb are the parents of PINs ("PREFERRED IUPAC NAMES") and the book
+prints the PIN of the stannanediyl ester of a dibasic acid and of the distannoxanediyl dipropanoate,
 so the ester of one of them with a plain anion (formic acid, an unbranched chain, an aromatic or saturated monocycle)
-is the PIN. The compounds of Al, Ga, In and Tl have none PRESELECTED NAMES,:2062: 'the names based on these
+is the PIN. The compounds of Al, Ga, In and Tl have none (PRESELECTED NAMES,: 'the names based on these
 parent hydrides currently do not have PIN status', and the book's 'alumanetriyl tri(octadecanoate) (a pseudoester)',
-:37526, carries no label), and neither has a name whose anion is substituted, has several rings or begins with a
+, carries no label), and neither has a name whose anion is substituted, has several rings or begins with a
 multiplying prefix: the default tier gives no name for those and the best-effort tier gives the checked name.
 
 The multiplied anion is spelled as to and spell it ('di' for an unsubstituted anion, 'bis' for
-a substituted one, enclosed when it cites locants, a descriptor or brackets: 'di[(3E,5E)-hepta-3,5-dienoate]',:47993).
+a substituted one, enclosed when it cites locants, a descriptor or brackets: 'di[(3E,5E)-hepta-3,5-dienoate]').
 An anion that begins with a multiplying prefix ('dodecanoate') is spelled bare, as the glycerides of are
-(:55107, no PIN label), and the name stays below the PIN: (c), (d) enclose it ('tri(octadecanoate)',:37526).
+(no PIN label), and the name stays below the PIN: (d) enclose it ('tri(octadecanoate)').
 
 Before the change the pseudoester producer declined an organyl atom that bears several identical groups ("the one-cut
 name with the other groups as '(acyloxy)' prefixes is no name of this rule") and the molecule fell to the general
@@ -48,8 +48,8 @@ _CASES = [
     ("C[Si](C)(OC(C)=O)OC(C)=O", "dimethylsilanediyl diacetate", True),
     ("C[Ge](C)(OC(C)=O)OC(C)=O", "dimethylgermanediyl diacetate", True),
     ("C[Pb](C)(OC(C)=O)OC(C)=O", "dimethylplumbanediyl diacetate", True),
-    # a long acyl: 'dibutyltin dilaurate'. The anion begins with a multiplying prefix, which (c), (d) enclose
-    # ('di(decanoic acid)', 'tri(octadecanoate)',:37526) and the book prints bare in (:55107): below the PIN
+    # a long acyl: 'dibutyltin dilaurate'. The anion begins with a multiplying prefix, which (d) enclose
+    # ('di(decanoic acid)', 'tri(octadecanoate)') and the book prints bare in: below the PIN
     ("CCCCCCCCCCCC(=O)O[Sn](CCCC)(CCCC)OC(=O)CCCCCCCCCCC", "dibutylstannanediyl didodecanoate", False),
     ("C[Si](C)(OC(=O)CCCCCCCCC)OC(=O)CCCCCCCCC", "dimethylsilanediyl didecanoate", False),
     # the table of multiplying prefixes goes past 'icosa': 'henicosa', 'docosa', 'hentriaconta', 'dotriaconta'
@@ -69,28 +69,28 @@ _CASES = [
     # hydrogen and several kinds of organyl on the hub: the block of
     ("C[SiH](OC(C)=O)OC(C)=O", "methylsilanediyl diacetate", True),
     ("c1ccccc1[Si](C)(OC(C)=O)OC(C)=O", "methyl(phenyl)silanediyl diacetate", True),
-    # an anion that opens with a stereodescriptor is enclosed, as the book's 'di[(3E,5E)-hepta-3,5-dienoate]' (:47993)
+    # an anion that opens with a stereodescriptor is enclosed, as the book's 'di[(3E,5E)-hepta-3,5-dienoate]'
     ("C[Si](C)(OC(=O)/C=C/C)OC(=O)/C=C/C", "dimethylsilanediyl di[(2E)-but-2-enoate]", True),
-    # an unsubstituted anion that cites a locant is enclosed (e)); the anion of the formic acid, a benzene
+    # an unsubstituted anion that cites a locant is enclosed; the anion of the formic acid, a benzene
     # ring and a saturated ring is plain
     ("C[Si](C)(OC(=O)C=C)OC(=O)C=C", "dimethylsilanediyl di(prop-2-enoate)", True),
     ("C[Si](C)(OC=O)OC=O", "dimethylsilanediyl diformate", True),
     ("C[Si](C)(OC(=O)c1ccccc1)OC(=O)c1ccccc1", "dimethylsilanediyl dibenzoate", True),
     ("C[Si](C)(OC(=O)C1CCCCC1)OC(=O)C1CCCCC1", "dimethylsilanediyl dicyclohexanecarboxylate", True),
     # a ring acid the acid namer names, whatever its ring: the acid is the acid of the name (the unsubstituted anion
-    # takes 'di' and its marks, (e), (f))
+    # takes 'di' and its marks, (f))
     ("C[Si](C)(OC(=O)c1ccncc1)OC(=O)c1ccncc1", "dimethylsilanediyl di(pyridine-4-carboxylate)", True),
     ("C[Si](C)(OC(=O)c1ccc[nH]1)OC(=O)c1ccc[nH]1", "dimethylsilanediyl di(1H-pyrrole-2-carboxylate)", True),
     ("C[Si](C)(OC(=O)[C@@H]1CCCO1)OC(=O)[C@@H]1CCCO1", "dimethylsilanediyl di[(2S)-oxolane-2-carboxylate]", True),
     ("C[Si](C)(OC(=O)c1ccc2ccccc2c1)OC(=O)c1ccc2ccccc2c1", "dimethylsilanediyl di(naphthalene-2-carboxylate)", False),
     ("C[Si](C)(OC(=O)c1ccc(cc1)-c1ccccc1)OC(=O)c1ccc(cc1)-c1ccccc1",
      "dimethylsilanediyl di([1,1'-biphenyl]-4-carboxylate)", False),
-    # a substituted anion takes 'bis', 'propane-1,3-diyl bis(chloroacetate)'), with the marks of
+    # a substituted anion takes 'bis' ('propane-1,3-diyl bis(chloroacetate)'), with the marks of
     # after a descriptor: 'bis[(2S)-2-chloropropanoate]' (not 'bis((2S)-...)')
     ("C[Si](C)(OC(=O)C(F)(F)F)OC(=O)C(F)(F)F", "dimethylsilanediyl bis(trifluoroacetate)", False),
     ("C[Si](C)(OC(=O)[C@H](C)Cl)OC(=O)[C@H](C)Cl", "dimethylsilanediyl bis[(2S)-2-chloropropanoate]", False),
     ("C[Si](C)(OC(=O)/C(C)=C/C)OC(=O)/C(C)=C/C", "dimethylsilanediyl bis[(2E)-2-methylbut-2-enoate]", False),
-    # the carbamic acid is a retained name (a)): 'di', not 'bis'
+    # the carbamic acid is a retained name: 'di', not 'bis'
     ("C[Si](C)(OC(=O)N)OC(=O)N", "dimethylsilanediyl dicarbamate", False),
     # Group 13: preselected parent hydrides, no PIN
     ("CC(=O)O[Al](OC(C)=O)OC(C)=O", "alumanetriyl triacetate", False),
@@ -112,7 +112,7 @@ def test_the_hub_group_is_named_as_one_ester(smiles, name, pin):
 @pytest.mark.parametrize("smiles,name,pin", _CASES)
 def test_the_label_of_the_name(smiles, name, pin):
     """The PIN tier gives the name as the PIN where the book prints the PIN of this class (Si, Ge, Sn, Pb, a plain
-    anion), and no name where it does not: Al, Ga, In, Tl; a substituted or multi-ring anion)."""
+    anion), and no name where it does not (Al, Ga, In, Tl; a substituted or multi-ring anion)."""
     wide = tier_row(smiles, "best-effort")
     narrow = tier_row(smiles, "pin")
     if pin:
@@ -170,7 +170,7 @@ def test_the_carbon_polyol_esters_keep_their_pins(smiles, name):
 
 
 def test_the_book_stannanediyl_diester_of_a_dibasic_acid_is_untouched():
-    """ (:38202): 'dimethyl dibutylstannanediyl dibutanedioate' is a polyester of two alcohols and two acid
+    """(): 'dimethyl dibutylstannanediyl dibutanedioate' is a polyester of two alcohols and two acid
     units; this producer names one acid and one group and leaves it as it was."""
     smiles = "CCCC[Sn](CCCC)(OC(=O)CCC(=O)OC)OC(=O)CCC(=O)OC"
     row = tier_row(smiles, "best-effort")
@@ -181,7 +181,7 @@ def test_the_book_stannanediyl_diester_of_a_dibasic_acid_is_untouched():
 # the labelled forms: the isotope decorator names the label-free skeleton and places the descriptor in it
 @pytest.mark.parametrize("smiles,name", [
     # every anion carries the label: one descriptor per anion, enclosed as the book's '1,2-di[(13C)methyl]benzene (PIN)'
-    #, "stereochemistry, specific isotopic substitution": the parentheses of a descriptor count)
+    # ("stereochemistry, specific isotopic substitution": the parentheses of a descriptor count)
     ("C[Si](C)(OC(=O)[13CH3])OC(=O)[13CH3]", "dimethylsilanediyl di[(2-13C)acetate]"),
     ("[2H]C([2H])([2H])C(=O)O[Si](C)(C)OC(=O)C([2H])([2H])[2H]", "dimethylsilanediyl di[(2H3)acetate]"),
     ("[2H]C([2H])([2H])C(=O)OCCOC(=O)C([2H])([2H])[2H]", "ethane-1,2-diyl di[(2H3)acetate]"),
@@ -203,7 +203,7 @@ def test_a_label_on_every_anion_is_cited_once_inside_the_multiplier(smiles, name
     "[13CH3]C(=O)OCCOC(=O)C",
 ])
 def test_a_label_on_one_of_identical_anions_keeps_a_name(smiles):
-    """One labelled anion among identical ones makes them unlike: the Blue Book cites the anions apart
+    """One labelled anion among identical ones makes them unlike: the Blue Book cites the anions apart (
     method (1), 'ethane-1,2-diyl 1-acetate 2-propanoate'), a form OPSIN 2.9.0 does not read, so it cannot be checked.
     The decorator names the groups as acyloxy prefixes instead (method (2), "acceptable in general nomenclature"):
     a name, below the PIN, that reads back to the labelled molecule. Best-effort never loses a name."""
@@ -214,8 +214,8 @@ def test_a_label_on_one_of_identical_anions_keeps_a_name(smiles):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # (e) 'functionalized parent hydrides with locants' are enclosed, as the salts word them ('zinc
-    # di(prop-2-enoate)'); (f) /:47993 'di[(3E,5E)-hepta-3,5-dienoate]'
+    # 'functionalized parent hydrides with locants' are enclosed, as the salts word them ('zinc
+    # di(prop-2-enoate)'); / 'di[(3E,5E)-hepta-3,5-dienoate]'
     ("C=CC(=O)OCCOC(=O)C=C", "ethane-1,2-diyl di(prop-2-enoate)"),
     ("C/C=C/C(=O)OCCOC(=O)/C=C/C", "ethane-1,2-diyl di[(2E)-but-2-enoate]"),
 ])
@@ -236,7 +236,7 @@ def test_the_carbon_polyol_ester_spells_its_multiplied_anion_alike(smiles, name)
 def test_the_carbon_polyol_ester_of_a_ring_acid_is_the_functional_class_name(smiles, name):
     """ "When anions are identical functional class multiplicative nomenclature is used" (the Blue Book):
     the diol and the triol of identical heterocyclic acids are named as the benzoates are ('ethane-1,2-diyl dibenzoate'),
-    the unsubstituted anion with its locant enclosed (e)). The acyl namer has no word for these acids, and the
+    the unsubstituted anion with its locant enclosed. The acyl namer has no word for these acids, and the
     producer used to decline, leaving the substitutive '2-[(pyridine-4-carbonyl)oxy]ethyl pyridine-4-carboxylate'
     under the PIN label: the book's PIN is the multiplicative name, and the acid is read as the hub groups' is."""
     wide = tier_row(smiles, "best-effort")
@@ -247,7 +247,7 @@ def test_the_carbon_polyol_ester_of_a_ring_acid_is_the_functional_class_name(smi
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # a ring system of several rings: the spelling is not certain (f)), so the name is below the PIN
+    # a ring system of several rings: the spelling is not certain, so the name is below the PIN
     ("O=C(OCCOC(=O)c1ccc2ccccc2c1)c1ccc2ccccc2c1", "ethane-1,2-diyl di(naphthalene-2-carboxylate)"),
     ("O=C(OCCCCOC(=O)c1cc2ccccc2[nH]1)c1cc2ccccc2[nH]1", "butane-1,4-diyl di(1H-indole-2-carboxylate)"),
 ])
@@ -261,7 +261,7 @@ def test_a_ring_system_acid_of_a_carbon_polyol_ester_is_named_below_the_pin(smil
 
 def test_two_unlike_ring_acids_are_not_one_multiplied_anion():
     """The acids differ, so no multiplied anion is built: the molecule keeps the name of the producers of unlike anions
-     method (2)), below the PIN."""
+    (method (2)), below the PIN."""
     smiles = "O=C(OCCOC(=O)c1ccncc1)c1ccccc1"
     row = tier_row(smiles, "best-effort")
     assert row["name"] and "di(" not in row["name"] and not row["is_pin"], row

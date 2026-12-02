@@ -3,10 +3,10 @@
 Moved out of ``rules/heterocycles.py`` (a FILES entry of the size baseline) with its one helper; the
 numbering rule is unchanged except for the suffix set, below.
 
- NUMBERING (the Blue Book): when there is a choice, low locants go to, in this order, the
-heteroatoms (a-b), "(c) principal characteristic groups and free valences (suffixes)" (:3256), then the
+NUMBERING (the Blue Book): when there is a choice, low locants go to, in this order, the
+heteroatoms (a-b), "(c) principal characteristic groups and free valences (suffixes)", then the
 hydro/ene endings. Lactones (the Blue Book): "(1) as heterocyclic pseudoketones by adding
-the suffix 'one', 'dione'... Method (1) gives preferred IUPAC names", so the C=O of a ring lactone, lactam
+the suffix 'one', 'dione' ... Method (1) gives preferred IUPAC names", so the C=O of a ring lactone, lactam
 and ketone are all '-one' suffix carbons of ONE set.
 
 The defect this fixes: the suffix set handed in held the atoms of the perceived principal group only (the
@@ -41,12 +41,12 @@ def orient_macrocycle_for_replacement(
     """Number a >10-membered heteromonocycle for replacement ("a") nomenclature.
 
     Returns ``(heteroatom_locants, double_bond_locants)`` where the numbering
-    minimises, in order (IUPAC 2013 /: the heteroatom locant
+    minimises, in order (IUPAC 2013 /): the heteroatom locant
     set, then the heteroatoms by element seniority, then the PRINCIPAL
-    CHARACTERISTIC GROUP locant set (c) — the suffix, e.g. the ``-2,6-dione``
+    CHARACTERISTIC GROUP locant set (— the suffix, e.g. the ``-2,6-dione``
     carbons), then the ring double-bond locant set.
 
-     M4: threading ``principal_group_atoms`` (the in-ring suffix-bearing atoms)
+    M4: threading ``principal_group_atoms`` (the in-ring suffix-bearing atoms)
     into the key is the fix for the macrolactam/macrolactone class whose in-ring
     ``ene`` was numbered on a DIFFERENT direction than the composer's suffix
     locants — the two disagreed and the spliced name was internally inconsistent
@@ -110,10 +110,10 @@ def orient_macrocycle_for_replacement(
                 _macrocycle_db_locant(loc[i], loc[j], ring_size)
                 for i, j in ring_double_bonds
             )
-            # (c): the principal characteristic group takes low locants
+            # the principal characteristic group takes low locants
             # BEFORE unsaturation. Only in-ring suffix atoms carry a ring locant
             # (an exocyclic -carboxylic-acid carbon is filtered by ``a in loc``);
-            # empty -> ```` -> no effect on the key (no regression).
+            # empty -> ``()`` -> no effect on the key (no regression).
             pg_key = tuple(sorted(loc[a] for a in pg_atoms if a in loc))
             key = (het_set, seniority, pg_key, dbl)
             if best is None or key < best[0]:

@@ -34,7 +34,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 # that; with the gate on the PIN tier abstains. So this molecule's output is a
 # direct readout of whether the gate is live.
 #
-# HXL (the hydroxamic acids named by the fragment assembly,: the
+# HXL (the hydroxamic acids named by the fragment assembly): the
 # previous canary, bufexamac CCCCOc1ccc(CC(=O)NO)cc1 (canary call 678, its ungated
 # name `N-hydroxyacetamide` dropped the 4-butoxyphenyl carrier), is named correctly
 # with the gate off now ('2-(4-butoxyphenyl)-N-hydroxyacetamide', OPSIN full-InChIKey
@@ -122,7 +122,7 @@ def test_the_canary_is_suppressed_when_the_gate_is_on():
 # ---------------------------------------------------------------------------
 
 def test_a_gate_test_without_a_jar_is_skipped_not_passed():
-    """`_final_opsin_validity_gate` fails OPEN on a missing jar , so
+    """`_final_opsin_validity_gate` fails OPEN on a missing jar, so
     "gate on, no jar" is green-but-blind by a second route — and it is the
     realistic one: a worktree checkout has no jar, the `opsin` gitlink has no
     .gitmodules to fetch from, and CI may not build it.

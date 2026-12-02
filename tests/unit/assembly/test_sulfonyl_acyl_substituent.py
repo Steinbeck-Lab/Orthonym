@@ -1,4 +1,4 @@
-""": an S-attached sulfonic/sulfinic acyl fragment (R-SO2- / R-SO-)
+"""an S-attached sulfonic/sulfinic acyl fragment (R-SO2- / R-SO-)
 names as a `{arene/alkane}sulfonyl` / `...sulfinyl` substituent prefix.
 
 Before this branch `name_substituent_fragment` returned None for an acyl-S

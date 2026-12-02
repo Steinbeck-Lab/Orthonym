@@ -1,7 +1,7 @@
 """The ordering name of a prefix is asked the way the general engine names that prefix.
 
- NUMBERING (the Blue Book), criterion (g): "lowest locants for the substituent cited
-first as a prefix in the name" (:3307). The ring numbering decides a tie between orientations by
+NUMBERING (the Blue Book), criterion (g): "lowest locants for the substituent cited
+first as a prefix in the name". The ring numbering decides a tie between orientations by
 the alphanumerical key of each prefix on the ring (``substituent_enumerator.
 name_substituent_for_ordering``), and it applies (g) only when every prefix has a key.
 
@@ -73,8 +73,8 @@ def test_the_mark_holds_for_the_session_depth_of_the_engine_call_only():
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # (g): 'benzenesulfonyl' is cited before the thiocarbamoyl prefix (b before o,,
-    #:3477) and takes locant 1, the one of the two orientations the heteroatom locants tie on
+    # 'benzenesulfonyl' is cited before the thiocarbamoyl prefix (b before o,
+    #) and takes locant 1, the one of the two orientations the heteroatom locants tie on
     (PIPERAZINE_THIOUREA,
      "1-(benzenesulfonyl)-4-[({[(2R)-oxolan-2-yl]methyl}amino)(sulfanylidene)methyl]piperazine"),
     ("S=C(NCc1ccccc1)N1CCN(S(=O)(=O)c2ccccc2)CC1",

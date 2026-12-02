@@ -1,14 +1,14 @@
 """A silyl or germyl ether, or its chalcogen analogue, as a prefix on a parent with a principal group.
 
- "ETHERS AND CHALCOGEN ANALOGUES", "Definitions and general methodology" (the Blue Book, the sentence at:27627):
+"ETHERS AND CHALCOGEN ANALOGUES", "Definitions and general methodology" (the Blue Book, the sentence at):
 "In substitutive nomenclature, when R is different from R', RH is chosen as parent hydride and R'-O- is cited
-as a substituent to it". "Systematic names" (:27631), (:27633): "Substituent prefix names for
+as a substituent to it". "Systematic names",: "Substituent prefix names for
 R'-O- groups are formed by concatenation, i.e., by adding the prefix 'oxy' to the substituent prefix name for
-the group R'." (its example 'H3Si-O silyloxy (preselected prefix) (not siloxy)',:27647), and:
+the group R'." (its example 'H3Si-O silyloxy (preselected prefix) (not siloxy)'), and
 "Substituent prefixes for the substituent groups R'S-, R'Se-, and R'Te-, are formed by substitution of the
-groups HS-, 'sulfanyl', HSe-, 'selanyl'; and HTe-, 'tellanyl'" (:27649). The group R' of -O-Si(CH3)3 is the silyl group
-of the parent hydride silane,:40414), so it is '(trimethylsilyl)oxy'; a compound prefix takes enclosing
-marks, as '(butan-2-yl)oxy (preferred prefix)' (:27639) does.
+groups HS-, 'sulfanyl', HSe-, 'selanyl'; and HTe-, 'tellanyl'". The group R' of -O-Si(CH3)3 is the silyl group
+of the parent hydride silane, so it is '(trimethylsilyl)oxy'; a compound prefix takes enclosing
+marks, as '(butan-2-yl)oxy (preferred prefix)' does.
 
 The book prints no example of a silyl ether prefix; the names below are what these rules construct, and OPSIN
 reads each back to the full InChIKey of its structure (the ``opsin_gate`` marker puts the engine's own gate
@@ -18,7 +18,7 @@ every molecule with such a group on a chain or a benzene ring that carries a pri
 (12 of the 110 silicon or germanium rows of dev2000 and druglike2000).
 
 Changed asserted values, none: every row is new. The molecules whose parent is the silane (no principal
-group,:18917) are the controls and keep the names they had.
+group) are the controls and keep the names they had.
 """
 import pytest
 
@@ -32,7 +32,7 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
 
 
 @pytest.mark.parametrize("smiles, expected", [
-    # the principal group,:18875) decides the parent, the silyl ether is a prefix
+    # the principal group decides the parent, the silyl ether is a prefix
     ("OCCO[Si](C)(C)C", "2-[(trimethylsilyl)oxy]ethan-1-ol"),
     ("NCCCO[Si](C)(C)C", "3-[(trimethylsilyl)oxy]propan-1-amine"),
     ("OC(=O)CCO[Si](C)(C)C", "3-[(trimethylsilyl)oxy]propanoic acid"),
@@ -52,7 +52,7 @@ def test_a_silyl_or_germyl_ether_prefix_on_a_chain_or_ring(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles, expected", [
-    #: the chalcogen analogues take 'sulfanyl' / 'selanyl'
+    # the chalcogen analogues take 'sulfanyl' / 'selanyl'
     ("OCCS[Si](C)(C)C", "2-[(trimethylsilyl)sulfanyl]ethan-1-ol"),
     ("OCC[Se][Si](C)(C)C", "2-[(trimethylsilyl)selanyl]ethan-1-ol"),
     ("OC(=O)c1ccc(S[Si](C)(C)C)cc1", "4-[(trimethylsilyl)sulfanyl]benzoic acid"),
@@ -75,7 +75,7 @@ def test_a_silyl_ether_prefix_on_a_benzene_parent(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles, expected", [
-    # no principal group: the silane is the senior parent,:18917) and names the ether as 'oxy'
+    # no principal group: the silane is the senior parent and names the ether as 'oxy'
     ("CC(C)O[Si](C)(C)C", "trimethyl[(propan-2-yl)oxy]silane"),
     ("c1ccccc1O[Si](C)(C)C", "trimethyl(phenoxy)silane"),
     # a C-O-C ether keeps the alkoxy prefix of the carbon group
@@ -86,9 +86,9 @@ def test_the_controls_keep_their_names(smiles, expected):
 
 
 # The prefix route is the carbon parent's: "The senior parent structure has the maximum number of substituents
-# corresponding to the principal characteristic group (suffix)" (:18875), and with no principal group anywhere
-# (:18917) "N > P > As > Sb > Bi > Si > Ge >... > O > S > Se > Te > C": the silane is the parent, 'tert-butyldi(methyl)
-# (oxiranylmethoxy)silane (PIN)' (:18929, "Si is senior to O"), '2-(2-carboxyethyl)disilane-1-carboxylic acid (PIN)' (:18931).
+# corresponding to the principal characteristic group (suffix)", and with no principal group anywhere
+# "N > P > As > Sb > Bi > Si > Ge > ... > O > S > Se > Te > C": the silane is the parent, 'tert-butyldi(methyl)
+# (oxiranylmethoxy)silane (PIN)' ("Si is senior to O"), '2-(2-carboxyethyl)disilane-1-carboxylic acid (PIN)'.
 # A hydroxy, amino or sulfanyl group on the Si or Ge is a principal group of the silane or germane too. None of these
 # is a PIN as '[(trimethylsilyl)sulfanyl]benzene' or '2-{[dihydroxy(methyl)silyl]oxy}ethan-1-ol'; the PIN tier declines them
 # (the second needs the silanediol parent, not built) and the best-effort tier keeps the name it always had.

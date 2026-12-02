@@ -1,7 +1,7 @@
 """Spelling check (``validation.spelling.checks_carbamothioic``).
 
- (the Blue Book): 'carbamothioic O-acid (PIN)' (:30774), 'carbamothioic S-acid (PIN)' (:30826),
-'carbonothioic S-acid (PIN) (not sulfanylformic acid)' (:30778); "Substitution of formic acid is not recommended".
+(the Blue Book): 'carbamothioic O-acid (PIN)', 'carbamothioic S-acid (PIN)',
+'carbonothioic S-acid (PIN) (not sulfanylformic acid)'; "Substitution of formic acid is not recommended".
 OPSIN 2.9.0 reads no O-/S-locanted acid word: the PIN tier ships the locanted word verified through its twin
 ('carbamothioic S-acid'); every name without the right locant is below the PIN (all were pin_verified).
 """

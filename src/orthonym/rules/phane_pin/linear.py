@@ -1,7 +1,7 @@
-"""The skeleton of a linear phane (2),.
+"""The skeleton of a linear phane.
 
-the Blue Book, each line read with ``sed -n``: (:14847) the numerical term counts the nodes, superatoms
-included, and "No prefix is used to name linear phanes" (:14857); (:23901) "Phane nomenclature is used
+the Blue Book, each line read with ``sed -n``: the numerical term counts the nodes, superatoms
+included, and "No prefix is used to name linear phanes"; "Phane nomenclature is used
 to generate preferred IUPAC names for ring assemblies and linear acyclic/cyclic compounds that include a minimum of
 seven nodes including at least four rings or ring systems, two of which must be terminal, even though the compounds
 could also be named by substitutive or multiplicative nomenclature."

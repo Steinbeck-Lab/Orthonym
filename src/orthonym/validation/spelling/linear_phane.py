@@ -1,72 +1,72 @@
-""" (2): structures whose preferred IUPAC name is a linear phane name.
+"""structures whose preferred IUPAC name is a linear phane name.
 
-The reader behind the spelling check ```` (:mod:`.checks_phane`). Read from the
+The reader behind the spelling check (:mod:`.checks_phane`). Read from the
 structure alone (RDKit); no engine naming code and no OPSIN, so that the check is independent
 of the names it reads. Rules (the Blue Book, each line read with
 ``sed -n``):
 
-* "Preferred IUPAC names in phane nomenclature" (:23824); (:23826) "For the
+* "Preferred IUPAC names in phane nomenclature"; "For the
   purpose of selecting preferred IUPAC names cyclic and acyclic phane systems are defined as
-  follows:" (2) (:23829) "linear phanes consist of four or more rings or ring systems, two of
+  follows:" (2) "linear phanes consist of four or more rings or ring systems, two of
   which must be terminal, and together with acyclic atoms or chains must consist of at least
   seven nodes (components)."
-* (:23901) "Phane nomenclature is used to generate preferred IUPAC names for ring
+* "Phane nomenclature is used to generate preferred IUPAC names for ring
   assemblies and linear acyclic/cyclic compounds that include a minimum of seven nodes including
   at least four rings or ring systems, two of which must be terminal, even though the compounds
   could also be named by substitutive or multiplicative nomenclature."
-* (:24088) "Phane names are preferred IUPAC names rather than ring assembly names when
+* "Phane names are preferred IUPAC names rather than ring assembly names when
   seven or more rings or ring systems are present."
-* Nodes,:14857): "a numerical term 'di', 'tri', 'tetra', etc. indicating the number of
+* Nodes: "a numerical term 'di', 'tri', 'tetra', etc. indicating the number of
   nodes (including those designating superatoms), and the term phane. No prefix is used to name
-  linear phanes." Every acyclic skeletal atom of the chain is a node (:23959 four benzenes and
-  three O: a heptaphane;:26409 "four benzene rings and a total of seven phane nodes").
-* Amplificants,:14904): mancude rings and ring systems, bridged fused systems,
-  saturated monocycles, von Baeyer systems and spiro alkanes; not (a)(2),:14910)
+  linear phanes." Every acyclic skeletal atom of the chain is a node (four benzenes and
+  three O: a heptaphane; "four benzene rings and a total of seven phane nodes").
+* Amplificants: mancude rings and ring systems, bridged fused systems,
+  saturated monocycles, von Baeyer systems and spiro alkanes; not ((2))
   "spiro ring systems with at least one fused ring system or polycycloalkane ring system". A ring
-  system is one node; the members of a ring assembly are separate nodes (:23917, a heptaphane of
+  system is one node; the members of a ring assembly are separate nodes (a heptaphane of
   seven rings joined by bonds).
-* Chain atoms: carbon or an element of the skeletal replacement list,:15246).
-* The principal characteristic group,:18875) "The senior parent structure has the
+* Chain atoms: carbon or an element of the skeletal replacement list.
+* The principal characteristic group "The senior parent structure has the
   maximum number of substituents corresponding to the principal characteristic group (suffix)",
-  applied before the ring criteria (:18873) and between phane parents (:18915: "there are two of
+  applied before the ring criteria and between phane parents (: "there are two of
   the principal characteristic group in the PIN and only one in the other names"). The phane must
   cite at least as many of them as any other parent: each ring system, each ring assembly of
-  identical ring systems,:15542,:15550) and each acyclic carbon chain of the component
+  identical ring systems and each acyclic carbon chain of the component
   counts the groups whose suffix can sit on it -- a link that is a chain node of the phane among
-  them (:26404 'N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine (PIN)' cites the link N as a
+  them ('N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine (PIN)' cites the link N as a
   suffix N) -- and a group no ring or chain can carry is its own functional parent (urea,
   carbamic or carbonic acid). A group with a chain node of the phane in its key (its carbonyl or
   central atom, or a heteroatom of the group) cannot be a suffix of the phane: an acyclic carbonyl
-  on a skeletal nitrogen is no pseudoketone (:1878 "except for nitrogen"), so the phane would cite
+  on a skeletal nitrogen is no pseudoketone ("except for nitrogen"), so the phane would cite
   an amide as 'oxo' + 'aza', or as an acyl prefix on an 'aza' node (reading R2 of the lane plan,
   controller decision 1). A ketone or pseudoketone carbon on the skeleton is cited
-  ('-one',:1878 "a carbonyl group linked to a heteroatom belonging to a ring"); a carbonyl with
+  ('-one', "a carbonyl group linked to a heteroatom belonging to a ring"); a carbonyl with
   two heteroatom neighbours (urea, carbamate, carbonate) is an amide or an ester of carbonic
-  acid ('piperidine-1-carboxamide (PIN)',:32685; (b),:28263), never a pseudoketone
+  acid ('piperidine-1-carboxamide (PIN)',), never a pseudoketone
   unless the carbonyl is a ring atom or every heteroatom neighbour is a ring atom: between two
-  ring nitrogens no acyclic nitrogen is left for an amide,:29312, a carbonyl joined to
-  two heteroatoms none of which is an acyclic N;,:29370;,:33125;:29544
+  ring nitrogens no acyclic nitrogen is left for an amide (a carbonyl joined to
+  two heteroatoms none of which is an acyclic N;;
   'di(1H-imidazol-1-yl)methanethione (PIN)'), so the carbonyl is a skeletal '-one'. A tie goes
-  to the phane;:26409 two amines in both names,:31927 one ester in both). When
+  to the phane (two amines in both names, one ester in both). When
   another parent cites more, the phane is no parent, but a qualifying chain that stays whole
   outside that parent is one of its substituents, which the PIN may cite as a linear phane
-  prefix::19325 'trimethyl[1^2H-1(6)-pyrana-3,5(1,4),7(1)-tribenzenaheptaphan-7^4-yl]silane
-  (PIN) (Si is senior to O)', the one printed PIN with such a prefix; (:16148)
+  prefix: 'trimethyl[1^2H-1(6)-pyrana-3,5(1,4),7(1)-tribenzenaheptaphan-7^4-yl]silane
+  (PIN) (Si is senior to O)', the one printed PIN with such a prefix
   "Substituent prefixes derived from phane systems". No printed row decides it for a parent that
-  wins by, so the name is not proven and the verdict stands (fail closed; controller
+  wins by so the name is not proven and the verdict stands (fail closed; controller
   ruling of 2026-10-05 on the lane's final review, finding F2). Each
-  class holds its chalcogen and peroxy analogues (Table 4.1 7a:18172, class 15:18188, class 17
-  :18190;:29504), and only the most senior suffix of Table 4.4 (:18597) is the
-  principal characteristic group:29561 "C=O > C=S > C=Se > C=Te";
-  :33386 carboxylic amides before urea). A multiplied parent is no rival: for more than two
-  identical parent structures (:23242) forms the PIN "using phane nomenclature when
+  class holds its chalcogen and peroxy analogues (Table 4.1 7a, class 15, class 17
+  ), and only the most senior suffix of Table 4.4 is the
+  principal characteristic group ("C=O > C=S > C=Se > C=Te"
+  carboxylic amides before urea). A multiplied parent is no rival: for more than two
+  identical parent structures forms the PIN "using phane nomenclature when
   four or more rings are present, two being terminal, in a system containing a minimum of seven
   nodes".
 * The one Blue Book PIN row that meets the text of (2) without a phane name is all saturated
-  (:3547, four cyclohexanes on a 9-node chain, a substitutive PIN), while every linear phane PIN
+  (four cyclohexanes on a 9-node chain, a substitutive PIN), while every linear phane PIN
   the book prints has a ring system that is not saturated; so at least one ring system of the
   chain must hold an aromatic atom or a ring double bond (controller decision 2).
-* An uncompensated charge or a radical classes 1-6) is not modelled; the structure test
+* An uncompensated charge or a radical (classes 1-6) is not modelled; the structure test
   alone decides for such a component (fail closed: the substitutive name is not certified).
 """
 from __future__ import annotations
@@ -78,12 +78,12 @@ from typing import Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
 from rdkit import Chem
 
-#: (:15246) the elements a phane skeleton names by 'a' prefixes, plus carbon
+#: the elements a phane skeleton names by 'a' prefixes, plus carbon
 _CHAIN_ELEMENTS = frozenset({
     "C", "O", "S", "Se", "Te", "N", "P", "As", "Sb", "Bi", "Si", "Ge", "Sn", "Pb",
     "B", "Al", "Ga", "In", "Tl"})
 
-#: the numerical term of a phane skeleton of seven or more nodes,:14857;,
+#: the numerical term of a phane skeleton of seven or more nodes (),
 #: anchored at the end of the word before 'phane'; the leftmost match is the whole term
 _NODE_TERM = re.compile(
     r"(?:(?:hen|do|un|tri|tetra|penta|hexa|hepta|octa|nona)?"
@@ -94,7 +94,7 @@ _PHANE_WORD = re.compile(r"([a-z]+)phan(?:e|-)")
 
 def is_linear_phane_name(name: str) -> bool:
     """True when ``name`` is built on a linear phane parent hydride: an amplification prefix
-    ending in 'a' (``benzena``,:14894) directly before the node count and 'phane'
+    ending in 'a' (``benzena``) directly before the node count and 'phane'
     (``...tetrabenzenaheptaphane``, ``...heptaphan-7^4-yl``). A cyclophane (``...cyclo``
     before the count) and words such as 'phosphane' are not."""
     for match in _PHANE_WORD.finditer(name or ""):
@@ -114,9 +114,9 @@ class LinearPhaneVerdict:
     suffix class (None: no suffix class; 'ion': an uncompensated charge or radical, not
     modelled); ``expressed`` of its ``occurrences`` are cited by the phane parent.
     ``as_prefix``: another parent cites more of them than the phane, or a parent with a
-    senior atom outranks it, ``criterion``), and the chain (``ring_systems``, ``nodes``)
+    senior atom outranks it (``criterion``), and the chain (``ring_systems````nodes``)
     stays whole outside that parent, so the PIN may cite it as a linear phane substituent prefix
-    (:19325;,:16148). ``criterion`` is '' when the two other parents are identical and hold every
+    (). ``criterion`` is '' when the two other parents are identical and hold every
     principal group: the PIN is then a multiplicative name that cites the phane as its central group
     ('3,3'-[...phane-1^4,7^4-diyl]dipropanoic acid'), not a name with the phane in a prefix."""
 
@@ -132,8 +132,8 @@ class LinearPhaneVerdict:
 @dataclass(frozen=True)
 class _RingSystem:
     atoms: FrozenSet[int]
-    amplificant: bool       # (a)(2): not a spiro system with a fused component
-    unsaturated: bool       # an aromatic atom or a ring double bond (the:3547 boundary)
+    amplificant: bool       # (2): not a spiro system with a fused component
+    unsaturated: bool       # an aromatic atom or a ring double bond (the boundary)
 
 
 def _groups(rings: Sequence[FrozenSet[int]], min_shared: int) -> List[List[int]]:
@@ -180,7 +180,7 @@ Node = Tuple[str, int]  # ('R', ring-system index) or ('A', atom index)
 
 def _chains(mol: Chem.Mol, systems: Sequence[_RingSystem]) -> List[Tuple[Node, ...]]:
     """Every unbranched path of the simplified skeleton between two ring systems that meets
-     (2): at least four ring systems and seven nodes, every ring system an allowed
+    at least four ring systems and seven nodes, every ring system an allowed
     amplificant, every chain atom an 'a' element, at least one ring system not saturated. The
     simplified graph is a forest (two ring systems joined twice would be one ring system), so
     the path between two ring systems is unique."""
@@ -231,53 +231,53 @@ def _chains(mol: Chem.Mol, systems: Sequence[_RingSystem]) -> List[Tuple[Node, .
 
 
 # ---------------------------------------------------------------- principal characteristic group
-# (:18162) classes 7-20, each with its chalcogen and peroxy analogues: (seniority,
+# classes 7-20, each with its chalcogen and peroxy analogues: (seniority,
 # class, SMARTS, key atoms, centre, where the suffix sits, two heteroatom neighbours, analogue
 # atoms). The list is the claim order (the senior reading of an atom claims it first); the
 # seniority is (Table 4.1 class, Table 4.4 entry) plus the analogue order, so that only the most
-# senior suffix is the principal characteristic group:18875 "the principal
+# senior suffix is the principal characteristic group ("the principal
 # characteristic group (suffix)"):
-# * Table 4.4 (:18597) "Complete list of suffixes and functional replacement analogues... in
-# decreasing order of seniority": 1 carboxylic acids (:18599; carboperoxoic acids and their
-# chalcogen analogues:18603, then "Carboxylic acids modified by replacement with S, Se, and/or
-# Te":18615), 2 carboximidic (:18625), 3 carbohydrazonic (:18657), 4 sulfonic (:18685),
-# 9 sulfinic (:18730), 12-15 selenonic, seleninic, telluronic, tellurinic (:18754-:18758),
-# 16 carboxamides and their chalcogen analogues (:18759,:18761), 17 carboximidamides (:18764),
-# 19 sulfonamides (:18769), 24 sulfinamides (:18782), 31 carbohydrazides (:18791),
-# 34 sulfonohydrazides (:18799), 46 nitriles (:18822), 47 aldehydes (:18823; -CHS
-# 'carbothialdehyde':18825), 48 ketones (:18831; '>(C)=S thione':18833), 49 hydroxy compounds
-# (:18836; '-SH thiol':18838), 50 hydroperoxides (:18841; -OSH, -SOH:18843-:18844),
-# 51 amines, 52 imines.
-# * Table 4.1 7a (:18172) "Chalcogen analogues follow each of the corresponding oxygen acids and, in
-# each case, the chalcogen analogue with the greater number of the preferred chalcogen atom
-# (O > S > Se > Te), considered first in -OOH groups, then in -OH groups as necessary"; 7c
-# (:18176) the phosphorus acids after them; class 15 (:18188) "Aldehydes and chalcogen
-# analogues"; class 17 (:18190) "Hydroxy compounds and chalcogen analogues"; (:29561)
-# "The order of seniority of ketonic suffixes is C=O > C=S > C=Se > C=Te."
-# * Amides (class 11,:18184) and hydrazides (class 12,:18185) "in the order of the corresponding
-# acids"; (:33386) "Thus, in substitutive nomenclature, amides from carboxylic
-# acids, including formamide, are senior to urea" (urea, guanidine: amides of carbonic acid,
-# Table 4.1 7b:18174; phosphorus amides 7c; sulfamide, of sulfuric acid, 7d); esters
-# (class 9) and anhydrides (class 8) are one class each.
+# * Table 4.4 "Complete list of suffixes and functional replacement analogues ... in
+# decreasing order of seniority": 1 carboxylic acids (carboperoxoic acids and their
+# chalcogen analogues, then "Carboxylic acids modified by replacement with S, Se, and/or
+# Te"), 2 carboximidic, 3 carbohydrazonic, 4 sulfonic,
+# 9 sulfinic, 12-15 selenonic, seleninic, telluronic, tellurinic,
+# 16 carboxamides and their chalcogen analogues, 17 carboximidamides,
+# 19 sulfonamides, 24 sulfinamides, 31 carbohydrazides,
+# 34 sulfonohydrazides, 46 nitriles, 47 aldehydes (-CHS
+# 'carbothialdehyde'), 48 ketones ('>(C)=S thione'), 49 hydroxy compounds
+# ('-SH thiol'), 50 hydroperoxides (-OSH, -SOH),
+#   51 amines, 52 imines.
+# * Table 4.1 7a "Chalcogen analogues follow each of the corresponding oxygen acids and, in
+#   each case, the chalcogen analogue with the greater number of the preferred chalcogen atom
+#   (O > S > Se > Te), considered first in -OOH groups, then in -OH groups as necessary"; 7c
+# the phosphorus acids after them; class 15 "Aldehydes and chalcogen
+# analogues"; class 17 "Hydroxy compounds and chalcogen analogues"
+#   "The order of seniority of ketonic suffixes is C=O > C=S > C=Se > C=Te."
+# * Amides (class 11) and hydrazides (class 12) "in the order of the corresponding
+# acids"; "Thus, in substitutive nomenclature, amides from carboxylic
+#   acids, including formamide, are senior to urea" (urea, guanidine: amides of carbonic acid,
+# Table 4.1 7b; phosphorus amides 7c; sulfamide, of sulfuric acid, 7d); esters
+#   (class 9) and anhydrides (class 8) are one class each.
 # 'neighbour': the suffix sits on a skeletal neighbour of the centre ('-carboxylic acid',
 # '-amine', '-ol'); 'self': the centre itself is the skeletal atom ('-one', '-imine'). A carbonyl
 # (or C=N, SO2) with two heteroatom neighbours keeps both in its key (carbonate and carbamate:
-# esters, class 9; urea "an amide of carbonic acid",:33320, guanidine, sulfamide:
+# esters, class 9; urea "an amide of carbonic acid", guanidine, sulfamide:
 # amides, class 11), so that the reading does not depend on which neighbour a match lists first;
-# when all of them are ring atoms the group is read as on a ring heteroatom (:29312,:33125).
+# when all of them are ring atoms the group is read as on a ring heteroatom.
 # Analogue atoms: the match indices of the acidic -X(-X)H part and of the =X atoms (None: the
 # class is read as one, esters and anhydrides); 'peroxy' marks an -X-XH acid.
 _X = "O,S,Se,Te"
-#: the N' of a hydrazide (Table 4.1 class 12,:18185; Table 4.4 -CO-NHNH2:18791): not the
-#: nitrogen of a nitroso or nitro group (a double bond to O;:35880 "amides and hydrazides of
+#: the N' of a hydrazide (Table 4.1 class 12; Table 4.4 -CO-NHNH2): not the
+#: nitrogen of a nitroso or nitro group (a double bond to O; "amides and hydrazides of
 #: nitric and nitrous acids are now systematically based on nitric or nitrous amide", so an
 #: N-nitroso or N-nitro carboxamide is a class-11 amide with that group as a prefix), not a
 #: charged nitrogen, not a ring nitrogen (aromatic or not: a ring atom cannot be part of the
 #: suffix group, so the amide is N-(azol-1-yl) or N-(piperidin-1-yl); a reading, no printed
-#: row has such a compound), and not the start of a longer nitrogen chain:24906
-#: 'N-(triazan-1-yl)benzamide (PIN)',:24928 'N,N'-(hydrazine-1,2-diyl)dibenzamide (PIN)').
+#: row has such a compound), and not the start of a longer nitrogen chain (
+#: 'N-(triazan-1-yl)benzamide (PIN)', 'N,N'-(hydrazine-1,2-diyl)dibenzamide (PIN)').
 #: An N'-hydroxy or N'-alkoxy group keeps the hydrazide, as an N-hydroxy group keeps the amide
-#: (:17572 'N-hydroxypropanamide (PIN)').
+#: ('N-hydroxypropanamide (PIN)').
 _N_PRIME = "[#7;+0;!R;!$([#7]=[#8]);!$([#7](~[#7])~[#7])]"
 _GROUPS = [
     # class 7 acids; a peroxy acid has no -XH on its centre, so the two readings never share one
@@ -317,7 +317,7 @@ _GROUPS = [
     ((10, 1), "acid halide", f"[CX3](=[{_X}])[F,Cl,Br,I]",
      (0,), 0, "neighbour", False, ((), (1,), None)),
     # a urea, guanidine or sulfamide on a ring N is that ring's '-carboxamide', '-carboximidamide',
-    # '-sulfonamide' ('piperidine-1-carboxamide (PIN)',:32685); on acyclic N only it is its own
+    # '-sulfonamide' ('piperidine-1-carboxamide (PIN)'); on acyclic N only it is its own
     # functional parent (_FUNCTIONAL_PARENT_AMIDE)
     ((11, 16), "amide", f"[NX3][CX3](=[{_X}])[NX3]",
      (1, 0, 3), 1, "neighbour", True, ((), (2,), None)),
@@ -350,15 +350,15 @@ _GROUPS = [
 _COMPILED = [(r, c, Chem.MolFromSmarts(s), k, ce, w, x2, an)
              for r, c, s, k, ce, w, x2, an in _GROUPS]
 
-#: a urea or guanidine (amides of carbonic acid, Table 4.1 7b:18174) and a sulfamide (of sulfuric
-#: acid, 7d:18178) on acyclic nitrogens only, amides "in the order of the corresponding acids"
-#: (class 11,:18184): a urea or guanidine (11, 31) after every suffix amide of Table 4.4 (the
-#: last, 30, at:18790) and before the phosphorus amides (7c:18176, (11, 32)); a sulfamide
-#: (11, 33) after those. (:33386) "amides from carboxylic acids, including
+#: a urea or guanidine (amides of carbonic acid, Table 4.1 7b) and a sulfamide (of sulfuric
+#: acid, 7d) on acyclic nitrogens only, amides "in the order of the corresponding acids"
+#: (class 11): a urea or guanidine (11, 31) after every suffix amide of Table 4.4 (the
+#: last, 30, at) and before the phosphorus amides (7c, (11, 32)); a sulfamide
+#: (11, 33) after those. "amides from carboxylic acids, including
 #: formamide, are senior to urea"
 _FUNCTIONAL_PARENT_AMIDE = {"C": (11, 31), "S": (11, 33)}
 
-#: O > S > Se > Te (Table 4.1 7a,:18172)
+#: O > S > Se > Te (Table 4.1 7a)
 _CHALCOGEN_RANK = {"O": 0, "S": 1, "Se": 2, "Te": 3}
 
 #: seniority, class, key, centre, where, the atoms its suffix can sit on
@@ -367,15 +367,15 @@ _Occurrence = Tuple[Tuple[int, ...], str, Tuple[int, ...], int, str, Tuple[int, 
 
 def _analogue(symbols_xh: Sequence[str], symbols_dx: Sequence[str],
               kind: Optional[str]) -> Tuple[int, ...]:
-    """The order of a chalcogen or peroxy analogue within its suffix (Table 4.1 7a,:18172; Table
-    4.4,:18597): an unmodified oxygen acid, then its peroxy acids, then its chalcogen analogues;
+    """The order of a chalcogen or peroxy analogue within its suffix (Table 4.1 7a; Table
+    4.4): an unmodified oxygen acid, then its peroxy acids, then its chalcogen analogues;
     among analogues the greater number of O, then S, then Se, "considered first in -OOH groups,
-    then in -OH groups"; for a single =X or -XH group simply O > S > Se > Te:29561).
+    then in -OH groups"; for a single =X or -XH group simply O > S > Se > Te.
     The last two places order the two spellings of one mixed -X-X'H pair: in a peroxy acid the
-    atom of the -XH end first, O before S (Table 4.3 criterion (c),:18493 "oxygen atoms, then S,
-    Se, and Te atoms, in -(O)OH and -OH groups": '-CO-SOH':18508 before '-CO-OSH':18509); in a
-    hydroperoxide the atom bound to the parent first, as Table 4.4 lists them (-OSH:18843 before
-    -SOH:18844)."""
+    atom of the -XH end first, O before S (Table 4.3 criterion (c), "oxygen atoms, then S,
+    Se, and Te atoms, in -(O)OH and -OH groups": '-CO-SOH' before '-CO-OSH'); in a
+    hydroperoxide the atom bound to the parent first, as Table 4.4 lists them (-OSH before
+    -SOH)."""
     every = list(symbols_xh) + list(symbols_dx)
     if kind == "peroxy":
         tier = 1
@@ -395,7 +395,7 @@ def _attach(mol: Chem.Mol, key: Tuple[int, ...], sources: Sequence[int],
     """The atoms a suffix of the group can sit on: the carbon or ring neighbours of its centre
     (both carbonyl carbons of an anhydride) outside the key ('benzoic acid', 'aniline'); for a
     group with two heteroatom neighbours also a ring nitrogen of the key ('piperidine-1-
-    carboxamide (PIN)',:32685)."""
+    carboxamide (PIN)')."""
     out: Set[int] = set()
     for source in sources:
         for n in mol.GetAtomWithIdx(source).GetNeighbors():
@@ -413,17 +413,17 @@ def _occurrences(mol: Chem.Mol) -> List[_Occurrence]:
     two amides), so that the reading does not depend on the order of the atoms; a nitrogen taken by
     one pattern is not read again by a later one. A cyclic anhydride, lactone, lactam
     or a carbonyl on a ring heteroatom is a ketone (Table 4.1 classes 8, 9, 11 send cyclic ones to
-    class 16,:18181-:18189;:1878 pseudoketone); a carbonyl with two heteroatom neighbours is one
+    class 16; pseudoketone); a carbonyl with two heteroatom neighbours is one
     when it is itself a ring atom (a cyclic urea, carbamate or carbonate) or when both neighbours
-    are ring atoms (a urea or thiourea between two ring nitrogens::29312, no acyclic N;
-    :33125 hidden amides), never when one of them is acyclic ('piperidine-1-carboxamide (PIN)',
-    :32685). A C=NH that takes the same branch (an amidine on a ring nitrogen, a guanidine between
-    two) is an imine, '-imine' on its carbon: Table 4.1 class 16 (:18189) is a carbonyl in every
-    alternative, class 20 (:18193) "Imines, R=NH or R=N-R'". A sulfonyl on a ring nitrogen, also
+    are ring atoms (a urea or thiourea between two ring nitrogens: no acyclic N;
+    hidden amides), never when one of them is acyclic ('piperidine-1-carboxamide (PIN)',
+    ). A C=NH that takes the same branch (an amidine on a ring nitrogen, a guanidine between
+    two) is an imine, '-imine' on its carbon: Table 4.1 class 16 is a carbonyl in every
+    alternative, class 20 "Imines, R=NH or R=N-R'". A sulfonyl on a ring nitrogen, also
     between two, has no suffix class. An amidine is acyclic: the exocyclic NH of a ring C=N (a
     2-amino-oxazoline) is an amine on a heterocycle (classes 19, 21). A thione, selone or tellone
-    carbon read this way is a class-16 '-thione', '-selone', '-tellone',:29504), junior
-    to '-one' (:29561)."""
+    carbon read this way is a class-16 '-thione', '-selone', '-tellone', junior
+    to '-one'."""
     ring_info = mol.GetRingInfo()
     claimed: Set[int] = set()
     out: List[_Occurrence] = []
@@ -443,7 +443,7 @@ def _occurrences(mol: Chem.Mol) -> List[_Occurrence]:
                 (nitrogens if symbol(a) == "N" else claimed).add(a)
             centre = match[centre_i]
             # a cyclic group, or one bound to ring heteroatoms only: '-one' (class 16), '-imine'
-            # for a C=N carbon (class 20,:18193), or no suffix class for a sulfonyl
+            # for a C=N carbon (class 20), or no suffix class for a sulfonyl
             ring_bound = False
             if two_hetero:
                 ring_bound = bool(ring_info.NumAtomRings(centre)) or all(
@@ -454,7 +454,7 @@ def _occurrences(mol: Chem.Mol) -> List[_Occurrence]:
                 if symbol(centre) != "C":
                     continue
                 # one '-one' per carbonyl carbon of the group (an anhydride has two); a carbon
-                # double-bonded to N is an imine (Table 4.1 class 20,:18193)
+                # double-bonded to N is an imine (Table 4.1 class 20)
                 for a in key:
                     atom = mol.GetAtomWithIdx(a)
                     if atom.GetSymbol() != "C":
@@ -520,7 +520,7 @@ def ring_system_hydride(mol: Chem.Mol,
                         atoms: FrozenSet[int]) -> Optional[Tuple[Chem.Mol, Dict[int, int]]]:
     """The ring system ``atoms`` with every bond to an outside atom replaced by hydrogen, and the map
     from an atom index in ``mol`` to its index in the hydride; None when that hydride cannot be
-    sanitized. Isotopes are dropped 'identical cyclic systems')."""
+    sanitized. Isotopes are dropped ('identical cyclic systems')."""
     rw = Chem.RWMol(mol)
     for idx in atoms:
         atom = rw.GetAtomWithIdx(idx)
@@ -540,7 +540,7 @@ def ring_system_hydride(mol: Chem.Mol,
 
 
 def _identical_parent(mol: Chem.Mol, atoms: FrozenSet[int]) -> Optional[str]:
-    """The ring system ``atoms`` as its hydride, a canonical SMILES 'identical cyclic
+    """The ring system ``atoms`` as its hydride, a canonical SMILES ('identical cyclic
     systems'), or None when that hydride cannot be written (the system then joins no ring
     assembly)."""
     got = ring_system_hydride(mol, atoms)
@@ -549,8 +549,8 @@ def _identical_parent(mol: Chem.Mol, atoms: FrozenSet[int]) -> Optional[str]:
 
 def _assemblies(mol: Chem.Mol, systems: Sequence[_RingSystem],
                 atoms: FrozenSet[int]) -> List[FrozenSet[int]]:
-    """The atoms of each ring assembly of the component,:15542: cyclic systems "directly
-    joined to each other by single or double bonds";:15550: "Ring assemblies are composed of
+    """The atoms of each ring assembly of the component (: cyclic systems "directly
+    joined to each other by single or double bonds";: "Ring assemblies are composed of
     identical cyclic systems"): identical ring systems joined directly, two or more."""
     system_of = {a: k for k, rs in enumerate(systems) if rs.atoms <= atoms for a in rs.atoms}
     links: Dict[int, Set[int]] = defaultdict(set)
@@ -610,11 +610,11 @@ def _acyclic_chains(mol: Chem.Mol, atoms: FrozenSet[int],
 
 def _rival_parents(mol: Chem.Mol, atoms: FrozenSet[int], systems: Sequence[_RingSystem],
                    principal: Sequence[_Occurrence]) -> Tuple[int, List[FrozenSet[int]]]:
-    """ for the other parents of the component: the most ``principal`` groups one ring
+    """for the other parents of the component: the most ``principal`` groups one ring
     system, one ring assembly or one acyclic carbon chain can cite as suffixes, counting a group
-    the phane absorbs ('pyrimidine-2,4-diamine': the link N is a suffix N,:26404); at least 1
+    the phane absorbs ('pyrimidine-2,4-diamine': the link N is a suffix N); at least 1
     (a group no ring or chain can carry is cited by its own functional parent: urea, carbamic or
-    carbonic acid). With it, the atoms of every parent that cites that many leaves
+    carbonic acid). With it, the atoms of every parent that cites that many (leaves
     them tied; the criteria after it are not read here), each with the key atoms of the groups
     it cites; when no ring or chain cites any, each group is its own functional parent."""
     parts = [rs.atoms for rs in systems if rs.atoms <= atoms]
@@ -637,12 +637,12 @@ def _node_atoms(chain: Tuple[Node, ...], systems: Sequence[_RingSystem]) -> Set[
     return out
 
 
-#: (:18917): "N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O > S > Se > Te > C", the
+#:: "N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O > S > Se > Te > C", the
 #: senior atom first
 _SENIOR_ATOM_ORDER = ("N", "P", "As", "Sb", "Bi", "Si", "Ge", "Sn", "Pb", "B", "Al", "Ga", "In", "Tl",
                       "O", "S", "Se", "Te", "C")
-#: the elements of the order that head a parent hydride of their own (the book's rows:19325 silane,:19327
-#: phosphane); a single N is decided by, where the amines, amides and nitriles that the reader models
+#: the elements of the order that head a parent hydride of their own (the book's rows silane
+#: phosphane); a single N is decided by where the amines, amides and nitriles that the reader models
 #: are principal characteristic groups, a nitro group heads no parent hydride (ASSUMED; the sample's outside
 #: nitrogen atoms are a nitro group, an azo group and an isocyanide), an acyclic N-N unit heads hydrazine or diazene
 _PARENT_HYDRIDE_HEADS = frozenset({"P", "As", "Sb", "Bi", "Si", "Ge", "Sn", "Pb", "B", "Al", "Ga", "In", "Tl"})
@@ -650,10 +650,10 @@ _PARENT_HYDRIDE_HEADS = frozenset({"P", "As", "Sb", "Bi", "Si", "Ge", "Sn", "Pb"
 
 def _senior_atoms_outside(mol: Chem.Mol, atoms: FrozenSet[int], systems: Sequence[_RingSystem],
                           chain: Tuple[Node, ...]) -> FrozenSet[int]:
-    """ and (:18919) "A single senior atom is sufficient to give seniority to the parent
+    """and "A single senior atom is sufficient to give seniority to the parent
     hydride": the acyclic atoms of the component outside the chain whose element heads a parent hydride and
     ranks above every element of the phane (its chain atoms and the atoms of its ring systems; the
-    skeletal heteroatoms of a phane are 'a' replacement, to which the criterion is not applied,:18917).
+    skeletal heteroatoms of a phane are 'a' replacement, to which the criterion is not applied).
     A ring outside the chain is not counted: the criterion "is not used to choose between rings"."""
     inside = _node_atoms(chain, systems)
     rank = {e: i for i, e in enumerate(_SENIOR_ATOM_ORDER)}
@@ -664,7 +664,7 @@ def _senior_atoms_outside(mol: Chem.Mol, atoms: FrozenSet[int], systems: Sequenc
             return False
         if atom.GetSymbol() in _PARENT_HYDRIDE_HEADS:
             return rank[atom.GetSymbol()] < best
-        # an acyclic N-N unit heads hydrazine or diazene: (:18950) '1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine (PIN) (N > Si > O)'
+        # an acyclic N-N unit heads hydrazine or diazene: '1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine (PIN) (N > Si > O)'
         return (atom.GetSymbol() == "N" and rank["N"] < best
                 and any(n.GetSymbol() == "N" and not n.IsInRing() for n in atom.GetNeighbors()))
     return frozenset(a for a in atoms - inside if heads_parent(mol.GetAtomWithIdx(a)))
@@ -687,13 +687,13 @@ def _unit_key(mol: Chem.Mol, unit: Set[int], link: Tuple[int, int]) -> str:
 
 
 def _multiplicative(mol: Chem.Mol, skeleton: Set[int], principal: Sequence[_Occurrence]) -> bool:
-    """ (:23178) "Multiplicative nomenclature is preferred to substitutive nomenclature for generating preferred
-    IUPAC names to express multiple occurrences of identical parent structures... when (1) the linking bonds between the
-    central substituent group of the multiplicative group and all subsequent structural units are identical...; and (3) the
+    """() "Multiplicative nomenclature is preferred to substitutive nomenclature for generating preferred
+    IUPAC names to express multiple occurrences of identical parent structures ... when (1) the linking bonds between the
+    central substituent group of the multiplicative group and all subsequent structural units are identical ...; and (3) the
     locants of all substituent groups on the identical parent structures, including suffix groups, are identical": the
     structure outside the phane ``skeleton`` is two units, each attached by one single bond, identical (the same SMILES
     with the attachment marked) and holding every one of the ``principal`` groups. Two units: with more identical parents
-    the book sends the choice to phane nomenclature,:23242), which is not decided here."""
+    the book sends the choice to phane nomenclature, which is not decided here."""
     centres = {o[3] for o in principal}
     units: List[Set[int]] = []
     seen: Set[int] = set(skeleton)
@@ -741,7 +741,7 @@ def _component_result(mol: Chem.Mol, atoms: FrozenSet[int], systems: Sequence[_R
     triples = [(_expressed(mol, c, systems, principal),) + z for c, z in zip(chains, sizes)]
     rivals, winners = _rival_parents(mol, atoms, systems, principal)
     # counts the groups of the parents; one that is a parent hydride with a senior atom and cites at
-    # least as many as the phane takes the structure from it decides a tie, a lead)
+    # least as many as the phane takes the structure from it (decides a tie, a lead)
     usable = []
     for c, z, t in zip(chains, sizes, triples):
         outside = _senior_atoms_outside(mol, atoms, systems, c)
@@ -756,10 +756,10 @@ def _component_result(mol: Chem.Mol, atoms: FrozenSet[int], systems: Sequence[_R
     best_chains = [c for c, _, t in usable if t == (expressed, n_rings, n_nodes)]
     if expressed >= rivals:
         return LinearPhaneVerdict(n_rings, n_nodes, principal[0][1], expressed, len(principal)), best_chains
-    #: another parent cites more of the principal characteristic group, so the phane is
+    # another parent cites more of the principal characteristic group, so the phane is
     # no parent. A qualifying chain that stays whole outside one of the winning parents (any of
     # them: the criteria that choose between tied parents are not read here) is one substituent
-    # of that parent, which the PIN may cite as a linear phane prefix (:19325;,:16148):
+    # of that parent, which the PIN may cite as a linear phane prefix ():
     # not proven either way, so the verdict stands (fail closed). A winning parent that splits
     # every qualifying chain (nilotinib's benzamide, the pyrimidine-2,4-diamine of decision 1)
     # leaves no linear phane to cite.
@@ -780,8 +780,8 @@ def _component_verdict(mol: Chem.Mol, atoms: FrozenSet[int], systems: Sequence[_
 
 
 def principal_groups(mol: Chem.Mol) -> Tuple[Optional[str], Tuple[_Occurrence, ...]]:
-    """The senior suffix class of ``mol`` and the occurrences of that class: the principal
-    characteristic groups), read as ``_component_verdict`` reads them; ``(None, )`` when ``mol`` has no
+    """The senior suffix class of ``mol`` and the occurrences of that class (the principal
+    characteristic groups), read as ``_component_verdict`` reads them; ``(None, ())`` when ``mol`` has no
     group of a suffix class. One occurrence is ``(seniority, class, key, centre, where, attach)``."""
     occurrences = _occurrences(mol)
     if not occurrences:
@@ -846,14 +846,14 @@ def linear_phane_chains(mol: Chem.Mol) -> List[Tuple[Node, ...]]:
 
 
 def linear_phane_chain(mol: Chem.Mol) -> Optional[Tuple[Node, ...]]:
-    """One of:func:`linear_phane_chains` (the first by node ids), or None."""
+    """One of :func:`linear_phane_chains` (the first by node ids), or None."""
     chains = linear_phane_chains(mol)
     return min(chains) if chains else None
 
 
 def linear_phane_candidate_chains(mol: Chem.Mol) -> List[Tuple[Node, ...]]:
-    """The chains of the longest kind that meet (2) in ``mol`` (most ring systems, then most nodes), whichever
-    parent the PIN has: the chains a substituent group derived from a linear phane is built on,:16148).
+    """The chains of the longest kind that meet in ``mol`` (most ring systems, then most nodes), whichever
+    parent the PIN has: the chains a substituent group derived from a linear phane is built on.
     Empty when the structure has none."""
     if mol is None:
         return []

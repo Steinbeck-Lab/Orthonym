@@ -1,8 +1,8 @@
 """An all-carbon fused ring system as a '-yl' prefix of a chain or ester parent (lane N5b step 1).
 
- (the Blue Book) gives the system a fusion name, and (:15814) numbers the
+(the Blue Book) gives the system a fusion name, and numbers the
 free valence "as low as is consistent with any established numbering of the parent hydride"; the
-hydro prefixes follow (:17326): "low locants go first to the fixed numbering of the
+hydro prefixes follow: "low locants go first to the fixed numbering of the
 system, then indicated hydrogen, followed by free valence suffix, and finally 'hydro' prefixes"."""
 import pytest
 

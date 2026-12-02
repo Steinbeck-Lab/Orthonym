@@ -3,7 +3,7 @@
 A fullerene row used to cost 11-18 s (and often a timeout) before the same decline. The
 detector is perception.fullerene (12 pentagons, V/2 - 10 hexagons, every cage atom with
 three cage neighbours, at least 60 atoms); the C20 dodecahedrane cage is not a fullerene
-(Blue Book and keeps the von Baeyer name best-effort gives it.
+(Blue Book) and keeps the von Baeyer name best-effort gives it.
 
 Every cage is declined at the PIN, valid and complete tiers. At the best-effort tier the C60
 skeleton with at most one addend on a [6,6] bond is named (its own tests: tests/unit/rules/

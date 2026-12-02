@@ -9,7 +9,7 @@ pass runs the EXISTING retained/fused-heterocycle catalogs
 (``data.fused_heterocycles.get_fused_heterocycle_name``,
 ``data.retained_names.get_retained_name``, the ``heterocycles.py`` monocyclic
 retained lookup) on the WHOLE input molecule. If one matches AND the name it
-returns independently round-trips , that name replaces the general
+returns independently round-trips, that name replaces the general
 ``cand``; otherwise the general ``cand`` ships unchanged (fail-closed). This
 is a PREFERENCE over an emission the engine already produced, never a
 precondition to naming -- if the general engine could not name the molecule
@@ -42,7 +42,7 @@ catalog molecules DO abstain at ``pin``:
     fix). This means ``Orthonym(style="pin").name(...)`` for this molecule
     is NOT a safe Java-independent test double (see the note on
     ``test_preference_fires_under_complete``): with the module-level gate
-    off (this suite's conftest default), ``pin.name`` ships the WRONG
+    off (this suite's conftest default), ``pin.name()`` ships the WRONG
     ``'benzo[h]quinoline'`` directly, never reaching G2 recovery at all --
     only the REAL gate (``production_gate``) reproduces genuine abstention.
   * ``quinolizidine`` (``C1CCN2CCCCC2C1``) -- pin abstains (same PIN-PATH
@@ -88,7 +88,7 @@ surface the bad ``ALL_RETAINED_NAMES`` entries), and is additionally backed
 by the unconditional gate at the call site.
 
 Harness mirrors test_v26_p5_charged_general.py: conftest force-disables the
-production gate for the whole suite; ``production_gate`` re-enables
+production gate for the whole suite``production_gate`` re-enables
 it (skipped without Java/OPSIN) for the full-namer cases; the
 recognizer-direct and constructor-flag-wired cases are deterministic and
 gate-independent (using ``_disable_opsin_validity_gate=True``, the
@@ -157,12 +157,12 @@ _RT_NAMES = {name: smi for smi, name, _ in ACCEPT_CASES}
 
 # LO3: the name the FULL namer ships where it differs from the retained name the recognizer
 # finds. 'quinolizidine' has no Blue Book standing: "Retained fusion names are used
-# for the fully unsaturated compounds (see; they are the preferred IUPAC names. Preferred
+# for the fully unsaturated compounds; they are the preferred IUPAC names. Preferred
 # IUPAC names for the partially saturated and fully saturated compounds are formed by using
 # 'hydro' prefixes." (the Blue Book), and "Polycyclic mancude compounds"
-# (:17024): "Total hydrogenation is indicated by the appropriate multiplicative prefixes
-# indicating the total number of hydrogen atoms attached, but locants are omitted" (:17026),
-# on the retained quinolizine (Table 2.8 (15),:11582; "the PIN is 4H-quinolizine"). The
+#: "Total hydrogenation is indicated by the appropriate multiplicative prefixes
+# indicating the total number of hydrogen atoms attached, but locants are omitted",
+# on the retained quinolizine (Table 2.8 (15); "the PIN is 4H-quinolizine"). The
 # builder's name for the saturated parent is verified (OPSIN reads it back to C1CCN2CCCCC2C1)
 # and is now offered in place of the catalogue name that the fused namer records as not a PIN
 # (rules/fused_pin_offer.py); ASSUMED (no book example): '2H' is the lowest indicated-hydrogen
@@ -223,15 +223,15 @@ def test_recognizer_finds_no_catalog_name_for_the_lambda4_ring(
     for the lambda4-sulfur ring, because the catalog row was KEYED on the
     lambda4 form while its name denotes the DIVALENT-sulfur ring (OPSIN reads it
     as c1ccc2c(c1)OSO2) -- a key/name pair describing two different molecules.
-     "Nonstandard bonding numbers" (the Blue Book): "A nonstandard
+    "Nonstandard bonding numbers" (the Blue Book): "A nonstandard
     bonding number of a neutral skeletal atom of a parent hydride is indicated by
     the symbol 'lambda n', cited in conjunction with an appropriate locant" -- a
     name without it denotes the standard bonding number. The row is now keyed on
     the divalent parent (its true structure); the lambda4 ring has no catalog
     entry, so the recognizer returns None and the caller keeps the general
-    lambda name. The spiro PINs are unaffected: (:10909) puts the
+    lambda name. The spiro PINs are unaffected: puts the
     lambda symbol in front of the complete spiro name ('2lambda4,2'-spirobi
-    [[1,3,2]benzodioxathiole] (PIN)',:10913), so the component stays the
+    [[1,3,2]benzodioxathiole] (PIN)'), so the component stays the
     standard-valence parent. Code-level mutation: restoring the lambda4 key makes
     this test fail."""
     nm = Orthonym(style="pin")
@@ -260,7 +260,7 @@ def test_recognizer_ordering_avoids_the_bad_retained_names_entry():
     """DATA-QUALITY side finding (reproduce-first): get_retained_name on
     benzo[f]quinoline's canonical SMILES used to return the WRONG (non-isomeric)
     'benzo[h]quinoline' (the two keys of data/retained_names.py were swapped; now
-    corrected: OPSIN 2.9.0 reads 'benzo[f]quinoline' to this key,,
+    corrected: OPSIN 2.9.0 reads 'benzo[f]quinoline' to this key,
     the Blue Book). The recognizer still tries get_fused_heterocycle_name
     FIRST, and both tables now agree."""
     from orthonym.data.retained_names import get_retained_name
@@ -284,9 +284,9 @@ def test_recognizer_returns_none_when_nothing_matches():
 # --------------------------------------------------------------------------
 @pytest.mark.parametrize("smiles,expected,_general", ACCEPT_CASES)
 def test_preference_fires_under_complete(smiles, expected, _general):
-    """Calls ``_try_general_engine_recovery`` DIRECTLY (not ``.name``) --
+    """Calls ``_try_general_engine_recovery`` DIRECTLY (not ``.name()``) --
     see the module docstring PIN-PATH CONFOUND note: under the test suite's
-    conftest-default gate-off, ``.name``'s EARLIER pipeline stage for these
+    conftest-default gate-off, ``.name()``'s EARLIER pipeline stage for these
     two molecules independently surfaces the SAME bad ``ALL_RETAINED_NAMES``
     entry this phase works around (unsuppressed only because the real
     production gate is off), so it is not a safe proxy for the G2/P6 ladder
@@ -414,7 +414,7 @@ def test_complete_prefers_retained_name(smiles, expected, _general,
 
 
 def test_valid_tier_names_quinolizidine_directly(production_gate):
-    """ change-asserted-value (was...keeps_von_baeyer_name...): the PIN/valid
+    """ change-asserted-value (was ...keeps_von_baeyer_name...): the PIN/valid
     parent path now recognizes quinolizidine directly, so `valid` ships a name for
     it (RT-exact), NOT the old von-Baeyer residual '1-azabicyclo[4.4.0]decane'. A
     conformance improvement, tier-independent. LO3: the name is the PIN

@@ -49,13 +49,13 @@ class TestClassifySubstituent:
         parent_atoms = set(range(6, mol.GetNumAtoms()))
         result = classify_substituent(mol, ring_atoms, parent_atoms)
         assert result['type'] == 'ring'
-        # STALE EXPECTATION CORRECTED 2026-07-30: was `'piperidinyl' in...lower`.
+        # STALE EXPECTATION CORRECTED 2026-07-30: was `'piperidinyl' in ...lower()`.
         # Production emits the PIN form `piperidin-3-yl` -- requires the free
         # valence to carry its locant, and `ring_substituents.py:508` builds it
         # correctly. Measured: `(piperidin-4-yl)acetic acid`,
         # `3-(piperidin-3-yl)propanoic acid` etc. all OPSIN-clean, so ZERO molecules
         # were mis-named -- only this assertion was.
-        # Asserted EXACTLY, not by substring: the loose `'piperid' in...` shape used
+        # Asserted EXACTLY, not by substring: the loose `'piperid' in ...` shape used
         # at line ~178 is why this went unnoticed, since it passes for both spellings.
         assert result['name'] == 'piperidin-3-yl'
 
@@ -114,10 +114,10 @@ class TestEndToEndRingSubstituents:
 
         Leads R2A: the PIN is not the substituent name '3-(piperidin-2-yl)pyridine' but the hydro-modified
         ring assembly. (the Blue Book 'UNSATURATION IN RING ASSEMBLIES COMPOSED OF MONOCYCLIC
-        MANCUDE AND SATURATED RINGS'),:24153 "When assemblies of otherwise identical rings contain both
-        mancude and saturated rings, the use of hydro prefixes is preferred";:24159
+        MANCUDE AND SATURATED RINGS'), "When assemblies of otherwise identical rings contain both
+        mancude and saturated rings, the use of hydro prefixes is preferred"
         '1,2,3,4,5,6-hexahydro-2,2'-bipyridine (PIN)' (not '2-(piperidin-2-yl)pyridine'). The junction
-        locants are the lowest, (2,3') before (3,2'),:15567 "Lowest possible locants must be
+        locants are the lowest, (2,3') before (3,2') ("Lowest possible locants must be
         used to denote the positions of attachment")."""
         result = name_compound('c1cncc(C2CCCCN2)c1')
         assert 'pentyl' not in result.lower(), f'Should not be pentyl, got {result}'

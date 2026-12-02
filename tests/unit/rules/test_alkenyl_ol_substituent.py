@@ -3,10 +3,10 @@
 Two coupled fixes let a phenol-parent ring carry an unsaturated hydroxy-alkenyl
 substituent at PIN:
 
-  bug 1 ``substituent_naming._name_polyfunctional_acyclic_substituent`` now builds
+  bug 1  ``substituent_naming._name_polyfunctional_acyclic_substituent`` now builds
          an unsaturated chain substituent (``(1E)-3-hydroxyprop-1-en-1-yl``),
          numbered from the free valence, ene locant + E/Z from structure.
-  bug 2 ``benzene._identify_alkyl_group`` no longer mislabels a vinyl-STARTED
+  bug 2  ``benzene._identify_alkyl_group`` no longer mislabels a vinyl-STARTED
          hetero-bearing fragment (``-CH=CH-CH2OH``) as ``ethenyl`` (which dropped
          the CH2OH tail -> ``4-ethenylphenol``); it declines so the recursive
          ``name_substituent`` fallback names it correctly.
@@ -84,11 +84,11 @@ def test_no_regression_vinyl_and_alkyl(smi, expected):
     "CS/C=C/c1ccc(O)cc1",             # vinyl thioether
 ])
 def test_blocker1_stereo_completeness_never_drops_ez(smi):
-    """review-b2 BLOCKER 1 / invariant 9: a substituent with a DEFINED-stereo C=C
+    """review-b2 BLOCKER 1 / a project rule: a substituent with a DEFINED-stereo C=C
     must NEVER ship a name that DROPS the E/Z descriptor (the legacy `Xethenyl`
     tier — a wrong-molecule name). The invariant is 0-wrong, and it is now met two
     ways: an abstention (`unknown organic compound`) OR a stereo-COMPLETE name that
-    round-trips with full stereo. v33 Phase 6 (E3): the FindMolChiralCenters
+    round-trips with full stereo. a phase (E3): the FindMolChiralCenters
     shared-mol `_CIPCode`-wipe fix lets the nitrovinyl now name CORRECTLY WITH its
     (1E) descriptor (`4-[(1E)-2-nitroethen-1-yl]phenol`, RT-full) instead of
     abstaining; the enol-ether / vinyl-thioether still abstain (their substituent
@@ -120,8 +120,8 @@ def test_blocker1_nitrovinyl_now_names_with_stereo():
     smi = "O=[N+]([O-])/C=C/c1ccc(O)cc1"
     n = _pin().name(smi)
     # Breadth job 1 change-asserted-value: was '4-[(1E)-2-nitroeth-1-en-1-yl]phenol'.
-    # (d) (the Blue Book): the one double bond of a two-carbon chain
-    # takes no locant, '2-chloroethen-1-yl (preferred prefix)' (:3003). OPSIN 2.9.0
+    # (the Blue Book): the one double bond of a two-carbon chain
+    # takes no locant, '2-chloroethen-1-yl (preferred prefix)'. OPSIN 2.9.0
     # full-InChIKey exact (asserted below).
     assert n == "4-[(1E)-2-nitroethen-1-yl]phenol", n
     o = opsin_parse(n)
@@ -168,10 +168,10 @@ def test_polyene_hydroxy_alkenyl_substituent(smi, expected):
 # ---- review-polyene review BLOCKERs, resolved ----
 
 @pytest.mark.parametrize("name,count,want", [
-    # review-polyene BLOCKER 1 / (a): a SUBSTITUTED polyene prefix takes bis
+    # review-polyene BLOCKER 1 / a SUBSTITUTED polyene prefix takes bis
     ("5-hydroxypenta-1,3-dien-1-yl", 2, "bis"),
     ("6-hydroxyhexa-2,4-dien-1-yl", 2, "bis"),
-    # (b): the UNSUBSTITUTED polyene keeps di (the trap — must not flip)
+    # the UNSUBSTITUTED polyene keeps di (the trap — must not flip)
     ("penta-1,3-dien-1-yl", 2, "di"),
     ("hexa-2,4-dien-1-yl", 2, "di"),
     # controls unchanged
@@ -184,8 +184,8 @@ def test_polyene_blocker1_di_vs_bis(name, count, want):
 
 
 def test_polyene_blocker1_full_molecule_bis():
-    """The symmetric bis-dienol arene names with bis (a)); the bare-polyene
-    analogue keeps di (b))."""
+    """The symmetric bis-dienol arene names with bis; the bare-polyene
+    analogue keeps di."""
     assert _pin().name("OC(=O)c1cc(C=CC=CCO)cc(C=CC=CCO)c1") == \
         "3,5-bis(5-hydroxypenta-1,3-dien-1-yl)benzoic acid"
     assert _pin().name("OC(=O)c1cc(/C=C/C=C/C)cc(/C=C/C=C/C)c1") == \

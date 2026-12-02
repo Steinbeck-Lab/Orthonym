@@ -1,14 +1,14 @@
-"""Suffix groups and prefixes of a phane,,.
+"""Suffix groups and prefixes of a phane.
 
 the Blue Book, each line read with ``sed -n``:
 
-* (:18875): "The senior parent structure has the maximum number of substituents
+* "The senior parent structure has the maximum number of substituents
   corresponding to the principal characteristic group (suffix)": the principal groups are the
   occurrences of the senior suffix class that ``validation.spelling.linear_phane.principal_groups``
   reads (one home of which atoms form which suffix class).
-* (c) (:3256): the principal characteristic groups take the lowest locants; (a)
-  (:7595) the terminal 'e' is elided before a suffix that starts with a vowel.
-* (:15111): "locants for amplificant atoms are constructed by citing the actual locants of
+* the principal characteristic groups take the lowest locants
+  the terminal 'e' is elided before a suffix that starts with a vowel.
+* "locants for amplificant atoms are constructed by citing the actual locants of
   the amplificant as superscripts to the locant of the superatom that represents the amplificant in
   the simplified skeleton."
 
@@ -19,10 +19,10 @@ substituent namer. A structure with a principal group that the phane does not ex
 parent and is not named here.
 
 A hydroxy or amino group on a skeletal atom other than carbon is a principal group like any other
- "Heterols",:27230: "When the hydroxy group is attached to an atom other than carbon, hydroxy
+("Heterols",: "When the hydroxy group is attached to an atom other than carbon, hydroxy
 compounds belong to a compound class called heterols. They are classified as hydroxy compounds and named
-using the suffix 'ol'... Names formed using a suffix are preferred to those formed by means of the prefix
-'hydroxy'";,:26213: "When attached to heteroatoms, amino groups are expressed as suffixes when
+using the suffix 'ol' ... Names formed using a suffix are preferred to those formed by means of the prefix
+'hydroxy'";: "When attached to heteroatoms, amino groups are expressed as suffixes when
 representing the principal characteristic group"). The suffix is not built: such a group is named as a prefix
 only when a group of a senior class is the principal one, and the structure is not named otherwise.
 """
@@ -129,7 +129,7 @@ def _suffix_of(mol: Chem.Mol, cls: str, centre: int, skeleton: Set[int], chain: 
     return Suffix(core, hold, group)
 
 
-#: Table 4.1 class numbers of the hydroxy (alcohols,:18187) and the amino (amines,:18192) classes, as the reader ranks them
+#: Table 4.1 class numbers of the hydroxy (alcohols) and the amino (amines) classes, as the reader ranks them
 _HYDROXY_CLASS, _AMINO_CLASS = 17, 19
 #: the skeletal atoms whose hydroxy or amino group may be a prefix when a senior class decides
 _HETERO_PREFIX_OK = frozenset({"N", "Si", "Ge", "Sn", "Pb"})
@@ -163,10 +163,10 @@ def plan_substituents(skel: PhaneSkeleton, free_valence: Optional[int] = None) -
     """The suffix groups and the named prefixes of ``skel``, or None when a group or a prefix is not built
     or an atom is left over.
 
-    ``free_valence`` is the dummy atom that stands for the parent of a substituent group,:16148 "Substituent
+    ``free_valence`` is the dummy atom that stands for the parent of a substituent group ("Substituent
     groups derived from cyclophanes are formed by applying the principles described above"): the group has the suffix
     'yl' at the skeleton atom the dummy atom is bonded to, and every characteristic group in it is a prefix (the
-    suffix of a substituent group is its free valence,."""
+    suffix of a substituent group is its free valence)."""
     from ...assembly.substituent_enumerator import discover_substituents, name_substituent
     from ...errors import is_failure_name, is_refusal_sentinel
     from .stereo import units_of

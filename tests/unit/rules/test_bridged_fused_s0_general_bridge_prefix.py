@@ -1,10 +1,10 @@
-""" (the Blue Book-14110): 'sulfano', 'disulfano', 'selano', 'tellano' and 'azano'
+"""(the Blue Book): 'sulfano', 'disulfano', 'selano', 'tellano' and 'azano'
 are the preselected bridge prefixes; 'epithio', 'epidithio', 'episeleno', 'epitelluro' and 'epimino'
-are general nomenclature (:14097 "may be used in general nomenclature"; PIN example:28063
+are general nomenclature ("may be used in general nomenclature"; PIN example
 '1,4-dihydro-1,4-sulfanonaphthalene (PIN)'). The default tier spells 'sulfano', 'disulfano' and
 'azano' and ships the name through its twin spelling; a wider tier spells the general prefixes
 OPSIN reads, and a name with a general-nomenclature bridge is never labelled a PIN: the best-effort
-tier ships it as systematic_verified. 'epoxy' is itself preselected (:14099) and keeps its PIN."""
+tier ships it as systematic_verified. 'epoxy' is itself preselected and keeps its PIN."""
 import pytest
 
 from orthonym import Orthonym
@@ -98,7 +98,7 @@ def test_preselected_epoxy_bridge_keeps_its_pin():
 
 
 UNTABULATED_HETERO_BRIDGE_ROWS = [  # -Se-, -PH-, -Te-, -GeH2- across naphthalene 1,4
-    # (-SiH2- 'silano' and -BH- 'borano' are tabulated,:14108 /:14118: slice S2
+    # (-SiH2- 'silano' and -BH- 'borano' are tabulated, slice S2
     # names them, tests/unit/rules/test_bf_s2_prefixes.py)
     "C12[Se]C(C=C1)c1ccccc12",
     "C12[PH]C(C=C1)c1ccccc12",

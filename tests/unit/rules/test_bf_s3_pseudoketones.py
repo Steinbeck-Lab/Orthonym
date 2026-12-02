@@ -1,16 +1,16 @@
 """Slice S3 (Task S3.4): cyclic anhydrides, esters, amides and imides of the bridged fused
 ring system as pseudoketones.
 
- (the Blue Book) "Cyclic anhydrides, esters and amides are named as
-pseudoketones; the resulting names are preferred IUPAC names"; (:32477-:32486)
+(the Blue Book) "Cyclic anhydrides, esters and amides are named as
+pseudoketones; the resulting names are preferred IUPAC names"
 method (1) for cyclic anhydrides ('2-benzofuran-1,3-dione (PIN)'); cyclic imides
-('hexahydro-1H-isoindole-1,3(2H)-dione (PIN)':33849); lactones (:32088); the
-indicated and added hydrogen as for ketones (Task S3.3). (c) (:7619) elides "the
+('hexahydro-1H-isoindole-1,3(2H)-dione (PIN)'); lactones; the
+indicated and added hydrogen as for ketones (Task S3.3). elides "the
 terminal letter 'a' in the names of numerical multiplicative prefixes when followed by a
 suffix beginning with 'a' or 'o'": 'tetrone' ('tetrahydro-4,8-ethanopyrano[4,3-c]pyran-
-1,3,5,7-tetrone (PIN)':32535), and for every suffix the builder spells, 'tetrol'
-('benzenehexol (PIN, (not benzenehexaol)':7625) and 'tetramine'
-:26348 "'tetramine', not 'tetraamine'"), where main built '-tetraol' and '-tetraamine'.
+1,3,5,7-tetrone (PIN)'), and for every suffix the builder spells, 'tetrol'
+('benzenehexol (PIN) (not benzenehexaol)') and 'tetramine' (
+"'tetramine', not 'tetraamine'"), where main built '-tetraol' and '-tetraamine'.
 Every name was read back by OPSIN 2.9.0 to the input's full InChIKey (S3 planning notes,
 ledger)."""
 import pytest

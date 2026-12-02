@@ -1,8 +1,8 @@
 """The prefix of a sulfur acid group cited as a substituent: 'sulfo', 'sulfino', 'sulfamoyl', 'chlorosulfonyl'.
 
 Appendix 2 (preferred prefixes marked *): 'sulfo* (when unmodified)' (the Blue Book), 'sulfino* (when
-unmodified)' (:56832), 'aminosulfonyl = sulfamoyl* = sulfuramidoyl' (:55489,, 'phenylsulfamoyl*'
-(:55494), 'aminosulfinyl* (not sulfinamoyl)' (:55485); (:36472,:36482): '-SO2-Cl chlorosulfonyl (preselected
+unmodified)', 'aminosulfonyl = sulfamoyl* = sulfuramidoyl' (), 'phenylsulfamoyl*'
+, 'aminosulfinyl* (not sulfinamoyl)';: '-SO2-Cl chlorosulfonyl (preselected
 prefix)', '-S(=O)-Cl chlorosulfinyl (preselected prefix)'. The shared substituent namers had no case for a fragment
 rooted at such a sulfur and returned their 'substituent' sentinel, so a producer that names its prefixes through
 them dropped the group ('propanoyl chloride' for 3-sulfamoylpropanoyl chloride, rejected as another molecule).
@@ -116,8 +116,8 @@ def _ring_n_sulfonyl(mol, frag, s_idx) -> Optional[str]:
     from ..metrics.provenance import _NON_PIN_FRAGMENTS
     if any(f in name for f in _NON_PIN_FRAGMENTS.get()):
         return None                                  # an acid name below the PIN ('2H-benzo[b]pyridine-1-sulfonic acid')
-    # (c) (the Blue Book): a substituted group takes 'bis' ('bis(4-methylpiperazine-1-sulfonyl)'); the
-    # callers enclose the compound prefix,:31262)
+    # (the Blue Book): a substituted group takes 'bis' ('bis(4-methylpiperazine-1-sulfonyl)'); the
+    # callers enclose the compound prefix
     from .prefix_derivation import built
     return built(name[:-len("sulfonic acid")] + "sulfonyl", substituted=_ring_has_substituent(mol, frag, s_idx))
 
@@ -162,7 +162,7 @@ def ring_n_sulfonyl_group(mol, s_idx: int, core_atoms, record_type: Optional[str
 
 def _core_outranks_ring_n(mol, s_idx: int, frag, core) -> bool:
     """True when the -SO2-N(ring) group is the one sulfonamide of the molecule and the ring system of ``core`` is senior
-     (a)-(g), the Blue Book) to that of the nitrogen. A sulfonamide nitrogen in a ring has no suffix
+    (-(g), the Blue Book) to that of the nitrogen. A sulfonamide nitrogen in a ring has no suffix
     form, so the senior ring system is the parent and the group is its prefix ('5-(1,4-diazepane-1-sulfonyl)isoquinoline',
     as '1-(4-methylbenzene-1-sulfonyl)pyrrolidine' has the heterocycle for parent)."""
     from rdkit import Chem
@@ -188,7 +188,7 @@ def _core_outranks_ring_n(mol, s_idx: int, frag, core) -> bool:
 
 def ring_n_sulfonamide(mol, group_class: str, atoms) -> bool:
     """True for a sulfonamide match whose nitrogen is a ring atom: it has no suffix form (as the 'hidden amide' of
-    , the Blue Book, is a pseudoketone), so it is cited as a sulfonyl prefix and is no senior group the
+    the Blue Book, is a pseudoketone), so it is cited as a sulfonyl prefix and is no senior group the
     name leaves out ('5-(1,4-diazepane-1-sulfonyl)isoquinoline')."""
     if "sulfonamide" not in group_class:
         return False

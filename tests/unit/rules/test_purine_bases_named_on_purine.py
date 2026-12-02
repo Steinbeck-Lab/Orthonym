@@ -2,7 +2,7 @@
 
 'adenine', 'guanine', 'hypoxanthine' and 'xanthine' do not occur in the Blue Book (0 hits,
 case-insensitive, as for 'uracil', 'thymine' and 'cytosine', the deny rows); purine is a
- retained name with special numbering, "the PIN is 7H-purine" (the Blue Book).
+retained name with special numbering, "the PIN is 7H-purine" (the Blue Book).
 The bases are denied in data/iupac_2013_pin_list.json (--trivial keeps them through
 GENERAL_RETAINED_NAMES), the six fused-catalogue entries that carried the trivial names (and
 scrambled maps) are gone, the 7H tautomer entry is '7H-purine', and the purine producers
@@ -48,8 +48,8 @@ def test_trivial_base_names_stay_general_only():
 
 
 def test_a_xanthine_core_name_is_the_purine_dione_not_xanthine():
-    """The xanthine core is named on purine, Table 2.8 (16):11595 'the PIN is 7H-purine'; (a)
-    :3227 purine keeps its numbering): '3,7-dihydro-1H-purine-2,6-dione' (PURINE_PIN_ROWS), never the trivial
+    """The xanthine core is named on purine (Table 2.8 (16) 'the PIN is 7H-purine'
+    purine keeps its numbering): '3,7-dihydro-1H-purine-2,6-dione' (PURINE_PIN_ROWS), never the trivial
     'xanthine' as a PIN. Until LO4b the bridged fused builder had no purine parent, so this molecule (an N-hydroxymethyl
     theobromine) was named with the trivial core name below the PIN and the default tier declined it
     (``test_a_xanthine_core_name_is_not_labelled_a_pin``, which asserted exactly that); the builder now spells the

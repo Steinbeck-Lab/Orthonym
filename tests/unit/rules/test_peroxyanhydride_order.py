@@ -1,6 +1,6 @@
-"""The acid words of a mixed peroxyanhydride in alphanumerical order, the Blue Book, with
-"Mixed anhydrides":32253: "citing in alphabetical order the names of the two acids"; the order reads no locants or marks:
-'chloroacetic 4-nitrobenzene-1-sulfonic anhydride (PIN)':32270). The raw string order put '3-aminopropanoic' before
+"""The acid words of a mixed peroxyanhydride in alphanumerical order (the Blue Book, with
+"Mixed anhydrides": "citing in alphabetical order the names of the two acids"; the order reads no locants or marks:
+'chloroacetic 4-nitrobenzene-1-sulfonic anhydride (PIN)'). The raw string order put '3-aminopropanoic' before
 'acetic' on a pin_verified name."""
 import pytest
 

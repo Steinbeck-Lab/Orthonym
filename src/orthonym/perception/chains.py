@@ -24,7 +24,7 @@ _CARBOXAMIDE_PGS = frozenset({"primary_amide", "secondary_amide", "tertiary_amid
 def _pcg_anchor(principal_group, match, skeletal_suffix: bool, acyl_anchor: bool) -> Set[int]:
     """The atoms of a principal-group ``match`` that can make a chain bear the group.
 
-    ``acyl_anchor`` (a carboxamide): the carbonyl carbon alone. "N-Substitution",
+    ``acyl_anchor`` (a carboxamide): the carbonyl carbon alone. "N-Substitution"
     (the Blue Book): R-CO-NHR' is named "by citing the substituents R' and R'' as prefixes preceded by the locant
     N" ('N-(propan-2-yl)acetamide (PIN)'), so the chain that bears the amide is its acyl chain and the N-substituent
     carbon of the match ('[CX3](=O)[NX3H1][#6]') is a prefix and no host. The parent choice between a ring and a chain
@@ -44,7 +44,7 @@ def carboxamide_acyl_chain(features, ring_atoms: Set[int]) -> Optional[List[int]
     of one carbon (a formamide is the single-carbon case of the parent choice and has its own route), or a chain that does
     not bear the group.
 
-     "N-Substitution", (the Blue Book): R-CO-NHR' is named "by citing the substituents R'
+    "N-Substitution", (the Blue Book): R-CO-NHR' is named "by citing the substituents R'
     and R'' as prefixes preceded by the locant N", so the N-substituent carbon of the match is a prefix and never a host
     of the amide. The parent choice of a cyclic molecule (``classify_parts.ring_parent_choice``) and the comparison
     of the chain it takes (:func:`principal_chain_with_ring_prefixes`) ask for the same chain, so that the comparison never
@@ -74,7 +74,7 @@ def carboxamide_acyl_chain(features, ring_atoms: Set[int]) -> Optional[List[int]
 # lookup in find_principal_chain (below) stayed None for them, so its "het not
 # found" legacy fallback registered only the S/P/O atoms into fg_atoms and
 # NEVER the bearing carbon (the carbon directly bonded to S/P). Criterion 1
-# ("chain contains the principal characteristic group", was then False
+# ("chain contains the principal characteristic group") was then False
 # for every candidate carbon chain -- tying at 0 -- so criterion 3 (max chain
 # length) handed the parent to a longer chain that does not carry the acid at
 # all (e.g. the acyl chain of a taurine amide: CCC(=O)NCCS(=O)(=O)O wrongly
@@ -314,7 +314,7 @@ def find_longest_carbon_chain(
 # Skeletal Chain Finding (C, O, N, S) — IUPAC /
 # ============================================================================
 
-# Per IUPAC, skeletal replacement nomenclature considers
+# Per IUPAC skeletal replacement nomenclature considers
 # O, N, S as part of the principal chain backbone.
 _SKELETAL_ATOMS = {6, 7, 8, 16}  # C, N, O, S
 
@@ -325,7 +325,7 @@ def find_longest_skeletal_chain(
 ) -> List[int]:
     """Find the longest continuous skeletal chain (C, O, N, S).
 
-    Convenience function parallel to find_longest_carbon_chain.
+    Convenience function parallel to find_longest_carbon_chain().
     Used for parent selection comparison when heteroatom chains
     may be longer than carbon-only chains.
 
@@ -397,13 +397,13 @@ def _get_non_principal_terminal_carbons(
     FGs where the prefix represents only the heteroatom attachment are NOT excluded:
     - oxo (=O on chain C): the aldehyde/keto carbon IS a chain member and is
       expressed as 'oxo' in-chain (e.g. O=CCC(=O)O -> 3-oxopropanoic acid, the
-      PIN per; it is NOT excised to a 'formyl' prefix on acyclic chains.
+      PIN per); it is NOT excised to a 'formyl' prefix on acyclic chains.
 
-    Per IUPAC 2013 (c),,.
+    Per IUPAC 2013.
 
     Args:
         mol: RDKit Mol object
-        functional_groups: Dict from detect_functional_groups
+        functional_groups: Dict from detect_functional_groups()
         principal_group: Name of principal functional group (or None)
 
     Returns:
@@ -414,13 +414,13 @@ def _get_non_principal_terminal_carbons(
     # chain, expressed as 'oxo' (=O) + 'halo' (X): Blue Book worked
     # examples — "methyl 4-chloro-4-oxobutanoate" (PIN, line 5108),
     # "3-chloro-3-oxopropanoic acid" (PIN, line 31531) — NOT the longer-prefix
-    # "...carbonochloridoyl...". (The 'carbonochloridoyl'/'chlorocarbonyl'
+    # "...carbonochloridoyl...".  (The 'carbonochloridoyl'/'chlorocarbonyl'
     # prefix IS the PIN only on a RING parent, e.g. "2-carbonochloridoyl-
     # benzoic acid" line 31533, where the carbon cannot be a ring member; that
     # path does not use chain enumeration so it is unaffected.)
     _TERMINAL_C_FGS = {
         'carboxylic_acid': 0,
-        # W3-P03-5, BB 30384): primary_amide is DELIBERATELY NOT in
+        # W3-P03-5 (the Blue Book): primary_amide is DELIBERATELY NOT in
         # this set. On a CHAIN parent a non-principal -CO-NH2 at a chain end keeps
         # its carbon IN the chain, expressed as 'oxo' (=O) + 'amino' (-NH2):
         # "4-amino-4-oxobutanoic acid" (PIN) -- NOT the longer 'carbamoyl' prefix
@@ -430,28 +430,28 @@ def _get_non_principal_terminal_carbons(
         # enumeration so they are unaffected). Mirrors the acid-halide (oxo+halo)
         # and amidine (amino+imino) decisions above/below; the chain-end oxo+amino
         # split is emitted in rules/polyfunctional.py.
-        #: a non-principal nitrile is the 'cyano' prefix whose carbon
+        # a non-principal nitrile is the 'cyano' prefix whose carbon
         # is excluded from the parent chain. SMARTS '[CX2]#[NX1]' -> index 0 = C.
         # Skipped automatically when nitrile IS the principal group (suffix path).
         'nitrile': 0,
-        # (3): the cyano carbon of a non-principal acyl cyanide is a prefix, never a chain member
+        # the cyano carbon of a non-principal acyl cyanide is a prefix, never a chain member
         # ('4-cyano-4-oxobutanoic acid'); SMARTS [CX3](=O)[CX2]#[NX1] -> index 2.
         'acyl_cyanide': 2,
-        #, BB 34338): amidine is DELIBERATELY NOT in this set.
+        # (the Blue Book): amidine is DELIBERATELY NOT in this set.
         # "When the carbon atom of the H2N-C(=NH)- group terminates a chain,
         # -NH2 and =NH are designated amino and imino" — so on a CHAIN parent the
         # amidine carbon stays IN the chain and is expressed via 'amino' + 'imino'
         # prefixes (methyl 4-(dimethylamino)-4-(ethylimino)butanoate), mirroring
         # the acid-halide note above. The 'carbamimidoyl' prefix is the PIN only
-        # for RING parents / genuinely off-chain amidine carbons (BB 34332);
+        # for RING parents / genuinely off-chain amidine carbons (the Blue Book);
         # those never use chain enumeration so they are unaffected.
-        # (BB 34498, plan P1AM Task 6): the amidrazone
+        # (the Blue Book, plan P1AM Task 6): the amidrazone
         # (hydrazonamide) carbon at a chain end stays IN the chain and is
         # expressed via 'amino' + 'hydrazinylidene' prefixes, mirroring the
         # amidine note above. 'carbamohydrazonoyl' remains the PIN
         # prefix only for ring/off-chain amidrazone carbons.
         # ('hydrazidine' stays excluded: its chain-end split form
-        # hydrazinyl+hydrazinylidene) is Task 7 scope-checked
+        # (hydrazinyl+hydrazinylidene) is Task 7 scope-checked
         # and currently fails closed.)
         'hydrazidine': 0,
     }
@@ -495,12 +495,12 @@ def _get_non_principal_terminal_carbons(
 #: they do where the comparison is undecided, and the chain the caller has stands. Without
 #: this the comparison of a molecule re-enters itself through every branch it names, and each
 #: level runs the rescue ladders of a whole naming on its fragments: the macrocycle witnesses of
-#: ``tests/unit/rules/test_m25_workbudget.py`` made 994 ``name`` calls (323 s under a
+#: ``tests/unit/rules/test_m25_workbudget.py`` made 994 ``name()`` calls (323 s under a
 #: profiler) where the release, which made no such comparison, made 2 (3.6 s).
 _P45_NAMING_BRANCHES = _contextvars.ContextVar("orthonym_p45_naming_branches", default=False)
 
 #: True once a ``find_principal_chain(ring_prefixes=True)`` call has chosen between chains that differ
-#: in structure and tie on every term of the chain score prefix count and locants
+#: in structure and tie on every term of the chain score (prefix count and locants
 #: included), by the alphanumerical key of their prefixes alone (:func:`_tied`).
 #: ``principal_chain_with_ring_prefixes`` resets it before the call and reads it after.
 _P45_TIE = _contextvars.ContextVar("orthonym_p45_tie", default=False)
@@ -508,7 +508,7 @@ _P45_TIE = _contextvars.ContextVar("orthonym_p45_tie", default=False)
 
 def _tied(chain):
     """``chain``, noting that it was chosen among structurally different chains that tie through
-     (see:data:`_P45_TIE`)."""
+    (see :data:`_P45_TIE`)."""
     _P45_TIE.set(True)
     return chain
 
@@ -520,7 +520,7 @@ def _oriented_chain(chain, reverse_needed) -> tuple:
 
 def _memo_by_oriented_chain(key_of, reverse_needed):
     """``key_of`` of a chain read in its lowest-locant direction (:func:`_oriented_chain`), computed once per
-    oriented chain: a chain and its mirror that read alike have one key reads the prefixes in that
+    oriented chain: a chain and its mirror that read alike have one key (reads the prefixes in that
     direction only). The memo lives as long as the returned function: one ``find_principal_chain`` call."""
     memo: Dict[tuple, tuple] = {}
 
@@ -537,7 +537,7 @@ P45_VERIFY_MISMATCHES: List[tuple] = []
 
 
 def _p45_sub_locants(mol, oriented, fg_atoms, combined_exclude) -> List[int]:
-    """The first term of:func:`_p45_alpha_key_of` (the sorted locants of the prefixes), read without naming a
+    """The first term of :func:`_p45_alpha_key_of` (the sorted locants of the prefixes), read without naming a
     prefix: the same branches in the same chain orientation. Not for ``ring_prefixes``."""
     cset = set(oriented)
     found = []
@@ -553,7 +553,7 @@ def _p45_symmetry_class(mol, oriented, fg_atoms, combined_exclude) -> str:
     """The canonical isomeric SMILES of the molecule with each atom of the oriented chain marked by its
     locant, and the atoms of the principal groups and of the enumeration boundary marked by two more marks: two
     chains share it only when an automorphism of the molecule, stereo included, maps one onto the other locant
-    by locant and keeps both atom sets, so:func:`_p45_alpha_key_of` (which reads the chain, those sets and
+    by locant and keeps both atom sets, so :func:`_p45_alpha_key_of` (which reads the chain, those sets and
     the branches they bound) is one key for them (Topic 1 of the still-unnamed PubChem plan, 2026-11-11)."""
     marked = Chem.Mol(mol)
     for atom in marked.GetAtoms():
@@ -570,7 +570,7 @@ def _p45_symmetry_class(mol, oriented, fg_atoms, combined_exclude) -> str:
     return Chem.MolToSmiles(marked)
 
 def _p45_staged_min(mol, top, alpha_key, reverse_needed, fg_atoms, combined_exclude):
-    """``min(top, key=alpha_key)`` (``alpha_key``::func:`find_principal_chain`'s ``_p45_alpha_key``), computing the key once per symmetry class of the tied chains
+    """``min(top, key=alpha_key)`` (``alpha_key``: :func:`find_principal_chain`'s ``_p45_alpha_key``), computing the key once per symmetry class of the tied chains
     (:func:`_p45_symmetry_class`) and only for the classes with the least first term (the prefix locants,
     which need no prefix name): the first chain of ``top`` with the least key, as the plain ``min``. With
     ``ORTHONYM_P2_VERIFY=1`` the plain ``min`` runs too and must give the same chain."""
@@ -597,7 +597,7 @@ def _p45_staged_min(mol, top, alpha_key, reverse_needed, fg_atoms, combined_excl
 
 
 def _p45_tie_break(mol, top, alpha_key, reverse_needed, fg_atoms, combined_exclude):
-    """The one chain of ``top``, or the chain:func:`_p45_staged_min` chooses among them, noting the tie
+    """The one chain of ``top``, or the chain :func:`_p45_staged_min` chooses among them, noting the tie
     (:func:`_min_noting_tie`)."""
     if len(top) == 1:
         return top[0]
@@ -687,11 +687,11 @@ def find_principal_chain(
 
     Non-principal suffix-capable FG terminal carbons (e.g., the C in -C(=O)NH2
     when amide is not the principal group) are excluded from chain enumeration
-    to prevent chain length inflation (IUPAC.
+    to prevent chain length inflation (IUPAC).
 
     Args:
         mol: RDKit Mol object
-        functional_groups: Dict from detect_functional_groups
+        functional_groups: Dict from detect_functional_groups()
         principal_group: Name of principal functional group (or None)
         exclude_atoms: Optional set of atom indices to skip (e.g., ring atoms)
         ring_prefixes: False (every production caller): an atom of
@@ -699,8 +699,8 @@ def find_principal_chain(
             located nor named as a substituent by criteria 8, 9 and the
             tie-break. True: such an atom (a ring bonded to the chain) is a
             substituent cited as a prefix like any other, as to
-             require (the Blue Book,:21698,:21791; the chain
-            parent of the example at:21624 counts its ring
+            require (the Blue Book; the chain
+            parent of the example at counts its ring
             substituent). In this mode the tie-break names each whole branch
             with the side-effect-free ``name_substituent_for_ordering``, and the
             call returns None when two different chains reach that tie-break
@@ -741,7 +741,7 @@ def find_principal_chain(
 
     # Get atoms belonging to principal functional group.
     # Keep both the flat atom set (for contains-check) and the match
-    # tuples list (for correct instance counting per (b)).
+    # tuples list (for correct instance counting per).
     fg_atoms = set()
     fg_matches: List[tuple] = []
     # Characteristic heteroatom set for the principal-group class (N for amine,
@@ -749,7 +749,7 @@ def find_principal_chain(
     # class; used by criterion 8 (max prefix substituents) to count the
     # N-substituents on a suffix amine nitrogen — see _count_substituents.
     fg_hetero_atoms: Set[int] = set()
-    # (b) counting support: one entry per PCG INSTANCE, each the SET of
+    # counting support: one entry per PCG INSTANCE, each the SET of
     # carbons DIRECTLY bonded to that instance's characteristic heteroatom (its
     # true bearing carbons). fg_count(chain) counts an instance iff the chain
     # contains ANY of its bearing carbons. This is the IUPAC-correct semantics:
@@ -812,18 +812,18 @@ def find_principal_chain(
         # win to a longer carbonyl-FREE chain, the acyl carbons were dropped as
         # an unnameable substituent (universal_pipeline_unnameable_substituent) and the '=O' was re-expressed on
         # the attachment atom -- a SILENT ATOM DROP:
-        # CCCCCCCCC(CCCC)C(C)(CC(C)C)C(=O)C (C21H42O)
-        # -> '5-butyl-2,4-dimethyltridecan-4-one' (C19H38O, 2 C GONE)
+        #   CCCCCCCCC(CCCC)C(C)(CC(C)C)C(=O)C  (C21H42O)
+        #     -> '5-butyl-2,4-dimethyltridecan-4-one'  (C19H38O, 2 C GONE)
         #
-        # "Acyclic ketones" (the Blue Book Blue Book) -- "(1)
-        # substitutively, using the suffix 'one'... Method (1) generates
+        # "Acyclic ketones" (the Blue Book) -- "(1)
+        # substitutively, using the suffix 'one' ... Method (1) generates
         # preferred IUPAC names"; its examples `butan-2-one (PIN)`,
         # `heptan-3-one (PIN)` and `5-methylhexan-2-one (PIN)` all number the
         # CARBONYL CARBON as a skeletal atom of the parent chain.
-        # (:18875) -- "The senior parent structure has the maximum
+        # -- "The senior parent structure has the maximum
         # number of substituents corresponding to the principal characteristic
-        # group (suffix)"; (:18873) -- these criteria "must always be
-        # applied before those applicable to... chains (see ". A chain
+        # group (suffix)"; -- these criteria "must always be
+        # applied before those applicable to ... chains ". A chain
         # without the carbonyl carbon bears ZERO ketones, so it loses at
         # before chain length is ever consulted.
         #
@@ -861,7 +861,7 @@ def find_principal_chain(
         # Bearing carbons = carbons DIRECTLY bonded to the characteristic
         # heteroatom (never flanking carbons). When the heteroatom cannot be
         # located (het_z is None, e.g. carbonyl/acid classes) the instance keeps
-        # the legacy whole-match semantics so their (b) count is unchanged.
+        # the legacy whole-match semantics so their count is unchanged.
         _seen_het: Set[int] = set()
         for match in fg_matches:
             het = None
@@ -995,7 +995,7 @@ def find_principal_chain(
     def _cascade_reverse(chain: List[int]) -> bool:
         """True if the REVERSED chain gives lower locants by the orientation
         cascade PCG -> multiple bonds -> double bonds -> substituents
-         numbering order).
+        (numbering order).
 
         Used so the substituent-locant criterion (idx 9) is read in the SAME
         orientation the higher-priority criteria fix, instead of independently
@@ -1032,7 +1032,7 @@ def find_principal_chain(
                 for nbr in mol.GetAtomWithIdx(a).GetNeighbors():
                     ni = nbr.GetIdx()
                     if ni not in cset and ni not in not_prefix and nbr.GetSymbol() != 'H':
-                        out.append(i + 1)      # every prefix counts (f),:3301)
+                        out.append(i + 1)      # every prefix counts
             return sorted(out)
 
         for setf in (_fg, _mb, _db, _sub):
@@ -1044,7 +1044,7 @@ def find_principal_chain(
         return False
 
     def _compute_sub_locant_score(chain: List[int]) -> tuple:
-        """Criterion 9 /: lowest substituent locants, read in the
+        """Criterion 9 (/): lowest substituent locants, read in the
         orientation fixed by the higher-priority criteria (PCG -> multiple bonds ->
         double bonds), NOT independently minimized.
 
@@ -1075,7 +1075,7 @@ def find_principal_chain(
         return tuple(-p for p in sorted(positions))
 
     def _compute_double_bond_locant_score(chain: List[int]) -> tuple:
-        """Criterion 7.5 (h)): Lowest locants for double bonds only.
+        """Criterion 7.5: Lowest locants for double bonds only.
 
         When two chains have the same combined multiple-bond locant set,
         the chain with lower double-bond-only locants is preferred.
@@ -1102,15 +1102,15 @@ def find_principal_chain(
 
         Tuple elements:
           0: contains_fg (bool as int)
-          1: fg_count (FG instances, not atoms -- (b))
-          2: length (chain length -- (a))
-          3: multiple_bonds (double + triple count -- (c))
-          4: double_bonds (double bond count -- (d))
-          5: fg_locants_score (lowest FG locants -- (f))
-          6: bond_locants_score (lowest multiple bond locants -- (g))
-          7: double_bond_locants_score (lowest double bond locants -- (h))
-          8: sub_count (substituent count -- (i))
-          9: sub_locants_score (lowest substituent locants -- (j))
+          1: fg_count (FG instances, not atoms --)
+          2: length (chain length --)
+          3: multiple_bonds (double + triple count --)
+          4: double_bonds (double bond count --)
+          5: fg_locants_score (lowest FG locants --)
+          6: bond_locants_score (lowest multiple bond locants --)
+          7: double_bond_locants_score (lowest double bond locants --)
+          8: sub_count (substituent count --)
+          9: sub_locants_score (lowest substituent locants --)
         """
         chain_set = set(chain)
 
@@ -1118,7 +1118,7 @@ def find_principal_chain(
         contains_fg = 1 if (fg_atoms & chain_set) else 0
 
         # Criterion 2: Count of principal group INSTANCES in chain.
-        # (b): count how many PCG INSTANCES are borne by this chain — an
+        # count how many PCG INSTANCES are borne by this chain — an
         # instance counts iff a carbon DIRECTLY bearing its characteristic
         # heteroatom is on the chain (fg_bearing_carbons). This counts instances
         # (e.g. 2 for two COOH) rather than atoms, AND correctly counts a
@@ -1142,7 +1142,7 @@ def find_principal_chain(
         # Criterion 7: Lowest locants for multiple bonds (combined)
         bond_locants_score = _compute_bond_locant_score(chain)
 
-        # Criterion 7.5 (h)): Lowest locants for double bonds only.
+        # Criterion 7.5: Lowest locants for double bonds only.
         # Breaks ties when combined bond locants are equal but double bond
         # positions differ (e.g., en-yne orientation).
         double_bond_locants_score = _compute_double_bond_locant_score(chain)
@@ -1158,10 +1158,10 @@ def find_principal_chain(
                 sub_count, sub_locants_score)
 
     def _p45_alpha_key_of(oriented: List[int]) -> tuple:
-        """DD5 / /: deterministic candidate
+        """DD5 (/ /): deterministic candidate
         comparator for chains that TIE on every chain_score term.
 
-        Replaces the arbitrary ``max`` fall-through (which returned whichever
+        Replaces the arbitrary ``max()`` fall-through (which returned whichever
         chain ``find_all_carbon_chains`` happened to enumerate first). The key is
         ``(full_substituent_locant_set, locants_in_alphanumerical_citation_order)``,
         both read in the chain's PCG-/substituent-lowest orientation, so the chain
@@ -1224,7 +1224,7 @@ def find_principal_chain(
                 sub_locants.append(pos[chain_atom])
                 raw_names.append(nm or "")
         entries.sort()
-        #: when every structural criterion ties, the PIN is the name
+        # when every structural criterion ties, the PIN is the name
         # that comes first in alphanumerical order. The locant tuple alone
         # cannot express that -- two candidate chains through the SAME molecule
         # can carry the same locant set and the same locants-in-citation-order
@@ -1244,7 +1244,7 @@ def find_principal_chain(
             # in the order that they appear in the name; all Roman letters are
             # considered before any italic letters". The prefixes as cited: equal
             # names multiplied ('dibromo', 'bis(...)' -- 'bromo' is earlier than
-            # 'dibromo',:22245), in alphanumerical order; their Roman
+            # 'dibromo'), in alphanumerical order; their Roman
             # letters in that order. A tie here between different chains is left
             # undecided by the caller.
             return (sorted(sub_locants),
@@ -1258,7 +1258,7 @@ def find_principal_chain(
     _p45_alpha_key = _memo_by_oriented_chain(_p45_alpha_key_of, _cascade_reverse)
 
     def _lambda_direct_key(chain: List[int]) -> tuple:
-        """ (BB 22172-22182): among chains tying on every term,
+        """(the Blue Book): among chains tying on every term,
         the PIN parent bears the substituent group of the HIGHEST bonding number
         directly connected to it (λ5 > λ3). Score = the multiset of nonstandard
         (λ) bonding numbers of the DIRECTLY-attached substituent atoms, sorted
@@ -1266,7 +1266,7 @@ def find_principal_chain(
 
         For ``OC(=O)C(CP)C[PH4]`` the chain through the -CH2-PH4 arm makes λ5-P a
         direct substituent (key ``(5,)``); the chain through the -CH2-PH2 arm has
-        no directly-attached λ atom (key ````) — so the former is the parent,
+        no directly-attached λ atom (key ``()``) — so the former is the parent,
         giving ``3-(λ5-phosphanyl)-2-(phosphanylmethyl)propanoic acid`` (PIN), not
         the ``[not] 3-phosphanyl-2-(λ5-phosphanylmethyl)…`` alternative.
         """
@@ -1340,7 +1340,7 @@ _PREFIX_SENIORITY_ATTR = "_p45_ring_prefix_seniority"
 _SENIOR_CHAIN_ATTR = "_p45_ring_prefix_chain"
 #: attribute that memoises whether that choice was a tie (:func:`amine_parent_tie`)
 _TIE_CHAIN_ATTR = "_p45_ring_prefix_tie"
-#: attribute that memoises:func:`_acyclic_chain_tie`
+#: attribute that memoises :func:`_acyclic_chain_tie`
 _ACYCLIC_TIE_ATTR = "_p45_acyclic_tie"
 
 
@@ -1362,7 +1362,7 @@ def _cited_prefixes(names):
 
 def _cited_prefix_letters(names) -> str:
     """The Roman letters of a chain's prefixes as a name cites them, in citation order
-    , the Blue Book; 'bromo' is earlier than 'dibromo',:22245). The letters
+    (the Blue Book; 'bromo' is earlier than 'dibromo'). The letters
     are those of every other key (``assembly.naming_utils.prefix_roman_and_italic``):
     locants, letter locants, fusion letters, Greek letters and descriptors are not part
     of them."""
@@ -1372,8 +1372,8 @@ def _cited_prefix_letters(names) -> str:
 
 def _cited_prefix_italics(names) -> tuple:
     """The italic prefixes ('sec', 'tert') of a chain's cited prefixes, in citation order:
-    considered only when the Roman letters tie, absence first, the Blue Book;
-    '3-(butan-2-yl)-5-tert-butyl...':3513)."""
+    considered only when the Roman letters tie, absence first (the Blue Book;
+    '3-(butan-2-yl)-5-tert-butyl...')."""
     from ..assembly.naming_utils import prefix_roman_and_italic
     return tuple(i for text in _cited_prefixes(names) for i in prefix_roman_and_italic(text)[1])
 
@@ -1398,12 +1398,12 @@ def chain_parent_prefix_seniority(features) -> Optional[str]:
     every ring atom: a ring bonded to a chain atom is never a prefix there, and a
     branch that reaches a ring is named only up to the ring ('methyl' for
     '(3-nitrophenyl)methyl'). The book counts, locates and orders a ring prefix
-    like any other:, "the maximum number of substituents cited as
-    prefixes" (the Blue Book; the chain parent of example (4),:21624,
-    counts its ring substituent), (:21698), and (:21791), "the
-    lower locant or set of locants for substituents cited as prefixes... in
+    like any other: "the maximum number of substituents cited as
+    prefixes" (the Blue Book; the chain parent of example (4),
+    counts its ring substituent), and, "the
+    lower locant or set of locants for substituents cited as prefixes ... in
     their order of citation in the name" ('3-bromo-2-(2-bromo-1-hydroxyethyl)-4-
-    hydroxybutanoic acid (PIN)',:22108). So for
+    hydroxybutanoic acid (PIN)'). So for
     ``N#CC(CO)Cc1cccc([N+](=O)[O-])c1`` the selector keeps the CH2OH chain,
     '3-hydroxy-2-[(3-nitrophenyl)methyl]propanenitrile' (prefix locants 3,2 in
     citation order), while the PIN is '2-(hydroxymethyl)-3-(3-nitrophenyl)
@@ -1440,11 +1440,11 @@ def principal_chain_with_ring_prefixes(features) -> Optional[List[int]]:
     ``find_principal_chain`` gives with the ring atoms excluded from the chain and
     counted, located and ordered as prefixes (``ring_prefixes=True``).
 
-     (the Blue Book) 'The preferred IUPAC name is based on the senior
+    (the Blue Book) 'The preferred IUPAC name is based on the senior
     parent structure that has the maximum number of substituents cited as prefixes'
-    (the hydro prefixes excepted, as the rule says); its example (4),:21624,
-    counts the ring substituent of the parent chain; (:21698),
-    (:21791). With the ring atoms left out of the count, two chains of the same
+    (the hydro prefixes excepted, as the rule says); its example (4),
+    counts the ring substituent of the parent chain;
+    . With the ring atoms left out of the count, two chains of the same
     length bearing one prefix each tie and the input's atom order decides:
     ``COC(=O)C(C)Cc1ccccc1`` (methyl 2-methyl-3-phenylpropanoate, the PIN) gave
     'methyl 2-benzylpropanoate' for some spellings.
@@ -1497,11 +1497,11 @@ def principal_chain_with_ring_prefixes(features) -> Optional[List[int]]:
 
 def amine_parent_tie(features) -> bool:
     """True when the parent of a secondary or tertiary amine is a choice among structurally different
-    chains through its nitrogen that tie on and on and: the same number of prefixes
-    and the same locants, so that only the alphanumerical key of the prefixes, the Blue Book)
-    told them apart. (:21791) "the lower locant or set of locants for substituents cited as
-    prefixes... in their order of citation in the name" reads the N-locants of the nitrogen's prefixes
-    too, and N is lower than a numeral,:3195); the key does not, so the choice is not made
+    chains through its nitrogen that tie on and on and the same number of prefixes
+    and the same locants, so that only the alphanumerical key of the prefixes (the Blue Book)
+    told them apart. "the lower locant or set of locants for substituents cited as
+    prefixes ... in their order of citation in the name" reads the N-locants of the nitrogen's prefixes
+    too, and N is lower than a numeral; the key does not, so the choice is not made
     by the rule: the name is not certified as the PIN. ``(4-bromo-3-nitrophenyl)-N-[(2-fluorophenyl)methyl]-N-
     methylmethanamine`` is such a choice between the two benzylic carbons, ``N-benzyl(chloro)-N-methylmethanamine``
     another, between the CH2Cl and the CH2Ph. Two chains that a symmetry of the molecule maps onto each other
@@ -1551,7 +1551,7 @@ def _acyclic_chain_tie(features) -> bool:
 
 
 #: Principal groups whose producer builds the name on ``features.principal_chain``, the chain
-#: it is given, and for which:func:`p45_principal_chain` hands parent selection the chain
+#: it is given, and for which :func:`p45_principal_chain` hands parent selection the chain
 #: makes senior. Each group is here because 20 random SMILES orders of a molecule with
 #: a tie between two chains of one length (``CC(Cc1ccccc1)X`` with X the group, a ring on one
 #: of the chains) gave the PIN spelling, labelled pin_verified, for every order, where the
@@ -1563,7 +1563,7 @@ def _acyclic_chain_tie(features) -> bool:
 #: pin_verified, as before), the imidate and anhydride producers. The ester's producer walked
 #: the acid fragment itself (``rules/esters.py:_find_acid_principal_chain``, breadth first,
 #: the first longest path wins, so a tie was decided by the input's atom order) and takes the
-#: chain of:func:`p45_acid_chain` now. A group joins the set when its producer takes the
+#: chain of :func:`p45_acid_chain` now. A group joins the set when its producer takes the
 #: chain it is given.
 GIVEN_CHAIN_GROUPS = frozenset({
     'carboxylic_acid', 'ester', 'acid_chloride', 'acid_bromide',
@@ -1580,11 +1580,11 @@ def p45_pending(features, chain: Optional[List[int]]) -> bool:
     senior (:func:`p45_principal_chain`): the group's producer builds on the chain it is given
     (:data:`GIVEN_CHAIN_GROUPS`) and the chain has two carbons or more, or is one carbon of a
     secondary or tertiary amine. The nitrogen of such an amine is bonded to several carbons, and the
-    one-carbon chains through them tie on the length "SENIORITY OF ACYCLIC CHAINS (THE
+    one-carbon chains through them tie on the length ("SENIORITY OF ACYCLIC CHAINS (THE
     PRINCIPAL CHAIN)", the Blue Book, "(b) has the greater number of skeletal atoms") and, with
     a ring bonded to the chain left out of the count, on the prefixes they carry: 'CN(C)Cc1ccccc1' has
     the chains of its two methyls and of its benzylic carbon, which the selector told apart by the
-    order of the atoms. (:21604, "the maximum number of substituents cited as prefixes") makes
+    order of the atoms. ("the maximum number of substituents cited as prefixes") makes
     the benzylic carbon the parent, 'N,N-dimethyl(phenyl)methanamine' (three prefixes), not
     'N-benzyl-N-methylmethanamine' (two)."""
     from ..rules.parent_selection import BRIDGING_HETEROATOM_PGS
@@ -1611,7 +1611,7 @@ def p45_principal_chain(features, default_chain: Optional[List[int]]) -> Optiona
         return default_chain
     if getattr(features, 'principal_group', None) not in GIVEN_CHAIN_GROUPS:
         return default_chain
-    #: the chain carries the principal characteristic group before is reached.
+    # the chain carries the principal characteristic group before is reached.
     # The selector counts an instance for any chain that holds a carbon bearing it, so for
     # 'CC(=O)N[C@@H](Cc1ccccc1)c1cc(OC)cc(=O)o1' the CH-CH2 chain of the nitrogen's other
     # substituent ties with the acetyl chain and wins on its prefixes: a chain that does not
@@ -1636,7 +1636,7 @@ def _group_atoms_held(features):
     group_atoms = {int(a) for match in matches for a in match}
 
     def _held(chain):
-        # a secondary or tertiary amine is held by every chain its nitrogen is bonded to,
+        # a secondary or tertiary amine is held by every chain its nitrogen is bonded to (
         # ``bridging_group_reaches``): the match keeps one of the nitrogen's carbons only
         atoms = {int(a) for a in chain}
         reached = {int(m[0]) for m in matches
@@ -1648,11 +1648,11 @@ def _group_atoms_held(features):
 
 def _rival_chain_holds_the_group(features, default_chain, held) -> bool:
     """True when a chain other than ``default_chain`` (as a set of atoms) has its length and holds
-    the principal-group atoms it holds: the only chains:func:`p45_principal_chain` can take
+    the principal-group atoms it holds: the only chains :func:`p45_principal_chain` can take
     instead of ``default_chain``.
 
     The comparison picks one of the chains that tie in ``find_principal_chain`` with the ring
-    atoms left out (``exclude_atoms`` of:func:`principal_chain_with_ring_prefixes`), which are
+    atoms left out (``exclude_atoms`` of :func:`principal_chain_with_ring_prefixes`), which are
     chains of its enumeration (``find_maximal_carbon_chains`` with the same exclusions), and
     ``p45_principal_chain`` takes the one it picks only when it has the length of the default
     chain and holds the atoms the default chain holds. Where no such rival exists the answer is
@@ -1682,7 +1682,7 @@ def _rival_chain_holds_the_group(features, default_chain, held) -> bool:
 
 
 def _comparison_cannot_change_the_chain(features, default_chain, held) -> bool:
-    """True when the comparison of:func:`p45_principal_chain` provably answers ``default_chain``
+    """True when the comparison of :func:`p45_principal_chain` provably answers ``default_chain``
     (the same list of atoms, in the same order), so that it need not be made.
 
     Three conditions hold together. (1) The principal group is one whose atoms for the
@@ -1723,7 +1723,7 @@ def p45_acid_chain(mol, acid_atoms, carbonyl_c: int) -> Optional[List[int]]:
     (``ring_prefixes=True``), carbonyl carbon first; None when it cannot be decided or does
     not start at ``carbonyl_c`` (the caller keeps its own walk).
 
-     'Maximum number of substituents cited as prefixes' (the Blue Book): of two
+    'Maximum number of substituents cited as prefixes' (the Blue Book): of two
     chains of one length the one with the ring branches counted as prefixes is the parent.
     ``rules/esters.py:_find_acid_principal_chain`` walks the acid fragment breadth first and
     the first longest path wins, so a tie between a methyl and a ring-bearing CH2 on one carbon
@@ -1903,7 +1903,7 @@ def classify_substituent(mol, sub_atoms: List[int], parent_atoms: Set[int]) -> D
         - 'ring_atoms': tuple of ring atom indices (only if type='ring')
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('c1ccccc1CCC(=O)O') # phenylpropanoic acid
+        >>> mol = Chem.MolFromSmiles('c1ccccc1CCC(=O)O')  # phenylpropanoic acid
         >>> classify_substituent(mol, [0,1,2,3,4,5], {6,7,8,9,10})
         {'type': 'ring', 'name': 'phenyl', 'atoms': [0,1,2,3,4,5], 'ring_atoms': (0,1,2,3,4,5)}
     """
@@ -1940,7 +1940,7 @@ def classify_substituent(mol, sub_atoms: List[int], parent_atoms: Set[int]) -> D
         ring_name = name_ring_system_substituent(mol, sub_atoms, attach_idx)
         if not ring_name and set(contained_ring) == sub_set:
             # Last resort: single-ring lookup at the ring atom bonded to the
-            # parent (2), the Blue Book). Only sound when the
+            # parent (the Blue Book). Only sound when the
             # fragment IS that single ring.
             ring_name = get_ring_substituent_name(
                 mol, contained_ring,

@@ -1,7 +1,7 @@
 """A ring Si atom of lowered valence is cited by the lambda convention alone, not also as an '-ylidene'.
 
 A silylene drawn ``[Si]`` in a ring (two ring bonds, two radical electrons) is the atom of its parent hydride with
-a valence of two, which the lambda convention writes: '9λ2-sila...' "Nonstandard bonding numbers", the Blue Book, the symbol λn cited with the locant of the skeletal
+a valence of two, which the lambda convention writes: '9λ2-sila...' ("Nonstandard bonding numbers", the Blue Book, the symbol λn cited with the locant of the skeletal
 atom prefix). The floor's radical rung named the whole heavy-atom set as an '-ylidene' prefix with the centre as its
 attachment atom and gave 'spiro[2λ2-sila...]-2-ylidene', which cites the two electrons twice and which OPSIN reads
 as another structure; the molecule abstained. The name of the molecule itself with the lambda convention

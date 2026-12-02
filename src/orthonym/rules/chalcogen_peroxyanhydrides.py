@@ -1,9 +1,9 @@
 """Acyl anhydrides joined by two chalcogen atoms other than -O-O-: 'acetic dithioperoxyanhydride'.
 
- (the Blue Book): "Related anhydrides, in which the junction between two acyl groups is of the type
+(the Blue Book): "Related anhydrides, in which the junction between two acyl groups is of the type
 -SS-, -OS-, -SSe-, etc. are named as 'dithioperoxyanhydrides', 'thioperoxyanhydrides', 'selenothioperoxyanhydrides'";
-'CH3-CO-SS-CO-CH3 acetic dithioperoxyanhydride (PIN)' (:32354). Each acyl side is named as its acid, as for the
-peroxyanhydride (``anhydrides._name_peroxy_anhydride``); the two acids in alphanumerical order:32253).
+'CH3-CO-SS-CO-CH3 acetic dithioperoxyanhydride (PIN)'. Each acyl side is named as its acid, as for the
+peroxyanhydride (``anhydrides._name_peroxy_anhydride``); the two acids in alphanumerical order.
 
 Only the junctions of two atoms of one element (-SS-, -SeSe-, -TeTe-) are named: OPSIN 2.9.0, the read-back of every
 name, reads no mixed one ('acetic thioperoxyanhydride'), and between two acids a mixed one would not say which acid
@@ -33,7 +33,7 @@ def junction_word(e1: str, e2: str) -> Optional[str]:
 
 def _carbamimidic_component(mol, c: int, imino: int, junction: int):
     """('N-ethylcarbamimidic', True) for an H2N-C(=NH)- side whose amino nitrogen carries simple substituents, the acid
-    word of 'N-ethylcarbamimidic N-methylcarbamimidic dithioperoxyanhydride (PIN)', the Blue Book);
+    word of 'N-ethylcarbamimidic N-methylcarbamimidic dithioperoxyanhydride (PIN)' (the Blue Book);
     (None, False) for any other side."""
     from ..assembly.naming_utils import alpha_sort_key
     from ..assembly.substituent_enumerator import name_substituent
@@ -78,7 +78,7 @@ def name_chalcogen_peroxy_anhydride(mol) -> Optional[str]:
     if mol.GetAtomWithIdx(e1).GetSymbol() != mol.GetAtomWithIdx(e2).GetSymbol():
         return None
     # 'Chalcogen analogues of di- and polyanhydrides' (the Blue Book): "the usual order of seniority
-    # established for chalcogen atoms, O > S > Se > Te, is used to choose the senior anhydride... Other anhydride
+    # established for chalcogen atoms, O > S > Se > Te, is used to choose the senior anhydride ... Other anhydride
     # linkages are named substitutively" ('acetic 5-(acetylsulfanyl)-5-oxopentanoic anhydride (PIN)')
     if _senior_anhydride_link(mol, mol.GetAtomWithIdx(e1).GetSymbol()):
         return None
@@ -94,7 +94,7 @@ def name_chalcogen_peroxy_anhydride(mol) -> Optional[str]:
             hetero = [nb for nb in mol.GetAtomWithIdx(c).GetNeighbors() if nb.GetIdx() not in (x, e) and nb.GetSymbol() != "C"]
             if hetero and (hetero[0].GetSymbol() != "N" or (name and "carbam" not in name)):
                 # a carbamic or carbonic side spelt on formic acid ('(diethylamino)methanethioic', 'ethoxymethanethioic'),
-                # "Substitution of formic acid is not recommended":30756): no name rather than a non-PIN word
+                # "Substitution of formic acid is not recommended": no name rather than a non-PIN word
                 return None
             if hetero:
                 substituted = hetero[0].GetDegree() > 1    # the carbamic N is the acid's own atom: 'carbamothioic' is bare
@@ -119,9 +119,9 @@ _SULFONYL_THIOACYL = Chem.MolFromSmarts(SULFONYL_THIOACYL_SMARTS)
 def name_sulfonyl_acyl_chalcogenoanhydride(mol) -> Optional[str]:
     """'benzenecarbothioic ethanesulfonic thioanhydride' for R-SO2-S-C(=S)-R', else None.
 
-     'Thioanhydrides and other chalcogen analogues' (the Blue Book): 'benzenecarbothioic ethanesulfonic
-    thioanhydride (PIN)' (:32296); the class word is fixed by the bridge atom, each side is named as
-    its acid, the two acids in alphanumerical order:32253)."""
+    'Thioanhydrides and other chalcogen analogues' (the Blue Book): 'benzenecarbothioic ethanesulfonic
+    thioanhydride (PIN)'; the class word is fixed by the bridge atom, each side is named as
+    its acid, the two acids in alphanumerical order."""
     from .anhydrides import _BRIDGE_CLASS_WORD, _bfs_side_atoms, _name_acyl_acid_component
     from .esters import _extract_fragment_smiles
     from ..assembly.fragment_naming import name_fragment_recursively

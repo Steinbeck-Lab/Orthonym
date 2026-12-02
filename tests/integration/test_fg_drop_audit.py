@@ -6,7 +6,7 @@ during assembly. Each test names a polyfunctional compound and asserts that
 all expected FG types appear in the generated name (as either prefix or suffix).
 
 These tests serve as regression guards against FG drops documented in the
- through log labels.
+through log labels.
 """
 
 import pytest

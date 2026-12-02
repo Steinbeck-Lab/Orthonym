@@ -1,13 +1,13 @@
 """functional-group perception fix (a phase) hydroxylamine handler.
 
 Names substituted hydroxylamines on the retained parent hydride ``hydroxylamine``
-(H2N-OH,. Substituents on the nitrogen take the ``N-`` locant; those
+(H2N-OH). Substituents on the nitrogen take the ``N-`` locant; those
 on the oxygen take ``O-``:
 
-    CCCNO -> N-propylhydroxylamine
-    CCCN(O)C -> N-methyl-N-propylhydroxylamine
-    CON -> O-methylhydroxylamine
-    CN(C)O -> N,N-dimethylhydroxylamine
+    CCCNO        -> N-propylhydroxylamine
+    CCCN(O)C     -> N-methyl-N-propylhydroxylamine
+    CON          -> O-methylhydroxylamine
+    CN(C)O       -> N,N-dimethylhydroxylamine
 
 Without this handler the perceived ``hydroxylamine`` FG (added to
 ``functional_groups.py`` in 169.7) is dropped and the molecule names as the bare
@@ -43,7 +43,7 @@ _ABSTAIN = object()
 def _is_hydroxylamine(features: Any) -> bool:
     """Fire when hydroxylamine is the principal characteristic group, OR when the
     ONLY functional group is 'aminooxy' (H2N-O-R) and the whole molecule is a
-    hydroxylamine derivative with no more-senior parent: the
+    hydroxylamine derivative with no more-senior parent (the
     O-substituted-N-bare form's PIN is O-substituted hydroxylamine, e.g.
     CON -> O-methylhydroxylamine, NOT the prefix 'aminooxy...' which applies only
     when a senior parent is present), OR when the molecule is an N,O-disubstituted
@@ -61,10 +61,10 @@ def _is_hydroxylamine(features: Any) -> bool:
 
 def _has_azonous_acid_nitrogen(mol) -> bool:
     """A neutral nitrogen bearing two acidic chalcogen groups (-OH and another -OH, -SH, -SeH or -TeH): an azonous
-    acid derivative, ``## **** Mononuclear noncarbon oxoacids modified by functional replacement
+    acid derivative, ``## Mononuclear noncarbon oxoacids modified by functional replacement
     nomenclature`` (the Blue Book) "As long as there is at least one -OH group left in an oxoacid having a
     retained name, the acid modified by functional replacement is classified as an acid"; 'CH3-N(OH)(SH)
-    methylazonothious acid (PIN)' (:35604). That class is not built, so no hydroxylamine name is offered for it."""
+    methylazonothious acid (PIN)'. That class is not built, so no hydroxylamine name is offered for it."""
     for atom in mol.GetAtoms():
         if atom.GetSymbol() != 'N' or atom.GetFormalCharge():
             continue
@@ -133,11 +133,11 @@ def _is_pure_aminooxy_hydroxylamine(features: Any) -> bool:
     substitution is on the O side), O itself acyclic, and NO other functional
     group / no more-senior PCG. Fail-closed for anything richer.
 
-     (BB:5005) keeps the hydroxylamine parent for the
+    (the Blue Book) keeps the hydroxylamine parent for the
     O-substituted-only form even when R is an aryl group (O-phenylhydroxylamine
     for H2N-O-C6H5) -- so a ring reachable ONLY through the O-substituent is
     allowed, provided it is a genuine AROMATIC benzo ring (checked via
-    ``GetIsAromatic``, not merely 'in a ring'), never the non-aromatic
+    ``GetIsAromatic()``, not merely 'in a ring'), never the non-aromatic
     Kekule-drawn fallback some upstream SMILES could produce."""
     if getattr(features, "principal_group", None) is not None:
         return False
@@ -231,13 +231,13 @@ def _format_locant_block(names: List[str], locant: str) -> List[Tuple[str, str]]
     """Group identical substituents into ``(sort_key, "locant,locant-prefixname")``
     tuples with the simple multiplying affix (di/tri/...).
 
-    : a COMPOUND/substituted substituent prefix (``4-methylphenyl``)
+    a COMPOUND/substituted substituent prefix (``4-methylphenyl``)
     takes enclosing marks; a SIMPLE one (``phenyl``, ``methyl``) does not --
     reuse the shared ``enclose_if_compound`` primitive rather than hand-roll
     the distinction (BB ``O-(4-methylphenyl)hydroxylamine``, not
     ``O-4-methylphenylhydroxylamine``). The sort key stays the bare,
     unenclosed name."""
-    from ...data.chain_names import multiplying_prefix  # 'di', 'tri',... for any count
+    from ...data.chain_names import multiplying_prefix  # 'di', 'tri', ... for any count
     from ..naming_utils import enclose_if_compound
 
     out: List[Tuple[str, str]] = []
@@ -250,9 +250,9 @@ def _format_locant_block(names: List[str], locant: str) -> List[Tuple[str, str]]
         locs = render_locants([locant] * count)
         if count > 1:
             mult = multiplying_prefix(count)
-            # (d) (the Blue Book, 'di-*tert*-butyl':6964): a
+            # (the Blue Book, 'di-*tert*-butyl'): a
             # hyphen after the multiplier before a bare italicized prefix, none
-            # before an enclosed one,:6968) -- the shared primitive.
+            # before an enclosed one -- the shared primitive.
             from ..naming_utils import multiplier_needs_hyphen
             if mult and multiplier_needs_hyphen(enclosed):
                 mult += "-"
@@ -264,14 +264,14 @@ def _format_locant_block(names: List[str], locant: str) -> List[Tuple[str, str]]
 
 
 # verbatim, the complete retained R-O– contraction list ("Some
-# contracted names are retained for R-O– substituent groups... they are used both
+# contracted names are retained for R-O– substituent groups ... they are used both
 # as preferred IUPAC prefixes"): methoxy, ethoxy, propoxy, butoxy, phenoxy, and
 #
-# (CH3)3C-O– *tert*-butoxy (preferred prefix) (no substitution)
+#     (CH3)3C-O–   *tert*-butoxy (preferred prefix) (no substitution)
 #
 # so the (CH3)3C-O– prefix is 'tert-butoxy', NOT 'tert-butyloxy' (the index at
 # the Blue Book spells the rejection out: "tert-butoxy* (unsubstituted) =
-# (2-methylpropan-2-yl)oxy = 1,1-dimethylethoxy (not tert-butyloxy)", and:55671
+# (2-methylpropan-2-yl)oxy = 1,1-dimethylethoxy (not tert-butyloxy)", and
 # "tert-butyloxy: see tert-butoxy*"), and certainly not the over-enclosed
 # '(tert-butyl)oxy' this module used to emit.
 #
@@ -288,7 +288,7 @@ _CONTRACTED_ALKOXY = {
 
 def _alkoxy_prefix(mol, o_idx: int, r_c_idx: int) -> Optional[str]:
     """Name the ``-O-R'`` group as an alkoxy/aryloxy substituent prefix
-    : methyl -> methoxy, ethyl -> ethoxy,...; longer / complex R'
+    : methyl -> methoxy, ethyl -> ethoxy, ...; longer / complex R'
     -> ``{R'}oxy`` or ``({R'})oxy``. None if R' cannot be named."""
     from ..substituent_naming import name_substituent_fragment
     frag = _collect_substituent_fragment(mol, r_c_idx, o_idx)
@@ -319,7 +319,7 @@ def _alkoxy_prefix(mol, o_idx: int, r_c_idx: int) -> Optional[str]:
 
 
 def _name_no_disub_hydroxylamine(features: Any) -> Optional[NamingResult]:
-    """: an N,O-disubstituted hydroxylamine (R-NH-O-R') is named
+    """an N,O-disubstituted hydroxylamine (R-NH-O-R') is named
     as an O-substituted AMINE — the N-carbon skeleton is the amine parent and the
     ``-O-R'`` is an N-(R'-oxy) substituent: CNOC -> N-methoxymethanamine;
     C6H5-NH-O-CH2CH3 -> N-ethoxyaniline. Skeletal ('a') replacement is forbidden
@@ -368,11 +368,11 @@ def _name_no_disub_hydroxylamine(features: Any) -> Optional[NamingResult]:
     except Exception:
         return None
     # The fragment is a clean primary amine (R-NH2), so its PIN is an amine parent
-    # ('methanamine', 'ethanamine', 'aniline',...). Reject only a failure sentinel.
+    # ('methanamine', 'ethanamine', 'aniline', ...). Reject only a failure sentinel.
     if not base or "unknown" in base or "not supported" in base:
         return None
     from ..composition_primitives import prefixes_after_front_stereo
-    name = prefixes_after_front_stereo(f"N-{alkoxy}", base)   #: the base's block stays first
+    name = prefixes_after_front_stereo(f"N-{alkoxy}", base)   # the base's block stays first
 
     from ..candidate_pool import get_current_pool
     from ..composer import _inject_stereo_if_missing
@@ -415,14 +415,14 @@ def _n_hydroxy_among_n_prefixes(mol, n_idx: int, o_idx: int, base: str) -> Optio
 
 
 def _name_n_carbon_hydroxylamine_as_amine(features: Any):
-    """ (BB:38308): R-NH-OH or RR'N-OH (the N bears >=1 carbon --
+    """(the Blue Book): R-NH-OH or RR'N-OH (the N bears >=1 carbon --
     the perceived 'hydroxylamine' FG SMARTS [OX2H1][NX3...][#6] guarantees this
     for every match) is named as an *N*-derivative of the senior AMINE, NOT by
     hydroxylamine functional-class nomenclature:
 
-        CNO -> N-hydroxymethanamine (:38314, PIN)
-        CN(C)O -> N-hydroxy-N-methylmethanamine (:38316, PIN)
-        ONCCl -> chloro-N-hydroxymethanamine alpha order)
+        CNO -> N-hydroxymethanamine (PIN)
+        CN(C)O -> N-hydroxy-N-methylmethanamine (PIN)
+        ONCCl -> chloro-N-hydroxymethanamine (alpha order)
 
     Returns a ``NamingResult``, or ``None`` ("not my case -> try the next
     branch"), or the module ``_ABSTAIN`` sentinel ("this IS an N-carbon
@@ -442,7 +442,7 @@ def _name_n_carbon_hydroxylamine_as_amine(features: Any):
     (``composer.py::_walk_amine_n_substituents``) is NOT safe (a project rule
     probe): that walker silently DROPS any N-substituent fragment with zero
     carbons -- a bare -OH on N vanishes from its returned list with no ``None``
-    sentinel (measured: chain_set=set on 'CNO' returns ``['methyl']``, the
+    sentinel (measured: chain_set=set() on 'CNO' returns ``['methyl']``, the
     oxygen branch simply missing) -- which would emit the structure-wrong
     'methanamine' for CNO with the -OH silently gone. A wrong-direction
     hydroxylamine name is bad; a silent atom drop is worse, so this handler
@@ -521,7 +521,7 @@ def _name_n_carbon_hydroxylamine_as_amine(features: Any):
         # (the Blue Book): 'N-hydroxy' (an N-locanted detachable prefix) and a
         # leading C-substituent prefix are cited in alphanumerical order. The
         # only substituted primary amine whose C-prefix locant is fully omitted
-        # (a)) is 'methanamine' -- every longer chain / ring gives the
+        # is 'methanamine' -- every longer chain / ring gives the
         # base a leading locant -- so a non-bare base of the form
         # '{simple-prefix}methanamine' is merged here (ONCCl -> chloro < hydroxy
         # -> 'chloro-N-hydroxymethanamine'); anything richer defers.
@@ -529,7 +529,7 @@ def _name_n_carbon_hydroxylamine_as_amine(features: Any):
         if base != _PARENT and base.endswith(_PARENT):
             cprefix = base[:-len(_PARENT)]
             # The amine piece keeps its N-H, so its C-prefix may cite the locant '1'
-            #, the Blue Book; '1-hydrazinylmethanamine (PIN)', the Blue Book):
+            # (the Blue Book; '1-hydrazinylmethanamine (PIN)', the Blue Book):
             # '1,1,1-trichloromethanamine'. The locant set of a one-carbon parent is
             # all '1's; it stays with its prefix ('1,1,1-trichloro-N-hydroxy...').
             cloc = ""
@@ -587,12 +587,12 @@ def name_hydroxylamine(
     N,O-disubstituted hydroxylamine as an O-substituted amine,
     or an N-carbon-substituted hydroxylamine as an N-hydroxy amine derivative
     ."""
-    #: N,O-disubstituted hydroxylamine -> O-substituted amine
+    # N,O-disubstituted hydroxylamine -> O-substituted amine
     # (skeletal 'a'-replacement forbidden). Try this first; fail-closed otherwise.
     _no_disub = _name_no_disub_hydroxylamine(features)
     if _no_disub is not None:
         return _no_disub
-    #: R-NH-OH / RR'N-OH -> N-hydroxy derivative of the senior
+    # R-NH-OH / RR'N-OH -> N-hydroxy derivative of the senior
     # amine, NOT the hydroxylamine functional class. Try before the
     # functional-class branch below (which would otherwise wrongly claim this
     # same FG match and emit the non-PIN 'N-methylhydroxylamine' direction).
@@ -611,7 +611,7 @@ def name_hydroxylamine(
         o_idx, n_idx = match[0], match[1]
     else:
         # Pure aminooxy whole-molecule case (H2N-O-R -> O-substituted
-        # hydroxylamine,: locate the single N-O core.
+        # hydroxylamine): locate the single N-O core.
         amx = features.functional_groups.get("aminooxy", [])
         if not amx or not _is_pure_aminooxy_hydroxylamine(features):
             return None
@@ -635,7 +635,7 @@ def name_hydroxylamine(
     if n_subs:
         # (the Blue Book): "Substituted hydroxylamines of the
         # type R-NH-OH or RR'N-OH are named as N-derivatives of the senior amine"
-        # ('N-hydroxymethanamine (PIN) N-methylhydroxylamine',:38314). The amine
+        # ('N-hydroxymethanamine (PIN) N-methylhydroxylamine'). The amine
         # form above declines for this molecule (a base amine with a locant), so
         # the functional-class name it falls back to is correct but not the PIN.
         try:

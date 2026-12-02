@@ -64,7 +64,7 @@ def test_composed_alkoxy_prefix_boundary(token, expected):
 
 
 # The emitter-facing wrapper ALSO contracts a DECORATED phenyl to the retained,
-# fully-substitutable 'phenoxy' / BB 17796) — composed_alkoxy_prefix
+# fully-substitutable 'phenoxy' (/ the Blue Book) — composed_alkoxy_prefix
 # declines '...phenyl' (biphenyl conservatism), so this must be preserved when
 # routing general substituent names through the alkoxy emitter (F-spell-oxy).
 @pytest.mark.parametrize("token,expected", [
@@ -87,7 +87,7 @@ def test_alkoxy_prefix_from_substituent_phenyl_contraction(token, expected):
     ("OC(=O)CCOC1CCCCO1", "3-[(oxan-2-yl)oxy]propanoic acid"),
     ("OCCOC1CCCCO1",       "2-[(oxan-2-yl)oxy]ethan-1-ol"),
     # compound (concatenated) prefix takes enclosing marks on benzene
-    #; the Blue Book "(cyclohexyloxy)benzene (PIN)").
+    # (the Blue Book "(cyclohexyloxy)benzene (PIN)").
     ("c1ccccc1OC1CCCCC1",  "(cyclohexyloxy)benzene"),
     ("c1ccccc1OCCCCC",     "(pentyloxy)benzene"),
 ])

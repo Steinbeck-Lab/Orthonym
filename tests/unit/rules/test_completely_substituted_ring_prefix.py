@@ -1,11 +1,11 @@
 """A ring substituent group whose substitutable positions all carry the same substituent cites
 no locants for them.
 
- (the Blue Book): "All locants are omitted in compounds or substituent groups in
+(the Blue Book): "All locants are omitted in compounds or substituent groups in
 which all substitutable positions are completely substituted or modified, for example, by hydro,
-in the same way"; '1-chloro-2-(pentafluoroethyl)benzene (PIN)' (:3023), 'benzenehexayl
-(preferred prefix)' (:3021). The ring prefix producers wrote '2,3,4,5,6-pentafluorophenyl'
-(pin_verified). A partial or mixed substitution keeps its locants (:3009). OPSIN 2.9.0 reads every
+in the same way"; '1-chloro-2-(pentafluoroethyl)benzene (PIN)', 'benzenehexayl
+(preferred prefix)'. The ring prefix producers wrote '2,3,4,5,6-pentafluorophenyl'
+(pin_verified). A partial or mixed substitution keeps its locants. OPSIN 2.9.0 reads every
 name back to the input's full InChIKey.
 """
 import pytest

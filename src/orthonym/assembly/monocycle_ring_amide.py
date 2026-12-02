@@ -1,9 +1,9 @@
 """The N-substituents of a ring carboxamide / sulfonamide in the lone-monocycle producer of the general engine.
 
- (the Blue Book): the substituents R' and R'' of the nitrogen of R-CO-NR'R'' are cited as prefixes
+(the Blue Book): the substituents R' and R'' of the nitrogen of R-CO-NR'R'' are cited as prefixes
 preceded by the locant N. On a ring carboxamide ('pyrrolidine-2-carboxamide') they stand beside the ring prefixes, in
-the one alphanumerical order of the detachable prefixes, "Prefixes... are arranged alphanumerically",
-:3375): '1-acetyl-N-methylpyrrolidine-2-carboxamide'. The cage path of the engine builds them
+the one alphanumerical order of the detachable prefixes ("Prefixes ... are arranged alphanumerically",
+): '1-acetyl-N-methylpyrrolidine-2-carboxamide'. The cage path of the engine builds them
 (``general_engine._ring_amide_n_prefixes``); ``name_general_monocycle`` held the atoms of an N-substituent out of
 nowhere and refused ('partition incomplete'), so a heteromonocycle with an N-substituted carboxamide was named on a
 ring without the amide suffix ('1-acetyl-2-(methylcarbamoyl)pyrrolidine') or on another ring of the molecule.
@@ -41,7 +41,7 @@ def ring_amide_n_block(mol, suffix_core: Optional[str], pg_matches, ring_set, su
 
     Refused: an N-substituent that cannot be named (an atom is never dropped), and a group whose nitrogen is a ring atom
     (an acyl on a ring nitrogen is no carboxamide suffix: it is a prefix of the ring, 'hidden amide').
-    The ring that bears the principal group is the parent, the Blue Book), whatever the seniority of
+    The ring that bears the principal group is the parent (the Blue Book), whatever the seniority of
     the other rings: ``name_general_monocycle`` selects it with the principal group atoms as the hint, as the cage path
     does."""
     if suffix_core not in ('carboxamide', 'sulfonamide'):

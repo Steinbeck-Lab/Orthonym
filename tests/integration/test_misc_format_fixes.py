@@ -20,8 +20,8 @@ class TestOxolaneSubstituentNaming:
             "Nc1ncn([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c(=O)n1"
         )
         # The free-valence locant is cited: the BB nucleoside examples read '...-4-hydroxy-5-
-        # (hydroxymethyl)oxolan-2-yl]pyrimidin-2(1H)-one' (the Blue Book,:54975,
-        # under; 'Citation of locants' is deny-by-default).
+        # (hydroxymethyl)oxolan-2-yl]pyrimidin-2(1H)-one' (the Blue Book,
+        # under 'Citation of locants' is deny-by-default).
         assert "oxolan-2-yl" in name, f"Expected 'oxolan-2-yl' in '{name}'"
         assert "tetrahydrofuryl" not in name, (
             f"Should not contain 'tetrahydrofuryl' in '{name}'"

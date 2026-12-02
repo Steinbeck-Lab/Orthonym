@@ -2,13 +2,13 @@
 structure, and the benzyl radical keeps its PIN label.
 
 * (the Blue Book): '-C(CH3)3 tert-butyl (preferred prefix)
-  1,1-dimethylethyl' (:24412); 'C6H5-CH2- benzyl (preferred prefix) phenylmethyl'
-  (:24414); 'benzylidene' (:24416); 'benzylidyne' (:24418). (:16272): "retained
+  1,1-dimethylethyl'; 'C6H5-CH2- benzyl (preferred prefix) phenylmethyl'
+  ; 'benzylidene'; 'benzylidyne'.: "retained
   preferred prefixes, but are not to be substituted".
-* (:24591) 'benzyloxy (preferred prefix)'; (:27679) 'tert-butoxy
+* 'benzyloxy (preferred prefix)'; 'tert-butoxy
   (preferred prefix) (no substitution)'.
-* (1) (:40376): "the preferred IUPAC name for a radical may not be the same as the
-  preferred prefix"; '2-methylpropan-2-yl (PIN)... tert-butyl' (:40453). The radical
+* "the preferred IUPAC name for a radical may not be the same as the
+  preferred prefix"; '2-methylpropan-2-yl (PIN) ... tert-butyl'. The radical
   C6H5-CH2. is 'phenylmethyl' (gold row W2F-P5-09).
 """
 import pytest
@@ -38,7 +38,7 @@ def _kekulized(smiles):
     (Chem.MolFromSmiles("C=Cc1ccccc1"), set(range(1, 8)), 1, 2, "benzylidene"),
     (Chem.MolFromSmiles("C#Cc1ccccc1"), set(range(1, 8)), 1, 3, "benzylidyne"),
     (Chem.MolFromSmiles("OC(C)(C)C"), {1, 2, 3, 4}, 1, 1, "tert-butyl"),
-    # not the retained group:16272; a labelled atom needs its descriptor)
+    # not the retained group (a labelled atom needs its descriptor)
     (Chem.MolFromSmiles("OCc1ccc(Cl)cc1"), set(range(1, 9)), 1, 1, None),
     (Chem.MolFromSmiles("O[13CH2]c1ccccc1"), set(range(1, 8)), 1, 1, None),
     (Chem.MolFromSmiles("OC([2H])c1ccccc1"), {1, 3, 4, 5, 6, 7, 8}, 1, 1, None),
@@ -83,11 +83,11 @@ def test_the_benzyl_radical_is_the_pin_phenylmethyl(tier):
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", [
-    ("C[C](C)C", "2-methylpropan-2-yl"),          #:40453
-    ("CC(C)(C)[O]", "tert-butoxyl"),              #:40681
-    ("CC(C)(C)S[S]", "tert-butyldisulfanyl"),     #:40737
+    ("C[C](C)C", "2-methylpropan-2-yl"),          #
+    ("CC(C)(C)[O]", "tert-butoxyl"),              #
+    ("CC(C)(C)S[S]", "tert-butyldisulfanyl"),     #
     ("c1ccc(C[SiH2])cc1", "benzylsilyl"),
-    ("c1ccc(Cc2ccncc2)cc1", "4-benzylpyridine"),  #:16276 pattern
+    ("c1ccc(Cc2ccncc2)cc1", "4-benzylpyridine"),  # pattern
     ("CC(C)(C)c1ccncc1", "4-tert-butylpyridine"),
 ])
 def test_the_radical_and_prefix_controls_keep_their_pin_labels(smiles, expected):

@@ -11,9 +11,9 @@ commits):
 
 1. The fused-heterocycle substituent enumerator
    (``rules/fused_rings.py::_identify_fused_substituent``) never delegated a
-   ring-bearing compound substituent rooted at a HETEROATOM linker. The
+   ring-bearing compound substituent rooted at a HETEROATOM linker.  The
    pantoprazole C2 ``-S(=O)-CH2-[pyridine]`` half is rooted at the sulfinyl S, so
-   it never reached the carbon branch's ring delegate at ``:1724`` -- it hit the
+   it never reached the carbon branch's ring delegate at -- it hit the
    sulfur branch, which has no ring delegate, returned ``None``, and the caller
    silently ``continue``d.
 2. The chalcogen prefix primitive
@@ -28,7 +28,7 @@ Each witness must then emit a name that round-trips through OPSIN to the full
 input InChIKey (0-wrong).
 
 Every witness below was A/B-verified with ``scripts/an A/B check`` to ABSTAIN at
-HEAD and to NAME + round-trip with the fix. Fresh process per witness
+HEAD and to NAME + round-trip with the fix.  Fresh process per witness
 (warm-cache hazard -- the contributor guide).
 """
 import functools
@@ -40,7 +40,7 @@ import pytest
 
 # --- fused-heterocycle parent, ring-bearing compound substituent (Tasks 2/4) --
 # The pantoprazole class: a benzimidazole parent carrying an S(=O)-rooted
-# ring-bearing compound substituent at C2. All three ABSTAIN at HEAD.
+# ring-bearing compound substituent at C2.  All three ABSTAIN at HEAD.
 FUSED_HETEROCYCLE_WITNESSES = [
     # pantoprazole (trifluoromethoxy variant) -- the charter anchor.
     "COc1ccnc(CS(=O)c2nc3ccc(OC(F)(F)F)cc3[nH]2)c1OC",
@@ -55,12 +55,12 @@ WITNESSES = list(FUSED_HETEROCYCLE_WITNESSES)
 # --- complex-ring (spiro / von-Baeyer) parent enumerator (Task 3) -------------
 # The composer's complex-ring substituent enumerator
 # (assembly/composer.py::_enrich_complex_ring_with_subs) is the spiro / von-Baeyer
-# sibling of the fused enumerator. A ring-bearing compound substituent being
+# sibling of the fused enumerator.  A ring-bearing compound substituent being
 # DROPPED there is off-path in the sampled ChEBI corpus (0 in 520+ molecules;
 # parent selection routes the ring substituent through the fused path instead --
 # a project rule), so Task 3 is proven at the WIRING level: the composer must thread
 # the best-effort context into ``name_substituent`` as ``allow_mancude=True``
-# exactly as the fused enumerator now does. At HEAD it always passed ``False``.
+# exactly as the fused enumerator now does.  At HEAD it always passed ``False``.
 # 9-methylspiro[5.5]undecane routes its substituent enumeration through the
 # enricher, so it exercises the wiring deterministically.
 COMPOSER_WIRING_SMILES = "CC1CCC2(CC1)CCCCC2"
@@ -70,7 +70,7 @@ COMPOSER_WIRING_SMILES = "CC1CCC2(CC1)CCCCC2"
 def _cn_rt(smiles):
     """Best-effort name + OPSIN full-InChIKey round-trip, in a FRESH process.
 
-    Returns ``{"name": str|None, "tier": str, "rt": bool|None}``. A subprocess
+    Returns ``{"name": str|None, "tier": str, "rt": bool|None}``.  A subprocess
     per call is deliberate: the fragment memo cache is per-process and warm-cache
     state has repeatedly produced false greens in this project (the contributor guide).
     """
@@ -104,7 +104,7 @@ def test_fused_heterocycle_ring_bearing_substituent_names_and_rt(smiles):
 
 def test_composer_threads_best_effort_allow_mancude():
     """Task 3: the complex-ring (spiro/VB) substituent enumerator must thread the
-    best-effort context into ``name_substituent`` (``allow_mancude=True``). RED at
+    best-effort context into ``name_substituent`` (``allow_mancude=True``).  RED at
     HEAD, where the composer always passed ``allow_mancude=False``."""
     out = subprocess.run(
         [sys.executable, __file__, "--wiring-probe", COMPOSER_WIRING_SMILES],

@@ -1,7 +1,7 @@
 """
-Unit tests for parent selection logic (IUPAC.
+Unit tests for parent selection logic (IUPAC).
 
-Tests the select_parent function which determines whether the ring or
+Tests the select_parent() function which determines whether the ring or
 chain should be the parent structure based on principal group location.
 """
 
@@ -29,7 +29,7 @@ from orthonym.rules.ring_selection import ring_system_score
 
 
 class TestIsPrincipalGroupOnChain:
-    """Tests for is_principal_group_on_chain."""
+    """Tests for is_principal_group_on_chain()."""
 
     def test_phenylbutanoic_acid_pg_on_chain(self):
         """Carboxylic acid on butyl chain attached to benzene."""
@@ -82,7 +82,7 @@ class TestIsPrincipalGroupOnChain:
 
 
 class TestIsPrincipalGroupOnRing:
-    """Tests for is_principal_group_on_ring."""
+    """Tests for is_principal_group_on_ring()."""
 
     def test_benzoic_acid_pg_on_ring(self):
         """Carboxylic acid where carbonyl C is bonded to ring."""
@@ -175,7 +175,7 @@ class TestCountPgOnRingSelfCheck:
 
 
 class TestSelectParent:
-    """Tests for select_parent main function."""
+    """Tests for select_parent() main function."""
 
     def test_phenylbutanoic_acid_chain_is_parent(self):
         """c1ccc(CCCC(=O)O)cc1 -> chain is parent (4-phenylbutanoic acid)."""
@@ -375,7 +375,7 @@ class TestEdgeCases:
             principal_group_atoms=pg_atoms
         )
 
-        # For hydrocarbons without FG, ring has seniority (IUPAC
+        # For hydrocarbons without FG, ring has seniority (IUPAC)
         assert result.parent_type == 'ring', "Ring has seniority for hydrocarbons"
 
     def test_single_carbon_chain(self):
@@ -421,16 +421,16 @@ class TestEdgeCases:
 
 @pytest.mark.unit
 class TestEnhancedParentSelection:
-    """Tests for, multi-ring seniority, and enhanced tiebreakers."""
+    """Tests for multi-ring seniority, and enhanced tiebreakers."""
 
     def test_p52_2_8_ring_preferred_on_tie(self):
-        """ chain-length: When FG count is tied but chain (all
+        """chain-length: When FG count is tied but chain (all
         non-ring atoms = 7) is longer than ring (6), chain wins by
-         chain-length criterion.
+        chain-length criterion.
 
         Uses cyclohexanone with a chain ketone -- 1 ketone on ring, 1 on chain.
         Chain (7 atoms incl. oxygens) > ring (6 atoms) -> chain wins per
-         chain-length before would apply.
+        chain-length before would apply.
         """
         # O=C1CCCCC1CCC(=O)CC -- cyclohexanone + chain ketone
         smiles = 'O=C1CCCCC1CCC(=O)CC'
@@ -499,7 +499,7 @@ class TestEnhancedParentSelection:
 
         -ol is a SKELETAL suffix (no exocyclic-carbon form): the ring can
         never express the PCG on the exocyclic carbinol carbon, so the
-        1-carbon methanol chain MUST be the parent (a)). The old
+        1-carbon methanol chain MUST be the parent. The old
         assertion ('ring is parent') pinned the mis-parenting that emitted
         'cyclohexan-1-ol' — a different molecule, -suppressed.
         Exocyclic-carbon suffix classes keep the ring:
@@ -569,7 +569,7 @@ class TestEnhancedParentSelection:
     def test_nitrogen_ring_senior_atom_preference(self):
         """Ring system with nitrogen is preferred per senior atom.
 
-        Tests _ring_system_has_nitrogen and _select_best_ring_system
+        Tests _ring_system_has_nitrogen() and _select_best_ring_system()
         when comparing N-containing ring vs carbocyclic ring.
         """
         # Pyridine + cyclohexane
@@ -607,7 +607,7 @@ class TestEnhancedParentSelection:
         assert others == []
 
     def test_p44_1_documented_in_reasoning(self):
-        """ chain-length should be referenced in reasoning when chain is longer.
+        """chain-length should be referenced in reasoning when chain is longer.
 
         Uses same molecule as test_p52_2_8_ring_preferred_on_tie:
         chain (7 atoms) > ring (6 atoms) with PG tied -> chain-length.
@@ -675,7 +675,7 @@ class TestP441Cascade:
         )
 
     def test_p44_1_ring_size_wins_on_tie(self):
-        """When PG count ties, the ring is the parent: a ring is
+        """When PG count ties, the ring is the parent (a ring is
         senior to a chain for a PIN).
 
         O=C1CCCCCCC1CCC(=O)C: cyclooctanone ring + 3-carbon chain ketone, one
@@ -691,13 +691,13 @@ class TestP441Cascade:
             '2-(3-oxobutyl)cyclooctan-1-one'
 
     def test_p44_1_2_2_ring_senior_to_chain_regardless_of_multiple_bonds(self):
-        """A ring is senior to a chain for a PIN / the Blue Book: "a ring
+        """A ring is senior to a chain for a PIN (/ the Blue Book: "a ring
         is always selected as the parent hydride to construct a preferred IUPAC
         name"), so a chain does NOT win by carrying more multiple bonds.
 
         The earlier form of this test asserted the opposite (chain-wins-on-bonds),
         which is an IUPAC-2013-wrong premise; it is inverted here to the
-        ring-senior truth. The ``_count_multiple_bonds`` helper is still
+        ring-senior truth. The ``_count_multiple_bonds()`` helper is still
         exercised directly (it has no other test).
         """
         # Test _count_multiple_bonds on a chain with double bonds
@@ -780,7 +780,7 @@ class TestP441Cascade:
 
     def test_p44_1_all_tied_ring_wins_p52_2_8(self):
         """When PG count, length, and multiple bonds all tie, ring wins as
-         final tiebreaker.
+        final tiebreaker.
 
         O=C1CCCCC1CCCCC(=O)C: cyclohexanone (6-atom ring) + chain ketone.
         Pass carbon-only chain (6 carbons) to match ring size.
@@ -914,7 +914,7 @@ class TestP441Cascade:
 
 @pytest.mark.unit
 class TestP441CriteriaGI:
-    """Tests for (g) and (i) comparators."""
+    """Tests for and comparators."""
 
     # --- Criterion (g): _compare_multiple_bond_locants ---
 
@@ -1080,7 +1080,7 @@ class TestP441CriteriaGI:
 
 @pytest.mark.unit
 class TestP441CriterionFLocants:
-    """Tests for (f) _compare_pg_locants using 1-indexed IUPAC locants.
+    """Tests for _compare_pg_locants using 1-indexed IUPAC locants.
 
     Verifies that _compare_pg_locants uses 1-indexed IUPAC locants for both
     chain and ring (not 0-indexed positions or raw atom indices).
@@ -1113,7 +1113,7 @@ class TestP441CriterionFLocants:
     def test_ring_uses_1_indexed_positions(self):
         """Ring PG locants should use 1-indexed positional mapping.
 
-        For a ring with sorted atoms [a0, a1,..., a5], if PG is attached
+        For a ring with sorted atoms [a0, a1, ..., a5], if PG is attached
         to a0, its locant should be 1 (not 0).
         """
         # OC(=O)c1ccc(C(=O)O)cc1 -- terephthalic acid (two COOH on ring)
@@ -1162,11 +1162,11 @@ class TestP441CriterionFLocants:
 
 @pytest.mark.unit
 class TestSkeletalChainCandidate:
-    """Tests for skeletal chain (C,N,O,S) candidate integration in select_parent.
+    """Tests for skeletal chain (C,N,O,S) candidate integration in select_parent().
 
-    IUPAC (b) requires considering heteroatom-inclusive skeletal chains
+    IUPAC requires considering heteroatom-inclusive skeletal chains
     when determining the principal chain. The skeletal chain from chains.py
-    must be wired into select_parent as a candidate that goes through the
+    must be wired into select_parent() as a candidate that goes through the
     full cascade.
 
     Guards (a phase lesson):
@@ -1214,7 +1214,7 @@ class TestSkeletalChainCandidate:
         # hetero units, below the replacement-nomenclature threshold
         # (>= 4), so its heteroatoms are NOT expressible as skeleton and it
         # ranks as a carbon chain. With PG counts tied and both skeletons
-        # carbon-class, (BB 19340; example BB 35011:
+        # carbon-class, (the Blue Book; example the Blue Book:
         # 2-(7-oxoheptyl)cyclopentane-1-carbaldehyde PIN, ring 5 over
         # chain 7) makes the RING senior regardless of length. The legacy
         # length-first expectation (a phase) never produced an emitted
@@ -1314,7 +1314,7 @@ class TestSkeletalChainCandidate:
     def test_same_length_skeletal_prefers_carbon_chain(self):
         """When skeletal chain == carbon chain length, carbon chain preferred.
 
-        : maximum carbon content principle. Same-length chains
+        maximum carbon content principle. Same-length chains
         prefer carbon-only chain.
 
         O=C1CCCCC1CCCCC(=O)C: cyclohexanone + hexanone chain (no heteroatoms).
@@ -1379,7 +1379,7 @@ class TestSkeletalChainCandidate:
             principal_group_atoms=pg_atoms
         )
 
-        # PG on chain only -> chain wins via (a). No change.
+        # PG on chain only -> chain wins via. No change.
         assert result.parent_type == 'chain', (
             f"Phenylbutanoic acid: PG on chain only -> chain parent. "
             f"Got: {result.reasoning}"
@@ -1421,8 +1421,8 @@ class TestSkeletalChainCandidate:
         # BB correction: the skeletal candidate participates in the
         # FULL unified comparison (no blind longer-chain shortcut --
         # the a phase lesson is preserved), and the comparison itself is
-        # now BB-faithful: sub- hetero chains rank as carbon, so the
-        # PG tie falls to ring seniority (BB 19340/35011).
+        # now BB-faithful: sub-hetero chains rank as carbon, so the
+        # PG tie falls to ring seniority (the Blue Book).
         assert result.parent_type == 'ring', (
             f"P-44.1.2.2: ring senior on PG tie (sub-P-51.4 chain ranks as "
             f"carbon). Got: {result.reasoning}"
@@ -1436,9 +1436,9 @@ class TestSkeletalChainCandidate:
 class TestEsterCascade:
     """Test that ester parent selection is handled by the general cascade.
 
-    After removing the _compare_ester_parent override, all ester molecules
+    After removing the _compare_ester_parent() override, all ester molecules
     must be correctly handled by the standard cascade criteria. The acyl (C=O)
-    side determines the parent naturally through (a) PG location.
+    side determines the parent naturally through PG location.
 
     : Ester override removal.
     """
@@ -1456,10 +1456,10 @@ class TestEsterCascade:
         )
 
     def test_phenyl_acetate_chain_parent(self):
-        """Phenyl acetate: acyl C on chain -> chain is parent via (a).
+        """Phenyl acetate: acyl C on chain -> chain is parent via.
 
         CC(=O)Oc1ccccc1: The carbonyl C is on the chain, not bonded to ring.
-        (a) should select chain as parent.
+        should select chain as parent.
         """
         mol = Chem.MolFromSmiles('CC(=O)Oc1ccccc1')
         ring_systems = get_ring_systems(mol)
@@ -1489,7 +1489,7 @@ class TestEsterCascade:
         """Phenyl benzoate: acyl C bonded to ring -> ring is parent.
 
         O=C(Oc1ccccc1)c1ccccc1: Both sides are rings. The carbonyl C is
-        bonded to a ring. Ring wins by (a) or chain-length comparison.
+        bonded to a ring. Ring wins by or chain-length comparison.
         """
         mol = Chem.MolFromSmiles('O=C(Oc1ccccc1)c1ccccc1')
         ring_systems = get_ring_systems(mol)
@@ -1549,7 +1549,7 @@ class TestEsterCascade:
         """Cyclohexyl acetate: acyl C on chain -> chain is parent.
 
         CC(=O)OC1CCCCC1: The ester oxygen connects to ring, but the
-        acyl C(=O) is on the chain. (a): PG on chain -> chain parent.
+        acyl C(=O) is on the chain. PG on chain -> chain parent.
         """
         mol = Chem.MolFromSmiles('CC(=O)OC1CCCCC1')
         ring_systems = get_ring_systems(mol)
@@ -1604,7 +1604,7 @@ class TestEsterCascade:
         """Verify all ester molecules work via general cascade (no override).
 
         This test verifies that for all key ester test molecules, the
-        select_parent function produces correct results without any
+        select_parent() function produces correct results without any
         ester-specific special case in the cascade logic.
         """
         ester_cases = [
@@ -1649,7 +1649,7 @@ class TestEsterCascade:
 
 
 def _setup_parent_selection(smiles):
-    """Helper: parse SMILES and compute all inputs for select_parent.
+    """Helper: parse SMILES and compute all inputs for select_parent().
 
     Returns (mol, ring_systems, chain, pg_name, pg_atoms, all_ring_atoms).
     """
@@ -1672,7 +1672,7 @@ class TestTotalRingAtomMetric:
     """Tests that assert the CORRECT behavior using total ring system
     atom count instead of individual SSSR ring size.
 
-    IUPAC (a): When comparing ring system vs chain for parent selection,
+    IUPAC When comparing ring system vs chain for parent selection,
     the total number of atoms in the ring system is used, not the largest
     individual ring. This is the core bug being fixed in a phase Plan 02.
 
@@ -1683,7 +1683,7 @@ class TestTotalRingAtomMetric:
         """Verify _get_largest_individual_ring_size returns 6 for naphthalene,
         but len(ring_system) returns 10 (the correct metric).
 
-        IUPAC (a): ring system atom count for ring-vs-chain comparison.
+        IUPAC ring system atom count for ring-vs-chain comparison.
         """
         mol = Chem.MolFromSmiles('c1ccc2ccccc2c1')
         ring_systems = get_ring_systems(mol)
@@ -1700,7 +1700,7 @@ class TestTotalRingAtomMetric:
     def test_ring_system_total_vs_individual_anthracene(self):
         """Anthracene: individual=6, total=14.
 
-        IUPAC (a): total ring atoms for comparison.
+        IUPAC total ring atoms for comparison.
         """
         mol = Chem.MolFromSmiles('c1ccc2cc3ccccc3cc2c1')
         ring_systems = get_ring_systems(mol)
@@ -1732,10 +1732,10 @@ class TestTotalRingAtomMetric:
 
         Ring system: naphthalene = 10 atoms (individual=6).
         Chain: 8 atoms.
-        Current: individual ring (6) < chain (8) -> chain wins via cascade (c).
-        Correct: total ring (10) >= chain (8) -> ring should win per (a).
+        Current: individual ring (6) < chain (8) -> chain wins via cascade.
+        Correct: total ring (10) >= chain (8) -> ring should win per.
 
-        IUPAC (a),.
+        IUPAC.
         """
         mol, ring_systems, chain, pg, pa, all_ring = _setup_parent_selection(
             'OC(=O)c1ccc2ccccc2c1CCCCCCCC(=O)O'
@@ -1757,9 +1757,9 @@ class TestTotalRingAtomMetric:
         Ring system: anthracene = 14 atoms (individual=6).
         Chain: 6 atoms.
         Current: individual ring (6) == chain (6) -> further criteria -> chain wins.
-        Correct: total ring (14) > chain (6) -> ring should win per (a).
+        Correct: total ring (14) > chain (6) -> ring should win per.
 
-        IUPAC (a).
+        IUPAC.
         """
         mol, ring_systems, chain, pg, pa, all_ring = _setup_parent_selection(
             'OC(=O)c1ccc2cc3ccc(CCCCCC(=O)O)cc3cc2c1'
@@ -1779,7 +1779,7 @@ class TestTotalRingAtomMetric:
         Even with individual ring size (6) > chain (5), ring already wins.
         This should pass now AND after the fix.
 
-        IUPAC (a),.
+        IUPAC.
         """
         mol, ring_systems, chain, pg, pa, all_ring = _setup_parent_selection(
             'OC(=O)c1ccc2ncccc2c1CCCCC(=O)O'
@@ -1797,7 +1797,7 @@ class TestTotalRingAtomMetric:
                 f"Got: {result.parent_type} -- {result.reasoning}"
             )
         else:
-            # PG on one side only -> (a) decides
+            # PG on one side only -> decides
             result = select_parent(mol, ring_systems, chain, pg, pa)
             # Either way, the compound works -- just verify no error
             assert result.parent_type in ('ring', 'chain')
@@ -1811,15 +1811,15 @@ class TestNoPGSizeComparison:
     senior to a chain REGARDLESS of the number of skeletal atoms. The ring is
     ALWAYS the parent in the no-PG hydrocarbon case (heptylbenzene, not
     1-phenylheptane). The earlier tests in this class asserted "chain wins when
-    much longer" citing (a) — that was the size-gate BUG the V20 Blue Book
-    audit  identified (the code mis-cited; deleting the
+    much longer" citing — that was the size-gate BUG the V20 Blue Book
+    audit identified (the code mis-cited); deleting the
     `len(ring) >= chain_len` gate is the fix. These tests now assert ring-wins.
     """
 
     def test_cyclopropane_decane_ring_wins(self):
         """Cyclopropane (3 atoms) + decane (10 atoms), no PG.
 
-        : ring is senior to a chain REGARDLESS of size -> the ring
+        ring is senior to a chain REGARDLESS of size -> the ring
         (cyclopropane) is the parent: decylcyclopropane (OPSIN-RT-verified), NOT
         1-cyclopropyldecane. (Was the size-gate bug: 'chain wins when longer'.)
         """
@@ -1839,7 +1839,7 @@ class TestNoPGSizeComparison:
 
         Ring (6) > chain (2) -> ring wins. Should pass now and after fix.
 
-        IUPAC: ring is larger, ring is parent.
+        IUPAC ring is larger, ring is parent.
         """
         mol, ring_systems, chain, pg, pa, all_ring = _setup_parent_selection(
             'C1CCCCC1CC'
@@ -1857,7 +1857,7 @@ class TestNoPGSizeComparison:
 
         Ring (6) == chain (6) -> ring wins on tie.
 
-        IUPAC: ring preferred when equal number of skeletal atoms.
+        IUPAC ring preferred when equal number of skeletal atoms.
         """
         mol, ring_systems, chain, pg, pa, all_ring = _setup_parent_selection(
             'C1CCCCC1CCCCCC'
@@ -1873,7 +1873,7 @@ class TestNoPGSizeComparison:
     def test_cyclobutane_octane_ring_wins(self):
         """Cyclobutane (4 atoms) + octane (8 atoms), no PG.
 
-        : ring senior regardless of size -> octylcyclobutane
+        ring senior regardless of size -> octylcyclobutane
         (OPSIN-RT-verified), NOT 1-cyclobutyloctane. (Was the size-gate bug.)
         """
         mol, ring_systems, chain, pg, pa, all_ring = _setup_parent_selection(
@@ -1892,16 +1892,16 @@ class TestNoPGSizeComparison:
 class TestNPBackboneEarlyReturn:
     """Tests for natural product backbone priority in parent selection.
 
-    IUPAC: Natural product ring systems (steroids, alkaloids)
+    IUPAC Natural product ring systems (steroids, alkaloids)
     should always use the ring system as parent, regardless of chain length
     or PG placement. This requires an NP detection check before the standard
-     cascade.
+    cascade.
 
-    a phase Plan 02 will add the NP early-return to select_parent.
+    a phase Plan 02 will add the NP early-return to select_parent().
     """
 
     def test_steroid_detected_as_natural_product(self):
-        """Verify detect_natural_product recognizes steroid scaffolds.
+        """Verify detect_natural_product() recognizes steroid scaffolds.
 
         Cholesterol-type steroid should be detected.
         """
@@ -1935,12 +1935,12 @@ class TestNPBackboneEarlyReturn:
         )
 
     def test_steroid_with_pg_on_ring_already_correct(self):
-        """Steroid with OH on ring only -> ring is parent via (a).
+        """Steroid with OH on ring only -> ring is parent via.
 
         This already works correctly because PG is on ring only.
         The NP early-return would be redundant here but should not break it.
 
-        IUPAC, (a).
+        IUPAC.
         """
         mol, ring_systems, chain, pg, pa, all_ring = _setup_parent_selection(
             'CC(C)CCCC(C)C1CCC2C3CC=C4CC(O)CCC4(C)C3CCC12C'
@@ -1954,9 +1954,9 @@ class TestNPBackboneEarlyReturn:
         """Steroid (cholanic acid) with COOH on chain only -> the chain is the parent.
 
         Changed asserted value (DT4 F2, internal notes): this test asserted the ring, on the
-        strength of ': NP ring systems are always the parent'; ``### **** Retained
+        strength of 'NP ring systems are always the parent'; ``### Retained
         names.`` (the Blue Book) is about retained names such as styrene and says nothing of the
-        kind. ``### **** SENIORITY ORDER FOR PARENT STRUCTURES``, ``****`` (:18875): "The
+        kind. ``### SENIORITY ORDER FOR PARENT STRUCTURES``````: "The
         senior parent structure has the maximum number of substituents corresponding to the principal
         characteristic group (suffix)": the acid chain. A stereoparent name ('cholan-24-oic acid') comes
         from the natural-product producer, not from parent selection.

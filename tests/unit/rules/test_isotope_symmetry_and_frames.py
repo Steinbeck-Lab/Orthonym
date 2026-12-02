@@ -1,12 +1,12 @@
-""",: a label on one of several atoms the graph cannot tell apart, a frame in the other Kekule
+"""a label on one of several atoms the graph cannot tell apart, a frame in the other Kekule
 alternation, a slot after a bridge prefix, a skeleton that needs several hang budgets.
 
 Cited rules (the Blue Book, with their section headings):
 
-* NAMES,: the descriptor stands "before the part of the compound that is isotopically
-  substituted" ('2,3-... (2H)' before the fused system that follows its bridge prefix,.
-* Omission of locants,: "if isotopic modification requires a locant to specify its
-  position, then all locants must be specified and none are omitted";: "Locants are not omitted
+* NAMES, the descriptor stands "before the part of the compound that is isotopically
+  substituted" ('2,3-... (2H)' before the fused system that follows its bridge prefix).
+* Omission of locants, "if isotopic modification requires a locant to specify its
+  position, then all locants must be specified and none are omitted"; "Locants are not omitted
   when there is a possibility of isomers". The two hydroxyl oxygens of one phosphono group are one position
   of the molecule: there is no possibility of isomers, so '(2H1)phosphonooxy' cites none.
 * Different isotopic modifications on otherwise identical substituents: the copies are "cited
@@ -60,7 +60,7 @@ def test_glycerol_bisphosphate_with_one_deuterium_is_named():
 
 
 def test_two_units_of_one_nuclide_cited_without_locants_are_one_descriptor():
-    """: "When two or more nuclide symbols appear at the same place in the name they are cited first in
+    """"When two or more nuclide symbols appear at the same place in the name they are cited first in
     alphabetical order and then by their mass number": two CD3 of one tert-butyl are '(2H6)', not '(2H3,2H3)'."""
     model = S._Model(Chem.MolFromSmiles("[2H]C([2H])([2H])C(C)(C)C([2H])([2H])[2H]"))
     first, second = sorted(model.need)
@@ -176,7 +176,7 @@ def test_only_the_slot_right_after_a_bridge_prefix_is_unprinted():
     "(7R)-7,14-dihydro-7,14-methano", "4a,8a-metheno", "1,4-naphthaleno", "2,5-furano", "1,3-epoxireno",
 ])
 def test_a_bridge_prefix_is_told_from_the_project_s_bridge_data(text):
-    """ Names of bridges (the Blue Book), (:14130) 'metheno'... the prefixes the
+    """Names of bridges (the Blue Book), 'metheno' ... the prefixes the
     producer spells (``bridged_fused_pin/prefixes.py``), the reader of names reads
     (``validation/spelling/units.py``) and the book lists (a closed list of eleven words missed 'metheno',
     'epoxymethano', 'propeno', 'sulfano' and every 'epi' prefix)."""
@@ -266,10 +266,10 @@ def test_the_pooling_of_two_unlocanted_pieces_is_reached_only_by_the_second_pass
 
 
 def test_the_copies_of_a_group_without_locants_are_cited_enclosed_first():
-    """ (heading '', the Blue Book): "For mononuclear parent hydrides with two or
+    """(heading '', the Blue Book): "For mononuclear parent hydrides with two or
     more substituents the first cited substituent never has enclosing marks unless it includes a locant. The
     second and further substituents are each enclosed with parentheses even for simple substituents." A copy
-    that carries a descriptor includes a locant and its marks step up, 'di[(13C)methyl]')."""
+    that carries a descriptor includes a locant and its marks step up ('di[(13C)methyl]')."""
     stripped = Chem.MolFromSmiles("OC(c1ccccc1)c1ccccc1")
     variants = S._apart_variants("diphenylmethanol", stripped)
     assert [v[0] for v in variants][:2] == ["(phenyl)(phenyl)methanol", "phenylphenylmethanol"]

@@ -35,12 +35,12 @@ def _dt_row(smiles):
 # ---------------------------------------------------------------------------
 # Finding 6: organometallic compounds of the Group 1-12 metals carry no PIN.
 # INTRODUCTION (the Blue Book): "neither preferred IUPAC names or
-# preselected names (see for organometallic compounds involving the
+# preselected names for organometallic compounds involving the
 # transition elements (including the Group 3 elements) and Groups 1 and 2
-# elements, except for 'ocene' compounds, are noted." (:40157) gives
+# elements, except for 'ocene' compounds, are noted." gives
 # 'methyllithium' and 'methylmagnesium iodide' without '(PIN)'. The names ship
-# unchanged, labelled below pin_verified; the ocenes,:40129), the
-# Group-14 substitutive PINs, 'tetraethylplumbane (PIN)') and a salt of
+# unchanged, labelled below pin_verified; the ocenes, the
+# Group-14 substitutive PINs ('tetraethylplumbane (PIN)') and a salt of
 # an organic ion (no metal-carbon bond) keep the PIN label.
 # ---------------------------------------------------------------------------
 
@@ -154,15 +154,15 @@ def test_general_fallback_tier_ships_only_the_structure_s_own_inositol(monkeypat
 # ---------------------------------------------------------------------------
 # Findings 2/4/7: a substituted acetic acid keeps the retained parent when its
 # stereocentre is ON the 2-carbon chain; the alpha descriptor is cited bare.
-# (the Blue Book,:29725) "only acetic acid, benzoic acid, and
-# oxamic acid can be substituted", 'acetic acid (PIN) ethanoic acid';
-# (:3031) locants omitted; (:44643) a descriptor takes a locant "when such
+# (the Blue Book) "only acetic acid, benzoic acid, and
+# oxamic acid can be substituted", 'acetic acid (PIN) ethanoic acid'
+# locants omitted; a descriptor takes a locant "when such
 # locants are present"; '(R)-{bis[(1R)-1-hydroxyethyl]amino}{...}acetic acid (PIN)'
-# (:45731), '(S)-cyclopropyl(hydroxy)acetaldehyde (PIN)' (:45259).
-# (:7304) second and later simple substituents enclosed, 'bromo(chloro)acetic acid
-# (PIN)' (:7312). The amido prefix is built on the retained 'acetamide', which
-# REQUIRES its locants:32995;:7304 "Locants are
-# required... for example acetamide"; '2-phenylacetamide':33364).
+#, '(S)-cyclopropyl(hydroxy)acetaldehyde (PIN)'.
+# second and later simple substituents enclosed, 'bromo(chloro)acetic acid
+# (PIN)'. The amido prefix is built on the retained 'acetamide', which
+# REQUIRES its locants ("Locants are
+# required ... for example acetamide"; '2-phenylacetamide').
 # ---------------------------------------------------------------------------
 
 ACETIC_PINS = [
@@ -228,7 +228,7 @@ def test_acetic_amido_prefix_from_names(acid, amido):
 
 def test_prefix_from_a_non_pin_acid_spelling_is_labelled_unless_it_is_acetamido():
     """record_prefix_from_acid_status: an acyl prefix still carries the systematic
-    'ethanoyl' of a '...ethanoic acid' spelling (non-PIN,:29725), the
+    'ethanoyl' of a '...ethanoic acid' spelling (non-PIN), the
     amido prefix is the retained '...acetamido' and is not labelled."""
     from orthonym.assembly.substituent_naming import record_prefix_from_acid_status
     from orthonym.metrics import provenance as pv
@@ -241,10 +241,10 @@ def test_prefix_from_a_non_pin_acid_spelling_is_labelled_unless_it_is_acetamido(
 
 
 # ---------------------------------------------------------------------------
-# Finding 8: enclosing marks continue the "{[({})]}" order,
-# the Blue Book) from a group escalated by (:7509, "consecutive
+# Finding 8: enclosing marks continue the "{[({[( )]})]}" order (
+# the Blue Book) from a group escalated by ("consecutive
 # enclosing marks of the same level, the next level of enclosing mark is used",
-# '(3S)-2-[(2S)-2-{[(2S)-1-ethoxy-1-oxo-4-phenylbutan-2-yl]amino}propanoyl]-...',:7536).
+# '(3S)-2-[(2S)-2-{[(2S)-1-ethoxy-1-oxo-4-phenylbutan-2-yl]amino}propanoyl]-...').
 # The group around '[(2S)-2-{...}propanamido]' is '{', not '[' again.
 # ---------------------------------------------------------------------------
 
@@ -291,13 +291,13 @@ def test_pentapeptide_marks_follow_p16_5_4():
 # Finding 5: a ring ketone on a parent with ONE indicated hydrogen takes that
 # hydrogen at the ketone, and the hydro prefixes cite the other saturated
 # positions. (the Blue Book) "When there are an equal number
-# of indicated hydrogen atoms and principal characteristic groups..., the
+# of indicated hydrogen atoms and principal characteristic groups ..., the
 # indicated hydrogen atoms are placed at peripheral atoms that will accommodate
-# these principal characteristic groups... Locants for hydro prefixes are those
+# these principal characteristic groups ... Locants for hydro prefixes are those
 # of the saturated positions"; '2-(1,3,4,5-tetrahydro-2H-2-benzazepin-2-yl)
-# ethan-1-ol (PIN)' (:24774), '7H-1-benzopyran-7-one (PIN)' (:24776), '3-imino-
-# 2,3-dihydro-1H-isoindol-1-one (PIN)' (:29609). With fewer indicated hydrogens
-# than suffixes (:24808) keeps the lowest one (the controls).
+# ethan-1-ol (PIN)', '7H-1-benzopyran-7-one (PIN)', '3-imino-
+# 2,3-dihydro-1H-isoindol-1-one (PIN)'. With fewer indicated hydrogens
+# than suffixes keeps the lowest one (the controls).
 # ---------------------------------------------------------------------------
 
 RING_KETONE_PINS = [
@@ -326,8 +326,8 @@ def test_ring_ketone_indicated_hydrogen_at_the_suffix(smiles, expected):
 
 @pytest.mark.parametrize("prefixes,expected", [
     (["2-hydroxy", "2-octanamido"], "hydroxy(octanamido)acetic acid"),
-    (["2-hydroxy", "2,2-diphenyl"], "hydroxydi(phenyl)acetic acid"),   # BB:29852
-    (["2-bromo", "2-chloro"], "bromo(chloro)acetic acid"),             # BB:7312
+    (["2-hydroxy", "2,2-diphenyl"], "hydroxydi(phenyl)acetic acid"),   # the Blue Book
+    (["2-bromo", "2-chloro"], "bromo(chloro)acetic acid"),             # the Blue Book
     (["2-hydroxy", "2-heptanoyl"], "hydroxy(heptanoyl)acetic acid"),
     (["2-hydroxy", "2,2-bis(2-hydroxyethoxy)"], "hydroxybis(2-hydroxyethoxy)acetic acid"),
 ])

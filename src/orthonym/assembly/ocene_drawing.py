@@ -10,7 +10,7 @@ the input with the metal and the bare ring removed and the substituted ring satu
 engine names it, and the one 'cyclopentyl' prefix of that name is written '(<ocene>-1-yl)'. That is a token rewrite
 with a check of everything the rewrite can change:
 
-* Alphanumerical order and the numbering it decides (g)): declined when any other word of the name
+* Alphanumerical order and the numbering it decides: declined when any other word of the name
   sorts between 'cyclopentyl' and the ocenyl name.
 * Enclosing marks: only a whole prefix (not 'cyclopentyloxy', not 'dicyclopentyl') is rewritten; the ocenyl prefix
   has a locant, so it is enclosed, and every mark around it steps up as nests them.
@@ -128,7 +128,7 @@ def rewrite_surrogate_prefix(name: str, stem: str, groups: int = 1) -> Optional[
     """``name`` with its one 'cyclopentyl' prefix written '(<stem>-1-yl)', or None when the rewrite could change
     anything but that prefix (see the module docstring); ``groups`` is the number of groups on the ring. When the
     cyclopentane is the parent ('cyclopentanecarboxylic acid') the ocene is ('ferrocenecarboxylic acid'):
-    (the Blue Book) "Ocenes are considered as heterocycles", 'ferrocenecarbaldehyde' (:3963); its five ring
+    (the Blue Book) "Ocenes are considered as heterocycles", 'ferrocenecarbaldehyde'; its five ring
     positions are numbered as those of cyclopentane, so the locants stay ('1,2-dimethylferrocene'). A ring with more
     groups as a prefix is a substituted 'cyclopentyl' whose attachment is position 1 ('[2-(phenylselanyl)ferrocen-
     1-yl]'), already enclosed. The order of every rewritten name is checked by the spelling layer's check."""
@@ -167,7 +167,7 @@ def rewrite_surrogate_prefix(name: str, stem: str, groups: int = 1) -> Optional[
 
 
 def _in_order(name: str) -> Optional[str]:
-    """``name`` when its prefixes stand in alphanumerical order, the spelling layer's check: siblings of
+    """``name`` when its prefixes stand in alphanumerical order (the spelling layer's check: siblings of
     one level only), else None: an ocenyl prefix that would change places with another is not ours to move."""
     from ..validation.spelling.checks_marks import alphanumerical_order_check
     return name if alphanumerical_order_check(None, name) is None else None
@@ -180,7 +180,7 @@ def _resorted(name: str, stem: str) -> Optional[str]:
     """``name`` with its depth-0 prefixes cited again in alphanumerical order after 'cyclopentyl' is written
     '(<stem>-1-yl)': '3-(2,6-dimethylanilino)-2-(ferrocen-1-yl)-6-methylimidazo[1,2-a]pyridine'. Every depth-0 prefix
     must carry a locant, the split must give back the name, and the engine's own order (``alpha_sort_key``) must be
-    the order of the name as it came; None otherwise. The numbering is the surrogate's: a tie of (g) that the
+    the order of the name as it came; None otherwise. The numbering is the surrogate's: a tie of that the
     new order would decide otherwise is not looked at, and the name is never the PIN (see the module text)."""
     from ..validation.spelling.units import parse_name
     from .naming_utils import alpha_sort_key
@@ -233,7 +233,7 @@ _CLOSE = {'(': ')', '[': ']', '{': '}'}
 
 def _raise_enclosing_marks(name: str, start: int) -> Optional[str]:
     """``name`` with every pair of marks that encloses the new '(...)' at ``start`` raised, inner to outer, to one
-    level above the highest pair inside it: (the Blue Book) nests , , { } in that order
+    level above the highest pair inside it: (the Blue Book) nests ( ), [ ], { } in that order
     ('1-[(ferrocen-1-yl)methyl]piperidine'). None when a pair would need a level above { }."""
     pairs, stack = {}, []
     for i, c in enumerate(name):

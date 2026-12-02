@@ -9,7 +9,7 @@ retained acid is mis-spelled by ``name_substituent`` as an OPSIN-grammar-invalid
 oxa-replacement chain (``...-2-oxo-1-oxabutyl``), so the whole complex-ring name
 is suppressed and the molecule abstains — a breadth loss (0-wrong already held).
 
- (a project rule) VERIFIED on HEAD in a fresh process: the drop is at the
+(a project rule) VERIFIED on HEAD in a fresh process: the drop is at the
 ``_enrich_complex_ring_with_subs`` consumer of ``name_spiro_vonbaeyer``
 (composer.py), NOT in the spiro-VB numbering core. ``name_substituent`` returned
 ``(3S)-4-chloro-3-hydroxy-3-methyl-2-oxo-1-oxabutyl`` for W1's ester (grammar-
@@ -91,8 +91,8 @@ class TestAcyloxyThreaded:
     def test_w1_names_carry_the_acyl_prefix(self):
         """W1 (split out of the test above in j7): the stereo-bearing acyl is cited
         inside its own marks with 'oxy' outside, '{[(2S)-3-chloro-2-hydroxy-2-
-        methylpropanoyl]oxy}' the Blue Book; nesting
-        :7444), never an oxa-replacement chain. OPSIN full-InChIKey exact."""
+        methylpropanoyl]oxy}' (the Blue Book; nesting
+        ), never an oxa-replacement chain. OPSIN full-InChIKey exact."""
         n_w1 = _best_effort().name(W1)
         assert n_w1 and "[(2S)-3-chloro-2-hydroxy-2-methylpropanoyl]oxy" in n_w1, n_w1
         assert "oxabut" not in n_w1, n_w1

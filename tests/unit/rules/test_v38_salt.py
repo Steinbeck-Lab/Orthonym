@@ -57,8 +57,8 @@ class TestSubgap1RouteMisses:
         smi = "CNC[C@H](O)c1ccc(O)c(O)c1.[Cl-].[H+]"
         name = name_compound(smi, style="pin")
         # Decision A part 2 (2026-09-27): was '4-[(R)-1-hydroxy-...'; the substituent
-        # descriptor carries its locant, the Blue Book;
-        # '[(1R)-1-chloropropyl]benzene (PIN)':44668).
+        # descriptor carries its locant (the Blue Book;
+        # '[(1R)-1-chloropropyl]benzene (PIN)').
         assert name == (
             "4-[(1R)-1-hydroxy-2-(methylamino)ethyl]benzene-1,2-diol "
             "hydrochloride"
@@ -116,8 +116,8 @@ class TestSubgap2ProtonOrphanedPolyacid:
     def test_oxalate_dianion_plus_two_protons(self):
         # Reconstructs the neutral acid, RT-verified.
         # wp7 change-asserted-value: the retained name IS the PIN -- the Blue Book
-        # 'HOOC-COOH oxalic acid (PIN) ethanedioic acid'; (:29860) "Except for
-        # formic acid, acetic acid, oxalic acid..., systematically formed names are
+        # 'HOOC-COOH oxalic acid (PIN) ethanedioic acid'; "Except for
+        # formic acid, acetic acid, oxalic acid ..., systematically formed names are
         # preferred IUPAC names". Was 'ethanedioic acid' (the fragment cache's stale
         # entry, which the reconstruction reached). OPSIN 2.9.0 full-InChIKey exact.
         smi = "[O-]C(=O)C(=O)[O-].[H+].[H+]"

@@ -1,6 +1,6 @@
-"""Amine and imine oxides "are placed with zwitterions in the order of compound classes... and all other amino groups,
+"""Amine and imine oxides "are placed with zwitterions in the order of compound classes ... and all other amino groups,
 if present, are named as substituent groups" (the Blue Book; '2-(3-carbamoyl-5-carboxyphenyl)ethan-1-amine
-N-oxide (PIN)',:26636). A ring nitrogen oxide is an imine oxide (:43010), so the parent of the oxide carries no
+N-oxide (PIN)'). A ring nitrogen oxide is an imine oxide, so the parent of the oxide carries no
 suffix; a name with one is no PIN (validation/spelling/checks_n_oxide_suffix.py).
 """
 import pytest

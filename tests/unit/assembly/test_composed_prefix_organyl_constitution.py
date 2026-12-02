@@ -16,12 +16,12 @@ inputs). They are:
   * ``composer._name_n_attached_substituent_fallback`` -- the same shape;
   * ``substituent_prefix_forms.get_alkoxy_prefix`` -- ``ALKOXY_NAMES[count]``.
 
-Blue Book authority for every expected name below (``the Blue Book Blue Book``):
+Blue Book authority for every expected name below (the Blue Book):
 
   PIN status of the four C4H9 prefixes
     * ``tert-butyl`` IS a preferred prefix and is cited BARE -- the Blue Book
       "tert-butyl* (unsubstituted) = 2-methylpropan-2-yl | (CH3)3C- |
-      ; ", and the PIN example at the Blue Book
+      ", and the PIN example at the Blue Book
       "*tert*-butyldi(methyl)phosphane (PIN)".
     * ``isopropyl`` is NOT a PIN: the Blue Book "isopropyl = propan-2-yl* =
       1-methylethyl | ", and at the Blue Book "The prefixes
@@ -40,16 +40,16 @@ Blue Book authority for every expected name below (``the Blue Book Blue Book``):
       bare; the Blue Book "-NH-CH2Cl (chloromethyl)amino (preferred prefix)" -- a
       COMPOUND organyl is enclosed and 'amino' stays outside the marks.
 
-  Alkoxy morphology, verbatim (the Blue Book-27691)
+  Alkoxy morphology, verbatim (the Blue Book)
     * "CH3-[CH2]3-O- butoxy (preferred prefix)" -- retained CONTRACTED, bare;
     * "(CH3)3C-O- *tert*-butoxy (preferred prefix) (no substitution)", and
       the Blue Book marks 'tert-butyloxy' as "not";
-    * "(CH3)2CH-O-... (propan-2-yl)oxy (preferred prefix)";
+    * "(CH3)2CH-O- ... (propan-2-yl)oxy (preferred prefix)";
     * "CH3-CH2-CH(CH3)-O- (butan-2-yl)oxy (preferred prefix) (not *sec*-butoxy)";
     * "(CH3)2CH-CH2-O- 2-methylpropoxy (preferred prefix) (not isobutoxy)" --
       note this one CONTRACTS and is BARE, it is not '(2-methylpropyl)oxy'.
 
-  Multiplicity (a) vs (a))
+  Multiplicity (vs)
     * 'di' for a simple prefix that merely carries a locant -- the Blue Book
       "2-[di(butan-2-yl)amino]butan-2-ol (PIN)", the Blue Book
       "1,4-di(propan-2-yl)cyclohexane (PIN)";
@@ -107,7 +107,7 @@ def test_amino_prefix_names_the_constitution(smiles, expected, why):
 
 @pytest.mark.parametrize("smiles,expected,why", C4H9_ALKOXY)
 def test_alkoxy_prefix_names_the_constitution(smiles, expected, why):
-    """: each C4H9-oxy group gets its own preferred prefix."""
+    """each C4H9-oxy group gets its own preferred prefix."""
     assert name_compound(smiles) == expected, why
 
 
@@ -156,7 +156,7 @@ def test_mixed_simple_and_italicized_branches_cite_per_p16_5_1_3_1():
     ("tert-butylsulfanyl", "(tert-butylsulfanyl)"),
 ])
 def test_cite_organyl_marks(token, expected):
-    """: marks around a COMPOUND organyl, none around a simple one."""
+    """marks around a COMPOUND organyl, none around a simple one."""
     assert cite_organyl_in_composed_prefix(token) == expected
 
 
@@ -173,7 +173,7 @@ def test_cite_organyl_marks(token, expected):
     ("3-methylbutyl", "3-methylbutoxy"),
 ])
 def test_composed_alkoxy_prefix_matches_p63_2_2_2(token, expected):
-    """The table (the Blue Book-27691), transcribed."""
+    """The table (the Blue Book), transcribed."""
     assert composed_alkoxy_prefix(token) == expected
 
 
@@ -188,7 +188,7 @@ def test_composed_alkoxy_prefix_matches_p63_2_2_2(token, expected):
     ("2-chloropropan-2-yl", "bis"),             # the Blue Book
 ])
 def test_multiplier_di_vs_bis(token, expected):
-    """(a) 'di' for a locant-bearing simple prefix vs (a) 'bis'
+    """ 'di' for a locant-bearing simple prefix vs 'bis'
     for a substituted one."""
     assert composed_prefix_multiplier(token, 2) == expected
 

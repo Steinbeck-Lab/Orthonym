@@ -7,9 +7,9 @@ correct names for medium-molecule ions/salts.
 
 Test groups:
   1. Stereo auto-unlocked: Compounds that gained stereodescriptors after
-     Wave 1 parent fixes (11 compounds,)
+     Wave 1 parent fixes (11 compounds)
   2. Charge improved: Medium-molecule charge compounds with better names
-     after a phase/66 pipeline fixes (5 compounds,)
+     after a phase/66 pipeline fixes (5 compounds)
   3. RT verification: Compounds that round-trip through OPSIN after a phase
 """
 
@@ -45,7 +45,7 @@ _XF_FUSED_VB_LOCANTS = pytest.mark.xfail(strict=True, reason=(
 # The default (PIN) tier declines this molecule on purpose: its only buildable name
 # is a von Baeyer name of an ortho-fused ring system, which is not a PIN, so the
 # default tier never ships it (the paper rule, commit 4e4e7cc52); the best-effort
-# tier names it RT-exact with the stereodescriptors. The row therefore asserts the
+# tier names it RT-exact with the stereodescriptors.  The row therefore asserts the
 # tier contract rather than a name at the default tier.
 _TRICYCLIC_AZA = (
     "CC(C)=CCC/C(C)=C/CC[C@]1(C)Cc2c(c(O)cc3c2CN("
@@ -111,13 +111,13 @@ STEREO_AUTOUNLOCK = [
     ),
     # L4: the ring's stereocentres are C-1 (the carboxylate carbon, which takes locant 1 as the
     # parent's attachment) and C-3; C-2 is the gem-dimethyl carbon. "Naming of
-    # stereoisomers" (the Blue Book): the descriptors are "preceded by a numerical...
-    # locant to describe the position of the stereogenic unit...; general rules of numbering
-    # are applied (see " -- so '(1R,3R)', never '(2R,3R)'. The marker is the WHOLE ester
-    # name, group word included,:31663: "All preferred IUPAC names for esters are
+    # stereoisomers" (the Blue Book): the descriptors are "preceded by a numerical ...
+    # locant to describe the position of the stereogenic unit ...; general rules of numbering
+    # are applied " -- so '(1R,3R)', never '(2R,3R)'. The marker is the WHOLE ester
+    # name, group word included (: "All preferred IUPAC names for esters are
     # named by functional class nomenclature"): the bare '(1R,3R)' also sits in the old wrong
     # name, the carboxylate anion that dropped the whole alcohol component (OPSIN: C10H15O2- for
-    # the C17H22N2O4 ester), and a shorter 'methyl... carboxylate' would also match the
+    # the C17H22N2O4 ester), and a shorter 'methyl ... carboxylate' would also match the
     # different molecule that lacks the imidazolidinyl group. Marked opsin_gate: the production
     # configuration. The id keeps its old text. OPSIN 2.9.0 full-InChIKey exact.
     pytest.param(
@@ -164,7 +164,7 @@ CHARGE_FIXES = [
     pytest.param(
         "CCCCCCCCCCCCCCCC(=O)OC[C@H](COP(=O)([O-])OCC[N+](C)(C)C)OC(C)=O",
         # 'palmitic acid' is retained for general nomenclature only; the PIN is
-        # 'hexadecanoic acid' (the Blue Book,, so the acyl prefix is
+        # 'hexadecanoic acid' (the Blue Book), so the acyl prefix is
         # 'hexadecanoyloxy' (cf. '2-(acetyloxy)-3-(hexadecanoyloxy)propyl', the Blue Book).
         "hexadecanoyloxy",
         id="phospholipid-palmitate",
@@ -179,8 +179,8 @@ CHARGE_FIXES = [
         # The inner salt is named as the '-ate' zwitterion and the acyl is
         # 3-hydroxyhexadecanoyl. The PIN spells the cation as in
         # '(N,N-dimethylmethanaminiumyl)acetate (PIN)' (the Blue Book) and cites
-        # it among the parent's prefixes in alphanumerical order, (:3477),
-        # with the hyphen of (b) (:6936)
+        # it among the parent's prefixes in alphanumerical order,
+        # with the hyphen of
         # (tests/integration/test_medium_parent_fixes.py::test_carnitine_ester_zwitterion_tier_contract).
         "4-(N,N-dimethylmethanaminiumyl)-3-[(3-hydroxyhexadecanoyl)oxy]butanoate",
         id="zwitterion-palmitoyloxy",
@@ -189,8 +189,8 @@ CHARGE_FIXES = [
         "CCCCCCCCCC(=O)OCC(COP(=O)([O-])OCC[N+](C)(C)C)OC(=O)CCCCCCCCC",
         # a phase cleanup: relaxed substring from "decane" to "decan" so
         # that both `decane` (chain-PIN) AND `decanoyloxy` (acyloxy
-        # connector PIN per / are accepted. The output
-        # `1,2-bis(decanoyloxy)propyl...` uses the acyloxy form — valid
+        # connector PIN per /) are accepted. The output
+        # `1,2-bis(decanoyloxy)propyl ...` uses the acyloxy form — valid
         # IUPAC. Deeper bug (trimethylammonium mis-perceived as
         # propylamino) is tracked as -06 in cleanup-deferred-items.md.
         "decan",  # accepts decane, decanoyl, decanoyloxy, decanediyl, etc.
@@ -243,8 +243,8 @@ NEWLY_RT_P66 = [
     # order, nesting) and the PIN tier had abstained since: a ring
     # branch on a chain substituent was declined. The substituent keeps the
     # free valence and cites the ring as a prefix: '2-[2-(2,5-
-    # dihydroxyphenyl)-2-oxoethyl]' alphanumerical order, the Blue Book
-    #.md:3477; nesting {},:7444). OPSIN 2.9.0: exact.
+    # dihydroxyphenyl)-2-oxoethyl]' (alphanumerical order, the Blue Book
+    #.md:3477; nesting {[( )]}). OPSIN 2.9.0: exact.
     pytest.param(
         "C/C(=C\\CC/C(C)=C/C/C=C(/CC(=O)c1cc(O)ccc1O)C(=O)O)CO",
         "(2Z,5E,9E)-2-[2-(2,5-dihydroxyphenyl)-2-oxoethyl]-"
@@ -256,15 +256,15 @@ NEWLY_RT_P66 = [
         "[C@]1(C)C[C@@H](O)[C@H]([C@@H](C/C=C/C(C)(C)O)"
         "C(=O)O)[C@@]1(C)CC3",
         # L4 (TRIAGE DK-ACIDPFX): C-21 is a carboxylic acid carbon. The acid is the senior class
-        # "Seniority order for classes", the Blue Book) so it owns the suffix, and
+        # ("Seniority order for classes", the Blue Book) so it owns the suffix, and
         # the ester becomes the prefix '(acetyloxy)': "Esters cited as prefixes"
-        # (:31696), '2-(acetyloxy)-5-butoxy-2-methyl-5-oxopentanoic acid (PIN)' (:31964); the
-        # steroid terminal acid is '-21-oic acid', (:52550). 'cholesta' keeps the
-        # euphonic 'a' before the multiplied 'dien',:16497). The old text wrote the
+        #, '2-(acetyloxy)-5-butoxy-2-methyl-5-oxopentanoic acid (PIN)'; the
+        # steroid terminal acid is '-21-oic acid',. 'cholesta' keeps the
+        # euphonic 'a' before the multiplied 'dien'. The old text wrote the
         # acid as '21-hydroxy...21-oxo' with a functional-class ester word. OPSIN 2.9.0
         # full-InChIKey exact.
         # NPL 2026-11-01: INTRODUCTION (the Blue Book) "PINs are not identified for the compounds in this
-        # Chapter": the systematic name of Chapters to (:50943); OPSIN 2.9.0 full-InChIKey exact.
+        # Chapter": the systematic name of Chapters to; OPSIN 2.9.0 full-InChIKey exact.
         "(2R,4E)-2-[(3S,5R,10S,13R,14R,16R,17R)-3-(acetyloxy)-16-hydroxy-4,4,10,13,14-pentamethyl-"
         "2,3,4,5,6,7,10,11,12,13,14,15,16,17-tetradecahydro-1H-cyclopenta[a]phenanthren-17-yl]-6-hydroxy-6-methylhept-4-enoic acid",
         id="cholest-steroid-acetate-RT",

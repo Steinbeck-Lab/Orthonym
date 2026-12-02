@@ -4,9 +4,9 @@
 (``universal_substituent``) and then to the general engine's route (``_route_fragment_to_general_engine``,
 which names the fragment as a molecule with a hydroxy group on the attachment atom and reads the '-yl' off the
 '-ol'). For a fragment with a ring halogen (``lambda_convention.FUSED_RING_LAMBDA_HALOGENS``) the order is
-reversed: the route builds the Hantzsch-Widman name of the ring ('1lambda3-iodinan-4-yl',,
+reversed: the route builds the Hantzsch-Widman name of the ring ('1lambda3-iodinan-4-yl',
 the Blue Book "Mancude and saturated heteromonocyclic compounds with up to and including ten ring members
-are named by the extended Hantzsch-Widman system";:9158 the lambda form), the book's form, where the
+are named by the extended Hantzsch-Widman system"; the lambda form), the book's form, where the
 floor has only the 'a' replacement spelling ('1lambda3-iodacyclohexan-4-yl'). Where the route has no name the floor
 goes on with that 'a' spelling, which is a name of a ring of ten members or fewer that is not the one gives:
 a free valence on the halogen or on another ring heteroatom has no '-ol' of a Hantzsch-Widman ring, a ring ion has no

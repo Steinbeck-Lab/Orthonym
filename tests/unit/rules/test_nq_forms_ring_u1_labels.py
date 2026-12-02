@@ -17,7 +17,7 @@ BE = lambda: Orthonym(style="pin", **_emit_tier_flags("best-effort"))  # noqa: E
 #: book ring at the default tier too (the same name, shipped pin_verified at both tiers), so these three no
 #: longer decline; the rule they pin is the one above, read on every row below:
 #: the label pin_verified at a wider tier iff the default tier emits the same string.
-#: The first three rows are emitted by the default tier. The fourth is declined (an alkaloid,: the class
+#: The first three rows are emitted by the default tier. The fourth is declined (an alkaloid, the class
 #: guard of the promotion re-run keeps it out). The fifth is emitted by the default tier too, as the PIN
 #: '4-([2,2'-bithiophen]-5-yl)-2-hydroxybut-3-yn-1-yl acetate', but its best-effort name is another string (the
 #: split ring assembly, systematic_verified), so the default tier does not emit "the same string" and the
@@ -31,7 +31,7 @@ LABEL_ROWS = [
     "CC(=O)OCC(O)C#Cc1ccc(-c2cccs2)s1",
     # DT4-A: the furostan row that stood here (NPL 2026-11-01) is named by the default tier now (a fusion name with a
     # second-order component, the Blue Book); the declined side is a pyran-benzene-pyran
-    # skeleton (a multiparent system,, not built), which the best-effort tier names systematic_verified.
+    # skeleton (a multiparent system, not built), which the best-effort tier names systematic_verified.
     "C[C@@H]1CC(=O)C2=C(O1)O[C@]1(C)CC[C@@]3(O)C(C)(C)C=CC(=O)[C@]3(C)[C@H]1C2",
 ]
 

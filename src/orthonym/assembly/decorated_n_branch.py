@@ -1,8 +1,8 @@
 """A group on an amide nitrogen that the PIN-tier amide prefix may cite: an alkyl group decorated with simple prefixes.
 
- (the Blue Book): "Carbamoyl and amino groups may be substituted in the normal way"; the amide nitrogen
+(the Blue Book): "Carbamoyl and amino groups may be substituted in the normal way"; the amide nitrogen
 of a chain carboxamide prefix carries its substituents as the prefixes of 'amino' ('2-anilino-2-oxoethyl (preferred prefix)',
- :24603). A peptide named systematically (no PIN is identified for the peptide names of::2052) is built
+). A peptide named systematically (no PIN is identified for the peptide names of) is built
 from such prefixes: '(3S)-3-amino-4-({(2S)-1-[(carboxymethyl)amino]-3-(1H-indol-3-yl)-1-oxopropan-2-yl}amino)-4-oxobutanoic
 acid', where each nitrogen carries a 'carboxyalkyl' or another chain carboxamide.
 

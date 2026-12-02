@@ -8,15 +8,15 @@ the general engine cites it as a von Baeyer cage (``zinc 2,7,12,17-tetraphenyl-2
 -21,23-diide``); the free base beside ``[Zn+2]`` is an adduct of the porphyrin parent
 (``5,10,15,20-tetraphenylporphyrin—zinc(2+) (1/1)``). The dianion is named on the parent hydride too:
 
-* Anions derived from parent hydrides and their derivatives (the Blue Book-40902): "An anion
+* Anions derived from parent hydrides and their derivatives (the Blue Book): "An anion
   derived formally by the removal of one or more hydrons from any position of a neutral parent hydride is
-  preferably named by using the suffix '-ide'... Numerical prefixes 'di', 'tri', etc. are used to denote
+  preferably named by using the suffix '-ide' ... Numerical prefixes 'di', 'tri', etc. are used to denote
   multiplicity; locants identify positions of the negative charges." The parent hydride is ``porphyrin``
   , whose name implies the N-H on N21 and N23 (.1), so the dianion is
   ``porphyrin-21,23-diide`` and its substituent prefixes are cited before it.
 * The name has no PIN: "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter"
-   INTRODUCTION,:50943), and "Coordination nomenclature is the primary nomenclature method used to name
-  organometallic compounds containing elements of Groups 3 through 12",:39753). The label is
+  (INTRODUCTION), and "Coordination nomenclature is the primary nomenclature method used to name
+  organometallic compounds containing elements of Groups 3 through 12". The label is
   ``systematic_verified`` and the default tier declines the compound.
 
 Every name is read back by a fresh OPSIN call that does not go through the engine, to the full standard
@@ -245,7 +245,7 @@ def test_the_two_names_of_the_dianion_read_back_and_the_cis_locants_do_not():
     assert not name_is_rt_exact("zinc 5,10,15,20-tetraphenylporphyrin-21,22-diide", ionic)
 
 
-# ---- the label: no PIN, by the predicate of the structure,
+# ---- the label: no PIN, by the predicate of the structure
 
 def test_a_fused_ring_substituent_is_named_on_the_parent_and_labelled_without_a_pin():
     """The substituent namer names a naphthalenyl group of the ion at both tiers that name ions."""
@@ -269,8 +269,8 @@ def test_a_decorated_fused_ring_substituent_has_the_porphyrin_name_at_both_tiers
 def test_the_predicate_is_no_longer_the_only_thing_that_lowers_the_label(monkeypatch):
     """Before NPL 2026-11-01 the salt name of the PIN path carried ``pin_unverified`` with the predicate switched
     off: only the predicate made the label ``systematic_verified``. The spelling check now marks
-    'porphyrin' INTRODUCTION, the Blue Book "Preferred IUPAC names (PINs) are not identified for the
-    compounds in this Chapter";, Table 10.1 (d)), so the label stays ``systematic_verified`` without the
+    'porphyrin' (INTRODUCTION, the Blue Book "Preferred IUPAC names (PINs) are not identified for the
+    compounds in this Chapter"; Table 10.1 (d)), so the label stays ``systematic_verified`` without the
     predicate: two independent reasons lower it. The predicate itself is pinned by ``test_the_label_predicate``."""
     smiles = TPP_DIANION + ".[Zn+2]"
     assert tier_row(smiles, "best-effort")["tier"] == "systematic_verified"

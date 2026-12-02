@@ -1,21 +1,21 @@
 """A partially ionized polycarboxylic acid on one ring: the ionized group is the suffix, the
 free acid a 'carboxy' prefix.
 
- "Acid salts of polybasic organic acids are named in two ways" (the Blue Book):
+"Acid salts of polybasic organic acids are named in two ways" (the Blue Book):
 "(1) by substitutive nomenclature in which the free acid is cited as a prefix to the name of the
-anion" (:31593) and "Method (1) generates preferred IUPAC names, except when the structure of
-the acid salt is unknown." (:31596); the examples are 'potassium 6-carboxyhexanoate (PIN)' and
-'ammonium 3-carboxypropanoate (PIN)' (:31602,:31607), and 'sodium hydrogen
-2-(carboxylatomethyl)benzoate (PIN)' (:31610) for the method (2) form of a salt whose
-structure is not known. An anion is senior to an acid, '4 Anions' before
-'7 Acids',:18167), and benzoic acid is the retained parent of a benzene ring with one such
-group,:29717, 'C6H5-COOH benzoic acid (PIN)'). So the monoanion of phthalic acid is
+anion" and "Method (1) generates preferred IUPAC names, except when the structure of
+the acid salt is unknown."; the examples are 'potassium 6-carboxyhexanoate (PIN)' and
+'ammonium 3-carboxypropanoate (PIN)', and 'sodium hydrogen
+2-(carboxylatomethyl)benzoate (PIN)' for the method (2) form of a salt whose
+structure is not known. An anion is senior to an acid ('4 Anions' before
+'7 Acids'), and benzoic acid is the retained parent of a benzene ring with one such
+group ('C6H5-COOH benzoic acid (PIN)'). So the monoanion of phthalic acid is
 '2-carboxybenzoate', not '2-carboxy-1-[oxido(oxo)methyl]benzene' (the carboxylate as an
 anionic prefix of a carboxylic acid that is not its own parent) and not
 'hydrogen benzene-1,2-dicarboxylate' (method (2), which does not place the hydron).
 
-Numbering, (:3219): ring heteroatoms, indicated hydrogen, then the ionized groups as the
-suffix (c,:3256), then the prefixes.
+Numbering,: ring heteroatoms, indicated hydrogen, then the ionized groups as the
+suffix (c), then the prefixes.
 """
 import pytest
 

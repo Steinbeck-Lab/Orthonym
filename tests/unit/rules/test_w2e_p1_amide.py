@@ -39,8 +39,8 @@ def _dt_row(smiles):
 
 @pytest.mark.unit
 class TestT2CarbonicFamilyParents:
-    """ (BB 32675) + (BB 38623: 'The systematic
-    name is the preferred IUPAC name') + (BB 34480)."""
+    """(the Blue Book) + (the Blue Book: 'The systematic
+    name is the preferred IUPAC name') + (the Blue Book)."""
 
     @pytest.mark.parametrize("smiles,expected", [
         ("NNC(=O)N", "hydrazinecarboxamide"),          # was 'semicarbazide'
@@ -57,7 +57,7 @@ class TestT2CarbonicFamilyParents:
 
 @pytest.mark.unit
 class TestT3AromaticCarboximidamideProtect:
-    """P-66.4.1.1 (BB 34173/34393). Already healed at HEAD — protect pins."""
+    """(the Blue Book). Already healed at HEAD — protect pins."""
 
     @pytest.mark.parametrize("smiles,expected", [
         ("NC(=N)c1ccccc1", "benzenecarboximidamide"),
@@ -69,7 +69,7 @@ class TestT3AromaticCarboximidamideProtect:
 
 @pytest.mark.unit
 class TestT4SulfonimidamideRingAndSe:
-    """ (BB 34173): S/Se/Te imidamide suffixes; ring parent form."""
+    """(the Blue Book): S/Se/Te imidamide suffixes; ring parent form."""
 
     @pytest.mark.parametrize("smiles,expected", [
         ("N=S(N)(=O)c1ccccc1", "benzenesulfonimidamide"),
@@ -89,7 +89,7 @@ class TestT4SulfonimidamideRingAndSe:
 
 @pytest.mark.unit
 class TestT5Biguanide:
-    """ (BB 34298): condensed guanidines are named as diamides
+    """(the Blue Book): condensed guanidines are named as diamides
     of imidodicarbonimidic acid; 'biguanide' no longer recommended."""
 
     def test_bare_biguanide_pin(self):
@@ -97,8 +97,8 @@ class TestT5Biguanide:
 
     def test_substituted_keeps_rt_valid_general_name(self):
         # The Blue Book's own row for this molecule (the Blue Book):
-        # 'H2N-C(=NH)-NH-C(=N-CH2-CH3)-N(C6H5)2 N'1-ethyl-N1,N1-diphenyl
-        # imidodicarbonimidic diamide (PIN)'; (:34298) "The names
+        # 'H2N-C(=NH)-NH-C(=N-CH2-CH3)-N(C6H5)2  N'1-ethyl-N1,N1-diphenyl
+        # imidodicarbonimidic diamide (PIN)'; "The names
         # biguanide, triguanide, etc., are no longer recommended." The
         # substituted diamide is built now (composer._condensed_guanidine_name);
         # it used to ship the guanidine-form general name at pin_verified
@@ -120,7 +120,7 @@ class TestT5Biguanide:
     def test_central_n_substituted_stays_below_pin_tier(self):
         # A substituent on the central imido N is not built (its locant is not
         # shown in the BB): the guanidine-form name ships RT-exact, below
-        # pin_verified,:34298).
+        # pin_verified.
         from tests.support.rt_assert import name_is_rt_exact
         smi = "NC(=N)N(C)C(=N)N"
         r = _dt_row(smi)
@@ -129,17 +129,17 @@ class TestT5Biguanide:
 
 @pytest.mark.unit
 class TestT6AmidrazonePrefixes:
-    """ (BB 34490) + (BB 34498): chain-terminal
+    """(the Blue Book) + (the Blue Book): chain-terminal
     amidrazone C stays IN the chain (hydrazinyl+imino / amino+hydrazinylidene);
     ring-attached keeps the full acyl prefix (hydrazinecarboximidoyl)."""
 
     @pytest.mark.parametrize("smiles,expected", [
-        # BB 34494 verbatim PIN:
+        # the Blue Book verbatim PIN:
         ("N=C(NN)CC(=O)O", "3-hydrazinyl-3-iminopropanoic acid"),
         # chain-end pattern (OPSIN-verified):
         ("NC(=NN)CC(=O)O", "3-amino-3-hydrazinylidenepropanoic acid"),
         ("NN=C(N)CCC(=O)O", "4-amino-4-hydrazinylidenebutanoic acid"),
-        # BB 34496 verbatim PIN (ring parent -> acyl prefix retained):
+        # the Blue Book verbatim PIN (ring parent -> acyl prefix retained):
         ("NNC(=N)c1cccc(C(=O)O)c1", "3-(hydrazinecarboximidoyl)benzoic acid"),
     ])
     def test_heals(self, smiles, expected):
@@ -160,9 +160,9 @@ class TestT6AmidrazonePrefixes:
 
 @pytest.mark.unit
 class TestT7ImidohydrazideFamily:
-    """P-66.4.2.1 (BB 34430): the R-C(=NH)-NH-NH2 amidrazone tautomer takes
-    the 'imidohydrazide'/'carboximidohydrazide' suffix; P-14.3.4.1 (BB 2877):
-    no terminal locants. Family reps per WAVE2-BUILD-PLAN-ALL §2a."""
+    """(the Blue Book): the R-C(=NH)-NH-NH2 amidrazone tautomer takes
+    the 'imidohydrazide'/'carboximidohydrazide' suffix; (the Blue Book):
+    no terminal locants. Family reps per WAVE2-BUILD-PLAN-ALL a."""
 
     @pytest.mark.parametrize("smiles,expected", [
         ("N=CNN", "methanimidohydrazide"),
@@ -183,11 +183,11 @@ class TestT7ImidohydrazideFamily:
 
 @pytest.mark.unit
 class TestT8SulfinoSulfonoHydrazonamido:
-    """ (BB 34540 verbatim PIN) + (BB 34617):
+    """(the Blue Book verbatim PIN) + (the Blue Book):
     S(=N-NH2) N-attached branches take the e->o amide-name prefix."""
 
     @pytest.mark.parametrize("smiles,expected", [
-        # BB 34540 verbatim:
+        # the Blue Book verbatim:
         ("OC(=O)c1ccc(NS(=NN)c2ccccc2)cc1",
          "4-(benzenesulfinohydrazonamido)benzoic acid"),
         # sulfono analogue (OPSIN-verified during planning):
@@ -204,7 +204,7 @@ class TestT8SulfinoSulfonoHydrazonamido:
 
 @pytest.mark.unit
 class TestT9ComplexPolyamines:
-    """ (BB 26375): senior parent DIAMINE retained; other amine
+    """(the Blue Book): senior parent DIAMINE retained; other amine
     N demoted into N-substituent branches; numeric N-locant tags."""
 
     @pytest.mark.parametrize("smiles,expected", [
@@ -224,7 +224,7 @@ class TestT9ComplexPolyamines:
         # a diamine's nitrogen atoms take numbered 'N' locants:
         # (the Blue Book), "... and 'N' locants for substitution on the
         # nitrogen atom"; one substituted N of ethane-1,2-diamine is 'N1-'
-        # ('N1-(aminomethyl)ethane-1,2-diamine (PIN)',,:26381)
+        # ('N1-(aminomethyl)ethane-1,2-diamine (PIN)')
         ("CNCCN", "N1-methylethane-1,2-diamine"),
     ])
     def test_protect_simple_diamines(self, smiles, expected):
@@ -233,7 +233,7 @@ class TestT9ComplexPolyamines:
 
 @pytest.mark.unit
 class TestT10Am2AcylChainSubstituents:
-    """, BB 33576 verbatim): the off-chain amide
+    """ (the Blue Book verbatim): the off-chain amide
     block must express acyl-chain substituents or decline."""
 
     def test_heals(self):
@@ -269,7 +269,7 @@ class TestT11Am2PoolDiscard:
 
 @pytest.mark.unit
 class TestT12GeminalDicarboximidamide:
-    """ /: geminal ring diamide/diimidamide."""
+    """ (/): geminal ring diamide/diimidamide."""
 
     def test_geminal_diamide_base(self):
         # step (a): the {1,1} locant dedup fix (BUILT, OPSIN-RT verified)
@@ -277,7 +277,7 @@ class TestT12GeminalDicarboximidamide:
             "cyclohexane-1,1-dicarboxamide"
 
     def test_geminal_dicarboximidamide_substituted(self):
-        # step (b) BUILT (W2E-D4, /: per-group
+        # step (b) BUILT (W2E-D4, /): per-group
         # primed-N superscript locant subsystem (N''1-ethyl / N1,N1-dimethyl
         # with load-bearing priming + lowest-locant group assignment).
         assert name_compound("CCNC(=N)C1(C(=N)N(C)C)CCCCC1") == \

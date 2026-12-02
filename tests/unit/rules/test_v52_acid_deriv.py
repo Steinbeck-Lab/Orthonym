@@ -1,7 +1,7 @@
 import pytest
 from orthonym import name_compound
 
-# (smiles, expected_PIN, def_id) — expected copied verbatim from the v52 evidence TSVs
+# (smiles, expected_PIN, def_id)  — expected copied verbatim from the v52 evidence TSVs
 # (a temp dir bb_rules/.tsv, bb_rules/.tsv), column 2 (gold BB name).
 CARBOTHIOAMIDE = [
     ("NC(=S)c1ccccn1", "pyridine-2-carbothioamide", "66.1.4.1.1"),
@@ -21,7 +21,7 @@ HETEROATOM_ADDED_CARBON = [
     ("O=CP",  "phosphanecarbaldehyde", "66.6.1.1.3"),
     ("N#C[SiH3]", "silanecarbonitrile",  "66.5.1.1.3"),
     # Task F -- added-carbon -carboxylic acid on the Group-14 parent hydride
-    #: the carboxy carbon is an ADDED carbon on the senior silane/
+    # (the carboxy carbon is an ADDED carbon on the senior silane/
     # germane/... parent, NOT a silyl prefix on a C1 methanoic acid). Generalised
     # over the whole Group-14 family + organyl hub substituents; all
     # OPSIN-round-trip to the input InChIKey.
@@ -58,7 +58,7 @@ ESTER_TRAP = [
 # characteristic group (principal_group == "carboxylic_acid", NOT "ester"), so
 # the molecule NEVER reaches the ester multi-ester dispatcher: the substitutive
 # acyloxy-prefix name stays the PIN. (the Blue Book) "Substitutive
-# nomenclature is senior to functional class nomenclature... for esters" --
+# nomenclature is senior to functional class nomenclature ... for esters" --
 # substitutive wins WHEN a senior suffix survives. This row MUST stay unchanged.
 ESTER_TRAP_SURVIVING_SUFFIX_CONTROL = [
     ("CCCCOC(=O)CCC(C)(OC(C)=O)C(=O)O",
@@ -94,7 +94,7 @@ def test_v52_ester_trap_surviving_suffix_unchanged(smi, expected, def_id):
 @pytest.mark.roundtrip
 def test_v52_carbothioamide_n_substituted_guard():
     """N-methyl thioamide on pyridine. Superseded by D4 (a review-fix P3): the
-     detection pattern now accepts N-substituted nitrogen, so this
+    detection pattern now accepts N-substituted nitrogen, so this
     keeps the -carbothioamide suffix with an N-substituent prefix rather than
     degrading to a (methylamino)sulfanylidenemethyl prefix. See
     D4_N_SUBSTITUTED_CARBOTHIOAMIDE."""
@@ -113,7 +113,7 @@ def test_v52_carbothioamide_demoted_to_carbamothioyl_prefix():
     more senior ring suffix (carboxamide) must demote carbothioamide to its
     -carbamothioyl PREFIX form, not fall back to the bare suffix WORD as a
     prefix. Before the fix, _SUFFIX_TO_PREFIX had no 'carbothioamide' entry,
-    so.get(suf, suf) emitted the malformed
+    so .get(suf, suf) emitted the malformed
     '2-carbothioamidepyridine-4-carboxamide', which OPSIN rejects -> abstain."""
     from orthonym.validation import opsin_roundtrip_check
 
@@ -127,7 +127,7 @@ def test_v52_carbothioamide_demoted_to_carbamothioyl_prefix():
 # --- D3: a one-carbon acyl group on a ring heteroatom (H-CO-NR2, H-CS-NR2) ---
 # (the Blue Book): "The suffix 'carbaldehyde' is used when the -CHO group is
 # attached to a carbon atom of a ring or ring system, or to a heteroatom"; the -CHS group takes
-# 'carbothialdehyde', Table 6.4,:35036). Multi-carbon stems (ethane-1-thione,...) are
+# 'carbothialdehyde' (Table 6.4). Multi-carbon stems (ethane-1-thione, ...) are
 # pseudoketones and keep their '-1-'.
 D3_FORMYL_ON_RING_HETEROATOM = [
     ("S=CN1CCCC1", "pyrrolidine-1-carbothialdehyde"),
@@ -181,12 +181,12 @@ def test_v52_d4_n_substituted_ring_carbothioamide(smi, expected):
 
 
 # --- D2 (a review-fix P3): symmetric multiplicative diester multiplier spelling ---
-# /: the multiplied terminal-organyl prefix uses 'di'+name for
+# /the multiplied terminal-organyl prefix uses 'di'+name for
 # a simple terminal (dimethyl), 'di-' + hyphen for an italic-prefixed terminal
 # (di-tert-butyl), and the enclosed 'di(...)' / 'bis(...)' form for a locanted or
 # compound terminal (di(propan-2-yl), bis(2-methylpropyl)). Never 'ditert-butyl'
-# or 'dipropan-2-yl'. BB verbatim: 'di(propan-2-yl) disulfite' (:36921),
-# 'bis(2-methylpropyl)...' (:41118).
+# or 'dipropan-2-yl'. BB verbatim: 'di(propan-2-yl) disulfite',
+# 'bis(2-methylpropyl)...'.
 D2_MULTIPLIER_SPELLING = [
     ("CC(C)(C)OC(=O)CCC(=O)OCCOC(=O)CCC(=O)OC(C)(C)C",
      "di-tert-butyl ethane-1,2-diyl dibutanedioate"),
@@ -228,7 +228,7 @@ def test_v52_d2_simple_multiplier_unchanged(smi, expected):
 
 
 # --- D1 (a review-fix P3): hetero ring with two ring C=O uses -dione suffix ---
-# /: two ring C=O carbons bonded to skeletal heteroatoms
+# / two ring C=O carbons bonded to skeletal heteroatoms
 # take the -dione SUFFIX, not the -dioxo PREFIX on the bare ring.
 D1_HETERO_RING_DIONE = [
     ("O=C1NCC(=O)O1", "1,3-oxazolidine-2,5-dione"),

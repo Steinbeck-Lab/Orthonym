@@ -1,11 +1,11 @@
-""": the ring is the parent of an amine whose nitrogen is bonded to a ring and a chain (SL lane G, G2).
+"""the ring is the parent of an amine whose nitrogen is bonded to a ring and a chain (SL lane G, G2).
 
 A round trip proves the molecule, never the spelling: OPSIN reads 'N-phenyl-1-(phenylsulfanyl)butan-2-
 amine' back to the structure of the preferred 'N-[1-(phenylsulfanyl)butan-2-yl]aniline'.
- "Selection of the principal chain or senior ring system in secondary and tertiary amines"
+"Selection of the principal chain or senior ring system in secondary and tertiary amines"
 (the Blue Book): "When a choice for parent hydride is possible between a ring and a chain, the
-ring is preferred." Its examples: 'N-cyclohexylaniline (PIN)' (:26288), 'N-butylcyclopropanamine (PIN)'
-(:26292, not 'N-cyclopropylbutan-1-amine'). (:19340): within the same class a ring is senior
+ring is preferred." Its examples: 'N-cyclohexylaniline (PIN)', 'N-butylcyclopropanamine (PIN)'
+(not 'N-cyclopropylbutan-1-amine').: within the same class a ring is senior
 to a chain. The check reads the structure (one amine nitrogen, bonded to a ring and to a chain) and the end
 of the name (a chain stem and the suffix 'amine').
 """
@@ -24,7 +24,7 @@ def _rules(smiles, name):
 @pytest.mark.parametrize("smiles,name", [
     ("CCC(CSc1ccccc1)Nc1ccccc1", "N-phenyl-1-(phenylsulfanyl)butan-2-amine"),
     ("CCC(Cc1ccccc1)Nc1ccccc1", "N,1-diphenylbutan-2-amine"),
-    ("CCCCNC1CC1", "N-cyclopropylbutan-1-amine"),                      # the book's 'not' name (:26292)
+    ("CCCCNC1CC1", "N-cyclopropylbutan-1-amine"),                      # the book's 'not' name
     ("CCC(CSc1ccccc1)NC1CCCCC1", "N-cyclohexyl-1-(phenylsulfanyl)butan-2-amine"),
     ("CCC(CSc1ccccc1)N(C)c1ccccc1", "N-methyl-N-phenyl-1-(phenylsulfanyl)butan-2-amine"),
     ("CC(C)NC1CCCCC1", "N-cyclohexylpropan-2-amine"),
@@ -37,7 +37,7 @@ def test_the_chain_as_parent_of_an_amine_with_a_ring_on_the_nitrogen_fails(smile
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # the book's own PINs (:26288,:26292)
+    # the book's own PINs
     ("c1ccccc1NC1CCCCC1", "N-cyclohexylaniline"),
     ("CCCCNC1CC1", "N-butylcyclopropanamine"),
     ("c1ccccc1Nc1cccnc1", "N-phenylpyridin-3-amine"),                  # heteroring over benzene, ring parents

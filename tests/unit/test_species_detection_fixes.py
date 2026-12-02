@@ -21,7 +21,7 @@ from orthonym import name_compound
 # ============================================================
 
 class TestSpeciesTypeDetection:
-    """Test that detect_species_type correctly classifies molecules."""
+    """Test that detect_species_type() correctly classifies molecules."""
 
     def test_simple_alkoxide_is_ion(self):
         """Simple alkoxide (methoxide) should be classified as 'ion'."""
@@ -90,7 +90,7 @@ class TestNoSuitableAtomGuard:
         assert isinstance(result, str)
 
     def test_valid_amine_cation_returns_aminium(self):
-        """NH4+ PIN is 'azanium', the Blue Book; was 'ammonium')."""
+        """NH4+ PIN is 'azanium' (the Blue Book; was 'ammonium')."""
         mol = Chem.MolFromSmiles('[NH4+]')
         result = name_cation(mol)
         assert result == 'azanium'
@@ -192,6 +192,6 @@ class TestNamerRoutingIntegration:
         # Instead should route through normal pipeline
 
     def test_ammonium_retained_name(self):
-        """NH4+ PIN is 'azanium', the Blue Book; was 'ammonium')."""
+        """NH4+ PIN is 'azanium' (the Blue Book; was 'ammonium')."""
         name = name_compound('[NH4+]')
         assert name == 'azanium'

@@ -109,8 +109,8 @@ B854 = "O=[N+]([O-])c1cnc2cc(Sc3ccc4c([N+](=O)[O-])c(Cl)cnc4c3)ccc2c1Cl"
 
 @pytest.mark.parametrize("parent,attach", [(9, 8), (9, 10)])
 def test_the_quinoline_sulfide_twin_is_refused(parent, attach):
-    # BB ' General methodology' (:19420) leaves the parent to / here; the BB PIN
-    # is 3-chloro-7-[(4-chloro-3-nitroquinolin-7-yl)sulfanyl]-4-nitroquinoline (:22088)
+    # BB 'General methodology' leaves the parent to / here; the BB PIN
+    # is 3-chloro-7-[(4-chloro-3-nitroquinolin-7-yl)sulfanyl]-4-nitroquinoline
     mol, frag, a = _frag(B854, parent, attach)
     assert srp.principal_group(mol)[0] is None
     assert srp.skeleton_twin(mol, frag, a)
@@ -121,7 +121,7 @@ def test_different_ring_skeletons_are_not_twins():
     assert not srp.skeleton_twin(mol, frag, a)
 
 
-# -- the fragment must not be the parent ring, ----------------------------
+# -- the fragment must not be the parent ring ----------------------------
 
 @pytest.mark.parametrize("parent,attach,expected", [
     (4, 3, True),       # phenyl on 1H-benzimidazole: the benzimidazole (N, two rings) is the parent
@@ -167,7 +167,7 @@ def test_acylated_ring_nitrogen(smiles, parent, attach, expected):
 @pytest.mark.parametrize("smiles,parent,attach,expected", [
     ("O=C(O)CC[C@@H]1NC=NC1=O", 4, 5, True),               # d713: an acid outside
     ("CCC(=O)C1CCCCPC1=O", 2, 4, False),                   # b1957: the ketone is class 16, like the ring oxo
-    ("O=C1CC(C2CCC(=O)O2)Oc2ccccc21", 3, 4, False),        # a lactone beside a ring ketone,:29628)
+    ("O=C1CC(C2CCC(=O)O2)Oc2ccccc21", 3, 4, False),        # a lactone beside a ring ketone
     ("CC1=CC(=O)OC1CC(=O)[O-]", 7, 6, True),               # d1640: a carboxylate outside, not an ester
     ("CC1=CCC(C(C)CC=O)CC1", 5, 4, True),                  # no oxo on the ring: nothing to decide
 ])
@@ -176,11 +176,11 @@ def test_oxo_class_collision(smiles, parent, attach, expected):
     assert srp.oxo_class_ok(mol, frag, _core(mol, frag, a)) is expected
 
 
-# -- a von Baeyer core is admitted only where no fusion name is preferred,:23831) ----
+# -- a von Baeyer core is admitted only where no fusion name is preferred ----
 
 @pytest.mark.parametrize("smiles,parent,attach,expected", [
     ("OC(=O)CC1CC(O)C2C1C1CCC2C1", 3, 4, False),            # two five-membered rings share a bond
-    ("OC(=O)CC1C(O)C2C=CC1C2", 3, 4, False),                # a ring double bond: (c) before (e)
+    ("OC(=O)CC1C(O)C2C=CC1C2", 3, 4, False),                # a ring double bond: before (e)
     ("C=C1CC[C@H]2C[C@@H]1[C@@]2(C)CC/C=C(\\C)C(=O)O", 9, 7, True),   # bicyclo[3.1.1]heptane
     ("[NH3+][C@@H](C[C@@H]1CCC(=O)[C@@H]2O[C@H]12)C(=O)[O-]", 2, 3, True),   # 7-oxabicyclo[4.1.0]heptane
 ])
@@ -192,7 +192,7 @@ def test_cage_core_rules(smiles, parent, attach, expected):
 # -- a ring heteroatom of nonstandard bonding number, an aromatic ring atom with an exocyclic double bond --
 
 @pytest.mark.parametrize("smiles,parent,attach,expected", [
-    ("CC(=O)NC1CCS(=O)(=O)C1", 3, 4, True),       # a ring sulfone: the lambda convention,:2758)
+    ("CC(=O)NC1CCS(=O)(=O)C1", 3, 4, True),       # a ring sulfone: the lambda convention
     ("CC(=O)NC1CCSC1", 3, 4, False),               # the sulfide
 ])
 def test_hypervalent_core(smiles, parent, attach, expected):
@@ -210,7 +210,7 @@ def test_aromatic_ring_atom_with_an_exocyclic_double_bond(smiles, parent, attach
     assert srp.aromatic_with_exocyclic_double_bond(mol, _core(mol, frag, a)) is expected
 
 
-# -- (g): lowest locants for the prefix cited first (the Blue Book) -------------------
+# -- lowest locants for the prefix cited first (the Blue Book) -------------------
 
 def _renumbered(smiles, parent, attach, named_by_symbol):
     """The policy's numbering of the ring-yl at ``attach`` for decorations ``{element symbol: name}``."""
@@ -240,7 +240,7 @@ def test_the_prefix_cited_first_takes_the_lower_locant(smiles, parent, attach):
 
 def test_a_tie_that_would_move_the_descriptors_is_not_resolved():
     # 2,6-dimethylcyclohexyl with three stereocentres: the two numberings differ in the locants of the
-    # descriptors, which (g) does not decide
+    # descriptors, which does not decide
     numbering, _ = _renumbered("OC(=O)C[C@H]1[C@H](C)CCC[C@@H]1C", 3, 4, {"C": "methyl"})
     assert numbering is None
 
@@ -275,9 +275,9 @@ def test_inside_the_rerun_the_breadth_producer_still_runs_when_the_strict_one_de
 @pytest.mark.parametrize("smiles,attach,tail,expected", [
     ("CC(=O)N1CCCc2ccccc21", 3, "1,2,3,4-tetrahydroquinolin-1-yl", True),               # the Blue Book
     ("CC(=O)N1CCCc2ccccc21", 3, "3,4-dihydroquinolin-1(2H)-yl", False),
-    ("CC(=O)N1CC2CCCN2CC1", 3, "octahydropyrrolo[1,2-a]pyrazin-2-yl", True),            #,:16070
+    ("CC(=O)N1CC2CCCN2CC1", 3, "octahydropyrrolo[1,2-a]pyrazin-2-yl", True),            #
     ("CC(=O)N1CC2CCCN2CC1", 3, "hexahydropyrrolo[1,2-a]pyrazin-2(1H)-yl", False),
-    ("CC(=O)N1Cc2ccccc2C1", 3, "2,3-dihydro-1H-isoindol-2-yl", False),                  #:17380, indicated hydrogen
+    ("CC(=O)N1Cc2ccccc2C1", 3, "2,3-dihydro-1H-isoindol-2-yl", False),                  #, indicated hydrogen
     ("CC(=O)N1CCCCC1", 3, "piperidin-1-yl", False),                                      # no hydro prefix
     ("CC(=O)C1CCCc2ccccc21", 3, "1,2,3,4-tetrahydronaphthalen-1-yl", False),             # a carbon
 ])
@@ -287,7 +287,7 @@ def test_n_yl_without_added_hydrogen(smiles, attach, tail, expected):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # (:21698): two pyridines on one amine nitrogen tie on the ring-system score
+    #: two pyridines on one amine nitrogen tie on the ring-system score
     ("CN1C(=C(C(=N1)Br)[N+](=O)[O-])N2CCC(CC2)N(C3=CN=C(C=C3)OC(F)F)C4=C(C=CN=C4)OC", True),
     ("CN(c1ccccc1)c1ccccc1", True),
     ("CN(c1ccccc1)C1CCNCC1", False),                                  # benzene against piperidine

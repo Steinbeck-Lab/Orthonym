@@ -115,7 +115,7 @@ def test_no_spliced_sentinel_production(smi, tier):
 @pytest.mark.parametrize("smi", SENTINEL_CASES, ids=SENTINEL_IDS)
 def test_no_candidate_splices_a_sentinel(smi, monkeypatch):
     """Producer level: no CANDIDATE built by `_name_impl` carries a welded
-    sentinel. The exit of `name` also refuses a welded sentinel, so this trace
+    sentinel. The exit of `name()` also refuses a welded sentinel, so this trace
     is what shows the producer itself voids the candidate instead of
     splicing the string."""
     seen = []
@@ -140,7 +140,7 @@ def test_no_candidate_splices_a_sentinel(smi, monkeypatch):
 ])
 def test_name_exit_never_ships_a_welded_sentinel(welded, monkeypatch):
     """Exit side of the same invariant, for every sentinel family: whatever a
-    producer hands back, `name` / `name_tiered` return either a real name or
+    producer hands back, `name()` / `name_tiered()` return either a real name or
     a WHOLE fallback. Validity gate OFF (suite default), PIN tier, so no rescue
     can replace the injected candidate."""
     monkeypatch.setattr(Orthonym, "_name_impl", lambda self, smiles, *a, **k: welded)
@@ -196,14 +196,14 @@ def test_bond_type_assembler_never_space_joins_components():
 
 
 @pytest.mark.parametrize("acid, alkyl, expected, smiles", [
-    # "Esters of mononuclear noncarbon oxoacids" (BB:35918): partial
+    # "Esters of mononuclear noncarbon oxoacids" (the Blue Book): partial
     # esters cite the groups as separate words in alphanumeric order, then
-    # 'hydrogen', then the anion; BB:35944 'sodium methyl hydrogen phosphate
+    # 'hydrogen', then the anion; the Blue Book 'sodium methyl hydrogen phosphate
     # (PIN)'. OPSIN: 'ethyl methyl hydrogen phosphate' -> P(=O)(OCC)(OC)O.
     ("methyl dihydrogen phosphate", "ethanol", "ethyl methyl hydrogen phosphate",
      "CCOP(=O)(O)OC"),
-    # Identical groups take the multiplying prefix: (BB:4857)
-    # 'di' for simple groups, 'bis' for compound ones; BB:35946 'dimethyl
+    # Identical groups take the multiplying prefix: (the Blue Book)
+    # 'di' for simple groups, 'bis' for compound ones; the Blue Book 'dimethyl
     # phosphonate (PIN)'. The old body returned 'methyl methyl dihydrogen
     # phosphate', which OPSIN cannot parse.
     ("methyl dihydrogen phosphate", "methanol", "dimethyl hydrogen phosphate",

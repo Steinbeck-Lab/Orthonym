@@ -10,32 +10,32 @@ tripwire unable to have caught the survivors: it searched only for
 * ``startswith('tert-')`` in its single-argument form,
 * ``for skip in ('tert-', 'sec-')`` loop forms,
 * character-set membership tests whose class contains a hyphen
-  (``any(c in nm for c in '-0123456789')``),
+  (``any(c in nm for c in '-()[]0123456789')``),
 * and a SECOND hand-written carve-out list (``r_name not in ('tert-butyl',
   'sec-butyl')``), the one construct guaranteed to drift from the primitive.
 
 Two of the survivors were shipping defects: ``(tert-butyl)(tert-butyl)zinc`` and
 the outright malformed ``ditert-butylzinc`` / ``ditert-butylmethylsilane``.
 
-**(b)/(d) / ** — the hyphen of a leading italicized structural prefix is
-part of a SIMPLE retained name. Verbatim, on-disk ``the Blue Book``:
+// — the hyphen of a leading italicized structural prefix is
+part of a SIMPLE retained name. Verbatim, on-disk the Blue Book:
 
-* ``:16282`` "The retained name '*tert*-butyl' has never been recommended for
-  further substitution... Acceptable locants have never been adopted for this
+* "The retained name '*tert*-butyl' has never been recommended for
+  further substitution ... Acceptable locants have never been adopted for this
   name." — so its hyphen can never be a locant boundary.
-* ``:16286`` ``*tert*-butyldi(methyl)phosphane (PIN)`` — cited BARE.
-* ``:18929`` ``*tert*-butyldi(methyl)(oxiranylmethoxy)silane (PIN)``.
-* ``:25717`` ``1,2-di-*tert*-butylbenzene (PIN)`` — ``di-``, hyphenated; not
+* ``*tert*-butyldi(methyl)phosphane (PIN)`` — cited BARE.
+* ``*tert*-butyldi(methyl)(oxiranylmethoxy)silane (PIN)``.
+* ``1,2-di-*tert*-butylbenzene (PIN)`` — ``di-``, hyphenated; not
   ``bis(tert-butyl)`` and certainly not ``ditert-butyl``.
-* ``:3507`` ``1-(butan-2-yl)-3-*tert*-butylbenzene (PIN)`` — a bare ``tert-``
+* ``1-(butan-2-yl)-3-*tert*-butylbenzene (PIN)`` — a bare ``tert-``
   beside an ENCLOSED ``butan-2-yl``, and ``tert-`` ignored in the ordering.
 
-**** (``:27665``) — the retained ``R-O–`` contractions, "used both as
+— the retained ``R-O–`` contractions, "used both as
 preferred IUPAC prefixes" and "considered as simple prefixes requiring the
-numerical prefixes 'di', 'tri'", listing ``(CH3)3C-O– *tert*-butoxy (preferred
+numerical prefixes 'di', 'tri'", listing ``(CH3)3C-O–  *tert*-butoxy (preferred
 prefix) (no substitution)``. The index rejects the alternatives by name:
-``:55662`` ``tert-butoxy* (unsubstituted) =... (not tert-butyloxy)`` and
-``:55646`` ``(butan-2-yl)oxy*... (not sec-butoxy; not sec-butyloxy)``.
+``tert-butoxy* (unsubstituted) = ... (not tert-butyloxy)`` and
+``(butan-2-yl)oxy* ... (not sec-butoxy; not sec-butyloxy)``.
 
 Every namer assertion runs with the OPSIN validity gate explicitly DISABLED —
 the no-JRE mode where the gate fails OPEN and nothing downstream can rescue a
@@ -79,16 +79,16 @@ def ungated_namer(monkeypatch):
 
 @pytest.mark.parametrize("name", ["tert-butyl", "sec-butyl"])
 def test_italicized_led_simple_name_is_bare(name):
-    """: no marks, SIMPLE multiplier, and the hyphen is not structural."""
+    """no marks, SIMPLE multiplier, and the hyphen is not structural."""
     assert has_structural_hyphen(name) is False
     assert italicized_prefix_is_bare(name) is True
     assert needs_brackets(name) is False
     assert is_complex_substituent(name) is False
-    assert enclose_if_compound(name) == name        # cited BARE (BB 16286)
-    # -FIX Item 4: the (d) hyphen is now part of the
+    assert enclose_if_compound(name) == name        # cited BARE (the Blue Book)
+    # -FIX Item 4: the hyphen is now part of the
     # multiplied TOKEN and is produced by this one primitive, so the
     # multiplier comes back as `di-`. The assertion's point is unchanged:
-    # the SIMPLE `di` and not the derived `bis` (a)).
+    # the SIMPLE `di` and not the derived `bis`.
     assert get_multiplier_prefix(2, name) == "di-"
     assert not get_multiplier_prefix(2, name).startswith("bis")
     assert multiplier_needs_hyphen(name) is True    # 'di-tert-butyl'
@@ -106,7 +106,7 @@ def test_the_carve_out_never_swallows_a_compound_name(name):
     This is the property that keeps the fix narrower than the open-code it
     replaced: 'tert-butyl' reduces to the simple 'butyl' and is cited bare, but
     'tert-butylsulfanyl' reduces to 'butylsulfanyl' — still compound under the
-     chalcogen rule, so it keeps its marks exactly as '(methylsulfanyl)'
+    chalcogen rule, so it keeps its marks exactly as '(methylsulfanyl)'
     does.
     """
     assert italicized_prefix_is_bare(name) is False
@@ -149,7 +149,7 @@ def test_is_complex_substituent_decides_on_the_stripped_remainder():
     ("sec-butyl", "2,6-di-sec-butyl"),
 ])
 def test_multiplied_italicized_prefix_keeps_its_hyphen(name, expected):
-    """P-16.3.3(b)/P-16.2.4.1(d) — BB '1,2-di-tert-butylbenzene' (PIN) is the witness."""
+    """/— BB '1,2-di-tert-butylbenzene' (PIN) is the witness."""
     assert format_substituent_prefix(name, [2, 6], 2) == expected
 
 
@@ -162,12 +162,12 @@ def test_mononuclear_multiplied_italicized_prefix_is_not_malformed(ungated_namer
     """The multiplier leg, live and MALFORMED before this phase.
 
     ``CC(C)(C)[SiH](C)C(C)(C)C`` shipped 'ditert-butylmethylsilane' — 'di' fused
-    straight onto 'tert-' with no boundary at all. (b)/(d) requires the hyphen:
+    straight onto 'tert-' with no boundary at all. /requires the hyphen:
     'di-tert-butyl'. OPSIN-exact (C(C)(C)(C)[SiH](C)C(C)(C)C).
     """
     # And the second cited prefix of the mononuclear parent is enclosed
-    #, the Blue Book, 'tert-butyldi(methyl)phosphane (PIN)'
-    #:16286).
+    # (the Blue Book, 'tert-butyldi(methyl)phosphane (PIN)'
+    #).
     assert (ungated_namer.name("CC(C)(C)[SiH](C)C(C)(C)C")
             == "di-tert-butyl(methyl)silane")
 
@@ -191,18 +191,18 @@ def test_apply_mononuclear_enclosing_is_the_one_implementation():
     from orthonym.assembly.composition_primitives import (
         apply_mononuclear_enclosing as encl,
     )
-    # first cited BARE, second and further EACH enclosed (BB 16286 shape)
+    # first cited BARE, second and further EACH enclosed (the Blue Book shape)
     assert encl(["tert-butyl", "methyl", "chloro"], True) == [
         "tert-butyl", "(methyl)", "(chloro)"]
     assert encl(["sec-butyl", "methyl"], True) == ["sec-butyl", "(methyl)"]
-    #... and the carve-out stays narrow: a COMPOUND remainder is still compound,
-    # so it is left as it is (the caller encloses a compound prefix,
+    # ... and the carve-out stays narrow: a COMPOUND remainder is still compound,
+    # so it is left as it is (the caller encloses a compound prefix)
     assert encl(["methyl", "tert-butylsulfanyl"], True) == [
         "methyl", "tert-butylsulfanyl"]
     # (the Blue Book): "the first cited substituent never has enclosing marks
     # unless it includes a locant. The second and further substituents are each enclosed with
     # parentheses even for simple substituents": a first prefix with marks of its own stays as it
-    # is and each simple one after it is enclosed ('(4-chlorophenyl)(phenyl)methanone oxime',:47666)
+    # is and each simple one after it is enclosed ('(4-chlorophenyl)(phenyl)methanone oxime')
     assert encl(["(4-chlorophenyl)", "phenyl"], True) == ["(4-chlorophenyl)", "(phenyl)"]
     assert encl(["(oxolan-2-yl)", "hydroxy", "(phenyl)"], True) == [
         "(oxolan-2-yl)", "(hydroxy)", "(phenyl)"]
@@ -222,7 +222,7 @@ def test_alkoxy_prefix_fails_closed_on_a_revoked_contraction(monkeypatch):
     ``sec-butyl`` cannot reach ``_alkoxy_prefix`` today -- the substituent namer
     returns the locanted ``butan-2-yl``, which is the PIN -- so a mutation run
     showed the guard had no test that could fail. The guard still has to exist:
-     revokes BOTH ``sec-butoxy`` and ``sec-butyloxy`` by name, so if any
+    revokes BOTH ``sec-butoxy`` and ``sec-butyloxy`` by name, so if any
     producer ever hands this function an italicized-led R that is not in the
     retained table, the only correct spelling is one this function cannot build.
     Refuse rather than invent a rejected contraction.
@@ -251,11 +251,11 @@ def test_alkoxy_prefix_fails_closed_on_a_revoked_contraction(monkeypatch):
 # ==========================================================================
 
 def test_tert_butyl_oxy_prefix_is_the_blue_book_contraction(ungated_namer):
-    """: '(CH3)3C-O– *tert*-butoxy (preferred prefix) (no substitution)'.
+    """'(CH3)3C-O– *tert*-butoxy (preferred prefix) (no substitution)'.
 
     ``_alkoxy_prefix`` used a raw ``"-" in alkyl`` and emitted '(tert-butyl)oxy'.
-    The Blue Book rejects both that and 'tert-butyloxy' by name (index:55662,
-    :55671). OPSIN-exact: 'N-tert-butoxymethanamine' -> C(C)(C)(C)ONC.
+    The Blue Book rejects both that and 'tert-butyloxy' by name (index,
+    ). OPSIN-exact: 'N-tert-butoxymethanamine' -> C(C)(C)(C)ONC.
     """
     assert ungated_namer.name("CC(C)(C)ONC") == "N-tert-butoxymethanamine"
     assert ungated_namer.name("CC(C)(C)ONCC") == "N-tert-butoxyethanamine"
@@ -277,7 +277,7 @@ def test_the_other_retained_alkoxy_contractions_are_unchanged(
 
 
 def test_an_italicized_alkyl_with_no_retained_contraction_fails_closed():
-    """ revokes 'sec-butoxy' AND 'sec-butyloxy' (index:55646).
+    """revokes 'sec-butoxy' AND 'sec-butyloxy' (index).
 
     So an italicized-led R that is not in the retained table has no spelling this
     function is entitled to emit, and the carve-out must not be read as licence
@@ -297,7 +297,7 @@ def test_an_italicized_alkyl_with_no_retained_contraction_fails_closed():
 def test_organometallic_multiplied_ligand_is_not_malformed(ungated_namer):
     """``organometallics`` carried THREE multiplier-join sites and a raw ``-`` leg.
 
-    ``:771``'s char-set test re-opened, in the same file, the defect its sibling
+    's char-set test re-opened, in the same file, the defect its sibling
     ``_compound_ligand`` was fixed for: 'tert-butyl' matched ``-``, so two
     IDENTICAL SIMPLE ligands were routed away from the multiplied form and came
     back '(tert-butyl)(tert-butyl)zinc'. OPSIN-exact:
@@ -390,7 +390,7 @@ _TRIPWIRE_PATTERNS = {
     # any `'tert-'` / `"sec-"` literal, in ANY shape: startswith(x), startswith((
     # x, y)), `for skip in (x, y)`, a membership list, a slice constant
     'italic_literal': re.compile(r"""['"](?:tert|sec)-['"]"""),
-    # `any(c in nm for c in '-0123456789')` - a character class holding a hyphen
+    # `any(c in nm for c in '-()[]0123456789')` - a character class holding a hyphen
     'charclass_iter': re.compile(r"""\bfor\s+\w+\s+in\s+['"][^'"]*-[^'"]*['"]"""),
 }
 

@@ -1,4 +1,4 @@
-""": charged general path under ``complete`` (BB /.
+""": charged general path under ``complete`` (BB /).
 
 ``general_engine._common_refusal`` refuses any net-charged molecule ("net charge
 (G3 scope)"). P5 lifts that refusal ONLY under ``complete``
@@ -17,8 +17,8 @@ the backstop but fails OPEN without Java, hence the structural fail-closed rules
 Reproduce-first (confirmed 2026-07-21, production OPSIN gate on; pin-emit
 split 2026-08-21):
   - PIN_EMIT_CASES: the three silyl/germyl heteroarene-ammonium rows ARE PINs
-     + and EMIT at the default pin tier; so does the
-    1,4-dimethylpyrazine-1,4-diium dication, PIN class program
+    (+) and EMIT at the default pin tier; so does the
+    1,4-dimethylpyrazine-1,4-diium dication (PIN class program
     Task 7).
   - PIN_ABSTAIN_CASES: pin (default) ABSTAINS; ``complete`` emits an
     OPSIN-round-tripping charged name.
@@ -50,41 +50,41 @@ from tests.support.rt_assert import assert_full_rt
 pytestmark = pytest.mark.unit
 
 
-# Two expectation tables, split  because the FULL NAMER and the
+# Two expectation tables, split because the FULL NAMER and the
 # ENGINE-DIRECT (``name_general``) call paths legitimately produce different --
 # each individually correct -- strings for the fused-ring cation. See
 # internal notes (PIN status, engine gap):
-# * FULL_NAMER_CASES -- what ``Orthonym.name`` actually ships. The three
-# heteroarene-ammonium rows are PINs, whose own worked example is
-# ``1-methylpyridin-1-ium (PIN)``; silyl/germyl are PIN-eligible preselected
-# prefixes,, so they EMIT at the default pin tier -- they do NOT
+#   * FULL_NAMER_CASES -- what ``Orthonym.name()`` actually ships. The three
+# heteroarene-ammonium rows are PINs (whose own worked example is
+#     ``1-methylpyridin-1-ium (PIN)``; silyl/germyl are PIN-eligible preselected
+# prefixes), so they EMIT at the default pin tier -- they do NOT
 # abstain. For the fused-ring cation the production ``ions.py`` onium
-# router supplies the retained ``isoquinolin-2-ium`` form /
-#: a fusion name is preferred over a skeletal-replacement 'a'
-# name) and wins at every tier.
-# * ENGINE_DIRECT_CASES -- what ``name_general`` emits when called in
-# isolation, bypassing the onium router. ``name_general_ring`` has no
-# retained-fused-ring preference, so it emits the von-Baeyer /
-# skeletal-replacement form for the fused-ring cation. That string is NEVER
-# shipped by the full namer (the onium router intercepts first), so it is
-# engine-isolation-only and 0-wrong-safe. Every other row is identical
-# between the two tables.
+# router supplies the retained ``isoquinolin-2-ium`` form (/
+# a fusion name is preferred over a skeletal-replacement 'a'
+#     name) and wins at every tier.
+#   * ENGINE_DIRECT_CASES -- what ``name_general`` emits when called in
+#     isolation, bypassing the onium router. ``name_general_ring`` has no
+#     retained-fused-ring preference, so it emits the von-Baeyer /
+#     skeletal-replacement form for the fused-ring cation. That string is NEVER
+#     shipped by the full namer (the onium router intercepts first), so it is
+#     engine-isolation-only and 0-wrong-safe. Every other row is identical
+#     between the two tables.
 
 # Full-namer PIN-tier emissions: these ARE PINs and emit at the DEFAULT pin tier.
 PIN_EMIT_CASES = [
     ("[SiH3][n+]1ccccc1", "1-silylpyridin-1-ium"),
     ("[GeH3][n+]1ccccc1", "1-germylpyridin-1-ium"),
     # Fused-ring cation: the full namer ships the retained fusion name
-    # ``2-silylisoquinolin-2-ium`` /, worked example:42203),
+    # ``2-silylisoquinolin-2-ium`` (/ worked example),
     # via the ions.py onium router recursing on the neutral bare ring.
     ("[SiH3][n+]1ccc2ccccc2c1", "2-silylisoquinolin-2-ium"),
     # Multi-charge dication (PIN class program Task 7): two hydron-addition centres
     # of one ring parent, (the Blue Book) "... preceded by
     # multiplying prefixes 'di', 'tri', etc. to denote the multiplicity of identical
-    # cationic centers" (:41368), '1,4-dioxane-1,4-diium (PIN)' (:41409),
-    # '1-methylpyridin-1-ium (PIN)' (:41394); the parent is 'pyrazine (PIN)'
-    #,:8145), not the Hantzsch-Widman '1,4-diazine'. The terminal 'e' of
-    # the parent stays before 'di' (a),:7595). The engine-direct table
+    # cationic centers", '1,4-dioxane-1,4-diium (PIN)',
+    # '1-methylpyridin-1-ium (PIN)'; the parent is 'pyrazine (PIN)'
+    #, not the Hantzsch-Widman '1,4-diazine'. The terminal 'e' of
+    # the parent stays before 'di'. The engine-direct table
     # below keeps the general engine's own '1,4-diazine' spelling.
     ("C[n+]1cc[n+](C)cc1", "1,4-dimethylpyrazine-1,4-diium"),
 ]
@@ -107,7 +107,7 @@ ENGINE_DIRECT_CASES = [
     ("[SiH3][n+]1ccccc1", "1-silylpyridin-1-ium"),
     ("[GeH3][n+]1ccccc1", "1-germylpyridin-1-ium"),
     # change-asserted-value: the aza-cage heteroatom takes the LOWEST locant
-    #: among valid von-Baeyer numberings of the equal-bridge
+    # (among valid von-Baeyer numberings of the equal-bridge
     # bicyclo[4.4.0] cage, heteroatoms get lowest locants). N is separated from a
     # bridgehead by one carbon, so its lowest attainable locant is 3, NOT 4. The
     # old `4-silyl-4-aza` expectation was a stale higher-locant numbering; the
@@ -132,7 +132,7 @@ FAILCLOSED_CASES = [
 # both on substituents (the former witness '[SiH3][CH-]c1ccccc1' is named now, see below).
 # Measured with the OPSIN gate on: 'unknown organic compound', never a charge-dropped name.
 # '[SiH3][CH-]c1ccccc1[N-]C' moved to COMPLETE_RT_CASES by decision D-b (below): the best-effort floor names the
-# polyanion '1-(methylazanidyl)-2-(1-silylmethan-1-id-1-yl)benzene' 'azanidyl'), OPSIN 2.9.0 RT exact
+# polyanion '1-(methylazanidyl)-2-(1-silylmethan-1-id-1-yl)benzene' ('azanidyl'), OPSIN 2.9.0 RT exact
 # (full InChIKey and the drawn depiction).
 COMPLETE_FAILCLOSED_CASES = []
 
@@ -331,8 +331,8 @@ def test_pin_emits(smiles, expected, production_gate):
     than abstaining. `1-silylpyridin-1-ium`/`1-germylpyridin-1-ium` by direct
     analogy to `1-methylpyridin-1-ium (PIN)`; silyl/germyl are
     PIN-eligible preselected prefixes. The fused-ring cation ships
-    the retained `2-silylisoquinolin-2-ium` /, worked example
-    :42203) via the production ions.py onium router, NOT the P5 complete-tier
+    the retained `2-silylisoquinolin-2-ium` (/ worked example
+    ) via the production ions.py onium router, NOT the P5 complete-tier
     lever. See internal notes."""
     pin = Orthonym(style="pin")
     out = pin.name(Chem.CanonSmiles(smiles))

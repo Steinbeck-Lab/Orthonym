@@ -1,12 +1,12 @@
-""" di/bis catenation disambiguation + bis-parentheses
+"""di/bis catenation disambiguation + bis-parentheses
 (Wave-2 P0c Task 8). BB the Blue Book ('disulfanyl, -SSH, and
-bis(sulfanyl), two -SH groups') and:7368 (parentheses enclose bis/tris terms).
+bis(sulfanyl), two -SH groups') and (parentheses enclose bis/tris terms).
 
 : the catenated-chain prefixes themselves (disulfanyl -SSH,
 trisulfanyl -SSSH, and the Se/Te analogues) are ALSO catenation-ambiguous when
 multiplied -- 'didisulfanyl' reads as 'di' + 'disulfanyl' = a 4-sulfur chain --
 so they take bis/tris too. BB verbatim: '3,4-bis(disulfanyl)benzamide (PIN)'
-(the Blue Book) and 'bis(disulfanyl)... (not didisulfanyl)' (:7196).
+(the Blue Book) and 'bis(disulfanyl) ... (not didisulfanyl)'.
 """
 import pytest
 
@@ -28,11 +28,11 @@ class TestP351Multiplier:
         # disulfanyl -SSH, diselanyl -SeSeH, ditellanyl -TeTeH, diphosphanyl
         # -PH-PH2, diarsanyl, distibanyl, diazanyl -NH-NH2, dioxidanyl -OOH.
         # added the multi-atom chain prefixes themselves: two -S-S-H
-        # groups are bis(disulfanyl) (the Blue Book, the Blue Book), because 'didisulfanyl'
+        # groups are bis(disulfanyl) (the Blue Book), because 'didisulfanyl'
         # would read as a catenation ('di' + 'disulfanyl' = -SSSS-);
         # the tri- forms (-S-S-S-H) collide the same way.
-        # (e) (the Blue Book) adds the other prefixes that begin with
-        # a multiplicative 'di': 'bis(diazenyl) (not didiazenyl)' (:7194).
+        # (the Blue Book) adds the other prefixes that begin with
+        # a multiplicative 'di': 'bis(diazenyl) (not didiazenyl)'.
         assert CATENATION_AMBIGUOUS_PREFIXES == frozenset({
             "sulfanyl", "selanyl", "tellanyl", "phosphanyl",
             "arsanyl", "stibanyl", "azanyl", "oxidanyl",
@@ -54,7 +54,7 @@ class TestP351Multiplier:
 
 class TestP165110Parentheses:
     def test_bis_term_is_parenthesized(self):
-        #: 'Parentheses are used to enclose terms modified by
+        # 'Parentheses are used to enclose terms modified by
         # the numerical prefixes bis, tris, tetrakis'.
         assert format_substituent_prefix("sulfanyl", [3, 3], 2) == \
             "3,3-bis(sulfanyl)"

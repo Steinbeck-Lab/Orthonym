@@ -18,14 +18,14 @@ from typing import Any, Optional
 from ..name_tree import NameTreeNode, NamingResult
 
 
-# (the Blue Book-:18200): 11 Amides "in the order of the
-# corresponding acids", 12 Hydrazides, 13 Imides, 14 Nitriles,... Urea is an amide of
+# (the Blue Book): 11 Amides "in the order of the
+# corresponding acids", 12 Hydrazides, 13 Imides, 14 Nitriles, ... Urea is an amide of
 # carbonic acid (7b), so the carboxylic and other 7a amides (carboxamides, thio-
 # amides, sulfonamides, amidines, hydrazonamides, N-hydroxy amides) and the esters
 # stay senior to it, while every hydrazide, the imides and every class from the
 # nitriles on rank below it.
 # The hydrazide classes: the substituent namer spells the -NH-NH2 of such an acyl arm
-# 'aminoamino', not the Blue Book's 'hydrazinyl', the Blue Book
+# 'aminoamino', not the Blue Book's 'hydrazinyl' (the Blue Book
 # "3-hydrazinyl-3-oxopropanoic acid (PIN)"), so the urea and guanidine builders, which
 # cite the arm through it, cannot name a molecule whose principal group is one of them.
 HYDRAZIDE_PRINCIPALS = frozenset({
@@ -39,10 +39,10 @@ def acyclic_imide_present(mol, imide_matches) -> bool:
     """True when one of the perceived 'imide' matches (C, O, N, C, O) has an imide nitrogen
     outside every ring.
 
-     IMIDES, (the Blue Book): "Acyclic imides are N-acyl derivatives of
-    primary amides and are named as such (see. Cyclic imides are preferably named
+    IMIDES, (the Blue Book): "Acyclic imides are N-acyl derivatives of
+    primary amides and are named as such. Cyclic imides are preferably named
     as heterocyclic pseudoketones." So an acyclic -CO-NH-CO- (an N-acylurea too, 'N-carbamoyl-2-
-    phenylacetamide (PIN)',:33364) is an amide, class 11 of (:18184), and only the
+    phenylacetamide (PIN)') is an amide, class 11 of, and only the
     cyclic imide is the class 13 / pseudoketone group that ranks below urea and guanidine."""
     return any(len(m) >= 3 and not mol.GetAtomWithIdx(m[2]).IsInRing()
                for m in imide_matches or ())
@@ -64,10 +64,10 @@ def _urea_principal_rank(features) -> Optional[str]:
     (``urea_is_senior_to``) and its unit is a plain urea, else None.
 
     A plain urea: neither nitrogen bears a hydrazine nitrogen (a semicarbazide is
-    named on hydrazinecarboxamide,, the Blue Book) or an acyl
-    carbon (an N-acyl urea is a condensed urea,:33505, or a carboxamide:
-    'N-carbamoyl-4-cyanobenzamide', cf. 'N-carbamoyl-2-phenylacetamide (PIN)':33364);
-    a nitroso nitrogen is a prefix ('N-methyl-N-nitrosourea (PIN)',:25965). (The
+    named on hydrazinecarboxamide, the Blue Book) or an acyl
+    carbon (an N-acyl urea is a condensed urea, or a carboxamide:
+    'N-carbamoyl-4-cyanobenzamide', cf. 'N-carbamoyl-2-phenylacetamide (PIN)');
+    a nitroso nitrogen is a prefix ('N-methyl-N-nitrosourea (PIN)'). (The
     hydrazine test is defensive and mutation-surviving today: every probed semicarbazide
     with a junior principal group is declined or named on hydrazinecarboxamide before
     this is read.)"""
@@ -124,14 +124,14 @@ def _is_urea(features: Any) -> bool:
     substitution on the nitrogen atom(s) are named as substitution products in
     accordance with the seniority order of urea that is ranked as an amide of
     carbonic acid" -- "N-[1-cyano-3-(methylsulfanyl)propyl]-N'-methylurea (PIN)"
-    (:33336). The handler takes a plain urea whose perceived principal group ranks at
+    . The handler takes a plain urea whose perceived principal group ranks at
     or below the nitrile; a hydrazide or imide principal is junior to urea too,
     but the urea builder has no correct prefix for that group (it spells the
     hydrazide 'aminoamino'), so such a molecule keeps its handler and the name is
     labelled below the PIN (``urea_parent_expected``, inner_dispatch)."""
     fg = getattr(features, 'functional_groups', None) or {}
     if not fg.get('urea') or fg.get('nitrooxy') or fg.get('nitrite'):
-        return False   # an ester of nitric or nitrous acid is senior to urea class 9 before 11): '... nitrate'
+        return False   # an ester of nitric or nitrous acid is senior to urea (class 9 before 11): '... nitrate'
     principal = getattr(features, 'principal_group', None)
     if principal is None:
         return True

@@ -2,10 +2,10 @@
 the indicated hydrogen of a mancude system whose saturated atom RDKit perceives
 as aromatic (a pyrrole-type N-H or N-R).
 
- (the Blue Book): "noncumulative double bonds are introduced
+(the Blue Book): "noncumulative double bonds are introduced
 into the completed fused system. Hydrogen atoms not attached to atoms connected
 by double bonds are denoted as indicated hydrogen atom(s)."
- (:14607): "In preferred IUPAC names, all indicated hydrogen atoms
+: "In preferred IUPAC names, all indicated hydrogen atoms
 must be cited when the names are constructed in accordance with the principles
 of fusion nomenclature".
 
@@ -46,7 +46,7 @@ ROWS = [
 ]
 
 # Boundaries: no indicated hydrogen in the mancude parent, or the
-# 'added indicated hydrogen' form,:3725), which this fix leaves alone.
+# 'added indicated hydrogen' form, which this fix leaves alone.
 UNCHANGED = [
     ("c1ncc2ccoc2n1", "furo[2,3-d]pyrimidine"),
     ("c1cc2ccoc2cn1", "furo[2,3-c]pyridine"),

@@ -4,7 +4,7 @@ A NEUTRAL hypervalent-iodine(III/V) SUBSTITUENT (real iodine(III) reagent chemis
 builds a CORRECT structure but the substituent suffix was misspelled: the parent
 ``λ3-iodane`` formed its ``-yl`` by stripping the whole ``ane`` (``iodyl``, which OPSIN
 rejects → the molecule abstained) instead of eliding only the final ``e``
-(``iodanyl``,.
+(``iodanyl``).
 
 Root cause (Task-0 producer trace, 2026-09-14): the producer is
 ``assembly/substituent_naming.py::parent_to_prefix``, via TWO branches —
@@ -43,8 +43,8 @@ RECLAIM_SMILES = [
     "CC1=CC(=CI=C(CC1)C)C(F)(F)I=C",                  # 162593342 difluoro(methylidene-λ3-iodanyl)
     "CC1[C@@H](C=C([C@@H]2CC2C1N)F)I=C",             # 163447970 methylidene-λ3-iodanyl (stereo)
     "C=IC(OC1=CN=C(N=C1)OC2=CCNC(N=C2)N)I=C",        # 164019062 di(methylidene-λ3-iodanyl)
-    "CC(C)C1(C=NC(C=NS1)(C)I(C)C)C",                  # 142900755 dimethyl-λ3-iodanyl (I(C)C frame)
-    "CI(C)N1CCCC(C1)OC(=O)NC2=CC=CC=C2C3=CC=CC=C3",  # 140973462 dimethyl-λ3-iodanyl (I(C)C frame)
+    "CC(C)C1(C=NC(C=NS1)(C)I(C)C)C",                  # 142900755 dimethyl-λ3-iodanyl  (I(C)C frame)
+    "CI(C)N1CCCC(C1)OC(=O)NC2=CC=CC=C2C3=CC=CC=C3",  # 140973462 dimethyl-λ3-iodanyl  (I(C)C frame)
     "CC1CCCCC(CC1)(N)I(C)C2CCCC2",                    # 163540094 cyclopentyl(methyl)-λ3-iodanyl
 ]
 
@@ -133,9 +133,9 @@ print(json.dumps({"name": name, "emits": emits, "rt_ok": rt_ok, "limit": limit,
 # (NO_VERIFIED_PIN); the strict path's name and the best-effort name carry the
 # 'iodanyl' spelling and round-trip.
 # The spelling checks of the label site (validation/pin_spelling.py) lower two more rows:
-# 'di(methylidene-λ3-iodanyl)' multiplies a substituted prefix, which takes 'bis' (a),
+# 'di(methylidene-λ3-iodanyl)' multiplies a substituted prefix, which takes 'bis' (
 # the Blue Book), and 'N-[(oxan-4-yl)methyl]-4-diphosphanyl-3-(methylidene-λ3-iodanyl)'
-# cites 'oxanylmethyl' before 'diphosphanyl' and 'methylideneiodanyl',:3477). Both
+# cites 'oxanylmethyl' before 'diphosphanyl' and 'methylideneiodanyl'. Both
 # names are correct and keep their best-effort tier with a full read-back.
 DEFAULT_TIER_DECLINES = frozenset({"CI(C)N1CCCC(C1)OC(=O)NC2=CC=CC=C2C3=CC=CC=C3",
                                    "C=IC(OC1=CN=C(N=C1)OC2=CCNC(N=C2)N)I=C",

@@ -10,12 +10,12 @@ stereocentre was silently DROPPED (the multi-centre branch's "missing beats
 wrong" fallback), shipping a stereo-incomplete, i.e. WRONG-diastereomer, prefix.
 
 The fix threads the producer's OWN carrier numbering (``pos_out``, free valence
-= 1 per through ``name_ring_system_substituent`` into the stereo
+= 1 per) through ``name_ring_system_substituent`` into the stereo
 emitter's ``located`` channel, so the descriptor is cited at the locant the name
 really used — never a re-derived BFS-from-attachment guess (the hazard).
 
-Rule (VERIFIED, ``the Blue Book Blue Book``, section heading
-``## **** NAMING OF STEREOISOMERS``): "When they relate to substituent
+Rule (VERIFIED, the Blue Book, section heading
+``## NAMING OF STEREOISOMERS``): "When they relate to substituent
 groups, they are cited at the front of the corresponding prefix. They are
 preceded by a numerical or letter locant to describe the position of the
 stereogenic unit *when such locants are present*." Its worked ``(PIN)``
@@ -163,11 +163,11 @@ class TestEmittedNameCarriesTheDescriptor:
         from orthonym.namer import Orthonym
         namer = Orthonym(style="pin")
         name = namer.name("CC(=O)N[C@@H](C)C1CCCCC1")
-        #: locant present in the prefix -> the descriptor is locanted.
+        # locant present in the prefix -> the descriptor is locanted.
         assert name == "N-[(1S)-1-cyclohexylethyl]acetamide", name
 
     def test_mononuclear_carrier_stays_unlocanted(self):
-        """ negative control — a prefix with NO locant must not acquire
+        """negative control — a prefix with NO locant must not acquire
         one (the '(R)-bromo(chloro)fluoromethane (PIN)' direction)."""
         from orthonym.assembly.substituent_naming import _add_substituent_stereo
         mol = _mol("CC(=O)NCc1ccccc1")
@@ -196,8 +196,8 @@ class TestChebi2364RoundTrips:
         name = namer.name_tiered(CHEBI_2364)["name"]
         assert name, "CHEBI:2364 must emit a best-effort name"
         # The carrier descriptor is the whole point of the fix. The ring takes its
-        # Hantzsch-Widman / retained name, the Blue Book; '2H-pyran (PIN)',
-        #:2164; '3,4-dihydro-2H-pyran-3-yl (preferred prefix)',:17317).
+        # Hantzsch-Widman / retained name (the Blue Book; '2H-pyran (PIN)',
+        #; '3,4-dihydro-2H-pyran-3-yl (preferred prefix)').
         assert "{(1S)-1-[(2S)-5-methyl-6-oxo-3,6-dihydro-2H-pyran-2-yl]ethyl}" \
             in name, name
 

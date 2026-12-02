@@ -1,12 +1,12 @@
 """The word 'hydrogen' (method (2)) in the name of the salt of a polybasic organic acid is no PIN.
 
- (the Blue Book): "Acid salts of polybasic organic acids are named in two ways: (1) by substitutive
+(the Blue Book): "Acid salts of polybasic organic acids are named in two ways: (1) by substitutive
 nomenclature in which the free acid is cited as a prefix to the name of the anion; (2) in the same way as the neutral
-salts, the remaining acid hydrogen atoms being indicated by the word 'hydrogen'... Method (1) generates preferred
-IUPAC names, except when the structure of the acid salt is unknown": 'potassium 6-carboxyhexanoate (PIN)' (:31602),
+salts, the remaining acid hydrogen atoms being indicated by the word 'hydrogen' ... Method (1) generates preferred
+IUPAC names, except when the structure of the acid salt is unknown": 'potassium 6-carboxyhexanoate (PIN)',
 not 'potassium hydrogen heptanedioate'. The drawing of a salt gives the site of the hydron (the 2026-09-30 ruling of
-the PIN class plan, Task 28). (:31620): the acid salts of organic derivatives of polybasic inorganic
-oxoacids, carbonic acid included, are named by method (2) in a PIN: 'sodium hydrogen carbonate (PIN)' (:31623),
+the PIN class plan, Task 28).: the acid salts of organic derivatives of polybasic inorganic
+oxoacids, carbonic acid included, are named by method (2) in a PIN: 'sodium hydrogen carbonate (PIN)',
 'potassium hydrogen methylphosphonate (PIN)'.
 
 Method (1) for a disulfonic acid and for a tricarboxylic acid on a chain is built: tests/unit/rules/test_sulfonate_acid_salt.py.
@@ -19,9 +19,9 @@ pytestmark = pytest.mark.opsin_gate
 
 
 @pytest.mark.parametrize("smiles,pin", [
-    ("OC(=O)CCCCCC(=O)[O-].[K+]", "potassium 6-carboxyhexanoate"),             # method (1),:31602
-    ("OC(=O)CCC(=O)[O-].[NH4+]", "ammonium 3-carboxypropanoate"),              # method (1),:31606
-    ("[Na+].OC(=O)[O-]", "sodium hydrogen carbonate"),                          #,:31623
+    ("OC(=O)CCCCCC(=O)[O-].[K+]", "potassium 6-carboxyhexanoate"),             # method (1)
+    ("OC(=O)CCC(=O)[O-].[NH4+]", "ammonium 3-carboxypropanoate"),              # method (1)
+    ("[Na+].OC(=O)[O-]", "sodium hydrogen carbonate"),                          #
     ("[O-]C(=O)CCC(=O)[O-].[Na+].[Na+]", "disodium butanedioate"),              # no hydrogen
 ])
 def test_method_1_and_the_inorganic_oxoacid_salts_keep_their_label(smiles, pin):
@@ -31,7 +31,7 @@ def test_method_1_and_the_inorganic_oxoacid_salts_keep_their_label(smiles, pin):
 
 @pytest.mark.parametrize("smiles,pin", [
     # a hydron written as a fragment of its own has no site: "the structure of the acid salt is unknown", method (2) is
-    # the PIN,:31608 'sodium hydrogen 2-(carboxylatomethyl)benzoate (PIN)')
+    # the PIN ('sodium hydrogen 2-(carboxylatomethyl)benzoate (PIN)')
     ("[K+].[H+].[O-]C(=O)CCCCCC(=O)[O-]", "potassium hydrogen heptanedioate"),
     ("[Na+].[H+].[O-]C(=O)Cc1ccccc1C(=O)[O-]", "sodium hydrogen 2-(carboxylatomethyl)benzoate"),
 ])

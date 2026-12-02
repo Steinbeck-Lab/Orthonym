@@ -1,8 +1,8 @@
 """The acyloxy prefix of a chain substituent whose acid side holds a ring ('{2-(benzoyloxy)ethyl}').
 
- "Esters cited as prefixes" (the Blue Book): an ester group R-CO-O- on the skeleton of a substituent is
-the 'acyloxy' prefix ('3-(benzoyloxy)propanoic acid (PIN)',:31711; '3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)',
-:31723). The acyloxy pass of ``substituent_naming._name_polyfunctional_acyclic_substituent_impl`` runs after the ring
+"Esters cited as prefixes" (the Blue Book): an ester group R-CO-O- on the skeleton of a substituent is
+the 'acyloxy' prefix ('3-(benzoyloxy)propanoic acid (PIN)'; '3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)',
+). The acyloxy pass of ``substituent_naming._name_polyfunctional_acyclic_substituent_impl`` runs after the ring
 branches of the chain are read, so a ring inside the acyl group was taken for a ring branch of the chain and the fragment
 declined. This pass consumes such a group first, as ``sulfur_acid_ester_prefixes.consume_sulfur_acid_oxy`` does for the
 sulfonic esters (program 11); an acyl group without a ring is left to the later pass.

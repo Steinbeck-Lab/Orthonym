@@ -1,6 +1,6 @@
 """A ring of a polycyclic system is never the benzene parent (large-polycycle plan, Task 3).
 
- "MONOCYCLIC HYDROCARBONS", (the Blue Book,:8073): "Benzene is the retained
+"MONOCYCLIC HYDROCARBONS", (the Blue Book): "Benzene is the retained
 name for C6H6". A six-ring that shares an atom with another ring belongs to a polycyclic system.
 Corannulene (C20H10) reached the benzene assembler: ``rules.benzene._preferred_benzene_parent_ring``
 picked one of its five rim six-rings, collected no substituent (the substituent walk stops at the
@@ -63,9 +63,9 @@ def test_is_benzene_ring(smiles, ring_is_benzene):
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("smiles,expected", [("Brc1ccccc1", "bromobenzene"),       # BB:2919 "(PIN)"
-                                             ("Cc1ccccc1", "toluene"),            # BB:8097 "(PIN)"
-                                             ("c1ccc(cc1)-c1ccccc1", "1,1'-biphenyl")])  # BB:2000; assembly rings stay isolated
+@pytest.mark.parametrize("smiles,expected", [("Brc1ccccc1", "bromobenzene"),       # the Blue Book "(PIN)"
+                                             ("Cc1ccccc1", "toluene"),            # the Blue Book "(PIN)"
+                                             ("c1ccc(cc1)-c1ccccc1", "1,1'-biphenyl")])  # the Blue Book; assembly rings stay isolated
 def test_benzene_parent_controls(smiles, expected):
     assert pin(smiles)["name"] == expected
 
@@ -98,7 +98,7 @@ SUFFIX_ROWS = {
 @pytest.mark.opsin_gate                 # with the validity gate off (the suite's default) the first chain candidate drops the hydroxymethyl
 @pytest.mark.parametrize("label", sorted(SUFFIX_ROWS))
 def test_the_chain_with_the_principal_group_stays_the_parent_of_a_fused_benzo_ring(label):
-    """ (the Blue Book, section `` SENIORITY ORDER FOR PARENT STRUCTURES``): "The senior parent
+    """(the Blue Book, section ``SENIORITY ORDER FOR PARENT STRUCTURES``): "The senior parent
     structure has the maximum number of substituents corresponding to the principal characteristic group (suffix)".
     The chain holds one -OH (or the carboxy group) and the ring system none, so the chain is the parent and the
     name ends in the suffix; a name that cites it as ``2-hydroxyethyl`` has no parent that carries a suffix."""

@@ -82,7 +82,7 @@ def test_a_name_that_leaves_out_a_configuration_inchi_sees_is_not_shipped(tier):
     # '(1R,2S)-2-methyl-1-phenylaziridine' is the input's, that of '(2S)-...' is not), so the name that leaves it
     # out is not the input: never shipped. The PIN tier declines; best-effort cites the nitrogen
     # (``assembly/aziridine_nitrogen.py``, 2026-11-10): from the CH2, the lone pair, C-2 and the phenyl run
-    # anticlockwise ('@'), Ph > C-2 > C-3 > lone pair, so N-1 is R, the Blue Book)
+    # anticlockwise ('@'), Ph > C-2 > C-3 > lone pair, so N-1 is R (the Blue Book)
     res = _row(ARYL_AZIRIDINE, tier)
     if tier == "pin":
         assert res.get("tier") == "abstain", res
@@ -94,7 +94,7 @@ def test_a_name_that_leaves_out_a_configuration_inchi_sees_is_not_shipped(tier):
 @pytest.mark.parametrize("smiles,name", [(STIBOLANE, STIBOLANE_NAME), (TELLURANE_OXIDE, TELLURANE_NAME)])
 def test_a_name_that_leaves_out_a_configuration_no_inchi_sees_is_shipped_below_the_pin(smiles, name):
     # Sb and Te: RDKit drops the tag and the standard InChI of the structure is the same with or without it, so no
-    # round trip refutes the name; it is not the PIN cites each stereogenic unit): best-effort ships
+    # round trip refutes the name; it is not the PIN (cites each stereogenic unit): best-effort ships
     # it flagged (the label it had before the check, systematic_verified or below), the default tier declines
     assert lpr.dropped_centres_invisible_to_inchi(smiles)
     row = _row(smiles, "best-effort")

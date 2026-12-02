@@ -4,9 +4,9 @@ A baseline is a run file of ``scripts/metal_panel.py`` made at the start commit 
 one JSON row per (input, tier). Three of them are the identity fixtures that every task editing
 shared code compares with, so that a metal not yet admitted keeps its names:
 
-* ``zinc`` ``tests/fixtures/zinc/baseline_zinc_<START>.jsonl`` the 87-pair zinc panel
-* ``other`` ``tests/fixtures/zinc/baseline_other_<START>.jsonl`` the 73-drawing other-metals panel
-* ``other98`` ``tests_local/fixtures/zinc/baseline_other98_<START>.jsonl`` the 98 non-zinc census rows
+* ``zinc``    ``tests/fixtures/zinc/baseline_zinc_<START>.jsonl``      the 87-pair zinc panel
+* ``other``   ``tests/fixtures/zinc/baseline_other_<START>.jsonl``     the 73-drawing other-metals panel
+* ``other98`` ``tests_local/fixtures/zinc/baseline_other98_<START>.jsonl``  the 98 non-zinc census rows
   (``tests_local`` is not published: a published test never asks for this kind)
 
 A row also carries the time the process took, the read-back, the structure class and the input's

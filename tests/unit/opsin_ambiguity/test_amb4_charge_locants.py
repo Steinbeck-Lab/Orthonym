@@ -1,6 +1,6 @@
-"""A charge suffix cites the locant of its charged atom,,.
+"""A charge suffix cites the locant of its charged atom.
 
- Citation of locants (the Blue Book): "In preferred IUPAC names, if any locants are
+Citation of locants (the Blue Book): "In preferred IUPAC names, if any locants are
 essential for defining the structure of the parent structure or of a unit of structure as defined
 by its appropriate enclosing marks, then all locants must be cited for the parent structure or
 that structural unit."
@@ -72,10 +72,10 @@ def test_charge_suffix_names_are_clean(smiles):
 def test_cation_suffix_cites_its_locant(smiles):
     # General rule for systematically naming cationic centers in parent hydrides
     # (the Blue Book): 'adding one or more hydrons to any position of a neutral parent hydride';
-    # examples '1-methylpyridin-1-ium (PIN)' and '1H-imidazol-3-ium (PIN)' (:41396).
-    # Specific method, general method (:41559): 'removal of one hydride ion... from any
-    # position of a parent hydride', 'furan-2-ylium (PIN)' (:41571).
-    # Diazonium ions (:41607): '2,4-dioxopentane-3-diazonium (PIN)'; the prefix
+    # examples '1-methylpyridin-1-ium (PIN)' and '1H-imidazol-3-ium (PIN)'.
+    # Specific method, general method: 'removal of one hydride ion ... from any
+    # position of a parent hydride', 'furan-2-ylium (PIN)'.
+    # Diazonium ions: '2,4-dioxopentane-3-diazonium (PIN)'; the prefix
     # 'diazonio' cites its locant as every prefix does.
     assert _CATION_LOCANT.search(name_row(smiles)["name"]), name_row(smiles)["name"]
 
@@ -87,7 +87,7 @@ def test_cation_suffix_cites_its_locant(smiles):
 def test_ring_anion_cites_the_locant_of_each_prefix(smiles, name):
     # Anions derived from parent hydrides and their derivatives (the Blue Book):
     # "locants identify positions of the negative charges"; the suffix cites locant 2, so
-    # (:2869, see above) cites every locant of the unit: the oxirane has two kinds of position
+    # (see above) cites every locant of the unit: the oxirane has two kinds of position
     assert name_row(smiles)["name"] == name
 
 
@@ -107,7 +107,7 @@ def test_default_tier_never_ships_an_ambiguous_ion_name(smiles):
     ("1,2-dihydro-9H-fluorene", "ylium"),
 ])
 def test_class_keyed_cation_suffix_declines_a_name_that_cites_locants(neutral, cls):
-    # (the Blue Book) and (:41609): the suffix is cited at the
+    # (the Blue Book) and: the suffix is cited at the
     # position of the cationic centre, which the numbering of the neutral name does not give
     assert apply_ion_suffix_to_name(neutral, 1, cation_class=cls) == ""
 
@@ -121,7 +121,7 @@ def test_class_keyed_cation_suffix_declines_a_name_that_cites_locants(neutral, c
 ])
 def test_class_keyed_cation_suffix_keeps_the_licensed_forms(neutral, cls, cation):
     # Specific method (the Blue Book): 'methylium (PIN)', 'cyclobutylium (PIN)';
-    # (:41613): 'methanediazonium (PIN)'; Acylium cations (:41621),:41623:
+    #: 'methanediazonium (PIN)'; Acylium cations,:
     # the 'oic acid' ending is replaced by 'oylium', so the name keeps the locants of the acid
     assert apply_ion_suffix_to_name(neutral, 1, cation_class=cls) == cation
 
@@ -138,10 +138,10 @@ def test_class_keyed_cation_suffix_keeps_the_licensed_forms(neutral, cls, cation
     ("[NH-]c1ccccc1", "benzenaminide"),
 ])
 def test_licensed_charge_names_stay(smiles, name):
-    # (the Blue Book), (:41613,:41615), (:41396),
-    # Cationic centers on characteristic groups (:41413): the cation of an amine, imine
+    # (the Blue Book),
+    # Cationic centers on characteristic groups: the cation of an amine, imine
     # or nitrile group is named on the neutral parent, whose name cites the locant of the group;
-    # Anions derived from amines and imines (:41047), 'benzenaminide (PIN)' (:41057):
+    # Anions derived from amines and imines, 'benzenaminide (PIN)':
     # one kind of position, or a cited locant
     assert name_row(smiles, tier="pin")["name"] == name
 
@@ -166,8 +166,8 @@ def test_primary_amine_anion_of_a_parent_with_several_positions_has_no_aminide_n
 ])
 def test_primary_amine_anion_of_a_substituted_parent_is_the_azanide_of_its_group(smiles, name):
     # Anionic centers on other characteristic groups (the Blue Book): "named on
-    # the basis of the corresponding anionic parent hydrides" ('acetylazanide (PIN)',:41079); the
-    # substituent group cites the locant of its free valence,:15814)
+    # the basis of the corresponding anionic parent hydrides" ('acetylazanide (PIN)'); the
+    # substituent group cites the locant of its free valence
     assert name_row(smiles)["name"] == name
 
 
@@ -196,9 +196,9 @@ def test_one_kind_of_substitutable_position(smiles, one_kind):
     ("C1=CC=C[CH+]C=C1", False),
 ])
 def test_ring_ylium_may_be_locant_free_only_on_a_bare_cycloalkane(smiles, licensed):
-    # Specific method (the Blue Book): hydride removed "from... a saturated
+    # Specific method (the Blue Book): hydride removed "from ... a saturated
     # monocyclic hydrocarbon" gives 'cyclobutylium (PIN)'; a ring that is not one takes the
-    # general method (:41559), which cites the position of the centre. This producer has no
+    # general method, which cites the position of the centre. This producer has no
     # locant for a substituent, so it also declines a substituted saturated monocycle
     # ('1-methylcyclobutylium' is the likely specific-method PIN: ASSUMED, follow-up)
     assert ring_ylium_may_be_locant_free(Chem.MolFromSmiles(smiles)) is licensed
@@ -218,8 +218,8 @@ def test_ring_ylium_may_be_locant_free_only_on_a_bare_cycloalkane(smiles, licens
 ])
 def test_ylium_centre_has_the_lowest_locant_whatever_the_order_of_the_atoms(smiles, name):
     # NUMBERING (the Blue Book), criterion (c) "principal characteristic groups and
-    # free valences (suffixes)" (:3256): the cumulative suffix 'ylium' Suffixes (2),
-    #:4777: "Cumulative suffixes are used to designate radicals, ions, radical ions") is
+    # free valences (suffixes)": the cumulative suffix 'ylium' (Suffixes (2),
+    #: "Cumulative suffixes are used to designate radicals, ions, radical ions") is
     # decided before unsaturation and the detachable prefixes. The same molecule has one name
     # whatever the order of the atoms of its SMILES (core principle 4).
     row = name_row(smiles)
@@ -236,7 +236,7 @@ def test_ylium_centre_has_the_lowest_locant_whatever_the_order_of_the_atoms(smil
 ])
 def test_chain_is_numbered_from_the_end_that_gives_the_ionic_centre_the_lowest_locant(
         smiles, chain, features, expected):
-    # NUMBERING (the Blue Book), criterion (c) (:3256): see the test above. The
+    # NUMBERING (the Blue Book), criterion (c): see the test above. The
     # direction the features carry does not know the charge; the chain has two directions.
     from orthonym.assembly.general_engine import _orient_chain_for_ionic_centres
     mol = Chem.MolFromSmiles(smiles)
@@ -247,8 +247,8 @@ def test_chain_is_numbered_from_the_end_that_gives_the_ionic_centre_the_lowest_l
 def test_terminal_ylium_of_an_unbranched_alkane_is_the_specific_method_name(smiles):
     # Specific method (the Blue Book): "Cations formed formally by the removal
     # of a hydride ion, H-, from a terminal atom of a saturated unbranched acyclic hydrocarbon
-    #... are named by replacing the 'ane' ending in the name of the parent hydride by the suffix
-    # 'ylium'"; 'propylium (PIN)' (:41557). OPSIN reads 'propylium' as ambiguous and gives the
+    # ... are named by replacing the 'ane' ending in the name of the parent hydride by the suffix
+    # 'ylium'"; 'propylium (PIN)'. OPSIN reads 'propylium' as ambiguous and gives the
     # right structure; the method names the terminal atom by definition.
     from orthonym.rules.ions import specific_method_cation_name
     from orthonym.validation.opsin_ambiguity import licensed_ambiguity
@@ -287,7 +287,7 @@ def test_specific_method_class_is_a_terminal_cation_of_an_unbranched_alkane(smil
 def test_zwitterion_cites_the_locant_of_the_cation_on_a_ring_parent(smiles, name, tier):
     # Citation of locants (the Blue Book, quoted above): the onium prefix of the
     # phenolate is one of several positions of the ring and is cited with its locant, the
-    # anionic carbon being C-1; the anion is the parent of a zwitterion /.
+    # anionic carbon being C-1; the anion is the parent of a zwitterion (/).
     row = assert_clean(smiles, tier=tier)
     assert row["name"] == name
 
@@ -317,8 +317,8 @@ def test_zwitterion_of_a_ring_carboxylate_cites_the_locant_of_the_cation(smiles,
      "3-(N,N-dimethylmethanaminiumyl)benzoate", "3-(trimethylazaniumyl)benzoate"),
 ])
 def test_zwitterion_of_benzoate_is_the_aminiumyl_pin_and_its_twin(smiles, pin, wider):
-    # The locant of the cation is cited as in the rows above, the Blue Book). The onium prefix of the
-    # PIN is '(N,N-dimethylmethanaminiumyl)' method (1) leads to the PIN,:42299;, example:42473), so
+    # The locant of the cation is cited as in the rows above (the Blue Book). The onium prefix of the
+    # PIN is '(N,N-dimethylmethanaminiumyl)' (method (1) leads to the PIN; example), so
     # the default tier ships the name pin_verified (ruling R5, RULINGS-ANION.md); the wider tiers spell the same atoms
     # '(trimethylazaniumyl)', which OPSIN 2.9.0 reads (validation/twin_spellings.py), without the PIN label.
     row = assert_clean(smiles)

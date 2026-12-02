@@ -1,7 +1,7 @@
 """The locant of the free valence of a retained fused hydrocarbon substituent.
 
- "General methodology for naming substituent groups" gives the free valence of a ring the lowest
-locant its numbering allows ('naphthalen-2-yl', never the equivalent '-6-yl'; the Blue Book heading,:15802). The
+"General methodology for naming substituent groups" gives the free valence of a ring the lowest
+locant its numbering allows ('naphthalen-2-yl', never the equivalent '-6-yl'; the Blue Book heading). The
 numbering of a retained fused hydrocarbon is fixed, so the locant is read off the tabulated
 numbering of ``POLYCYCLIC_DATA`` over every automorphism of the ring system
 (``polycyclics.get_polycyclic_iupac_locants``) and not off the alpha/beta heuristic of

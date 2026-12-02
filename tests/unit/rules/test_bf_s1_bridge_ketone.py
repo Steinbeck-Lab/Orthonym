@@ -1,11 +1,11 @@
 """A ketone on a saturated bridge atom of a bridged fused parent (slice S1, Task S1.8b).
 
- (the Blue Book): "As the formation of ketones is achieved by the
+(the Blue Book): "As the formation of ketones is achieved by the
 conversion of a methylene, >CH2, group into a >C=O group, the suffix 'one' with appropriate
 locants can be added to the name of parent hydrides having such groups." A carbon of a
 saturated bridge (methano, ethano) is such a >CH2 group, so no added hydrogen is needed
 ('1,2,3,4-tetrahydro-1,4-methanonaphthalen-9-one'). A ketone at a ring position of the
-fused parent needs indicated or added hydrogen (:28388,:24693): slice S3,
+fused parent needs indicated or added hydrogen (): slice S3,
 ``test_bf_s3_ring_ketones.py``, where the four rows this file declined before S3 are named.
 Every expected name was read back by OPSIN 2.9.0 to the input's full InChIKey (S1.8b, S3)."""
 import pytest
@@ -58,9 +58,9 @@ def test_bridge_ketone_is_the_verified_pin(smiles, name, tier):
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 def test_a_ring_ketone_is_the_verified_pin(tier):
-    # slice S3: (c) (:3256) puts the ketone in the ring (2 before the bridge's 9) and
-    # (:24695) adds the hydrogen at C1 ('3,4-dihydronaphthalen-1(2H)-one (PIN)',
-    #:3276)
+    # slice S3: puts the ketone in the ring (2 before the bridge's 9) and
+    # adds the hydrogen at C1 ('3,4-dihydronaphthalen-1(2H)-one (PIN)',
+    #)
     smiles, name = "O=C1CC2CCC1c1ccccc12", "3,4-dihydro-1,4-ethanonaphthalen-2(1H)-one"
     row = _row(smiles, tier)
     assert (row.get("name"), row["tier"]) == (name, "pin_verified"), row

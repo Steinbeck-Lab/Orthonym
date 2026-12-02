@@ -35,7 +35,7 @@ pytestmark = pytest.mark.unit
 
 
 # ---------------------------------------------------------------------------
-# the searches as they were: a recursion, one ``spend`` per frame (verbatim)
+# the searches as they were: a recursion, one ``spend()`` per frame (verbatim)
 # ---------------------------------------------------------------------------
 
 def _reference_components_outside(graph, visited, spend):

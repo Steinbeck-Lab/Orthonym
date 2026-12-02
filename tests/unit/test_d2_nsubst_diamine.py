@@ -1,12 +1,12 @@
 """D2: N-substituted acyclic diamines with numeric-superscript italic-N locants.
 
-Gap-fix D2 /: the acyclic secondary/tertiary amine
+Gap-fix D2 (/): the acyclic secondary/tertiary amine
 handler _assemble_amine_name was a SINGLE-nitrogen handler. For a diamine
 it walked only the first N and dropped the second N's substituent, producing
 a WRONG structure that suppressed to 'unknown'. Fix generalizes it to
 multi-N, mirroring the aromatic analog _name_substituted_benzenediamine.
 
-a phase Thread A, the Blue Book): the N-substituent locant of a
+a phase Thread A (the Blue Book): the N-substituent locant of a
 SIMPLE polyamine (all principal amine N on the parent chain) is the NUMERIC
 SUPERSCRIPT = the parent-hydride locant of the carbon the nitrogen attaches to
 (flattened N1, N2, N3), NOT a bare prime (N, N'). the Blue Book gives

@@ -54,7 +54,7 @@ def opsin_parse(name: str) -> str:
 
 @pytest.mark.integration
 class TestAcylaminoFormat:
-    """N-acyl prefixes use the amido form method (1) = PIN).
+    """N-acyl prefixes use the amido form (method (1) = PIN).
 
     Wave2 T1c: the method-(2) '(pentanoylamino)' forms were replaced by the
     preferred amido family (formamido/acetamido/{stem}anamido), which are

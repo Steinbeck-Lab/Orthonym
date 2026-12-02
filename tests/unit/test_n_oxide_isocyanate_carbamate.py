@@ -85,7 +85,7 @@ class TestIsocyanate:
         ("CCN=C=O", "isocyanatoethane"),
         ("CCCN=C=O", "1-isocyanatopropane"),
         ("CCCCN=C=O", "1-isocyanatobutane"),
-        # (the Blue Book,:26001): substitutive for an aryl parent too.
+        # (the Blue Book): substitutive for an aryl parent too.
         ("c1ccc(cc1)N=C=O", "isocyanatobenzene"),
     ])
     def test_isocyanate_pin_forms(self, smiles, expected):

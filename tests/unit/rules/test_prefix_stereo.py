@@ -1,6 +1,6 @@
 """The input's stereo composed with each descriptor at the front of the part it relates to (rules/prefix_stereo.py).
 
- NAMING OF STEREOISOMERS (the Blue Book,:44643): "When they relate to substituent groups, they are cited
+NAMING OF STEREOISOMERS (the Blue Book): "When they relate to substituent groups, they are cited
 at the front of the corresponding prefix. They are preceded by a numerical or letter locant to describe the position of
 the stereogenic unit when such locants are present".
 """
@@ -33,7 +33,7 @@ def test_a_substituent_double_bond_is_cited_at_the_front_of_its_prefix(best_effo
 def test_a_bare_descriptor_beside_locanted_ones_is_not_offered(best_effort):
     # CID10929611: '(R,S,1R,24S)-...' reads back only by the order in which OPSIN gives the bare descriptors to the
     # centres, so it is not offered. Since 2026-11-11 the CIP dialect judge names the molecule with every descriptor
-    # locanted (two of its units are decided by, which OPSIN lacks; test_cip_dialect.py)
+    # locanted (two of its units are decided by which OPSIN lacks; test_cip_dialect.py)
     row = best_effort.name_tiered(
         "C1C[C@H]2C3=NC4=CC5=C(C=C4N=C3[C@@H]1C6=NC(=C(N=C26)C#N)C#N)N=C7[C@@H]8CC[C@H](C7=N5)"
         "C9=NC(=C(N=C89)C#N)C#N")
@@ -42,7 +42,7 @@ def test_a_bare_descriptor_beside_locanted_ones_is_not_offered(best_effort):
 
 
 def test_a_block_inside_a_part_raises_the_marks_around_it():
-    # (BB 7446) nesting order; a descriptor block nests, BB 7478)
+    # (the Blue Book) nesting order; a descriptor block nests (the Blue Book)
     name = "4-(pent-2-en-1-yl)pyridine"
     assert _with_block(name, 3, "2E") == "4-[(2E)-pent-2-en-1-yl]pyridine"
 

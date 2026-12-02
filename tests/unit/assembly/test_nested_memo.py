@@ -122,9 +122,9 @@ def test_nested_name_compound_is_memoised_only_when_nested(monkeypatch):
     assert n.count("CC(=O)O") == 2
 
     n.clear()
-    # Simulate "inside an outer name": is_top_level_naming is len(visited)==0,
-    # and a real outer name adds the parent fragment's SMILES to visited before
-    # recursing (fragment_naming.py:723). start_naming_session resets visited, so
+    # Simulate "inside an outer name()": is_top_level_naming() is len(visited)==0,
+    # and a real outer name() adds the parent fragment's SMILES to visited before
+    # recursing (fragment_naming.py:723). start_naming_session() resets visited, so
     # add the marker AFTER it; open a memo scope for the nested memo to cache in.
     fnm.start_naming_session()
     fnm._get_visited().add("__outer_marker__")

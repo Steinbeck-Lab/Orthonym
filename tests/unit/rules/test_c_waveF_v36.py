@@ -157,7 +157,7 @@ class TestCanariesUnchanged:
     @pytest.mark.parametrize("smiles,expected", [
         ("c1ccccc1", "benzene"),
         ("Cc1ccccc1", "toluene"),
-        ("COc1ccccc1", "anisole"),  # a review RISK 7: bare anisole IS the PIN (the Blue Book / the Blue Book)
+        ("COc1ccccc1", "anisole"),  # a review RISK 7: bare anisole IS the PIN (the Blue Book)
         ("c1ccncc1", "pyridine"),
         ("CS(=O)c1ccccc1", "(methanesulfinyl)benzene"),
         ("c1ccc2ccccc2c1", "naphthalene"),

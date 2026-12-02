@@ -1,10 +1,10 @@
-"""Multiplicative nomenclature for symmetric bridge-linked molecules (IUPAC.
+"""Multiplicative nomenclature for symmetric bridge-linked molecules (IUPAC).
 
 Detects molecules with two or more identical parent structures connected by a
 polyvalent linking group (bridge) and produces multiplicative names like
 "4,4'-methylenedianiline" or "4,4'-oxydibenzoic acid".
 
-Three conditions for multiplicative naming (IUPAC:
+Three conditions for multiplicative naming (IUPAC):
     1. Two or more identical parent structures (verified by canonical SMILES)
     2. Connected by a polyvalent linking group (the bridge atom(s))
     3. Parent has a principal characteristic group (suffix-forming FG)
@@ -55,10 +55,10 @@ SATURATION_PREFIXES = [
 # ---------------------------------------------------------------------------
 
 # Single-atom bridge names
-# IUPAC: the divalent -S- multiplicative group is the preselected
-# prefix "sulfanediyl"; the legacy "thio" is deprecated (Blue Book.
+# IUPAC the divalent -S- multiplicative group is the preselected
+# prefix "sulfanediyl"; the legacy "thio" is deprecated (Blue Book).
 # The two-identical-ring monosulfide PIN is the *multiplicative* name, e.g.
-# c1ccccc1Sc1ccccc1 -> "1,1'-sulfanediyldibenzene" (Blue Book, line 27826:
+# c1ccccc1Sc1ccccc1 -> "1,1'-sulfanediyldibenzene" (Blue Book line 27826:
 # "1,1'-sulfanediyldibenzene (PIN) (not 1,1'-thiodibenzene)"), parallel to the
 # "1,1'-oxydibenzene" PIN (line 23921); the -O-O- / -S-S- analogues are likewise
 # multiplicative PINs (see the two-atom bridge table below for their cites).
@@ -72,34 +72,34 @@ _SINGLE_ATOM_BRIDGES: Dict[str, str] = {
 # Two-atom bridge patterns
 _TWO_ATOM_BRIDGES = [
     # (element1, element2, h_count1, h_count2, bridge_name)
-    ("C", "C", 2, 2, "ethane-1,2-diyl"),  # CH2-CH2 PIN; 'ethylene' is general-nomenclature only)
+    ("C", "C", 2, 2, "ethane-1,2-diyl"),  # CH2-CH2 (PIN; 'ethylene' is general-nomenclature only)
     # -FINAL I9: `vinylene` is a verbatim NON-PIN. The Blue Book's own
     # prefix table marks it so: `| ethene-1,2-diyl* (not<br>vinylene) | -CH=CH- |
     # |` (`the Blue Book`), and the stilbene entry gives the PIN
     # outright: `stilbene (ring substitution only) 1,1'-(ethene-1,2-diyl)dibenzene
-    # (PIN)` (`:16615`). The bridge carries locants, so the generic enclosure leg
+    # (PIN)` (`:16615`).  The bridge carries locants, so the generic enclosure leg
     # in `_assemble_multiplicative_name` parenthesises it, reproducing that PIN
     # exactly.
     ("C", "C", 1, 1, "ethene-1,2-diyl"),   # CH=CH
     # a phase.B audit-driven adds (internal notes-B.md ranks 1-2):
-    ("O", "O", 0, 0, "peroxy"),       # O-O; IUPAC; OPSIN multiRadicalSubstituents.xml line 53; internal notes-B.md #1
-    ("S", "S", 0, 0, "disulfanediyl"),# S-S; IUPAC; OPSIN multiRadicalSubstituents.xml; internal notes-B.md #2
+    ("O", "O", 0, 0, "peroxy"),       # O-O; IUPAC OPSIN multiRadicalSubstituents.xml line 53; internal notes-B.md #1
+    ("S", "S", 0, 0, "disulfanediyl"),# S-S; IUPAC OPSIN multiRadicalSubstituents.xml; internal notes-B.md #2
 ]
 
 # Multi-atom bridge names: (element, H_count, ring_neighbor_count) -> bridge_name
 # These handle star-topology bridges where 3+ identical parents radiate from
-# a single central atom (IUPAC.
+# a single central atom (IUPAC).
 _MULTI_BRIDGE_NAMES: Dict[Tuple[str, int, int], str] = {
     ("N", 0, 3): "nitrilo",           # N connecting 3 rings (trivalent)
     ("C", 1, 3): "methylidyne",       # CH connecting 3 rings (trivalent)
     ("C", 0, 4): "methanetetrayl",    # C connecting 4 rings (tetravalent)
     # a phase.B audit-driven add (internal notes-B.md rank 3):
-    ("P", 0, 3): "phosphinidyne",     # P connecting 3 rings (trivalent); IUPAC; OPSIN multiRadicalSubstituents.xml line 47; internal notes-B.md #3
+    ("P", 0, 3): "phosphinidyne",     # P connecting 3 rings (trivalent); IUPAC OPSIN multiRadicalSubstituents.xml line 47; internal notes-B.md #3
 }
 
 
 # a phase.B: _RETAINED_PARENT_NAMES (4-entry hardcoded dict) DELETED.
-# The registry-query layer below (_resolve_parent_name) replaces it. The
+# The registry-query layer below (_resolve_parent_name) replaces it.  The
 # global ALL_RETAINED_NAMES registry in data/retained_names.py is the
 # single source of truth (a phase reuse pattern). See
 # internal notes-B.md for the registry-coverage verification that confirms
@@ -175,7 +175,7 @@ def _is_pure_single_bond_assembly(mol) -> bool:
     """a phase.B: detect single-bond-joined identical rings (ring_assemblies territory).
 
     True iff every inter-ring-system connection in the molecule is a single
-    bond directly between two ring atoms with NO bridge atom. In that
+    bond directly between two ring atoms with NO bridge atom.  In that
     case the multiplicative path returns None and the cascade falls
     through to detect_ring_assembly (a phase's path).
 
@@ -244,26 +244,26 @@ def _is_pure_single_bond_assembly(mol) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Central-arene + acyclic identical arms (a)+(d) /
+# Central-arene + acyclic identical arms (+(d) /)
 # ---------------------------------------------------------------------------
 # A benzene ring bearing >=2 identical acyclic carboxylic-acid arms is a
 # multiplicative case where the ARM is the parent functional compound (acetic
-# acid, (d)) and the benzene is the central di-/poly-valent group:
-# OC(=O)Cc1cc(CC(=O)O)cc(CC(=O)O)c1
+# acid) and the benzene is the central di-/poly-valent group:
+#     OC(=O)Cc1cc(CC(=O)O)cc(CC(=O)O)c1
 # -> 2,2',2''-(benzene-1,3,5-triyl)triacetic acid (PIN, the Blue Book)
-# OC(=O)Cc1ccc(CC(=O)O)cc1
+#     OC(=O)Cc1ccc(CC(=O)O)cc1
 # -> 2,2'-(1,4-phenylene)diacetic acid (PIN, cf. the Blue Book)
 # Without this path, parent selection takes ONE acid arm and the symmetric
 # others are DROPPED (a constitutional undercount, defect V-8).
 #
 # Scope (fail closed otherwise -- never a wrong name):
-# * exactly one ring system, a bare benzene (6 aromatic carbons);
-# * every exocyclic ring substituent is an UNBRANCHED aliphatic carboxylic
-# acid -(CH2)k-COOH with k>=1 (the >=1 CH2 spacer is what distinguishes the
-# multiplicative acetic-acid arm from a ring-attached -COOH / -CONH2, which
-# stays the carbo* added-carbon suffix: benzene-1,3,5-tricarboxamide,
-# benzene-1,2-dicarboxylic acid);
-# * all arms identical; >=2 of them; no other substituents anywhere.
+#   * exactly one ring system, a bare benzene (6 aromatic carbons);
+#   * every exocyclic ring substituent is an UNBRANCHED aliphatic carboxylic
+#     acid -(CH2)k-COOH with k>=1 (the >=1 CH2 spacer is what distinguishes the
+#     multiplicative acetic-acid arm from a ring-attached -COOH / -CONH2, which
+#     stays the carbo* added-carbon suffix: benzene-1,3,5-tricarboxamide,
+#     benzene-1,2-dicarboxylic acid);
+#   * all arms identical; >=2 of them; no other substituents anywhere.
 
 # yl-multiplier for a poly-valent benzene central group (n>=3; n==2 is phenylene)
 _BENZENE_YL_MULTIPLIER = {3: "triyl", 4: "tetrayl", 5: "pentayl", 6: "hexayl"}
@@ -271,7 +271,7 @@ _BENZENE_YL_MULTIPLIER = {3: "triyl", 4: "tetrayl", 5: "pentayl", 6: "hexayl"}
 
 def _lowest_locant_set(ring_cyclic: List[int], attach_set: set) -> List[int]:
     """Lowest locant set for the attachment ring atoms, over the 12 dihedral
-    numberings of a 6-ring. Order-independent (deterministic) result."""
+    numberings of a 6-ring.  Order-independent (deterministic) result."""
     n = len(ring_cyclic)
     best: Optional[List[int]] = None
     for start in range(n):
@@ -288,7 +288,7 @@ def _lowest_locant_set(ring_cyclic: List[int], attach_set: set) -> List[int]:
 def _central_arene_substituent_name(
     ring_cyclic: List[int], attach_set: set
 ) -> Optional[str]:
-    """Name the central benzene group: divalent -> "1,x-phenylene"
+    """Name the central benzene group: divalent -> "1,x-phenylene" (
     preferred prefix), tri-/poly-valent -> "benzene-<locants>-triyl" etc."""
     locs = _lowest_locant_set(ring_cyclic, attach_set)
     if not locs:
@@ -306,11 +306,11 @@ def _central_arene_substituent_name(
 def _try_central_arene_acyclic_arms(mol) -> Optional[str]:
     """Multiplicative naming for a bare benzene bearing >=2 identical acyclic
     functional-parent arms (defect V-8; Wave2 extends the acid-only scope
-    to alcohol arms). Returns the PIN or ``None`` (fail closed).
+    to alcohol arms).  Returns the PIN or ``None`` (fail closed).
 
-    2,2',2''-(benzene-1,3,5-triyl)triacetic acid (d));
+    2,2',2''-(benzene-1,3,5-triyl)triacetic acid;
     (benzene-1,3,5-triyl)trimethanol / (benzene-1,4-diyl)dimethanol
-    ; mononuclear methanol units carry no locants, cf. the BB
+    (mononuclear methanol units carry no locants, cf. the BB
     "[oxydi(pyridazine-4,3,5-triyl)]tetramethanol" witness).
     """
     ring_info = mol.GetRingInfo()
@@ -412,17 +412,17 @@ def _acyclic_arm_parent_and_locant(mol, attach_carbon: int, bridge_idx: int,
     Scope (fail-closed -> None otherwise): an unbranched carbon chain whose two
     ends are exactly {PCG carbon, bridge-attach carbon}; the only functional
     atoms are the single PCG (carboxylic acid -OH/=O, or alcohol -OH; with
-    ``allow_amine`` also a terminal -NH2). The PCG carbon is numbered 1
-    (lowest locant), so the bridge attaches at C(chain length). Examples:
-    HO-CH2-CH2-* -> ("ethan-1-ol", 2); HOOC-CH2-* -> ("acetic acid", 2);
-    H2N-CH2-CH2-* -> ("ethan-1-amine", 2) [allow_amine only]. Tight by
+    ``allow_amine`` also a terminal -NH2).  The PCG carbon is numbered 1
+    (lowest locant), so the bridge attaches at C(chain length).  Examples:
+    HO-CH2-CH2-* -> ("ethan-1-ol", 2);  HOOC-CH2-* -> ("acetic acid", 2);
+    H2N-CH2-CH2-* -> ("ethan-1-amine", 2) [allow_amine only].  Tight by
     design (Risk R1: MULTIPLICATIVE@900 fires before GENERAL, so this
     must never claim an ordinary ester/ether).
 
     ``allow_amine`` is opt-in for the CHALCOGEN bridges ONLY (BB
     verbatim: "2,2'-oxydi(ethan-1-amine)" (PIN)); the N bridges must never
     pass it — with amine arms the substitutive polyamine parent is the PIN
-     max-suffix rule; BB: diethylenetriamine names as a
+    (max-suffix rule; BB diethylenetriamine names as a
     diamine, "not 2,2'-azanediyldi(ethan-1-amine)").
     """
     if mol.GetAtomWithIdx(attach_carbon).GetSymbol() != 'C':
@@ -449,7 +449,7 @@ def _acyclic_arm_parent_and_locant(mol, attach_carbon: int, bridge_idx: int,
         return None
     # Wave2 hardening: the '{stem}anoic acid'/'{stem}an-1-ol' arm name
     # asserts a SATURATED, uncharged chain — any C=C/C#C or formal charge in
-    # the arm would be silently dropped by the name. Fail closed instead.
+    # the arm would be silently dropped by the name.  Fail closed instead.
     for a in arm:
         if mol.GetAtomWithIdx(a).GetFormalCharge() != 0:
             return None
@@ -489,11 +489,11 @@ def _acyclic_arm_parent_and_locant(mol, attach_carbon: int, bridge_idx: int,
         if pcg in ('acid', 'acyl_halide'):
             # A 1-carbon acid arm is the COOH carbon itself attached to the
             # bridge — carboxy-on-parent territory (benzoic/carbonic class),
-            # never a 'methanoic acid' multiplicative unit. Fail closed.
+            # never a 'methanoic acid' multiplicative unit.  Fail closed.
             return None
-        # Mononuclear unit: locant omitted; BB
+        # Mononuclear unit: locant omitted (BB
         # '[oxydi(pyridazine-4,3,5-triyl)]tetramethanol' carries no unit
-        # locants). attach_locant=None signals the elision to the assembler.
+        # locants).  attach_locant=None signals the elision to the assembler.
         return ("methanol" if pcg == 'ol' else "methanamine"), None
     else:
         # PCG at one terminus (C1), bridge attachment at the other (C n).
@@ -519,18 +519,18 @@ def _try_acyclic_heteroatom_bridge(mol) -> Optional[str]:
 
     OCCSCCO -> 2,2'-sulfanediyldi(ethan-1-ol);
     OC(=O)COCC(=O)O -> 2,2'-oxydiacetic acid;
-    OC(=O)CNCC(=O)O -> 2,2'-azanediyldiacetic acid (Wave2 T5a,
+    OC(=O)CNCC(=O)O -> 2,2'-azanediyldiacetic acid (Wave2 T5a
     azanediyl; BB sibling "3,3'-azanediyldipropanenitrile" (PIN));
     OCCNCCO -> 2,2'-azanediyldi(ethan-1-ol).
 
     Fail-closed (Risk R1): the bridge is a single non-ring O/S/NH with exactly
     two acyclic-carbon neighbours, the two arms are identical, and each arm is
     a linear chain with a single terminal PCG (handled by
-    _acyclic_arm_parent_and_locant). Returns None for everything else (e.g.
+    _acyclic_arm_parent_and_locant).  Returns None for everything else (e.g.
     diethyl ether has no PCG; 2-ethoxyethanol's arms differ) so the GENERAL
-    pipeline keeps ownership and no ester is ever stolen. The arm namer's
+    pipeline keeps ownership and no ester is ever stolen.  The arm namer's
     acid/ol-only scope keeps the NH bridge away from polyamine parents where
-    substitutive names are the PINs (BB: diethylenetriamine is a
+    substitutive names are the PINs (BB diethylenetriamine is a
     diamine parent, "not 2,2'-azanediyldi(ethan-1-amine)").
     """
     ring_atoms = {a for ring in mol.GetRingInfo().AtomRings() for a in ring}
@@ -590,13 +590,13 @@ def _try_acyclic_nitrilo_bridge(mol) -> Optional[str]:
     (Wave2 T5a; star topology, acyclic sibling of the ring-path
     nitrilo in _try_multi_atom_bridges):
 
-    N(CH2COOH)3 -> 2,2',2''-nitrilotriacetic acid (BB;
-    N(CCO)3 -> 2,2',2''-nitrilotri(ethan-1-ol) (BB, PIN).
+    N(CH2COOH)3 -> 2,2',2''-nitrilotriacetic acid (BB);
+    N(CCO)3 -> 2,2',2''-nitrilotri(ethan-1-ol) (BB PIN).
 
     Fail-closed: bare uncharged non-ring N with exactly three acyclic-carbon
     neighbours; all three arms resolve to the SAME (parent, locant) via the
-    strict linear-arm namer. Amine-arm cases never arrive here (the arm
-    namer is acid/ol-only), so polyamine parents max-suffix rule)
+    strict linear-arm namer.  Amine-arm cases never arrive here (the arm
+    namer is acid/ol-only), so polyamine parents (max-suffix rule)
     are never stolen.
     """
     ring_atoms = set()
@@ -607,7 +607,7 @@ def _try_acyclic_nitrilo_bridge(mol) -> Optional[str]:
         idx = atom.GetIdx()
         if idx in ring_atoms:
             continue
-        # P sibling (Wave2 completion, (d)):
+        # P sibling (Wave2 completion):
         # P(CH2COOH)3 -> 2,2',2''-phosphanetriyltriacetic acid (BB verbatim).
         if atom.GetSymbol() not in ('N', 'P') or atom.GetTotalNumHs() != 0:
             continue
@@ -641,20 +641,20 @@ def _try_diamine_dinitrilo_bridge(mol) -> Optional[str]:
     The composite central group is ``{alkane}-1,m-diyldinitrilo``; the four
     identical arms are the multiplied parent:
 
-        EDTA OC(=O)CN(CC(=O)O)CCN(CC(=O)O)CC(=O)O ->
+        EDTA  OC(=O)CN(CC(=O)O)CCN(CC(=O)O)CC(=O)O ->
             2,2',2'',2'''-(ethane-1,2-diyldinitrilo)tetraacetic acid
-        PDTA OC(=O)CN(CC(=O)O)CCCN(CC(=O)O)CC(=O)O ->
+        PDTA  OC(=O)CN(CC(=O)O)CCCN(CC(=O)O)CC(=O)O ->
             2,2',2'',2'''-(propane-1,3-diyldinitrilo)tetraacetic acid
 
     This is the four-fold multiplicative name, and is the PIN by DERIVATION:
-     (the Blue Book) makes multiplicative nomenclature senior to
+    (the Blue Book) makes multiplicative nomenclature senior to
     substitutive for repeated senior parents; (the Blue Book)
     multiplies the MORE numerous parent (four acetic-acid units, not two
     glycine units), and its own worked example (the Blue Book) is EDTA.
     Note: the BB gives this name as its worked example but attaches NO explicit
-    (PIN) tag in any of its four occurrences (:7669/:21586/:29809/:29970), and
+    (PIN) tag in any of its four occurrences, and
     always pairs it with the glycine-based ``N,N'-(ethane-1,2-diyl)bis[N-
-    (carboxymethyl)glycine]``. So the PIN status here is DERIVED from the two
+    (carboxymethyl)glycine]``.  So the PIN status here is DERIVED from the two
     rules above, not read from a verbatim (PIN)-tagged string.
 
     Fail-closed (never a wrong name): exactly two bare uncharged non-ring N
@@ -662,8 +662,8 @@ def _try_diamine_dinitrilo_bridge(mol) -> Optional[str]:
     single unbranched all-CH2 chain (m>=1) attached at its two TERMINI; the two
     remaining arms on each N all resolve to the SAME (parent, locant) via the
     strict linear-arm namer (acid/ol only -- amine arms decline, the
-    polyamine-parent trap of; and the whole molecule is exactly
-    {2 N + chain + 4 arms}. Anything else -> None.
+    polyamine-parent trap of); and the whole molecule is exactly
+    {2 N + chain + 4 arms}.  Anything else -> None.
     """
     ring_atoms = set()
     for ring in mol.GetRingInfo().AtomRings():
@@ -726,8 +726,8 @@ def _try_diamine_dinitrilo_bridge(mol) -> Optional[str]:
     if len(arm_carbons) != 4:
         return None
 
-    # All four arms must resolve to the SAME (parent, locant). Amine arms
-    # never allowed (polyamine-parent trap, -- allow_amine=False.
+    # All four arms must resolve to the SAME (parent, locant).  Amine arms
+    # never allowed (polyamine-parent trap) -- allow_amine=False.
     resolved = [
         _acyclic_arm_parent_and_locant(mol, ac, hub, allow_amine=False)
         for hub, ac in arm_carbons
@@ -754,7 +754,7 @@ def _try_diamine_dinitrilo_bridge(mol) -> Optional[str]:
     if covered != heavy_all:
         return None
 
-    # Compose the composite central group name. The two hubs sit on the two
+    # Compose the composite central group name.  The two hubs sit on the two
     # termini of the m-carbon chain, so the alkanediyl locants are the lowest
     # set {1, m}: ethane-1,2-diyl, propane-1,3-diyl, butane-1,4-diyl.
     stem = get_chain_prefix(m)
@@ -814,22 +814,22 @@ def _group14_hydride_unit_name(canon_smiles: str) -> Optional[str]:
 
 _G14_HYDRIDE_STEMS = {'Si': 'silane', 'Ge': 'germane',
                       'Sn': 'stannane', 'Pb': 'plumbane'}
-# seniority of Group-14 parent hydrides (the Blue Book-18205):
-# Si > Ge > Sn > Pb (most senior first). Lower rank value = MORE senior.
+# seniority of Group-14 parent hydrides (the Blue Book):
+# Si > Ge > Sn > Pb (most senior first).  Lower rank value = MORE senior.
 _G14_SENIORITY_RANK = {'Si': 0, 'Ge': 1, 'Sn': 2, 'Pb': 3}
 # v52 P02T2 (Table 28.1): basic multiplying prefixes past
 # deca, no terminal-vowel elision before the consonant
 # stem ('trideca' + 'stannane' -> 'tridecastannane').
 _G14_CHAIN_MULT = multiplier_table(15)
 
-# a phase (a)): a MONONUCLEAR Group-14 hydride cited as a
-# multiplicative parent unit ('silane', 'trimethylsilane',...) takes bis/tris,
-# NOT di/tri. (a) Note lists Si/Ge/Sn/Pb explicitly: 'disilane' and
+# a phase: a MONONUCLEAR Group-14 hydride cited as a
+# multiplicative parent unit ('silane', 'trimethylsilane', ...) takes bis/tris,
+# NOT di/tri. Note lists Si/Ge/Sn/Pb explicitly: 'disilane' and
 # 'trisilane' already name the CATENATED polynuclear hydrides (H3Si-SiH3,
 # H3Si-SiH2-SiH3), so 'di(silane)'/'tri(silane)' would be ambiguous and the
 # complex prefix is mandatory -> bis(silane)/tris(silane) (the Blue Book,
 # (benzene-1,3,5-triyl)tris(silane) (PIN)) and bis(trimethylsilane)
-# (the Blue Book). The methyl-substituted parents substitution on
+# (the Blue Book). The methyl-substituted parents (substitution on
 # the silane parent hydride) are enumerated to the count the unit namer emits.
 _METHYL_UNIT_PREFIXES = ('', 'methyl', 'dimethyl', 'trimethyl')
 _G14_MONONUCLEAR_HYDRIDE_PARENTS = frozenset(
@@ -838,9 +838,9 @@ _G14_MONONUCLEAR_HYDRIDE_PARENTS = frozenset(
     for mp in _METHYL_UNIT_PREFIXES
 )
 
-# v50 A4 / (a) Note, the Blue Book): a MONONUCLEAR Group-15
+# v50 A4 (/ Note, the Blue Book): a MONONUCLEAR Group-15
 # (pnictogen) hydride cited as a multiplicative parent unit ('phosphane',
-# 'arsane',...) likewise takes bis/tris, NOT di/tri — 'diphosphane'/'triphosphane'
+# 'arsane', ...) likewise takes bis/tris, NOT di/tri — 'diphosphane'/'triphosphane'
 # already name the CATENATED hydrides (H2P-PH2, H2P-PH-PH2), so the complex prefix
 # is mandatory: (butane-1,2,4-triyl)tris(phosphane) (PIN, the Blue Book),
 # (1,2-phenylene)bis(arsane) (PIN, the Blue Book).
@@ -852,18 +852,18 @@ _PNICTOGEN_MONONUCLEAR_HYDRIDE_PARENTS = frozenset(
 
 
 def name_free_homonuclear_group14_hydride(mol) -> Optional[str]:
-    """Free-molecule homonuclear Group-14 catenated parent hydride /
-    : n identical Si/Ge/Sn/Pb atoms in an unbranched, fully-H-saturated,
+    """Free-molecule homonuclear Group-14 catenated parent hydride (/
+    ): n identical Si/Ge/Sn/Pb atoms in an unbranched, fully-H-saturated,
     standard-valence chain -> di/tri/...+stem, with the ene/yne
     modification for a 2-atom unsaturated chain::
 
-        [SiH3][SiH3] -> disilane
-        [SiH3][SiH2][SiH3] -> trisilane
-        [GeH3][GeH3] -> digermane
-        [GeH2]=[GeH2] -> digermene, BB 38147)
-        [SiH2]=[SiH2] -> disilene
+        [SiH3][SiH3]        -> disilane
+        [SiH3][SiH2][SiH3]  -> trisilane
+        [GeH3][GeH3]        -> digermane
+        [GeH2]=[GeH2] -> digermene (the Blue Book)
+        [SiH2]=[SiH2]       -> disilene
 
-    v52 P02T2, the Blue Book verbatim "1-methyltridecastannane (PIN)"):
+    v52 P02T2 (the Blue Book verbatim "1-methyltridecastannane (PIN)"):
     simple unbranched-alkyl substituents on the backbone are also admitted,
     e.g. [CH3][SnH2]x12[SnH3] -> 1-methyltridecastannane. The parent is still
     the longest homogeneous Group-14 chain (backbone shape/branch/unsaturation
@@ -1001,7 +1001,7 @@ def name_free_homonuclear_group14_hydride(mol) -> Optional[str]:
 
         # Every atom in the component must be a clean, saturated, standard-
         # valence carbon, and the component must be a single unbranched chain
-        # rooted at attach_carbon "simple unbranched alkyl" --
+        # rooted at attach_carbon ("simple unbranched alkyl" --
         # branched substituents fail closed).
         comp_set = set(comp)
         c_deg = {}
@@ -1054,7 +1054,7 @@ def name_free_homonuclear_group14_hydride(mol) -> Optional[str]:
 
     # Lowest locants to the substituent set, over both backbone
     # numbering directions. A genuine tie on that locant SET falls to
-    # (g) (the Blue Book "3-ethyl-5-methylheptane (PIN) not
+    # (the Blue Book "3-ethyl-5-methylheptane (PIN) not
     # 5-ethyl-3-methylheptane"): lowest locant to the substituent cited first
     # alphabetically -- so build the citation-order locant sequence with the
     # SAME sort key used below for the prefix block (sorted(by_name)) and use
@@ -1080,16 +1080,16 @@ def name_free_homonuclear_group14_hydride(mol) -> Optional[str]:
     for locs in by_name.values():
         locs.sort()
 
-    # (b) (the Blue Book verbatim "The locant '1' is omitted:... (b) in
+    # (the Blue Book verbatim "The locant '1' is omitted: ... (b) in
     # monosubstituted homogeneous chains consisting of only two identical
     # atoms"). A 2-atom Group-14 chain bearing exactly ONE substituent is that
     # case: methyldisilane, NOT 1-methyldisilane. 3+-atom chains and 2-atom
-    # MULTI-substituted chains keep every locant deny-default).
+    # MULTI-substituted chains keep every locant (deny-default).
     omit_locant_one = (n == 2 and len(substituents) == 1)
 
     # (the Blue Book verbatim "All locants are omitted in compounds or
     # substituent groups in which all substitutable positions are completely
-    # substituted or modified... in the same way"): every hydrogen of the
+    # substituted or modified ... in the same way"): every hydrogen of the
     # parent hydride replaced by the SAME alkyl -> no locants at all
     # ('hexamethyldisilane', not '1,1,1,2,2,2-hexamethyldisilane'). The licence
     # is decided by the shared hydrogen-counting predicate over the parent
@@ -1134,7 +1134,7 @@ def name_free_homonuclear_group14_hydride(mol) -> Optional[str]:
 
 def _try_group14_hydride_bridge(mol) -> Optional[str]:
     """CH2 joining two identical unbranched Group-14 catenated hydrides at
-    their TERMINAL atoms (b), BB verbatim):
+    their TERMINAL atoms (BB verbatim):
     [SiH3][SiH2]C[SiH2][SiH3] -> 1,1'-methylenebis(disilane).
 
     Fail-closed: acyclic CH2 bridge, both neighbours Si/Ge/Sn/Pb, identical
@@ -1205,7 +1205,7 @@ def _walk_homogeneous_chalcogen_arm(mol, start: int, bridge: int):
 
 
 def _try_methylene_bis_polychalcogen(mol) -> Optional[str]:
-    """ (BB 39379): a central -CH2- linking two IDENTICAL homogeneous
+    """(the Blue Book): a central -CH2- linking two IDENTICAL homogeneous
     chalcogen-chain parent hydrides (n>=3) at their terminal chalcogen ->
     ``1,1'-methylenebis(trisulfane)`` (HS-S-S-CH2-S-S-SH). Sibling of
     _try_group14_hydride_bridge; the divalent central 'methylene' is.
@@ -1251,7 +1251,7 @@ def _try_methylene_bis_polychalcogen(mol) -> Optional[str]:
 
 
 def _try_azanediyl_methylene_phosphonic(mol) -> Optional[str]:
-    """ Note: OP(=O)(O)CNCP(=O)(O)O ->
+    """Note: OP(=O)(O)CNCP(=O)(O)O ->
     [azanediylbis(methylene)]bis(phosphonic acid) (BB verbatim — the
     composite central group takes no separate prefixes and the phosphonic
     acid unit carries no locants).
@@ -1304,17 +1304,17 @@ _LINKED_PHOSPHONIC_CACHE: Dict[str, Optional[str]] = {}
 def _try_linked_phosphonic_acids(mol) -> Optional[str]:
     """ "Substitution of mononuclear noncarbon oxoacids with hydrogen
     atoms attached to the central atom" (the Blue Book): an organyl group
-    substitutes the phosphonic acid; the acid is not a suffix (:35457 Note, the
-    suffix method 'has been rejected';:35461 "ethylphosphonic acid (PIN) (not
+    substitutes the phosphonic acid; the acid is not a suffix (Note, the
+    suffix method 'has been rejected'; "ethylphosphonic acid (PIN) (not
     ethanephosphonic acid)"). Two or more phosphonic acid groups on one carbon
     linking group are identical parent structures joined by a di- or polyvalent
-    group: multiplicative nomenclature, (:23178) -- ':5854
+    group: multiplicative nomenclature, -- ':5854
     [azanediylbis(methylene)]bis(phosphonic acid) (PIN)', ':35472
-    (naphthalene-2,6-diyl)bis(phosphonous acid) (PIN)',:7148 'bis(phosphonic
-    acid)... describes two phosphonic acids... diphosphonic acid describes the
+    (naphthalene-2,6-diyl)bis(phosphonous acid) (PIN)', 'bis(phosphonic
+    acid) ... describes two phosphonic acids ... diphosphonic acid describes the
     acid (HO)(O)PH-O-PH(O)(OH)'. The linking group is named as a substituent
     group with free valences ('-CH2- methylene (preferred prefix) (not
-    methanediyl)':5188; 'benzene-1,2-diyl' not recommended:16282, the
+    methanediyl)'; 'benzene-1,2-diyl' not recommended, the
     phenylene prefix instead).
 
     The linking group and its numbering come from a surrogate in which every
@@ -1357,7 +1357,7 @@ def _try_linked_phosphonic_acids(mol) -> Optional[str]:
 
 
 def _try_phosphanetriyl_methylene_oxoacid(mol) -> Optional[str]:
-    """ / (the Blue Book, verbatim (PIN)):
+    """/ (the Blue Book, verbatim (PIN)):
     P(CH2-P(=O)(OH)2)3 -> [phosphanetriyltris(methylene)]tris(phosphonic acid);
     N(CH2-P(=O)(OH)2)3 -> [nitrilotris(methylene)]tris(phosphonic acid) (ATMP,
     aminotris(methylenephosphonic acid)).
@@ -1366,30 +1366,30 @@ def _try_phosphanetriyl_methylene_oxoacid(mol) -> Optional[str]:
     ([azanediylbis(methylene)]bis(phosphonic acid), the Blue Book): an acyclic
     trivalent pnictogen HUB (P or N) whose three neighbours are each a -CH2-
     (methylene) leading to an identical neutral phosphonic-acid terminus
-    -P(=O)(OH)2. The central group is 'phosphanetriyl' for a P hub and
-    'nitrilo' for an N hub / Table 15.1); everything else about
+    -P(=O)(OH)2.  The central group is 'phosphanetriyl' for a P hub and
+    'nitrilo' for an N hub (/ Table 15.1); everything else about
     the recognizer and the assembled name is shared.
 
     Why a dedicated handler and not _try_acyclic_nitrilo_bridge: in
     phosphanetriyltriacetic acid (P(CH2COOH)3) the arm CH2 is absorbed as
     C2 of the *acetic-acid* parent, so the central group is the bare
-    'phosphanetriyl'. Here the parent is *phosphonic acid* -- a single-P
+    'phosphanetriyl'.  Here the parent is *phosphonic acid* -- a single-P
     parent that CANNOT absorb the carbon -- so each CH2 must surface in the
-    composite central group as a 'methylene' concatenation:
+    composite central group as a 'methylene' (concatenation:
     'phosphanetriyl' + group-multiplier + 'methylene'), which
     _try_acyclic_nitrilo_bridge never emits.
 
     Exact-shape fail-closed recognizer (0-wrong): a bare uncharged non-ring
     trivalent P hub bonded to exactly three CH2 arms, each CH2 bonded only to
     the hub and to a neutral P(=O)(OH)2, with those atoms accounting for
-    every heavy atom in the molecule. Any other hub/arm shape -> None."""
+    every heavy atom in the molecule.  Any other hub/arm shape -> None."""
     from ..assembly.naming_utils import COMPLEX_MULTIPLIERS
 
     heavy_all = {a.GetIdx() for a in atoms_of(mol) if a.GetAtomicNum() > 1}
 
     for atom in atoms_of(mol):
         # Hub: bare uncharged non-ring trivalent pnictogen (P or N), three
-        # carbon neighbours. P -> 'phosphanetriyl', N -> 'nitrilo' (ATMP).
+        # carbon neighbours.  P -> 'phosphanetriyl', N -> 'nitrilo' (ATMP).
         if atom.GetSymbol() not in ('P', 'N') or atom.GetTotalNumHs() != 0:
             continue
         if atom.IsInRing() or atom.GetFormalCharge() != 0:
@@ -1442,10 +1442,10 @@ def _try_phosphanetriyl_methylene_oxoacid(mol) -> Optional[str]:
             # COMPLEX_MULTIPLIERS[3] == 'tris'); `continue` rather than abort the
             # whole hub scan should that invariant ever be loosened.
             continue
-        #: central group = central-hub name + group-multiplier
+        # central group = central-hub name + group-multiplier
         # + 'methylene'; the composite (parenthesised) central group moves up
         # to square brackets. The phosphonic-acid parent unit
-        # takes the group multiplier in parentheses / (e)).
+        # takes the group multiplier in parentheses (/).
         # No space: the ']' and 'tris(' join directly, matching the unspaced
         # plain-text sibling the Blue Book ([azanediylbis(methylene)]bis(phosphonic
         # acid)); the space at the Blue Book is a LaTeX \begin{array}
@@ -1458,10 +1458,10 @@ def _try_phosphanetriyl_methylene_oxoacid(mol) -> Optional[str]:
 
 def _try_triyl_two_atom_bridge(mol, ring_atoms: set) -> Optional[str]:
     """Two-carbon central unit carrying THREE identical ring parents
-     /:
+    (/):
 
     (HOOC-C6H4-)2CH-CH2-C6H4-COOH -> 4,4',4''-(ethane-1,1,2-triyl)tribenzoic
-    acid; (H2N-C6H4-)2C=CH-C6H4-NH2 -> 4,4',4''-(ethene-1,1,2-triyl)trianiline.
+    acid;  (H2N-C6H4-)2C=CH-C6H4-NH2 -> 4,4',4''-(ethene-1,1,2-triyl)trianiline.
 
     Fail-closed: both bridge carbons non-ring/neutral, ring-attachment
     pattern (2,1), no other heavy substituents, all three fragments
@@ -1537,7 +1537,7 @@ def _try_triyl_two_atom_bridge(mol, ring_atoms: set) -> Optional[str]:
 
 def _try_methylenebis_oxy_bridge(mol, ring_atoms: set) -> Optional[str]:
     """Composite O-CH2-O central bridge joining two identical ring parents
-    (Wave-2 completion C,: Oc1ccc(OCOc2ccc(O)cc2)cc1 ->
+    (Wave-2 completion C): Oc1ccc(OCOc2ccc(O)cc2)cc1 ->
     4,4'-[methylenebis(oxy)]diphenol (BB verbatim).
 
     Fail-closed: central non-ring neutral CH2 with exactly two non-ring
@@ -1658,8 +1658,8 @@ def _try_oxybis_azanylylidenemethanylylidene_bridge(
 
 
 _CHALCOGEN_BIS_METHYLENE = {
-    # (BB 5242): '-CH2-O-CH2- oxybis(methylene) (preferred
-    # prefix)'; S-analog family (BB 16256).
+    # (the Blue Book): '-CH2-O-CH2- oxybis(methylene) (preferred
+    # prefix)'; S-analog family (the Blue Book).
     'O': 'oxybis(methylene)',
     'S': 'sulfanediylbis(methylene)',
 }
@@ -1667,14 +1667,14 @@ _CHALCOGEN_BIS_METHYLENE = {
 
 def _try_chalcogenbis_methylene_bridge(mol, ring_atoms: set) -> Optional[str]:
     """Composite CH2-X-CH2 central bridge (X = O/S) joining two identical
-    ring parents (w2f p1, /:
+    ring parents (w2f p1, /):
     Oc1ccc(COCc2ccc(O)cc2)cc1 -> 4,4'-[oxybis(methylene)]diphenol.
-    Modeled 1:1 on _try_methylenebis_oxy_bridge (:862) with the O/CH2 roles
+    Modeled 1:1 on _try_methylenebis_oxy_bridge with the O/CH2 roles
     swapped.
 
     Fail-closed: central non-ring neutral 0-H chalcogen with exactly two
     non-ring neutral CH2 carbon neighbours, each CH2 bonded to exactly one
-    ring atom; identical fragments; unit resolution AND the (3)
+    ring atom; identical fragments; unit resolution AND the
     locant-identity requirement via the shared _resolve_unit_and_assemble
     (its per-connection locant equality check is what rejects a 3-OH/4-OH
     pair whose free fragments are canon-identical phenols)."""
@@ -1765,8 +1765,8 @@ def _try_bis_sulfanediylmethylene_arene_bridge(
     mol, ring_atoms: set,
 ) -> Optional[str]:
     """Composite ``(phenylmethylene)bis(sulfanediylmethylene)`` central bridge
-    joining two identical ring parents "Concatenated
-    multiplicative groups" /:
+    joining two identical ring parents ("Concatenated
+    multiplicative groups" /):
 
         PhCH2-S-CH(Ph)-S-CH2Ph ->
             1,1'-[(phenylmethylene)bis(sulfanediylmethylene)]dibenzene
@@ -1775,7 +1775,7 @@ def _try_bis_sulfanediylmethylene_arene_bridge(
     ('phenylmethylene', retained 'phenyl'); each ``-S-CH2-`` arm toward a
     parent is a 'sulfanediylmethylene', so the concatenated bridge is
     ``(phenylmethylene)bis(sulfanediylmethylene)`` (its inner parentheses escalate
-    the outer enclosure to square brackets in ``_bridge_token``). Sibling of
+    the outer enclosure to square brackets in ``_bridge_token``).  Sibling of
     ``_try_chalcogenbis_methylene_bridge`` (ring-CH2-S-CH2-ring) with the single
     central chalcogen replaced by an S-CH(Ph)-S core.
 
@@ -1783,7 +1783,7 @@ def _try_bis_sulfanediylmethylene_arene_bridge(
     bearing exactly two divalent 0-H sulfanediyl arms and exactly one bare-phenyl
     substituent; each S bonded to the central C and to a non-ring CH2 that in turn
     reaches exactly one ring atom; identical ring fragments; unit + attachment
-    locant resolved through the shared ``_resolve_unit_and_assemble``. Anything
+    locant resolved through the shared ``_resolve_unit_and_assemble``.  Anything
     outside this shape returns ``None`` (0-wrong)."""
     for atom in atoms_of(mol):
         if (atom.GetSymbol() != 'C' or atom.GetTotalNumHs() != 1
@@ -1869,20 +1869,20 @@ def _try_substituted_alkanediyl_arene_bridge(
     """A central quaternary OR tertiary carbon bearing identical CH2-arene arms,
     named as a substituted ``propane-1,3-diyl`` bridge over TWO of the arenes with
     the remaining arm(s) cited as benzyl substituent(s) on the central (C2) carbon
-     "a maximum number of identical parent structures must be
+    ("a maximum number of identical parent structures must be
     expressed" + "the more numerous / lowest-locant set"):
 
-        C(CH2C6H5)4 -> 1,1'-(2,2-dibenzylpropane-1,3-diyl)dibenzene
+        C(CH2C6H5)4  -> 1,1'-(2,2-dibenzylpropane-1,3-diyl)dibenzene
         HC(CH2C6H5)3 -> 1,1'-(2-benzylpropane-1,3-diyl)dibenzene
 
     Two of the arms become the multiplicative ``propane-1,3-diyl`` (C1=CH2,
     C2=central carbon, C3=CH2, joining the two multiplied benzenes); the remaining
-    arm(s) are the C2 substituent(s) '(di)benzyl' retained 'benzyl' =
+    arm(s) are the C2 substituent(s) '(di)benzyl' (retained 'benzyl' =
     bare -CH2C6H5; permits substitution on a simple multiplicative
-    group). A carbon composite polyyl (e.g. propane-1,2,3-triyl over three
+    group).  A carbon composite polyyl (e.g. propane-1,2,3-triyl over three
     arenes) is NOT a recognized IUPAC multiplicative form, so the parent count is
     capped at TWO regardless of arm count -- the tertiary case keeps exactly two
-    benzene parents and one benzyl substituent, never a 3-parent name /
+    benzene parents and one benzyl substituent, never a 3-parent name (/
     the Blue Book "a multiplicative prefix name such as neopentanetetrayl has never
     been recognized").
 
@@ -1909,7 +1909,7 @@ def _try_substituted_alkanediyl_arene_bridge(
             continue
         heavy = [n for n in atom.GetNeighbors() if n.GetAtomicNum() > 1]
         # Central carbon: quaternary (4 CH2-arene arms, 0 H -> '2,2-dibenzyl') or
-        # tertiary (3 CH2-arene arms, 1 H -> '2-benzyl'). Both fill carbon's
+        # tertiary (3 CH2-arene arms, 1 H -> '2-benzyl').  Both fill carbon's
         # valence 4 exactly, so heavy_degree + H == 4.
         if len(heavy) not in (3, 4) or atom.GetTotalNumHs() != 4 - len(heavy):
             continue
@@ -1960,8 +1960,8 @@ def _try_substituted_alkanediyl_arene_bridge(
             continue
 
         # The remaining arm(s) are identical bare -CH2C6H5 substituent(s) on C2
-        # retained 'benzyl'), prefixed to the simple 'propane-1,3-diyl':
-        # two arms -> '2,2-dibenzyl', one arm -> '2-benzyl' multiplier).
+        # (retained 'benzyl'), prefixed to the simple 'propane-1,3-diyl':
+        # two arms -> '2,2-dibenzyl', one arm -> '2-benzyl' (multiplier).
         n_sub = len(arms) - 2
         if n_sub == 2:
             bridge_name = "2,2-dibenzylpropane-1,3-diyl"
@@ -1987,7 +1987,7 @@ def _walk_oxa_ether_linker(mol, o_start_idx: int, ring_c_start_idx: int,
     neighbour at each step.
 
     Returns ``(path_idxs, ring_c_end_idx)`` where ``path_idxs`` is the ordered
-    linker atom list ``[o_start,...internal..., o_end]`` (the two ring carbons
+    linker atom list ``[o_start, ...internal..., o_end]`` (the two ring carbons
     excluded), or ``None`` (fail closed) if the chain branches, dead-ends, or
     never reaches a second ring atom."""
     path = [o_start_idx]
@@ -2008,21 +2008,21 @@ def _walk_oxa_ether_linker(mol, o_start_idx: int, ring_c_start_idx: int,
 
 def _oxa_composite_bridge_name(mol, path: List[int],
                                ring_atoms: set) -> Optional[str]:
-    """Classify a walked ether linker (``path = [o_start,...internal..., o_end]``)
+    """Classify a walked ether linker (``path = [o_start, ...internal..., o_end]``)
     into its concatenated multiplicative bridge name, or ``None``
     (fail closed).
 
     Only the three enumerated shapes are built, every methylene run being
-    exactly ``-CH2CH2-`` "Concatenated multiplicative groups")::
+    exactly ``-CH2CH2-`` ("Concatenated multiplicative groups")::
 
-        -O-CH2CH2-O- -> 'ethane-1,2-diylbis(oxy)'
-        -O-CH2CH2-O-CH2CH2-O- -> 'oxybis(ethane-2,1-diyloxy)'
-        -O-CH2CH2-O-CH2CH2-O-CH2CH2-O- -> 'ethane-1,2-diylbis(oxyethane-2,1-diyloxy)'
+        -O-CH2CH2-O-                     -> 'ethane-1,2-diylbis(oxy)'
+        -O-CH2CH2-O-CH2CH2-O-            -> 'oxybis(ethane-2,1-diyloxy)'
+        -O-CH2CH2-O-CH2CH2-O-CH2CH2-O-   -> 'ethane-1,2-diylbis(oxyethane-2,1-diyloxy)'
 
     The central group is always the symmetric MIDDLE of the linker: for an even
     ether count it is the middle CH2CH2 (``ethane-1,2-diyl``), each arm the
     surrounding ``oxy(ethane-2,1-diyloxy)*``; for an odd count it is the middle
-    ``oxy``. The 4-oxygen ([2,2,2]) shape is capped here: a fifth oxa would take
+    ``oxy``.  The 4-oxygen ([2,2,2]) shape is capped here: a fifth oxa would take
     the inner carbon chain to >=4 skeletal-replacement oxa where 'oxa' becomes
     mandatory, so 4+ runs fail closed.
 
@@ -2063,11 +2063,11 @@ def _oxa_composite_bridge_name(mol, path: List[int],
     # every methylene run must be an ethylene (-CH2CH2-)
     if any(r != 2 for r in runs):
         return None
-    if len(runs) == 1:          # -O-CH2CH2-O- (two ether O)
+    if len(runs) == 1:          # -O-CH2CH2-O-                     (two ether O)
         return "ethane-1,2-diylbis(oxy)"
-    if len(runs) == 2:          # -O-CH2CH2-O-CH2CH2-O- (three ether O)
+    if len(runs) == 2:          # -O-CH2CH2-O-CH2CH2-O-           (three ether O)
         return "oxybis(ethane-2,1-diyloxy)"
-    if len(runs) == 3:          # -O-CH2CH2-O-CH2CH2-O-CH2CH2-O- (four ether O)
+    if len(runs) == 3:          # -O-CH2CH2-O-CH2CH2-O-CH2CH2-O-  (four ether O)
         return "ethane-1,2-diylbis(oxyethane-2,1-diyloxy)"
     return None                 # longer chains not in the enumerated set
 
@@ -2083,9 +2083,9 @@ def _try_ring_oxa_composite_bridge(mol, ring_atoms: set) -> Optional[str]:
         HOOC-C6H4-O-CH2CH2-O-CH2CH2-O-C6H4-COOH ->
             4,4'-[oxybis(ethane-2,1-diyloxy)]dibenzoic acid
 
-    Sibling of ``_try_chalcogenbis_methylene_bridge`` (:1511), but the central
+    Sibling of ``_try_chalcogenbis_methylene_bridge``, but the central
     bridge is a composite ether LINKER walked between the two ring systems
-    instead of a single central chalcogen. From each ring-attached ether oxygen
+    instead of a single central chalcogen.  From each ring-attached ether oxygen
     it traverses a strictly linear, acyclic, uncharged
     ``-O-(CH2)2-(O-(CH2)2-)*O-`` chain to the other ring
     (``_walk_oxa_ether_linker``), classifies its concatenated bridge name
@@ -2152,12 +2152,12 @@ def _walk_oxa_diyl_chain(mol, c_start_idx: int, ring_c_start_idx: int,
     (a diyl end) toward another ring system, following the single
     non-back-track heavy neighbour at each step.
 
-    Sibling of ``_walk_oxa_ether_linker`` (:1898), but the linker ENDS are
+    Sibling of ``_walk_oxa_ether_linker``, but the linker ENDS are
     carbons bonded to the ring (the two free valences of the ``-diyl`` bridge)
     rather than ring-side ether oxygens.
 
     Returns ``(path_idxs, ring_c_end_idx)`` where ``path_idxs`` is the ordered
-    linker atom list ``[c_start,...internal..., c_end]`` (both ring carbons
+    linker atom list ``[c_start, ...internal..., c_end]`` (both ring carbons
     excluded), or ``None`` (fail closed) if the chain branches, dead-ends, or
     never reaches a second ring atom."""
     path = [c_start_idx]
@@ -2179,12 +2179,12 @@ def _walk_oxa_diyl_chain(mol, c_start_idx: int, ring_c_start_idx: int,
 def _oxa_diyl_chain_bridge_name(mol, path: List[int],
                                 ring_atoms: set) -> Optional[str]:
     """Build the skeletal-replacement DIVALENT (``-1,n-diyl``) name for a walked
-    linear C/O linker ``path = [c_end,...internal..., c_end]`` whose two ends
+    linear C/O linker ``path = [c_end, ...internal..., c_end]`` whose two ends
     are the free valences.
 
     Rules: BB ("a") skeletal-replacement nomenclature applied INSIDE a
     divalent substituent chain (legitimate here because the bridge is a
-    substituent GROUP, not the parent hydride --; BB
+    substituent GROUP, not the parent hydride --); BB
     "skeletal replacement ('a') nomenclature is used when the conditions for its
     use are met"; BB "low locants are assigned first to the free
     valences" -- here the two ring-attached end carbons, always {1, n}.
@@ -2193,14 +2193,14 @@ def _oxa_diyl_chain_bridge_name(mol, path: List[int],
     is the ``n``-atom alkane (``get_chain_name``) and the oxygens become 'oxa'
     replacement prefixes at their 1-based positions::
 
-        -CH2CH2-(O-CH2CH2)4- (14 atoms: 10 C + 4 O)
+        -CH2CH2-(O-CH2CH2)4-   (14 atoms: 10 C + 4 O)
             -> '3,6,9,12-tetraoxatetradecane-1,14-diyl'
 
     Fail-closed (returns ``None``): a non-C/O backbone atom, a branch, a
     charge/radical, an aromatic/ring atom, an end that is not a carbon,
     fewer than 4 oxa, no carbon, or a NON-symmetric (non-palindromic) oxa
     pattern -- so the two numbering directions are not equivalent and lowest
-    locants would be ambiguous. Only the symmetric, enumerated shape the
+    locants would be ambiguous.  Only the symmetric, enumerated shape the
     multiplicative caller needs is built."""
     n = len(path)
     oxa_positions: List[int] = []
@@ -2233,7 +2233,7 @@ def _oxa_diyl_chain_bridge_name(mol, path: List[int],
         return None
     # Symmetric (palindromic) oxa pattern: numbering from either diyl end gives
     # the same locant set, so the free valences at {1, n} are already the lowest
-    # locants and the 'a'-prefix tie is a wash. Fail closed otherwise.
+    # locants and the 'a'-prefix tie is a wash.  Fail closed otherwise.
     mirror = sorted(n + 1 - p for p in oxa_positions)
     if mirror != sorted(oxa_positions):
         return None
@@ -2253,11 +2253,11 @@ def _try_ring_oxa_diyl_chain_bridge(mol, ring_atoms: set) -> Optional[str]:
         HOOC-C6H4(o)-CH2CH2-(O-CH2CH2)4-C6H4(o)-COOH ->
             2,2'-(3,6,9,12-tetraoxatetradecane-1,14-diyl)dibenzoic acid
 
-    Sibling of ``_try_ring_oxa_composite_bridge`` (:1980) -- but here the two
+    Sibling of ``_try_ring_oxa_composite_bridge`` -- but here the two
     rings are bonded to CARBON (the chain ENDS are carbons and the oxa atoms sit
     INSIDE the diyl chain), so the bridge is a single skeletal-replacement
     ``-1,n-diyl`` group named by ``_oxa_diyl_chain_bridge_name`` rather than a
-    concatenated ``bis(oxy)`` linker. The ring-unit name and its attachment
+    concatenated ``bis(oxy)`` linker.  The ring-unit name and its attachment
     locant reuse the shared ``_split_at_bridge`` + ``_resolve_unit_and_assemble``
     tail (the same resolver that establishes ``4,4'-oxydibenzoic acid``), so the
     ORTHO benzoic-acid attachment resolves to locant 2 the identical, proven way.
@@ -2265,7 +2265,7 @@ def _try_ring_oxa_diyl_chain_bridge(mol, ring_atoms: set) -> Optional[str]:
     Cannot shadow / be shadowed by ``_try_ring_oxa_composite_bridge``: this
     handler is entered only from a ring-attached CARBON (Task 3's rings attach
     via ether O, so no such carbon exists there), and it is placed AFTER Task 3
-    in the cascade. Its ``n_oxa >= 4`` gate also excludes the plain
+    in the cascade.  Its ``n_oxa >= 4`` gate also excludes the plain
     ``ethane-1,2-diyl`` / two-atom bridges owned earlier in the cascade.
 
     Fail-closed: only a linear, symmetric, uncharged, all-C/O chain with
@@ -2370,7 +2370,7 @@ def _try_silanediyl_methylene_bridge(mol, ring_atoms: set) -> Optional[str]:
 
 def _try_ethylenedioxy_bridge(mol) -> Optional[str]:
     """Composite central bridge -O-CH2-CH2-O- joining two identical acyclic
-    functional parents (Wave2 T5a;:
+    functional parents (Wave2 T5a):
 
     HOOC-CH2-O-CH2CH2-O-CH2-COOH ->
         2,2'-[ethane-1,2-diylbis(oxy)]diacetic acid (BB verbatim PIN);
@@ -2379,7 +2379,7 @@ def _try_ethylenedioxy_bridge(mol) -> Optional[str]:
 
     Fail-closed: the central unit is exactly an acyclic, uncharged
     CH2-CH2 flanked by two ether oxygens; each O's outer neighbour starts a
-    strict linear acid/ol arm; both arms resolve identically. Longer
+    strict linear acid/ol arm; both arms resolve identically.  Longer
     oxa-chains (tetraethylene glycol: the arm would contain a second ether O)
     decline via the arm namer's heteroatom coverage check.
     """
@@ -2441,18 +2441,18 @@ def _try_ethylenedioxy_bridge(mol) -> Optional[str]:
 
 def _group14_mononuclear_hydride_unit(mol, x_idx: int, attach_idx: int):
     """Name a MONONUCLEAR Group-14 hydride substituent unit attached to a
-    central multiplicative group at ``attach_idx`` (b),
-    , (a)).
+    central multiplicative group at ``attach_idx`` (
+    ).
 
     The unit is a single Si/Ge/Sn/Pb atom bearing, besides the one central
     attachment bond, only H and/or TERMINAL methyl groups::
 
-        -SiH3 -> ("silane", {Si})
-        -Si(CH3)3 -> ("trimethylsilane", {Si, 3 x CH3})
+        -SiH3       -> ("silane",          {Si})
+        -Si(CH3)3   -> ("trimethylsilane", {Si, 3 x CH3})
 
     Returns ``(unit_name, unit_atom_idxs)`` or ``None`` (fail closed) for a
     catenated hydride (Si-Si), any non-methyl substituent, a charge / radical,
-    a non-standard valence, or a ring atom. Tight by design: only the
+    a non-standard valence, or a ring atom.  Tight by design: only the
     methyl-decorated mononuclear parents the BB cites as PIN units are built.
     """
     x = mol.GetAtomWithIdx(x_idx)
@@ -2491,7 +2491,7 @@ def _group14_mononuclear_hydride_unit(mol, x_idx: int, attach_idx: int):
 
 def _lowest_chain_attach_locants(chain_order: List[int], attach_atoms: set) -> List[int]:
     """Lowest attachment-locant set for the free valences of a
-    linear-chain central group, over the two numbering directions. Returns the
+    linear-chain central group, over the two numbering directions.  Returns the
     sorted list of locants (deterministic, order-independent)."""
     best: Optional[List[int]] = None
     for seq in (chain_order, list(reversed(chain_order))):
@@ -2505,29 +2505,29 @@ def _lowest_chain_attach_locants(chain_order: List[int], attach_atoms: set) -> L
 def _try_group14_silanediyl_diethylene_bridge(mol) -> Optional[str]:
     """A composite acyclic bridge ``-(CH2)n-[XH2]-(CH2)n-`` joining two identical
     mononuclear Group-14 hydride PARENTS through a central divalent Group-14
-    hydride hub /::
+    hydride hub (/)::
 
-        [SiH3]CC[SiH2]CC[SiH3] -> [silanediyldi(ethane-2,1-diyl)]bis(silane)
+        [SiH3]CC[SiH2]CC[SiH3]   -> [silanediyldi(ethane-2,1-diyl)]bis(silane)
         [SiH3]CCC[SiH2]CCC[SiH3] -> [silanediyldi(propane-3,1-diyl)]bis(silane)
 
     The two terminal ``SiH3`` units are the identical multiplied parents; the
     composite central bridge is the divalent hub ``silanediyl`` + ``di`` + the
     symmetric ``(CH2)n`` arm substituent group (``ethane-2,1-diyl`` for n=2,
-    ``propane-1,3-diyl`` for n=3,...), enclosed in square brackets because it
+    ``propane-1,3-diyl`` for n=3, ...), enclosed in square brackets because it
     already contains parentheses.
 
     The arm substituent-group locants follow (the Blue Book):
     "lowest locants to the atoms at the end of the component nearest the
-    multiplied parent structure... locants attached to the multiplied parent
-    structure are cited last." So the parent-side free valence takes the LOW
+    multiplied parent structure ... locants attached to the multiplied parent
+    structure are cited last."  So the parent-side free valence takes the LOW
     locant ``1`` and is cited LAST, giving ``{stem}ane-{n},1-diyl``:
-    ``ethane-2,1-diyl`` for n=2 (the Blue Book), ``propane-3,1-diyl`` for n=3, cf.
+    ``ethane-2,1-diyl`` for n=2 (the Blue Book)``propane-3,1-diyl`` for n=3, cf.
     ``oxydi(tetradecane-14,1-diyl)`` (the Blue Book). Both arms must have the SAME
-    length (symmetry,.
+    length (symmetry).
 
     Sibling of ``_try_group14_hydride_substituted_chain``, which fails closed on
     this topology because the central hub carries TWO non-terminal chain
-    neighbours (its ``len(attach) != 1`` guard) rather than one. Here the hub is
+    neighbours (its ``len(attach) != 1`` guard) rather than one.  Here the hub is
     promoted to a third atom role -- a bridging Group-14 hub that becomes the
     central ``silanediyl`` token of the bridge, not a ``silane`` parent unit.
 
@@ -2572,7 +2572,7 @@ def _try_group14_silanediyl_diethylene_bridge(mol) -> Optional[str]:
     arm_lengths: List[int] = []
     for c0 in hub_heavy:
         # Walk a strictly linear, unbranched run of clean CH2 carbons outward
-        # from the hub until the terminal Group-14 unit is reached. Each arm is
+        # from the hub until the terminal Group-14 unit is reached.  Each arm is
         # an -(CH2)n- of arbitrary n>=1; the terminal element ends the walk.
         arm_carbons: List[int] = []
         prev = hub
@@ -2614,7 +2614,7 @@ def _try_group14_silanediyl_diethylene_bridge(mol) -> Optional[str]:
         covered |= set(arm_carbons) | uatoms
 
     # Two identically named terminal parents (the hub has exactly two arms), and
-    # the two arms must be the SAME length (symmetry required by.
+    # the two arms must be the SAME length (symmetry required by).
     if len(unit_names) != 2 or len(set(unit_names)) != 1:
         return None
     if len(set(arm_lengths)) != 1:
@@ -2622,13 +2622,13 @@ def _try_group14_silanediyl_diethylene_bridge(mol) -> Optional[str]:
     unit_name = unit_names[0]
     arm_n = arm_lengths[0]
 
-    # /: multiplicative nomenclature multiplies identical
+    # / multiplicative nomenclature multiplies identical
     # SENIOR parents around a central group; the central hub must NOT be senior
     # to the multiplied terminal parents, else the SENIOR element is the parent
     # hydride and the molecule is named substitutively (e.g. [GeH3]CC[SiH2]CC-
     # [GeH3] is bis(2-germylethyl)silane, NOT [silanediyl...]bis(germane)).
     # Fail closed (return None) when the hub is senior to the terminal element
-    # so control falls through to the correct substitutive namer. Equal
+    # so control falls through to the correct substitutive namer.  Equal
     # elements (all-Si target D) and a junior hub (silane parents around a
     # germanediyl bridge) remain legitimate multiplicative forms and still fire.
     hub_rank = _G14_SENIORITY_RANK.get(hub.GetSymbol())
@@ -2650,7 +2650,7 @@ def _try_group14_silanediyl_diethylene_bridge(mol) -> Optional[str]:
     # '{stem}ane-{n},1-diyl' -- 'ethane-2,1-diyl' for n=2 (the Blue Book),
     # 'propane-3,1-diyl' for n=3, cf. 'oxydi(tetradecane-14,1-diyl)' (the Blue Book)
     # and 'silanediyldi(ethane-2,1-diyl)' (the Blue Book). The composite bridge moves
-    # to SQUARE brackets via _bridge_token because it contains '('.
+    # to SQUARE brackets via _bridge_token because it contains '(' .
     central_diyl = f"{hub_stem}diyl"                 # 'silane' -> 'silanediyl'
     if arm_n == 2:
         arm_diyl = "ethane-2,1-diyl"
@@ -2674,17 +2674,17 @@ def _try_group14_silanetriyl_triethylene_bridge(mol) -> Optional[str]:
     """The trivalent-hub analogue of ``_try_group14_silanediyl_diethylene_bridge``:
     a composite acyclic bridge with a central TRIVALENT Group-14 hydride hub
     ``[XH]<`` carrying THREE identical ``-(CH2)n-`` arms, each ending in an
-    identical mononuclear Group-14 hydride PARENT /::
+    identical mononuclear Group-14 hydride PARENT (/)::
 
         [SiH](CC[SiH3])(CC[SiH3])CC[SiH3] ->
             [silanetriyltri(ethane-2,1-diyl)]tris(silane)
 
     The three terminal ``SiH3`` units are the identical multiplied parents; the
     composite central bridge is the trivalent hub ``silanetriyl`` + ``tri`` + the
-    symmetric ``(CH2)n`` arm substituent group (``ethane-2,1-diyl`` for n=2,...),
+    symmetric ``(CH2)n`` arm substituent group (``ethane-2,1-diyl`` for n=2, ...),
     enclosed in square brackets because it already contains parentheses
     . The arm-locant convention is exactly that of the divalent
-    sibling: ``ethane-2,1-diyl`` for n=2, ``{stem}ane-{n},1-diyl``
+    sibling: ``ethane-2,1-diyl`` for n=2``{stem}ane-{n},1-diyl``
     for n>=3 (the parent-side free valence ``1`` cited last).
 
     Fail-closed (return None) unless the whole molecule is exactly: one acyclic
@@ -2694,8 +2694,8 @@ def _try_group14_silanetriyl_triethylene_bridge(mol) -> Optional[str]:
     unbranched ``-(CH2)n-`` arm (n>=2 clean, uncharged, acyclic methylene carbons)
     ending in a mononuclear Group-14 hydride unit; all three arms the SAME length;
     all three terminal units identically named; the hub is NOT senior to the
-    terminal element (else substitutive naming applies,; hub + arms +
-    units cover every heavy atom. Any other shape declines.
+    terminal element (else substitutive naming applies); hub + arms +
+    units cover every heavy atom.  Any other shape declines.
     """
     if mol is None or len(Chem.GetMolFrags(mol)) != 1:
         return None
@@ -2766,7 +2766,7 @@ def _try_group14_silanetriyl_triethylene_bridge(mol) -> Optional[str]:
         covered |= set(arm_carbons) | uatoms
 
     # Three identically named terminal parents (the hub has exactly three arms),
-    # and the three arms must be the SAME length (symmetry required by.
+    # and the three arms must be the SAME length (symmetry required by).
     if len(unit_names) != 3 or len(set(unit_names)) != 1:
         return None
     if len(set(arm_lengths)) != 1:
@@ -2776,7 +2776,7 @@ def _try_group14_silanetriyl_triethylene_bridge(mol) -> Optional[str]:
 
     # seniority: the central hub must NOT be senior to the multiplied
     # terminal parents, else the senior element is the parent hydride and the
-    # molecule is named substitutively. Fail closed when the hub is more senior.
+    # molecule is named substitutively.  Fail closed when the hub is more senior.
     hub_rank = _G14_SENIORITY_RANK.get(hub.GetSymbol())
     term_rank = _G14_SENIORITY_RANK.get(term_syms[0])
     if hub_rank is None or term_rank is None:
@@ -2789,7 +2789,7 @@ def _try_group14_silanetriyl_triethylene_bridge(mol) -> Optional[str]:
     if covered != heavy_all:
         return None
 
-    # Assemble: [<hub>triyl tri (<arm>-diyl)] <tris> (<unit>). Arm locants per
+    # Assemble: [<hub>triyl tri (<arm>-diyl)] <tris> (<unit>).  Arm locants per
     # (identical to the divalent sibling): the parent-side free
     # valence '1' is cited LAST, so '{stem}ane-{n},1-diyl' ('propane-3,1-diyl'
     # for n=3), with 'ethane-2,1-diyl' the n=2 case.
@@ -2813,14 +2813,14 @@ def _try_group14_silanetriyl_triethylene_bridge(mol) -> Optional[str]:
 
 def _try_group14_hydride_substituted_chain(mol) -> Optional[str]:
     """A saturated carbon CHAIN central group bearing >=2 IDENTICAL mononuclear
-    Group-14 hydride units on DISTINCT carbons /;
+    Group-14 hydride units on DISTINCT carbons (/
     the Blue Book verbatim)::
 
         CC(C[Si](C)(C)C)[Si](C)(C)C -> (propane-1,2-diyl)bis(trimethylsilane)
-        [SiH3]CC[SiH3] -> (ethane-1,2-diyl)bis(silane)
+        [SiH3]CC[SiH3]              -> (ethane-1,2-diyl)bis(silane)
 
-    A carbon-only chain cannot be a multiplied parent (b)), so it is
-    the central group and the silanes are the identical parents. Fail closed
+    A carbon-only chain cannot be a multiplied parent, so it is
+    the central group and the silanes are the identical parents.  Fail closed
     (return None) unless: one acyclic fragment; every Group-14 atom is a clean
     mononuclear methyl/H unit (``_group14_mononuclear_hydride_unit``); >=2
     units, all identically named, on distinct carbons; the non-unit heavy atoms
@@ -2910,12 +2910,12 @@ def _try_group14_hydride_substituted_chain(mol) -> Optional[str]:
 
 def _try_central_arene_group14_arms(mol) -> Optional[str]:
     """A bare benzene central group bearing >=2 IDENTICAL mononuclear Group-14
-    hydride units; the Blue Book verbatim)::
+    hydride units (the Blue Book verbatim)::
 
         [SiH3]c1cc([SiH3])cc([SiH3])c1 -> (benzene-1,3,5-triyl)tris(silane)
 
     The single benzene ring is the central multiplicative group (one ring, so
-    it cannot be multiplied); the silanes are the identical parents. Fail
+    it cannot be multiplied); the silanes are the identical parents.  Fail
     closed unless: exactly one 6-membered all-carbon aromatic ring; >=2 ring
     carbons each bearing a clean mononuclear Group-14 hydride unit
     (``_group14_mononuclear_hydride_unit``); all units identically named; ring +
@@ -2977,15 +2977,15 @@ def _try_central_arene_group14_arms(mol) -> Optional[str]:
 def _pnictogen_mononuclear_hydride_unit(mol, x_idx: int, attach_idx: int):
     """Name a BARE mononuclear Group-15 (pnictogen) hydride substituent unit
     attached to a central multiplicative group at ``attach_idx``
-    ; the Blue Book verbatim):
+    (the Blue Book verbatim):
 
-        -PH2 -> ("phosphane", {P})
-        -AsH2 -> ("arsane", {As})
+        -PH2  -> ("phosphane", {P})
+        -AsH2 -> ("arsane",    {As})
 
     Returns ``(unit_name, unit_atom_idxs)`` or ``None`` (fail closed) for a
     catenated hydride (P-P), any organyl substituent (dimethylphosphane is out
     of this bare scope), a charge / radical, a non-standard valence, a
-    non-single attachment bond, or a ring atom. Tight by design so the handler
+    non-single attachment bond, or a ring atom.  Tight by design so the handler
     only fires for the whole-molecule {central skeleton + bare pnictogen units}
     shape the BB cites as the multiplicative PIN.
     """
@@ -3010,12 +3010,12 @@ def _pnictogen_mononuclear_hydride_unit(mol, x_idx: int, attach_idx: int):
 def _try_pnictogen_hydride_substituted_chain(mol) -> Optional[str]:
     """A saturated carbon CHAIN central group bearing >=2 IDENTICAL bare
     mononuclear pnictogen hydride units on DISTINCT carbons
-     / (b); the Blue Book verbatim)::
+    (/ the Blue Book verbatim)::
 
         PCCC(P)CP -> (butane-1,2,4-triyl)tris(phosphane)
 
-    A carbon-only chain cannot be a multiplied parent (b)), so it is
-    the central group and the phosphanes are the identical parents. Pnictogen
+    A carbon-only chain cannot be a multiplied parent, so it is
+    the central group and the phosphanes are the identical parents.  Pnictogen
     sibling of ``_try_group14_hydride_substituted_chain``; fail closed unless:
     one acyclic fragment; every P/As/Sb/Bi is a clean bare mononuclear unit
     (``_pnictogen_mononuclear_hydride_unit``); >=2 units, all identically named,
@@ -3100,12 +3100,12 @@ def _try_pnictogen_hydride_substituted_chain(mol) -> Optional[str]:
 
 def _try_central_arene_pnictogen_arms(mol) -> Optional[str]:
     """A bare benzene central group bearing >=2 IDENTICAL bare mononuclear
-    pnictogen hydride units; the Blue Book verbatim)::
+    pnictogen hydride units (the Blue Book verbatim)::
 
         [AsH2]c1ccccc1[AsH2] -> (1,2-phenylene)bis(arsane)
 
     The single benzene ring is the central multiplicative group; the pnictogen
-    hydrides are the identical parents. Pnictogen sibling of
+    hydrides are the identical parents.  Pnictogen sibling of
     ``_try_central_arene_group14_arms``; fail closed unless: exactly one
     6-membered all-carbon aromatic ring; >=2 ring carbons each bearing a clean
     bare mononuclear pnictogen unit; all units identically named; ring + units
@@ -3176,7 +3176,7 @@ def name_multiplicative(mol) -> Optional[str]:
     if mol is None:
         return None
 
-    # Central-arene + acyclic identical-acid arms (d); defect V-8).
+    # Central-arene + acyclic identical-acid arms (defect V-8).
     # Runs before the >=2-ring-system bridge logic because here the benzene is a
     # SINGLE ring acting as the central multiplicative group, not a parent.
     result = _try_central_arene_acyclic_arms(mol)
@@ -3198,7 +3198,7 @@ def name_multiplicative(mol) -> Optional[str]:
         return result
 
     # Two trivalent-N hubs joined by an alkanediyl chain, each with two
-    # identical acyclic arms (EDTA family; /:
+    # identical acyclic arms (EDTA family; /):
     # EDTA -> 2,2',2'',2'''-(ethane-1,2-diyldinitrilo)tetraacetic acid.
     result = _try_diamine_dinitrilo_bridge(mol)
     if result is not None:
@@ -3211,58 +3211,58 @@ def name_multiplicative(mol) -> Optional[str]:
         return result
 
     # CH2 joining two Group-14 catenated hydrides (Wave2 completion,
-    # (b)): 1,1'-methylenebis(disilane).
+    #): 1,1'-methylenebis(disilane).
     result = _try_group14_hydride_bridge(mol)
     if result is not None:
         return result
 
     # CH2 joining two identical homogeneous chalcogen-chain parent hydrides
-    # (W3-P14,: 1,1'-methylenebis(trisulfane).
+    # (W3-P14): 1,1'-methylenebis(trisulfane).
     result = _try_methylene_bis_polychalcogen(mol)
     if result is not None:
         return result
 
     # Composite CH2-NH-CH2 over phosphonic acid units (Wave2 completion,
-    #: [azanediylbis(methylene)]bis(phosphonic acid).
+    #): [azanediylbis(methylene)]bis(phosphonic acid).
     result = _try_azanediyl_methylene_phosphonic(mol)
     if result is not None:
         return result
 
     # Composite P(-CH2-)3 hub over phosphonic-acid units (v52 a phase,
-    # /: [phosphanetriyltris(methylene)]tris(phosphonic
+    # /): [phosphanetriyltris(methylene)]tris(phosphonic
     # acid) (the Blue Book). The tris-P analogue of the bis-N handler above.
     result = _try_phosphanetriyl_methylene_oxoacid(mol)
     if result is not None:
         return result
 
     # Two or more phosphonic acid groups on one carbon linking group
-    # /: methylenebis(phosphonic acid),
+    # (/): methylenebis(phosphonic acid),
     # (ethane-1,2-diyl)bis(phosphonic acid), (1,4-phenylene)bis(phosphonic acid).
     result = _try_linked_phosphonic_acids(mol)
     if result is not None:
         return result
 
-    # v52 a phase /: a composite -CH2CH2-[XH2]-CH2CH2-
+    # v52 a phase (/): a composite -CH2CH2-[XH2]-CH2CH2-
     # central bridge over two identical mononuclear Group-14 hydride parents ->
-    # [silanediyldi(ethane-2,1-diyl)]bis(silane). Runs before the plain
+    # [silanediyldi(ethane-2,1-diyl)]bis(silane).  Runs before the plain
     # carbon-chain handler below, which fails closed on the bridging hub (two
     # non-terminal chain neighbours) rather than claiming it.
     result = _try_group14_silanediyl_diethylene_bridge(mol)
     if result is not None:
         return result
 
-    # v52 follow-up /: the TRIVALENT-hub analogue -- a
+    # v52 follow-up (/): the TRIVALENT-hub analogue -- a
     # central [XH]< Group-14 hub with three -(CH2)n- arms over three identical
     # mononuclear Group-14 hydride parents -> [silanetriyltri(ethane-2,1-diyl)]-
-    # tris(silane). Runs before the plain carbon-chain handler for the same
+    # tris(silane).  Runs before the plain carbon-chain handler for the same
     # reason as the divalent sibling above.
     result = _try_group14_silanetriyl_triethylene_bridge(mol)
     if result is not None:
         return result
 
     # a phase: an ACYCLIC carbon chain central group bearing >=2 identical
-    # mononuclear Group-14 hydride units /: (propane-1,2-
-    # diyl)bis(trimethylsilane), (ethane-1,2-diyl)bis(silane). Runs before the
+    # mononuclear Group-14 hydride units (/): (propane-1,2-
+    # diyl)bis(trimethylsilane), (ethane-1,2-diyl)bis(silane).  Runs before the
     # >=2-ring gate (the central chain is acyclic).
     result = _try_group14_hydride_substituted_chain(mol)
     if result is not None:
@@ -3270,7 +3270,7 @@ def name_multiplicative(mol) -> Optional[str]:
 
     # a phase: a SINGLE benzene ring central group bearing >=2 identical
     # mononuclear Group-14 hydride units: (benzene-1,3,5-triyl)tris-
-    # (silane). Runs before the >=2-ring gate (benzene is a single ring acting
+    # (silane).  Runs before the >=2-ring gate (benzene is a single ring acting
     # as the central multiplicative group, not a parent).
     result = _try_central_arene_group14_arms(mol)
     if result is not None:
@@ -3279,7 +3279,7 @@ def name_multiplicative(mol) -> Optional[str]:
     # v50 A4: pnictogen siblings of the two Group-14 handlers above
     #: a carbon-chain central group bearing >=2 bare phosphane/
     # arsane units -> (butane-1,2,4-triyl)tris(phosphane); a benzene central
-    # group bearing >=2 bare units -> (1,2-phenylene)bis(arsane). Both run
+    # group bearing >=2 bare units -> (1,2-phenylene)bis(arsane).  Both run
     # before the >=2-ring gate (the central group is acyclic / a single ring).
     result = _try_pnictogen_hydride_substituted_chain(mol)
     if result is not None:
@@ -3326,47 +3326,47 @@ def name_multiplicative(mol) -> Optional[str]:
         return result
 
     # --- Two-carbon triyl central unit over 3 identical ring parents
-    # (Wave2 completion, / ---
+    # (Wave2 completion, /) ---
     result = _try_triyl_two_atom_bridge(mol, ring_atoms)
     if result is not None:
         return result
 
-    # --- Composite CH2-SiH2-CH2 bridge (Wave2 completion, ---
+    # --- Composite CH2-SiH2-CH2 bridge (Wave2 completion) ---
     result = _try_silanediyl_methylene_bridge(mol, ring_atoms)
     if result is not None:
         return result
 
-    # --- Composite O-CH2-O bridge (Wave2 completion C, ---
+    # --- Composite O-CH2-O bridge (Wave2 completion C) ---
     result = _try_methylenebis_oxy_bridge(mol, ring_atoms)
     if result is not None:
         return result
 
-    # --- Composite =CH-N=O=N-CH= bridge (Wave2 completion C, ---
+    # --- Composite =CH-N=O=N-CH= bridge (Wave2 completion C) ---
     result = _try_oxybis_azanylylidenemethanylylidene_bridge(mol, ring_atoms)
     if result is not None:
         return result
 
-    # --- Composite CH2-O-CH2 / CH2-S-CH2 bridge (w2f p1, ---
+    # --- Composite CH2-O-CH2 / CH2-S-CH2 bridge (w2f p1) ---
     result = _try_chalcogenbis_methylene_bridge(mol, ring_atoms)
     if result is not None:
         return result
 
     # --- Composite (phenylmethylene)bis(sulfanediylmethylene) bridge over two
-    # benzenes (v52 P6, concatenation /:
+    # benzenes (v52 P6, concatenation /):
     # 1,1'-[(phenylmethylene)bis(sulfanediylmethylene)]dibenzene ---
     result = _try_bis_sulfanediylmethylene_arene_bridge(mol, ring_atoms)
     if result is not None:
         return result
 
     # --- Substituted propane-1,3-diyl central over two benzenes, the other two
-    # benzyl arms cited as C2 substituents (v52 P6, /:
+    # benzyl arms cited as C2 substituents (v52 P6, /):
     # 1,1'-(2,2-dibenzylpropane-1,3-diyl)dibenzene ---
     result = _try_substituted_alkanediyl_arene_bridge(mol, ring_atoms)
     if result is not None:
         return result
 
     # --- Composite oxa ether bridge -O-CH2CH2-(O-CH2CH2-)*O- over ring units
-    # (v52 P6, /:
+    # (v52 P6, /):
     # 4,4'-[ethane-1,2-diylbis(oxy)]dibenzoic acid,
     # 4,4'-[oxybis(ethane-2,1-diyloxy)]dibenzoic acid. ---
     result = _try_ring_oxa_composite_bridge(mol, ring_atoms)
@@ -3374,7 +3374,7 @@ def name_multiplicative(mol) -> Optional[str]:
         return result
 
     # --- Carbon-anchored long oxa-DIYL chain bridge over two ring units
-    # (v52 P6, /: the two rings bonded to CARBON with the
+    # (v52 P6, /): the two rings bonded to CARBON with the
     # oxa atoms INSIDE the -1,n-diyl chain ->
     # 2,2'-(3,6,9,12-tetraoxatetradecane-1,14-diyl)dibenzoic acid.
     # Runs AFTER _try_ring_oxa_composite_bridge (ether-O-anchored) so the two
@@ -3383,7 +3383,7 @@ def name_multiplicative(mol) -> Optional[str]:
     if result is not None:
         return result
 
-    # --- General detector,,: identical parent
+    # --- General detector: identical parent
     # units found on the graph, conditions (1)-(3) checked there, the linker
     # named as a simple or concatenated multiplying group. Runs after the
     # narrow shapes above. ---
@@ -3391,7 +3391,7 @@ def name_multiplicative(mol) -> Optional[str]:
 
 
 def _bridge_units_config_mismatch(mol, bridge_idx: int, conn_atoms: List[int]) -> bool:
-    """: multiplicative names are configuration-dependent. When the ring
+    """multiplicative names are configuration-dependent. When the ring
     double bonds directly borne by the two (or more) bridge-attached carbons carry
     DIFFERENT specified E/Z configurations, the units are NOT identical and the
     multiplicative name must decline (the substitutive path names the
@@ -3470,13 +3470,13 @@ def _try_single_atom_bridges(mol, ring_atoms: set) -> Optional[str]:
         if canon_a != canon_b:
             continue
 
-        #: decline when the bridge-attached ring double bonds carry
+        # decline when the bridge-attached ring double bonds carry
         # DIFFERENT specified configurations (the units are then not identical;
         # the substitutive path names the mixed-config isomer). Fail-closed.
         if _bridge_units_config_mismatch(mol, idx, nbr_indices):
             continue
 
-        # C4 /: substitutive-PIN decline for the NITROGEN
+        # C4 (/): substitutive-PIN decline for the NITROGEN
         # (NH -> 'imino') single-atom bridge only. When the amine N links two
         # IDENTICAL SIMPLE CARBOCYCLES (plain benzene rings, no principal
         # characteristic group), the PIN is the substitutive aniline form
@@ -3517,15 +3517,15 @@ def _try_single_atom_bridges(mol, ring_atoms: set) -> Optional[str]:
             continue
 
         # (the Blue Book) "Seniority order of classes (see
-        # is used when a choice has to be made between a parent structure
+        #) is used when a choice has to be made between a parent structure
         # and a component of a multiplicative group": a C=O / C=S bridge is a
         # ketone (thione) of its own (a pseudoketone when it is linked to a ring
-        # heteroatom,:1878) and is the parent when the units carry no principal
+        # heteroatom) and is the parent when the units carry no principal
         # characteristic group of its class or above. 'di(1H-imidazol-1-yl)-
-        # methanethione (PIN)',:29544); 'bis(phenyldiazenyl)methanone
-        # (PIN)' (:23313). Units with an acid or a ketone keep the multiplicative
-        # name: '4,4'-carbonyldibenzoic acid (PIN)' (:29473), '1,1'-carbonothioyl-
-        # di(pyridin-2(1H)-one) (PIN)' (:29581).
+        # methanethione (PIN)'; 'bis(phenyldiazenyl)methanone
+        # (PIN)'. Units with an acid or a ketone keep the multiplicative
+        # name: '4,4'-carbonyldibenzoic acid (PIN)', '1,1'-carbonothioyl-
+        # di(pyridin-2(1H)-one) (PIN)'.
         ketone_parent_unbuilt = False
         if bridge_type in ('carbonyl', 'carbonothioyl') and _bridge_holds_principal_group(
                 canon_a, bridge_type):
@@ -3543,16 +3543,16 @@ def _try_single_atom_bridges(mol, ring_atoms: set) -> Optional[str]:
             ketone_parent_unbuilt = True
 
         # Pnictogen-oxoacid / -ester-bridge PIN guard (mirrors the NH / carbonyl
-        # guards above;, the Blue Bookff). A mononuclear P/As/Sb bridge
+        # guards above; the Blue Book). A mononuclear P/As/Sb bridge
         # bearing a =E chalcogen AND a free -OH/-SH is an arsinic/phosphinic/
-        # stibinic ACID class 7c); the same centre bearing an -O-R ester
+        # stibinic ACID (class 7c); the same centre bearing an -O-R ester
         # residual is an arsinate/phosphinate/stibinate ESTER (class 9). Both
         # classes are SENIOR to a plain ring and to every ring PCG that is JUNIOR
         # to them (hydroxy class 17, amine class 19, plus detachable halogen/
         # alkyl prefixes), so the acid/ester — not the ring — is the parent and
         # the two rings are `bis(aryl)` substituent prefixes: the PIN is the
         # substitutive di-organyl pnictogen acid/ester
-        # (c1ccccc1[As](=O)(O)c1ccccc1 -> 'diphenylarsinic acid', BB L36052;
+        # (c1ccccc1[As](=O)(O)c1ccccc1 -> 'diphenylarsinic acid', the Blue Book;
         # Cc1ccc(cc1)P(=O)(O)c1ccc(C)cc1 -> 'bis(4-methylphenyl)phosphinic acid';
         # c1ccccc1P(=O)(OC)c1ccccc1 -> 'methyl diphenylphosphinate'), NOT the
         # multiplicative "1,1'-(hydroxy/methoxy…oryl)di…". The guard declines the
@@ -3603,16 +3603,16 @@ def _bridge_ketone_parent_name(mol, bridge_idx: int, ring_conns: List[int],
                                bridge_type: str) -> Optional[str]:
     """'di(1H-imidazol-1-yl)methanethione': the C=O / C=S bridge between two
     identical rings attached through a ring nitrogen named as the ketone (thione)
-    parent with the two rings as prefixes, the Blue Book). The
-    ring may be saturated: (b) (:28263) counts an acyclic carbonyl
+    parent with the two rings as prefixes (the Blue Book). The
+    ring may be saturated: counts an acyclic carbonyl
     bonded "to a heteroatom of a ring or ring system" as a pseudoketone ('hidden
-    amide'; '1-(piperidin-1-yl)ethan-1-one (PIN)',:28271), and (:29370)
+    amide'; '1-(piperidin-1-yl)ethan-1-one (PIN)'), and
     names it "substitutively by using the suffix 'one'", so
     'di(pyrrolidin-1-yl)methanone', not '1,1'-carbonyldipyrrolidine'. The
-    multiplier follows the prefix name (a),:7085, 'di(naphthalen-2-
-    yl)ethanedione (PIN)',:28380, for an unsubstituted ring system; (a),
+    multiplier follows the prefix name ('di(naphthalen-2-
+    yl)ethanedione (PIN)', for an unsubstituted ring system;
     'bis' for a substituted prefix; 'bis' for a prefix with hydro prefixes,
-    'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)',:38232, which the
+    'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)', which the
     shared ``get_multiplier_prefix`` decides: 'bis(2,3-dihydro-1H-indol-1-yl)-
     methanone').
     A carbon-attached ring is named by the substitutive ketone path
@@ -3650,7 +3650,7 @@ def _bridge_ketone_parent_name(mol, bridge_idx: int, ring_conns: List[int],
             return None
         # The ring system of that ring (rings sharing atoms with it: fused,
         # bridged, spiro); a unit atom outside it is a substituent, so the prefix
-        # is substituted and takes 'bis' (a), the Blue Book).
+        # is substituted and takes 'bis' (the Blue Book).
         system = set(ring)
         grown = True
         while grown:
@@ -3674,7 +3674,7 @@ def _bridge_ketone_parent_name(mol, bridge_idx: int, ring_conns: List[int],
     if bare:
         token = multiplied_component(2, prefix, enclose_if_compound(prefix))
     else:
-        # (a): a substituted (compound) prefix takes 'bis'
+        # a substituted (compound) prefix takes 'bis'
         token = COMPLEX_MULTIPLIERS[2] + apply_enclosing_marks(prefix, -1)
     parent = 'methanone' if bridge_type == 'carbonyl' else 'methanethione'
     return f"{token}{parent}"
@@ -3683,7 +3683,7 @@ def _bridge_ketone_parent_name(mol, bridge_idx: int, ring_conns: List[int],
 def _unit_name_is_substituted(parent_name: str) -> bool:
     """A multiplied unit name beginning with a locant carries substituent
     prefixes ("2-chlorobenzoic acid", "4-bromobenzene") — the
-    bis class. Mid-name suffix locants ("ethan-1-ol") are NOT substituted."""
+    bis class.  Mid-name suffix locants ("ethan-1-ol") are NOT substituted."""
     import re
     return re.match(r"^(?:\d|N[-,'0-9])", parent_name) is not None
 
@@ -3693,7 +3693,7 @@ def _ring_unit_direction_safe(frag_canon: str, attach_locant) -> bool:
     the bridge attachment locant: a para (locant 4) attachment on a benzene
     unit is self-mirror, so the fragment namer's direction choice for the
     substituents is consistent with attachment@4 (the BB
-    witnesses 4,4'-oxybis(2-chloro/2-bromobenzoic acid)). Any other shape
+    witnesses 4,4'-oxybis(2-chloro/2-bromobenzoic acid)).  Any other shape
     fails closed."""
     if attach_locant != 4:
         return False
@@ -3743,7 +3743,7 @@ def _fragment_has_anchor_pg(frag) -> bool:
 
 
 # Substituents admitted on an attachment-anchored benzene unit
-#: 1,1'-oxybis(4-bromobenzene)). Anything else fails closed.
+# (1,1'-oxybis(4-bromobenzene)). Anything else fails closed.
 _ANCHORED_UNIT_PREFIXES = {'F': 'fluoro', 'Cl': 'chloro', 'Br': 'bromo',
                            'I': 'iodo'}
 
@@ -3751,7 +3751,7 @@ _ANCHORED_UNIT_PREFIXES = {'F': 'fluoro', 'Cl': 'chloro', 'Br': 'bromo',
 def _attachment_anchored_benzene_unit(
     mol, bridge_idx: int, conn_idx: int,
 ) -> Optional[Tuple[str, int]]:
-    """: rename a PG-free SUBSTITUTED benzene unit with locants
+    """rename a PG-free SUBSTITUTED benzene unit with locants
     anchored at the bridge attachment (locant 1): the 4-Br ring of
     Brc1ccc(O...)cc1 -> ('4-bromobenzene', 1), giving
     1,1'-oxybis(4-bromobenzene). The free-fragment namer elides/mis-anchors
@@ -3836,7 +3836,7 @@ def _attachment_anchored_benzene_unit(
 def _fragment_attachment_locant(
     mol, remove_set: set, conn_idx: int,
 ) -> Optional[int]:
-    """Attachment locant under the UNIT's own IUPAC numbering:
+    """Attachment locant under the UNIT's own IUPAC numbering (
     4,4'-oxybis(1,3-thiazole) — the whole-molecule cascade cannot number the
     unit, so split the bridge out and query the ring-numbering cascade on the
     FREE fragment). Returns None (fail-closed) when the cascade offers no
@@ -3896,17 +3896,17 @@ def _resolve_unit_and_assemble(
       * PG-anchored units (aniline / phenol / benzoic acid, optionally
         substituted) — the established locant path, byte-identical.
       * PG-free SUBSTITUTED units (halobenzene / toluene) — attachment-
-        anchored rename (P-15.3.2.4.1) or fail-closed; the free-fragment
+        anchored rename or fail-closed; the free-fragment
         name silently dropped the substituent position before.
       * Pure-ring units whose PARENT name is locant-led (1,3-thiazole) —
         the leading digits are intrinsic ring locants, not substituent
         prefixes; the attachment locant comes from the unit's own
-        numbering via the fragment cascade (P-16.5.1.1).
+        numbering via the fragment cascade.
 
     Returns the assembled name or None (decline — caller continues)."""
     # (the Blue Book): the esters of a multiplied acid
     # component cite their organyl groups in front of the multiplied anion
-    # ('dimethyl 3,3'-oxydibenzoate (PIN)',:31801). A unit whose principal
+    # ('dimethyl 3,3'-oxydibenzoate (PIN)'). A unit whose principal
     # characteristic group is an ester is left to the general detector, which
     # builds that form; multiplying the whole ester name gave '3,3'-oxydimethyl
     # benzoate'.
@@ -3937,8 +3937,8 @@ def _resolve_unit_and_assemble(
         return bridge_idxs[0]
 
     # A unit with substituents but no principal characteristic group (nitro,
-    # methoxy,...) has no suffix to anchor its numbering: the attachment-anchored
-    # unit, '1,1'-oxybis(4-bromobenzene) (PIN)') or a decline; the
+    # methoxy, ...) has no suffix to anchor its numbering: the attachment-anchored
+    # unit ('1,1'-oxybis(4-bromobenzene) (PIN)') or a decline; the
     # PG-anchored path read the nitro N as a suffix group ('4,4'-sulfanediyl-
     # dinitrobenzene', another spelling than '1,1'-sulfanediylbis(4-nitrobenzene)').
     if has_sub and (unit_pg is None or not _fragment_has_anchor_pg(frag)):
@@ -4095,7 +4095,7 @@ def _residual_subtree_atoms(mol, resid_atom, central_idx: int) -> List[int]:
 def _classify_single_atom_bridge_ext(
     mol, atom, ring_nbr_idxs, sub_nbrs
 ) -> Optional[Tuple[str, str, List[int]]]:
-    """Wave-2 completion /.1.2): classify a bridge atom that
+    """Wave-2 completion: classify a bridge atom that
     carries a bridge-owned substituent — a carbonyl =O or a halomethylene
     halogen — into (bridge_type_key, bridge_display_name, extra_atoms_to_remove).
 
@@ -4112,7 +4112,7 @@ def _classify_single_atom_bridge_ext(
     # staying byte-identical on the -P(=O)(OH)- case: 'hydroxy' + 'phosphoryl' =
     # '(hydroxyphosphoryl)'. The non-ring neighbours are exactly one =chalcogen (=O
     # -> 'oxo', =S -> 'thio') and one residual single-bonded group concatenated as a
-    # front prefix (-OH -> 'hydroxy', -SH -> 'sulfanyl';. skeletal
+    # front prefix (-OH -> 'hydroxy', -SH -> 'sulfanyl'). skeletal
     # (C/H on E) is 0 -> the -oryl cell.
     if (sym in ("P", "As", "Sb") and atom.GetFormalCharge() == 0
             and atom.GetTotalNumHs() == 0 and len(sub_nbrs) == 2):
@@ -4165,7 +4165,7 @@ def _classify_single_atom_bridge_ext(
             and bond.GetBondType() == Chem.BondType.DOUBLE):
         return ("carbonyl", "carbonyl", [sub.GetIdx()])
     # Carbonothioyl bridge: C(=S) linking two rings (Wave-2 completion C,
-    #: 1,1'-carbonothioyldi(pyridin-2(1H)-one) BB verbatim).
+    # 1,1'-carbonothioyldi(pyridin-2(1H)-one) BB verbatim).
     if (sub.GetSymbol() == "S" and total_h == 0
             and bond.GetBondType() == Chem.BondType.DOUBLE):
         return ("carbonothioyl", "carbonothioyl", [sub.GetIdx()])
@@ -4182,7 +4182,7 @@ def _bridge_is_pnictogen_oxoacid_or_ester(mol, atom) -> bool:
     single-atom bridge is a mononuclear P/As/Sb centre — neutral,
     H-free — bearing a terminal =E chalcogen (=O / =S) AND either
 
-      * a free terminal -OH / -SH (a phosphinic/arsinic/stibinic ACID,
+      * a free terminal -OH / -SH (a phosphinic/arsinic/stibinic ACID
         class 7c), or
       * an ester -O-R / -S-R residual (an -O-/-S-bonded chalcogen of degree 2
         whose other neighbour is a carbon: a phosphinate/arsinate/stibinate
@@ -4190,8 +4190,8 @@ def _bridge_is_pnictogen_oxoacid_or_ester(mol, atom) -> bool:
 
     Both classes are senior to a ring bearing only class-≥17 groups, so the
     substitutive acid/ester is the parent, not the multiplicative bridge name
-    , the Blue Bookff). This is the recogniser behind the broadened
-    guard in:func:`_try_single_atom_bridges`. Fail-closed (False) for a charged /
+    (the Blue Book). This is the recogniser behind the broadened
+    guard in :func:`_try_single_atom_bridges`. Fail-closed (False) for a charged /
     hydridic centre and any non-pnictogen atom.
     """
     if atom.GetSymbol() not in ("P", "As", "Sb"):
@@ -4211,18 +4211,18 @@ def _bridge_is_pnictogen_oxoacid_or_ester(mol, atom) -> bool:
                 and nbr.GetSymbol() in ("O", "S")
                 and nbr.GetFormalCharge() == 0):
             if nbr.GetDegree() == 1 and nbr.GetTotalNumHs() == 1:
-                has_acid_or_ester = True            # free -OH / -SH (acid)
+                has_acid_or_ester = True            # free -OH / -SH  (acid)
             elif nbr.GetDegree() == 2 and nbr.GetTotalNumHs() == 0:
                 others = [x for x in nbr.GetNeighbors()
                           if x.GetIdx() != atom.GetIdx()]
                 if len(others) == 1 and others[0].GetSymbol() == "C":
-                    has_acid_or_ester = True         # -O-R / -S-R (ester)
+                    has_acid_or_ester = True         # -O-R / -S-R  (ester)
     return has_dbl_chalco and has_acid_or_ester
 
 
 def _fragment_carries_senior_acid(frag) -> bool:
     """True when a split fragment carries an acid group SENIOR to a P/As/Sb
-    oxoacid (class 7c) in the order (the Blue Bookff): a carboxylic
+    oxoacid (class 7c) in the order (the Blue Book): a carboxylic
     acid or its chalcogen analogue (class 7a, ``-C(=E)-E'H``) or an S/Se/Te
     oxoacid (class 7a, sulfonic/sulfinic/... ``-[S/Se/Te](=O)-OH``).
 
@@ -4258,7 +4258,7 @@ def _no_fragment_group_senior_to_pnictogen_oxoacid(
 ) -> bool:
     """True when NO fragment left after removing the P/As/Sb oxoacid (or ester)
     bridge carries a characteristic group SENIOR to that bridge's acid/ester in
-    the class order (the Blue Bookff).
+    the class order (the Blue Book).
 
     The pnictogen-acid/ester guard declines the multiplicative name (→ acid/ester
     parent) exactly when this is True. A plain substituted arene, a phenol
@@ -4285,9 +4285,9 @@ def _ethene_diyl_bridge_name(mol, atom1, atom2) -> str:
     """`ethene-1,2-diyl`, carrying its configuration when the input defines one.
 
     -FINAL I9. Without this, (E)- and (Z)-stilbene emitted the SAME name:
-    two different compounds, one string. The Blue Book puts the descriptor
+    two different compounds, one string.  The Blue Book puts the descriptor
     INSIDE the multiplicative bracket, so there is a channel for it --
-    `1,1'-[(1*E*)-1-(4-chlorophenyl)ethene-1,2-diyl]dibenzene (PIN, see `
+    `1,1'-[(1*E*)-1-(4-chlorophenyl)ethene-1,2-diyl]dibenzene (PIN, see)`
     (`the Blue Book`). The bridge's own locant 1 is the atom cited first,
     hence `(1E)`/`(1Z)`.
 
@@ -4351,7 +4351,7 @@ def _all_fragments_are_simple_carbocycles(
     `_try_multi_atom_bridges` invokes this function to distinguish:
       - Plain benzene fragments (e.g., (Ph)3P -> triphenylphosphane PIN)
       - Phenol-like fragments with -OH (e.g., (HOPh)3P -> 4,4',4''-
-        phosphinidynetriphenol multiplicative PIN per
+        phosphinidynetriphenol multiplicative PIN per)
 
     A fragment is "simple carbocyclic" if every atom is a ring carbon
     OR an explicit hydrogen — no heteroatoms (O/N/S/etc.) AND no
@@ -4395,7 +4395,7 @@ def _all_fragments_are_prefix_only_carbocycles(
     H, or a halogen (F/Cl/Br/I). Such a ring carries NO principal characteristic
     group (halogen and alkyl are always detachable prefixes), so an amine
     bridging two of them is itself the senior characteristic group and the PIN
-    is the substitutive aniline /, NOT the azanediyl
+    is the substitutive aniline (/), NOT the azanediyl
     multiplicative name (e.g. Clc1ccccc1Nc1ccccc1Cl ->
     2-chloro-N-(2-chlorophenyl)aniline, not 1,1'-azanediylbis(2-chlorobenzene)).
 
@@ -4437,7 +4437,7 @@ def _try_multi_atom_bridges(mol, ring_atoms: set) -> Optional[str]:
         For mononuclear parent hydrides (NH3, PH3, AsH3, SiH4, GeH4, SnH4,
         PbH4, BH3, plus the multivalent CH4 case) substituted with 3+
         IDENTICAL SIMPLE-RING groups, IUPAC / /
-         mandate the SUBSTITUTIVE form (e.g., `triphenylphosphane`,
+        mandate the SUBSTITUTIVE form (e.g., `triphenylphosphane`,
         `triphenylamine`, `triphenylmethane`) as PIN — not the
         multiplicative form (`1,1',1''-phosphinidynetribenzene` etc.).
         See `cleanup-deferred-items.md` -11 for the full bug
@@ -4445,13 +4445,13 @@ def _try_multi_atom_bridges(mol, ring_atoms: set) -> Optional[str]:
     """
     # Mononuclear-parent-hydride elements where the SUBSTITUTIVE form is
     # PIN over the multiplicative form ONLY when the substituent rings
-    # are SIMPLE (no principal characteristic group). Per IUPAC,
+    # are SIMPLE (no principal characteristic group). Per IUPAC
     # multiplicative is preferred when the parent ring has a principal
     # characteristic group (e.g., 4,4',4''-nitrilotriphenol uses
     # `triphenol` parent with a `nitrilo` bridge). When the parent ring
     # has NO principal characteristic group (e.g., plain benzene), the
     # substitutive form on the mononuclear parent hydride is PIN per
-    # / /: `triphenylamine`,
+    # / / `triphenylamine`,
     # `triphenylphosphane`, `triphenylmethane`.
     _SUBSTITUTIVE_PIN_CENTERS = frozenset({
         'B', 'C', 'N', 'P', 'As', 'Sb', 'Bi',
@@ -4486,7 +4486,7 @@ def _try_multi_atom_bridges(mol, ring_atoms: set) -> Optional[str]:
         # triphenylamine / triphenylphosphane / triphenylmethane while
         # leaving the multiplicative path active for cases where the
         # parent ring has a principal characteristic group (e.g.,
-        # 4,4',4''-nitrilotriphenol per.
+        # 4,4',4''-nitrilotriphenol per).
         if atom.GetSymbol() in _SUBSTITUTIVE_PIN_CENTERS:
             if _all_fragments_are_simple_carbocycles(mol, idx):
                 continue
@@ -4636,10 +4636,10 @@ def _split_at_two_atom_bridge(
 
 
 def _name_parent(canon_smiles: str) -> Optional[str]:
-    """Backwards-compat wrapper around _resolve_parent_name .
+    """Backwards-compat wrapper around _resolve_parent_name.
 
     Returns just the name string (drops the principal-group locant) so
-    existing callers in this module see no behavior change. New callers
+    existing callers in this module see no behavior change.  New callers
     should prefer _resolve_parent_name directly to get both the parent
     name and the principal-group locant.
 
@@ -4690,14 +4690,14 @@ def _get_bridge_locant(
             break
     if target_ring is None:
         # No ring contains the connection atom -- fall back to legacy
-        # heuristic. Defensive guard: should never hit because callers
+        # heuristic.  Defensive guard: should never hit because callers
         # assert ring_conn_idx is in ring_atoms.
         return _shortest_path_heuristic_locant(
             mol, bridge_idx, ring_conn_idx, ring_atoms
         )
 
     # 2. Build ring_info dict via a phase cascade (fused-hetero, PAH,
-    # benzene, heterocycle, spiro, mixed-spiro/fused, VB, ring-assembly).
+    #    benzene, heterocycle, spiro, mixed-spiro/fused, VB, ring-assembly).
     handler_ring_info = None
     try:
         from ..namer import _build_ring_info_for_parent_selection, compute_features
@@ -4713,14 +4713,14 @@ def _get_bridge_locant(
     # 3. a phase cascade locants (authoritative IUPAC numbering when available)
     #
     # IMPORTANT: only trust the cascade when handler_ring_info contains an
-    # `iupac_locants` dict covering EVERY atom of target_ring. When the
+    # `iupac_locants` dict covering EVERY atom of target_ring.  When the
     # cascade has no IUPAC numbering for this ring shape (e.g. functional-
     # group-anchored cyclohexane-1,3-dione where the locants come from the
     # PG positions, not from the ring-system handler), `_build_ring_pos`
     # falls back to atom-sorted positional integers -- which are NOT the
-    # IUPAC locants the caller needs. Detect this case via the
+    # IUPAC locants the caller needs.  Detect this case via the
     # `iupac_locants` presence + complete-coverage check and fall through
-    # to the heuristic, which IS PG-anchored. This preserves the v17
+    # to the heuristic, which IS PG-anchored.  This preserves the v17
     # heuristic correctness on functional-group-anchored rings while
     # adopting the cascade's authoritative numbering on Hantzsch-Widman /
     # fused / PAH / spiro / VB / ring-assembly handler-controlled rings.
@@ -4764,7 +4764,7 @@ def _shortest_path_heuristic_locant(
     """Legacy ring-shortest-path-from-PG heuristic (fallback path).
 
     Preserved as the fallback when the a phase cascade returns None for
-    the target ring. The legacy "default to 4" branches at the previous
+    the target ring.  The legacy "default to 4" branches at the previous
     lines 501 and 511 are GONE -- this function returns the heuristic
     distance + 1 even on edge cases; if the heuristic itself fails (no
     PG atom found), it returns 1 (top-of-ring) instead of silently
@@ -4885,14 +4885,14 @@ def _select_multiplier(parent_name: str, unit_count: int) -> Optional[str]:
 
     Args:
         parent_name: name of the parent fragment.
-        unit_count: number of identical parent units (2, 3, 4,...).
+        unit_count: number of identical parent units (2, 3, 4, ...).
 
     Returns:
         The multiplier prefix string (e.g., "di", "bis"), or None if
         unit_count is unsupported by both tables.
 
     Source: 154-internal notes; internal notes-B.md;
-            IUPAC Blue Book,;
+            IUPAC Blue Book
             OPSIN multipliers.xml type="basic" / type="group".
     """
     import re
@@ -4902,34 +4902,34 @@ def _select_multiplier(parent_name: str, unit_count: int) -> Optional[str]:
     # / trigger (Wave2 T5a): the unit name BEGINS
     # with a locant — a SUBSTITUTED unit ("2-chlorobenzoic acid",
     # "4-bromobenzene") or a locant-led ring name ("1,3-thiazole",
-    # "1-azacyclododecane"). 'di' would sit ambiguously against the leading
+    # "1-azacyclododecane").  'di' would sit ambiguously against the leading
     # locant, and mandates bis/tris for substituted identical
     # units: 4,4'-oxybis(2-chlorobenzoic acid) (PIN, BB verbatim),
-    # 1,1'-oxybis(4-bromobenzene) (PIN,.
-    # Mid-name SUFFIX locants keep di/tri + parentheses per:
+    # 1,1'-oxybis(4-bromobenzene) (PIN).
+    # Mid-name SUFFIX locants keep di/tri + parentheses per
     # 2,2'-oxydi(ethan-1-ol) (PIN), 4,4'-oxydi(cyclohexane-1-carboxylic
     # acid) (PIN), N1,N1'-methylenedi(benzene-1,4-diamine) (PIN,
     # — mid-name comma locants do NOT trigger bis).
     if _unit_name_is_substituted(re.sub(r"^\([^()]*\)-", "", parent_name)):   # a front stereodescriptor is no part of the spelling
         return COMPLEX_MULTIPLIERS.get(unit_count)
 
-    # (c) (the Blue Book): 'bis', 'tris' "before skeletal
-    # replacement ('a') prefixes... used in the construction of Hantzsch-Widman
+    # (the Blue Book): 'bis', 'tris' "before skeletal
+    # replacement ('a') prefixes ... used in the construction of Hantzsch-Widman
     # names": "1,1'-methylenebis(azepane)", not '...methylenediazepane' (a ring
-    # with two nitrogen atoms; 'bis(azacyclododecane) (PIN)',:7176). Retained
+    # with two nitrogen atoms; 'bis(azacyclododecane) (PIN)'). Retained
     # parents keep 'di' ("1,1'-methylenedipyrrolidine").
     from ..assembly.naming_utils import opens_with_replacement_prefix
     if opens_with_replacement_prefix(parent_name):
         return COMPLEX_MULTIPLIERS.get(unit_count)
 
-    # (a) (a phase): a mononuclear Group-14 hydride parent
+    # (a phase): a mononuclear Group-14 hydride parent
     # ('silane'/'trimethylsilane'/...) takes bis/tris to avoid the catenated
     # 'disilane'/'trisilane' ambiguity — the count still derives from the
     # occurrence count, not the unit (2 -> bis, 3 -> tris).
     if parent_name in _G14_MONONUCLEAR_HYDRIDE_PARENTS:
         return COMPLEX_MULTIPLIERS.get(unit_count)
 
-    # v50 A4 (a) Note): the Group-15 pnictogen mononuclear hydride
+    # v50 A4 (Note): the Group-15 pnictogen mononuclear hydride
     # parents ('phosphane'/'arsane'/...) take bis/tris to avoid the catenated
     # 'diphosphane'/'triphosphane' ambiguity.
     if parent_name in _PNICTOGEN_MONONUCLEAR_HYDRIDE_PARENTS:
@@ -4939,7 +4939,7 @@ def _select_multiplier(parent_name: str, unit_count: int) -> Optional[str]:
     return SIMPLE_MULTIPLIERS.get(unit_count)
 
 
-# (e): a multiplied FUNCTIONALIZED parent hydride carrying a
+# a multiplied FUNCTIONALIZED parent hydride carrying a
 # characteristic-group suffix that takes a locant must be enclosed in
 # parentheses after the numerical multiplier, with the suffix locant made
 # explicit: di(cyclohexane-1-carboxylic acid), di(benzene-1-sulfonic acid).
@@ -4955,8 +4955,8 @@ _P1634_PARENS_SUFFIXES = (
 # ring with all positions alike ('cyclopentanethiol', 'cyclohexanol'): inside a
 # multiplicative name the attachment is a second substituted position of the
 # unit, so the suffix locant is cited: '2,2'-sulfanediyldi(cyclopentane-1-thiol)
-# (PIN)', the Blue Book), '3,4'-disulfanediyldi(benzene-1-thiol)'
-# (:27593), 'di(cyclohexane-1-carboxylic acid)' (e),:7085). Longest
+# (PIN)' (the Blue Book), '3,4'-disulfanediyldi(benzene-1-thiol)'
+#, 'di(cyclohexane-1-carboxylic acid)'. Longest
 # suffix first ('thiol' and 'peroxol' before 'ol'); only a cycloalkane or benzene stem, so the
 # retained 'phenol' and 'aniline' never match.
 _P1634_LOCANT_OMITTED_SUFFIXES = ('selenol', 'tellurol', 'peroxol', 'thiol', 'amine', 'ol')
@@ -4976,7 +4976,7 @@ def _locant_omitted_suffix(parent_name: str) -> Optional[Tuple[str, str]]:
 
 def _needs_p1634_parens(parent_name: str) -> bool:
     """True iff the parent is a functionalized parent hydride whose systematic
-    characteristic-group suffix takes a ring locant (e))."""
+    characteristic-group suffix takes a ring locant."""
     return (any(parent_name.endswith(s) for s in _P1634_PARENS_SUFFIXES)
             or _locant_omitted_suffix(parent_name) is not None)
 
@@ -4990,7 +4990,7 @@ def _bridge_token(bridge_name: str) -> str:
     substituent prefix (a substituted methylene like 'chloromethylene', or a
     substituted acyl like 'hydroxyphosphoryl') is parenthesised.
     A simple locant-free bridge ('oxy', 'methylene', 'sulfanediyl',
-    'disulfanediyl', 'nitrilo', 'peroxy') stays BARE -- BB:
+    'disulfanediyl', 'nitrilo', 'peroxy') stays BARE -- BB
     "4,4'-oxydi(cyclohexane-1-carboxylic acid)", "4,4'-oxydi(benzene-1-sulfonic
     acid)" (both cite the bridge bare before the multiplier)."""
     _substituted_methylene = (
@@ -5029,11 +5029,11 @@ def _insert_ring_pg_locant(parent_name: str, locant: int = 1) -> Optional[str]:
     return None
 
 
-# (c): skeletal replacement ('a') prefixes. A multiplied unit whose
+# skeletal replacement ('a') prefixes. A multiplied unit whose
 # name BEGINS with one of these + 'cyclo...' (a single-heteroatom replacement
 # monocycle, e.g. 'azacyclododecane') must take 'bis'/'tris' with enclosing
 # marks and carry its heteroatom locant '1-', because 'di<a>...' would read as a
-# replacement-atom count: the Blue Book "bis(azacyclododecane)... whereas the name
+# replacement-atom count: the Blue Book "bis(azacyclododecane) ... whereas the name
 # diazacyclododecane describes a cyclododecane ring with two nitrogen atoms".
 _A_REPLACEMENT_PREFIXES = (
     "oxa", "thia", "selena", "tellura", "aza", "phospha", "arsa", "stiba",
@@ -5043,7 +5043,7 @@ _A_REPLACEMENT_PREFIXES = (
 
 
 def _normalize_replacement_monocycle_unit(parent_name: str) -> str:
-    """(c): give a single-'a'-prefix replacement monocycle unit its
+    """give a single-'a'-prefix replacement monocycle unit its
     heteroatom locant ('azacyclododecane' -> '1-azacyclododecane').
 
     A unit name that starts with exactly one skeletal replacement prefix
@@ -5071,10 +5071,10 @@ def _assemble_multiplicative_name(
 
     Format: [locants]-[bridge][multiplier][parent]
     Examples:
-        4,4'-methylenedianiline (2 units;
-        4,4',4''-nitrilotriphenol (3 units;
-        4,4',4'',4'''-methanetetrayltetraphenol (4 units;
-        4,4'-bis(1,3-thiazole)... group multiplier)
+        4,4'-methylenedianiline (2 units)
+        4,4',4''-nitrilotriphenol (3 units)
+        4,4',4'',4'''-methanetetrayltetraphenol (4 units)
+        4,4'-bis(1,3-thiazole)... (group multiplier)
 
     For acid names with spaces (like "benzoic acid"), the multiplier prefix
     goes before the base name: 4,4'-oxydibenzoic acid
@@ -5096,12 +5096,12 @@ def _assemble_multiplicative_name(
         saturation prefix that would produce unparseable multiplier+prefix
         output OR the multiplier table has no entry for unit_count.
     """
-    # (c): a single-'a'-prefix replacement monocycle unit
+    # a single-'a'-prefix replacement monocycle unit
     # ('azacyclododecane') gets its heteroatom locant so the leading-digit
     # tests below route it to 'bis'/'tris' + parentheses ('1-azacyclododecane').
     parent_name = _normalize_replacement_monocycle_unit(parent_name)
 
-    # /: a unit named 'acyl group + class word' is multiplied as its acyl group, and
+    # / a unit named 'acyl group + class word' is multiplied as its acyl group, and
     # the class word follows with its own multiplicative prefix ('4,4'-oxydibenzoyl dichloride').
     handled, class_word_name = multiply_class_word_unit(
         _assemble_multiplicative_name, locant, bridge_name, parent_name, unit_count)
@@ -5114,7 +5114,7 @@ def _assemble_multiplicative_name(
     if any(parent_lower.startswith(p) for p in SATURATION_PREFIXES):
         return None
 
-    # a phase.B: / three-way split
+    # a phase.B: / three-way split (
     # belongs to ring_assemblies.py and is NOT touched here).
     multiplier = _select_multiplier(parent_name, unit_count)
     if not multiplier:
@@ -5129,24 +5129,24 @@ def _assemble_multiplicative_name(
         else _build_primed_locant_str(locant, unit_count) + "-"
     )
 
-    # (e): a multiplied functionalized parent hydride whose systematic
+    # a multiplied functionalized parent hydride whose systematic
     # characteristic-group suffix takes a ring locant is enclosed in parentheses
     # after the multiplier, with the suffix locant made explicit:
-    # 1,1'-(disulfanediyl)di(cyclohexane-1-carboxylic acid)
-    # 4,4'-[ethane-1,2-diylbis(oxy)]di(cyclohexane-1-carboxylic acid)
+    #   1,1'-(disulfanediyl)di(cyclohexane-1-carboxylic acid)
+    #   4,4'-[ethane-1,2-diylbis(oxy)]di(cyclohexane-1-carboxylic acid)
     # The enclosing-marks decision KEYS ON THE PARENT needing them,
     # NOT on the bridge: whether the bridge is simple ('oxy') or composite
     # ('ethane-1,2-diylbis(oxy)') is orthogonal — _bridge_token handles the
     # bridge's own enclosure (bare / parens / square brackets) independently.
     # (Fires only when the parent carries no substituent-prefix locant of its
-    # own, i.e. the PG sits at ring position 1 — the multiplied attachment
-    # carbon. A retained parent with no locant, e.g. 'benzoic acid', does not
-    # match _needs_p1634_parens and stays 'dibenzoic acid' with no marks.)
+    #  own, i.e. the PG sits at ring position 1 — the multiplied attachment
+    #  carbon.  A retained parent with no locant, e.g. 'benzoic acid', does not
+    #  match _needs_p1634_parens and stays 'dibenzoic acid' with no marks.)
     if (_needs_p1634_parens(parent_name)
             and not _unit_name_is_substituted(parent_name)):
         unit_with_locant = _insert_ring_pg_locant(parent_name, 1)
         if unit_with_locant is not None:
-            #: a simple unsubstituted bridge (oxy, methylene) is
+            # a simple unsubstituted bridge (oxy, methylene) is
             # cited BARE before the multiplier ("4,4'-oxydi(...)"); it is
             # enclosed only if it carries locants/substitution. Use the same
             # bridge-enclosure test as the generic assembly below.
@@ -5154,7 +5154,7 @@ def _assemble_multiplicative_name(
             return (f"{locant_prefix}{_bridge}"
                     f"{multiplier}({unit_with_locant})")
 
-    # Enclosure /: a BRIDGE name that itself contains
+    # Enclosure (/): a BRIDGE name that itself contains
     # parentheses (composite bridge "ethane-1,2-diylbis(oxy)") moves up the
     # nesting order to SQUARE BRACKETS: "2,2'-[ethane-1,2-diylbis(oxy)]di..."
     # (BB verbatim). A bridge carrying bare locants
@@ -5166,26 +5166,26 @@ def _assemble_multiplicative_name(
     # though it carries no locant/digit — "4,4'-(chloromethylene)
     # diphenol" (Wave-2 completion).
     # a phase: a composite substituted-ACYL bridge
-    # ('hydroxyphosphoryl', 'hydroxyarsoryl', 'sulfanylphosphonoyl',...) is a
+    # ('hydroxyphosphoryl', 'hydroxyarsoryl', 'sulfanylphosphonoyl', ...) is a
     # compound prefix -> parenthesised (like the substituted-methylene case); a
     # BARE acyl base ('phosphoryl'/'arsoryl'/...) stays unenclosed. Generalised
     # from the old phosphoryl-only special case over the shared acyl
     # table, so every element/chalcogen sibling is enclosed consistently. All of
     # this enclosure logic now lives in the shared _bridge_token helper, so the
-    # (e) branch above and this generic assembly stay in lock-step.
+    # branch above and this generic assembly stay in lock-step.
     bridge_token = _bridge_token(bridge_name)
 
-    # Enclosure /: a parent name carrying locants (e.g.
+    # Enclosure (/): a parent name carrying locants (e.g.
     # "ethan-1-ol", "2-chlorobenzoic acid") is enclosed in parentheses so the
     # parent boundary is unambiguous -> "...di(ethan-1-ol)" /
-    # "...bis(2-chlorobenzoic acid)". Names beginning with 'dec' are also
-    # enclosed per (d) ("di(decanoic acid)" vs "didecanoic acid").
+    # "...bis(2-chlorobenzoic acid)".  Names beginning with 'dec' are also
+    # enclosed per ("di(decanoic acid)" vs "didecanoic acid").
     # Locant-free parents ("aniline", "acetic acid", "benzoic acid") are
-    # unaffected (no parentheses). Whether the multiplier is di/tri
-    # or bis/tris substituted units) is decided by
+    # unaffected (no parentheses).  Whether the multiplier is di/tri
+    # or bis/tris (substituted units) is decided by
     # _select_multiplier on the leading-locant test.
     # A derived multiplier ('bis', 'tris') always takes the parentheses
-    #, the Blue Book; "1,1'-methylenebis(azepane)").
+    # (the Blue Book; "1,1'-methylenebis(azepane)").
     from ..assembly.naming_utils import COMPLEX_MULTIPLIERS as _CM, apply_enclosing_marks
     if (any(ch.isdigit() for ch in parent_name) or parent_lower.startswith("dec")
             or multiplier in _CM.values()):

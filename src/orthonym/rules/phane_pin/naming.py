@@ -1,13 +1,13 @@
-"""Assembly of a phane name from a numbered skeleton,,,.
+"""Assembly of a phane name from a numbered skeleton.
 
-the Blue Book, each line read with ``sed -n``: (:14922) the amplification prefixes are cited in
-decreasing seniority of ring; (:14926) 'di', 'tri',... or 'bis', 'tris',... multiply
-them; (:14937) and (:14947) the superatom locants of amplificants with one attachment
-set are cited together, in front of the attachment locants in parentheses; (:15192) "First, the
+the Blue Book, each line read with ``sed -n``: the amplification prefixes are cited in
+decreasing seniority of ring; 'di', 'tri', ... or 'bis', 'tris', ... multiply
+them; and the superatom locants of amplificants with one attachment
+set are cited together, in front of the attachment locants in parentheses; "First, the
 parent phane hydrocarbon is named and then the heteroatoms are denoted by means of nondetachable 'a'
 prefixes cited in front of the name so created. Locants for the heteroatoms are assigned according to the
-numbering of the simplified parent skeleton"; (:16489) "In names, the ending 'ene' always
-precedes 'yne', with elision of the final letter 'e' in 'ene'"; (a) (:7595) the terminal 'e' of the
+numbering of the simplified parent skeleton"; "In names, the ending 'ene' always
+precedes 'yne', with elision of the final letter 'e' in 'ene'"; the terminal 'e' of the
 parent hydride or of 'ene' and 'yne' goes before a suffix or 'en' ending that starts with 'a', 'e', 'i', 'o',
 'u' or 'y'.
 
@@ -42,7 +42,7 @@ def _loc(locant: Tuple[int, str]) -> str:
 
 
 def amplification_block(placed: Tuple[Placed, ...]) -> Optional[str]:
-    """,,,: ``1,7(1),3,5(1,4)-tetrabenzena``."""
+    """``1,7(1),3,5(1,4)-tetrabenzena``."""
     from ..phane import _multiplied_amplificant
     types = {}
     for p in placed:
@@ -62,7 +62,7 @@ def amplification_block(placed: Tuple[Placed, ...]) -> Optional[str]:
 
 
 def skeleton_word(skel: PhaneSkeleton) -> Optional[str]:
-    """ (:14847): the structure prefix, the number of nodes (superatoms included) and 'phane'."""
+    """(): the structure prefix, the number of nodes (superatoms included) and 'phane'."""
     from ..phane import SkeletonClass, _simplified_skeletal_name
     if skel.kind is SkeletonKind.CYCLE:
         return _simplified_skeletal_name(len(skel.nodes), SkeletonClass.MONOCYCLIC)
@@ -71,13 +71,13 @@ def skeleton_word(skel: PhaneSkeleton) -> Optional[str]:
     from ..phane import _phane_node_multiplier
     adj = {node: list(nbs) for node, nbs in skel.adj.items()}
     if skel.kind is SkeletonKind.BICYCLO:
-        # (:14878); the descriptor of: the interior lengths of the bridges, longest first
+        #; the descriptor of the interior lengths of the bridges, longest first
         heads = sorted(n for n in skel.nodes if len(adj[n]) == 3)
         bridges = bridges_between(adj, heads[0], heads[1])
         lengths = ".".join(str(n) for n in sorted((len(b) for b in bridges), reverse=True))
         return f"bicyclo[{lengths}]{_phane_node_multiplier(len(skel.nodes))}phane"
     if skel.kind is SkeletonKind.SPIRO:
-        # (:14884), (:9961): the numbers of nodes linked to the spiro node in each ring, ascending
+        #,: the numbers of nodes linked to the spiro node in each ring, ascending
         (spiro,) = [n for n in skel.nodes if len(adj[n]) == 4]
         lengths = ".".join(str(n) for n in sorted(len(r) for r in spiro_rings(adj, spiro)))
         return f"spiro[{lengths}]{_phane_node_multiplier(len(skel.nodes))}phane"
@@ -89,7 +89,7 @@ def _locs(locants: Sequence) -> str:
 
 
 def _mult(locants: Sequence) -> Optional[str]:
-    """di, tri,... for a set of locants; nothing for one or none."""
+    """di, tri, ... for a set of locants; nothing for one or none."""
     from ...assembly.naming_utils import SIMPLE_MULTIPLIERS
     return "" if len(locants) <= 1 else SIMPLE_MULTIPLIERS.get(len(locants))
 
@@ -97,7 +97,7 @@ def _mult(locants: Sequence) -> Optional[str]:
 def endings(base: str, enes: Sequence[int], ynes: Sequence[int]) -> Optional[str]:
     """``phane`` -> ``phan-2-ene``, ``phane-2,8-diene``, ``phan-4-en-2-yne``, ``phane-5,7-dien-9-yne``.
 
-     (a) (:7595): the terminal 'e' goes only before an ending that starts with 'a', 'e', 'i', 'o',
+    : the terminal 'e' goes only before an ending that starts with 'a', 'e', 'i', 'o',
     'u' or 'y': 'en' and 'yn' take it away from 'phane', 'dien' and 'diyne' do not."""
     if not (enes or ynes):
         return base
@@ -113,7 +113,7 @@ def endings(base: str, enes: Sequence[int], ynes: Sequence[int]) -> Optional[str
 
 
 def with_suffix(ending: str, locants: Sequence[str], core: str) -> Optional[str]:
-    """ (a): the terminal 'e' goes before a suffix that starts with a vowel; the multiplier is part
+    """the terminal 'e' goes before a suffix that starts with a vowel; the multiplier is part
     of the suffix ('dione' starts with 'd')."""
     multiplier = _mult(locants)
     if multiplier is None:
@@ -125,7 +125,7 @@ def with_suffix(ending: str, locants: Sequence[str], core: str) -> Optional[str]
 
 def prefix_block(plan: Plan, numbered: Numbered, skel: PhaneSkeleton) -> Optional[str]:
     """The detachable prefixes in alphanumerical order, each name with the locants of its atoms in the order
-    of (never contracted,,:15113)."""
+    of (never contracted)."""
     from ...assembly.general_engine import _mult_prefix
     from .numbering import atom_locant, citation_key
     groups = {}
@@ -141,7 +141,7 @@ def prefix_block(plan: Plan, numbered: Numbered, skel: PhaneSkeleton) -> Optiona
 
 
 def hydro_block(skel: PhaneSkeleton, numbered: Numbered) -> Optional[str]:
-    """ (:15173) and (:16872,:16874): the hydro prefixes and then the indicated hydrogen of the amplificants,
+    """() and: the hydro prefixes and then the indicated hydrogen of the amplificants,
     directly before the parent hydride name: ``1^1,1^2-dihydro-``, ``1^4H-``, ``3^1,3^2-dihydro-1^1H-``. Empty for amplificants
     without added hydrogen; None when a count has no multiplier."""
     from ...assembly.naming_utils import SIMPLE_MULTIPLIERS
@@ -199,8 +199,8 @@ def build_name(skel: PhaneSkeleton, numbered: Numbered, plan: Optional[Plan] = N
 def phane_candidate(skel: PhaneSkeleton, plan: Optional[Plan] = None) -> Optional[Tuple[tuple, str]]:
     """``(rank, name)``: the name under the numbering with the lowest key (of numberings with equal keys the
     lowest name; a tie that gives different names means a rule is missing, and is logged) and what ranks
-    skeletons that tie on the nodes: (:21604) the maximum number of substituents cited as prefixes,
-     (:21698) their lower locants, (:21791) in their order of citation."""
+    skeletons that tie on the nodes: the maximum number of substituents cited as prefixes,
+    their lower locants, in their order of citation."""
     try:
         numberings = best_numberings(skel, plan)
     except UndecidableTiesError:
@@ -217,6 +217,6 @@ def phane_candidate(skel: PhaneSkeleton, plan: Optional[Plan] = None) -> Optiona
 
 
 def phane_name(skel: PhaneSkeleton, plan: Optional[Plan] = None) -> Optional[str]:
-    """The name of ``skel`` (see:func:`phane_candidate`), or None."""
+    """The name of ``skel`` (see :func:`phane_candidate`), or None."""
     got = phane_candidate(skel, plan)
     return None if got is None else got[1]

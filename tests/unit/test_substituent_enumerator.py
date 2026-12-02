@@ -42,7 +42,7 @@ def _get_ring_and_oriented(smiles):
 
 @pytest.mark.unit
 class TestRingSubstituentExtraction:
-    """Tests for extract_ring_substituents."""
+    """Tests for extract_ring_substituents()."""
 
     def test_ring_methyl_cyclohexane(self):
         """CC1CCCCC1 -> 1 substituent (methyl)."""
@@ -165,7 +165,7 @@ class TestRingSubstituentExtraction:
 
 @pytest.mark.unit
 class TestChainSubstituentExtraction:
-    """Tests for extract_chain_substituents."""
+    """Tests for extract_chain_substituents()."""
 
     def test_chain_basic_conversion(self):
         """Substituents dict is correctly converted to SubstituentInfo list."""
@@ -214,7 +214,7 @@ class TestChainSubstituentExtraction:
 
 @pytest.mark.unit
 class TestClassifyAndNameFragment:
-    """Tests for classify_and_name_fragment."""
+    """Tests for classify_and_name_fragment()."""
 
     def test_classify_fg_only_chloro(self):
         """Chloro fragment -> 'chloro'."""
@@ -334,7 +334,7 @@ class TestClassifyAndNameFragment:
 
 @pytest.mark.unit
 class TestCollectSubstituentAtomSet:
-    """Tests for collect_substituent_atom_set."""
+    """Tests for collect_substituent_atom_set()."""
 
     def test_empty_list(self):
         """Empty list returns empty set."""

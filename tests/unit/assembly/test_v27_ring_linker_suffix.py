@@ -127,7 +127,7 @@ def _s_branch(smiles, allow_mancude):
 ])
 def test_sulfinyl_sulfonyl_branch_complete_tier(smiles, expected):
     """Complete tier: the S-attached sulfone/sulfoxide branch is named
-    (R)sulfonyl/(R)sulfinyl -- never dropping the S or its =O ."""
+    (R)sulfonyl/(R)sulfinyl -- never dropping the S or its =O."""
     assert _s_branch(smiles, allow_mancude=True) == expected
 
 
@@ -136,7 +136,7 @@ def test_sulfonyl_branch_never_drops_oxygens_default():
     owns S-attached branches; the new complete-tier guard does not fire, so the
     branch namer must NOT return a =O-dropping 'methyl'/'ethyl'."""
     # The default-tier branch namer now builds the sulfonyl prefix itself: the
-    # PIN prefix 'methanesulfonyl' "General methodology", the Blue Book
+    # PIN prefix 'methanesulfonyl' ("General methodology", the Blue Book
     # '2-(methanesulfonyl)benzoic acid (PIN)'), which covers the S and both =O. The
     # former assertion pinned a =O-dropping 'methyl', contradicting this test's own
     # docstring; the S atom and its oxygens must never be lost.

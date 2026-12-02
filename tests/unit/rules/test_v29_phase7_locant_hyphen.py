@@ -1,4 +1,4 @@
-""" a phase Task 4 -- the (a) hyphen before a locant.
+""" a phase Task 4 -- the hyphen before a locant.
 
 Defect class C4: `parent_to_prefix` glued a prefix word fragment straight onto a
 stem that itself begins with a locant, producing OPSIN-unparseable fragments
@@ -6,19 +6,19 @@ such as `3-amino2,12-dimethyltetradecyl`.
 
 Governing rule, quoted with its section heading:
 
-  the Blue Book, heading " Hyphens" --
-    " Hyphens are used in substitutive names:
+  the Blue Book, heading "Hyphens" --
+    "Hyphens are used in substitutive names:
      (a) to separate locants from words or word fragments;
-     Example: 2-chloro-2-methylpropane (PIN, "
+     Example: 2-chloro-2-methylpropane (PIN)"
 
-  the Blue Book, heading " Types of locants" --
+  the Blue Book, heading "Types of locants" --
     "Traditional types of locants are arabic numbers, for example, 1, 2, 3;
      primed locants, for example, 1', 1''', 2''; locants including a lower case
      Roman letter, for example, 3a, 3b; italicized Roman letters, for example,
-     O, N, P;..."
+     O, N, P; ..."
   -- so an italic element locant takes the hyphen exactly as an arabic one does.
-  Confirmed verbatim by the PIN example under (b), the Blue Book:
-    "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine (PIN, "
+  Confirmed verbatim by the PIN example under the Blue Book:
+    "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine (PIN)"
 
   The bounding counter-rule, the Blue Book "": "No hyphen is placed after a
   numerical prefix cited in front of a compound substituent enclosed by
@@ -45,11 +45,11 @@ pytestmark = pytest.mark.unit
 
 
 class TestStartsWithLocant:
-    """ -- which heads count as a cited locant set."""
+    """-- which heads count as a cited locant set."""
 
     # (text, expected). Arabic and italic-element positives, then the
     # word-fragment / configurational-descriptor negatives that must NOT be
-    # split (a) separates *locants*, not any leading letter).
+    # split (separates *locants*, not any leading letter).
     CASES = [
         ("2-methyl", True),
         ("2,12-dimethyltetradec", True),
@@ -104,7 +104,7 @@ class TestPrefixStemYl:
         assert _prefix_stem_yl("2,5-di", "methylhex") == "2,5-dimethylhexyl"
 
     def test_p16_2_4_2_no_hyphen_before_an_enclosing_mark(self):
-        #: '(' is not a locant, so 'bis(' is never split.
+        # '(' is not a locant, so 'bis(' is never split.
         assert _prefix_stem_yl("bis", "(4-chlorophenyl)meth") == "bis(4-chlorophenyl)methyl"
 
 
@@ -121,7 +121,7 @@ class TestParentToPrefixWitnesses:
     # is the same failure: OPSIN round-trips ``(3-amino-2,12-dimethyltetradecyl)
     # benzene`` to a different molecule, while the structurally numbered
     # ``(12-amino-3,13-dimethyltetradecan-3-yl)benzene`` is EXACT
-    #, the Blue Book: "The principal substituent chain has the lowest
+    # (the Blue Book: "The principal substituent chain has the lowest
     # locants for free valences of any kind").
     #
     # The C4 HYPHEN behaviour they were written to guard is preserved by pinning

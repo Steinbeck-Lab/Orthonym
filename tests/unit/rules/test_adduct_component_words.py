@@ -1,6 +1,6 @@
 """A one-atom closed-shell anion is a component of a mixture like any other (``rules.adducts._one_atom_component_word``).
 
-"Names are formed by citing the names of individual compounds" "Mixed organic – inorganic adducts",
+"Names are formed by citing the names of individual compounds" ("Mixed organic – inorganic adducts",
 the Blue Book). The lone-atom namer leaves 'chloride' to the anion classes (``metal_atoms.lone_atom_name_and_basis``),
 so the component producer names such an anion through the single-component pipeline. The name ships only when OPSIN
 reads it back to exactly the drawn structure, and "preferred IUPAC names cannot be assigned to mixed adducts".

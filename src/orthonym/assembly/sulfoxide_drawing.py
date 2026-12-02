@@ -1,6 +1,6 @@
 """A charge-separated S(IV) oxide that gets no name as drawn, named through its S=O drawing.
 
-'R-SO-R′' SULFOXIDES AND SULFONES, the Blue Book) is often drawn charge-separated, ``C[S@+]([O-])c1ccccc1``
+'R-SO-R′' (SULFOXIDES AND SULFONES, the Blue Book) is often drawn charge-separated``C[S@+]([O-])c1ccccc1``
 for ``C[S@](=O)c1ccccc1``: one compound, one standard InChIKey. The producers of sulfoxides, sulfinyl groups and the
 λ4-sulfur rings read the S=O drawing ('(S)-(methanesulfinyl)benzene', '6,7-dihydro-5H-5λ4-thieno[3,2-d]pyrimidin-5-one');
 the charged drawing reaches the general engine only, which names some of them as an 'oxido...ium' von Baeyer cation
@@ -86,7 +86,7 @@ def s_o_drawing(smiles: str) -> Optional[str]:
 
 def _reads_back(name: str, smiles: str, drawing: str) -> bool:
     """OPSIN reads ``name`` to the full standard InChIKey of the standard reading of ``smiles``, and the lone-pair
-    check of the namer agrees on ``drawing``, the S=O drawing:func:`s_o_drawing` showed to be ``smiles`` (the check
+    check of the namer agrees on ``drawing``, the S=O drawing :func:`s_o_drawing` showed to be ``smiles`` (the check
     compares centres of one charge form)."""
     from .. import namer as _namer
     from ..perception.lone_pair_reading import standard_reading_inchikey

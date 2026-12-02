@@ -1,7 +1,7 @@
 """A bond split never names a parent whose principal characteristic group is junior to a
 class present elsewhere in the molecule.
 
- (the Blue Book '7 Acids',:18182 '9 Esters',:18184 '11 Amides'): an
+(the Blue Book '7 Acids', '9 Esters', '11 Amides'): an
 acid is senior to an ester and to an amide. Splitting the amide C-N bond of a molecule that
 also carries a carboxylic acid and naming '...carboxamide' with a 'carboxymethyl' prefix
 gives a name that reads back to the molecule but is not its PIN (the acid is the parent,
@@ -43,15 +43,15 @@ def test_the_amide_is_not_the_parent_when_an_acid_is_present(smiles):
 
 def test_an_acyl_on_a_senior_amine_fragment_is_kept():
     # The amide assembler cuts the acyl from an amine fragment that is not a simple amine;
-    # the parent is then that fragment (a sulfonic acid, class 7,:18170), so the split
+    # the parent is then that fragment (a sulfonic acid, class 7), so the split
     # is not junior and stays. Its nitrogen is not a suffix nitrogen of that parent, and is
     # cited as the method-(1) acylamino prefix, not as a float of the acyl in front of the
     # whole name ('N-(3α-hydroxy-7-oxo-5β-cholan-24-oyl)-2-aminoethane-1-sulfonic acid'):
     # 'Substituents of the types -NH-CO-R and -NH-SO2-R' (the Blue Book):
     # "(1) substitutively, by using a prefix formed by changing the final letter 'e' in the
     # complete name of the amide to 'o', thus changing the suffixes 'amide' and
-    # 'carboxamide' into 'amido' and 'carboxamido'"... "Method (1) generates preferred
-    # IUPAC names." (:32998). Leads program item 43a (change-asserted-value): the old
+    # 'carboxamide' into 'amido' and 'carboxamido'" ... "Method (1) generates preferred
+    # IUPAC names.". Leads program item 43a (change-asserted-value): the old
     # expectation ended in '-2-aminoethane-1-sulfonic acid'; the new name is OPSIN 2.9.0
     # full-InChIKey exact (fresh java run, an InChIKey) and stays on the
     # sulfonic acid parent. Mutation check: ``engine.nacyl_float_as_acylamino`` returning
@@ -64,8 +64,8 @@ def test_an_acyl_on_a_senior_amine_fragment_is_kept():
 
 
 @pytest.mark.parametrize("smiles,senior", [
-    ("NCC1CCOC1=O", "primary_amine"),     # a lactone is a heterocycle class 9,:18182)
-    ("NCC1CCNC1=O", "primary_amine"),     # a lactam likewise (class 11,:18184)
+    ("NCC1CCOC1=O", "primary_amine"),     # a lactone is a heterocycle (class 9)
+    ("NCC1CCNC1=O", "primary_amine"),     # a lactam likewise (class 11)
     ("CCOC(=O)CCN", "ester"),             # an acyclic ester
 ])
 def test_cyclic_esters_and_amides_are_not_the_senior_class(smiles, senior):
@@ -75,7 +75,7 @@ def test_cyclic_esters_and_amides_are_not_the_senior_class(smiles, senior):
 
 
 @pytest.mark.parametrize("smiles,ending", [
-    # an anion is senior to every suffix class classes 4-6,:18158-:18168): the
+    # an anion is senior to every suffix class (classes 4-6): the
     # acetate (glycinate) parent stays; spelled as the systematic '(...amido)acetate' since E-AA / DT4 F2
     ("C[C@H](CCC(=O)NCC(=O)[O-])[C@H]1CC[C@H]2[C@@H]3C(=O)C[C@@H]4C[C@H](O)CC[C@]4(C)"
      "[C@H]3CC[C@]12C", "-24-amido)acetate"),
@@ -105,7 +105,7 @@ def test_the_cut_group_is_not_a_class_elsewhere():
 # Each produced only names that a read-back stopped; they no longer produce them.
 
 def test_a_roles_swapped_ester_split_does_not_glue_the_acyloxy_prefix():
-    # '(acetyloxy)(2R,3R)-2-(3,4-dihydroxyphenyl)-3,5,7-trihydroxy-...': the glued
+    # '(acetyloxy)(2R,3R)-2-(3,4-dihydroxyphenyl)-3,5,7-trihydroxy-...' : the glued
     # acyloxy prefix had no locant and the esterified O stayed a hydroxy (a different
     # molecule). The glue is gone; the split still names the bond with the original
     # atom roles (the assembly the glue used to fall through to), so the names the

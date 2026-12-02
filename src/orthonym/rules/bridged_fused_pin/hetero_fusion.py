@@ -1,55 +1,55 @@
 """Two-component fusion names with a heterocyclic component, and benzo names, for
 the ortho-fused parents no table holds (slice S2c-1), numbered by OPSIN's reading of the name.
 
- (the Blue Book): ring systems "that have no accepted retained or systematic
+(the Blue Book): ring systems "that have no accepted retained or systematic
 name described in sections and are named by prefixing to the name of a
 component ring or ring system (the parent component) designations of the other component(s)
 (attached components)." The name is formed in two stages:
 
 1. Components (``fusion_components``): the monocycles and the one-component polycyclic names
    of the tables, retained names used whole. The parent component is the senior component of
-   the whole skeleton by (a)-(j) (:12137), every component that occurs counted
+   the whole skeleton by -(j), every component that occurs counted
    (the book's own reasons rank components that are not in the final name: carbazole over
-   quinoxaline:12232, acridine over phenanthridine:12386). The rest of the skeleton must be
+   quinoxaline, acridine over phenanthridine). The rest of the skeleton must be
    one component, fused to the parent by one bond, or two components of which one is a benzene
    ring that the second stage merges.
-2. Benzo names: (:11815) "If the initial identified preferred components for
+2. Benzo names: "If the initial identified preferred components for
    naming a fused ring system include an isolated benzo component (i.e. not forming part of a
    component with a retained name such as quinoline or anthracene) ortho-fused to a
    heteromonocyclic component of five or more members, these two components are treated
-   together as a one-component unit"; (:13437) "They may be treated as a parent
-   component or an attached component depending on the order of seniority... However, this
-   approach is not used if it disrupts a multiparent system... or the use of multiplicative
-   prefixes";:13443 'thieno[3,2-f][2,1]benzothiazole (PIN) (2,1-benzothiazole is senior to
-   1-benzothiophene)',:13449 '[1,2]benzoxazolo[6,5-g]quinoline (PIN)',:13459
-   '4H-[1,4]thiazino[2,3-g]quinoline (PIN) (the retained name quinoline must be used)',:13463
-   '6H-dibenzo[b,d]pyran (PIN) (not 6H-benzo[c][1]benzopyran...)'. A whole skeleton made of
+   together as a one-component unit"; "They may be treated as a parent
+   component or an attached component depending on the order of seniority ... However, this
+   approach is not used if it disrupts a multiparent system ... or the use of multiplicative
+   prefixes"; 'thieno[3,2-f][2,1]benzothiazole (PIN) (2,1-benzothiazole is senior to
+   1-benzothiophene)', '[1,2]benzoxazolo[6,5-g]quinoline (PIN)'
+   '4H-[1,4]thiazino[2,3-g]quinoline (PIN) (the retained name quinoline must be used)'
+   '6H-dibenzo[b,d]pyran (PIN) (not 6H-benzo[c][1]benzopyran ...)'. A whole skeleton made of
    one benzene ring and one heteromonocycle of five or more members is a benzo name.
 
 A tetravalent fusion atom (an atom with four ring bonds in three rings, one of which shares a bond with
-each of the others) is named as an ordinary ortho-fusion: (:14007) "Both terminal fusion atom
+each of the others) is named as an ordinary ortho-fusion: "Both terminal fusion atom
 locants for ortho-fusion must be cited even if one is a fusion atom" ('naphtho[1,8a-b]azirine (PIN)'
-:14011), so the saxitoxin skeleton is 'pyrrolo[1,2-c]purine' (``fusion_components.ortho_rings``; the
+), so the saxitoxin skeleton is 'pyrrolo[1,2-c]purine' (``fusion_components.ortho_rings``; the
 pyrrole is fused on side c, N3-C4, of purine, whose C4 is a fusion atom). Its numbering is OPSIN's, as
 every numbering here, and ``fusion_components.periphery_numbering_ok`` is the one check the engine
 makes on it (``compute_fused_numbering`` has no tetravalent atom in its grid).
 
-Declined (other slices): multiparent names;:13453 'benzo[1,2-b:4,5-c']difuran
-(PIN) (not furo[3,4-f][1]benzofuran...)',:41087 'benzo[1,2-c:4,5-c']dipyrrole (not
-pyrrolo[3,4-f]isoindole...)'), multiplied attached components:13467), three or
+Declined (other slices): multiparent names ('benzo[1,2-b:4,5-c']difuran
+(PIN) (not furo[3,4-f][1]benzofuran ...)', 'benzo[1,2-c:4,5-c']dipyrrole (not
+pyrrolo[3,4-f]isoindole ...)'), multiplied attached components, three or
 more components, peri-fusion and interior atoms, a heteroatom that needs the lambda-convention,
 a skeleton the tables name, and any name OPSIN 2.9.0 cannot read back to the same skeleton.
 
-The descriptor: (:11911) the parent sides lettered "a for the side numbered '1,2', b
-for '2,3'... To the letter as early in the alphabet as possible that denotes the side where
+The descriptor: the parent sides lettered "a for the side numbered '1,2', b
+for '2,3' ... To the letter as early in the alphabet as possible that denotes the side where
 the fusion occurs are prefixed, if necessary, the numbers of the positions of attachment of the
 other component. These numbers are chosen to be as low as is consistent with the numbering of
 the compound and their order conforms to the direction of lettering of the parent component";
- (:11917) brackets, no space or hyphen around them; (:13970) the numbers
+brackets, no space or hyphen around them; the numbers
 are omitted for 'benzo' and the monocyclic hydrocarbon prefixes ('benzo[g]quinoline (PIN)'
-:13978); (:14007) both terminal locants, a fusion atom's included
-('naphtho[1,8a-b]azirine (PIN)':14011); Note (:11909) no elision;
-(:23710) at least two rings of five or more members.
+); both terminal locants, a fusion atom's included
+('naphtho[1,8a-b]azirine (PIN)'); Note no elision
+at least two rings of five or more members.
 """
 from functools import lru_cache
 from itertools import combinations
@@ -162,7 +162,7 @@ def _min_partitions(rings, comps, rest: FrozenSet[int]) -> List[List[fc.Componen
 
 
 def _senior(km, rings, cands: List[fc.Component]) -> Optional[List[fc.Component]]:
-    """The senior candidates by (a)-(j): all candidates of the senior name kind
+    """The senior candidates by -(j): all candidates of the senior name kind
     that tie through every criterion (identical components in other places), or None when a
     tie of different names is left or (g) is needed and cannot be drawn."""
     keyed = [(fc.rank_key(km, c, rings), c) for c in cands]
@@ -197,11 +197,11 @@ def _one_bond(rings, a: fc.Component, b: fc.Component) -> Optional[Tuple[int, in
 
 
 def _multi(km, rings, base: fc.Component, att: fc.Component) -> bool:
-    """ / on the two-component reading [monocycle M, polycycle P]: a ring of P
+    """/ on the two-component reading [monocycle M, polycycle P]: a ring of P
     with M's size and elements, not fused to M, both fused to one ring of P, makes a
-    multiparent name (M a heteromonocycle::13453,:41087) or two 'benzo' prefixes (M benzene
-    and P a benzo name: 'dibenzo[b,d]furan':7475); M benzene and P a retained name keeps the
-    two-component name ('benzo[b]phosphindole':41804)."""
+    multiparent name (M a heteromonocycle:) or two 'benzo' prefixes (M benzene
+    and P a benzo name: 'dibenzo[b,d]furan'); M benzene and P a retained name keeps the
+    two-component name ('benzo[b]phosphindole')."""
     for m, p in ((base, att), (att, base)):
         if len(m.rings) != 1 or len(p.rings) < 2:
             continue
@@ -226,9 +226,9 @@ def _multi(km, rings, base: fc.Component, att: fc.Component) -> bool:
 def _merged(km, rings, base: fc.Component, part: List[fc.Component]):
     """The second stage on a stage-1 reading of three or more components: every isolated
     benzene (a component of its own) merges with the senior benzo name it can form with an
-    adjacent heteromonocycle of five or more members (:13443); the reading is kept only when
+    adjacent heteromonocycle of five or more members; the reading is kept only when
     two components are left. Identical components both fused to the parent are multiplied
-    instead:13467,:13463 '6H-dibenzo[b,d]pyran')."""
+    instead ('6H-dibenzo[b,d]pyran')."""
     for x, y in combinations(part, 2):
         if x.name == y.name and _one_bond(rings, base, x) and _one_bond(rings, base, y):
             return None
@@ -334,7 +334,7 @@ def _descriptor(km, rings, base: fc.Component, att: fc.Component):
 
 def _lambda_free(km) -> bool:
     """Every heteroatom has its standard bonding number on the skeleton (the
-    lambda-convention,:12452, is not built here)."""
+    lambda-convention, is not built here)."""
     pt = Chem.GetPeriodicTable()
     for a in km.GetAtoms():
         if a.GetAtomicNum() != 6 and a.GetDegree() > pt.GetDefaultValence(a.GetAtomicNum()):
@@ -352,7 +352,7 @@ def rule_name(key_mol) -> Optional[str]:
     rings = fc.ortho_rings(key_mol)
     if rings is None or not 2 <= len(rings) <= 6:
         return None
-    # (:23710)
+    #
     if sum(1 for r in rings if len(r) >= 5) < 2:
         return None
     comps = _stage1_components(key_mol, rings)
@@ -381,7 +381,7 @@ def rule_name(key_mol) -> Optional[str]:
 
 
 def hetero_component_name(key_mol) -> Optional[str]:
-    """``rule_name`` for a skeleton no parent table names:11903 puts every
+    """``rule_name`` for a skeleton no parent table names (puts every
     retained, systematic or Blue Book name first)."""
     from ...data import get_retained_name
     from .parents import _IH, _mancude, _table_index, is_pin_parent_name
@@ -398,7 +398,7 @@ def hetero_component_name(key_mol) -> Optional[str]:
 def opsin_structure(name: str, n_atoms: int) -> Optional[Tuple[str, Tuple[str, ...]]]:
     """``fusion_names.opsin_structure`` with the indicated-hydrogen forms widened: a
     heterocyclic parent may need one indicated hydrogen at any position or two
-    ('4H,5H-pyrano[4,3-d][1,2,3]dioxathiine',:21239). The first form OPSIN reads decides,
+    ('4H,5H-pyrano[4,3-d][1,2,3]dioxathiine'). The first form OPSIN reads decides,
     as there."""
     from .fusion_names import _AV, opsin_structure as narrow
     got = narrow(name, n_atoms)

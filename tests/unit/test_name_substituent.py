@@ -1,4 +1,4 @@
-"""TDD RED tests for name_substituent five-tier cascade and parent_to_prefix(, attach_locant=ATTACH_LOCANT_UNKNOWN) extensions.
+"""TDD RED tests for name_substituent() five-tier cascade and parent_to_prefix(, attach_locant=ATTACH_LOCANT_UNKNOWN) extensions.
 
 Tests the a phase deliverables:
 - name_substituent(mol, frag_atoms, attach_idx) -> str (never None)
@@ -31,11 +31,11 @@ def _make_mol(smiles):
 
 
 # ============================================================================
-# TestNeverNone: name_substituent returns non-None string for all inputs
+# TestNeverNone: name_substituent() returns non-None string for all inputs
 # ============================================================================
 
 class TestNeverNone:
-    """Verify name_substituent never returns None for any valid fragment."""
+    """Verify name_substituent() never returns None for any valid fragment."""
 
     def test_simple_methyl(self):
         """Single carbon fragment -> 'methyl'."""
@@ -240,7 +240,7 @@ class TestParentToPrefixEster:
     """Verify parent_to_prefix handles ester (-oate) names."""
 
     def test_ethanoate_ester_one_position_stem(self):
-        """ +: a one-position stem needs no locant, so the
+        """+ a one-position stem needs no locant, so the
         carbon count cannot mis-place one. 'ethanoate' -> 'carboxymethyl'."""
         result = parent_to_prefix("ethanoate", 2, attach_locant=ATTACH_LOCANT_UNKNOWN)
         assert result == "carboxymethyl"
@@ -269,7 +269,7 @@ class TestParentToPrefixAmide:
     def test_acetamide(self):
         """acetamide -> the method (1) prefix of (the Blue Book,
         "method (1) is preferred for chains"): '5-(2-amino-2-oxoethyl)furan-2-carboxylic
-        acid (PIN)' (:32940), not '(carbamoylmethyl)' (:32941)."""
+        acid (PIN)', not '(carbamoylmethyl)'."""
         result = parent_to_prefix("acetamide", 2, attach_locant=ATTACH_LOCANT_UNKNOWN)
         assert result == "2-amino-2-oxoethyl"
 
@@ -340,7 +340,7 @@ class TestParentToPrefixCyclic:
 # ============================================================================
 
 class TestFusedRingSubstituentFallback:
-    """Verify _identify_fused_substituent no longer returns None for simple C subs."""
+    """Verify _identify_fused_substituent() no longer returns None for simple C subs."""
 
     def test_bfs_collect_all_basic(self):
         """_bfs_collect_all collects all reachable atoms excluding excluded set."""

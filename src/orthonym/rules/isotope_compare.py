@@ -1,4 +1,4 @@
-"""How the read-back of an isotope candidate compares OPSIN's parse with the input (IUPAC 2013,,.
+"""How the read-back of an isotope candidate compares OPSIN's parse with the input (IUPAC 2013).
 
 ``rules.isotopes._isotope_round_trips`` accepts a name only when OPSIN reads it as the input with its
 isotopes. Two kinds of input are not read as drawn, and the comparison has to say when the reading is still
@@ -42,7 +42,7 @@ def radical_centres_agree(original: Chem.Mol, parsed_smiles: str) -> bool:
     one definition of the comparison (the radical profile and the graph without stereo). Its verdict is "ok"
     (the same chemical radicals), "mismatch", or "n/a": neither side carries a chemical radical, so the
     checks of the caller decide. RDKit gives radical electrons to a bare metal atom ('[99Tc]' of a mixture,
-    '[65Zn]'), which are not chemical radicals, ``radical_identity``): such an input has the verdict
+    '[65Zn]'), which are not chemical radicals (``radical_identity``): such an input has the verdict
     "n/a" and its names stand or fall on the full key and the isotope layer alone, as at the default read."""
     from ..validation.radical_identity import radical_identity_verdict
     return radical_identity_verdict(Chem.MolToSmiles(original), parsed_smiles) != "mismatch"
@@ -143,9 +143,9 @@ def in_one_amidine_group(parsed: Chem.Mol, original: Chem.Mol) -> bool:
     non-aromatic nitrogen bonded to one non-aromatic carbon that has two or more nitrogens.
 
     That is the class whose name the Blue Book writes without saying where the double bond sits.
-     (heading 'Guanidine and its derivatives', the Blue Book): "Hydrocarbyl derivatives
+    (heading 'Guanidine and its derivatives', the Blue Book): "Hydrocarbyl derivatives
     are named as substituted guanidines. When the position of the double bond is unknown, the preferred IUPAC
-    name uses a minimum number of primes." ('Substituted amidines',:34375): "Because of
+    name uses a minimum number of primes." ('Substituted amidines'): "Because of
     tautomerism, the locants N, N', etc. are used when only one substituent is present on each imidamide
     group." The tautomers of an amide and its imidic acid, of a ring NH of an azole, of a keto and an enol
     form, are named for the drawn tautomer (indicated hydrogen, 'one'), so a name read as another tautomer of

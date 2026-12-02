@@ -1,5 +1,5 @@
 # tests/unit/assembly/test_general_engine.py
-"""v25 G1: general chain engine — partition, refusals, naming, bindings."""
+""": general chain engine — partition, refusals, naming, bindings."""
 import pytest
 from rdkit import Chem
 
@@ -160,14 +160,14 @@ class TestChainAmideNSubstituents:
     """The chain partition keeps only the heteroatoms of a principal-group match as
     suffix atoms; the N-substituents of a chain amide are cited with the locant N.
 
-     (heading ' *N*-Substitution', the Blue Book;
-    sentence:32774): "Substituted primary amides, with general structures such as
-    R-CO-NHR' and R-CO-NR'R'',... are named by citing the substituents R' and R''
+    (heading '*N*-Substitution', the Blue Book;
+    sentence): "Substituted primary amides, with general structures such as
+    R-CO-NHR' and R-CO-NR'R'', ... are named by citing the substituents R' and R''
     as prefixes preceded by the locant *N* when one amide group is present. In di-
-    and polyamides... *N* locants with superscripted arabic numbers... are used";
-    example 'N,N-dimethylpropanamide (PIN)' (:32788). The N locant comes before the
+    and polyamides ... *N* locants with superscripted arabic numbers ... are used";
+    example 'N,N-dimethylpropanamide (PIN)'. The N locant comes before the
     numeric locants of an identical prefix: 'N,N,2-trimethyl-3-{...}propanamide
-    (PIN)' (:21624,."""
+    (PIN)' ()."""
 
     def test_n_methyl(self):
         assert _name("CCC(=O)NC").name == "N-methylpropanamide"
@@ -190,7 +190,7 @@ class TestChainAmideNSubstituents:
         assert bound == list(range(mol.GetNumHeavyAtoms()))
 
     def test_ketone_flanking_carbon_is_a_substituent(self):
-        # (the Blue Book), '1-phenylpropan-1-one (PIN)' (:28342): the
+        # (the Blue Book), '1-phenylpropan-1-one (PIN)': the
         # ketone match's off-chain flanking carbon is the phenyl substituent, not a
         # suffix atom.
         assert _name("CCC(=O)c1ccccc1").name == "1-phenylpropan-1-one"

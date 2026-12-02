@@ -3,7 +3,7 @@
 A stereocentre that sits INSIDE a substituent branch (not on the top-level
 parent spine) must be expressed so the emitted best-effort name round-trips to
 the FULL input InChIKey (constitution AND stereo), not merely block-1. Before
- the floor prepended a stereodescriptor block for the top spine only, so a
+the floor prepended a stereodescriptor block for the top spine only, so a
 branch stereocentre was silently dropped and the name failed full-InChIKey RT.
 
 Each test asserts the 0-wrong-safe outcome directly: the floor's own emitted

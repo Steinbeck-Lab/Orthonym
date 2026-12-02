@@ -1,10 +1,10 @@
-"""Named limit/error catalog for out-of-scope inputs (, a phase).
+"""Named limit/error catalog for out-of-scope inputs (a phase).
 
 Inside the engine, a structure that gets no name has a *label* in place of a name
 (``unknown organic compound``, ``cobalt compound (not supported)``), because the
 engine reads the result of its own nested naming calls as a string. A label is a
 reason, not a name, so the public calls do not return it by default: the caller's
-own ``name_compound(...)`` or ``Orthonym.name(...)`` returns ``""`` and logs the
+own ``name_compound(...)`` or ``Orthonym().name(...)`` returns ``""`` and logs the
 reason (``failure_mode``); ``on_failure="label"`` returns the label and
 ``on_failure="raise"`` raises the limit.
 
@@ -12,15 +12,15 @@ This module adds AUTONOM-style *named limit codes* so a caller can distinguish
 **"can't handle"** from **"got it wrong"**. The codes (the keys of
 ``LIMIT_CATALOG``) are the stable contract; the texts of the labels are not. The
 structured `OrthonymLimitError` is surfaced by `on_failure="raise"` (or
-`Orthonym.name(..., raise_on_limit=True)`), `name_with_confidence['limit']`,
-`classify_limit` and the warning that the empty result logs.
+`Orthonym.name(..., raise_on_limit=True)`), `name_with_confidence()['limit']`,
+`classify_limit()` and the warning that the empty result logs.
 
 Provenance (each code cites the AUTONOM analog it mirrors):
 internal notes `
 ("Hard limits & error catalog"): 40 codes in 0x104–0x18f, limits table
 (125 total atoms / 44 per chain·ring·assembly / 32 stem candidates /
 2 components / 255 chars), representative refusals (out of organic
-range), (radicals), (bare atom: `[H]`/`[Na+]`),
+range), (radicals), (bare atom: `[H]`/`[Na+]`)
 (inorganic: `O`/`N`), (unidentified FG), (atoms not assignable).
 """
 
@@ -158,32 +158,32 @@ LIMIT_CATALOG: Dict[str, Dict[str, str]] = {
 class OrthonymLimitError(Exception):
     """The reason a structure is out of scope.
 
-    Returned by:func:`orthonym.classify_limit`, and raised when you ask for it
+    Returned by :func:`orthonym.classify_limit`, and raised when you ask for it
     with ``on_failure="raise"`` (or ``raise_on_limit=True``). It tells "cannot
     handle this structure" apart from a name.
 
     Attributes
     ----------
-    code: str
+    code : str
         The reason code: ``WILDCARD_ATOMS``, ``UNSUPPORTED_ELEMENT``,
         ``ISOLATED_ATOM``, ``STRUCTURE_TOO_LARGE``, ``UNSUPPORTED_RING_SYSTEM``,
         ``FULLERENE`` (a fullerene cage, declined at once), ``UNNAMEABLE`` or
         ``NO_VERIFIED_PIN`` (the default tier built a name but not a verified preferred IUPAC
         name; a wider tier returns it).
-    message: str
+    message : str
         The label that ``on_failure="label"`` returns in place of a name.
-    design_note_ref: str or None
+    design_note_ref : str or None
         A reference to the design note the code follows.
-    smiles: str or None
+    smiles : str or None
         The input, when known.
 
     Examples
     --------
     >>> from orthonym import Orthonym, OrthonymLimitError
     >>> try:
-    ... Orthonym.name("F[Xe]F", on_failure="raise")
+    ...     Orthonym().name("F[Xe]F", on_failure="raise")
     ... except OrthonymLimitError as err:
-    ... print(err.code, "|", err.message)
+    ...     print(err.code, "|", err.message)
     UNSUPPORTED_ELEMENT | inorganic compound (not supported)
     """
 
@@ -280,7 +280,7 @@ def is_failure_name(name: Optional[str]) -> bool:
 
     Parameters
     ----------
-    name: str or None
+    name : str or None
         What a naming call returned.
 
     Returns
@@ -305,7 +305,7 @@ def is_failure_name(name: Optional[str]) -> bool:
     # A descriptive fallback ('<metal> compound (not supported)', 'inorganic
     # compound (not supported)', 'compound with wildcard atoms (not supported)')
     # is ALSO a failure signal — Orthonym emits it precisely when it cannot name
-    # the input. The old check saw only ''/'unknown', so after name started
+    # the input. The old check saw only ''/'unknown', so after name() started
     # normalizing an empty fail-closed result to the descriptive fallback
     # (determinism fix), a metal-bearing unnameable input returned e.g. 'antimony
     # compound (not supported)' and was wrongly treated as a REAL name (raise_on_limit
@@ -378,7 +378,7 @@ def is_refusal_sentinel(name: Optional[str]) -> bool:
 
     This is the slot-level predicate. It is deliberately built ON TOP of
     ``is_failure_name`` rather than beside it: that function already recognises
-    three of the four sentinel families exactly (empty, ``'unknown...'``, and the
+    three of the four sentinel families exactly (empty, ``'unknown ...'``, and the
     ``'... (not supported)'`` descriptive fallbacks), and duplicating them is how
     this class of bug reached six copies in the first place. What it does NOT
     recognise is the substituent cascade's bare ``'substituent'`` placeholder,

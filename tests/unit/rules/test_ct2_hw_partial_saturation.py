@@ -60,7 +60,7 @@ def test_thiazoline_partial_saturation_names_rt_exact():
     """Signature 2 (the fix target): the thiazoline spiro-oxindole must NAME
     (not abstain) and round-trip exactly, preserving ``C=N``. Its lactam C=O is an
     'oxo' prefix on the spiro parent, which is not the PIN (the principal
-    characteristic group is a suffix,; 'spiro[4.5]decane-1,7-dione (PIN)',
+    characteristic group is a suffix, 'spiro[4.5]decane-1,7-dione (PIN)',
     the Blue Book): the default (PIN) tier declines it with NO_VERIFIED_PIN,
     the strict path still builds the name and the best-effort tier gives the same
     name, read back exactly (``tests/support/default_tier.py``)."""

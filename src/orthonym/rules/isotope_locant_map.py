@@ -1,9 +1,9 @@
 """An isotopically substituted compound named from OPSIN's locants of its unlabelled name (the all-organic program,
 lane I).
 
- "nuclide descriptors" (the Blue Book): the nuclide symbols, with the locants of the labelled
-positions, are enclosed in parentheses and placed before the name, '(1,1,1,3,3-2H5)pentan-2-one',
-:44208); the symbols are cited in the alphanumerical order of the element, then of the mass number, and an integer
+"nuclide descriptors" (the Blue Book): the nuclide symbols, with the locants of the labelled
+positions, are enclosed in parentheses and placed before the name, '(1,1,1,3,3-2H5)pentan-2-one' (
+); the symbols are cited in the alphanumerical order of the element, then of the mass number, and an integer
 locant is repeated once per labelled atom.
 
 ``rules.isotopes.decorate_isotopic_name`` searches the offsets of the skeleton name for a descriptor and asks OPSIN
@@ -130,7 +130,7 @@ def decorate_by_locant_map(original: Chem.Mol, skeleton_name: Optional[str]) -> 
                          and _LEADING_STEREO.match(skeleton_name[i - 1:])):
             continue
         head, body = skeleton_name[:i], skeleton_name[i:]
-        #: a closing mark before a locant takes a hyphen, '(2S)-(2-2H)butan-2-ol';: the
+        # a closing mark before a locant takes a hyphen, '(2S)-(2-2H)butan-2-ol'; the
         # descriptor inside a substituent's marks steps them up, '1,2-di[(13C)methyl]benzene' (the Blue Book)
         spliced = f"{head}{desc}-{body}" if body[:1].isdigit() else f"{head}{desc}{body}"
         candidates.append(_escalate_marks_for_descriptor(spliced, i))

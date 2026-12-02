@@ -1,18 +1,18 @@
-"""Spelling check: two identical parent structures joined by one symmetric link atom, named substitutively
-(registered with:func:`orthonym.validation.pin_spelling.register`).
+"""Spelling check two identical parent structures joined by one symmetric link atom, named substitutively
+(registered with :func:`orthonym.validation.pin_spelling.register`).
 
- "Preferred IUPAC multiplicative names" (the Blue Book): "Multiplicative nomenclature is preferred to
+"Preferred IUPAC multiplicative names" (the Blue Book): "Multiplicative nomenclature is preferred to
 substitutive nomenclature for generating preferred IUPAC names to express multiple occurrences of identical parent
-structures, other than alkanes when (1)... (3)"; '2,2'-sulfanediyldiacetic acid (PIN, multiplicative name)' (:23192),
-'1,1'-sulfinyldibenzene (PIN)' (:28110), '1,1'-methylenedibenzene (PIN)' (:19360). So '2-(thiophene-2-sulfonyl)thiophene'
+structures, other than alkanes when (1) ... (3)"; '2,2'-sulfanediyldiacetic acid (PIN, multiplicative name)',
+'1,1'-sulfinyldibenzene (PIN)', '1,1'-methylenedibenzene (PIN)'. So '2-(thiophene-2-sulfonyl)thiophene'
 (PIN '2,2'-sulfonyldithiophene') or '3-(2,3-dihydroxypropoxy)propane-1,2-diol' (PIN '3,3'-oxydi(propane-1,2-diol)') is
 correct but no PIN.
 
 Read only for a narrow shape: the link is one acyclic atom -- O, S, S(=O), S(=O)2, Se or Te, or a CH2 between two ring
 atoms -- whose two halves are identical (isomeric SMILES, stereo included) and each half is a ring-bearing group or a chain
-that holds the principal characteristic group,:6411, "Acyclic hydrocarbons... are not allowed" as units:
+that holds the principal characteristic group ("Acyclic hydrocarbons ... are not allowed" as units:
 'ethoxyethane'). Not read: an N, C=O, C=S or other centre (a senior class or parent hydride in the link: 'N-phenylaniline',
-:26233; 'bis(phenyldiazenyl)methanone'), a chain half with another chain hetero atom (replacement names), an ion, a
+; 'bis(phenyldiazenyl)methanone'), a chain half with another chain hetero atom (replacement names), an ion, a
 radical, a second fragment, a name with a space, or a name that already has primed locants or 'di'/'bis' units.
 """
 from __future__ import annotations
@@ -41,7 +41,7 @@ def _link_atoms(mol):
             continue
         heavy = [n for n in a.GetNeighbors() if n.GetAtomicNum() > 1]
         if any(n.GetAtomicNum() not in (6, 8) for n in heavy):
-            continue                    # a link between Si, Ge, B,... atoms belongs to a parent hydride ('disiloxane')
+            continue                    # a link between Si, Ge, B, ... atoms belongs to a parent hydride ('disiloxane')
         if a.GetAtomicNum() in (8, 34, 52) and len(heavy) == 2 and all(n.GetAtomicNum() == 6 for n in heavy):
             yield a, heavy
         elif a.GetAtomicNum() == 16:
@@ -79,7 +79,7 @@ def multiplicative_required_check(mol, name):
         return None
     principal = {m[0] for p in _PRINCIPAL for m in mol.GetSubstructMatches(p)}
     in_principal = {i for p in _PRINCIPAL for m in mol.GetSubstructMatches(p) for i in m}
-    # chain hetero atoms (any acyclic N, O, S, P,... joining two heavy atoms, an NH of a chain included, outside the
+    # chain hetero atoms (any acyclic N, O, S, P, ... joining two heavy atoms, an NH of a chain included, outside the
     # acid, amide and other suffix groups): replacement ('a') names may be the PIN for such chains
     hetero = {a.GetIdx() for a in mol.GetAtoms() if a.GetAtomicNum() not in (1, 6) and not a.IsInRing()
               and len([n for n in a.GetNeighbors() if n.GetAtomicNum() > 1]) > 1
@@ -108,7 +108,7 @@ def multiplicative_required_check(mol, name):
 _FAILURE = SpellingFailure('P-51.3.1', "two identical parent structures on a symmetric link take a multiplicative name "
                                        "('2,2'-sulfonyldithiophene', 'N,N'-(1,4-phenylene)dibenzamide'); a substitutive "
                                        "name is no PIN")
-#: elements a multiplicative centre may hold (a Si, Ge, B, P... centre is a parent hydride: 'disiloxane')
+#: elements a multiplicative centre may hold (a Si, Ge, B, P ... centre is a parent hydride: 'disiloxane')
 _CENTRE_ELEMENTS = (6, 7, 8, 9, 16, 17, 34, 35, 52, 53)
 #: an atom that would carry a suffix: a carbon doubly bonded to O, S, Se or N (ring ketones, lactones and lactams
 #: included), an OH, SH or acyclic NH / NH2
@@ -180,8 +180,8 @@ def _sides(mol):
 
 def _twins_on_a_centre(mol, principal, hetero) -> bool:
     """Two identical halves, each holding principal groups, on a centre of two or more atoms (a ring such as phenylene,
-    or a multi-atom link) that holds none: (:23178); (:5186) "Any simple polyvalent substituent
-    group... may be used as a multiplicative substituent group"; '3,3'-(1,4-phenylene)di(propan-1-ol) (PIN)' (:25171).
+    or a multi-atom link) that holds none:; "Any simple polyvalent substituent
+    group ... may be used as a multiplicative substituent group"; '3,3'-(1,4-phenylene)di(propan-1-ol) (PIN)'.
     A cut between two acyclic carbons would split one chain (the chain is the parent) and is not read."""
     # a half is a parent structure only with a carbon of its own: a lone -COOH, -CHO, -CN, -CONH2 or -NCO is the
     # suffix (or prefix) group of the centre ('benzene-1,4-dicarboxylic acid', 'pyridine-2,6-dicarbonitrile')
@@ -210,10 +210,10 @@ def _twins_on_a_centre(mol, principal, hetero) -> bool:
                 continue                # the cut would split one carbon chain
             if any(h.GetAtomicNum() not in (6, 7) or (h.GetAtomicNum() == 7 and not h.IsInRing() and not _amide_n(h))
                    for h in (h1, h2)):
-                continue                # a half attached by an amine N, an O,... is not read
+                continue                # a half attached by an amine N, an O, ... is not read
             if any(a.GetAtomicNum() not in _CENTRE_ELEMENTS or (a.GetAtomicNum() == 7 and not a.IsInRing())
                    or k in suffixable for k, a in ((k, mol.GetAtomWithIdx(k)) for k in centre)):
-                continue                # the centre would carry a suffix of its own (a ring C=O, an OH,...)
+                continue                # the centre would carry a suffix of its own (a ring C=O, an OH, ...)
             has_ring = any(mol.GetAtomWithIdx(k).IsInRing() for k in a1)
             if not has_ring and (hetero & (a1 | a2) or len(hetero) >= 4):
                 continue                # replacement ('a') names may be the parent
@@ -226,9 +226,9 @@ def _twins_on_a_centre(mol, principal, hetero) -> bool:
 
 
 def _a_multiplicative_group(mol, c1, c2, centre, rank, systems) -> bool:
-    """ (1)-(2) and (:5238): the link is one simple group -- the path between the two
+    """-(2) and: the link is one simple group -- the path between the two
     attachment atoms runs inside one ring system or along acyclic carbons only (substituted or not, symmetrical or not,
-    ,:5208) -- or a concatenated group whose arms are identical about a central group (the two attachment
+    ) -- or a concatenated group whose arms are identical about a central group (the two attachment
     atoms are equivalent). '-CH2-C6H4-O-' is neither."""
     if c1 == c2:
         return True                     # one atom carries both halves: a simple group ('ethane-1,1-diyl')

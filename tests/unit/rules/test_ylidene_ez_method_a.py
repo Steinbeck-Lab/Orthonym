@@ -1,12 +1,12 @@
 """The E/Z of a ring '-ylidene' double bond on a chain parent is cited at the front of the name (method (a)).
 
- (1) (the Blue Book): "(a) the double bond is considered as an integral part of the parent
+(the Blue Book): "(a) the double bond is considered as an integral part of the parent
 structure; the stereodescriptor is placed at the front of the substitutive name, preceded by the locant indicating its
 point of attachment to the parent structure; (b) [...] The stereodescriptor is cited at the front of the name of the
 substituent group [...] Method (a) generates preferred IUPAC names." The ring prefix leaves the bond to its chain host,
 which cites it with the chain locant; the locant-free C2 parents cite it bare, as the alpha carbon's '(R)-' of
-'(R)-{...}acetic acid (PIN)' (:45731). A ring parent keeps method (a); an ylidene group inside a prefix keeps its own
-descriptor,:44639).
+'(R)-{...}acetic acid (PIN)'. A ring parent keeps method (a); an ylidene group inside a prefix keeps its own
+descriptor.
 """
 import pytest
 

@@ -3,9 +3,9 @@
 a phase Plan-04-03a closure per 160.1-REVIEW.md.
 
 The composite handler's exception-raising path is documented at
-``handlers/ester_family.py:121-139``: when ``pool.best`` returns ``None``
+``handlers/ester_family.py:121-139``: when ``pool.best()`` returns ``None``
 (pool rejected the only candidate per quality threshold / wildcard /
-ratio-floor), ``pool.best.name`` raises ``AttributeError``, mirroring
+ratio-floor), ``pool.best().name`` raises ``AttributeError``, mirroring
 the pre-Plan-03-01 inline cascade at ``composer.py:875``. The
 ``AttributeError`` propagates UN-WRAPPED through ``dispatch_inner`` per
 the exception list at ``inner_dispatch.py:346-349``:
@@ -23,7 +23,7 @@ Without this regression test, a future refactor could:
 
 This file enforces both contracts by exercising the actual un-wrap path
 through ``dispatch_inner`` with a controlled handler that raises
-``AttributeError`` mirroring the live ``pool.best.name`` path.
+``AttributeError`` mirroring the live ``pool.best().name`` path.
 """
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ def test_ester_family_attribute_error_unwrapped():
 
     The handler raises ``AttributeError("'NoneType' object has no
     attribute 'name'")`` mirroring the live
-    ``pool.best.name`` shape (``handlers/ester_family.py:172``). The
+    ``pool.best().name`` shape (``handlers/ester_family.py:172``). The
     un-wrap allow-list at ``inner_dispatch.py:346-349`` MUST re-raise
     it un-wrapped (NOT wrap in ``RuntimeError``); namer's broad
     ``except (TypeError, KeyError, IndexError, AttributeError)`` at
@@ -119,7 +119,7 @@ def test_keyerror_unwrapped_through_dispatch_inner():
     try:
         with pytest.raises(KeyError) as excinfo:
             dispatch_inner(object())
-        # KeyError str wraps in quotes — check identity instead.
+        # KeyError str() wraps in quotes — check identity instead.
         assert excinfo.value is original, (
             f"KeyError was wrapped instead of re-raised: {excinfo.value!r}"
         )

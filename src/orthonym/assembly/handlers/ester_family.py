@@ -5,8 +5,8 @@ multi-try-on-None cascade for the 3 ester-family handlers as a SINGLE
 composite handler so the dispatch_inner first-match-wins interface
 (internal notes) stays untouched.
 
-LIFT SOURCE: composer.py:859-949 (verbatim, with ``return pool.best.name``
-replaced by ``return NamingResult(name=pool.best.name,
+LIFT SOURCE: composer.py:859-949 (verbatim, with ``return pool.best().name``
+replaced by ``return NamingResult(name=pool.best().name,
 tree=<coarse NameTreeNode>, atom_to_locant_hint=None)`` — a phase SCORE-01
 attaches a coarse tree at every return site).
 
@@ -50,11 +50,11 @@ def _is_ester_family(features: Any) -> bool:
     features (RingInfo + atom traversal are OK — bans mutation, not
     expensive reads).
 
-    Why tight, not broad: dispatch_inner is first-match-wins . If
+    Why tight, not broad: dispatch_inner is first-match-wins. If
     the predicate matched ``is_polyfunctional`` unconditionally, ring-
     assembly-dominant molecules would be preempted from ring_assembly
-     by this handler and fall back to a wrong name. IUPAC
-     hierarchical seniority requires that ring_assembly handle
+    by this handler and fall back to a wrong name. IUPAC
+    hierarchical seniority requires that ring_assembly handle
     these. Tight predicate preserves byte-identical canary by mirroring
     ``name_polyfunctional``'s internal success conditions
     (rules/polyfunctional.py:1083-1129 ring-as-parent path).
@@ -71,9 +71,9 @@ def _is_ester_family(features: Any) -> bool:
     # Sub-path 1: polyfunctional. Only match conditions name_polyfunctional
     # actually handles successfully.
     if getattr(features, 'is_polyfunctional', False):
-        # (plan P1AM Task 11, /: DECLINE a single
+        # (plan P1AM Task 11, /): DECLINE a single
         # acyclic amide whose only junior group is an amine — the dedicated
-        # amide handler (, _assemble_amide_name) names it correctly; the
+        # amide handler (_assemble_amide_name) names it correctly; the
         # polyfunctional path double-expresses the amide N (a WRONG name, not a
         # losing candidate). Mirror of amide._amide_only_junior_is_amine.
         pg_atoms = getattr(features, 'principal_group_atoms', None)
@@ -96,7 +96,7 @@ def _is_ester_family(features: Any) -> bool:
         ):
             return True
 
-        # /: no-PCG polyfunctional on a SATURATED
+        # (/): no-PCG polyfunctional on a SATURATED
         # acyclic (chain) parent — every group is prefix-only (pg is None), so
         # name_polyfunctional's no-suffix arm builds the substitutive name
         # ('1-(methanesulfinyl)-2-(methylsulfanyl)ethane'). Mirror that arm's
@@ -198,11 +198,11 @@ def name_ester_family(
     is preserved verbatim from composer.py:859-949 (same handler_id, same
     features argument, same return type semantics).
 
-    Per a phase / -04 handler contract: when pool.add
-    accepts a candidate but pool.best returns None (pool rejected the
+    Per a phase / -04 handler contract: when pool.add()
+    accepts a candidate but pool.best() returns None (pool rejected the
     candidate per quality threshold / wildcard / ratio-floor), the handler
     raises AttributeError verbatim mirroring the pre-Plan-03-01 inline
-    cascade behavior at composer.py:875 (`return pool.best.name`).
+    cascade behavior at composer.py:875 (`return pool.best().name`).
 
     The AttributeError propagates UN-WRAPPED through dispatch_inner per
     the a phase exception list in dispatch_inner; namer's broad
@@ -213,17 +213,17 @@ def name_ester_family(
     another decomposition strategy."
 
     This is the SAME exception flow as the pre-amendment inline cascade
-    at composer.py:875 (`return pool.best.name`); it is NOT a new
+    at composer.py:875 (`return pool.best().name`); it is NOT a new
     behavior. The cascade-removal sweep (Plan-03-01) keeps the exception
     propagation path that decomposition engine + namer.name_compound's
     broad except both depend on.
     """
     from ..candidate_pool import get_current_pool
 
-    # An ester of nitric or nitrous acid outranks a junior principal group,
+    # An ester of nitric or nitrous acid outranks a junior principal group (
     # the Blue Book, esters class 9): the molecule is named in the functional-
-    # class form, '2-hydroxyethyl nitrate',:35918; '3-oxobutyl bromate
-    # (PIN)',:35974), which the polyfunctional sub-path below cannot build (it made
+    # class form, '2-hydroxyethyl nitrate' ('3-oxobutyl bromate
+    # (PIN)'), which the polyfunctional sub-path below cannot build (it made
     # '2-(nitrooxy)ethan-1-ol', the alcohol as the parent). The ester handlers try
     # first; when they cannot name the alcohol component, the sub-paths below keep
     # their name for the molecule.
@@ -254,8 +254,8 @@ def name_ester_family(
                 )
             pool = get_current_pool()
             pool.add(poly_name, "polyfunctional", features)
-            # a phase Plan-03-01: pool.best.name raises
-            # AttributeError when pool.best is None — mirrors the
+            # a phase Plan-03-01: pool.best().name raises
+            # AttributeError when pool.best() is None — mirrors the
             # pre-amendment inline cascade at composer.py:875 verbatim.
             # The AttributeError is propagated un-wrapped through
             # dispatch_inner per the exception list, then caught by
@@ -324,8 +324,8 @@ def name_ester_family(
                 )
             ester_type = classify_multi_ester(features.mol, all_esters)
             # a phase Plan-03-01: all multi_ester sub-paths mirror
-            # the pre-amendment inline cascade verbatim — pool.best.name
-            # raises AttributeError when pool.best is None, propagated
+            # the pre-amendment inline cascade verbatim — pool.best().name
+            # raises AttributeError when pool.best() is None, propagated
             # un-wrapped through dispatch_inner per to namer's broad
             # except (TypeError, KeyError, IndexError, AttributeError).
             if ester_type == "dicarboxylic_diester":
@@ -346,7 +346,7 @@ def name_ester_family(
                         atom_to_locant_hint=None,
                     )
             elif ester_type == "polyol_polyester":
-                # /: a symmetric diol diester (identical
+                # / a symmetric diol diester (identical
                 # acyl arms on a clean divalent diol) is the functional-class
                 # multiplicative PIN 'ethane-1,2-diyl diacetate', senior to the
                 # substitutive bis(acyloxy) form. Try it first; fall through to
@@ -393,7 +393,7 @@ def name_ester_family(
     # Sub-path 3: ester (composer.py:931-949 verbatim lift)
     # ============================================================
     # a phase Plan-03-01: mirrors the pre-amendment inline cascade
-    # verbatim — pool.best.name raises AttributeError when pool.best
+    # verbatim — pool.best().name raises AttributeError when pool.best()
     # is None, propagated un-wrapped through dispatch_inner per.
     if getattr(features, 'principal_group', None) == "ester":
         ester_match = getattr(features, 'ester_match', None)

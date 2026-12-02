@@ -1,10 +1,10 @@
 """The numbering of an azole whose indicated hydrogen holds a substituent: the heteroatoms fix it first.
 
-``### **** NUMBERING`` (the Blue Book): "(a) fixed numbering in chains, rings, or ring systems" and "(b)
+``### NUMBERING`` (the Blue Book): "(a) fixed numbering in chains, rings, or ring systems" and "(b)
 indicated hydrogen for unsubstituted compounds; a higher locant may be needed at another position to accommodate a
 substituent suffix". The numbering of a Hantzsch-Widman ring is fixed by its heteroatoms, and the
-indicated hydrogen takes the lowest locant among the numberings that keep them. ``****`` (:4916), sentence
-:4918: "Type 1 retained names of parent hydrides described in Chapters and have unlimited substitution by
+indicated hydrogen takes the lowest locant among the numberings that keep them. ````, sentence
+: "Type 1 retained names of parent hydrides described in Chapters and have unlimited substitution by
 substituent groups cited either as suffixes or prefixes": the substituent that stands in the place of the indicated
 hydrogen leaves the parent '4H-1,2,4-triazole' ('4-methyl-4H-1,2,4-triazole').
 
@@ -20,8 +20,8 @@ Scope: the molecule that is named is neutral and no cation path consumes its num
 it (``orient_heterocycle_with_substituents(..., mancude_hydrogen=True)`` from ``namer``'s heterocycle assembly,
 ``name_heterocycle(..., substituent_holds_h=True)`` from ``composer._assemble_heterocycle_name``); the numbering the
 ions read (``ions._ring_iupac_locants``, the parent names of ``azolium_cations``) is the one it always was, because
-a cation's 'ium' and its indicated hydrogen compete for the locants, ``### ****``
-the Blue Book; '1,4-diphenyl... 1H-1,2,4-triazol-4-ium',:42460; '1H-imidazol-3-ium (PIN)',:41396) and are
+a cation's 'ium' and its indicated hydrogen compete for the locants (``### ``
+the Blue Book; '1,4-diphenyl... 1H-1,2,4-triazol-4-ium'; '1H-imidazol-3-ium (PIN)') and are
 placed by the azolium namers, which read the numbering of the bare parent. A ring with a charge keeps it too.
 """
 from __future__ import annotations

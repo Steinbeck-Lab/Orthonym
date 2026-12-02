@@ -1,10 +1,10 @@
 """A diamide of oxalic acid named on the parent 'ethanediamide' is no PIN: the PIN parent is 'oxamide'.
 
- "Amide names formed by modifying retained names of acids", (the Blue Book): "Only the
+"Amide names formed by modifying retained names of acids", (the Blue Book): "Only the
 following four retained names are preferred IUPAC names and can be substituted. The name 'oxamide' is a contracted
 name from 'oxalamide' and substitution on the nitrogen atoms is allowed"; 'H2N-CO-CO-NH2 oxamide (PIN)'; 'oxamide
-(PIN) (substitution allowed; see oxalic diamide' (Table 2.8,:17738); 'N1,N2-bis(cyanomethyl)oxamide
-(PIN)',:33087). The book never writes 'ethanediamide'. So 'N1,N2-dimethylethanediamide' is a correct
+(PIN) (substitution allowed; see) oxalic diamide' (Table 2.8); 'N1,N2-bis(cyanomethyl)oxamide
+(PIN)'. The book never writes 'ethanediamide'. So 'N1,N2-dimethylethanediamide' is a correct
 name that is not the PIN 'N1,N2-dimethyloxamide' (OPSIN 2.9.0 does not read that form, so the name keeps its spelling
 below the PIN label).
 

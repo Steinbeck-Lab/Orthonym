@@ -1,10 +1,10 @@
 """Tin and lead cations of charge 2+ and 3+ named on the parent hydride of the metal.
 
- (the Blue Book): "stannane, SnH4, and plumbane, PbH4... by replacing the 'ane' ending... by the
-suffix 'ylium'"; the dications and trications take 'bis(ylium)' / 'tris(ylium)' ('ethylazanebis(ylium) (PIN)',:41672).
+(the Blue Book): "stannane, SnH4, and plumbane, PbH4 ... by replacing the 'ane' ending ... by the
+suffix 'ylium'"; the dications and trications take 'bis(ylium)' / 'tris(ylium)' ('ethylazanebis(ylium) (PIN)').
 ``data/metal_scope.py`` admits tin and lead to PARENT_HYDRIDE_IONS. OPSIN reads a substituted Sn2+/Pb2+ centre as
 divalent, so 'dimethylstannanebis(ylium)' reads as nothing; the producer then offers the name with the standard bonding
-number cited, 'dimethyl-λ4-stannanebis(ylium)' "Standard bonding numbers", Table 1.3: 4 for Sn and Pb), which
+number cited, 'dimethyl-λ4-stannanebis(ylium)' ("Standard bonding numbers", Table 1.3: 4 for Sn and Pb), which
 is redundant, not wrong. Every name is best-effort and recorded as no PIN.
 """
 import pytest

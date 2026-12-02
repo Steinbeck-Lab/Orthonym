@@ -1,9 +1,9 @@
-"""a phase BBR-.6-caveats — retained-name-first charged routing .
+"""a phase BBR-.6-caveats — retained-name-first charged routing.
 
 route_charged (the 169.6 chokepoint) neutralized-then-renamed sanctioned retained
 charged species, producing OPSIN-unparseable systematic forms the gate then
 suppressed to 'unknown' (or a wrong retained form). 169.7 consults the charged
-retained-name lookup FIRST //; there is no rule forcing systematic
+retained-name lookup FIRST (//there is no rule forcing systematic
 re-derivation over a retained name). Recovers the documented 169.6 regressions.
 All target names are OPSIN-RT-verified.
 """

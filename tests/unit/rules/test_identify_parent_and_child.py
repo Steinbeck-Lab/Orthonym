@@ -65,7 +65,7 @@ class TestIdentifyParentAndChildD07Wrap:
 
     def test_empty_names_early_return_preserved(self):
         """ empty-name early return: when neither ring is recognized
-        as a known monocyclic component, return ('', '', , ) without
+        as a known monocyclic component, return ('', '', [], []) without
         invoking select_base_component.
 
         Source: 149-internal notes.
@@ -73,7 +73,7 @@ class TestIdentifyParentAndChildD07Wrap:
         # Construct a fused mol with two rings that neither match any known
         # MONOCYCLIC_COMPONENTS entry — but we can't trivially construct
         # such a molecule. The contract is that when both name_a and name_b
-        # are empty, the function returns ('', '', , ).
+        # are empty, the function returns ('', '', [], []).
         # We simulate this by directly checking the empty-name path is
         # functional via the structural invariant: any successful call must
         # produce 4-tuple shape.

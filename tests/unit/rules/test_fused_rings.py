@@ -2,12 +2,12 @@
 Unit tests for fused ring system classification and naming.
 
 Tests cover:
-- classify_fused_system for ortho-fused, ortho-peri-fused detection
-- is_fused_bicyclic for 2-ring systems
-- name_fused_heterocycle with retained names and substituents
+- classify_fused_system() for ortho-fused, ortho-peri-fused detection
+- is_fused_bicyclic() for 2-ring systems
+- name_fused_heterocycle() with retained names and substituents
 - N-substitution handling
-- get_fused_heterocycle_substituents for substituent detection
-- name_ortho_fused_bicyclic for systematic naming fallback
+- get_fused_heterocycle_substituents() for substituent detection
+- name_ortho_fused_bicyclic() for systematic naming fallback
 """
 
 import pytest
@@ -41,7 +41,7 @@ from orthonym.data.fused_heterocycles import match_fused_heterocycle_core
 
 
 # ============================================================================
-# Test classify_fused_system
+# Test classify_fused_system()
 # ============================================================================
 
 class TestClassifyFusedSystem:
@@ -109,7 +109,7 @@ class TestClassifyFusedSystem:
 
 
 # ============================================================================
-# Test is_fused_bicyclic
+# Test is_fused_bicyclic()
 # ============================================================================
 
 class TestIsFusedBicyclic:
@@ -153,7 +153,7 @@ class TestIsFusedBicyclic:
 
 
 # ============================================================================
-# Test name_fused_heterocycle
+# Test name_fused_heterocycle()
 # ============================================================================
 
 class TestNameFusedHeterocycle:
@@ -197,7 +197,7 @@ class TestNameFusedHeterocycle:
 
     @pytest.mark.unit
     def test_benzimidazole_name(self):
-        """Benzimidazole should be named '1H-1,3-benzimidazole', the benzo name with its locants)."""
+        """Benzimidazole should be named '1H-1,3-benzimidazole' (the benzo name with its locants)."""
         mol = Chem.MolFromSmiles('c1ccc2[nH]cnc2c1')
         assert name_fused_heterocycle(mol) == '1H-1,3-benzimidazole'
 
@@ -285,7 +285,7 @@ class TestNSubstitution:
 
 
 # ============================================================================
-# Test get_fused_heterocycle_substituents
+# Test get_fused_heterocycle_substituents()
 # ============================================================================
 
 class TestGetFusedHeterocycleSubstituents:
@@ -320,7 +320,7 @@ class TestGetFusedHeterocycleSubstituents:
 
 
 # ============================================================================
-# Test get_shared_atoms
+# Test get_shared_atoms()
 # ============================================================================
 
 class TestGetSharedAtoms:
@@ -361,7 +361,7 @@ class TestGetSharedAtoms:
 
 
 # ============================================================================
-# Test name_ortho_fused_bicyclic
+# Test name_ortho_fused_bicyclic()
 # ============================================================================
 
 class TestNameOrthoFusedBicyclic:
@@ -407,7 +407,7 @@ class TestEdgeCases:
 
     @pytest.mark.unit
     def test_indoline_saturated(self):
-        """The saturated indole ring system is named by its PIN,
+        """The saturated indole ring system is named by its PIN (
         the Blue Book; PIN printed at the Blue Book)."""
         mol = Chem.MolFromSmiles('c1ccc2c(c1)CCN2')  # indoline
         name = name_fused_heterocycle(mol)
@@ -666,11 +666,11 @@ class TestFunctionalizedSubstituents:
 
     This tests the _identify_functionalized_substituent function and its
     integration with the fused ring naming pipeline. was that
-    _identify_alkyl_substituent rejected chains with heteroatoms,
+    _identify_alkyl_substituent() rejected chains with heteroatoms,
     causing functionalized chains (cyanomethyl, carboxymethyl) to be dropped.
 
     IUPAC Reference: (acetic acid derivatives as substituents),
-     (naming fused ring substituents)
+    (naming fused ring substituents)
     """
 
     @pytest.mark.unit
@@ -681,7 +681,7 @@ class TestFunctionalizedSubstituents:
         # Simple nitrile: N#CC (acetonitrile without attachment)
         mol = Chem.MolFromSmiles('N#CC')
         # Start from the CH3 carbon (index 2), the atom a ring would be bonded to: the free
-        # valence of 'cyanomethyl', the Blue Book). Started at the nitrile
+        # valence of 'cyanomethyl' (the Blue Book). Started at the nitrile
         # carbon (index 1) the fragment is no 'cyanomethyl' group, and the namer declines.
         assert _identify_functionalized_substituent(mol, 1, set()) is None
         result = _identify_functionalized_substituent(mol, 2, set())
@@ -694,12 +694,12 @@ class TestFunctionalizedSubstituents:
     def test_indole_acetonitrile_e2e(self):
         """N#CCc1c[nH]c2ccccc12 (indole-3-acetonitrile) should contain 'indol'.
 
-        a phase Plan 02 Task 03: post-148 cascade per (a) selects the
+        a phase Plan 02 Task 03: post-148 cascade per selects the
         chain as parent (chain bears nitrile PG). The chain-as-parent name is
         `2-(1H-indol-3-yl)ethanenitrile` ('ethanenitrile' suffix instead of
         the v17 'cyanomethyl'/'acetonitrile' prefix). Both renderings are
-        IUPAC-acceptable; v17 was ring-as-parent violation), is
-        chain-as-parent compliant). Updated assertion to accept the
+        IUPAC-acceptable; v17 was ring-as-parent (violation), is
+        chain-as-parent (compliant). Updated assertion to accept the
         post-148 form per internal notes
         """
         from orthonym import name_compound
@@ -709,7 +709,7 @@ class TestFunctionalizedSubstituents:
         assert (
             'cyanomethyl' in result.lower()
             or 'acetonitrile' in result.lower()
-            or 'ethanenitrile' in result.lower()  # a phase (a) chain-as-parent
+            or 'ethanenitrile' in result.lower()  # a phase chain-as-parent
         ), f"Expected 'cyanomethyl' or 'acetonitrile' or 'ethanenitrile' in name, got: {result}"
 
     @pytest.mark.unit
@@ -725,12 +725,12 @@ class TestFunctionalizedSubstituents:
     def test_indole_acetic_acid_e2e(self):
         """OC(=O)Cc1c[nH]c2ccccc12 (indole-3-acetic acid) should contain 'indol'.
 
-        a phase Plan 02 Task 03: post-148 cascade per (a) selects the
+        a phase Plan 02 Task 03: post-148 cascade per selects the
         chain as parent (chain bears acid PG). The chain-as-parent name is
         `2-(1H-indol-3-yl)ethanoic acid` ('ethanoic acid' suffix instead of
         the v17 'carboxymethyl'/'acetic' prefix). Both renderings are
-        IUPAC-acceptable; v17 was ring-as-parent violation), is
-        chain-as-parent compliant). Updated assertion to accept the
+        IUPAC-acceptable; v17 was ring-as-parent (violation), is
+        chain-as-parent (compliant). Updated assertion to accept the
         post-148 form per internal notes
         """
         from orthonym import name_compound
@@ -740,7 +740,7 @@ class TestFunctionalizedSubstituents:
         assert (
             'carboxymethyl' in result.lower()
             or 'acetic' in result.lower()
-            or 'ethanoic' in result.lower()  # a phase (a) chain-as-parent
+            or 'ethanoic' in result.lower()  # a phase chain-as-parent
         ), f"Expected 'carboxymethyl' or 'acetic' or 'ethanoic' in name, got: {result}"
 
     @pytest.mark.unit
@@ -844,7 +844,7 @@ class TestAutonomBPrecedence:
     the criterion-(b)-preferred locant set.
 
     Source: 155-internal notes; AUTONOM-1990 section 3(b);
-            Blue Book; internal notes-B.md AUTONOM section 3(b)
+            Blue Book internal notes-B.md AUTONOM section 3(b)
             Cascade Audit verdict.
     """
 
@@ -980,7 +980,7 @@ class TestTask60FusedNBicyclicLeakVeto:
             f"atom-dropping leak: expected NOT 'cyclohexane' in output, got {out!r}"
         )
         # the fusion name of the ring system, (the Blue Book); total
-        # hydrogenation of quinoline omits the locants, (:17026). OPSIN 2.9.0:
+        # hydrogenation of quinoline omits the locants,. OPSIN 2.9.0:
         # full InChIKey exact.
         assert out == "(4aR,8aR)-decahydroquinoline", (
             f"expected the decahydroquinoline fusion name, got {out!r}"
@@ -1019,7 +1019,7 @@ class TestTask60FusedNBicyclicLeakVeto:
 
 class TestClusterAJunctionGeneralization:
     """Wave-8 P6 Cluster A: generalize the ring-junction stereo prefix beyond
-    decalin /.
+    decalin (/).
 
     The bare 5,6-fused saturated carbocyclic (hydrindane) has a REAL (not
     pseudoasymmetric) pair of bridgehead stereocentres because the two rings
@@ -1027,7 +1027,7 @@ class TestClusterAJunctionGeneralization:
     (R vs S), unlike decalin/pentalene where the bridgeheads sit in truly
     equivalent environments and always match. The bare bicyclic skeleton
     (indene numbering 1,2,3,3a,4,5,6,7,7a) has a mirror automorphism that
-    swaps which physical bridgehead is '3a' vs '7a', so BB (j)
+    swaps which physical bridgehead is '3a' vs '7a', so BB
     ("lower locant assigned to R preferred to S, r preferred to s") decides
     the assignment -- NOT an arbitrary atom-index order.
     """
@@ -1056,7 +1056,7 @@ class TestClusterAJunctionGeneralization:
         cluster relies on is exactly why: 'R at 3a, S at 7a' and 'S at 3a,
         R at 7a' describe the identical compound, so BOTH inputs correctly
         collapse to the ONE canonical name via the R-preferred-at-lower-
-        locant tie-break (j)). This is NOT an enantiomer-name
+        locant tie-break. This is NOT an enantiomer-name
         collision -- there is only one physical compound in this diastereomer
         (unlike the matching-descriptor S,S/R,R diastereomer, which IS a
         genuine chiral pair and is correctly kept distinct -- see
@@ -1107,7 +1107,7 @@ class TestClusterAJunctionGeneralization:
     def test_existing_gold_smiles_still_correct_with_1h_fix(self):
         """The pre-existing gold_pins.json SMILES for octahydroindene
         (matching S,S descriptors) must now include the '1H-' indicated
-        hydrogen -- indene's PIN is 1H-indene; the Blue Book)."""
+        hydrogen (-- indene's PIN is 1H-indene; the Blue Book)."""
         from orthonym import Orthonym
         o = Orthonym(_disable_opsin_validity_gate=True)
         out = o.name("C1CC[C@@H]2CCCC[C@@H]12")

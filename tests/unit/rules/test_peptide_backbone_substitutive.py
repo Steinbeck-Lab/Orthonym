@@ -1,5 +1,5 @@
 """
- a phase Task 2.2 (breadth): backbone-substitutive peptide producer.
+a phase Task 2.2 (breadth): backbone-substitutive peptide producer.
 
 After Task 2.0 (dispatch fix) + Task 2.1 (Lever C, capped termini), ~214 of
 the true-alpha-peptide backlog rows (internal notes
@@ -42,7 +42,7 @@ Three witnesses spanning simple -> bigger, per plan:
      building this producer).
   2. Real backlog idx 97 (HA=43, 4 residues, ALL standard-shaped but with
      completely UNDEFINED alpha stereochemistry throughout) -- must
-     ABSTAIN: / stereo-honesty already blocks the flat
+     ABSTAIN: /stereo-honesty already blocks the flat
      path, and the resulting systematic parent name (a multiplied
      "x,y-diamino..." glutamine shape) has no single addressable 'amino'
      locant to splice into -- a correct, principled abstention, not a
@@ -106,7 +106,7 @@ class TestBackboneSubstitutiveConverts:
             "N[C@@H](C(C)C)C(=O)N[C@@H](CC(C)C)C(=O)O"
         )
         # (the Blue Book): four or more amide nitrogens in one chain under the acid call for a skeletal
-        # replacement ('a') PIN example:23428); user decision 2026-11-22 ('Blue Book wins' over the reading of
+        # replacement ('a') PIN (example); user decision 2026-11-22 ('Blue Book wins' over the reading of
         # decision A): the substitutive name stands below the PIN until the 'a' name is built.
         # (the Blue Book): four amide nitrogens in one chain under the acid; the 'a' PIN is built
         # (rules/skeletal_chain.name_acyl_a_chain; user decision 2026-11-22: such a peptide's 'a' name is its PIN).
@@ -145,10 +145,10 @@ class TestBackboneSubstitutiveAbstainsCorrectly:
         """No longer abstains: the composer names the whole chain substitutively.
 
         The glutamine residue's acid is the parent chain, '5-amino-5-oxopentanoic
-        acid' (cf. '4-amino-4-oxobutanoic acid (PIN)',,
-        the Blue Book); each other residue is an amido prefix,
-        (:32991) "Method (1) generates preferred IUPAC names." (:32998); one level
-        of enclosing marks per enclosed fragment, (:7444). Undefined
+        acid' (cf. '4-amino-4-oxobutanoic acid (PIN)',
+        the Blue Book); each other residue is an amido prefix
+        "Method (1) generates preferred IUPAC names."; one level
+        of enclosing marks per enclosed fragment,. Undefined
         stereo in, no descriptor out. The only spelling that used to ship, with a
         doubled '({...})' level, was fixed by the formatter change of j4
         (TRIAGE g7 C10). OPSIN 2.9.0 full-InChIKey exact (checked here too).
@@ -184,7 +184,7 @@ class TestRegressionUnaffected:
         """Task 2.1's own witness. Decision A part 2 (2026-09-27): was
         'alanylglycinamide' (Lever C's retained name, labelled below the PIN tier).
         The substitutive PIN is now built by the composer's amido prefix
-        , the Blue Book; peptides are not PINs,
+        (the Blue Book; peptides are not PINs,
         V38-PEPTIDE-PIN-VERDICT.md), so neither Lever C nor this producer names it."""
         smi = "N[C@@H](C)C(=O)NCC(N)=O"
         result = _dt_name_compound(smi)

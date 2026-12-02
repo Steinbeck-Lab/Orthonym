@@ -1,7 +1,7 @@
 """E/Z of a double bond that joins a ring atom to a ring atom of a '-ylidene' substituent.
 
 ``rules.stereochemistry.ring_ylidene_bonds`` names the bonds and carries the Blue Book rule
-, the Blue Book-48279): a stereo double bond with a ring atom at each end is
+(the Blue Book): a stereo double bond with a ring atom at each end is
 cited by neither scope of the floor's name, so the name reads back to the right skeleton with that
 bond's configuration undefined and the full-key gate refuses it. This module is the floor's use of
 that licence: which scope cites the bond, and which bonds the gate can check.
@@ -9,7 +9,7 @@ that licence: which scope cites the bond, and which bonds the gate can check.
 The unit is ONE double bond, so exactly one scope cites it (two descriptors for one bond read back
 as no structure). Two modes, each a candidate the floor offers beside its existing rungs:
 
-* ``'host'`` method (a): the scope that holds the bond's parent-side atom cites it with that
+* ``'host'``   method (a): the scope that holds the bond's parent-side atom cites it with that
                atom's locant, at the front of its own name (the whole name for the top spine, the
                host's prefix for a branch);
 * ``'branch'`` method (b): the branch cites it with the locant of its own ylidene atom, at the

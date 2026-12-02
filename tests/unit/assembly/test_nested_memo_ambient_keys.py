@@ -6,7 +6,7 @@ name depends on the state that call runs in: the tier flags, decision A's N-acyl
 attempt (``routing.dispatch_table._PEPTIDE_SUBST_ACTIVE`` / ``_PEPTIDE_NAME_STANDS``), which their keys left out. A
 value named outside the attempt was then served inside it ('(2-amino-3-hydroxypropanamido)acetic acid' where the
 attempt names '2-amino-3-hydroxypropanoylglycine'), and ``ORTHONYM_MEMO=verify`` found such hits on 26 of 360 panel
-rows. The keys now carry ``nested_memo.renaming_state``, so a hit is served only in the state it was named
+rows. The keys now carry ``nested_memo.renaming_state()``, so a hit is served only in the state it was named
 in.
 """
 import pytest

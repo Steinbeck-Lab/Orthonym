@@ -1,4 +1,4 @@
-"""-04  — Group-14/13 (Si/Sn/Ge/B) heterocycle names as a ring,
+"""-04 — Group-14/13 (Si/Sn/Ge/B) heterocycle names as a ring,
 not an acyclic substituted hydride.
 
 Wave-0 scaffold (a phase). TARGET assertion is xfail until the -04 code plan
@@ -6,7 +6,7 @@ Wave-0 scaffold (a phase). TARGET assertion is xfail until the -04 code plan
 (perception/metals.py), so the existing (already-correct) Hantzsch-Widman ring path
 emits the ring name instead of the organometallic CFR handler opening the ring.
 
-Blue Book /: sila/germa/stanna/bora are valid HW 'a'-prefixes; a ring
+Blue Book / sila/germa/stanna/bora are valid HW 'a'-prefixes; a ring
 must be named as a ring, never as a substituted acyclic hydride.
 """
 

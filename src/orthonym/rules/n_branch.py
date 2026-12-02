@@ -1,6 +1,6 @@
 """The branch an amine nitrogen carries on a chain carbon, whole.
 
- "Selection of the principal chain or senior ring system in secondary and tertiary amines"
+"Selection of the principal chain or senior ring system in secondary and tertiary amines"
 (the Blue Book): "When a choice for parent hydride is possible between a ring and a chain, the
 ring is preferred." An amine whose nitrogen is bonded to a ring and to a chain is named on the ring,
 the chain a prefix of the nitrogen ('N-[1-(phenylsulfanyl)butan-2-yl]aniline (PIN)'): the chain is a
@@ -24,7 +24,7 @@ _AMINE_GROUPS = frozenset({"secondary_amine", "tertiary_amine"})
 
 #: the groups, key atom first, that a branch must not hold if its nitrogen is to be named as the
 #: suffix of an amine parent: every class of Table 4.1 that is senior to the amine or the amine itself
-#:, the Blue Book): carbonyl and thiocarbonyl groups (acids, esters, amides, aldehydes,
+#: (the Blue Book): carbonyl and thiocarbonyl groups (acids, esters, amides, aldehydes,
 #: ketones), nitriles, hydroxy and sulfanyl groups (alcohols, phenols, acid hydroxy), peroxides, and
 #: every acyclic nitrogen but a nitro or nitroso group
 _SENIOR_OR_AMINE = tuple(Chem.MolFromSmarts(s) for s in (
@@ -35,9 +35,9 @@ _SENIOR_OR_AMINE = tuple(Chem.MolFromSmarts(s) for s in (
 def holds_amine_or_senior_group(mol, atoms) -> bool:
     """True when ``atoms`` (the branch on a nitrogen) holds an amine or a group of a class senior to it.
 
-     (the Blue Book): "The senior parent structure has the maximum number of
+    (the Blue Book): "The senior parent structure has the maximum number of
     substituents corresponding to the principal characteristic group (suffix)... in accord with the
-    seniority of classes ", (:26375): in a complex polyamine the parent is chosen by
+    seniority of classes ",: in a complex polyamine the parent is chosen by
     . A branch that holds one more amine ('N-(2-aminoethyl)aniline') makes the chain the parent
     ('N1-phenylethane-1,2-diamine'); one that holds a senior class ('2-anilinoethan-1-ol',
     '2-anilinoethane-1-peroxol') makes that class the principal group. The nitrogen is then no suffix of
@@ -56,7 +56,7 @@ def amine_promotion(mol, branch_atoms, branch_name) -> dict:
 
 def reanchor_bridging_amine(mol, principal_group, principal_group_atoms, parent_atoms):
     """``principal_group_atoms`` with the bearing carbon of a secondary or tertiary amine moved into
-    ``parent_atoms``, when the nitrogen is bonded to a carbon of the parent, the Blue Book,
+    ``parent_atoms``, when the nitrogen is bonded to a carbon of the parent (the Blue Book,
     the nitrogen belongs to every parent it is bonded to). A match whose carbon is in the parent already,
     and any other group, stay as they are."""
     if principal_group not in _AMINE_GROUPS or not principal_group_atoms:

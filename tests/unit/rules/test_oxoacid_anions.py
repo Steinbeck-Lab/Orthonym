@@ -1,8 +1,8 @@
 """Anions of the inorganic oxoacids named from their acid (ChEBI C1, 2026-11-19).
 
-: the anion of an oxoacid is named by changing 'ic acid' to 'ate' and 'ous acid' to 'ite'; the hydroxy
+the anion of an oxoacid is named by changing 'ic acid' to 'ate' and 'ous acid' to 'ite'; the hydroxy
 hydrogen atoms that remain are cited as 'hydrogen' ('dihydrogen phosphate (preselected name)'). Orthoperiodic and
-orthotelluric acid are IUPAC Red Book names (, Table.1) that OPSIN 2.9.0 reads. Every name is carbon-free:
+orthotelluric acid are IUPAC Red Book names (Table.1) that OPSIN 2.9.0 reads. Every name is carbon-free:
 it ships at the best-effort tier as systematic_verified, and the PIN tier declines it."""
 import pytest
 from rdkit import Chem

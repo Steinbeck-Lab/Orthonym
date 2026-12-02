@@ -1,31 +1,31 @@
-""" -- uniform complete substitution on benzene (Phase C tranche B, Task 1).
+"""-- uniform complete substitution on benzene (Phase C tranche B, Task 1).
 
-Governing rule chain, verbatim from ``the Blue Book Blue Book``:
+Governing rule chain, verbatim from the Blue Book:
 
-```` "Citation of locants" (``:2869``) is **DENY BY DEFAULT** --
+"Citation of locants" is **DENY BY DEFAULT** --
 
     "In preferred IUPAC names, if any locants are essential for defining the structure
      of the parent structure or of a unit of structure as defined by its appropriate
      enclosing marks, then all locants must be cited for the parent structure or that
      structural unit."
 
-```` (``:3007``) grants the licence exercised here --
+grants the licence exercised here --
 
     "All locants are omitted in compounds or substituent groups in which all
      substitutable positions are completely substituted or modified, for example, by
      hydro, in the same way."
 
--- and its own counter-clause (``:3009``) is the tripwire --
+-- and its own counter-clause is the tripwire --
 
     "In case of partial substitution or modification, all numerical prefixes must be
      indicated."
 
-Verbatim ``(PIN)`` witnesses: ``:7625`` ``benzenehexol (PIN, (not
-benzenehexaol)``; the free-valence analogue ``:3021`` ``benzenehexayl``. The three
+Verbatim ``(PIN)`` witnesses: ``benzenehexol (PIN) (not
+benzenehexaol)``; the free-valence analogue ``benzenehexayl``. The three
 prefix targets (``hexamethyl-`` / ``hexafluoro-`` / ``hexachlorobenzene``) are
-**DERIVED** from ``:3007``, not verbatim rows -- derivation F7.
+**DERIVED** from, not verbatim rows -- derivation F7.
 
-★ THE BOUNDARY, ``:54823``: "Inositols, cyclohexane-1,2,3,4,5,6-hexols, are a specific
+★ THE BOUNDARY,: "Inositols, cyclohexane-1,2,3,4,5,6-hexols, are a specific
 group of cyclitols." The saturated analogue RETAINS every locant, because a cyclohexane
 ring carbon has TWO substitutable H and six OH is therefore only PARTIAL substitution.
 If ``OC1C(O)C(O)C(O)C(O)C1O`` ever loses its locants, the predicate is counting
@@ -38,7 +38,7 @@ numbers re-verified 2026-07-28 after drift, function names are the durable ancho
     CONFIRMED, 8 line hits for benzenehexol against 4 for the known positive
     ``benzene-1,2-diol``;
   * the three prefix targets are joined INLINE in ``name_substituted_benzene``
-    (``:3074`` ``format_substituent_prefix`` -> ``:3103`` ``_join_benzene_prefixes``),
+    ( ``format_substituent_prefix`` -> ``_join_benzene_prefixes``),
     **not** in ``_build_prefix_string_with_locants`` as the task brief stated -- that
     function and its locant-free sibling (since removed) record ZERO hits for
     ``hexamethylbenzene`` AND zero for the prefix known positive
@@ -60,7 +60,7 @@ def _name(namer, smiles):
 
 
 # --------------------------------------------------------------------------- #
-# 1. The licence fires -- uniform complete substitution of the benzene ring #
+# 1. The licence fires -- uniform complete substitution of the benzene ring    #
 # --------------------------------------------------------------------------- #
 class TestLicensedOmission:
     @pytest.mark.parametrize("smiles,expected,authority", [
@@ -77,11 +77,11 @@ class TestLicensedOmission:
 
 
 # --------------------------------------------------------------------------- #
-# 2. The deny-default holds -- the mandatory tripwire set #
+# 2. The deny-default holds -- the mandatory tripwire set                      #
 # --------------------------------------------------------------------------- #
 class TestDenyByDefault:
     def test_the_boundary_cyclohexanehexol_keeps_every_locant(self, namer):
-        """★ BB:54823. 12 substitutable H, 6 decorated => partial => BB:3009."""
+        """★ the Blue Book. 12 substitutable H, 6 decorated => partial => the Blue Book."""
         assert _name(namer, "OC1C(O)C(O)C(O)C(O)C1O") == \
             "cyclohexane-1,2,3,4,5,6-hexol"
 
@@ -121,7 +121,7 @@ class TestDenyByDefault:
 
 
 # --------------------------------------------------------------------------- #
-# 3. Predicate level -- the benzene licence helper itself #
+# 3. Predicate level -- the benzene licence helper itself                      #
 # --------------------------------------------------------------------------- #
 class TestBenzeneLicenceHelper:
     """Direct tests of ``benzene._benzene_l5_uniform_licence``.
@@ -160,7 +160,7 @@ class TestBenzeneLicenceHelper:
         assert self._lic("Oc1ccccc1O", {"ol": [1, 2]}, {}) is False
 
     def test_stereodescriptor_denies(self):
-        """: one essential locant in the scope restores every locant."""
+        """one essential locant in the scope restores every locant."""
         assert self._lic("Cc1c(C)c(C)c(C)c(C)c1C",
                          {}, {"methyl": [1, 2, 3, 4, 5, 6]},
                          stereo=[{"locant": 1, "descriptor": "E"}]) is False
@@ -172,7 +172,7 @@ class TestBenzeneLicenceHelper:
         Found by mutation testing: disabling the aromatic/carbon confirmation loop
         broke NO test, and the missing witness was the most important molecule in the
         whole class. A cyclohexane ring carbon has TWO substitutable H, so six
-        identical substituents are only PARTIAL (the Blue Book, the Blue Book) -- but measured
+        identical substituents are only PARTIAL (the Blue Book) -- but measured
         against benzene's parent hydride they look complete. Without this guard the
         predicate licenses ``hexamethylcyclohexane``, which is wrong.
         """
@@ -228,12 +228,12 @@ class TestBenzeneLicenceHelper:
         ``rules/isotopes.py:decorate_isotopic_name`` calls ``strip_isotopes`` FIRST,
         names the isotope-FREE skeleton, and splices the descriptor into the finished
         string. So ``_benzene_l5_uniform_licence`` receives a mol with
-        ``isotopes_seen_in_mol == `` and computes ``has_isotope=False``: the guard
+        ``isotopes_seen_in_mol == []`` and computes ``has_isotope=False``: the guard
         this test asserts is **DEAD BY CONSTRUCTION** in production.
 
         Consequence, with a forced-False A/B proving the licence caused it:
         ``Cc1c(C)c(C)c(C)c(C)[13c]1C`` ships ``hexamethyl(13C1)benzene`` where the
-        PIN is ``1,2,3,4,5,6-hexamethyl(13C1)benzene``, the Blue Book --
+        PIN is ``1,2,3,4,5,6-hexamethyl(13C1)benzene`` (the Blue Book --
         "if isotopic modification requires a locant to specify its position, then all
         locants must be specified and none are omitted"; the Blue Book prints the elided
         chain analogue as "[not (2-13C)ethanol]").
@@ -259,16 +259,16 @@ class TestIsotopeEndToEnd:
 
     THE DEFECT: ``rules/isotopes.py:decorate_isotopic_name`` strips every label, names the
     isotope-FREE skeleton, then splices the descriptor into the finished string. The
-     licences therefore saw ``GetIsotope == 0`` everywhere, every
+    licences therefore saw ``GetIsotope() == 0`` everywhere, every
     ``has_isotope`` guard was structurally unreachable-True (measured with a trace validated
     on 2 positives + 1 negative), and we shipped ``(2-13C1)cyclohexanol``.
 
-    THE FIX: when the descriptor itself needs a locant, **** (``:44180``)
+    THE FIX: when the descriptor itself needs a locant
     restores the parent's locants -- *"if isotopic modification requires a locant to
     specify its position, then all locants must be specified and none are omitted"* --
-    and its own example prints the elided form as the rejected one (``:44186``):
+    and its own example prints the elided form as the rejected one:
     ``13CH3-CH2-OH (2-13C)ethan-1-ol [not (2-13C)ethanol]``. The decorator re-names the
-    skeleton inside ``locant_omission.forced_locant_scope``, an ambient scope
+    skeleton inside ``locant_omission.forced_locant_scope()``, an ambient scope
     the licences consult, so the parent's locants come back.
 
     ★ THE CONDITION IS "THE DESCRIPTOR NEEDS A LOCANT", NOT "AN ISOTOPE IS PRESENT".
@@ -298,7 +298,7 @@ class TestIsotopeEndToEnd:
         assert Orthonym().name("Fc1c(F)c(F)c(F)c(F)[13c]1F") == "hexafluoro(13C)benzene"
 
     def test_uniformly_equivalent_ring_correctly_omits(self):
-        """ (``:44202``) -- all six ring positions are one orbit, so labelling
+        """() -- all six ring positions are one orbit, so labelling
         any of them gives the same compound. Must stay locant-free."""
         assert Orthonym().name("O[13c]1c(O)c(O)c(O)c(O)c1O") == "(13C)benzenehexol"
 
@@ -316,7 +316,7 @@ class TestIsotopeEndToEnd:
     # (the Blue Book): the 1,2- / 1,3- / 1,4-isotopomers of two 13C on benzenehexol
     # are three distinct compounds, so the label locants are cited, and "if
     # isotopic modification requires a locant to specify its position, then all locants
-    # must be specified and none are omitted" (:44180) restores the six hydroxy locants.
+    # must be specified and none are omitted" restores the six hydroxy locants.
     # This row was an OPEN DEFECT (strict xfail: only the 1,2-isotopomer was named, by luck
     # of OPSIN's default parse; the others gave 'unknown organic compound') until ffcb9c551
     # (2026-09-23, "cite locant when a split isotopomer is distinct ") built

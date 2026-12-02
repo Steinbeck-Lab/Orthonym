@@ -1,12 +1,12 @@
 """An ocene with groups on both rings, named from the cyclopentyl drawing of each ring.
 
- (the Blue Book) "Ocenes are considered as heterocycles... These names are substituted in accordance
+(the Blue Book) "Ocenes are considered as heterocycles ... These names are substituted in accordance
 with the principles, rules, and conventions of substitutive nomenclature, using suffixes or prefixes"; the positions
-of the second ring are primed: '1,1′′-(ethane-1,2-diyl)bis(1′-methylruthenocene) (PIN)' (:40139). Each substituted
+of the second ring are primed: '1,1′′-(ethane-1,2-diyl)bis(1′-methylruthenocene) (PIN)'. Each substituted
 ring is named alone through its cyclopentyl drawing (``ocene_drawing``), and the two names are joined:
 
 * both rings are the parent and carry prefixes only: every group is a prefix on the ocene, each ring numbered for the
-  lowest locants: then the prefix cited first in alphanumerical order), the ring with the lower set
+  lowest locants (then the prefix cited first in alphanumerical order), the ring with the lower set
   unprimed ('1,1′-dimethylferrocene');
 * both rings carry one and the same suffix and nothing else: 'ferrocene-1,1′-dicarboxylic acid';
 * one ring is the parent with a suffix, or carries the group of another parent: the groups of the other ring are
@@ -135,8 +135,8 @@ def ferrocene_parent_name(stem: str, a_placed, b_placed) -> str:
             best = (key, entries)
     entries = best[1]
     if len(entries) == 10 and len({bare for _loc, bare, _marked in entries}) == 1:
-        # (the Blue Book): "All locants are omitted in compounds... in which all substitutable
-        # positions are completely substituted or modified... in the same way" ('decamethylferrocene')
+        # (the Blue Book): "All locants are omitted in compounds ... in which all substitutable
+        # positions are completely substituted or modified ... in the same way" ('decamethylferrocene')
         from .naming_utils import multiplied_component
         return f"{multiplied_component(10, entries[0][1], entries[0][2])}{stem}e"
     return f"{render(entries)}{stem}e"

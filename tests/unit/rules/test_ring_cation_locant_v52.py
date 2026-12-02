@@ -1,20 +1,20 @@
-"""v52 a phase, Task 4 —: the skeletal cationic ring centre takes the
+"""v52 a phase, Task 4 — the skeletal cationic ring centre takes the
 LOWEST permissible locant.
 
-**** (heading ** "Cationic characteristic groups on parent
-cations"**, ``the Blue Book``; rule ``:42219``):
+(heading "Cationic characteristic groups on parent
+cations"**, the Blue Book; rule):
 
     "Where there is a choice, low locants for skeletal cationic centers are
     determined before considering locants for cationic suffixes. This is
     consistent with the choice of lowest locants for corresponding neutral
-    compounds (see."
+    compounds."
 
-The Blue Book's own worked example (``:42288``) is a symmetric di-N ring —
+The Blue Book's own worked example is a symmetric di-N ring —
 ``N,N,N,2-tetramethyl-2,6-naphthyridin-2-ium-5-aminium`` (PIN), NOT the
 ``…-6-ium-…`` form: the cationic ring N takes the LOWER of the symmetric ``{2,6}``
 locant pair. The 1,4-diazabicyclo[2.2.1]heptane / DABCO cations below are the same
 class — two equivalent bridgehead N of the neutral parent, the charge breaking the
-symmetry, so the cationic N must be numbered 1 heteroatom-set
+symmetry, so the cationic N must be numbered 1 (heteroatom-set
 minimisation still fixes the pair to ``{1,4}``; the choice WITHIN it is the
 cation's).
 
@@ -26,7 +26,7 @@ without disturbing the heteroatom-set minimisation.
 RED baseline (measured 2026-09-22, fresh process):
   ``C[N+]12CCN(CC1)C2`` -> ``4-methyl-1,4-diazabicyclo[2.2.1]heptan-4-ium``
   ``[NH+]12CCN(CC1)C2`` -> ``1,4-diazabicyclo[2.2.1]heptan-4-ium``
-  ``C1C[NH+]2CCN1CC2`` -> ``1,4-diazabicyclo[2.2.2]octan-4-ium``
+  ``C1C[NH+]2CCN1CC2``  -> ``1,4-diazabicyclo[2.2.2]octan-4-ium``
 
 These rows need ``general_fallback_unverified`` + ``name_tiered`` (as the bb
 conformance harness names them), or they will not reproduce.
@@ -45,7 +45,7 @@ def namer():
     return Orthonym(**FLAGS)
 
 
-#: the cationic ring centre gets the LOWEST locant.
+# the cationic ring centre gets the LOWEST locant.
 LOWEST_CATION_LOCANT = [
     # (smiles, expected_PIN, note)
     # Task-4 target — quaternised (0-H) bridgehead N, methyl co-located: DEMOTE path.
@@ -93,11 +93,11 @@ SUBSTITUTED_STILL_LOWEST = [
 # Review minor #1 — the renumber post-pass now runs for the non-`-ium` suffixes of
 # `_emit_ring_cumulative_suffix` too (via the IN-PLACE branch, whenever a heteroatom
 # makes `_ring_iupac_locants` return a numbering). Spot-check `-ide`:
-# * a bridge-carbon carbanion on the SYMMETRIC diaza[2.2.1] ring IS lowered to a
-# low locant by the post-pass (the positive), and
-# * a bridgehead carbanion opposite a single ring N keeps locant 4 — the senior
-# heteroatom (N=1, has NO choice to give away, so the post-pass
-# correctly does NOT force the anion below it (the guard).
+#   * a bridge-carbon carbanion on the SYMMETRIC diaza[2.2.1] ring IS lowered to a
+#     low locant by the post-pass (the positive), and
+#   * a bridgehead carbanion opposite a single ring N keeps locant 4 — the senior
+# heteroatom (N=1) has NO choice to give away, so the post-pass
+#     correctly does NOT force the anion below it (the guard).
 # Both were RT-verified (name -> OPSIN 2.9.0 -> input InChI) when added.
 NON_IUM_SUFFIX = [
     ("[CH-]1CN2CCN1C2", "1,4-diazabicyclo[2.2.1]heptan-2-ide"),
@@ -126,7 +126,7 @@ def test_substituted_ring_cation_still_lowest(namer, smiles, note):
 def test_non_ium_suffix_renumber(namer, smiles, expected):
     # Review minor #1 — the renumber post-pass behaves for `-ide` (and by the same
     # code, `-yl`), lowering a symmetric anion centre but never overriding a senior
-    # heteroatom. RT-verified.
+    # heteroatom.  RT-verified.
     name = namer.name_tiered(smiles)["name"]
     assert name == expected, name
     rt = opsin_roundtrip_check(smiles, name)

@@ -60,7 +60,7 @@ def test_ring_cistrans_completeness_predicate(smi, expected):
 
 
 def _all_sat_2centre_rings(smi):
-    """Return (mol, [ring_atomset,...]) for every small saturated ring with
+    """Return (mol, [ring_atomset, ...]) for every small saturated ring with
     exactly 2 same-ring _CIPCode stereocentres. For the joint-completeness test."""
     mol = Chem.MolFromSmiles(smi)
     assign_stereochemistry(mol)
@@ -134,10 +134,10 @@ BOTH_KINDS = "C[C@H](Cc1cccc(Cl)c1)C(=O)N[C@H]1C[C@H](NC(=O)[C@@H]2CCCC[C@H]2O)C
 TRUE_PAIR_ONLY = "CNC(=O)N[C@H]1CCCC[C@@H]1O"
 PIN_ISOLATION = [
     # (the Blue Book): prefixes in one alphanumerical series,
-    # 'hydroxy' before 'methyl', the italic N locant not counted (:3442).
+    # 'hydroxy' before 'methyl', the italic N locant not counted.
     ("CNC(=O)[C@@H]1C[C@@H](O)CN1", "(2S,4R)-4-hydroxy-N-methylpyrrolidine-2-carboxamide"),
-    # the suffix gets the lowest locant, the principal characteristic
-    # group) and the identical methyl prefixes are one multiplied prefix (b),
+    # the suffix gets the lowest locant (the principal characteristic
+    # group) and the identical methyl prefixes are one multiplied prefix (
     # the Blue Book; ':32879 N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)')
     ("CNC(=O)[C@H]1O[C@H]1C", "(2S,3S)-N,3-dimethyloxirane-2-carboxamide"),
 ]
@@ -176,7 +176,7 @@ def test_symmetric_ring_reclaims_verified_cistrans(engine, smi, partner):
     # partner_name must be non-None (else `!= name` would pass vacuously on an
     # abstain), proving the reclaim is symmetric across the cis/trans pair...
     assert partner_name is not None, f"partner should also reclaim, not abstain: {partner}"
-    #...and it must differ from the row's name (a shared name = under-specified).
+    # ...and it must differ from the row's name (a shared name = under-specified).
     assert partner_name != name, \
         f"UNDER-SPECIFIED: cis/trans partner got the same name {name}"
 

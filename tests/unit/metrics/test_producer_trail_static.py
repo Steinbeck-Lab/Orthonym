@@ -9,7 +9,7 @@ Two properties keep the ``producer`` key honest after the next change to the nam
   a step that rewrites a name sits inside ``carried(...)``, or it is on a reasoned allow-list.
 
 The second check reads the source tree with ``ast``; a new unwrapped call fails it with the file and
-line. A producer that is added under a new function name is not in the lists below: it shows up as
+line.  A producer that is added under a new function name is not in the lists below: it shows up as
 a named row whose ``producer`` is ``None`` (``tests/integration/test_producer_oracle.py``).
 """
 import ast
@@ -27,14 +27,14 @@ pytestmark = pytest.mark.unit
 
 SRC = Path(orthonym.__file__).resolve().parent
 
-# Functions whose return is a name built for a whole molecule. ``noted(producer, value, mol)``
+# Functions whose return is a name built for a whole molecule.  ``noted(producer, value, mol)``
 # wraps the call; ``value`` is the second argument.
 PRODUCERS = frozenset({
     "name_general", "name_t4_complete", "name_prefix_order_fallback", "try_decompose",
     "decorate_isotopic_name", "_name_multifragment_complete", "assemble_name",
     "_retained_structural_preference",
 })
-# Steps that turn one name into another. ``carried(name_in, name_out)`` wraps the call, so the
+# Steps that turn one name into another.  ``carried(name_in, name_out)`` wraps the call, so the
 # label of ``name_in`` follows to ``name_out``.
 STEPS = frozenset({
     "_final_stereo_check", "_final_grammar_check", "_final_opsin_validity_gate",
@@ -45,7 +45,7 @@ NOTED = frozenset({"noted", "_noted"})
 CARRIED = frozenset({"carried", "_carried"})
 
 # ``<file under src/orthonym>::<innermost enclosing function>`` -> why a reference to a producer is
-# not a seam. A stale entry (one that no longer matches a reference) fails
+# not a seam.  A stale entry (one that no longer matches a reference) fails
 # ``test_the_allow_lists_have_no_stale_entry``.
 ALLOWED_PRODUCERS = {
     "assembly/composer.py::_try_ion_aspect_composition":

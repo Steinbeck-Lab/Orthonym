@@ -18,7 +18,7 @@ class TestImineSuffixNaming:
 
 class TestOximeFunctionalClassNaming:
     """Oxime PINs are formed SUBSTITUTIVELY as N-hydroxy derivatives of imines
-    (f) /, NOT by functional-class nomenclature (the
+    (/), NOT by functional-class nomenclature (the
     retired '[carbonyl] oxime'). The substitutive form has been the shipped PIN
     since Wave2 T2a; these assertions were reconciled to it in W3-P15."""
 
@@ -43,7 +43,7 @@ class TestOximeEZStereoPreservation:
 
 class TestHydrazoneFunctionalClassNaming:
     """Hydrazone PINs are formed SUBSTITUTIVELY as 'ylidene' derivatives of
-    hydrazine method (1) = PIN), NOT by functional-class
+    hydrazine (method (1) = PIN), NOT by functional-class
     nomenclature (the retired '[carbonyl] hydrazone'). Reconciled to the
     substitutive PIN in W3-P15 (idx 1927)."""
 
@@ -155,7 +155,7 @@ class TestSeniorityData:
             "urea": "carbamoylamino",
             # (the Blue Book) carbamimidoylamino (preferred prefix)
             "guanidine": "carbamimidoylamino",
-            "boronic_acid": "borono",  # preselected prefix)
+            "boronic_acid": "borono",  # (preselected prefix)
             "hydrazone": "hydrazinylidene",
         }
         for fg, prefix in expected.items():

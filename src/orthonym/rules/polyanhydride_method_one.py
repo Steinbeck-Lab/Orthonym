@@ -1,20 +1,20 @@
 """The preferred name of a linear polyanhydride with three or more links: method (1).
 
- (the Blue Book) "Linear polyanhydrides are named by one of the following methods: (1) by selecting
+(the Blue Book) "Linear polyanhydrides are named by one of the following methods: (1) by selecting
 the preferred dicarboxylic acid and citing the adjoining acid groups one of which will be substituted using the
-principles of substitutive nomenclature... Method (1) generates preferred IUPAC names." The name is a dianhydride
-,:32380): the preferred dicarboxylic acid and its two adjoining acids, each adjoining acid carrying the
+principles of substitutive nomenclature ... Method (1) generates preferred IUPAC names." The name is a dianhydride
+: the preferred dicarboxylic acid and its two adjoining acids, each adjoining acid carrying the
 rest of the chain on its side as an acyloxy prefix, "cited in their order of occurrence in the structure beginning
 with the end acid group lower in alphabetical order": 'acetic butanedioic 4-oxo-4-(propanoyloxy)butanoic
-dianhydride' (:32402, the book cites the prefixes of that word out of alphanumerical order; its later examples,
-'4-[4-(acetyloxy)-4-oxobutanoic] 2-methylbutanedioic 1-propanoic dianhydride (PIN)':32413, keep the order).
+dianhydride' (the book cites the prefixes of that word out of alphanumerical order; its later examples,
+'4-[4-(acetyloxy)-4-oxobutanoic] 2-methylbutanedioic 1-propanoic dianhydride (PIN)', keep the order).
 
 The preferred dicarboxylic acid is chosen as orders acid parents, as far as this module decides it: a
 carboxylic acid before a sulfonic one ('acetic butanedioic [(acetyloxy)sulfonyl]methanesulfonic dianhydride (PIN)',
-:32415), a ring before a chain, the longer chain between the two groups, then the residue with more atoms
-('2-methylbutanedioic',:32413). Two residues this order cannot tell apart that give different words leave the name
+), a ring before a chain, the longer chain between the two groups, then the residue with more atoms
+('2-methylbutanedioic'). Two residues this order cannot tell apart that give different words leave the name
 unbuilt (no guess at a PIN); two equal residues give the name whose first word is lower in alphabetical order
-(the book's choice at:32402). Every name is offered only when its acids read back to the input
+(the book's choice at). Every name is offered only when its acids read back to the input
 (``validation.anhydride_acids``).
 """
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -109,14 +109,14 @@ def method_one_words(mol, links) -> Optional[List[str]]:
 
 def record_one_link_name(mol, name: str) -> None:
     """Label ``name`` below the PIN when ``mol`` has two or more anhydride links: a name of one class word cites the
-    further links in an acid word, and the PIN is the method (1) dianhydride, the Blue Book)."""
+    further links in an acid word, and the PIN is the method (1) dianhydride (the Blue Book)."""
     from ..metrics.provenance import record_non_pin_label
     from ..perception.smarts_cache import compiled
     from .anhydrides import ANHYDRIDE_SMARTS
     pattern = compiled(ANHYDRIDE_SMARTS)
     bridges = {m[2] for m in mol.GetSubstructMatches(pattern, uniquify=True)} if pattern is not None else set()
     # the links of a sulfonic, sulfinic, nitrous or nitric acid count as well ('acetic methanedisulfonic propanoic
-    # dianhydride (PIN)',,:32380): every acyclic O between two acid centres is one link
+    # dianhydride (PIN)'): every acyclic O between two acid centres is one link
     link = compiled(_ANY_ACID_LINK)
     if link is not None:
         bridges |= {m[1] for m in mol.GetSubstructMatches(link, uniquify=True) if not mol.GetAtomWithIdx(m[1]).IsInRing()}

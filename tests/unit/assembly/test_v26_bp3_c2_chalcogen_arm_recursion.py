@@ -7,8 +7,8 @@ ethyl, phenyl -> hexyl) — a constitutionally different molecule that then
 suppressed to `unknown`.
 
 C2-A recurses into the arm via ``name_substituent_fragment`` and encloses a
-complex arm per (BB 27836 ``[(penta-1,4-dien-3-yl)sulfanyl]cyclobutane``;
-BB 25713 ``(prop-2-en-1-yl)cyclohexane``). C2-B builds the acid-stem sulfinyl /
+complex arm per (the Blue Book ``[(penta-1,4-dien-3-yl)sulfanyl]cyclobutane``;
+the Blue Book ``(prop-2-en-1-yl)cyclohexane``). C2-B builds the acid-stem sulfinyl /
 sulfonyl PIN for an arm ``_classify_oxide_side`` declines.
 
 These assert the exact builder-return strings (no OPSIN); the enclosing-mark and

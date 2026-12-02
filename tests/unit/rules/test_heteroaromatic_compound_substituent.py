@@ -38,7 +38,7 @@ def test_baseline_amino_unchanged():
 
 @pytest.mark.parametrize("smi,expected", [
     # #29 gap-a (was abstaining): the substituted-arene arenesulfonamido
-    # substituent now names at PIN — the exact BB row:33034 —
+    # substituent now names at PIN — the exact BB row —
     # after the _acid_stem_unsaturated_oxide_prefix piece-selection fix. Generalises
     # across heteroaromatic hosts (thiazole/thiophene/pyridine).
     ("OC(=O)c1cnc(NS(=O)(=O)c2ccc(N)cc2)s1",

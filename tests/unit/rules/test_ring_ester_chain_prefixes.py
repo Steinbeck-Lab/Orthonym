@@ -1,10 +1,10 @@
 """Ester groups as prefixes of a ring acid: the 'alkoxy...oxo' chain form and the arene writer's shared prefix.
 
- (the Blue Book) names an ester beside a senior group by 'alkoxy...oxo' or 'alkoxycarbonyl'; the book's
+(the Blue Book) names an ester beside a senior group by 'alkoxy...oxo' or 'alkoxycarbonyl'; the book's
 PINs use the chain form ('3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium bromide (PIN)', not '[2-(ethoxycarbonyl)ethyl]...',
-:31709; '2-methoxy-2-oxoethyl',:31886) and name a thioanhydride link the same way ('acetic 1-[3-(acetylsulfanyl)-3-
-oxopropyl]naphthalene-2-carboxylic anhydride (PIN)':32461, 'acetic 3-[(acetylsulfanyl)carbonyl]naphthalene-2-carboxylic
-anhydride (PIN)':32459). These rows had no PIN-tier name (``assembly.alkoxy_oxo_branch``, ``rules.pah_shared_prefix``).
+; '2-methoxy-2-oxoethyl') and name a thioanhydride link the same way ('acetic 1-[3-(acetylsulfanyl)-3-
+oxopropyl]naphthalene-2-carboxylic anhydride (PIN)', 'acetic 3-[(acetylsulfanyl)carbonyl]naphthalene-2-carboxylic
+anhydride (PIN)'). These rows had no PIN-tier name (``assembly.alkoxy_oxo_branch````rules.pah_shared_prefix``).
 """
 import pytest
 
@@ -32,14 +32,14 @@ def test_pin(smiles, expected):
 
 
 def test_a_group_holding_the_principal_characteristic_group_is_no_prefix():
-    # the acetic acid of the side chain is the suffix of another parent:18169): never '(carboxymethyl)' on the ring
+    # the acetic acid of the side chain is the suffix of another parent: never '(carboxymethyl)' on the ring
     assert tier_row("Oc1cc2ccccc2cc1CC(=O)O", "pin")["name"] == "(3-hydroxynaphthalen-2-yl)acetic acid"
     assert "carboxymethyl" not in tier_row("OC(=O)c1cc2ccccc2cc1CC(=O)O", "pin")["name"]
 
 
 @pytest.mark.parametrize("smiles", [
-    "OC(=O)c1cc2ccccc2cc1C(=O)NN",        # the book's prefix is 'hydrazinecarbonyl':33990), not 'aminocarbamoyl'
-    "OC(=O)c1cc2ccccc2cc1C(=O)CC(=O)OC",  # '3-methoxy-3-oxopropanoyl', not '3-methoxy-1,3-dioxopropyl':30430)
+    "OC(=O)c1cc2ccccc2cc1C(=O)NN",        # the book's prefix is 'hydrazinecarbonyl', not 'aminocarbamoyl'
+    "OC(=O)c1cc2ccccc2cc1C(=O)CC(=O)OC",  # '3-methoxy-3-oxopropanoyl', not '3-methoxy-1,3-dioxopropyl'
     "OC(=O)c1cc2ccccc2cc1C(=N)OC",        # 'C-methoxycarbonimidoyl', not '[imino(methoxy)methyl]'
 ])
 def test_the_shared_prefix_claims_no_pin_where_it_spells_no_book_prefix(smiles):
@@ -47,7 +47,7 @@ def test_the_shared_prefix_claims_no_pin_where_it_spells_no_book_prefix(smiles):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # a compound prefix is enclosed on an indicated-hydrogen parent too; '3-(methoxycarbonyl)phenyl',:31886)
+    # a compound prefix is enclosed on an indicated-hydrogen parent too ('3-(methoxycarbonyl)phenyl')
     ("OC(=O)c1cc2CC=Cc2cc1C(=O)OC", "5-(methoxycarbonyl)-1H-indene-6-carboxylic acid"),
     ("OC(=O)c1cc2CCCc2cc1C(=O)OC", "6-(methoxycarbonyl)-2,3-dihydro-1H-indene-5-carboxylic acid"),
 ])
