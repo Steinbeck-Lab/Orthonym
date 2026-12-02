@@ -757,7 +757,35 @@ def _principal_group_parent_key(frag_mol, pg_matches) -> tuple:
     return (0, min(p44_2_1_key(frag_mol, system) for system in bearing))
 
 
-def component_sort_key(frag_smi: str) -> tuple:
+_N_OXIDE = Chem.MolFromSmarts('[#7+]-[OX1-]')
+_NITRO_N = Chem.MolFromSmarts('[N+](=O)[O-]')
+
+
+def _is_n_oxide_component(frag_mol) -> bool:
+    """An amine, imine or ring N-oxide (N+-O-, a nitro group aside). (the Blue Book) places amine and imine
+    oxides "with zwitterions in the order of compound classes", and the zwitterions (class 5 of
+    the Blue Book) are senior to the acids and to every other class a neutral component carries: such a component
+    is cited first ('1-methylpiperidine 1-oxide—methanesulfonic acid (1/1)')."""
+    nitro = {m[0] for m in frag_mol.GetSubstructMatches(_NITRO_N)}
+    return any(m[0] not in nitro and sum(nb.GetAtomicNum() == 8 for nb in frag_mol.GetAtomWithIdx(m[0]).GetNeighbors()) == 1
+               for m in frag_mol.GetSubstructMatches(_N_OXIDE))     # one O on the N: no azinic acid N(O)OH
+
+
+def _organic_ion_or_radical(frag_smi: str) -> bool:
+    """A component with carbon that is an ion or a radical (classes 1 to 4 of senior to the zwitterions): the
+    citation order does not rank those, so an N-oxide is not moved ahead of them."""
+    m = Chem.MolFromSmiles(frag_smi)
+    return m is not None and any(a.GetAtomicNum() == 6 for a in m.GetAtoms()) and (
+        Chem.GetFormalCharge(m) != 0 or any(a.GetNumRadicalElectrons() for a in m.GetAtoms()))
+
+
+def sort_components(components: list) -> list:
+    """``components`` (tuples whose first item is a component SMILES) in the citation order."""
+    n_oxide_first = not any(_organic_ion_or_radical(t[0]) for t in components)
+    return sorted(components, key=lambda t: component_sort_key(t[0], n_oxide_first))
+
+
+def component_sort_key(frag_smi: str, n_oxide_first: bool = True) -> tuple:
     """Deterministic citation order for one component.
 
     (bucket, seniority index, -number of principal groups, parent key, -heavy_atoms,
@@ -790,6 +818,8 @@ def component_sort_key(frag_smi: str) -> tuple:
                 parent_key = component_class_key(frag_mol)
         except Exception:
             pass  # no PCG -> ranks after PCG-bearing organics
+        if n_oxide_first and _is_n_oxide_component(frag_mol):
+            seniority -= 10000      # a zwitterion class: before every suffix class; N-oxides keep their order among them
     return (bucket, seniority, -n_groups, parent_key, -frag_mol.GetNumHeavyAtoms(), _unlabelled_smiles(frag_mol),
             frag_smi)
 
@@ -1699,7 +1729,7 @@ def _large_plain_component(smi: str) -> bool:
 def _component_adduct_words_and_name(components: List[Tuple[str, int]], frag_mols, mol, style: str) -> Optional[str]:
     """The words of the components of at most one heavy atom first (cheap; any one without a name ends it), then the
     names of the others, then the read-back of the whole name."""
-    ordered = sorted(components, key=lambda t: component_sort_key(t[0]))
+    ordered = sort_components(components)
     gated = _gated_hydrogen_components(mol)
     words: Dict[str, str] = {}
     for smi, _count in ordered:
@@ -1847,7 +1877,7 @@ def _name_adduct_body(mol, canonical_smiles: Optional[str] = None,
             _widened = True  # the name must reproduce the drawn structure exactly
         if _ions_ok and _metal_halide_oxide_component_name(fm) is not None:
             _widened = True
-    ordered = sorted(components, key=lambda t: component_sort_key(t[0]))
+    ordered = sort_components(components)
     named: List[Tuple[str, int]] = []
     # Each component is a compound of its own and is named with the hang
     # budgets of one compound (``own_hang_budgets``), not with what is left of the

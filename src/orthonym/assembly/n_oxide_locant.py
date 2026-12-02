@@ -15,6 +15,14 @@ from __future__ import annotations
 from typing import Optional
 
 
+def n_oxide_count(mol) -> int:
+    """The N-oxides of ``mol``: every N+-O- (amine, imine, ring or nitrile oxide), a nitro group aside."""
+    from rdkit import Chem
+
+    nitro = {m[0] for m in mol.GetSubstructMatches(Chem.MolFromSmarts('[N+](=O)[O-]'))}
+    return sum(1 for m in mol.GetSubstructMatches(Chem.MolFromSmarts('[#7+]-[OX1-]')) if m[0] not in nitro)
+
+
 def verified_oxide_locant_name(mol, n_idx: int, base_name: str, mapped_locant=None) -> Optional[str]:
     """'<base_name> <locant>-oxide' for the oxidised ring nitrogen ``n_idx`` of ``mol``, or None.
 

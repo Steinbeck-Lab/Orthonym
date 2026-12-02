@@ -9,7 +9,8 @@ as substituent groups by using the prefix 'amino'"; '2-(3-carbamoyl-5-carboxyphe
 1-oxide' (PIN '3,4-dicarboxypyridine 1-oxide'), 'quinolin-3-ol 1-oxide', 'ethyl pyridine-4-carboxylate 1-oxide' and
 'pyridin-2-amine 1-oxide' are correct names that are not the PIN.
 
-Read: a single fragment with a ring N+ bonded to an O- and no other charge (a nitro group aside), a name that ends in
+Read: a single fragment with a ring N+ bonded to an O- and no other charge (a nitro group, an azide or another
+neutral group drawn with separated charges aside), a name that ends in
 '<locants>-oxide' or 'N-oxide' (or di-/tri-), and a suffix in what comes before it.
 
 The oxidised ring nitrogen is cited by its ring number ('pyridine 1-oxide', '2H-pyrrole 1-oxide'): where the book
@@ -29,14 +30,19 @@ from .models import P10
 
 _RING_N_OXIDE = Chem.MolFromSmarts('[#7+;R]-[O-]')
 _NITRO = Chem.MolFromSmarts('[N+](=O)[O-]')
-_OXIDE_TERM = re.compile(r"\s+(?:N|\d+)(?:,(?:N|\d+))*-(?:di|tri)?oxide$")
+#: neutral groups drawn with separated charges, named without them: nitro, azide, isocyanide, diazo, nitrile oxide,
+#: and an S or P oxide drawn as S+-O- / P+-O-
+_CHARGE_SEPARATED = tuple(Chem.MolFromSmarts(s) for s in (
+    '[N+](=O)[O-]', '[#7]=[#7+]=[#7-]', '[#7+]#[#6-]', '[#6]=[#7+]=[#7-]', '[#6]#[#7+]-[O-]', '[#16+]-[O-]',
+    '[#15+]-[O-]'))
+_OXIDE_TERM = re.compile(r"\s+(?:N'*|\d+'*)(?:,(?:N'*|\d+'*))*-(?:di|tri)?oxide$")
 #: the end of a name word that is a suffix (Table 4.4): acids and their esters, amides, nitriles, aldehydes,
 #: ketones, alcohols, thiols, amines, imines
 _SUFFIX_END = re.compile(
     r"(?:(?:oic|carboxylic|sulfonic|sulfinic|phosphonic|carbothioic|ic) acid|ate|"
-    r"amide|carboxamide|sulfonamide|carbonitrile|nitrile|carbaldehyde|[a-z]al|one|thione|ol|thiol|amine|imine|"
-    r"carbohydrazide|hydrazide|carboximidamide|amidine|oxime|hydrazone|anhydride|"
-    r"carbonyl (?:fluoride|chloride|bromide|iodide))$")
+    r"thioic [OS]-acid|amide|carboxamide|sulfonamide|carbonitrile|nitrile|nitrile oxide|carbaldehyde|aldehyde|[a-z]al|"
+    r"one|thione|ol|thiol|amine|imine|urea|carbohydrazide|hydrazide|carboximidamide|amidine|oxime|hydrazone|"
+    r"anhydride|(?:carbonyl|sulfonyl|sulfinyl|oyl|acetyl|formyl) (?:fluoride|chloride|bromide|iodide|azide|cyanide))$")
 
 
 _CHAIN_N_OXIDE = Chem.MolFromSmarts('[#7+;!R]-[O-]')
@@ -44,14 +50,17 @@ _CHAIN_N_OXIDE = Chem.MolFromSmarts('[#7+;!R]-[O-]')
 _OXIDE_LOCANTS = re.compile(r"\s+((?:N'*|\d+'*)(?:,(?:N'*|\d+'*))*)-(?:di|tri)?oxide$")
 
 
-def _oxide_component(frag) -> bool:
-    """A component with a ring N-oxide and no other charge (a nitro group aside) or radical."""
+def ring_n_oxide_is_read(frag) -> bool:
+    """A component with a ring N-oxide and no other charge (a neutral group drawn with separated charges, such as a
+    nitro group or an azide, aside) or radical: the component the ring N-oxide checks of this module judge."""
     oxides = frag.GetSubstructMatches(_RING_N_OXIDE)
     if not oxides:
         return False
-    allowed = {i for m in oxides for i in m} | {i for m in frag.GetSubstructMatches(_NITRO) for i in m}
+    allowed = {i for m in oxides for i in m}
+    allowed |= {i for pat in _CHARGE_SEPARATED for m in frag.GetSubstructMatches(pat) for i in m}
     return not any((a.GetFormalCharge() and a.GetIdx() not in allowed) or a.GetNumRadicalElectrons()
                    for a in frag.GetAtoms())
+
 
 
 def _names_oxide_with_suffix(part: str) -> bool:
@@ -67,7 +76,7 @@ def ring_n_oxide_suffix_check(mol, name):
     """A failure when ``mol`` is a ring N-oxide and ``name`` cites a suffix on the parent of the oxide."""
     if not name or P10.search(name):
         return None
-    if not any(_oxide_component(frag) for frag in Chem.GetMolFrags(mol, asMols=True)):
+    if not any(ring_n_oxide_is_read(frag) for frag in Chem.GetMolFrags(mol, asMols=True)):
         return None
     # an adduct name 'A—B (1/1)' is read part by part
     parts = re.sub(r"\s*\(\d+(?:/\d+)+\)$", "", name.strip()).split("\u2014")
@@ -89,7 +98,7 @@ def ring_n_oxide_takes_its_locant(mol, name):
     """A failure when every N-oxide of ``mol`` is on a ring nitrogen and ``name`` cites one with the italic 'N'."""
     if not name or P10.search(name):
         return None
-    if _chain_n_oxide(mol) or not any(_oxide_component(frag) for frag in Chem.GetMolFrags(mol, asMols=True)):
+    if _chain_n_oxide(mol) or not any(ring_n_oxide_is_read(frag) for frag in Chem.GetMolFrags(mol, asMols=True)):
         return None
     parts = re.sub(r"\s*\(\d+(?:/\d+)+\)$", "", name.strip()).split("\u2014")
     for part in parts:

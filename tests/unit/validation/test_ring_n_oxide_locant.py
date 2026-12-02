@@ -8,6 +8,7 @@ or imine nitrogen, which has no number of its own ('N-methylpropan-2-imine N-oxi
 import pytest
 from rdkit import Chem
 
+from orthonym.validation.spelling.checks_n_oxide_suffix import ring_n_oxide_suffix_check as suffix_check
 from orthonym.validation.spelling.checks_n_oxide_suffix import ring_n_oxide_takes_its_locant as check
 
 pytestmark = pytest.mark.unit
@@ -42,3 +43,26 @@ def test_a_ring_n_oxide_cited_with_the_italic_n_fails(smiles, name):
 ])
 def test_other_names_are_not_judged(smiles, name):
     assert check(Chem.MolFromSmiles(smiles), name) is None
+
+
+@pytest.mark.parametrize("smiles, name", [
+    # an azide, an isocyanide or another neutral group drawn with separated charges does not hide the suffix
+    ("[O-][N+]1(CCC(CC1)C(O)=O)c1ccc(cc1)N=[N+]=[N-]", "1-(4-azidophenyl)piperidine-4-carboxylic acid 1-oxide"),
+    ("[O-][N+]1(CCC(O)CC1)c1ccc(cc1)N=[N+]=[N-]", "1-(4-azidophenyl)piperidin-4-ol 1-oxide"),
+    ("[O-][N+]1(C)CCC(O)C(C1)[N+]#[C-]", "3-isocyano-1-methylpiperidin-4-ol 1-oxide"),
+    ("OC(=O)c1cc[n+]([O-])c(c1)-c1ccc(cc1)N=[N+]=[N-]", "2-(4-azidophenyl)pyridine-4-carboxylic acid 1-oxide"),
+    # a primed oxide locant is read
+    ("C[N+]1([O-])CCC2(CC1)CC(=O)c1ccccc12", "1'-methylspiro[indene-1,4'-piperidin]-3(2H)-one 1'-oxide"),
+    # suffixes and functional-class words of the parent
+    ("C[N+]1([O-])CCC(CC1)S(=O)(=O)Cl", "1-methylpiperidine-4-sulfonyl chloride 1-oxide"),
+    ("C[N+]1([O-])CCC(CC1)C(=S)O", "1-methylpiperidine-4-carbothioic O-acid 1-oxide"),
+    ("C[N+]1([O-])CCC(CC1)C#[N+][O-]", "1-methylpiperidine-4-carbonitrile oxide 1-oxide"),
+    ("C[N+]1([O-])CCC(CC1)NC(N)=O", "(1-methylpiperidin-4-yl)urea 1-oxide"),
+])
+def test_the_suffix_check_reads_charge_separated_groups_and_primes(smiles, name):
+    assert getattr(suffix_check(Chem.MolFromSmiles(smiles), name), "rule", None) == "P-62.5"
+
+
+def test_the_suffix_check_still_passes_a_ring_n_oxide_without_a_suffix_beside_an_azide():
+    mol = Chem.MolFromSmiles("[O-][N+]1(CCCCC1)c1ccc(cc1)N=[N+]=[N-]")
+    assert suffix_check(mol, "1-(4-azidophenyl)piperidine 1-oxide") is None
