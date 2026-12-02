@@ -96,3 +96,52 @@ def test_a_ring_heterone_cited_as_oxo_beside_a_junior_suffix_fails(smiles, name)
 ])
 def test_other_heterone_names_are_not_judged(smiles, name):
     assert heterone_check(Chem.MolFromSmiles(smiles), name) is None
+
+
+@pytest.mark.parametrize("smiles, name", [
+    # a ring P, As or Sb heterone takes the suffix too: 'triphenyl-λ5-phosphanone (PIN) ... (not oxotriphenyl-λ5-
+    # phosphane)', 'phenylarsanethione (PIN) [not phenyl(sulfanylidene)arsane]' (the Blue Book),
+    # '1,3,2λ5-dioxaphosphepan-2-one (PIN)' (the Blue Book)
+    ("CP1(=S)CCCCC1", "1-methyl-1-sulfanylidene-1λ5-phosphinane"),
+    ("CP1(=O)CCC(O)CC1", "1-methyl-1-oxo-1λ5-phosphinan-4-ol"),
+    ("ClP1(=S)OCCCO1", "2-chloro-2-sulfanylidene-1,3,2λ5-dioxaphosphinane"),
+    ("C1CN(Cc2ccccc2)P(=[Se])(c2ccccc2)N1Cc1ccccc1", "1,3-dibenzyl-5-phenyl-5-selanylidene-1,3,5λ5-diazaphosphinane"),
+    ("CC12COP(=S)(OC1)OC2", "4-methyl-1-sulfanylidene-2,6,7-trioxa-1λ5-phosphabicyclo[2.2.2]octane"),
+    # a multiplier beyond tetra and a 'bis(...)' prefix are read
+    ("CC1(CC2(CC3(C1)S(=O)(=O)CCS3(=O)=O)S(=O)(=O)CCS2(=O)=O)C",
+     "13,13-dimethyl-1,1,4,4,8,8,11,11-octaoxo-1λ6,4λ6,8λ6,11λ6-tetrathiadispiro[4.1.4^7.3^5]tetradecane"),
+    ("SP1(=S)OCC2(CO1)COP(=S)(S)OC2",
+     "3,9-bis(sulfanyl)-3,9-bis(sulfanylidene)-2,4,8,10-tetraoxa-3λ5,9λ5-diphosphaspiro[5.5]undecane"),
+    # a heterone ring cited as a substituent, with no class senior to the ketones
+    ("OCC12COP(=O)(OC1)OC2", "(1-oxo-2,6,7-trioxa-1λ5-phosphabicyclo[2.2.2]octan-4-yl)methanol"),
+    ("OCC1CCS(=O)(=O)C1", "(1,1-dioxo-1λ6-thiolan-3-yl)methanol"),
+])
+def test_a_phosphorus_or_substituent_ring_heterone_cited_as_a_prefix_fails(smiles, name):
+    assert getattr(heterone_check(Chem.MolFromSmiles(smiles), name), "rule", None) == "P-41"
+
+
+@pytest.mark.parametrize("smiles, name", [
+    ("CP1(=S)CCCCC1", "1-methyl-1λ5-phosphinane-1-thione"),                       # the suffix form
+    ("OC(=O)C12COP(=O)(OC1)OC2", "1-oxo-2,6,7-trioxa-1λ5-phosphabicyclo[2.2.2]octane-4-carboxylic acid"),  # senior class
+    # =S beside an =O that takes the suffix
+    ("CCN(CC)P1(=S)SCC(=O)N1c1ccccc1", "2-(diethylamino)-3-phenyl-2-sulfanylidene-1,3,2λ5-thiazaphospholidin-4-one"),
+    ("CC(=O)NC1CCS(=O)(=O)C1", "N-(1,1-dioxo-1λ6-thiolan-3-yl)acetamide"),       # a substituent under a senior class
+    # a heterone ring cited as a substituent of a parent that carries a ketone-class suffix (the parent is chosen by
+    # the number of =O, then by ring seniority)
+    ("C1[C@H](O[C@H]([S@]1=O)CO)N2C=CC(=NC2=O)N",
+     "4-amino-1-[(2R,3S,5S)-2-(hydroxymethyl)-3-oxo-1,3λ4-oxathiolan-5-yl]pyrimidin-2(1H)-one"),
+    ("CC(=O)C(C(C)=O)P1(=O)CCCC1", "3-(1-oxo-1λ5-phospholan-1-yl)pentane-2,4-dione"),
+    ("O=C1CCC(=O)N1C1CCS(=O)(=O)C1", "1-(1,1-dioxo-1λ6-thiolan-3-yl)pyrrolidine-2,5-dione"),
+    ("O=C1OCCC1C1CCP(=O)(C)CC1", "3-(1-methyl-1-oxo-1λ5-phosphinan-4-yl)oxolan-2-one"),
+    ("CP(C)(=O)C1CCP(=S)(C)CC1", "dimethyl(1-methyl-1-sulfanylidene-1λ5-phosphinan-4-yl)-λ5-phosphanone"),
+    # senior classes: an aldehyde on a ring N, a thioaldehyde, P and S acid derivatives
+    ("O=CN1CCCOP1(=O)C", "2-methyl-2-oxo-1,3,2λ5-oxazaphosphinane-3-carbaldehyde"),
+    ("CP1(=O)CCC(C=S)CC1", "1-methyl-1-oxo-1λ5-phosphinane-4-carbothialdehyde"),
+    ("CCOP(=S)(OCC)OC1CCS(=O)(=O)C1", "O-(1,1-dioxo-1λ6-thiolan-3-yl) O,O-diethyl phosphorothioate"),
+    ("NP(N)(=O)C1CCS(=O)(=O)C1", "(1,1-dioxo-1λ6-thiolan-3-yl)phosphonic diamide"),
+    # a Se ring heterone in the molecule: not read
+    ("O=S1(=O)CCC(C1)C1CC[Se](=O)C1", "3-(1-oxo-1λ4-selenolan-3-yl)-1λ6-thiolane-1,1-dione"),
+    ("O=S1(=O)CCC(C1)C1CC[Se](=O)C1", "3-(1,1-dioxo-1λ6-thiolan-3-yl)-1-oxo-1λ4-selenolane"),
+])
+def test_suffix_forms_and_senior_classes_pass(smiles, name):
+    assert heterone_check(Chem.MolFromSmiles(smiles), name) is None
