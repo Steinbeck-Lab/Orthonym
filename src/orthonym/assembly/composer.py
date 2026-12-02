@@ -1728,56 +1728,15 @@ def _name_aromatic_n_oxide(mol, matches, features: Any = None) -> Optional[str]:
     if not base_name:
         return None
 
-    # Resolve the REAL locant for the oxidised nitrogen instead of hardcoding
-    # "1". Try the already-threaded heterocycle locant map's own value first
-    # (usually right -- it privileges the O-bearing ring position when
-    # orienting the FULL, pre-reduction ring), then every other plausible
-    # ring locant, verifying each candidate by an OPSIN round-trip against
-    # the untouched input molecule; accept the first that matches.
-    from ..validation.opsin_roundtrip import _find_opsin_jar, opsin_roundtrip_check
-
+    # The oxidised nitrogen's REAL ring locant, checked by an OPSIN round-trip against the input (n_oxide_locant;
+    # the heterocycle locant map's own value first). Without OPSIN: '1', right for the monoazine and symmetric
+    # cases that make up the vast majority of N-oxides, rather than voiding every N-oxide.
+    from ..validation.opsin_roundtrip import _find_opsin_jar
     if _find_opsin_jar() is None:
-        # OPSIN unavailable in this environment: cannot verify a computed
-        # locant. Fall back to the pre-fix behaviour (still correct for the
-        # monoazine/symmetric cases that make up the vast majority of
-        # N-oxides) rather than voiding every N-oxide outright.
         return f"{base_name} 1-oxide"
-
-    het_locant_map = (
-        getattr(features, 'heterocycle_atom_to_locant', None) if features is not None
-        else None
-    ) or {}
-    mapped_locant = het_locant_map.get(n_idx)
-
-    ring_info = mol.GetRingInfo()
-    n_ring = next((r for r in ring_info.AtomRings() if n_idx in r), None)
-    max_locant = max(len(n_ring) if n_ring else 0, min(mol.GetNumHeavyAtoms(), 20))
-
-    candidate_locants = []
-    if isinstance(mapped_locant, int):
-        candidate_locants.append(mapped_locant)
-    for loc in range(1, max_locant + 1):
-        if loc not in candidate_locants:
-            candidate_locants.append(loc)
-
-    try:
-        mol_smiles = Chem.MolToSmiles(mol)
-    except Exception:
-        return None
-
-    for locant in candidate_locants:
-        candidate_name = f"{base_name} {locant}-oxide"
-        try:
-            verdict = opsin_roundtrip_check(mol_smiles, candidate_name)
-        except Exception:
-            continue
-        if verdict.get('passed'):
-            return candidate_name
-
-    # No locant could be verified against the input structure -- decline
-    # rather than emit an unverified digit (0-wrong: a table/locant miss
-    # degrades to abstention here, never to a guessed name).
-    return None
+    het_locant_map = (getattr(features, 'heterocycle_atom_to_locant', None) if features is not None else None) or {}
+    from .n_oxide_locant import verified_oxide_locant_name
+    return verified_oxide_locant_name(mol, n_idx, base_name, het_locant_map.get(n_idx))
 
 
 def _name_aliphatic_n_oxide(mol, matches) -> Optional[str]:
@@ -1832,7 +1791,8 @@ def _name_imine_n_oxide(mol, matches) -> Optional[str]:
         (CH3)2C=N+(CH3)-O- -> N-methylpropan-2-imine N-oxide (the Blue Book)
         CH2=N+(Cl)-O- -> N-chloromethanimine N-oxide (the Blue Book)
 
-    Fail-closed (returns None) on any decline; the caller falls through."""
+    A single RING nitrogen takes its ring number instead ('2H-pyrrole 1-oxide', n_oxide_locant). Fail-closed
+    (returns None) on any decline; the caller falls through."""
     from rdkit import Chem
     from rdkit.Chem import RWMol
 
@@ -1860,7 +1820,11 @@ def _name_imine_n_oxide(mol, matches) -> Optional[str]:
 
     if not base_name or 'unknown' in base_name.lower():
         return None
-
+    if len(matches) == 1 and mol.GetAtomWithIdx(n_idx).IsInRing():
+        # a ring nitrogen takes its ring number ('2H-pyrrole 1-oxide'), as in the aromatic path; when no
+        # number verifies, the italic form names the right structure and the check keeps it off the PIN
+        from .n_oxide_locant import verified_oxide_locant_name
+        return verified_oxide_locant_name(mol, n_idx, base_name) or f"{base_name} N-oxide"
     return f"{base_name} N-oxide"
 
 
