@@ -60,9 +60,15 @@ def name_neutral_ring_for_ion(ring_mol, ring_atoms, centre_locant_is_cited: bool
     from ..assembly.locant_omission import parent_positional_scope
     from ..namer import Orthonym
 
+    from ..assembly.memo import ion_parent_var
+
     namer = Orthonym(style='pin', _disable_opsin_validity_gate=True)
     smiles = Chem.MolToSmiles(ring_mol)
-    if not (centre_locant_is_cited and _substituent_locant_is_licensed_away(ring_mol, ring_atoms)):
-        return namer.name(smiles)
-    with parent_positional_scope("ring ion suffix locant"):
-        return namer.name(smiles)
+    token = ion_parent_var.set(True)
+    try:
+        if not (centre_locant_is_cited and _substituent_locant_is_licensed_away(ring_mol, ring_atoms)):
+            return namer.name(smiles)
+        with parent_positional_scope("ring ion suffix locant"):
+            return namer.name(smiles)
+    finally:
+        ion_parent_var.reset(token)

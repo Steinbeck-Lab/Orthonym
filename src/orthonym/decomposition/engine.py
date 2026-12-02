@@ -18,6 +18,8 @@ from typing import Dict, List, Optional
 
 from rdkit import Chem
 
+from .amine_suffix import with_ring_heterone_group
+
 # ---------------------------------------------------------------------------
 # Performance guard
 # ---------------------------------------------------------------------------
@@ -2119,7 +2121,7 @@ def _try_single_bond_decompose(mol, bond: Dict, style: str = "pin") -> Optional[
 
         if not frag_name or "unknown" in frag_name.lower():
             return None  # Truly unnameable -- abort
-        fragment_names[frag["side"]] = frag_name
+        fragment_names[frag["side"]] = with_ring_heterone_group(frag_name, frag["smiles"]) if frag["side"] == "amine" else frag_name
         fragment_smiles[frag["side"]] = frag["smiles"]
 
     # --- Seniority-based substitutive assembly for swapped-role bonds ---
