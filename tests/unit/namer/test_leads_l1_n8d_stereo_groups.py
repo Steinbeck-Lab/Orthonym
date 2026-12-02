@@ -59,7 +59,7 @@ def test_a_group_inside_the_name_takes_the_general_form_below_the_pin(smiles, ex
 # '2-aminopropanoic acid', '3-methylpentan-2-ol' declined at the default tier). Source:
 # 'Racemates' (the Blue Book) "This prefix rac with plain stereodescriptors is preferred in
 # preferred IUPAC names ... the stereodescriptor ... is cited for the chirality center having the lowest
-# locant", ':45940 rac-(2R)-2-bromobutane (PIN)'. Independent check: OPSIN reads the name without 'rac-'
+# locant", 'rac-(2R)-2-bromobutane (PIN)'. Independent check: OPSIN reads the name without 'rac-'
 # to the drawn structure or its mirror image (RDKit keys, test below). Mutation: the code before program
 # 20 fails every row (it declines them).
 PREFIXED = [

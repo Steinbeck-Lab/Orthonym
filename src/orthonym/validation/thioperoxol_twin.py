@@ -13,7 +13,7 @@ The Blue Book gives the group two names and says which is which.
 THE SUFFIXES 'SO-THIOPEROXOL', AND CHALOGEN ANALOGUES (the Blue Book): "The suffixes
 SO-thioperoxol and its chalcogen analogues are now introduced to replace the suffix 'sulfenic acid' and
 its chalcogen analogues that were discarded in the 1993 recommendations.", 'CH3-S-OH
-methane-SO-thioperoxol (PIN) (not methanesulfenic acid)';, 'CH3-SOH ... (2)
+methane-SO-thioperoxol (PIN) (not methanesulfenic acid)'; 'CH3-SOH ... (2)
 S-methyl thiohydroperoxide (no longer methanesulfenic acid)'. 'X-sulfenic acid' is a retired
 spelling, not a PIN, and the book equates it with 'X-SO-thioperoxol': they name one structure. OPSIN reads
 it ('propane-1-sulfenic acid' is CCCSO), and 'X-sulfenate' for the anion (: 'CH3-CH2-S-O-
@@ -60,7 +60,7 @@ A -O-S-H name is not read back when the input also holds a -OOH group: the perox
 suffix on the other group as well (``1-(hydroperoxy)propane-2-OS-thioperoxol`` for ``CC(OO)COS``),.
 An anion twin needs an [S-O-] in the input for each group the name cites: 'ethanesulfenate' is read for the ester
 ``CCSOC`` too, and the book names that [(methylsulfanyl)oxy]ethane, 'not ethyl methanesulfenate' (Mixed
-chalcogen analogues of peroxides,).
+chalcogen analogues of peroxides).
 
 No twin: the anion of -O-S-H (OPSIN reads 'peroxolate' as the neutral peroxol, and no producer builds the
 anion); the '-ium' names (no spelling of the cation is read, and the two audit rows were a protonation

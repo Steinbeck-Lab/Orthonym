@@ -61,7 +61,7 @@ def test_partial_hydrogenation_cites_the_hydro_locants():
 
 
 def test_indicated_hydrogen_must_leave_a_mancude_parent():
-    #: indicated hydrogen is cited "consistent with the maximum number
+    # indicated hydrogen is cited "consistent with the maximum number
     # of noncumulative double bonds"; a bridge from the fusion atom 4a to C2 leaves nine
     # atoms that can carry a double bond, a path 4-3-2-1-8a-8-7-6-5, so only 4, 2, 8a, 7
     # and 5 can carry the one indicated hydrogen. '2,5-dihydro-1H-' and '1,2-dihydro-5H-'
@@ -75,7 +75,7 @@ def test_indicated_hydrogen_must_leave_a_mancude_parent():
 
 
 def test_mancude_parent_with_a_fusion_atom_bridge_has_its_indicated_hydrogen_at_c2():
-    #: "cited, if possible, at the lowest nonfusion peripheral atom"
+    # "cited, if possible, at the lowest nonfusion peripheral atom"
     _, _, state, a2l = _state("C=1C2C=CC3(C=CC=CC13)CC2")
     ih, hyd = hydro.choose_indicated_hydrogen(state, a2l)
     assert (hydro.ih_text(ih, a2l), hydro.hydro_text(state, hyd, a2l)) == ("2H", "")

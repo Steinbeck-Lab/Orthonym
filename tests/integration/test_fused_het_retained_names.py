@@ -32,12 +32,12 @@ class TestTokenFilterExpansion:
     """ token filter accepts fused heterocycle name stems."""
 
     def test_indole_prefix_not_dropped(self):
-        """'indol' token should pass validation."""
+        """ 'indol' token should pass validation."""
         # Indole as substituent on ring-as-parent: ring naming path
         name = name_compound("N#CCc1c[nH]c2ccccc12")
         assert "indol" in name.lower(), f"Expected indol in name, got: {name}"
 
     def test_quinoline_prefix_not_dropped(self):
-        """'quinolin' token should pass validation."""
+        """ 'quinolin' token should pass validation."""
         name = name_compound("Clc1ccc2ncccc2c1")
         assert "quinolin" in name.lower(), f"Expected quinolin in name, got: {name}"

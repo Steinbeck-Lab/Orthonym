@@ -178,13 +178,13 @@ class TestProlineNTerminus:
     """Peptides whose N-terminal residue is the cyclic imino acid proline."""
 
     def test_prolylglycine(self):
-        #: Pro-Gly PIN is substitutive (V38-PEPTIDE-PIN-VERDICT.md; the
+        # Pro-Gly PIN is substitutive (V38-PEPTIDE-PIN-VERDICT.md; the
         # sliceC target). Full-InChIKey round-trip verified.
         result = name_compound("OC(=O)CNC(=O)[C@@H]1CCCN1")
         assert result == "[(2S)-pyrrolidine-2-carboxamido]acetic acid"
 
     def test_prolylalanine(self):
-        #: Pro-Ala PIN is substitutive (V38-PEPTIDE-PIN-VERDICT.md).
+        # Pro-Ala PIN is substitutive (V38-PEPTIDE-PIN-VERDICT.md).
         # Full-InChIKey round-trip verified.
         result = name_compound("C[C@@H](C(=O)O)NC(=O)[C@@H]1CCCN1")
         assert result == "(2S)-2-[(2S)-pyrrolidine-2-carboxamido]propanoic acid"
@@ -264,7 +264,7 @@ class TestCysteineStereoInversion:
         In a peptide the L is omitted, so the N-terminal residue must
         be a bare 'alanyl' with no 'D-' (a broken S->L mapping would tag it D-).
         """
-        #: L-Ala-Gly emits the substitutive PIN (V38-PEPTIDE-PIN-VERDICT.md);
+        # L-Ala-Gly emits the substitutive PIN (V38-PEPTIDE-PIN-VERDICT.md);
         # the S centre is preserved as (2S) and never mis-tagged 'D-'.
         result_peptide = name_compound("N[C@@H](C)C(=O)NCC(=O)O")
         assert result_peptide == "[(2S)-2-aminopropanamido]acetic acid", \

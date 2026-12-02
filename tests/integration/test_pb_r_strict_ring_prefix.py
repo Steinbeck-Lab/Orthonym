@@ -438,7 +438,7 @@ def test_fix1_an_n_yl_takes_added_hydrogen():
     # '2-methyl-1,2,3,4-tetrahydroquinolin-1-yl' (the retained-hydro catalogue); the PIN prefix is
     # '2-methyl-3,4-dihydroquinolin-1(2H)-yl'
     ("F3 tetrahydroquinolin-1-yl", "CC1CCc2ccccc2N1c1ccc(C(C)NC)nc1"),
-    #: two pyridines tie on the amine nitrogen; the lower prefix locants decide
+    # two pyridines tie on the amine nitrogen; the lower prefix locants decide
     ("F2 tied pyridines", "CN1C(=C(C(=N1)Br)[N+](=O)[O-])N2CCC(CC2)N(C3=CN=C(C=C3)OC(F)F)C4=C(C=CN=C4)OC"),
     # the PIN of an azo compound with no senior group is a diazene
     ("F5 azo", "c1ccc(N=Nc2ccc3ccc(N=Nc4ccc5cc6ccccc6cc5c4)cc3c2)cc1"),

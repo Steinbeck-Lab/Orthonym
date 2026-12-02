@@ -551,7 +551,7 @@ def _options(mol, system: Set[int]):
     # 1,2,3,4-tetrahydro-1,4-ethenoanthracene)')
     best_j = max(o[2].n_double for o in options)
     options = [o for o in options if o[2].n_double == best_j]
-    #: a cyclic phane is senior to a bridged fused system; a reading
+    # a cyclic phane is senior to a bridged fused system; a reading
     # that cuts a mancude ring of a chain-linked compound into a bridge is the book's phane
     # case (``selection.phane_reading``), so the builder declines it
     if any(selection.phane_reading(mol, o[0]) for o in options):

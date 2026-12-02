@@ -39,7 +39,7 @@ _AMIDO_AT_BEST_EFFORT = {_ACYL_CASES[0][0]: "{4-[N-methyl-2-(4-methylpiperazin-1
 @pytest.mark.parametrize("smiles,holds,not_holds", _ACYL_CASES)
 def test_carboacyl_branch_takes_the_acyl_name(smiles, holds, not_holds, tier):
     """(): the acyl name 'acetyl' is the preferred prefix, '1-oxoethyl' the general-nomenclature one.
-    The acyl of a tertiary nitrogen is cited as the N-substituted amido prefix (task A9;, method (1)
+    The acyl of a tertiary nitrogen is cited as the N-substituted amido prefix (task A9; method (1)
     "generates preferred IUPAC names", '2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)'): the acyl name
     stood here while the nitrogen's own amido prefix had no builder."""
     row = tier_row(smiles, tier)
@@ -175,7 +175,7 @@ def test_a_fused_ring_branch_with_fusion_centres_gives_one_pin_at_every_tier(tie
 # Substituent prefixes derived from ring assemblies (the Blue Book): "Names of substituent groups
 # derived from ring assemblies are written in two ways: (1) the suffix 'yl' is added to the name biphenyl; (2) names
 # denoted by locants are placed in brackets", with '[2,2'-bipyridin]-5-yl (preferred prefix)'
-#: "These locants must be cited in preferred IUPAC names". A branch that holds a ring assembly used to be
+# "These locants must be cited in preferred IUPAC names". A branch that holds a ring assembly used to be
 # named ring by ring ('5-(thiophen-2-yl)thiophen-2-yl', '4-phenylphenyl') by the terminal-fragment writer, which the
 # decorated-chain composer (the PIN tier's own route) precedes when the branch holds an assembly.
 

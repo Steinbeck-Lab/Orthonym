@@ -12,7 +12,7 @@ A SUBSTITUTED group keeps the systematic name, '(1-chloro-2-methylpropan-2-yl)si
 ; the other simple alkyl groups are named by their systematic prefixes, as before:
 'propan-2-yl (preferred prefix)' (isopropyl is for general nomenclature only,
 ), 'butan-2-yl (preferred prefix) (not sec-butyl)' and '2-methylpropyl (preferred
-prefix) (not isobutyl)' ().
+prefix) (not isobutyl)'.
 The decomposition engine's ``_alcohol_to_alkyl`` turned the alcohol name '2-methylpropan-2-ol' into
 '2-methylpropan-2-yl' (the locant-2 rule for a secondary or tertiary group) and the ester was
 labelled pin_verified."""

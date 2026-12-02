@@ -15,7 +15,7 @@ re-deriving Table 2.8.
 References:
     IUPAC 2013 Blue Book, (standard / nonstandard bonding number)
     IUPAC 2013 Blue Book, (λ placement: after the locant, no hyphen)
-    IUPAC 2013 Blue Book, Table 1.5      (standard bonding numbers) [BBv2:6436]
+    IUPAC 2013 Blue Book, Table 1.5 (standard bonding numbers) (the Blue Book)
     IUPAC 2013 Blue Book, (λ in chains / replacement nomenclature)
     IUPAC 2013 Blue Book, / (mononuclear hydrides bearing λ)
 
@@ -38,12 +38,12 @@ from rdkit import Chem
 LAMBDA = "λ"
 
 # IUPAC standard bonding numbers for skeletal-replacement ('a') atoms. The values
-# are the column headers of **Table 1.5** [BBv2:6436-6443], which
+# are the column headers of **Table 1.5** (the Blue Book), which
 # prints each 'a' prefix under its standard bonding number; Table 2.4
-# [BBv2:8236-8248] repeats them in a "Bonding Number (Valence)"
+# (the Blue Book) repeats them in a "Bonding Number (Valence)"
 # column and agrees on every shared element. (Earlier revisions cited
 # "Table 2.8" under a rule id the book does not have; Table 2.8 is the retained heterocyclic-parent name
-# table [BBv2:11511] and has no bonding numbers. Corrected against the book;
+# table (the Blue Book) and has no bonding numbers. Corrected against the book;
 # ``rules/ring_replacement.TABLE_1_5`` now carries the same numbers as data and a
 # test locks the two against each other.)
 #

@@ -60,7 +60,7 @@ AMINOXIDE_ROWS = [
     # the suffix seam named the neutral '2-(methylamino)ethan-1-ol' (its producer drops the N-hydroxy group of
     # CN(O)CCO) and gave '2-(methylamino)ethan-1-olate', a name of another molecule: an N-O(-) anion's seam name must read back
     ("CN(CCO)[O-]", "(2-hydroxyethyl)(methyl)aminoxide"),
-    #: 'aminoxide' "may be substituted in the same way as the corresponding alcohols": a PIN (ruling of 2026-11-01)
+    # 'aminoxide' "may be substituted in the same way as the corresponding alcohols": a PIN (ruling of 2026-11-01)
     ("CN[O-]", "methylaminoxide"),
     ("CCN[O-]", "ethylaminoxide"),
     ("c1ccccc1N[O-]", "phenylaminoxide"),
@@ -144,7 +144,7 @@ def test_a_neutral_amine_oxide_and_the_neutral_imidic_acid_keep_their_names():
 # ethoxide, propoxide, butoxide, phenoxide, and aminoxide ... are retained as preferred IUPAC names and may be
 # substituted in the same way as the corresponding alcohols. The traditional name tert-butoxide ... cannot be
 # substituted. The traditional name isopropoxide ... is retained for general nomenclature but cannot be substituted."
-#: partial salts of polyols keep the 'olate' name ('sodium 3-hydroxypropan-1-olate (PIN)').
+# partial salts of polyols keep the 'olate' name ('sodium 3-hydroxypropan-1-olate (PIN)').
 RETAINED_ALKOXIDES = [
     ("[O-]c1ccc(Cl)cc1", "4-chlorophenoxide"),
     ("[Na+].[O-]c1ccc(Cl)cc1", "sodium 4-chlorophenoxide"),

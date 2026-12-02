@@ -98,7 +98,7 @@ def test_a_spiro_junction_cation_is_the_ylium_of_its_lambda5_hydride(smiles, pin
 
 
 def test_the_arsenic_spiro_cation_of_the_book_is_built():
-    """'5λ5-arsaspiro[4.4]nonan-5-ylium (PIN)' (the Blue Book): the builder spells the book's name. The namer
+    """ '5λ5-arsaspiro[4.4]nonan-5-ylium (PIN)' (the Blue Book): the builder spells the book's name. The namer
     declines every arsenic compound before it reaches the builder (a limit of its scope, not of the builder)."""
     from rdkit import Chem
 
@@ -128,7 +128,7 @@ def test_the_zwitterion_of_an_amide_anion_has_no_pin(smiles):
 
 
 def test_the_sulfinyl_anion_is_the_sulfanide_of_the_book():
-    """'benzenesulfinyl anion oxo(phenyl)-λ4-sulfanide (PIN)' (the Blue Book); 'oxo(phenyl)sulfanuide' named the
+    """ 'benzenesulfinyl anion oxo(phenyl)-λ4-sulfanide (PIN)' (the Blue Book); 'oxo(phenyl)sulfanuide' named the
     same ion and was labelled as a PIN."""
     assert_pin_at_both_tiers("O=[S-]c1ccccc1", "oxo(phenyl)-λ4-sulfanide")
     assert_pin_at_both_tiers("O=[S-]C", "methyl(oxo)-λ4-sulfanide")

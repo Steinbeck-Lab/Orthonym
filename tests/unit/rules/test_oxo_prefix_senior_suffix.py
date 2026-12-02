@@ -211,7 +211,7 @@ def test_catalog_acridone_and_xanthone_locants():
 
 # A group senior to the one the fused name expresses as its suffix, cited as a prefix
 # or sitting in a substituent: the name still round-trips but is not a PIN
-# (), so it ships below pin_verified. Each row: the
+# so it ships below pin_verified. Each row: the
 # SMILES and the name that was labelled pin_verified.
 SENIOR_PREFIX_ROWS = [
     # 'CNC(=O)c1cnc2ccccc2c1' left this list: the amide is now the suffix, 'N-methylquinoline-3-carboxamide'

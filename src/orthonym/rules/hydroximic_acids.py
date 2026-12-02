@@ -128,7 +128,7 @@ def ring_stereodescriptors(features: Any, descriptors: list) -> Optional[list]:
 #: bonded to a ring ('2-(C-hydroxycarbonimidoyl)cyclopentane-1-carboxylic acid (PIN)';
 #: '2-(C,N-dihydroxycarbonimidoyl)cyclopentane-1-carboxylic acid (PIN)')
 # Substituted substituent prefixes ('hydroxy' on 'carbonimidoyl'), so the multiplicative forms 'bis', 'tris'
-# ("General methodology" (c),): '3,5-bis(C-hydroxycarbonimidoyl)benzoic acid'.
+# ("General methodology" (c)): '3,5-bis(C-hydroxycarbonimidoyl)benzoic acid'.
 # Each is built with its writer's record (``assembly.prefix_derivation``), which ``is_substituted_substituent``
 # reads, and descriptor-bearing forms are built the same way.
 def _compound_prefix(text: str) -> str:
@@ -255,7 +255,7 @@ ACID_SUFFIX_SMARTS = {key: Chem.MolFromSmarts(smarts) for key, _, smarts in _BEN
 _SUFFIX_OF_KEY = {key: name for key, name, _ in _BENZENE_ROWS}
 _N_SUBSTITUTED_KEYS = frozenset(key for key, _, _ in _N_SUBSTITUTED_BENZENE_ROWS)
 IMIDIC_DEMOTED_PREFIX = _RING_ACYL_PREFIX["imidic_acid"]
-#:; the S, Se and Te analogues have no prefix and are claimed only as the suffix. The prefix
+#: the S, Se and Te analogues have no prefix and are claimed only as the suffix. The prefix
 #: of a configured group carries its descriptor at its front (``ring_acyl_prefixes``).
 DEMOTED_PREFIX = {f"{d}N-hydroxycarboximidic acid": _compound_prefix(f"{d}C,N-dihydroxycarbonimidoyl")
                   for d in ("", "(E)-", "(Z)-")}

@@ -47,7 +47,7 @@ BB_ROWS = [
     ("ON=C(O)CCC", "N-hydroxybutanimidic acid"),                              #
     ("ON=C(O)CC", "N-hydroxypropanimidic acid"),                              #
     ("ON=C([SeH])C1CCCCC1", "N-hydroxycyclohexanecarboximidoselenoic acid"),  #
-    #: the group demoted by a senior one on a ring is a compound prefix
+    # the group demoted by a senior one on a ring is a compound prefix
     ("OC(=O)c1ccc(C(O)=NO)cc1", "4-(C,N-dihydroxycarbonimidoyl)benzoic acid"),  #
     ("ON=C(O)C1CCCC1C(=O)O",
      "2-(C,N-dihydroxycarbonimidoyl)cyclopentane-1-carboxylic acid"),         #
@@ -211,7 +211,7 @@ RING_STEREO_ROWS = [
     ("O/N=C(/O)c1ccc(C(=O)O)cc1C", "4-[(E)-C,N-dihydroxycarbonimidoyl]-3-methylbenzoic acid"),
     ("O/N=C(\\O)C1CCC(C(=O)O)CC1", "4-[(Z)-C,N-dihydroxycarbonimidoyl]cyclohexane-1-carboxylic acid"),
     # two groups: each prefix carries its own descriptor; two of one configuration are one multiplied prefix
-    #, two of different configurations are two prefixes, cited in alphanumerical order
+    # two of different configurations are two prefixes, cited in alphanumerical order
     # with the descriptors ignored for it, the lower locant first
     ("OC(=O)c1cc(/C(O)=N/O)ccc1/C(O)=N\\O",
      "2-[(E)-C,N-dihydroxycarbonimidoyl]-5-[(Z)-C,N-dihydroxycarbonimidoyl]benzoic acid"),
@@ -478,7 +478,7 @@ def test_a_name_that_states_no_configuration_of_a_configured_cn_does_not_ship(sm
 
 # "General methodology" (c) (the Blue Book): "any component which is substituted automatically requires
 # use of the multiplicative forms 'bis', 'tris', etc."; "Numerical terms for compound or complex features"
-#: "Multiplicative prefixes for compound or complex entities, such as substituted substituents ... 'bis' and
+# "Multiplicative prefixes for compound or complex entities, such as substituted substituents ... 'bis' and
 # 'tris' correspond to 'di' and 'tri'". 'C,N-dihydroxycarbonimidoyl' is a substituted substituent prefix, so it is
 # multiplied by 'bis', not 'di'.
 @pytest.mark.parametrize("smiles,pin", [
@@ -517,7 +517,7 @@ def test_a_declined_row_keeps_a_systematic_best_effort_name(smiles):
 
 
 # Every reader of the order ranks the group by the imidic acid of its acid chalcogen (class 7a,
-#: "Chalcogen analogues follow each of the corresponding oxygen acids")
+# "Chalcogen analogues follow each of the corresponding oxygen acids")
 @pytest.mark.parametrize("smiles,rank_name", [
     ("ON=C(C)O", "imidic_acid"),
     ("ON=C(C)S", "imidothioic_acid"),

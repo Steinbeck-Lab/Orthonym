@@ -32,7 +32,7 @@ Governing rules, quoted with their section headings:
   suffix pulls the numbering onto the AROMATIC ring (2, not 6), which only
   happens if the suffix and the hydro prefix read the SAME map.
 * terminal-'e' elision: `naphthalen-2-ol` but
-  `naphthalene-1,3-diol` (the BB prints both forms at `:26866` /`:26880`).
+  `naphthalene-1,3-diol` (the BB prints both forms at).
 
 Every expected name in this file was checked name -> OPSIN 2.9.0 -> canonical
 SMILES against its input.

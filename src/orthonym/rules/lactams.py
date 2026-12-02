@@ -420,7 +420,7 @@ def name_monocyclic_lactam(mol) -> Optional[str]:
     # group of two: `1,5-dimethylpyrrolidin-2-one`, not `N-methyl-5-methyl...`.
     #
     # ⚠ The old key was `(sub_name, is_on_nitrogen)` -- and `is_on_nitrogen` is a
-    # RING-ATOM test (`:347`), not a locant-KIND test. That split gave each side its
+    # RING-ATOM test, not a locant-KIND test. That split gave each side its
     # own `count = len(locants)`, which is why the two methyls could never meet. It
     # also made the name INPUT-ORDER DEPENDENT: `CN1C(C)CC1=O` and `CC1CC(=O)N1C`
     # are the same molecule (both an InChIKey) yet gave

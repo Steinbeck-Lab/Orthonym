@@ -136,7 +136,7 @@ RING_ASSEMBLY_FRAGMENTS = [
     # '4-[4-(1H-imidazol-1-yl)phenyl]benzamide'
     ("NC(=O)c1ccc(cc1)-c1ccc(cc1)-n1ccnc1", 6, 9),
     # a pyridine bonded to a piperidine is a ring assembly named with hydro prefixes (
-    #; '1,2,3,4,5,6-hexahydro-2,2'-bipyridine (PIN)'), so not
+    # '1,2,3,4,5,6-hexahydro-2,2'-bipyridine (PIN)'), so not
     # '4-{[5-(piperidin-4-yl)pyridin-2-yl]amino}benzoic acid' / '...oxy}benzoic acid' (with the
     # screen off the connective names '[5-(piperidin-4-yl)pyridin-2-yl]amino' / '...oxy')
     ("OC(=O)c1ccc(Nc2ccc(cn2)C2CCNCC2)cc1", 6, 7),

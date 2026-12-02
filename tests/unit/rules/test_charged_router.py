@@ -83,12 +83,12 @@ class TestGuard1NoCrossFire:
         (NOT a bare carbon-count name) -- proves _name_alkoxide_systematic
         (heptanolate) dead. Uses a genuinely SYSTEMATIC branched alkoxide;
         CC(C)(C)[O-] is NOT used here because tert-butoxide is a RETAINED PIN
-        (BB lines 28180/41017: "tert-butoxide ... is also retained
+        (BB the Blue Book: "tert-butoxide ... is also retained
         as a preferred IUPAC name"), so it never exercises the systematic path."""
         assert _rc("CCC(C)C[O-]") == "2-methylbutoxide"
 
     def test_tert_butoxide_is_retained_pin(self):
-        """BB (lines 28180/41017): tert-butoxide is retained AS A
+        """BB (the Blue Book): tert-butoxide is retained AS A
         PREFERRED IUPAC NAME (it just cannot be substituted). It must NOT be
         systematised to 2-methylpropan-2-olate."""
         assert _rc("CC(C)(C)[O-]") == "tert-butoxide"

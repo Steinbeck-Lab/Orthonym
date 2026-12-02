@@ -32,7 +32,7 @@ def get_sulfur_acid_ester_prefix(
 
     ``atoms`` is the match ``(S, O, [O,] O_ester, C)`` of ``sulfonic_ester`` / ``sulfinic_ester``. When the carbon
     on the ester oxygen is on the parent, the prefix is the acyloxy form, the acyl group of the acid in parentheses
-    (':31266 C6H5-SO2– benzenesulfonyl (preferred prefix)'; "Names such as
+    ('C6H5-SO2– benzenesulfonyl (preferred prefix)'; "Names such as
     cyclohexanecarbonyl and benzenesulfonyl are enclosed in parentheses"): '(methanesulfonyl)oxy',
     '(4-methylbenzene-1-sulfonyl)oxy'. When the carbon on the sulfur is on the parent, it is the
     '(alkyloxy)sulfonyl' form, as 'methyl 4-(phenoxysulfinothioyl)naphthalene-1-carboxylate (PIN)':

@@ -392,7 +392,7 @@ class TestRecursiveFragmentDecomposition:
         CCCCCCCCCCCCCCCC(=O)OCC(O)COC(=O)CCCCCCCCCCCCCCC
         = glycerol dipalmitate (2 esters on a 3-carbon backbone)
         """
-        #: proves recursive fragment decomposition -- the fragment
+        # proves recursive fragment decomposition -- the fragment
         # from first bond cleavage still has a cleavable bond and is
         # recursively decomposed.
         from orthonym.namer import name_compound
@@ -908,7 +908,7 @@ class TestMultiBondThresholds:
         from orthonym.decomposition.engine import _MULTI_BOND_THRESHOLD
         assert _MULTI_BOND_THRESHOLD["glycosidic"] == 2
         assert _MULTI_BOND_THRESHOLD["amide"] == 3
-        assert _MULTI_BOND_THRESHOLD["ester"] == 2  #: lowered from 3 to enable diester decomposition
+        assert _MULTI_BOND_THRESHOLD["ester"] == 2  # lowered from 3 to enable diester decomposition
 
 
 @pytest.mark.unit

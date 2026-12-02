@@ -303,7 +303,7 @@ def test_bare_trivalent_hydride_amide_is_substitutive_not_frn(namer):
     mononuclear trivalent hydride amide so the substitutive amine name (the PIN)
     is built. H2P-NH2 is ``phosphanamine`` (the amine characteristic group
     is expressed as a suffix on the preselected parent hydride phosphane), NOT the
-    functional-class ``phosphinous amide``. This mirrors 's boron/
+    functional-class ``phosphinous amide``. This mirrors the rule's boron/
     silicon treatment (H2B-NH2 -> boranamine, *not* borinic amide): when the acid
     parent is a preselected mononuclear hydride with no oxo (oxo == 0) and no
     organyl substituent, the amide is named substitutively.  Commit 9aedffd6f's

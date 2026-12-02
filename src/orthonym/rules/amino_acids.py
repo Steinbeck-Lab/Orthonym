@@ -496,7 +496,7 @@ def _name_amino_acid_systematic(mol) -> str:
         if len(amine_matches) > 1:
             return None  # Multiple amines - use general naming pipeline
 
-    #: Multiple COOH groups -> polyfunctional pipeline
+    # Multiple COOH groups -> polyfunctional pipeline
     # Dicarboxylic amino acids (aspartic, glutamic) need "dioic acid" suffix
     # which the specialized handler can't produce (it hardcodes mono-acid).
     cooh_pattern = _compiled_smarts('[CX3](=O)[OX2H1]')
@@ -513,7 +513,7 @@ def _name_amino_acid_systematic(mol) -> str:
     if ri.NumRings() > 0:
         return None  # Let general pipeline handle ring-containing amino acids
 
-    #: Check for additional functional groups beyond amino and acid.
+    # Check for additional functional groups beyond amino and acid.
     # If present, bail out to general polyfunctional pipeline which handles
     # multi-FG chains correctly with proper prefix ordering and locants.
     if _has_extra_functional_groups(mol):
@@ -566,7 +566,7 @@ def _name_amino_acid_systematic(mol) -> str:
     # (position 1 is the acid carbon)
     name = f"2-amino{stem}anoic acid"
 
-    #: Inject CIP stereodescriptors (self-contained, runs before perception)
+    # Inject CIP stereodescriptors (self-contained, runs before perception)
     from ..perception.stereo import assign_stereochemistry
     from .stereochemistry import collect_stereodescriptors, format_stereodescriptor_string
 

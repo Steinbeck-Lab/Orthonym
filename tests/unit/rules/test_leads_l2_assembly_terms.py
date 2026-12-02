@@ -104,7 +104,7 @@ def namers():
 def test_best_effort_names_the_assembly_as_the_book_spells_it(namers, _id, smiles, old, new, composite):
     row = namers["best-effort"].name_tiered(smiles)
     if caps.composite_assembly_enabled():
-        #: composite locants are the preferred numbering, so the name is the PIN, unlabelled
+        # composite locants are the preferred numbering, so the name is the PIN, unlabelled
         assert (row["name"], row["tier"], row["is_pin"]) == (composite, "pin_verified", True), row
         assert RULE not in [f["rule"] for f in row.get("spelling_failures") or []], row
     else:

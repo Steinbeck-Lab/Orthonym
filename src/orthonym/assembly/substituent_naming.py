@@ -1060,7 +1060,7 @@ _HALOGEN_PREFIX = {"F": "fluoro", "Cl": "chloro", "Br": "bromo", "I": "iodo"}
 # is what licenses ``1-chloro-2-(pentafluoroethyl)benzene (PIN)``.
 #
 # The licence is carved out of the DENY-DEFAULT "Citation of locants"
-#, which is scoped *"as defined by its appropriate enclosing marks"*.
+# which is scoped *"as defined by its appropriate enclosing marks"*.
 # That scoping sentence is the whole mechanism here: in
 # ``1-chloro-2-(pentafluoroethyl)benzene`` the ethyl group inside the parentheses is
 # completely and uniformly substituted and omits, while the benzene ring outside is
@@ -1142,7 +1142,7 @@ def _l5_substituent_prefix(mol, sub_atoms, chain, k, groups) -> Optional[str]:
     * the **two ambient scopes** (``locants_are_forced`` and the weaker
       ``scope_has_isotopic_modification``) -- either one vetoes;
     * the **k >= 2 internal-free-valence boundary**: for a free valence anywhere but
-      position 1 the valence locant is itself essential, so 's *"then all
+      position 1 the valence locant is itself essential, so the rule's *"then all
       locants must be cited ... for that structural unit"* restores the substitution
       locants and the licence declines. This is a deny-by-default reading, not a
       printed Blue Book example (the BB prints no fully substituted substituent group
@@ -1438,7 +1438,7 @@ def _name_saturated_substituted_chain(
 
     stem = get_chain_prefix(len(backbone))
 
-    #, substituent enclosing-mark scope -- MEASURED-LIVE site
+    # substituent enclosing-mark scope -- MEASURED-LIVE site
     # for ``(pentafluoroethyl)cyclohexane`` (a validated call-trace recorded this
     # function as the sole productive namer of that fragment, reached from
     # ``name_substituent_fragment`` Step 2c; ``_located_acyclic_alkyl_name`` is
@@ -3511,7 +3511,7 @@ def _unsaturated_substituent_name(
         # (preferred prefix)', never '2-chloroeth-1-en-1-yl'.
         ene_stem = "ethen"
         if groups is not None and not descriptor and _two_carbon_group_locants_omitted(mol, ordered):
-            #: no isomer by moving the prefixes -- 'oxoethenyl (preferred
+            # no isomer by moving the prefixes -- 'oxoethenyl (preferred
             # prefix)' (the oxo group can only be on C2), no locant at all
             parts = [_located_prefix_part(p, groups[p], cite_locants=False)
                      for p in sorted(groups, key=alpha_sort_key)]
@@ -3718,7 +3718,7 @@ def _ether_chain_locants_omitted(mol, sub_atoms, backbone, groups,
     # a locant to specify its position, then all locants must be specified" -- on a
     # one-atom backbone ('methyl') every position is locant 1, so no label in this
     # scope can need one: '{[(2H1)methoxy(2H2)methyl]sulfanyl}methaneperoxol (PIN)'
-    #, not '[1-(2H1)methoxy(2H2)methyl]'. A label that does need a locant
+    # not '[1-(2H1)methoxy(2H2)methyl]'. A label that does need a locant
     # anywhere enters the forced scope above, which still vetoes.
     if scope_has_isotopic_modification() and len(backbone or ()) != 1:
         return False
@@ -4099,7 +4099,7 @@ def _name_ether_substituted_chain(
     # attachment may sit at EITHER a terminal (primary, k==1) or an INTERNAL
     # (k>=2) position of that path (a phase E2d): a non-terminal free
     # valence is numbered from whichever end gives it the lowest locant
-    #, exactly like the all-carbon `_located_acyclic_alkyl_name`
+    # exactly like the all-carbon `_located_acyclic_alkyl_name`
     # sibling -- '1,1-dimethoxypropan-2-yl' for -CH(CH3)-CH(OCH3)2 attached at
     # the middle carbon (measured: the OLD terminal-only restriction declined
     # this shape entirely, so it fell through to the recursive Tier-4 path,
@@ -4348,7 +4348,7 @@ def _extract_fragment_smiles(
 # Parent-to-Prefix Conversion (IUPAC)
 # ============================================================================
 
-#: Retained name -> correct IUPAC substituent prefix form.
+# Retained name -> correct IUPAC substituent prefix form.
 # These names have special IUPAC-defined substituent forms that cannot be
 # derived by simple suffix-stripping. Checked BEFORE the regex cascade.
 # Reference: IUPAC 2013 Blue Book
@@ -5818,7 +5818,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
 
     name = parent_name.strip()
 
-    #: Check retained name lookup FIRST (before regex cascade)
+    # Check retained name lookup FIRST (before regex cascade)
     name_lower = name.lower()
     if name_lower in _RETAINED_NAME_PREFIX:
         return _RETAINED_NAME_PREFIX[name_lower]
@@ -6292,7 +6292,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
     # is safe because `_add_substituent_stereo` opens with
     # `if not sub_atoms or not name: return name`, so a None name comes back
     # None). Cited by SYMBOL, not by line: the two line numbers that used to
-    # stand here (`:3604` and `line 3011`) were both stale — every insertion
+    # stand here (and `line 3011`) were both stale — every insertion
     # above them moves them, and alone shifted this file three times.
     # Class-specific to functional residues — never touches
     # -ene/-yne/-ane/-ine/-yl.
@@ -6474,7 +6474,7 @@ def _check_retained_substituent(
     located/systematic names (propan-2-yl, butan-2-yl, 2-methylpropyl,
     2,2-dimethylpropyl), produced downstream by ``_located_acyclic_alkyl_name``
     (Step 2d / Tier 1.8). tert-butyl STAYS — it IS a preferred prefix per
-    (Blue Book 16196 / 16286).
+    (Blue Book).
 
     Args:
         mol: RDKit Mol object.
@@ -6588,7 +6588,7 @@ def _check_retained_substituent(
     ]
 
     # F- / DD6: only tert-butyl is a RETAINED PREFERRED prefix
-    # (Blue Book 16196 / 16286). isopropyl and
+    # (Blue Book). isopropyl and
     # sec-butyl / isobutyl / neopentyl (no-longer-recommended) are
     # deliberately NOT returned: their PINs are the located/systematic forms
     # (propan-2-yl, butan-2-yl, 2-methylpropyl, 2,2-dimethylpropyl), built by
@@ -6600,7 +6600,7 @@ def _check_retained_substituent(
     # carbon-count test and was silently flattened to 'tert-butyl', DROPPING
     # the heteroatom (wrong constitution; was the only safety net).
     # R3 follow-up: the fragment must also be ACYCLIC. `tert-butyl` is an
-    # acyclic prefix (Blue Book 16196 / 16286), but the three tests
+    # acyclic prefix (Blue Book), but the three tests
     # above are all satisfied by **1-methylcyclopropyl**, whose attachment
     # carbon has two RING neighbours plus a methyl -- 4 carbons, 3 carbon
     # neighbours, no heteroatom. `NC(=O)NC1(C)CC1` was therefore named
@@ -6850,7 +6850,7 @@ def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
     except (ValueError, KeyError):
         return None
 
-    #, substituent enclosing-mark scope -- MEASURED-LIVE site
+    # substituent enclosing-mark scope -- MEASURED-LIVE site
     # for ``1-chloro-2-(pentafluoroethyl)benzene``. A validated call-trace
     # recorded this function as the sole productive namer of that fragment, reached
     # from ``substituent_enumerator.py:1513``; ``_name_saturated_substituted_chain``
@@ -7043,7 +7043,7 @@ def _located_fg_assemble(mol, sub_atoms, attach_idx, carbon_set, ring_info, with
             name = f"{prefix}{stem}an-{k}-yl"
     except (ValueError, KeyError):
         return None
-    #: cite this chain's OWN stereodescriptors from the SAME free-valence
+    # cite this chain's OWN stereodescriptors from the SAME free-valence
     # numbering the name was built with (`chain_pos`), exactly as the sibling
     # located derivers do (`_located_acyclic_alkyl_name` at the alkenyl path,
     # the Blue Book /). The docstring formerly said "stereo is
@@ -7069,8 +7069,8 @@ def _fg_enclose(tok: str) -> str:
 
     Only a token that is ALREADY one fully enclosed group ('(2-hydroxyethyl)')
     passes through unchanged. A token that merely STARTS with a mark is a
-    compound organyl and is enclosed like any other (the Blue Book:
-    7232 "Parentheses are used around compound ... and complex ... prefixes"):
+    compound organyl and is enclosed like any other (the
+    Blue Book "Parentheses are used around compound ... and complex ... prefixes"):
     '(methylsulfanyl)methyl' + 'sulfanyl' is '[(methylsulfanyl)methyl]
     sulfanyl', as in '2-{[(methylsulfanyl)methyl]sulfanyl}-1-[...]propane'
     -- never '(methylsulfanyl)methylsulfanyl', where the outer group has
@@ -7123,7 +7123,7 @@ def _is_amide_acyl_carbon(mol, c_idx: int, n_idx: int) -> bool:
     (the Blue Book), not a carbamate (-CO-O-) or a carbamoyl (-CO-NH2).
 
     Properfix a performance pass (review-2 M7): R = H (formyl) used to fail the ``len(others) != 1``
-    test below and so was never recognised as this class, although 's own
+    test below and so was never recognised as this class, although the rule's own
     example list opens on exactly that acyl group -- '(1) 4-formamidobenzoic acid (PIN)'
     / '(2) 4-(formylamino)benzoic acid': "Method (1) generates preferred IUPAC
     names". A caller that builds the method-(2) compound prefix for an N,N-disubstituted
@@ -7292,7 +7292,7 @@ def _located_fg_hetero_root(mol, sub_atoms, attach_idx):
             # enclosed with parentheses even for simple substituents." --
             # 'methyl(phenyl)amino'. ``_fg_enclose`` decides per-token
             # from the token's OWN shape alone, with no notion of citation
-            # position or of repeated identical branches ('s
+            # position or of repeated identical branches (the rule's
             # multiplier), so two-or-more simple branches concatenated bare and
             # unmarked -- 'formyl' + 'methyl' -> 'formylmethylamino', which
             # OPSIN's own grammar reads as the compound substituent
@@ -7611,7 +7611,7 @@ def _add_substituent_stereo_text(mol, sub_atoms, name, attach_idx=None, located=
             # then (the Blue Book) applies: "In preferred IUPAC
             # names, stereodescriptors, preceded by a locant, must be cited";
             # '[(1R)-1-chloropropyl]benzene (PIN)'. Only a group with no
-            # locants may drop it (':45031 ... the locant '1' ... is not required in
+            # locants may drop it ('... the locant '1' ... is not required in
             # the name'). The locant of this centre in the numbering the name used
             # is not known here, so the valid, round-trip-verified bare form ships
             # labelled below pin_verified (name-scoped record) instead of guessing.
@@ -8306,7 +8306,7 @@ def _name_substituent_fragment_uncached(
                 and _a.GetTotalNumHs() == 0 and not _a.IsInRing()):
             _inner_nbrs = [n.GetIdx() for n in _a.GetNeighbors()
                            if n.GetIdx() in set(sub_atoms)]
-            #: an -O-P(=O)(…)… phosphoanhydride subgraph as a
+            # an -O-P(=O)(…)… phosphoanhydride subgraph as a
             # substituent. OST already names a terminal -O-P(=O)(OH)2 as
             # 'phosphonooxy' via FG perception, but a P-O-P bridge/chain (di/tri…
             # phosphate ester, as in acyl-CoA) matched no FG and fell through to a
@@ -8929,7 +8929,7 @@ def _name_substituent_fragment_uncached(
     # At the PIN tier the same namer runs for one class the Blue Book fixes by
     # rule, a carboxamide at the end of a carbon chain (``_is_chain_carboxamide``):
     # (the Blue Book) "method (1) is preferred for chains"
-    #, 'amino' and 'oxo' on the terminal atom -- '5-(2-amino-2-oxoethyl)
+    # 'amino' and 'oxo' on the terminal atom -- '5-(2-amino-2-oxoethyl)
     # furan-2-carboxylic acid (PIN)'; the recursive path below writes the
     # method (2) form '(carbamoylmethyl)'; and the 'acylsulfanyl' prefix.
     _fg_pin = (not _fg_best_effort and attach_idx is not None and (pin_amide_prefix(
@@ -9093,7 +9093,7 @@ def _name_substituent_fragment_uncached(
 # (verbatim, the Blue Book): "an anionic center has priority
 # over a cationic center in zwitterions ... anionic centers ... become the
 # parent structure, into which the cationic part is substituted."
-# (line 42464): when the cationic and anionic centers sit on DIFFERENT parent
+# (the Blue Book): when the cationic and anionic centers sit on DIFFERENT parent
 # structures, the cation is "prefix[ed] ... to the name of the anionic parent
 # structure."
 #
@@ -9105,7 +9105,7 @@ def _name_substituent_fragment_uncached(
 #
 # FORM CHOICE (OPSIN-grounded, 169.6-04 deviation, documented in SUMMARY):
 # The Blue Book PIN for a quaternary-ammonium cation substituent is the
-# `-aminiumyl` form (`(N,N-dimethylmethanaminiumyl)acetate`, line 42470). OPSIN
+# `-aminiumyl` form (`(N,N-dimethylmethanaminiumyl)acetate`, the Blue Book). OPSIN
 # 2.9.0 does NOT implement the `-aminiumyl` substituent-suffix form (OPSIN's main
 # branch does, dan2097/opsin#355: ``opsin_capabilities.aminiumyl_enabled``; verified:
 # `(N,N-dimethylmethanaminiumyl)acetate`, `(methanaminiumyl)acetate` are both

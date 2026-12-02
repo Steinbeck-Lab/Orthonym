@@ -67,12 +67,12 @@ CASES = [
      # parent; OPSIN reads the new name back to the full key in this test)
      "{1-[1-[(2S,4R)-8-carboxy-6-oxatricyclo[5.4.0.0^2,4]undeca-1(7),8,10-trien-9-yl]-1-(2-{1-[(3R)-1-ethylpyrrolidin-3-yl]"
      "methan-1-yl}phenyl)-1-azamethan-1-yl]-2-oxa-1-thiaeth-1-en-1-yl}oxidanide", "P-72.2.2.2.4"),
-    # -- the centre of two or three charges ()
+    # -- the centre of two or three charges
     ("CC(C)[P-2]", "(propan-2-yl)phosphanediide", "P-72.2.2.1"),
     ("CC1=C(C(=CC=C1)C)[P-2]", "(2,6-dimethylphenyl)phosphanediide", "P-72.2.2.1"),
     ("C#C[Si+3]", "ethynylsilanetris(ylium)", "P-73.2.2.1"),
     ("C([Si+3])(Cl)Cl", "(dichloromethyl)silanetris(ylium)", "P-73.2.2.1"),
-    # -- the boron of a mancude ring that adds a hydride ion ()
+    # -- the boron of a mancude ring that adds a hydride ion
     ("[B-]1(=CC=CC=C1)OCC2=CC=CC=C2", "1-(benzyloxy)borinin-1-uide", "P-72.3"),
     ("[B-]1(=CC=CC=C1)[N+](CC)(CC)CC", "1-(triethylazaniumyl)borinin-1-uide", "P-72.3"),
     ("[B-]1(=CC=C[N+](=C1)C)F", "3-fluoro-1-methyl-1,3-azaborinin-1-ium-3-uide", "P-74.1.1"),

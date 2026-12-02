@@ -18,12 +18,12 @@ ROWS = [
     # ... and ... for HOO. is 'hydroperoxyl'" (was 'oxyl').
     ("[OH]", "hydroxyl"),
     ("[O]O", "hydroperoxyl"),
-    #: the retained list ends at butoxyl and tert-butoxyl
+    # the retained list ends at butoxyl and tert-butoxyl
     # (was 'tert-butyloxyl'); a longer chain takes method (1), '<R>oxyl' (was 'pentoxyl').
     ("CC(C)(C)[O]", "tert-butoxyl"),
     ("CCC[O]", "propoxyl"),
     ("CCCCC[O]", "pentyloxyl"),
-    #: '(chloroacetyl)oxyl (PIN)' (was '(2-chloro-1-oxoethyl)oxyl').
+    # '(chloroacetyl)oxyl (PIN)' (was '(2-chloro-1-oxoethyl)oxyl').
     ("ClCC(=O)[O]", "(chloroacetyl)oxyl"),
     ("CCCC(=O)[O]", "butanoyloxyl"),
     # "Acyl radicals": named from the acid.
@@ -35,7 +35,7 @@ ROWS = [
     ("CC(C)[C]=O", "2-methylpropanoyl"),
     ("N[C]=O", "carbamoyl"),                        # 'carbamoyl (preferred prefix)'
     ("O=[C]OO", "carbonoperoxoyl"),                 # "used in preferred IUPAC names"
-    #: '(CH3)3P=N. trimethyl-λ5-phosphaniminyl (PIN)' (was 'P,P,P-...').
+    # '(CH3)3P=N. trimethyl-λ5-phosphaniminyl (PIN)' (was 'P,P,P-...').
     ("CP(=[N])(C)C", "trimethyl-λ5-phosphaniminyl"),
     # 'boranylidene (preselected prefix) (not borylidene)' (was 'methylborylidene').
     ("[B]C", "methylboranylidene"),

@@ -23,7 +23,7 @@ from orthonym import name_compound
 
 
 # ============================================================================
-#: Stereocenters correct -- name already matches benchmark
+# Stereocenters correct -- name already matches benchmark
 # ============================================================================
 
 SM_40_SMILES = (
@@ -89,7 +89,7 @@ class TestSM40:
 
 
 # ============================================================================
-#: No stereo in SMILES -- unfixable, documented
+# No stereo in SMILES -- unfixable, documented
 # ============================================================================
 
 SM_41_SMILES = "CCC(CCC(C)C1CCC2C3C(O)C=C4CC(O)CCC4(C)C3CCC12C)C(C)C"
@@ -131,7 +131,7 @@ class TestSM41:
 
 
 # ============================================================================
-#: Missing substituent stereocenter
+# Missing substituent stereocenter
 # ============================================================================
 
 SM_42_SMILES = "CC(C)CC[C@@H](O)[C@H]1C(=O)OC[C@@H]1CO"
@@ -168,7 +168,7 @@ class TestSM42:
 
 
 # ============================================================================
-#: Missing (E) descriptor for exocyclic C=C bond
+# Missing (E) descriptor for exocyclic C=C bond
 # ============================================================================
 
 SM_43_SMILES = "CC(C)C1=C(O)C(N)=C(/C=C/c2ccccc2)C(=O)C1=O"
@@ -211,7 +211,7 @@ class TestSM43:
 
 
 # ============================================================================
-#: No stereo in SMILES -- unfixable, documented
+# No stereo in SMILES -- unfixable, documented
 # ============================================================================
 
 SM_44_SMILES = "C=C(C)C(C)CCC(C)C1CCC2C3=CCC4CC(O)CCC4(C)C3CCC21C"

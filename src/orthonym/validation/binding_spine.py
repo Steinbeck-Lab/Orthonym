@@ -1464,7 +1464,7 @@ def _parse_leading_stereo_block(text: str) -> List[Tuple[Any, str]]:
 # ester shape).
 #
 # The fix requires ADJACENCY, not "somewhere at or before": a name is a
-# sequence of WORDS ('s grammar``_leading_word_boundaries``
+# sequence of WORDS (the rule's grammar``_leading_word_boundaries``
 # enumerates every word-start position), and the parent's own block, if it
 # has one, sits at EXACTLY the word-boundary where the parent's own word
 # begins -- never at an earlier word's boundary, however close. So the
@@ -1481,7 +1481,7 @@ def _parse_leading_stereo_block(text: str) -> List[Tuple[Any, str]]:
 
 def _leading_word_boundaries(name: str) -> List[int]:
     """Every position in ``name`` where a NEW word begins: 0, plus the
-    position right after every space. 's functional-class
+    position right after every space. the rule's functional-class
     grammar (and any other multi-word grammar this codebase emits) puts no
     space anywhere else -- a compound substituent name is always one
     hyphen-joined token with no space of its own -- so these are the ONLY

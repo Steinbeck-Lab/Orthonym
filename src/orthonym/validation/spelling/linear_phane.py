@@ -42,7 +42,7 @@ of the names it reads. Rules (the Blue Book, each line read with
   controller decision 1). A ketone or pseudoketone carbon on the skeleton is cited
   ('-one', "a carbonyl group linked to a heteroatom belonging to a ring"); a carbonyl with
   two heteroatom neighbours (urea, carbamate, carbonate) is an amide or an ester of carbonic
-  acid ('piperidine-1-carboxamide (PIN)',), never a pseudoketone
+  acid ('piperidine-1-carboxamide (PIN)'), never a pseudoketone
   unless the carbonyl is a ring atom or every heteroatom neighbour is a ring atom: between two
   ring nitrogens no acyclic nitrogen is left for an amide (a carbonyl joined to
   two heteroatoms none of which is an acyclic N;;
@@ -83,7 +83,7 @@ _CHAIN_ELEMENTS = frozenset({
     "C", "O", "S", "Se", "Te", "N", "P", "As", "Sb", "Bi", "Si", "Ge", "Sn", "Pb",
     "B", "Al", "Ga", "In", "Tl"})
 
-#: the numerical term of a phane skeleton of seven or more nodes (),
+#: the numerical term of a phane skeleton of seven or more nodes,
 #: anchored at the end of the word before 'phane'; the leftmost match is the whole term
 _NODE_TERM = re.compile(
     r"(?:(?:hen|do|un|tri|tetra|penta|hexa|hepta|octa|nona)?"
@@ -116,7 +116,7 @@ class LinearPhaneVerdict:
     ``as_prefix``: another parent cites more of them than the phane, or a parent with a
     senior atom outranks it (``criterion``), and the chain (``ring_systems````nodes``)
     stays whole outside that parent, so the PIN may cite it as a linear phane substituent prefix
-    (). ``criterion`` is '' when the two other parents are identical and hold every
+    . ``criterion`` is '' when the two other parents are identical and hold every
     principal group: the PIN is then a multiplicative name that cites the phane as its central group
     ('3,3'-[...phane-1^4,7^4-diyl]dipropanoic acid'), not a name with the phane in a prefix."""
 
@@ -759,7 +759,7 @@ def _component_result(mol: Chem.Mol, atoms: FrozenSet[int], systems: Sequence[_R
     # another parent cites more of the principal characteristic group, so the phane is
     # no parent. A qualifying chain that stays whole outside one of the winning parents (any of
     # them: the criteria that choose between tied parents are not read here) is one substituent
-    # of that parent, which the PIN may cite as a linear phane prefix ():
+    # of that parent, which the PIN may cite as a linear phane prefix:
     # not proven either way, so the verdict stands (fail closed). A winning parent that splits
     # every qualifying chain (nilotinib's benzamide, the pyrimidine-2,4-diamine of decision 1)
     # leaves no linear phane to cite.

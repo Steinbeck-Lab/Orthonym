@@ -204,7 +204,7 @@ def _name_nitrogen_bridged_group14(g14_sym: str, n_g14: int) -> Optional[str]:
 _PNICTOGEN_STEM = {'P': 'phosphane', 'As': 'arsane', 'Sb': 'stibane',
                    'Bi': 'bismuthane'}
 # Basic multiplying prefixes (Table 1.4). NO elision of the terminal vowel
-#: penta+arsane -> "pentaarsane".
+# penta+arsane -> "pentaarsane".
 _PNICTOGEN_MULT = multiplier_table(8)
 
 
@@ -364,7 +364,7 @@ def _try_aba_parent(mol, order, chal_set) -> Optional[str]:
     # Terminal organyls: no locants (the terminal positions are symmetric — BB
     # methyldithioxane / dimethyldithioxane / methyl(phenyl)dithioxane).
     #
-    #: the organyl guard above is now the shared chokepoint, so a prefix
+    # the organyl guard above is now the shared chokepoint, so a prefix
     # reaching here may carry LOCANTS ('propan-2-yl'), a retained italicized
     # prefix ('tert-butyl') or its own enclosing marks ('(4-bromophenyl)methyl').
     # Raw `sorted()` + bare concatenation was correct only for the letters-only

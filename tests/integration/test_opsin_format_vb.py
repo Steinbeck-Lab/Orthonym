@@ -1,7 +1,7 @@
 """
 Von Baeyer format OPSIN compatibility verification.
 
-Per Research Finding 1 (supersedes internal notes,):
+Per Research Finding 1 (supersedes internal notes):
 All 4 VB secondary bridge locant formats (parenthesized, superscript,
 bracket, bare inline) parse successfully in OPSIN 2.8.0 and 2.9.0.
 The current Orthonym parenthesized format is already OPSIN-compatible.

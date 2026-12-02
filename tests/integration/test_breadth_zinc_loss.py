@@ -41,7 +41,7 @@ WITNESS = "COC(=O)c1ccc2[nH]c(=N[C@H]3C[C@@H](NC(=O)[C@H]4CCOC4)C3)sc2c1"
 # (name-quality lane L2): the fusion name of the fused system (
 # the Blue Book; hydro prefixes), the ester as
 # 'methoxycarbonyl', the rings by their book names (
-#; 'cyclobutyl') and the chain cut at the amide N (
+# 'cyclobutyl') and the chain cut at the amide N (
 #), and item 12a the =N-R group as '(R)imino' (Oximes, the Blue Book;
 # Changes from the 1979 edition 7(b)), not '1-(R)-1-azamethan-1-ylidene'.
 # 171c54d5e shipped '8-[1-(cis-3-{2-[(1S)-3-oxacyclopentan-1-yl]-3-oxa-1-

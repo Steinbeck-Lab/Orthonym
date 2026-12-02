@@ -11,7 +11,7 @@ Cited rules (the Blue Book, with their section headings):
   pentane (PIN) [not (2R,4S)-(2-2H1,4-3H1)pentane; isotopic modifications have seniority for low locants over
   stereodescriptors described in (j) below]'.
 * Priority between isotopically substituted and unmodified atoms or groups: the same rule.
-*,.6: the same order for the senior parent structure.
+* .6: the same order for the senior parent structure.
 
 The names are checked against the rule independently of the decorator: every assignment of the cited locants to
 the same descriptor that OPSIN reads as the same molecule is an equivalent numbering, and the name's own

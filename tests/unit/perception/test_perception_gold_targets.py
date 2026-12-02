@@ -22,7 +22,7 @@ import pytest
 
 @pytest.mark.unit
 def test_propylhydroxylamine_perceived(namer):
-    #: hydroxylamine (R-NH-OH) is a recognised class. FIXED in
+    # hydroxylamine (R-NH-OH) is a recognised class. FIXED in
     # 169.7 Plan-02 (hydroxylamine SMARTS + handler). Permanent green tripwire
     # against the ORIGINAL defect (the N-O silently dropped -> 'propane',
     # a wrong molecule) -- structure-correctness only.
@@ -42,7 +42,7 @@ def test_propylhydroxylamine_perceived(namer):
 
 @pytest.mark.unit
 def test_azidomethane_not_diazabutane(namer):
-    #: azide is a prefix-only characteristic group (/);
+    # azide is a prefix-only characteristic group (/);
     # its N's must NOT be absorbed into the skeletal/parent chain. FIXED in 169.7
     # Plan-03 (structural chain-exclusion + prefix-only get_principal_group skip).
     # Permanent green tripwire.
@@ -51,7 +51,7 @@ def test_azidomethane_not_diazabutane(namer):
 
 @pytest.mark.unit  # a phase assembly/parenthesisation fix FIXED the enclosing parens (selanyl now classed complex)
 def test_methyl_propyl_selenide(namer):
-    #: selenide is the Se analogue of an ether. 169.7 delivered the
+    # selenide is the Se analogue of an ether. 169.7 delivered the
     # perception + (methylselanyl) naming + locant; a phase assembly/parenthesisation fix added the
     # enclosing parens by adding selanyl/tellanyl to the complex-substituent suffixes.
     assert namer.name("CCC[Se]C") == "1-(methylselanyl)propane"

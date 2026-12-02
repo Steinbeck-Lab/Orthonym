@@ -162,7 +162,7 @@ def test_non_standard_zwitterion_builds_azaniumyl_pin():
 @pytest.mark.parametrize("smiles,expected", [
     # Standard-AA zwitterions are named by method (1) of "Zwitterionic amino acids are named in two
     # ways" (the Blue Book, example 'azaniumylacetate'), the cationic prefix on the anionic parent
-    #; gives no PIN in Chapter for the retained names, which name the
+    # gives no PIN in Chapter for the retained names, which name the
     # neutral acids (ruling R6, RULINGS-ANION.md). The veto of the retained name is no longer what decides them.
     ("[NH3+]CC(=O)[O-]", "azaniumylacetate"),
     ("C[C@H]([NH3+])C(=O)[O-]", "(2S)-2-azaniumylpropanoate"),

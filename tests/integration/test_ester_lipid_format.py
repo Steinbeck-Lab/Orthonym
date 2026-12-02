@@ -95,7 +95,7 @@ class TestPolyfunctionalEsterDemotion:
         # above "17 Hydroxy compounds", so the ester is the principal class,
         # not an acyloxy prefix; "When anions are identical functional class
         # multiplicative nomenclature is used."; "ethane-1,2-diyl diacetate (PIN)"
-        #, "propane-1,2,3-triyl triacetate (PIN)". OPSIN RT exact
+        # "propane-1,2,3-triyl triacetate (PIN)". OPSIN RT exact
         # (TRIAGE.csv; re-checked in Task 7/8).
         assert result == "2-hydroxypropane-1,3-diyl diacetate", result
 
@@ -154,7 +154,7 @@ class TestPolyfunctionalEsterDemotion:
         """Ester + amine: the ester is senior, named by functional class."""
         # PIN per R5: "SENIORITY ORDER FOR CLASSES" (the Blue Book) ranks
         # "9 Esters" above "17 Hydroxy compounds" and "19 Amines"
-        #, so the ester is the principal characteristic group, named by
+        # so the ester is the principal characteristic group, named by
         # functional class, e.g. "2-hydroxypropyl (2-aminoethyl)carbamate (PIN)";
         # "acetic acid (PIN)" gives the anion word, "ethyl acetate
         # (PIN)". OPSIN RT exact (TRIAGE rows 12-13).
@@ -165,7 +165,7 @@ class TestPolyfunctionalEsterDemotion:
         """Ester + alcohol: the ester is senior; the OH is a hydroxy prefix."""
         # PIN per R5: "SENIORITY ORDER FOR CLASSES" (the Blue Book) ranks
         # "9 Esters" above "17 Hydroxy compounds" and "19 Amines"
-        #, so the ester is the principal characteristic group, named by
+        # so the ester is the principal characteristic group, named by
         # functional class, e.g. "2-hydroxypropyl (2-aminoethyl)carbamate (PIN)";
         # "acetic acid (PIN)" gives the anion word, "ethyl acetate
         # (PIN)". OPSIN RT exact (TRIAGE rows 12-13).
@@ -174,7 +174,7 @@ class TestPolyfunctionalEsterDemotion:
 
 
 # ===========================================================================
-#: OPSIN round-trip validation for a phase ester format fixes
+# OPSIN round-trip validation for a phase ester format fixes
 # ===========================================================================
 
 
@@ -255,7 +255,7 @@ class TestEsterOPSINRoundTrip:
         assert "(acetyloxy)" in name and not name.endswith(")")
 
 # ===========================================================================
-#: Phospholipid compound coverage (best-effort)
+# Phospholipid compound coverage (best-effort)
 # ===========================================================================
 
 

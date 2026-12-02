@@ -639,7 +639,7 @@ def _manual_allene_cip(mol, central_idx: int) -> Optional[str]:
 
     # Determine sense based on the elongated tetrahedron model:
     # View along the allene axis from the near terminal to the far terminal.
-    #: clockwise -> 'P', anticlockwise -> 'M'.
+    # clockwise -> 'P', anticlockwise -> 'M'.
     if near_high_priority > far_high_priority:
         return 'P'
     elif near_high_priority < far_high_priority:

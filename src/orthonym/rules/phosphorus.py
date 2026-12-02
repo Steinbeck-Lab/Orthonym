@@ -353,7 +353,7 @@ _PNICTOGEN_OXOACID_STEMS = {
 # a phase: the TRIVALENT -ous analogues (no =O; HE(OH)2 / H2E(OH) parents).
 #   symbol -> (-onous full-word stem, -inous full-word stem)
 # BB gives all six as PRESELECTED preferred names (the Blue Book phosphorus;
-# L35413-35443 arsenic/antimony). The whole word is stored (not just the base)
+# the Blue Book arsenic/antimony). The whole word is stored (not just the base)
 # because the -ous namers append " acid" directly, exactly as the -onic/-inic
 # helpers do with the -ic words above.
 _PNICTOGEN_OUS_STEMS = {
@@ -1700,7 +1700,7 @@ def name_acyl_prefix_substituent(mol, frag_atoms, attach_idx: int) -> Optional[s
     ``R,R'-E(=E')OH`` acid skeleton of where R/R' = H or organyl.
 
     Those organyl ligands ARE the ``-inoyl`` base's own defining substituents, so
-    they are cited WITHOUT a P-locant (the Blue Book ``methyl(phenyl)arsinoyl``, L39255
+    they are cited WITHOUT a P-locant (the Blue Book ``methyl(phenyl)arsinoyl``, the Blue Book
     ``dimethylphosphinothioyl``). Any remaining in-fragment heteroatom ligand
     (``-OH`` -> ``hydroxy``, ``-SH`` -> ``sulfanyl``, ``-OR`` -> ``<R>oxy``) is an
     acid-derived residual cited as a front prefix (the Blue Book ``hydroxyarsoryl``).
@@ -1893,7 +1893,7 @@ def name_phosphoanhydride_oxy_substituent(
     # "Substitutive names for groups derived from mononuclear noncarbon
     # oxoacids" (the list at): '-P=O oxophosphanyl (preselected prefix)'.
     # Preselected prefixes build PINs of organic derivatives ("PRESELECTED NAMES",
-    #: "noncarbon-containing characteristic groups, prefixes, and suffixes used in
+    # "noncarbon-containing characteristic groups, prefixes, and suffixes used in
     # PINs are designated as preselected prefixes or suffixes"). One branch is a P-H
     # (-O-PH(=O)OR), which no prefix here spells: decline.
     if p.GetTotalNumHs() == 1 and len(branches) == 1:
@@ -2044,7 +2044,7 @@ def name_phosphoxane_oxy_substituent(
     ``'(<subs>[n]phosphoxan-1-yl)oxy'``.
 
     ``diphosphoxane``/``triphosphoxane``/… are preselected parent hydrides (
-    `the Blue Book,2971`): a chain of n phosphorus atoms bridged by
+    `the Blue Book`): a chain of n phosphorus atoms bridged by
     (n-1) oxygens, numbered P at the odd locants 1,3,5,…,(2n-1). Each P carries its
     ``=O`` (``oxo``), its ``-OH`` (``hydroxy``), any ``-O-R`` ester (``{R}oxy``),
     and a ``λ⁵`` designator (all P are pentavalent). The attachment is at.

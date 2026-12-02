@@ -15,10 +15,10 @@ Every assertion docstring cites the verbatim Blue Book P-number that governs it
 Blue Book rule, with the citation in the test).
 
 Blue Book sources (the Blue Book):
-  - Table 3.4 (line 17597): anion, loss of H+ -> suffix ``-ide``.
-  - (lines 40900-40902): "locants identify positions of the negative
+  - Table 3.4 (the Blue Book): anion, loss of H+ -> suffix ``-ide``.
+  - (the Blue Book): "locants identify positions of the negative
     charges"; the ``-ide`` centre takes the lowest locant.
-  - line 42517: ``propan-2-ide`` worked example.
+  - the Blue Book: ``propan-2-ide`` worked example.
   - locant numbering; the suffix-type anion centre competes with the
     double bond for the low locant.
 
@@ -63,7 +63,7 @@ class TestCarbanionIde:
         (RDKit reads it as a carbanion+radical hybrid). The genuine propan-2-ide
         (isopropyl anion) is ``C[CH-]C`` — OPSIN-RT-confirmed (``-r``):
         ``propan-2-ide`` -> ``C[CH-]C`` (RDKit-canonical match). The cited Blue
-        Book line 42517 worked example is exactly this isopropyl-anion structure.
+        Book the Blue Book worked example is exactly this isopropyl-anion structure.
         """
         assert Orthonym().name("C[CH-]C") == "propan-2-ide"
 

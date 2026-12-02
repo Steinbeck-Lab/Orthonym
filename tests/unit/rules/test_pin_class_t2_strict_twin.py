@@ -77,7 +77,7 @@ PIN_ROWS = [
     ("COc1cc2c(Oc3ccc4[nH]c(C)cc4c3F)ncnc2cc1OCCCN1CCCC1",
      "4-[(4-fluoro-2-methyl-1H-indol-5-yl)oxy]-6-methoxy-7-[3-(pyrrolidin-1-yl)propoxy]quinazoline"),  #
     # 2026-11-01 (was an XFAIL_PIN_ROWS row): the fragment namer spells the bare -OOH 'hydroperoxy' (
-    #, method (1) "leads to preferred IUPAC names"), so the strict path builds this Blue Book PIN
+    # method (1) "leads to preferred IUPAC names"), so the strict path builds this Blue Book PIN
     ("O=C1CCCCC1OOC1(O)CCCCC1OO",
      "2-[(2-hydroperoxy-1-hydroxycyclohexyl)peroxy]cyclohexan-1-one"),     #
 ]
@@ -143,7 +143,7 @@ UNIT_ROWS = [
     ("Oc1cc(CCc2cc(Cl)ccc2O)ccc1Cl", False),                           #
     ("Brc1cccc(Cc2cccc(Cl)c2)c1", False),                              #
     ("OC(=O)c1ccc(Oc2cccc(C(=O)O)c2)cc1", False),                      # locants differ
-    ("C[C@H](CC)C1=CC=C(C=C1)SC1=CC=C(C=C1)[C@@H](C)CC", False),       #, R and S
+    ("C[C@H](CC)C1=CC=C(C=C1)SC1=CC=C(C=C1)[C@@H](C)CC", False),       # R and S
     ("S(C1=CC=C(C=C1)[C@H](C)CC)C1=CC=C(C=C1)[C@H](C)CC", True),       # R and R
     ("N#Cc1ccc(Cc2ccc(C#N)cc2)cc1", True),
     ("ClC(Cl)(c1ccccc1)c1ccccc1", True),     # '1,1'-(dichloromethylene)dibenzene'
@@ -231,7 +231,7 @@ def test_multiplicative_skeleton_pin(smiles, pin):
     ("N#Cc1ccc(Cc2ccc(C#N)cc2)cc1", True),
     ("COC(=O)Nc1ccc(Cc2ccc(NC(=O)OC)c(Cc3ccc(NC(=O)OC)cc3)c2)cc1", True),
     ("Oc1ccc(Cc2ccc(O)cc2)cc1", True),
-    ("N#Cc1cccc(Cc2cc(Cl)ccc2C#N)c1", False),        #, locants differ
+    ("N#Cc1cccc(Cc2cc(Cl)ccc2C#N)c1", False),        # locants differ
     ("Brc1cccc(Cc2cccc(Cl)c2)c1", False),            #
     ("N#Cc1ccc(Cc2cccc(C#N)c2)cc1", False),          # 3,4'-isomer, locants differ
     ("OC(=O)c1ccc(-c2ccc(C(=O)O)cc2)cc1", False),    # ring assembly
@@ -242,7 +242,7 @@ def test_multiplicative_skeleton_pin(smiles, pin):
     ("C[Si](C)(c1ccccc1)c1ccccc1", False),          # silane parent
     ("N#Cc1ccc(OCc2ccc(C#N)cc2)cc1", False),        # unsymmetrical -O-CH2- linker
     ("c1ccc(-c2ccc(-c3ccccc3)cc2)cc1", False),       # ring assembly, no principal group
-    #: the linker chain holds as many principal groups as the two
+    # the linker chain holds as many principal groups as the two
     # units together, so the units are not shown to be the senior parent: no claim
     ("OC[C@@H](O)[C@@H](/C=C/c1ccc(O)cc1)c1ccc(O)cc1", False),
 ])
@@ -301,7 +301,7 @@ def test_p10_route_name_is_no_pin(smiles):
 
 # Review round (F5).: "Alkyl, aryl, etc. groups and groups derived
 # from parent hydrides containing O, S, Se, and Te atoms are always denoted by prefixes"
-#: with no principal characteristic group the phosphane stays the parent when an
+# with no principal characteristic group the phosphane stays the parent when an
 # organyl carries ether or sulfide groups.: "For mononuclear parent
 # hydrides with two or more substituents the first cited substituent never has enclosing
 # marks unless it includes a locant. The second and further substituents are each enclosed

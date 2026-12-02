@@ -60,7 +60,7 @@ GROUPS = [
     ("C[C:2][P:1](=O)(O)OC", "hydroxy(methoxy)phosphoryl"),
     ("C[C:2][S:1](=O)(=O)N(C)CC", "ethyl(methyl)sulfamoyl"),
     # compound ligands: enclosed, the first included, and multiplied with bis (
-    # the Blue Book 'bis(dimethylamino) (preferred prefix)';)
+    # the Blue Book 'bis(dimethylamino) (preferred prefix)')
     ("C[C:2][O:1]P(=O)(NC)NC", "[bis(methylamino)phosphoryl]oxy"),
     ("C[C:2][O:1]P(=O)(N(C)C)N(C)C", "[bis(dimethylamino)phosphoryl]oxy"),
     ("C[C:2][O:1]P(=O)(SCC)SCC", "[bis(ethylsulfanyl)phosphoryl]oxy"),

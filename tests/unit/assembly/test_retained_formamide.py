@@ -19,7 +19,7 @@ def test_the_one_carbon_amide_is_formamide_and_a_substituted_one_is_not():
 
 @pytest.mark.opsin_gate
 def test_the_fragment_assembly_writes_formamide_not_methanamide():
-    """'N-hydroxyformamide' is the name of HCO-NH-OH,: 'formamide (PIN)'; substitution is
+    """ 'N-hydroxyformamide' is the name of HCO-NH-OH,: 'formamide (PIN)'; substitution is
     permitted on the -NH2 group."""
     for res in (name_default("ONC=O"), name_breadth("ONC=O")):
         assert (res["name"], res["tier"]) == ("N-hydroxyformamide", "pin_verified"), res

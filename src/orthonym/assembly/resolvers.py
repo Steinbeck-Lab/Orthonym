@@ -305,7 +305,7 @@ _ANION_SUFFIX_MAP = {
     # 'ate' or 'ite', respectively" — the -ous-acid anion takes -ite, parallel
     # to the -ic-acid -> -ate transforms above.
     "ous acid": "ite",
-    #: "nitric acid": "nitrate" DEFERRED — Plan-01 reach = 2/7,500; the
+    # "nitric acid": "nitrate" DEFERRED — Plan-01 reach = 2/7,500; the
     # internal-charge-filter precision change (protecting every nitro) is not
     # justified at that frequency.
     "carboxylic acid": "carboxylate",  # (CORRECT — stays)

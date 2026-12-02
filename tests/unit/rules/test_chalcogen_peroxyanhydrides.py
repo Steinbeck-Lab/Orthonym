@@ -38,7 +38,7 @@ def test_a_mixed_junction_is_not_named_as_an_anhydride():
 
 @pytest.mark.parametrize("smiles,expected", [
     # the hypohalous acids (the Blue Book); 'benzoic hypoiodous anhydride (PIN)'
-    #, was '[(iodanyloxy)(oxo)methyl]benzene'
+    # was '[(iodanyloxy)(oxo)methyl]benzene'
     ("O=C(OI)c1ccccc1", "benzoic hypoiodous anhydride"),
     ("CC(=O)OCl", "acetic hypochlorous anhydride"),
 ])
@@ -71,7 +71,7 @@ def test_sulfonyl_thioacyl_thioanhydride_pin():
     ("CC(=O)OC(=O)CC(=O)SSC(C)=O", "acetic 3-(acetyldisulfanyl)-3-oxopropanoic anhydride"),
     # a compound N-substituent takes enclosing marks, 'bis[...]' around them
     ("ClCCNC(=N)SSC(=N)NCCCl", "bis[N-(2-chloroethyl)carbamimidic] dithioperoxyanhydride"),
-    #: the -O-CN group is 'cyanato' (was '[(cyano)oxy]', and before that the false
+    # the -O-CN group is 'cyanato' (was '[(cyano)oxy]', and before that the false
     # '3-(acetyloxy)-3-oxopropanoic cyanic anhydride', a dianhydride named with one link)
     ("CC(=O)OC(=O)CC(=O)OC#N", "acetic 3-cyanato-3-oxopropanoic anhydride"),
     ("N#COc1ccc(C(=O)O)cc1", "4-cyanatobenzoic acid"),
@@ -81,7 +81,7 @@ def test_review_rows(smiles, expected):
 
 
 def test_a_second_link_is_no_hypohalous_anhydride():
-    #: a dianhydride, whose name OPSIN 2.9.0 does not read; never the one-link name as a PIN
+    # a dianhydride, whose name OPSIN 2.9.0 does not read; never the one-link name as a PIN
     assert tier_row("CC(=O)OC(=O)CC(=O)OCl", "pin")["tier"] != "pin_verified"
 
 

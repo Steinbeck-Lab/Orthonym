@@ -54,7 +54,7 @@ def _parent_element(name):
 @register('P-44.1.2')
 def senior_atom_parent_check(mol, name):
     """A name on an acyclic heteroatom parent hydride when a ring of the molecule holds an atom of the same or a
-    senior class ()."""
+    senior class."""
     el = _parent_element(name)
     if el is None:
         return None

@@ -1180,7 +1180,7 @@ def _prefix_order_fallback(ctx: "_Ctx", mol, heavy: FrozenSet[int],
     The round trip (OPSIN's SMILES of the name, read by RDKit, full InChIKey) can
     depend on which substituent prefix is cited first although the name's meaning
     does not (the Blue Book: "Alphanumerical order is used to
-    establish the order of citation of detachable substituent prefixes";,
+    establish the order of citation of detachable substituent prefixes";
     it does not involve stereochemical descriptors). Measured (D3, TRIAGE 'Breadth
     -- PubChem losses' class D) on the P(III) stereocentre of
     ``Cc1cn([C@H]2CC(O[P@]3O[C@](C)[C@@H]4CCCN43)[C@@H](CO)O2)c(=O)[nH]c1=O``:
@@ -2218,7 +2218,7 @@ def _book_spelling(ctx: _Ctx, spine_atoms, spine_core: str, attach_locant,
             applied = True
             from .locant_omission import two_carbon_chain_locants_omitted
             if flat and two_carbon_chain_locants_omitted(mol, spine):
-                #: the decorations cannot be moved to make an isomer, so the
+                # the decorations cannot be moved to make an isomer, so the
                 # group cites no locant -- 'oxoethenyl (preferred prefix)', 'chloroethynyl'.
                 # The -yl only: the printed '2-bromoethen-1-ylidene' keeps its locants.
                 from collections import Counter
@@ -2347,7 +2347,7 @@ def _resolve_spine_charge(
     if not touches:
         return False, None, frozenset()
 
-    #: ``parent_only=True`` -- this producer resolves charge PER SPINE
+    # ``parent_only=True`` -- this producer resolves charge PER SPINE
     # and expresses off-spine charges of the OTHER sign elsewhere (a terminal
     # ``[O-]``/``[NH3+]`` via ``_charged_leaf_shortcut``), so a SKELETAL cation
     # (or anion) on this spine gets its ``-ium``/``-ide`` suffix even in a
@@ -2429,7 +2429,7 @@ def _hetero_root_leaf(ctx: _Ctx, component: FrozenSet[int], attach_hint: int,
             or ctx.ring_system_of.get(attach_hint) is not None):
         return None
     # an ammonium nitrogen (four single bonds, +1): 'azaniumyl' with its prefixes
-    #; every other root is neutral at its standard bonding number
+    # every other root is neutral at its standard bonding number
     ammonium = (sym == "N" and root.GetFormalCharge() == 1
                 and root.GetTotalValence() == 4
                 and any(s["atom_idx"] == attach_hint for s in ctx.cation_sites))

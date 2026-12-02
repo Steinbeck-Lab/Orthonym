@@ -105,8 +105,8 @@ class TestSaturatedBareScaffoldStereoEmission:
         (it must still never equal the WRONG_OVERSPEC_NAME).
 
         N5b (2026-10-08): it does. A carbon-only ortho-fused system is named by fusion
-        nomenclature ("Five-membered ring requirement", the Blue Book-
-        23710), and the name cites the six ring centres the input defines and leaves C17
+        nomenclature ("Five-membered ring requirement", the
+        Blue Book), and the name cites the six ring centres the input defines and leaves C17
         unlabelled, as the input does -- not a stereoparent, which would imply C17
         . OPSIN 2.9.0 full InChIKey = the input's."""
         name = name_compound(BLOCKER_PARTIAL_STEREO)

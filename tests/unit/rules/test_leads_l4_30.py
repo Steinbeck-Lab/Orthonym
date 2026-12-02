@@ -79,7 +79,7 @@ def test_phosphate_prefix_names(smiles, pin):
 # (the Blue Book), Table 4.1: "9 Esters (functional class names are given to noncyclic
 # esters; lactones and other cyclic esters are named as heterocycles; see 16 below)";
 # "11 Amides", "16 Ketones ... pseudoketones", "17 Hydroxy compounds"
-#, "19 Amines". The PIN of the coumarin diethyl phosphate is the ester
+# "19 Amines". The PIN of the coumarin diethyl phosphate is the ester
 # '3-chloro-4-methyl-2-oxo-2H-1-benzopyran-7-yl diethyl phosphate'. The label rule is the
 # prefix test of ``pin_vocabulary.non_pin_vocabulary`` (a phosphoryl-oxy prefix under a head
 # junior to the esters); a PIN tier that cannot build the ester declines the row.

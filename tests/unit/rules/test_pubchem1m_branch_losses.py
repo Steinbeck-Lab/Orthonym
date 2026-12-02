@@ -322,7 +322,7 @@ def test_dihydropyrene_row_names_rt_exact():
 # CH3 group was placed without locants and could not be joined to the CH2
 # group's '(2,2-3H2)' at the same slot: the row declined. A name with several
 # isotope descriptors cites every locant once any is required (
-#, "if isotopic modification requires a locant to specify its position,
+# "if isotopic modification requires a locant to specify its position,
 # then all locants must be specified and none are omitted"), and here the
 # locants are required ("Locants are not omitted when there is a possibility
 # of isomers"; '(3H5)propanoylamino' reads back to a

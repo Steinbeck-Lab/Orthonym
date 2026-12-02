@@ -48,7 +48,7 @@ D1A_PIN_ROWS = [
     ("c1ccc(cc1)-c1cnccn1", "2-phenylpyrazine"),
 ]
 D1A_CONTROL_ROWS = [
-    ("OC(=O)c1cnccn1", "pyrazinecarboxylic acid"),                  #, a suffix
+    ("OC(=O)c1cnccn1", "pyrazinecarboxylic acid"),                  # a suffix
     ("Clc1ccccc1", "chlorobenzene"),                                 # a carbocycle
     ("ClC1CO1", "chlorooxirane"),                                    # not mancude
     ("Clc1ncncn1", "2-chloro-1,3,5-triazine"),
@@ -82,7 +82,7 @@ D1B_CONTROL_ROWS = [
     ("CC[Se](=O)[Se](=O)(=O)C", "2-ethyl-1-methyl-1λ6,2λ4-diselane-1,1,2-trione"),
     # One labelled methyl: the isotopic modification needs a locant, so every locant is
     # cited and the labelled group is cited first (
-    #, '2-(13C)methyl-3-methylpyridine (PIN)').
+    # '2-(13C)methyl-3-methylpyridine (PIN)').
     ("CS(=O)S(=O)(=O)[13CH3]", "1-(13C)methyl-2-methyl-1λ6,2λ4-disulfane-1,1,2-trione"),
     # The same locant-free descriptor on a certified skeleton keeps its label.
     ("[13CH3]c1ccccc1[13CH3]", "1,2-di[(13C)methyl]benzene"),
@@ -170,7 +170,7 @@ D3_PIN_ROWS = [
     ("FC(F)(F)S(N)(=O)=O", "1,1,1-trifluoromethanesulfonamide"),     # partial:
     ("ClCS(N)=O", "1-chloromethanesulfinamide"),
     ("ClCS(=O)(=O)NN", "1-chloromethanesulfonohydrazide"),
-    #: the -NH2 of a sulfonimidamide is N, the imino group N'; the
+    # the -NH2 of a sulfonimidamide is N, the imino group N'; the
     # chloro could stand on either, so the carbon locant is cited.
     ("ClCS(=O)(=N)N", "1-chloromethanesulfonimidamide"),
     ("N[S](=O)(=O)[C@@H](Cl)Br", "(1S)-1-bromo-1-chloromethanesulfonamide"),

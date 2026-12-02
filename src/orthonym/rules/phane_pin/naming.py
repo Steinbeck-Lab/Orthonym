@@ -71,13 +71,13 @@ def skeleton_word(skel: PhaneSkeleton) -> Optional[str]:
     from ..phane import _phane_node_multiplier
     adj = {node: list(nbs) for node, nbs in skel.adj.items()}
     if skel.kind is SkeletonKind.BICYCLO:
-        #; the descriptor of the interior lengths of the bridges, longest first
+        # the descriptor of the interior lengths of the bridges, longest first
         heads = sorted(n for n in skel.nodes if len(adj[n]) == 3)
         bridges = bridges_between(adj, heads[0], heads[1])
         lengths = ".".join(str(n) for n in sorted((len(b) for b in bridges), reverse=True))
         return f"bicyclo[{lengths}]{_phane_node_multiplier(len(skel.nodes))}phane"
     if skel.kind is SkeletonKind.SPIRO:
-        #,: the numbers of nodes linked to the spiro node in each ring, ascending
+        # : the numbers of nodes linked to the spiro node in each ring, ascending
         (spiro,) = [n for n in skel.nodes if len(adj[n]) == 4]
         lengths = ".".join(str(n) for n in sorted(len(r) for r in spiro_rings(adj, spiro)))
         return f"spiro[{lengths}]{_phane_node_multiplier(len(skel.nodes))}phane"

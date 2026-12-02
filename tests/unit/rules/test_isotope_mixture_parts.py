@@ -140,7 +140,7 @@ def test_the_route_runs_first_on_a_mixture_of_three(monkeypatch, first):
 
 
 def test_water_beside_a_labelled_part_is_no_pin():
-    """'water' carries no PIN label (its use as a preferred name is deferred), so the PIN tier is not asked
+    """ 'water' carries no PIN label (its use as a preferred name is deferred), so the PIN tier is not asked
     for a mixture whose name cites it (the decorator's naming of the whole mixture loses that record)."""
     row = _best_effort().name_tiered("CCO.O.[2H]C([2H])([2H])N")
     assert (row["name"], row["tier"]) == ("ethanol—(2H3)methanamine—water (1/1/1)", "systematic_verified")

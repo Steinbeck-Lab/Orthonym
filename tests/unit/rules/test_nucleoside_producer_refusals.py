@@ -21,7 +21,7 @@ pytestmark = pytest.mark.unit
 
 
 @pytest.mark.parametrize("smiles, expected", [
-    #: '2'-deoxy' sorts with the base prefixes
+    # '2'-deoxy' sorts with the base prefixes
     ("Nc1nc2c(ncn2[C@H]9C[C@H](O)[C@@H](CO)O9)c(=O)n1C", "2'-deoxy-1-methylguanosine"),
     ("CCNc1nc2c(ncn2[C@H]9C[C@H](O)[C@@H](CO)O9)c(=O)[nH]1", "2'-deoxy-N2-ethylguanosine"),
     ("COc1nc(N)nc2c1ncn2[C@H]9C[C@H](O)[C@@H](CO)O9", "2'-deoxy-O6-methylguanosine"),

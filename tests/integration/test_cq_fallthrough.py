@@ -118,7 +118,7 @@ def test_witness_converts_and_roundtrips(smiles, expected):
 
 # Leads program L3 (43e, change-asserted-value): the azo witness is no longer a PIN abstention.
 # 'Unsymmetrical monoazo compounds are named in two ways' (the Blue Book),
-#: "Monoazo compounds with the general structure R-N=N-R' in which R is substituted by a
+# "Monoazo compounds with the general structure R-N=N-R' in which R is substituted by a
 # principal characteristic group are named on the basis of the parent hydride, RH, substituted by
 # an organyl diazenyl group, R'-N=N-"; here R is the indole carrying the hydroxy group, R' the
 # 3-(trifluoromethyl)phenyl group. The prefixes are alphanumerical: 'fluoro', 'thietan-3-yl',

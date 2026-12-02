@@ -53,7 +53,7 @@ def test_four_heterounits_in_an_acyl_halide_chain_are_named_by_replacement(smile
 
 
 def test_three_heterounits_keep_the_substitutive_name():
-    """'s own boundary: below four heterounits the 'a' name is not the PIN."""
+    """the rule's own boundary: below four heterounits the 'a' name is not the PIN."""
     row = tier_row("ClC(=O)COCCOCCOCC(=O)Cl", "pin")
     assert "oxa" not in row["name"]
 
@@ -215,7 +215,7 @@ GLYCOPEPTIDE = (
 def test_a_licensed_heterochain_is_not_lost_to_a_chain_with_a_carbonyl_oxygen_end():
     """The longest chain through the free valence used to take a carbonyl oxygen as its short arm: a chain that ends on
     O is not licensed, so the engine fell back to the carbon chain and lost its 'a' chain
-    (, the most heteroatoms). An arm is cut back to a permitted end atom."""
+    (the most heteroatoms). An arm is cut back to a permitted end atom."""
     row = tier_row(GLYCOPEPTIDE, "best-effort")
     assert "20,23,26-trioxa-5,8,11,14,17,30-hexaazapentatriacontan-3-yl" in row["name"]
     assert row["tier"] == "systematic_verified"

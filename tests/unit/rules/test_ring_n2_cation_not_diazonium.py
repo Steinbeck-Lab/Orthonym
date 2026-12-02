@@ -139,7 +139,7 @@ def test_acyclic_n_plus_double_bonded_to_n_is_not_diazonium_unless_terminal(smil
      "[5-acetamido-4-(1-hydroxyethyl)-1,2,3-oxadiazol-3-ium-3-yl]cycloheptane"),
     # 1,2,4-triazol-2-ium and 1,2-diazol-1-ium. The second is the engine's current label
     # (pin_verified), not a PIN claim: "Retained names of heteromonocycles"
-    #, "pyrazole (1H-isomer shown; the PIN is 1H-pyrazole)", so the
+    # "pyrazole (1H-isomer shown; the PIN is 1H-pyrazole)", so the
     # Hantzsch-Widman spelling '1,2-diazol-1-ium' is not the preferred name.
     ("CC(C)C1=NC[N+](=N1)C(C)C",
      "2,5-bis(propan-2-yl)-3H-1,2,4-triazol-2-ium"),

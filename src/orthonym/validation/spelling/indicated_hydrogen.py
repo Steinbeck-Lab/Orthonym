@@ -7,7 +7,7 @@ The rule (the Blue Book):
   atoms by single bonds only, and carrying one or more hydrogen atoms, is designated by indicated
   hydrogen"; for fused systems.
 * "In general nomenclature, indicated hydrogen may be omitted ... However, in a
-  preferred IUPAC name a locant and the symbol 'H' must be cited";,
+  preferred IUPAC name a locant and the symbol 'H' must be cited";
   : in preferred IUPAC names all indicated hydrogen is cited.
 * spiro, / bridged fused
   ring assemblies: the whole skeleton is made mancude first, one indicated-hydrogen group

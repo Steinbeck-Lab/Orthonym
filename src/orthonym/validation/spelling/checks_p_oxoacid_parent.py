@@ -2,7 +2,7 @@
 of the name, and two of them are multiplied (registered with :func:`orthonym.validation.pin_spelling.register`).
 
 "Names of mononuclear noncarbon oxoacids" (the Blue Book) names an organyl-substituted acid on the
-acid ('phenylphosphonic acid (PIN)'; ':35472 (naphthalene-2,6-diyl)bis(phosphonous acid) (PIN)'); extends
+acid ('phenylphosphonic acid (PIN)'; '(naphthalene-2,6-diyl)bis(phosphonous acid) (PIN)'); extends
 the phosphonic names to arsenic. The acid is a functional parent with substitutable hydrogen atoms, an identical
 parent structure of multiplicative nomenclature (: "functional parent compounds having
 substitutable hydrogen atoms, for example, acetic acid or phosphonic acid"). "Preferred IUPAC

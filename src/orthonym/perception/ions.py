@@ -37,9 +37,9 @@ _INTERNAL_CHARGE_SMARTS = [p for p in _INTERNAL_CHARGE_SMARTS if p is not None]
 
 # O, S, Se, Te.  This is not a hand-picked element list: it is the Blue Book's
 # OWN enumeration of the class in "Phosphine oxides and chalcogen
-# analogues" (":43041") -- "Chalcogen analogues are phosphine sulfides,
+# analogues" -- "Chalcogen analogues are phosphine sulfides,
 # phosphine selenides, and phosphine telluride (where O is replaced by S, Se,
-# and Te, respectively)" -- and in (":43008") "chalcogen analogues
+# and Te, respectively)" -- and in "chalcogen analogues
 # are amine sulfides, imine selenides, etc. (where O is replaced by S, Se, or
 # Te)".  The ANION element is what the Blue Book uses to draw the boundary; see
 # _semipolar_chalcogenide_atoms.
@@ -102,7 +102,7 @@ def _semipolar_chalcogenide_atoms(mol) -> Set[int]:
     count standing in for a structure proof:
 
     1. **Local charge balance.**  The cation's positive charge must be exactly
-       cancelled by the terminal chalcogenide anions bonded to it, per 's
+       cancelled by the terminal chalcogenide anions bonded to it, per the rule's
        "electrically neutral" above.  ``[O-][I+]([O-])(O)(O)(O)O`` puts two
        ``O-`` on a ``+1`` iodine and ``[O-][Cl+3]([O-])([O-])[O-]`` four on a
        ``+3`` chlorine; both are genuine anions and both are refused here.

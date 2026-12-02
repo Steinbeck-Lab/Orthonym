@@ -13,14 +13,14 @@ import pytest
 from orthonym import name_compound
 
 
-# --- (`:7104`) only DEFINES 'bis(thioic acid)'/'bis(dithioic acid)'
+# --- only DEFINES 'bis(thioic acid)'/'bis(dithioic acid)'
 #     as the multiplied two-suffix class name for two -C(=O/S)H acid groups; it
 #     does NOT say a chalcogen locant is omitted inside the enclosure.  The bis
 #     form OMITs its italic locant for a DIFFERENT reason: the cited form
 #     `hexanebis(thioic O-acid)` is OPSIN-unparseable, and these SMILES stand in
 #     for a nonspecific drawing whose chalcogen location is unknown
-# (`:31081`). Blue Book PINs: `hexanebis(thioic acid)`
-#     (`:30231`), `ethanebis(dithioic acid)` (`:30317`).
+#. Blue Book PINs: `hexanebis(thioic acid)`
+# `ethanebis(dithioic acid)`.
 @pytest.mark.parametrize("smiles,expected", [
     # -C(=S)-OH ... -C(=S)-OH  chain diacid → bis(thioic acid), locant omitted
     ("OC(=S)CCCCC(O)=S", "hexanebis(thioic acid)"),   #
@@ -33,7 +33,7 @@ def test_chain_bis_chalcogen_acid_enclosure(smiles, expected):
     assert name_compound(smiles) == expected
 
 
-# --- (`:30267` / Table 4.3): ring-attached hydrazonic acid
+# --- (/ Table 4.3): ring-attached hydrazonic acid
 #     -C(=N-NH2)-OH -> '-carbohydrazonic acid'.  No italic locant (one acid O).
 #     The chain form already worked (`butanehydrazonic acid`); these exercise the
 #     benzene ring-handler routing added in Group A.  RT-safe (verified).
@@ -45,8 +45,8 @@ def test_benzene_hydrazonic_acid(smiles, expected):
     assert name_compound(smiles) == expected
 
 
-# --- (`:30235`) mono mixed {Se,O} chalcogen carboxylic acid:
-# RESOLVED — CITE is the PIN (a review ruling, BB `:31081` /
+# --- mono mixed {Se,O} chalcogen carboxylic acid:
+# RESOLVED — CITE is the PIN (a review ruling, BB /
 #). The engine's `hexaneselenoic O-acid` (CITE) IS the PIN; the
 #     OMIT form `hexaneselenoic acid` is the unknown-chalcogen-location
 #     nonspecific-drawing name, which is UNSATISFIABLE from a DETERMINED SMILES.

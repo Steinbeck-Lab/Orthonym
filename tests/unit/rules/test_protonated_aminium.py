@@ -37,7 +37,7 @@ def test_pin(smiles, expected):
 
 
 def test_the_zwitterion_keeps_the_anion_parent():
-    #: the anionic centre is the parent of a zwitterion
+    # the anionic centre is the parent of a zwitterion
     assert tier_row("CC([NH3+])C(=O)[O-]", "pin")["name"] == "2-azaniumylpropanoate"
 
 
@@ -71,7 +71,7 @@ def test_an_n_acyl_cation_keeps_the_amidium_pin(smiles, expected):
 
 
 def test_a_protonated_carbamate_claims_no_aminium_pin():
-    #: the largest neutral parent with a nitrogen suffix; never '1-methoxy-1-oxomethanaminium'
+    # the largest neutral parent with a nitrogen suffix; never '1-methoxy-1-oxomethanaminium'
     assert tier_row("C[NH2+]C(=O)OC", "pin")["tier"] != "pin_verified"
 
 

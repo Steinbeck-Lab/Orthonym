@@ -20,7 +20,7 @@ def test_lambda4_benzothiophene_pin():
 @pytest.mark.unit
 def test_standard_fused_unchanged():
     # protect — standard-valence fused system untouched by the lambda guard.
-    #: PIN carries the S locant (the Blue Book
+    # PIN carries the S locant (the Blue Book
     # cites '1-benzothiophene' as the PIN reference name). OPSIN-RT clean.
     assert name_compound("c1ccc2sccc2c1") == "1-benzothiophene"
 

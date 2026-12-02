@@ -121,7 +121,7 @@ def test_the_class_names_the_right_molecule_at_best_effort(smiles):
 
 
 # a symmetrical polyol of two parents: ring, hetero atom or chain between identical arms, named by the multivalent organyl
-# group in front of the multiplied anion ()
+# group in front of the multiplied anion
 _MULTIPLICATIVE = [
     ("CC(=O)OCc1ccccc1COC(C)=O", "1,2-phenylenebis(methylene) diacetate"),
     ("O=C(OCc1ccccc1COC(=O)c1ccccc1)c1ccccc1", "1,2-phenylenebis(methylene) dibenzoate"),

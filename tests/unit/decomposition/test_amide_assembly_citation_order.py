@@ -128,8 +128,8 @@ BELOW_PIN = [
     # name of the N-prefix, the Blue Book). The name has no part the label
     # guard records as not the PIN, so it is labelled pin_unverified (``BEST_EFFORT_TIER``),
     # is_pin False. It is not in PIN form: amides rank "in the order of the corresponding
-    # acids" (class 11,), carboxylic before sulfonic
-    #, so the PIN is named on the ring carboxamide, a parent choice
+    # acids" (class 11), carboxylic before sulfonic
+    # so the PIN is named on the ring carboxamide, a parent choice
     # this producer does not make. The default tier still declines it. Was
     # 'N-[(4R,4aS,7aR,12bS)-...-6-carbonyl]-2-chlorobenzene-1-sulfonamide—methane (1/1)'.
     ("C.C1CC1CN2CC[C@]34[C@@H]5C(=C(C[C@]3([C@H]2CC6=C4C(=C(C=C6)O)O5)O)C(=O)NS(=O)(=O)C7=CC=CC=C7Cl)O",

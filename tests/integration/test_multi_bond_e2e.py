@@ -157,7 +157,7 @@ class TestRecursiveFragmentDecomposition:
         """3-bond molecule (2 ester + 1 amide): decomposition at depth 0
         produces a fragment that still has 2 cleavable bonds.
 
-        #: This 3-bond molecule triggers decomposition at depth 0.
+        # This 3-bond molecule triggers decomposition at depth 0.
         # The resulting fragment still has 2 cleavable bonds and is
         # recursively decomposed at depth 1. A non-None result with no
         # duplicate words proves recursive fragment naming works.

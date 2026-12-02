@@ -480,19 +480,19 @@ def test_n_substituted_ring_carboxamide_spelling(smiles, expected):
 # --------------------------------------------------------------------------
 
 ISOTOPE_DESCRIPTOR_ROWS = [
-    #: the descriptor follows the italic element locant
+    # the descriptor follows the italic element locant
     ("[2H]C([2H])([2H])NC(=O)c1ccccc1", "N-(2H3)methylbenzamide", "pin_verified"),
     ("[2H]C([2H])([2H])NC(C)=O", "N-(2H3)methylacetamide", "pin_verified"),
     ("[2H]C([2H])([2H])Nc1ccccc1", "N-(2H3)methylaniline", "pin_verified"),
     ("[2H]C([2H])([2H])SC(C)=O", "S-(2H3)methyl ethanethioate", "pin_verified"),
     ("[2H]C([2H])([2H])NCCc1ccccc1", "N-(2H3)methyl-2-phenylethan-1-amine", "pin_verified"),
-    #: C1 of ethyl bears the free valence, two H only
+    # C1 of ethyl bears the free valence, two H only
     ("[2H]C([2H])([2H])Cc1ccccc1", "(2,2,2-2H3)ethylbenzene", "pin_verified"),
     ("[2H]C([2H])([2H])Cc1ccc(C(N)=O)cc1", "4-(2,2,2-2H3)ethylbenzamide", "pin_verified"),
     ("[2H]C([2H])([2H])Cc1ccc(C(=O)O)cc1", "4-(2,2,2-2H3)ethylbenzoic acid", "pin_verified"),
     ("[2H]C([2H])([2H])Cc1ccncc1", "4-(2,2,2-2H3)ethylpyridine", "pin_verified"),
     ("[2H]C([2H])([2H])CNC(C)=O", "N-(2,2,2-2H3)ethylacetamide", "pin_verified"),
-    #: a D on a parent nitrogen with other H positions
+    # a D on a parent nitrogen with other H positions
     ("[2H]Nc1ccccc1", "(N-2H1)aniline", "pin_verified"),
     ("[2H]N1CCCCC1", "(1-2H)piperidine", "pin_verified"),
     ("[2H]N1CCCC1", "(1-2H)pyrrolidine", "pin_verified"),
@@ -537,10 +537,10 @@ def test_isotope_descriptor_placement(smiles, expected, tier):
 
 # --------------------------------------------------------------------------
 # A2-6  the class-2 grouping of chain amides, chain amines and ring parents
-#: 'N,2-diphenylacetamide', not '2-phenyl-N-phenylacetamide'.
+# 'N,2-diphenylacetamide', not '2-phenyl-N-phenylacetamide'.
 # (the Blue Book) (b); '*N*,4-dimethyl-*N*-(3-methyl-
 # phenyl)benzamide (PIN)', '*N*,*N*,2-trimethyl-...propanamide (PIN)'
-#; locants in the order.
+# locants in the order.
 # --------------------------------------------------------------------------
 
 IDENTICAL_N_AND_C_PREFIX_ROWS = [
@@ -622,7 +622,7 @@ def test_identical_prefix_names_to_merge_direct():
     # change-asserted-value (lane/l17 fix a performance pass; it already failed at c302d83df4, from item 12): '3-(sulfooxy)propanamide'
     # (systematic_verified) -> '3-amino-3-oxopropyl hydrogen sulfate' (pin_verified), the sulfur sibling of the nitrate row above.
     # Quote: SENIORITY ORDER FOR CLASSES, Table 4.1 (the Blue Book): "9 Esters" ranks above "11 Amides"
-    #; "Esters of mononuclear noncarbon oxoacids" names 'methyl hydrogen sulfate (PIN)' and
+    # "Esters of mononuclear noncarbon oxoacids" names 'methyl hydrogen sulfate (PIN)' and
     # cites a sulfur group by a prefix only beside "another substituent having priority ... as principal
     # group", which an amide has not; the amide is the prefix '3-amino-3-oxopropyl' as '5-(2-amino-2-oxoethyl)furan-2-carboxylic
     # acid (PIN)'. Independent check: ``assert_full_rt`` in the test body (a fresh OPSIN read to the input's key).
@@ -657,7 +657,7 @@ def test_oxoacid_ester_prefixes_come_from_the_prefix_table():
 # a mononuclear parent hydride by its '-ide' name
 # where OPSIN 2.9.0 reads no structure from the table word; 'bis' for a
 # multiplied hydride anion. No PIN for these inorganic
-# compounds ().
+# compounds.
 # --------------------------------------------------------------------------
 
 # Labels: a carbon-free salt has a preselected name at most, never a PIN (changed asserted labels 2026-11-02,

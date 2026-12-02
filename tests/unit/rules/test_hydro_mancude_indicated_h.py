@@ -228,14 +228,14 @@ def test_ring_perfect_matchings_contract():
 # according to the order of seniority above.  Low locants are assigned first to
 # the heteroatoms and then to unsaturated sites.  When required, locants for
 # indicated hydrogen atoms are assigned in accordance with."
-# (":8284") gives the same first two criteria for Hantzsch-Widman
+# gives the same first two criteria for Hantzsch-Widman
 # rings specifically.
 #
 # Senior-at-1 outranks the lowest locant set.  These N-O-N / N-S-N rings are the
 # discriminating case: the heteroatoms are contiguous, so numbering from a ring
 # N gives the set {1,2,3} while numbering from the ring O gives {1,2,5}.  The
 # set rule alone would pick {1,2,3} and produce '...-2,1,3-oxadiazole'; the Blue
-# Book names this ring system 1,2,5-oxadiazole (":14717", formerly furazan).
+# Book names this ring system 1,2,5-oxadiazole (formerly furazan).
 #
 # All three rows below were found by exhaustively enumerating every 5-, 6- and
 # 7-membered ring over {C,N,O,S} (12,923 rings) and comparing against mutants;

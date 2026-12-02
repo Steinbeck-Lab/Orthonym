@@ -277,7 +277,7 @@ def test_defect_c_guards(namer, smiles, expected):
         # was asserted as-emitted to expose): the monosubstituted benzene branch now
         # encloses a compound prefix by enclose_if_compound (bridged fused S3, fix
         # a performance pass), (the Blue Book) with the next mark of
-        #, as in 'bis[bis(trimethylsilyl)methyl]stannanol (PIN)'.
+        # as in 'bis[bis(trimethylsilyl)methyl]stannanol (PIN)'.
         ("CSC(SC)c1ccccc1", "[bis(methylsulfanyl)methyl]benzene"),
     ],
 )

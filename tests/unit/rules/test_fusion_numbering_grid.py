@@ -72,7 +72,7 @@ def test_a_system_above_the_drawing_cap_gets_no_numbering():
     ("7H-purine", "N1=CN=C2NC=NC2=C1", "1;2;3;4;9;8;7;5;6"),
 ])
 def test_the_traditional_numberings_are_kept(name, smiles, locants):
-    #: the listed exceptions keep their traditional numbering (OPSIN $_AV)
+    # the listed exceptions keep their traditional numbering (OPSIN $_AV)
     mol = Chem.MolFromSmiles(smiles)
     got = compute_fused_numbering(mol, set(range(mol.GetNumAtoms())))
     assert got is not None, name

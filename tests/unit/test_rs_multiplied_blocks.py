@@ -63,7 +63,7 @@ def test_verifier_table(name, smiles, expected):
 @pytest.mark.parametrize("smiles,name", [
     (TTC, "bis[(1r,4r)-4-methylcyclohexyl][(1s,4s)-4-methylcyclohexyl]phosphane"),   #
     (TTT, "tris[(1r,4r)-4-methylcyclohexyl]phosphane"),
-    (TT, "bis[(1r,4r)-4-methylcyclohexyl]phosphane"),                                #, unchanged
+    (TT, "bis[(1r,4r)-4-methylcyclohexyl]phosphane"),                                # unchanged
     (TC, "[(1r,4r)-4-methylcyclohexyl][(1s,4s)-4-methylcyclohexyl]phosphane"),       # unchanged
     (TCC, "[(1r,4r)-4-methylcyclohexyl]bis[(1s,4s)-4-methylcyclohexyl]phosphane"),
     (CCC, "tris[(1s,4s)-4-methylcyclohexyl]phosphane"),

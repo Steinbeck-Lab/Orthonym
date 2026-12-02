@@ -1,5 +1,5 @@
 """Pyrazole, imidazole, pyrazolidine and imidazolidine are retained names used in PINs ('the PIN is 1H-pyrazole',
-the Blue Book; ':8131', ':8198', ':8207'); their other isomers keep the retained name with their indicated
+the Blue Book); their other isomers keep the retained name with their indicated
 hydrogen. A Hantzsch-Widman name for these rings is no PIN (validation/spelling/checks_retained_diazole.py).
 """
 import pytest

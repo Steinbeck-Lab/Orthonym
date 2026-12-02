@@ -22,14 +22,14 @@ def _respelled(smiles, seed):
     return Chem.MolFromSmiles(Chem.MolToSmiles(Chem.RenumberAtoms(m, order), canonical=False))
 
 
-#: a cyclic phane cites the descriptors of its double bonds from eight nodes on; a linear one always
+# a cyclic phane cites the descriptors of its double bonds from eight nodes on; a linear one always
 NINE_NODES_E = "C1/C=C/c2cccc(c2)CCCc2cccc(c2)C1"
 NINE_NODES_Z = "C1/C=C\\c2cccc(c2)CCCc2cccc(c2)C1"
 SIX_NODES_SPECIFIED = "C1=C/C2=CC=C(C=C2)/C=C\\C2=CC=C1C=C2"
 SIX_NODES_PLAIN = "C1=Cc2ccc(cc2)C=Cc2ccc1cc2"
 ALCOHOL_R = "O[C@@H]1CCc2cccc(c2)CCCc2cccc(c2)C1"
 ALCOHOL_S = "O[C@H]1CCc2cccc(c2)CCCc2cccc(c2)C1"
-#: the descriptor of a centre inside a substituent is cited in the prefix of the substituent
+# the descriptor of a centre inside a substituent is cited in the prefix of the substituent
 BROMOETHYL_R = "C[C@@H](Br)C1=C2C=CC(=C1)CCC1=CC=C(C=C1)CC2"
 # the book's example 2: the printed name and the name of the rule differ, the structure is one (below)
 EX2_SMILES = ("O=C(O)[C@@H]1CC[C@H](Oc2ccc(/C=C/O/C=C/c3ccc(O[C@@H]4CC[C@H](C(=O)O)C[C@@H]4O/C=C/c4ccccc4)cc3)cc2)"

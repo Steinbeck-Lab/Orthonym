@@ -1207,7 +1207,7 @@ def name_fragment_recursively(smiles: str, style: str = 'pin',
             from ..metrics.abstention import AbstentionCode, record_abstention
             record_abstention(AbstentionCode.BRANCH_UNNAMEABLE,
                               detail='fragment_refusal_sentinel')
-            #: this fragment is context-independently unnameable (the namer
+            # this fragment is context-independently unnameable (the namer
             # refused it standalone). Negative-cache it so the partition search
             # never re-descends this dead end (giant-molecule hang fix).
             if runtime_cache is not None:

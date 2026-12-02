@@ -104,7 +104,7 @@ def _row(smiles, tier):
 #    non-PINs: '4-(1-sulfanylideneethyl)benzoic acid' for '4-(ethanethioyl)benzoic
 # acid (PIN)' (the Blue Book); '...methyl]sulfinyl}' for
 # '...methanesulfinyl'; an oxolan-2-one parent beside a
-# senior 1-benzopyran-4-one ().
+# senior 1-benzopyran-4-one.
 # ---------------------------------------------------------------------------
 
 RERUN_ONLY = [
@@ -451,7 +451,7 @@ def test_d_different_organyl_groups_are_cited_alphanumerically():
 
 
 def test_d_a_substituted_propanedioate_is_not_built_with_locants():
-    #: C-2 is the only substitutable carbon of propanedioic acid,
+    # C-2 is the only substitutable carbon of propanedioic acid,
     # so its PIN cites no locant; the acid composer would ('2-methyl-2-phenyl...')
     smiles = "CCOC(=O)C(C)(C(=O)OCC)c1ccccc1"
     row = _row(smiles, "pin")
@@ -603,8 +603,8 @@ def test_f_the_guard_form():
 # G. A ring whose every double bond is exocyclic is saturated, although RDKit's
 #    aromaticity model flags the 3,6-bis(ylidene) diketopiperazine: its ring ketone
 #    takes the saturated parent and the retained saturated name ('piperazine-2,5-
-# dione', as the mono-ylidene already had; ':28267
-#    piperidin-2-one (PIN)', ':29344 1,3-diazinane-2,4,6-trione (PIN)
+# dione', as the mono-ylidene already had; '
+# piperidin-2-one (PIN)', '1,3-diazinane-2,4,6-trione (PIN)
 # pyrimidine-2,4,6(1H,3H,5H)-trione'), and numbers it.
 # ---------------------------------------------------------------------------
 
@@ -676,7 +676,7 @@ def test_h_the_uracil_control_is_unchanged():
 #    atoms are placed at peripheral atoms that will accommodate these principal
 #    characteristic groups ... Locants for hydro prefixes are those of the
 #    saturated positions" -- '2,3-dihydro-4H-1-benzopyran-4-one', never
-# '3,4-dihydro-2H-1-benzopyran-4-one' ('s '3,4-dihydro-2H-1-benzopyran
+# '3,4-dihydro-2H-1-benzopyran-4-one' (the rule's '3,4-dihydro-2H-1-benzopyran
 # (PIN)', is the parent hydride's spelling).
 # ---------------------------------------------------------------------------
 
@@ -706,7 +706,7 @@ def test_i_the_plain_chromanone_is_unchanged():
 # and between rings and ring systems, are considered"
 #    more rings. The ketone-parent name is built where the partial-saturation
 #    producer reads it back ('2-(5-oxooxolan-2-yl)-2,3-dihydro-4H-1-benzopyran-4-
-#    one'); otherwise the oxolan-2-one name is labelled below the PIN. ':29650
+# one'); otherwise the oxolan-2-one name is labelled below the PIN. '
 #    4-(4-oxocyclohexyl)oxolan-2-one (PIN)' stays the PIN.
 # ---------------------------------------------------------------------------
 
@@ -817,7 +817,7 @@ def test_k_ring_amide_parts():
     ("NC(=O)C1CCC(C)CC1", "4-methylcyclohexane-1-carboxamide"),
     ("CNC(=O)c1ccc(Cl)cc1", "4-chloro-N-methylbenzamide"),
     # the N- and the ring methyl are one multiplied prefix and the suffix keeps its
-    # locant (the Blue Book;; ':32879
+    # locant (the Blue Book;; '
     # N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)'), now built by the strict path
     ("CNC(=O)C1CCC(C)CC1", "N,4-dimethylcyclohexane-1-carboxamide"),
 ])

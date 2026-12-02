@@ -19,7 +19,7 @@ IUPAC Reference: Blue Book 2013 (tricyclic and higher)
 (numbering cascade), (heteroatom 'a'-prefix replacement).
 
 Source:
- - internal notes ().
+ - internal notes.
  - internal notes §"Existing Code Audit", §"Risk Landmines".
  - internal notes verdict THIN_WRAPPER.
  - internal notes (symmetric-ring locant

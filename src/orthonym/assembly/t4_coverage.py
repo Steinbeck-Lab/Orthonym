@@ -710,7 +710,7 @@ def _best_effort_candidate(mol, features) -> Optional[_Candidate]:
     # Rung 0: the full engine with the perceived principal group (Task 3).
     candidate = _run_general_e1(mol, features)
     if candidate is not None:
-        return _prefer_verified_floor(mol, candidate, features)  #: verify-before-commit
+        return _prefer_verified_floor(mol, candidate, features)  # verify-before-commit
 
     # Rung 0.5 (tail #21): the acyclic polyol / polyether / POLYESTER class.
     # name_general is a ring/von-Baeyer engine and returns None for an acyclic
@@ -754,7 +754,7 @@ def _best_effort_candidate(mol, features) -> Optional[_Candidate]:
             continue
         candidate = _run_general_e1(mol, alt_features)
         if candidate is not None:
-            return _prefer_verified_floor(mol, candidate, features)  #: verify-before-commit
+            return _prefer_verified_floor(mol, candidate, features)  # verify-before-commit
 
     # Final rung (Phase B4): the UNCONDITIONAL recursive substitutive namer.
     # Every feature-override rung above declined -- the remaining abstentions

@@ -197,7 +197,7 @@ class TestChebi2364RoundTrips:
         assert name, "CHEBI:2364 must emit a best-effort name"
         # The carrier descriptor is the whole point of the fix. The ring takes its
         # Hantzsch-Widman / retained name (the Blue Book; '2H-pyran (PIN)',
-        #; '3,4-dihydro-2H-pyran-3-yl (preferred prefix)').
+        # '3,4-dihydro-2H-pyran-3-yl (preferred prefix)').
         assert "{(1S)-1-[(2S)-5-methyl-6-oxo-3,6-dihydro-2H-pyran-2-yl]ethyl}" \
             in name, name
 

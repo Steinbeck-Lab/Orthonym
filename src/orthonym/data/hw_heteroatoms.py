@@ -15,11 +15,11 @@ Priority ordering: Used to determine which heteroatom gets position 1 in
 ring numbering when multiple different heteroatoms are present. Lower
 priority number = higher priority = gets position 1 or lower locant.
 
-IUPAC priority, Table 2.4's own "decreasing order of seniority" [BBv2:8236]:
+IUPAC priority, Table 2.4's own "decreasing order of seniority" (the Blue Book):
   F > Cl > Br > I > O > S > Se > Te > N > P > As > Sb > Bi > Si > Ge > Sn > Pb
     > B > Al > Ga > In > Tl
 
-Reference: IUPAC 2013 Blue Book, **Table 2.4** [BBv2:8234-8250].
+Reference: IUPAC 2013 Blue Book, **Table 2.4** (the Blue Book).
     Earlier revisions of this docstring cited "Table 2.3"; that table is the
     retained-name morpholine entry, not the Hantzsch-Widman prefix table.
     Corrected against the book.
@@ -57,12 +57,12 @@ HW_PREFIXES: Dict[str, str] = {
     'Sn': 'stanna',
     'Pb': 'plumba',
 
-    # Group 13. Al/Ga/In/Tl are the four elements [BBv2:8218] ADDED to
+    # Group 13. Al/Ga/In/Tl are the four elements (the Blue Book) ADDED to
     # the recommended Hantzsch-Widman system. Their Table 2.4 spellings are
-    # transcribed verbatim from [BBv2:8244-8248] and TWO of them deliberately
+    # transcribed verbatim from (the Blue Book) and TWO of them deliberately
     # differ from Table 1.5: the book prints ``aluminium | 3 | aluma`` with the
     # parenthetical "(not alumina)" and ``indium | 3 | indiga`` with "(not
-    # inda)", under footnote 1 "Compare with Table 1.5" [BBv2:8250]. Ga and Tl
+    # inda)", under footnote 1 "Compare with Table 1.5" (the Blue Book). Ga and Tl
     # are spelled the same in both tables. The divergence is a Blue Book
     # requirement -- a caller in a Table-1.5 context (von Baeyer, spiro, chain,
     # ring > 10) must NOT read these; it reads
@@ -73,7 +73,7 @@ HW_PREFIXES: Dict[str, str] = {
     'In': 'indiga',
     'Tl': 'thalla',
 
-    # NOTE: mercury is deliberately ABSENT. [BBv2:8218]: "The elements
+    # NOTE: mercury is deliberately ABSENT. (the Blue Book): "The elements
     # aluminium, gallium, indium, and thallium are now included in the recommended
     # Hantzsch-Widman system and mercury has been deleted." Hg appears in neither
     # Table 1.5 nor Table 2.4 (only in the Appendix 1 *seniority* list), so
@@ -83,15 +83,15 @@ HW_PREFIXES: Dict[str, str] = {
     # legitimate home of Hg/Zn/Cd and is untouched by this removal.
     #
     # Al/Ga/In/Tl -- which ADDED to Hantzsch-Widman in the same sentence
-    # -- are now listed above, per element against [BBv2:8244-8248].
+    # -- are now listed above, per element against (the Blue Book).
 }
 
 
 # Heteroatom priority for ring numbering
 # Lower number = higher priority (gets position 1)
-# Table 2.4 order [BBv2:8236]: F > Cl > Br > I > O > S > Se > Te > N > P > As
+# Table 2.4 order (the Blue Book): F > Cl > Br > I > O > S > Se > Te > N > P > As
 #   > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl. Identical, element for
-# element, to 's von Baeyer citation order [BBv2:9765] -- which is why
+# element, to the rule's von Baeyer citation order (the Blue Book) -- which is why
 #   the Table-1.5 spiro sites that sort with this table have never disagreed with
 #   ``ring_replacement.HETEROATOM_PREFIXES``'s ranks. Only the SPELLINGS diverge
 #   (aluma/indiga), and those come from HW_PREFIXES above, never from here.
@@ -126,7 +126,7 @@ HETEROATOM_PRIORITY: Dict[str, int] = {
     'Pb': 13,
 
     # Group 13 (lowest priority). In and Tl complete Table 2.4's order, whose
-    # last four entries are Al > Ga > In > Tl [BBv2:8244-8248]. They were MISSING
+    # last four entries are Al > Ga > In > Tl (the Blue Book). They were MISSING
     # while B..Ga were present, so ``get_heteroatom_priority`` fell through to 999
     # for both -- which made every In/Tl pair a TIE. ``sort_heteroatoms_by_priority``
     # is a stable sort over a list built by iterating a ``set`` of ring atoms, so a
@@ -169,7 +169,7 @@ def get_hw_prefix(element: str) -> Optional[str]:
     skeletal replacement -- von Baeyer, spiro, chains, rings > 10 -- uses
     Table 1.5 via ``rules/ring_replacement.HETEROATOM_PREFIXES``, which spells Al
     and In differently on purpose (``alumina``/``inda`` vs ``aluma``/``indiga``,
-    [BBv2:8245] printing ``aluma`` with an explicit "(not alumina)"). The two
+    (the Blue Book) printing ``aluma`` with an explicit "(not alumina)"). The two
     tables must not be merged.
 
     Examples:

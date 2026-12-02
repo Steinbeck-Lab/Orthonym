@@ -33,7 +33,7 @@ def test_mixed_diester_organyl_locants(smiles, name):
 
 @pytest.mark.parametrize("smiles", ["CCOC(=O)CC(C)C(=O)OC", "CCOC(=O)CC(O)C(=O)OC"])
 def test_no_located_organyls_over_an_unlocanted_prefix(smiles):
-    """'methylbutanedioic acid' drops the locant of its one prefix; once the organyl locants tell
+    """ 'methylbutanedioic acid' drops the locant of its one prefix; once the organyl locants tell
     the acid positions apart the prefix needs it again ('4-ethyl 1-methyl 2-methylbutanedioate'), which is not built:
     no '4-ethyl 1-methyl methylbutanedioate' PIN."""
     row = Orthonym().name_tiered(smiles)

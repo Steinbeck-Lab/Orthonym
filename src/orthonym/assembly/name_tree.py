@@ -171,7 +171,7 @@ def _alphabetize_prefixes(
     # the order of citation ("the fact that 'N' is lower than '4' is irrelevant").
     # Prefixes that differ only in configuration tie on alpha_sort_key (excludes the descriptors,
     # the Blue Book) and are then ordered by their descriptors, R before S, at whatever locant:
-    #, '4-{3,4-bis[(1R)-1-chloroethyl]phenoxy}-1,2-bis[(1S)-1-chloroethyl]benzene (PIN)'.
+    # '4-{3,4-bis[(1R)-1-chloroethyl]phenoxy}-1,2-bis[(1S)-1-chloroethyl]benzene (PIN)'.
     return tuple(sorted(prefixes, key=lambda p: rendered_prefix_citation_key(p.parent_stem)))
 
 

@@ -7,7 +7,7 @@ numbering. The expected text is the hydrogen part of the printed PIN:
 
 - '4H-pyran-4-one (PIN) pyran-4-one' (the Blue Book), '1H-inden-1-one (PIN)'
   , 'naphthalen-1(2H)-one (PIN)', 'pyridin-2(1H)-one (PIN)',
-  '1H-pyrrole-2,5-dione (PIN)', 'naphthalene-1,2-dione' (),
+  '1H-pyrrole-2,5-dione (PIN)', 'naphthalene-1,2-dione',
   '7H-1-benzopyran-7-one (PIN)', '2H,7H-pyrano[2,3-b]pyran-2,7-dione (PIN)'
   , '1,2-dihydro-3H-indol-3-one (PIN)', '1H-cyclopenta[a]naphthalene-
   1,2(3H)-dione (PIN)', '4-iminonaphthalen-1(4H)-one (PIN)'.

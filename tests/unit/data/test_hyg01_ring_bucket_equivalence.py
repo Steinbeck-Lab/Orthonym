@@ -52,7 +52,7 @@ def _old_full_scan(mol):
 
 
 def _locant_key(locant):
-    """'3a' -> (3, 'a'), 7 -> (7, ''): the order of catalog locants."""
+    """ '3a' -> (3, 'a'), 7 -> (7, ''): the order of catalog locants."""
     text = str(locant)
     digits = "".join(ch for ch in text if ch.isdigit())
     return (int(digits) if digits else 0, text[len(digits):])

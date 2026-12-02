@@ -196,6 +196,6 @@ class TestMixedDiamines:
     def test_complex_polyamine_now_heals(self, opsin_gate):
         # (parent-choice cascade) HEALED in Wave-3: the
         # polyamine parent-selection now emits the exact Blue Book PIN
-        # (BBv2 L26381 'N1-(aminomethyl)ethane-1,2-diamine (PIN)'); OPSIN-RT
+        # (the Blue Book 'N1-(aminomethyl)ethane-1,2-diamine (PIN)'); OPSIN-RT
         # clean. Was previously fail-closed (deferred) — no longer.
         assert name_compound("NCNCCN") == "N1-(aminomethyl)ethane-1,2-diamine"

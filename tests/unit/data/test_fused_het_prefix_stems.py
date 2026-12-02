@@ -225,7 +225,7 @@ class TestPartialSaturation:
         ("c1ccc2c(c1)CCN2", "2,3-dihydro-1H-indol"),
         ("c1ccc2c(c1)CNC2", "2,3-dihydro-1H-isoindol"),
         ("c1ccc2c(c1)CCC2", "2,3-dihydro-1H-inden"),
-        #: chromane/isochromane PINs are the 1-/2-benzopyran forms;
+        # chromane/isochromane PINs are the 1-/2-benzopyran forms;
         # the substituent prefix stem follows (OPSIN-RT: 3,4-dihydro-2H-1-benzopyran-6-yl parses).
         ("c1ccc2c(c1)CCCO2", "3,4-dihydro-2H-1-benzopyran"),
         ("c1ccc2c(c1)CCCN2", "1,2,3,4-tetrahydroquinolin"),

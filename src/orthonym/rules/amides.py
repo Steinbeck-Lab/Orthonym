@@ -663,7 +663,7 @@ def get_amide_chain_length(mol, amide_atoms: tuple) -> int:
         if atom.GetSymbol() in _AMIDE_CHALCOGEN_ELEMENTS:
             exclude.add(idx)
 
-    #: the acyl parent chain is acyclic — exclude every ring atom
+    # the acyl parent chain is acyclic — exclude every ring atom
     # (except the acyl carbon itself, always acyclic on this path) so the walker
     # never absorbs a substituent ring into the chain. Mirrors the general cyclic
     # path in namer.py (find_principal_chain(exclude_atoms=all_ring_atoms)).

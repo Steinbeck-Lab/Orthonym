@@ -156,7 +156,7 @@ from tests.support.jars import jar_or_none
 #              "maximum number of substituents corresponding to the principal characteristic
 # group (suffix)";; aniline.
 # RB-P14 "### NUMBERING": (c) suffixes, (f) prefixes together
-#, (g) "lowest locants for the substituent cited first as a prefix".
+# (g) "lowest locants for the substituent cited first as a prefix".
 # RB-P1434 the substituent locant: "The locant is omitted in monosubstituted
 #              symmetrical parent hydrides or parent compounds where there is only one kind of
 # substitutable hydrogen", 'chloropropanedioic acid (PIN)';
@@ -169,7 +169,7 @@ from tests.support.jars import jar_or_none
 # all carboxy groups are named ... 'carboxylic acid'".
 # RB-HW "Preferred IUPAC names for heteromonocyclic rings with no more than ten
 #              ring members are Hantzsch-Widman names, including the locants '1,2' and '1,3'"
-#; "Lowest possible locants are assigned to heteroatoms".
+# "Lowest possible locants are assigned to heteroatoms".
 # RB-ZWIT "## INTRODUCTION": "an anionic center has priority over a cationic center
 #              in zwitterions ... anionic centers ... become the parent structure, into which the
 # cationic part is substituted"; "zwitterionic compounds having
@@ -302,7 +302,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "Cc1ccc(O)cc1C",
-        "3,4-dimethylphenol",  #: phenol suffix routing
+        "3,4-dimethylphenol",  # phenol suffix routing
     ),
     (
         "C[C@H](NC(=O)[C@@H](N)CC(=O)O)C(=O)N[C@@H](CCCCN)C(=O)O",
@@ -470,7 +470,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "O=C(O)C[C@H](O)CCCCCCO",
-        "(3R)-3,9-dihydroxynonanoic acid",  #: locant-aware prefix merge
+        "(3R)-3,9-dihydroxynonanoic acid",  # locant-aware prefix merge
     ),
     (
         "COc1c(-c2ccccc2)c2ccc(O)cc2[nH]c1=O",
@@ -498,7 +498,7 @@ CANARY_COMPOUNDS = [
         "(2R)-2-amino-3-(4-hydroxyphenyl)propanoic acid",
     ),
     # --- a phase: Missing Compound Classes (to) ---
-    #: Acetals
+    # Acetals
     (
         "C1OCCO1",
         "1,3-dioxolane",
@@ -507,7 +507,7 @@ CANARY_COMPOUNDS = [
         "COC(C)OC",
         "1,1-dimethoxyethane",
     ),
-    #: Disulfides
+    # Disulfides
     (
         # DD2 (Phase D): dialkyl disulfide is a substitutive PIN,
         # not the 'dithia' skeletal-replacement chain (the old '2,3-dithiabutane'
@@ -519,7 +519,7 @@ CANARY_COMPOUNDS = [
         "CCSSSCC",
         "diethyltrisulfane",  # RB-R9 (R9); was '3,4,5-trithiaheptane'
     ),
-    #: Cyclic Imides
+    # Cyclic Imides
     (
         # (the Blue Book): cyclic imide -> ring-dione pseudoketone
         # PIN; succinimide demoted to general-only.
@@ -530,7 +530,7 @@ CANARY_COMPOUNDS = [
         "O=C1NC(=O)c2ccccc21",
         "1H-isoindole-1,3(2H)-dione",  # RB-R21 (R21); was 'phthalimide'
     ),
-    #: Thiocarboxylic Acids
+    # Thiocarboxylic Acids
     (
         "CC(=O)S",
         "ethanethioic S-acid",
@@ -539,7 +539,7 @@ CANARY_COMPOUNDS = [
         "CC(=S)S",
         "ethane(dithioic acid)",  # RB-R12 (R12); was 'ethanedithioic acid'
     ),
-    #: Carbamic Acid
+    # Carbamic Acid
     (
         "NC(=O)O",
         "carbamic acid",
@@ -634,7 +634,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CCCCCCCCCCCCCCCCCCCC(=O)OC1CCCCC1",
-        #: was "cyclohexyl arachidate". Per this file's own rule --
+        # was "cyclohexyl arachidate". Per this file's own rule --
         # "check whether the NEW name is also valid IUPAC nomenclature ... only
         # revert if the new name is wrong" -- the new name is not merely valid,
         # it is the PIN and the old one is not. (the Blue Book)
@@ -993,7 +993,7 @@ CANARY_COMPOUNDS = [
         "C=C(C)C(C)CCC(C)C1CCC2C3=CCC4CC(O)CCC4(C)C3CCC21C",  # Sentinel: stereo_mismatch - ergostadienol
         # n5b RB-FUSION (change-asserted-value): "Five-membered ring requirement"
         # (the Blue Book), the fusion name, no stereoparent for a stereo-free input
-        #; OPSIN 2.9.0 full key exact. Was "ergosta-7,25-dien-3-ol".
+        # OPSIN 2.9.0 full key exact. Was "ergosta-7,25-dien-3-ol".
         "17-(5,6-dimethylhept-6-en-2-yl)-10,13-dimethyl-2,3,4,5,6,9,10,11,12,13,14,15,16,17-tetradecahydro-1H-cyclopenta[a]phenanthren-3-ol",
     ),
     (
@@ -1004,7 +1004,7 @@ CANARY_COMPOUNDS = [
         # side chain through the isopropyl arm, '5-ethyl-6-methylheptan-2-yl' (two substituents),
         # not '5-(propan-2-yl)heptan-2-yl' (one; the first of two tied arms), as in '6,7-dichloro-5-
         # (2-chloropropyl)octan-2-yl (preferred prefix) [not 7-chloro-5-(1,2-dichloropropyl)octan-2-yl]'
-        #; OPSIN 2.9.0 reads the new name to the input's full InChIKey.
+        # OPSIN 2.9.0 reads the new name to the input's full InChIKey.
         "17-(5-ethyl-6-methylheptan-2-yl)-10,13-dimethyl-2,3,4,7,8,9,10,11,12,13,14,15,16,17-tetradecahydro-1H-cyclopenta[a]phenanthrene-3,7-diol",
     ),
     # Failure taxonomy sentinels: opsin_vocab_limit (2 compounds)
@@ -1458,42 +1458,42 @@ CANARY_COMPOUNDS = [
         "(2S)-1-(decanoyloxy)-3-(docosanoyloxy)propan-2-ol",
     ),
     # --- a phase-02 RT canary compounds ---
-    #: fused ring dictionary (dibenzo[b,d]furan) - RT validated
+    # fused ring dictionary (dibenzo[b,d]furan) - RT validated
     (
         "c1ccc2c(c1)oc1ccccc12",
         "dibenzo[b,d]furan",
     ),
-    #: fused ring dictionary (dibenzo[b,d]thiophene) - RT validated
+    # fused ring dictionary (dibenzo[b,d]thiophene) - RT validated
     (
         "c1ccc2c(c1)sc1ccccc12",
         "dibenzo[b,d]thiophene",
     ),
-    #: fused ring dictionary (9H-carbazole) - RT validated
+    # fused ring dictionary (9H-carbazole) - RT validated
     (
         "c1ccc2c(c1)[nH]c1ccccc12",
         "9H-carbazole",
     ),
-    #: ylidene naming (methylidenecyclohexane) - RT validated
+    # ylidene naming (methylidenecyclohexane) - RT validated
     (
         "C=C1CCCCC1",
         "methylidenecyclohexane",
     ),
-    #: ylidene on chain (3-methylidenepentane) - RT validated
+    # ylidene on chain (3-methylidenepentane) - RT validated
     (
         "CCC(=C)CC",
         "3-methylidenepentane",
     ),
-    #: skeletal replacement large ring - RT validated
+    # skeletal replacement large ring - RT validated
     (
         "C1CCOCCO1",
         "1,4-dioxepane",  # RB-HW (BB rule); was '1,4-dioxacycloheptane'
     ),
-    #: mixed heteroatom large ring - RT validated
+    # mixed heteroatom large ring - RT validated
     (
         "C1CCNCCOC1",
         "1,4-oxazocane",  # RB-HW (BB rule); was '1-oxa-4-azacyclooctane'
     ),
-    #: zwitterion beta-alanine - RT validated
+    # zwitterion beta-alanine - RT validated
     (
         "[NH3+]CCC(=O)[O-]",
         "3-azaniumylpropanoate",
@@ -1852,7 +1852,7 @@ CANARY_COMPOUNDS = [
     (
         "CC1CC(S)C(C)O1",  # heterocycle,small
         # a phase: ring -SH is the principal group -> -thiol SUFFIX
-        #, not a sulfanyl prefix. OPSIN-RT verified.
+        # not a sulfanyl prefix. OPSIN-RT verified.
         "2,5-dimethyloxolane-3-thiol",
     ),
     (
@@ -2108,7 +2108,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NC(=O)Nc1ccccc1",  # aromatic,small
-        #: monosubstituted urea omits the italic-N locant (
+        # monosubstituted urea omits the italic-N locant (
         # the Blue Book `methylurea`); was "N-phenylurea".
         "phenylurea",
     ),
@@ -2609,7 +2609,7 @@ CANARY_COMPOUNDS = [
     (
         "Cc1cnc(N)c(C)n1",  # aromatic,heterocycle,small
         # a phase: ring -NH2 is the principal group -> -amine SUFFIX
-        #, not an amino prefix. OPSIN-RT verified.
+        # not an amino prefix. OPSIN-RT verified.
         "3,5-dimethylpyrazin-2-amine",  # RB-P14 (BB rule); was '2,6-dimethylpyrazin-3-amine'
     ),
     (
@@ -2982,7 +2982,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "O=c1cc(-c2ccccc2)c2cc(O)c(O)cc2o1",  # aromatic,heterocycle,fused-ring,medium
-        #: coumarin -> PIN 2H-1-benzopyran-2-one; OPSIN-RT verified
+        # coumarin -> PIN 2H-1-benzopyran-2-one; OPSIN-RT verified
         "6,7-dihydroxy-4-phenyl-2H-1-benzopyran-2-one",
     ),
     (
@@ -3037,7 +3037,7 @@ def _opsin_parse_batch(names: list[str]) -> dict[str, str | None]:
         tmp_path = tmp.name
 
     try:
-        #: wrap stdin in `with open(...)` so the fd closes deterministically
+        # wrap stdin in `with open(...)` so the fd closes deterministically
         # on all paths (including subprocess.run raising). `subprocess.run` does
         # not take ownership of file objects passed as stdin.
         with open(tmp_path) as stdin_f:
@@ -3048,7 +3048,7 @@ def _opsin_parse_batch(names: list[str]) -> dict[str, str | None]:
                 text=True,
                 timeout=120,
             )
-        #: fail loudly if OPSIN exits non-zero (JVM crash, classpath
+        # fail loudly if OPSIN exits non-zero (JVM crash, classpath
         # error, OOM) so regressions are distinguishable from parse failures.
         # Mirrors the peer helper at test_deterministic_output.py:263.
         if result.returncode != 0:

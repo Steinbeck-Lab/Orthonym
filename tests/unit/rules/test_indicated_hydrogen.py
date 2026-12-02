@@ -33,7 +33,7 @@ class TestNewFusedHeterocycleEntries:
             f"Dibenzofuran ({can}) should be in FUSED_HETEROCYCLE_DATA"
         )
         entry = FUSED_HETEROCYCLE_DATA[can]
-        # PIN carries the fusion descriptor ().
+        # PIN carries the fusion descriptor.
         assert entry["name"] == "dibenzo[b,d]furan"
 
     @pytest.mark.unit
@@ -45,7 +45,7 @@ class TestNewFusedHeterocycleEntries:
             f"Dibenzothiophene ({can}) should be in FUSED_HETEROCYCLE_DATA"
         )
         entry = FUSED_HETEROCYCLE_DATA[can]
-        # PIN carries the fusion descriptor ().
+        # PIN carries the fusion descriptor.
         assert entry["name"] == "dibenzo[b,d]thiophene"
 
     @pytest.mark.unit

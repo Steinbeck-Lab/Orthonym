@@ -67,7 +67,7 @@ from .skeletal_replacement import _A_CITATION_INDEX, REPLACEMENT_TERMS, _build_r
 _MAX_HEAVY_ATOMS = 120
 #: heterounits of the chain
 _MIN_HETEROATOMS = 4
-#: the replacement elements of the chain, and the order of their seniority ()
+#: the replacement elements of the chain, and the order of their seniority
 _E = frozenset(REPLACEMENT_TERMS) & frozenset({"O", "S", "Se", "Te", "N", "P", "Si", "Ge", "B"})
 _E_ORDER = tuple(sorted(_E, key=_A_CITATION_INDEX.__getitem__))
 #: a heteroatom that may end a chain
@@ -256,7 +256,7 @@ def _principal_kind(pendants) -> Optional[str]:
 def _suffix_ok(mol: Chem.Mol, cand: _Candidate) -> bool:
     """S2 and the unsaturation rule. Without a principal group a chain nitrogen is the principal amine, so the chain
     is refused. With -ol or -thiol a chain nitrogen is a skeletal atom. With -amine it is one only in the polyamine
-    of (':26400'): two NH2, one on each end of the chain, and every chain nitrogen of degree two;
+    of: two NH2, one on each end of the chain, and every chain nitrogen of degree two;
     -amine allows one NH2 per carbon and at most two. A suffix group and a multiple bond are not combined."""
     chain, pendants = cand.chain, cand.pendants
     kind = _principal_kind(pendants)
@@ -618,7 +618,7 @@ def _skeletal(mol: Chem.Mol, idx: int) -> bool:
 
 
 def _acylamino_name(mol: Chem.Mol, root: int, part: List[int]) -> Optional[str]:
-    """'formamido', 'acetamido', 'propanamido', ... for -NH-CO-R with R an unbranched saturated alkyl (
+    """ 'formamido', 'acetamido', 'propanamido', ... for -NH-CO-R with R an unbranched saturated alkyl (
     method (1), the Blue Book "Method (1) generates preferred IUPAC names"); None otherwise. ``part`` is the whole
     branch from the nitrogen ``root``: the nitrogen, the C=O carbon, its oxygen and the alkyl carbons only."""
     n = mol.GetAtomWithIdx(root)

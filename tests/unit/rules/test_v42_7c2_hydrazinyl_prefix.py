@@ -10,7 +10,7 @@ candidate declined and the molecule abstained. the Blue Book ``2-hydrazinylpyrid
 
 Hydrazine's senior skeletal element is **N** (top of the order
 ``N > ... > O > S > ... > C``). A ring is the senior parent over the 2-N hydrazine
-chain ONLY when it also holds N -- then 's ring-senior-to-chain tie-break
+chain ONLY when it also holds N -- then the rule's ring-senior-to-chain tie-break
 fires (pyridine / pyrimidine / pyrrole / dihydroimidazole -> ``2-hydrazinyl<ring>``).
 A ring whose senior element is JUNIOR to N is junior to the hydrazine chain, so
 hydrazine stays the PARENT and the PIN is ``<ring-yl>hydrazine``:

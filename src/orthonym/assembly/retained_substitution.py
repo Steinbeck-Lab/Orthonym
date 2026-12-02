@@ -6,13 +6,13 @@ Implements /02/03 via a pure functional transform ``NameTreeNode -> NameTreeNode
   - Per-Type runtime dispatch (..3): Type 1 unconditional, Type 2a
     principal-group-bound, Type 2b SMARTS closed-list, Type 2c per-entry-override-or-Type-3,
     Type 3 bare-only + locant_context.
-  - Multiplier-feedback after every swap (): re-derive the di<->bis multiplier
+  - Multiplier-feedback after every swap: re-derive the di<->bis multiplier
     on the swapped node via ``get_multiplier_prefix`` (which consults ``is_complex_substituent``)
     — never a static per-entry flag.
   - Re-alphabetization of the node whose prefixes changed, applied when that node is
     re-emitted: ``_alphabetize_prefixes`` (NOT a sibling-reorder at the swapped node's
     own level — the leaves-first walk re-alphabetizes a parent when the parent is visited).
-  - runtime OPSIN-RT cache (; memoized per ``(post_swap_subtree_str,
+  - runtime OPSIN-RT cache (memoized per ``(post_swap_subtree_str,
     pre_swap_canon)`` in a plain dict). On RT mismatch: silently keep systematic form +
     emit ``ControllerEvent(kind='swap_reject_rt_unsafe')``.
 

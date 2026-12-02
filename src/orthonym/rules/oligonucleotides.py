@@ -8,7 +8,7 @@ joined to the next by the locants of the phosphodiester, and the nucleoside name
 'cytidylyl'); "the substituent prefix name from inosinic acid is an exception; it is named inosinylyl".
 : "When a phosphorothioic acid is used (HS-P in place of HO-P), the prefix P-thio is added at the front
 of the name of the nucleotide": `2'-deoxy-P-thioguanylyl-(3'->5')-2'-deoxy-P-thiouridylyl-(3'->5')-2'-deoxyguanosine`,
-'deoxy' and 'thio' in alphanumerical order ('deoxy' is detachable and alphabetized,).
+'deoxy' and 'thio' in alphanumerical order ('deoxy' is detachable and alphabetized).
 INTRODUCTION: no PIN is identified for these compounds, so the name is a systematic one, never a PIN.
 
 The producer names what these names state and refuses all else (returns None, the caller keeps its other name):
@@ -167,7 +167,7 @@ def _chain(units: List[_Unit], follows: Dict[int, Tuple[int, bool]]) -> Optional
 
 
 def _prefixes(unit: _Unit, thio: bool) -> str:
-    """'2'-deoxy' and 'P-thio' in alphanumerical order in front of the stem ()."""
+    """ '2'-deoxy' and 'P-thio' in alphanumerical order in front of the stem."""
     parts = []
     if unit.sugar == "deoxy" and unit.stem != "thymidine":
         parts.append(("deoxy", "2'-deoxy"))

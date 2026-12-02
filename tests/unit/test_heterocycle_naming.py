@@ -119,7 +119,7 @@ class TestFiveMemberedAromaticHeterocycles:
     @pytest.mark.parametrize("smiles,expected", [
         # Single heteroatom
         ("c1ccoc1", "furan"),
-        #: N-H azoles carry the leading indicated hydrogen in the PIN.
+        # N-H azoles carry the leading indicated hydrogen in the PIN.
         ("c1cc[nH]c1", "1H-pyrrole"),
         ("c1ccsc1", "thiophene"),
         # Two heteroatoms - 1,3 arrangement
@@ -398,7 +398,7 @@ class TestMultipleSameHeteroatoms:
     @pytest.mark.unit
     @pytest.mark.parametrize("smiles,expected", [
         # Tetrazole - 4 nitrogens in 5-membered aromatic ring.
-        #: this tautomer is the 1H- form (OPSIN-RT verified).
+        # this tautomer is the 1H- form (OPSIN-RT verified).
         ("c1nnn[nH]1", "1H-tetrazole"),
     ])
     def test_multiple_nitrogen_aromatics(self, smiles, expected):
@@ -455,7 +455,7 @@ class TestEdgeCases:
             "c1cnc[nH]1",  # Different starting position
         ]
         for smiles in smiles_variants:
-            assert name_compound(smiles) == "1H-imidazole"  #: leading indicated-H
+            assert name_compound(smiles) == "1H-imidazole"  # leading indicated-H
 
 
 # =============================================================================

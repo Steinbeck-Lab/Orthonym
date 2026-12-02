@@ -398,7 +398,7 @@ def format_fg_prefix(prefix_form: str, locants: List[int], count: int) -> str:
         """Give ``_p`` its outermost enclosing marks — and only if it lacks them.
 
         -REGRESSION. Callers legitimately hand over a PRE-ENCLOSED prefix
-        (`:1693` passes ``f"({_oxa}imino)"`` verbatim), and such a prefix already
+        (passes ``f"({_oxa}imino)"`` verbatim), and such a prefix already
         satisfies `` (the Blue Book), verbatim: "*Parentheses
         are used around compound and complex
         prefixes; after the multiplicative prefixes 'bis', 'tris', etc.*"  The next
@@ -538,7 +538,7 @@ def format_fg_prefix(prefix_form: str, locants: List[int], count: int) -> str:
 def _name_amidine_chain_side(
     mol, n_idx: int, amidine_c: int, base: str
 ) -> Optional[str]:
-    """Amino-/imino-side prefix for a chain-terminal amidine ().
+    """Amino-/imino-side prefix for a chain-terminal amidine.
 
     ``base`` is 'amino' (single-bonded N) or 'imino' (double-bonded =N). Returns
     the BARE prefix — 'amino'/'imino' when the N is unsubstituted, else
@@ -1922,7 +1922,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
 
     # Collect all prefixes (FG prefixes + alkyl substituents)
     all_prefixes = []
-    #: N atoms of chain-terminal amidines whose 'amino'/'imino' prefixes
+    # N atoms of chain-terminal amidines whose 'amino'/'imino' prefixes
     # are emitted below — their substituent branches must be skipped by the
     # alkyl-substituent walk (else double-counted as (ethylamino)/(dimethylamino)).
     _amidine_excluded_n: Set[int] = group_nitrogens(features)   # (the N of an N-substituted principal group: its own)
@@ -2187,10 +2187,10 @@ def name_polyfunctional(features: Any) -> Optional[str]:
         # acyl-halide carbon is a chain member, expressed as 'oxo' (=O) +
         # 'halo' (X), NOT the 'carbonochloridoyl' prefix.  Blue Book worked
         # examples: "4-chloro-4-oxobutanoic acid" (PIN, line 5108),
-        # "3-chloro-3-oxopropanoic acid" (PIN, line 31531).  The
+        # "3-chloro-3-oxopropanoic acid" (PIN, the Blue Book). The
         # 'carbonochloridoyl' prefix is the PIN only on a RING parent (the
         # carbon cannot join the ring, e.g. "2-carbonochloridoylbenzoic acid",
-        # line 31533) — handled elsewhere; reached only for a carbon off the principal chain.
+        # the Blue Book) — handled elsewhere; reached only for a carbon off the principal chain.
         _ACYL_HALIDE_HALO = {
             'acid_fluoride': 'fluoro', 'acid_chloride': 'chloro',
             'acid_bromide': 'bromo', 'acid_iodide': 'iodo',
@@ -2204,7 +2204,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
         # e.g. COOH) is expressed as 'oxo' (=O) + 'amino' (-NH2) at that carbon's
         # locant -- '4-amino-4-oxobutanoic acid' (PIN) -- NOT the 'carbamoyl'
         # prefix (the non-PIN general form '3-carbamoylpropanoic acid', and the
-        # PIN only for a RING-attached amide, L30377 '2-carbamoylbenzoic acid').
+        # PIN only for a RING-attached amide, the Blue Book '2-carbamoylbenzoic acid').
         # Mirrors the acid-halide oxo+halo split above. Fires only when EVERY
         # primary-amide C is a chain member; else falls through to the carbamoyl
         # PREFIX_FORMS path (ring / off-chain case). SMARTS [CX3](=O)[NX3H2]:
@@ -2216,7 +2216,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
         # whose carbonyl C terminates an ACYCLIC chain parent (a senior group
         # present, e.g. COOH) is expressed as 'oxo' (=O) + 'hydroperoxy' (-OOH)
         # at that carbon's locant -- '6-hydroperoxy-6-oxohexanoic acid' (PIN,
-        # L30193: "the combination of the simple prefixes hydroperoxy and oxo ...
+        # the Blue Book: "the combination of the simple prefixes hydroperoxy and oxo ...
         # is used in preferred IUPAC names rather than ... carbonoperoxoyl-").
         # Mirrors the acid-halide oxo+halo and amide oxo+amino splits above.
         # Fires only when every peroxy-acid C is a chain member; else falls
@@ -2242,7 +2242,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
         # -CO-NH-R whose carbonyl C terminates an ACYCLIC chain parent (a senior
         # group present, e.g. COOH) is expressed as 'oxo' (=O) + the amino-side
         # prefix at that carbon's locant. The N-phenyl anilide's amino side is the
-        # retained 'anilino' -> '5-anilino-5-oxopentanoic acid' (PIN, L30392);
+        # retained 'anilino' -> '5-anilino-5-oxopentanoic acid' (PIN, the Blue Book);
         # a general N-alkyl gives '({alkyl}amino)'. NOT the 'N-...carbamoyl'
         # prefix (which mis-places the in-chain carbon; the old generic path even
         # walked the phenyl ring open to 'hexyl'). Mirrors the primary-amide
@@ -2267,7 +2267,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
         if _group_tertiary_amide(_amidine_excluded_n, all_prefixes, atom_to_locant, chain_set, fg_name, matches, mol):
             continue
 
-        #: a sulfonamide bonded to the chain via its N
+        # a sulfonamide bonded to the chain via its N
         # (R-SO2-NH-chain) is expressed by _check_for_acylamino as the
         # '(...sulfonamido)' prefix, NOT the 'sulfamoyl' FG prefix (which is the
         # S-attached orientation, chain-SO2-NH2). Skip the sulfamoyl prefix when
@@ -2410,7 +2410,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
                 _amidine_excluded_n.update(_hxc[1])
                 continue
 
-        #: an amidrazone attached to the chain via its AMINO
+        # an amidrazone attached to the chain via its AMINO
         # nitrogen (chain-N(H)-C(=N-NH2)-R) is expressed by _check_for_acylamino
         # as the '(...hydrazonamido)' prefix, NOT the C-attached
         # 'carbamohydrazonoyl' FG prefix. SMARTS [CX3](=[NX2][NX2,NX3])[NX3] ->
@@ -2698,7 +2698,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
     # designator is KEPT here for every chalcogen. v52 a review-fix a performance pass D5
     # restored it for thio after BB counter-examples that keep it on a
     # SPECIFIED tautomer: "[(thiocarboxy)oxy]methanethioic O-acid (PIN)"
-    #, "2-(thiocarboxy)benzene-1-carbothioic S-acid (PIN)",
+    # "2-(thiocarboxy)benzene-1-carbothioic S-acid (PIN)",
     # "carbonobromidothioic O-acid (PIN)". The same distinction holds
     # for Se/Te: the Blue Book drops the designator only where "the location of
     # the sulfur atoms is unknown" (vs '1,3-dithiodicarbonic
@@ -2707,7 +2707,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
     # O-acid' (R13), decided by the FG class (the structure), never by RT.
 
     # Get locants for principal group.
-    #: count ONLY the principal-group instances that actually sit on the
+    # count ONLY the principal-group instances that actually sit on the
     # PARENT CHAIN. An instance wholly off the chain (all its atoms outside
     # principal_chain) belongs to a substituent and is spelled by that
     # substituent's own name -- counting it in the suffix multiplicity
@@ -3587,7 +3587,7 @@ def _generate_alkyl_prefixes_for_polyfunctional(
             # own N-branch — see comment above.
             if _exclude_principal_amide and (_principal_amide_n & set(sub_atoms)):
                 continue
-            #: skip branches owned by the amidine amino/imino FG-prefix path.
+            # skip branches owned by the amidine amino/imino FG-prefix path.
             if _excl_branch & set(sub_atoms):
                 continue
             # Skip substituents whose ring atoms are handled by

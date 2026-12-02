@@ -35,7 +35,7 @@ Locant shape: ``int`` for ordinary atoms, ``(int, 'a')`` tuples for fusion
 carbons — the existing ``rules.locants._Locant`` type, so downstream consumers
 (``compare_locant_sets``, the cascade) are unchanged.
 
-Source: IUPAC 2013 Blue Book (the Blue Book ~line 12501);
+Source: IUPAC 2013 Blue Book (the Blue Book);
         / (anthracene/phenanthrene fixed numbering).
 """
 

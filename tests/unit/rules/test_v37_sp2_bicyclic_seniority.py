@@ -10,7 +10,7 @@ through to candidate/atom-index order -- a SMILES-atom-order artifact. The two
 atom-order permutations below are the SAME molecule and used to emit two different
 names.
 
-[BBv2:9789]: on a heteroatom locant-SET tie the senior element
+(the Blue Book): on a heteroatom locant-SET tie the senior element
 (O > S > Se > Te > N > P > ...) takes the LOWER locant. Pure spelling/PIN-preference
 fix; both spellings OPSIN-round-trip to the same structure, so 0-wrong holds either
 way (asserted below).

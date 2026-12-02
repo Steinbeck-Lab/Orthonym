@@ -30,7 +30,7 @@ NON_PIN = [
     ("14-oxatetradecyl", "14-oxatetradec"),
     ("3-hydroxy-9-oxanon-1-en-1-yl", "9-oxanon"),
     ("1-methyl-3-oxapropyl", "3-oxaprop"),
-    #: method (1) 'amino' + 'oxo' for a -CO-NH2 on a chain
+    # method (1) 'amino' + 'oxo' for a -CO-NH2 on a chain
     ("5-(carbamoylmethyl)furan-2-carboxylic acid", "carbamoylmethyl"),
     # 'formyl (preferred prefix) ... oxomethyl'
     ("{[(2,3-dichlorophenyl)amino]-oxomethyl}amino", "oxomethyl"),
@@ -160,7 +160,7 @@ PIN_FORMS = [
     "4H-pyrido[1,2-a]pyrimidin-4-one",
     "1H,3H-benzo[de][2]benzopyran-1,3-dione",         #
     "pyridin-2(1H)-one",
-    "1,2,5,6-tetrasilacyclooct-3-en-7-yne",          #, a triple bond
+    "1,2,5,6-tetrasilacyclooct-3-en-7-yne",          # a triple bond
     "4-(benzenesulfonyl)phenol",                     # a sulfone, not an ester
     "N,N-di(propan-2-yl)acetamide",
     "N-(2-hydroxyethyl)acetamide",

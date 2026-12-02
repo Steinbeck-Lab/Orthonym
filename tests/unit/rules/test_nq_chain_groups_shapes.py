@@ -203,7 +203,7 @@ def test_hydrazinyl_locants(smiles, root, parent, names, prefix):
 
 
 def test_an_ylidene_with_a_substituent_on_the_first_nitrogen_is_not_built():
-    """'ethylidene(methyl)hydrazinyl' is the form gives (no isomer), and OPSIN 2.9.0
+    """ 'ethylidene(methyl)hydrazinyl' is the form gives (no isomer), and OPSIN 2.9.0
     reads it as ethylidene on the methyl carbon (it parses to C(C)=CNN-), so no prefix is built
     and the host keeps its other spelling."""
     _, shape = _shape("CN(C)N=CC", 1, 0)

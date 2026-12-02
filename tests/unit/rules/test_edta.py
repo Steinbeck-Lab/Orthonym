@@ -20,7 +20,7 @@ PIN status is DERIVED from the two rules below, see the note at the example):
     ``2,2',2'',2'''-(ethane-1,2-diyldinitrilo)tetraacetic acid`` — the
     multiplicative form (FOUR acetic acid units), preferred over the
     glycine-based name ``N,N'-(ethane-1,2-diyl)bis[N-(carboxymethyl)glycine]``
-    (two units) by 's more-numerous-parent rule and 's
+    (two units) by the rule's more-numerous-parent rule and the rule's
     multiplicative>substitutive seniority. Cross-cited at the Blue Book
     with "". NB: the BB attaches no explicit ``(PIN)`` tag to
     either name in any of the four occurrences;

@@ -48,7 +48,7 @@ DEV_TARGETS = [  # milestone1500 (2) and dev2000 (5): terpenoids on the benzo[a]
 ]
 CLASS_TARGETS = [
     # Blue Book parents the older tables did not number (pentalene, dibenzo[b,d]furan
-    #, tetraphene)
+    # tetraphene)
     pytest.param('C12CC3CC(C1)CC2C3',
                  'octahydro-2,5-methanopentalene'),
     pytest.param('C12CC3CC(C1)C(C2)C3c1ccccc1',
@@ -59,7 +59,7 @@ CLASS_TARGETS = [
                  '1,4-dihydro-1,4-methanodibenzo[b,d]furan'),
     pytest.param('C12CCC(C3=CC=C4C=C5C=CC=CC5=CC4=C13)C2',
                  '1,2,3,4-tetrahydro-1,4-methanotetraphene'),
-    # phenanthridine, once the catalogue map is 's
+    # phenanthridine, once the catalogue map is the rule's
     pytest.param('C1=CC=CC2=NC=C3C4CCC(C3=C12)C4',
                  '7,8,9,10-tetrahydro-7,10-methanophenanthridine'),
     pytest.param('COC1=CC=CC(=C1)[C@H]2[C@@H]3[C@H]4CC[C@@H](C4)[C@H]3C5=C(N2)C=CC(=C5)C(=O)O',

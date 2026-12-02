@@ -45,7 +45,7 @@ PIN_ROWS = [
     ("ClCc1ccc(CCl)nc1", "2,5-bis(chloromethyl)pyridine"),
     ("CC(C)C1CCC(CC1)C(C)C", "1,4-di(propan-2-yl)cyclohexane"),          #
     # properfix a performance pass (review I1): a ring assembly is a simple component
-    #; the record must survive the merge path.
+    # the record must survive the merge path.
     ("OC(c1cccc(-c2ccccc2)c1)c1cccc(-c2ccccc2)c1",
      "di([1,1'-biphenyl]-3-yl)methanol"),                                 #
 ]

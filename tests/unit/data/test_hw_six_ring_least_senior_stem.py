@@ -10,13 +10,13 @@ Selecting Hantzsch-Widman names for six-membered rings":
     The stem is selected in accordance with the group to which the least senior
     heteroatom belongs."
 
-Table 2.5 (`:8259-8261`) -- note Bi is group 6A, not 6C:
+Table 2.5 -- note Bi is group 6A, not 6C:
 
     6A (O, S, Se, Te, Bi)                          ine    / ane
     6B (N, Si, Ge, Sn, Pb)                         ine    / inane
     6C (F, Cl, Br, I, P, As, Sb, B, Al, Ga, In, Tl) inine / inane
 
-Seniority for citation, (`:8284`): "their order of citation follows
+Seniority for citation,: "their order of citation follows
 the sequence: F, Cl, Br, I, O, S, Se, Te, N, P, As, Sb, Bi, Si, Ge, Sn, Pb, B,
 Al, Ga, In, Tl." The LEAST senior heteroatom is the one occurring LAST in it.
 
@@ -24,7 +24,7 @@ What was wrong: `hw_stems.get_hw_stem` chose the saturated 6-ring stem from the
 single `heteroatom` argument -- the MOST senior heteroatom -- and its caller
 (`rules/heterocycles.py:811-813`) passed `'N'` whenever nitrogen was present,
 else the most senior element. That is verbatim correct for 3-, 4- and 5-membered
-rings (`:8394`: "The stems 'iridine', 'etidine', and 'olidine'
+rings (: "The stems 'iridine', 'etidine', and 'olidine'
 are used when nitrogen atoms are present in the ring") and it coincides with the
 six-ring rule whenever the least senior heteroatom happens to share a group with
 the most senior one -- which is why `1,3-oxazinane` and `1,3-oxaselenane` were

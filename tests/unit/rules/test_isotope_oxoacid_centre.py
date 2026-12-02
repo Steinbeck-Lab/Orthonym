@@ -49,7 +49,7 @@ def test_the_nuclide_of_the_acid_centre_stands_before_the_suffix(smiles, expecte
     ("O[34S](=O)(=O)CC[34S](=O)(=O)O", "(34S2)ethane-1,2-disulfonic acid"),
 ])
 def test_a_nuclide_at_a_place_opsin_cannot_read_is_below_the_pin(smiles, best_effort_name):
-    """'methane(34S)sulfonyl chloride' is the PIN of the first row and OPSIN 2.9.0 does not read
+    """ 'methane(34S)sulfonyl chloride' is the PIN of the first row and OPSIN 2.9.0 does not read
     it; a multiplied suffix cites the descriptor inside the multiplied part, 'cyclohexane-1,1-di[(14C)carboxylic
     acid] (PIN)'. The front name round-trips and is kept below the PIN."""
     assert _tiered_namer("pin", "pin").name_tiered(smiles)["tier"] == "abstain"

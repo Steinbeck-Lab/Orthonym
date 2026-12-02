@@ -47,7 +47,7 @@ def test_a_substituent_cited_twice_in_one_scope_fails(name):
     "N,4-dimethyl-N-(3-methylphenyl)benzamide",                                   #
     "N,N,2-trimethyl-3-{4-methyl-3-[2-methyl-3-(methylamino)-3-oxopropyl]phenyl}propanamide",  #
     "N,N,N,1-tetramethylquinolin-1-ium-3-aminium",                                #
-    "4-[(2-hydroxyethyl)amino]-N-{2-[(2-hydroxyethyl)amino]ethyl}butanamide",     #, two scopes
+    "4-[(2-hydroxyethyl)amino]-N-{2-[(2-hydroxyethyl)amino]ethyl}butanamide",     # two scopes
     # the multiplied forms the engine writes
     "2-(4-methoxyphenyl)-N,2-dimethylpropanamide",
     "N,N,2-trimethylpropan-2-amine",
@@ -59,7 +59,7 @@ def test_a_substituent_cited_twice_in_one_scope_fails(name):
     "2-[(1R)-1-hydroxyethyl]-3-[(1S)-1-hydroxyethyl]pyridine",
     # a locanted word that is the first part of a compound word is not the simple prefix
     "8-hydroxy-4-methoxy-5-methoxycarbonyl-3-methyl-3,4-dihydro-1H-2-benzopyran-1-one",
-    # an isotopically modified prefix is another substituent ()
+    # an isotopically modified prefix is another substituent
     "2-(13C)methyl-3-methylpyridine",
     "(2R)-1-(131I)iodo-3-iodopropan-2-ol",
     # the same word in two scopes

@@ -3132,7 +3132,7 @@ def _aminium_or_azaniumyl(neutral_name: str, sites, mol) -> str:
         # lists '6 Cations' before '7 Acids' (the Blue Book), and a
         # carboxylic acid then becomes the 'carboxy' prefix "When another group
         # is present that has priority for citation as suffix" (
-        #; '4-carboxy-1-methylpyridin-1-ium chloride (PIN)'). So
+        # '4-carboxy-1-methylpyridin-1-ium chloride (PIN)'). So
         # the PIN is aminium-principal ('2-carboxy-N-methylethan-1-aminium'),
         # not '3-(methylazaniumyl)propanoic acid'; a carbon-substituted
         # azaniumyl prefix is not a PIN prefix either.
@@ -3580,7 +3580,7 @@ def route_charged(mol, style: str = 'pin') -> str:
                     mol, [c['atom_idx'] for c in sites['cations']])
                 if poly_yl:
                     return poly_yl
-            #: >= 2 terminal -N#N+ diazonium groups on ONE
+            # >= 2 terminal -N#N+ diazonium groups on ONE
             # ring parent -> 'ring-<locs>-bis(diazonium)' (N#[N+]c1ccc([N+]#N)cc1 ->
             # benzene-1,4-bis(diazonium)). _name_poly_diazonium severs every group,
             # names the ring parent, numbers the attachment set, and RT-gates the

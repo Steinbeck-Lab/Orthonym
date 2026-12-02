@@ -83,7 +83,7 @@ BOOK_PREFIXES = [
     ("OC[CH]C", "1-hydroxypropan-2-yl"),                                    #
     ("OCC[CH]C(C)O", "1,4-dihydroxypentan-3-yl"),                           #
     ("BrCC[CH]C(C)C", "1-bromo-4-methylpentan-3-yl"),                       #
-    ("CC(Br)[CH]C(C)Cl", "2-bromo-4-chloropentan-3-yl"),                    #, (m)
+    ("CC(Br)[CH]C(C)Cl", "2-bromo-4-chloropentan-3-yl"),                    # (m)
     ("CC[CH]CC(CC)CC(C)CC", "5-ethyl-7-methylnonan-3-yl"),                  #
     ("C=CC[CH]CC=C", "hepta-1,6-dien-4-yl"),
     ("OC[C](C)C", "1-hydroxy-2-methylpropan-2-yl"),

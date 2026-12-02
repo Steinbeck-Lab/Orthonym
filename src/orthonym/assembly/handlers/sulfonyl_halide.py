@@ -39,7 +39,7 @@ def _cite_chalcogen_descriptor(features: Any, name: str) -> str:
     The name is that of the acid-derived acyl group with the class word 'cyanide': E is a centre of the
     acid group of the parent, not of a 'sulfinyl' prefix of a sulfoxide, so its descriptor stands at the
     front of the acid-derived name even where the name cites locants, "The chirality symbols
-    'R' and 'S'" (the Blue Book, 'ethyl (R)-4-nitrobenzene-1-sulfinate (PIN)';, '(S)-
+    'R' and 'S'" (the Blue Book, 'ethyl (R)-4-nitrobenzene-1-sulfinate (PIN)'; '(S)-
     (methanesulfinyl)benzene (PIN)' is the sulfoxide, a prefix). ``_inject_stereo_if_missing`` cannot
     place it where the name has a numbered parent (its ring and chain scopes disagree) and the
     universal backstop (``namer._final_stereo_check``) fronts it but labels it below the PIN whenever

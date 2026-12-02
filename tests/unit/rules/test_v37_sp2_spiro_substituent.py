@@ -1,4 +1,4 @@
-"""' — spiro-VB substituent supplier: acyloxy ester must be named
+""" ' — spiro-VB substituent supplier: acyloxy ester must be named
 (threaded as a detachable prefix), never dropped or mis-spelled.
 
 RE-SCOPED from the refuted deep-VB-numbering task (SP2.0/rescope: 0/38 of the

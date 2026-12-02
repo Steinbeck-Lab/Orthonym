@@ -15,10 +15,10 @@ def _ring_atoms(m):
     ("Cc1ccoc1", "furan", "furana", 2),
     ("CC1CCNCC1", "piperidine", "piperidina", 2),
     ("CC1CCCCC1", "cyclohexane", "cyclohexana", 12),
-    ("Cc1cnoc1", "1,2-oxazole", "[1,2]oxazola", 1),      #: brackets round heteroatom locants
+    ("Cc1cnoc1", "1,2-oxazole", "[1,2]oxazola", 1),      # brackets round heteroatom locants
     ("Cc1ccc2ccccc2c1", "naphthalene", "naphthalena", 4),
     ("Cc1cnccn1", "pyrazine", "pyrazina", 4),
-    ("Cc1cc[nH]c1", "pyrrole", "pyrrola", 2),            #: the indicated hydrogen is cited apart
+    ("Cc1cc[nH]c1", "pyrrole", "pyrrola", 2),            # the indicated hydrogen is cited apart
 ])
 def test_amplificant_hydride(smiles, name, prefix, n_numberings):
     # the number of numberings is the order of the automorphism group of the hydride (RDKit, VERIFIED 2026-10-13)
@@ -47,6 +47,6 @@ def test_amplificants_that_decline(smiles):
     ("C1=CC=COC=C1", False),
 ])
 def test_a_hydride_with_a_saturated_ring_atom_needs_indicated_hydrogen(smiles, needs):
-    #: read from the structure, whatever the name says
+    # read from the structure, whatever the name says
     from orthonym.rules.phane_pin.amplificants import _needs_indicated_hydrogen
     assert _needs_indicated_hydrogen(mol(smiles)) is needs

@@ -119,7 +119,7 @@ def test_the_parent_component_is_isoquinoline_and_the_descriptor_is_3_2_e():
 
 
 def test_the_peripheral_numbering_follows_the_periphery():
-    #: consecutive locants are bonded around the periphery, and each
+    # consecutive locants are bonded around the periphery, and each
     # fusion carbon atom takes the number of the preceding nonfusion atom with a letter
     mol, at = _by_locant()
     order = ["1", "2", "3", "4", "4a", "5", "6", "7", "7a", "8", "8a", "9", "10", "11", "12",
@@ -136,7 +136,7 @@ MORPHINE = "CN1CC[C@]23c4c5ccc(O)c4O[C@H]2[C@@H](O)C=C[C@H]3[C@H]1C5"
 
 
 def test_the_methano_reading_wins_on_the_morphine_ring_system():
-    #, (b): the 17-atom four-ring parent with a methano
+    # (b): the 17-atom four-ring parent with a methano
     # bridge, not phenanthro[4,5-bcd]furan (15 atoms) with an azanoethano bridge
     mol = Chem.MolFromSmiles(MORPHINE)
     splits = selection.best_splits(mol, selection.ring_system(mol))

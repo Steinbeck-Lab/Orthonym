@@ -37,7 +37,7 @@ PINS = [
     ("OOC1(O)CCc2ccccc2C1", "2-hydroperoxy-1,2,3,4-tetrahydronaphthalen-2-ol"),   # -OH and -OOH on one ring carbon
     ("OOC1(O)CCCc2ccccc21", "1-hydroperoxy-1,2,3,4-tetrahydronaphthalen-1-ol"),
     # the suffix locant is cited inside a multiplicative name ('3,4'-disulfanediyldi(benzene-1-thiol)',
-    #; '4,4'-oxydi(benzene-1-sulfonic acid) (PIN)')
+    # '4,4'-oxydi(benzene-1-sulfonic acid) (PIN)')
     ("OOc1ccc(cc1)Oc1ccc(OO)cc1", "4,4'-oxydi(benzene-1-peroxol)"),
 ]
 

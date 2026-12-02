@@ -34,8 +34,8 @@ def test_other_cyclophanes(smiles):
 
 
 @pytest.mark.parametrize("smiles", [
-    "C1CCCCCc2ccccc2CCCCC1",                   #: dodecahydrobenzo[14]annulene is a fusion name
-    "C1CC2CCCC(C1)CCC1CCCC(C1)CC2",            #: no mancude ring, a von Baeyer PIN
+    "C1CCCCCc2ccccc2CCCCC1",                   # dodecahydrobenzo[14]annulene is a fusion name
+    "C1CC2CCCC(C1)CCC1CCCC(C1)CC2",            # no mancude ring, a von Baeyer PIN
     "C1Cc2cccc3cccc1c23",                      # acenaphthene: peri-fused
     "Oc1ccc2c3c1O[C@H]1[C@@H](O)CC[C@@]4(O)[C@@H](C2)N(CC2CCC2)CC[C@]314",   # a morphinan: bridged fused
     "CC1CCCC(=O)CCCC=Cc2cc(O)cc(O)c2C(=O)O1",  # zearalenone: benzene on adjacent atoms of the macrocycle
@@ -45,7 +45,7 @@ def test_other_cyclophanes(smiles):
     "c1cc2nc3ccc(nc4ccc(nc5ccc(nc1n2)[nH]5)n4)[nH]3",         # porphyrazine: nitrogen at the meso positions
     "C1=CC=C2C(=C1)C3=NC4=C5C=CC=CC5=C(N4)N=C6C7=CC=CC=C7C(=N6)N=C8C9=CC=CC=C9C(=N8)N=C2N3",   # phthalocyanine
     "c1ccc(-c2ccccc2)cc1",
-    #: a ring on adjacent atoms of each of two separate macrocycles is fused or
+    # a ring on adjacent atoms of each of two separate macrocycles is fused or
     # bridged fused, and the attachment atoms of different macrocycles are not compared
     "c12cc3c(cc1CCCCCCCCCC2)CCCCCCCCCC3",
     "c12ccc3c(c1CCCCCCCCCC2)CCCCCCCCCC3",

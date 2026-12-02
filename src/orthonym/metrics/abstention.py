@@ -135,7 +135,7 @@ def record_suppression(code: AbstentionCode, detail: Optional[str] = None,
     overridden (first-wins among themselves). Never raises.
     """
     try:
-        #: mirror into the candidate ledger BEFORE the first-writer-wins
+        # mirror into the candidate ledger BEFORE the first-writer-wins
         # logic below discards this event. That precedence rule is right for "which
         # site declined" and wrong for "what was thrown away" -- a suppression that
         # loses the race here still destroyed a candidate, and the ledger must see

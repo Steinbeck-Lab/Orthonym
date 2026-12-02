@@ -177,7 +177,7 @@ class TestAzoCollisions:
 
 
 # ===========================================================================
-# 2. Existing collision stability ()
+# 2. Existing collision stability
 # ===========================================================================
 
 class TestCarboxylicAcidAldehydeCollision:

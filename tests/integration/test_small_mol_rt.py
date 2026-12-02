@@ -181,7 +181,7 @@ class TestMissingSubstituent:
         """#35: CC(C)Cc1cccc(CC(C)C)c1O -> 2,6-bis(2-methylpropyl)phenol [RT]."""
         # 'Retained prefixes no longer recommended as approved prefixes'
         # (the Blue Book): '2-methylpropyl (preferred prefix) (not isobutyl)'.
-        assert name_compound("CC(C)Cc1cccc(CC(C)C)c1O") == "2,6-bis(2-methylpropyl)phenol"  #: phenol suffix routing
+        assert name_compound("CC(C)Cc1cccc(CC(C)C)c1O") == "2,6-bis(2-methylpropyl)phenol"  # phenol suffix routing
 
     def test_036_cyclohexyl_icosanoate(self):
         """#36: CCCCCCCCCCCCCCCCCCCC(=O)OC1CCCCC1 -> cyclohexyl icosanoate [RT].

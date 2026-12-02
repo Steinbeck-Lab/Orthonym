@@ -578,7 +578,7 @@ def select_parent_unified(
     else:
         label = "only candidate"
 
-    #: OFFER the ranked pool. ``_offer_rank == 0`` -> ``chosen`` IS
+    # OFFER the ranked pool. ``_offer_rank == 0`` -> ``chosen`` IS
     # ``best`` (byte-identical). A best-effort retry may force a junior member;
     # an out-of-range rank clamps to ``best`` so the offer can never fabricate a
     # parent that was not in the -ranked pool.

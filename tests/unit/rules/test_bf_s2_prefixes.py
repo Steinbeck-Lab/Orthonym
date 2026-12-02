@@ -34,7 +34,7 @@ def test_bridge_prefixes(smiles, name):
 
 
 def test_an_unsymmetric_composite_bridge_cites_its_first_atom_first():
-    #: locants "in the order expressed or implied by the name of the
+    # locants "in the order expressed or implied by the name of the
     # bridge" -- the O of '(epoxymethano)' on the first locant (as in
     # '7H-5,3-(epoxymethano)furo[2,3-c]pyran'); then prefers '1,4'
     # to '4,1', before places the methyl. OPSIN reads '2-methyl-...-4,1-

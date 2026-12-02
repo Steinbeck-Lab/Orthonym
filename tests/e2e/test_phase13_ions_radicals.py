@@ -13,7 +13,7 @@ from orthonym.namer import name_compound
 
 
 # =============================================================================
-#: Anion Naming
+# Anion Naming
 # =============================================================================
 
 class TestION01CarboxylateAnions:
@@ -83,7 +83,7 @@ class TestION01CarbanionAnions:
 
 
 # =============================================================================
-#: Cation Naming
+# Cation Naming
 # =============================================================================
 
 class TestION02AminiumCations:
@@ -169,7 +169,7 @@ class TestION02OniumCations:
 
 
 # =============================================================================
-#: Radical Naming
+# Radical Naming
 # =============================================================================
 
 class TestRAD01MonovalentRadicals:
@@ -248,7 +248,7 @@ class TestRAD01OxylRadicals:
 
 
 # =============================================================================
-#: Zwitterion Naming
+# Zwitterion Naming
 # =============================================================================
 
 class TestZWIT01AminoAcidZwitterions:
@@ -264,7 +264,7 @@ class TestZWIT01AminoAcidZwitterions:
 
 
 # =============================================================================
-#: Salt Naming (Compositional Nomenclature)
+# Salt Naming (Compositional Nomenclature)
 # =============================================================================
 
 class TestSALT01SimpleOrganicSalts:

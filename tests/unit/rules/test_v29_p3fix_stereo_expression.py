@@ -94,7 +94,7 @@ def ungated_namer(monkeypatch):
     ("C/C=C/C[AsH2]",  "(2E)-but-2-en-1-yl"),
     ("C/C=C\\C[AsH2]", "(2Z)-but-2-en-1-yl"),
     # Internal attachment: the free valence still takes the lowest locant
-    #, so the ene locant is 3 and the descriptor rides on it.
+    # so the ene locant is 3 and the descriptor rides on it.
     ("CC(/C=C/C)[AsH2]",  "(3E)-pent-3-en-2-yl"),
     ("CC(/C=C\\C)[AsH2]", "(3Z)-pent-3-en-2-yl"),
     # Two stereogenic double bonds -> one comma-joined block in locant order.

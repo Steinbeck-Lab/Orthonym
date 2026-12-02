@@ -24,7 +24,7 @@ The order, each step a whole criterion before the next, the first that differs d
 1. **Fewer constructs the engine records as not PIN** (:func:`non_pin_parts`, the fragments): a construction
    the Blue Book does not allow in a PIN, or allows only where no fusion or Hantzsch-Widman name exists
    ("Five-membered ring requirement", "When fusion names are not allowed, unsaturated von
-   Baeyer ring system names are preferred IUPAC names";, "Preferred IUPAC names
+   Baeyer ring system names are preferred IUPAC names"; "Preferred IUPAC names
    for heteromonocyclic rings with no more than ten ring members are Hantzsch-Widman names"; 'azamethane' is
    no Blue Book name (0 occurrences in the Blue Book), the one-atom nitrogen parent being azane
    "General rule for systematically naming cationic centers in parent hydrides"). A name that is built from a construction

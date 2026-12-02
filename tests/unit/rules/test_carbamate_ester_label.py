@@ -1,5 +1,5 @@
 """A carbamate ester that is the senior class is named as the ester (the Blue Book: "All preferred
-IUPAC names for esters are named by functional class nomenclature";, "9 Esters" above acid halides,
+IUPAC names for esters are named by functional class nomenclature"; "9 Esters" above acid halides,
 amides and ureas, nitriles, ketones, alcohols, amines and the heteroatom classes; '2-hydroxypropyl (2-aminoethyl)carbamate
 (PIN)'). A name on a junior parent with an '(alkoxycarbonyl)' prefix is correct but no PIN: the spelling check
 (validation/spelling/checks_carbamate_ester.py) lowers its label; the name is kept.

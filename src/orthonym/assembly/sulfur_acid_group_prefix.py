@@ -1,7 +1,7 @@
 """The prefix of a sulfur acid group cited as a substituent: 'sulfo', 'sulfino', 'sulfamoyl', 'chlorosulfonyl'.
 
 Appendix 2 (preferred prefixes marked *): 'sulfo* (when unmodified)' (the Blue Book), 'sulfino* (when
-unmodified)', 'aminosulfonyl = sulfamoyl* = sulfuramidoyl' (), 'phenylsulfamoyl*'
+unmodified)', 'aminosulfonyl = sulfamoyl* = sulfuramidoyl', 'phenylsulfamoyl*'
 , 'aminosulfinyl* (not sulfinamoyl)';: '-SO2-Cl chlorosulfonyl (preselected
 prefix)', '-S(=O)-Cl chlorosulfinyl (preselected prefix)'. The shared substituent namers had no case for a fragment
 rooted at such a sulfur and returned their 'substituent' sentinel, so a producer that names its prefixes through

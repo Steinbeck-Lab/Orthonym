@@ -349,7 +349,7 @@ def test_the_dione_element_gate_is_the_bluebook_class_not_the_hub_list():
 
 
 def test_a_three_oxo_hub_is_outside_the_count_window():
-    """The guard is a WINDOW (1..2), not ``>= 1``. Nothing in 's class has
+    """The guard is a WINDOW (1..2), not ``>= 1``. Nothing in the rule's class has
     three oxo groups on one mononuclear hub, so a third must fail closed.
 
     Built with an explicit RWMol because such a hub has no valid SMILES -- which

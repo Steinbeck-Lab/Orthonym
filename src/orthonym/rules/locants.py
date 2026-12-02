@@ -201,7 +201,7 @@ def compare_locant_sets(
     If all compared elements are equal, the shorter set wins (fewer locants
     needed means simpler name). If completely identical, returns 0.
 
-    a phase extension (): also accepts ``List[Tuple[int, str]]``
+    a phase extension: also accepts ``List[Tuple[int, str]]``
     with first-point-of-difference semantics for fusion atoms. When one
     list contains tuples and the other contains ints, all ints are coerced
     to ``(n, '')`` tuples internally — empty string sorts before any
@@ -289,7 +289,7 @@ def compound_aware_multibond_set(
 
     Unlike 's explicit "any number in parentheses is ignored"
     (-- a NAIVE cited-locant compare, i.e. ``compare_locant_sets`` on
-    ``sorted(min(a2l[a], a2l[b]) for a, b in bonds)``), 's own
+    ``sorted(min(a2l[a], a2l[b]) for a, b in bonds)``), the rule's own
     worked example for this criterion (bicyclo[8.3.1]tetradeca-4,6,10-
     trien-2-yne, PIN) is a COUNTER-EXAMPLE to that naive reading:
     the REJECTED numbering (``...-1(13),4,6-trien-8-yne``) has a lower
@@ -298,7 +298,7 @@ def compound_aware_multibond_set(
     sorting, so a bond needing a compound locant never wins a rank
     position on the strength of its numerically-low cited half -- "the
     seniority of single locants over compound locants ... extended to von
-    Baeyer systems" (BBv2 Note at) applied as the tie-break within
+    Baeyer systems" (a note of the Blue Book) applied as the tie-break within
     this SET.
 
     Returns a tuple of ``(is_compound, cited_locant)`` pairs, sorted --

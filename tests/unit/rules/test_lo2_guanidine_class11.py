@@ -1,9 +1,9 @@
 """LO2: an acyclic guanidine is a class-11 parent, senior to the groups from hydrazides down.
 
 SENIORITY ORDER FOR CLASSES, Table 4.1 "General compound classes listed in decreasing
-order of seniority" (the Blue Book): ":18184 11 Amides [in the order of the
-corresponding acids ...]", ":18187 14 Nitriles", ":18188 15 Aldehydes", ":18189 16 Ketones",
-":18190 17 Hydroxy compounds", ":18192 19 Amines". under "
+order of seniority" (the Blue Book): "11 Amides [in the order of the
+corresponding acids ...]", "14 Nitriles", "15 Aldehydes", "16 Ketones",
+"17 Hydroxy compounds", "19 Amines". under "
 Guanidine and its derivatives": "In the presence of a characteristic group having
 seniority over guanidine (see item 11 in), the following prefixes are used", so
 guanidine itself stands at item 11, as urea does (the PIN class

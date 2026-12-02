@@ -413,10 +413,10 @@ def _get_non_principal_terminal_carbons(
     # On a CHAIN parent a non-principal acyl halide keeps its carbon IN the
     # chain, expressed as 'oxo' (=O) + 'halo' (X): Blue Book worked
     # examples — "methyl 4-chloro-4-oxobutanoate" (PIN, line 5108),
-    # "3-chloro-3-oxopropanoic acid" (PIN, line 31531) — NOT the longer-prefix
+    # "3-chloro-3-oxopropanoic acid" (PIN, the Blue Book) — NOT the longer-prefix
     # "...carbonochloridoyl...".  (The 'carbonochloridoyl'/'chlorocarbonyl'
     # prefix IS the PIN only on a RING parent, e.g. "2-carbonochloridoyl-
-    # benzoic acid" line 31533, where the carbon cannot be a ring member; that
+    # benzoic acid" the Blue Book, where the carbon cannot be a ring member; that
     # path does not use chain enumeration so it is unaffected.)
     _TERMINAL_C_FGS = {
         'carboxylic_acid': 0,
@@ -426,7 +426,7 @@ def _get_non_principal_terminal_carbons(
         # "4-amino-4-oxobutanoic acid" (PIN) -- NOT the longer 'carbamoyl' prefix
         # (the general/non-PIN alternative "3-carbamoylpropanoic acid", and the PIN
         # only on a RING parent where the carbon cannot join the ring,
-        # "2-carbamoylbenzoic acid" L30377; ring parents do not use chain
+        # "2-carbamoylbenzoic acid" the Blue Book; ring parents do not use chain
         # enumeration so they are unaffected). Mirrors the acid-halide (oxo+halo)
         # and amidine (amino+imino) decisions above/below; the chain-end oxo+amino
         # split is emitted in rules/polyfunctional.py.
@@ -1176,7 +1176,7 @@ def find_principal_chain(
             name_substituent_for_ordering,
         )
 
-        #: `oriented` is the chain read via the SAME full cascade `_compute_sub_locant_score` uses
+        # `oriented` is the chain read via the SAME full cascade `_compute_sub_locant_score` uses
         # (PCG -> multiple-bonds -> double-bonds -> substituents), not just the PCG, so the citation-order
         # tie-break is read in one consistent orientation (`_cascade_reverse`, applied by the memo below); and
         # use the chain-enumeration boundary `combined_exclude` (chain set + the non-principal FG terminal
@@ -1443,7 +1443,7 @@ def principal_chain_with_ring_prefixes(features) -> Optional[List[int]]:
     (the Blue Book) 'The preferred IUPAC name is based on the senior
     parent structure that has the maximum number of substituents cited as prefixes'
     (the hydro prefixes excepted, as the rule says); its example (4),
-    counts the ring substituent of the parent chain;
+    counts the ring substituent of the parent chain
     . With the ring atoms left out of the count, two chains of the same
     length bearing one prefix each tie and the input's atom order decides:
     ``COC(=O)C(C)Cc1ccccc1`` (methyl 2-methyl-3-phenylpropanoate, the PIN) gave

@@ -149,7 +149,7 @@ def test_pin_names_are_unchanged(smiles, pin):
 # A bond-shift partner is a different drawing with the same standard InChI: the builder names the
 # partner ('1-methylheptalene' for the drawing whose own name is '5-methylheptalene'), OPSIN reads
 # it back to the InChI of the input, and the offer would label it a PIN (
-#: such isomers are told apart by the Δ descriptor). The read-back is the same drawing.
+# such isomers are told apart by the Δ descriptor). The read-back is the same drawing.
 BOND_SHIFT_ROWS = [
     ("CC1=C2C=CC=CC=C2C=CC=C1", "5-methylheptalene", "1-methylheptalene"),
     ("CC1=C2C=C3C=CC=C3C=C2C=C1", "3-methyl-s-indacene", "1-methyl-s-indacene"),

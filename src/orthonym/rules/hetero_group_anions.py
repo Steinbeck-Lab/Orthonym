@@ -55,7 +55,7 @@ def hetero_group_chalcogenide(mol, style: str = 'pin') -> str:
 def hetero_group_chalcogenide_spellings(mol, style: str = 'pin') -> list:
     """Every spelling of the anion that reads back to ``mol`` itself, the preferred first: for a carbon-free oxoacid group
     the retained prefix ('sulfinooxidanide' for HSO3-: 'sulfino', "Retained traditional prefixes",
-    the Blue Book, ":17971 sulfino (preselected prefix)"), then the group named by the substituent namers
+    the Blue Book, "sulfino (preselected prefix)"), then the group named by the substituent namers
     ('(1-hydroxy-2-oxa-1-thiaeth-1-en-1-yl)oxidanide', the spelling these anions shipped with), then the anions of one
     carbon-free centre (``one_centre_chalcogenides``). A caller that offers spellings (``adducts._component_spellings_once``)
     offers them in this order, so a mixture whose join the first one does not repair keeps the next one."""

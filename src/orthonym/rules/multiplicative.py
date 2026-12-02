@@ -58,9 +58,9 @@ SATURATION_PREFIXES = [
 # IUPAC the divalent -S- multiplicative group is the preselected
 # prefix "sulfanediyl"; the legacy "thio" is deprecated (Blue Book).
 # The two-identical-ring monosulfide PIN is the *multiplicative* name, e.g.
-# c1ccccc1Sc1ccccc1 -> "1,1'-sulfanediyldibenzene" (Blue Book line 27826:
+# c1ccccc1Sc1ccccc1 -> "1,1'-sulfanediyldibenzene" (Blue Book the Blue Book:
 # "1,1'-sulfanediyldibenzene (PIN) (not 1,1'-thiodibenzene)"), parallel to the
-# "1,1'-oxydibenzene" PIN (line 23921); the -O-O- / -S-S- analogues are likewise
+# "1,1'-oxydibenzene" PIN (the Blue Book); the -O-O- / -S-S- analogues are likewise
 # multiplicative PINs (see the two-atom bridge table below for their cites).
 _SINGLE_ATOM_BRIDGES: Dict[str, str] = {
     "O": "oxy",
@@ -77,7 +77,7 @@ _TWO_ATOM_BRIDGES = [
     # prefix table marks it so: `| ethene-1,2-diyl* (not<br>vinylene) | -CH=CH- |
     # |` (`the Blue Book`), and the stilbene entry gives the PIN
     # outright: `stilbene (ring substitution only) 1,1'-(ethene-1,2-diyl)dibenzene
-    # (PIN)` (`:16615`).  The bridge carries locants, so the generic enclosure leg
+    # (PIN)`. The bridge carries locants, so the generic enclosure leg
     # in `_assemble_multiplicative_name` parenthesises it, reproducing that PIN
     # exactly.
     ("C", "C", 1, 1, "ethene-1,2-diyl"),   # CH=CH
@@ -390,7 +390,7 @@ def _try_central_arene_acyclic_arms(mol) -> Optional[str]:
         return None
 
     # Mononuclear units (methanol) omit the meaningless '1' locants
-    #; locant-bearing unit names take parentheses.
+    # locant-bearing unit names take parentheses.
     if attach_locant is None:
         locant_prefix = ""
     else:
@@ -1308,8 +1308,8 @@ def _try_linked_phosphonic_acids(mol) -> Optional[str]:
     suffix method 'has been rejected'; "ethylphosphonic acid (PIN) (not
     ethanephosphonic acid)"). Two or more phosphonic acid groups on one carbon
     linking group are identical parent structures joined by a di- or polyvalent
-    group: multiplicative nomenclature, -- ':5854
-    [azanediylbis(methylene)]bis(phosphonic acid) (PIN)', ':35472
+    group: multiplicative nomenclature, -- '
+    [azanediylbis(methylene)]bis(phosphonic acid) (PIN)', '
     (naphthalene-2,6-diyl)bis(phosphonous acid) (PIN)', 'bis(phosphonic
     acid) ... describes two phosphonic acids ... diphosphonic acid describes the
     acid (HO)(O)PH-O-PH(O)(OH)'. The linking group is named as a substituent
@@ -3184,7 +3184,7 @@ def name_multiplicative(mol) -> Optional[str]:
         return result
 
     # Acyclic identical functional parents bridged by a divalent heteroatom
-    #: OCCSCCO -> 2,2'-sulfanediyldi(ethan-1-ol). Runs before the
+    # OCCSCCO -> 2,2'-sulfanediyldi(ethan-1-ol). Runs before the
     # >=2-ring gate below (which only guards the ring-system bridge logic).
     # Tightly fail-closed so it never preempts an ester (Risk R1).
     result = _try_acyclic_heteroatom_bridge(mol)
@@ -3277,7 +3277,7 @@ def name_multiplicative(mol) -> Optional[str]:
         return result
 
     # v50 A4: pnictogen siblings of the two Group-14 handlers above
-    #: a carbon-chain central group bearing >=2 bare phosphane/
+    # a carbon-chain central group bearing >=2 bare phosphane/
     # arsane units -> (butane-1,2,4-triyl)tris(phosphane); a benzene central
     # group bearing >=2 bare units -> (1,2-phenylene)bis(arsane).  Both run
     # before the >=2-ring gate (the central group is acyclic / a single ring).
@@ -4956,7 +4956,7 @@ _P1634_PARENS_SUFFIXES = (
 # multiplicative name the attachment is a second substituted position of the
 # unit, so the suffix locant is cited: '2,2'-sulfanediyldi(cyclopentane-1-thiol)
 # (PIN)' (the Blue Book), '3,4'-disulfanediyldi(benzene-1-thiol)'
-#, 'di(cyclohexane-1-carboxylic acid)'. Longest
+# 'di(cyclohexane-1-carboxylic acid)'. Longest
 # suffix first ('thiol' and 'peroxol' before 'ol'); only a cycloalkane or benzene stem, so the
 # retained 'phenol' and 'aniline' never match.
 _P1634_LOCANT_OMITTED_SUFFIXES = ('selenol', 'tellurol', 'peroxol', 'thiol', 'amine', 'ol')

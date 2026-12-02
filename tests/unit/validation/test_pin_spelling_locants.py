@@ -9,7 +9,7 @@
   when both rankings agree.
 * all locants of a unit or none ('2-chloroethan-1-ol' is the PIN, not
   '2-chloroethanol'); a multiplied simple prefix with another number of locants.
-*,.2,.3,.5,.6 omitted locants.
+* .2,.3,.5,.6 omitted locants.
 """
 import pytest
 
@@ -51,7 +51,7 @@ def test_the_rules_are_registered():
     ("CC(C)(Cl)Cl", "2-dichloropropane", "P-14.3.3"),
     ("C1CSC(C(F)(F)C(F)(F)C(F)(F)F)(N2CCOCC2)S1", "4-(4-heptafluoropropyl-1,3-dithiolan-4-yl)morpholine",
      "P-14.3.3"),                                                  # pubchem10k
-    #; "'ethanide' not 'ethyl anion' for CH3-CH2"
+    # "'ethanide' not 'ethyl anion' for CH3-CH2"
     ("[CH2-]C", "ethan-1-ide", "P-14.3.4.2"),
 ])
 def test_a_spelling_that_breaks_the_rule_fails(smiles, name, rule):

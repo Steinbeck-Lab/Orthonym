@@ -265,7 +265,7 @@ def name_sulfate_ester(mol, sulfur_idx: int) -> Optional[str]:
                    for ob in owner_c.GetBonds()):
                 # The owner root is a carbonyl carbon -> an ACYL group
                 # (R-C(=O)-O-SO2-OR'). That is a mixed carboxylic/sulfuric
-                # ANHYDRIDE, not a sulfate ester -- 's
+                # ANHYDRIDE, not a sulfate ester -- the rule's
                 # ester owners are alkyl/aryl groups only. Fail closed on
                 # the whole molecule rather than mis-name it as a sulfate
                 # ester ('acetyl methyl sulfate'); this defers to whatever

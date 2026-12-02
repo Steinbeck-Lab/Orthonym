@@ -6855,7 +6855,7 @@ OPSIN_ARYL_GROUPS: Dict[str, dict] = {
         'is_pin': False,
     },
     'c1ccc2cocc2c1': {
-        'names': ['2-benzofuran'],  # PIN (Blue Book line 11829); isobenzofuran/benzo[c]furan non-PIN
+        'names': ['2-benzofuran'],  # PIN (Blue Book the Blue Book); isobenzofuran/benzo[c]furan non-PIN
         'smiles': 'c1ccc2cocc2c1',
         'labels': '1/2/3/3a/4/5/6/7/7a',
         'type': 'ring',

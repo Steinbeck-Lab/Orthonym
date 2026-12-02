@@ -636,7 +636,7 @@ def _acyl_group_prefix(mol, carbonyl_c: int, parent_idx: int, acyl_atoms,
             named = _ring_nitrogen_carbonyl(mol, carbonyl_c, parent_idx, acyl)
             if named:
                 return with_derivation(named, acyl_derivation(mol, carbonyl_c, acyl))
-            #: a monovalent group added to the divalent acyl group
+            # a monovalent group added to the divalent acyl group
             # 'carbonyl' by concatenation, '(azetidin-1-yl)carbonyl'
             ring_name = name_part(rest, yi)
             if not ring_name:
@@ -694,7 +694,7 @@ def _is_acyl_carbon(mol, idx: int) -> bool:
 
 
 def _ring_nitrogen_carbonyl(mol, carbonyl_c: int, parent_idx: int, acyl) -> Optional[str]:
-    """'<ring>-<n>-carbonyl' for -CO-N< of a ring (on the acid
+    """ '<ring>-<n>-carbonyl' for -CO-N< of a ring (on the acid
     '<ring>-<n>-carboxylic acid', 'pyrrolidine-1-carboxylic acid (PIN)'), named as
     the acid R-N-CO-OH and kept only when OPSIN reads the acid name back to it
     (``substituent_naming.fragment_acid_name_verified``)."""
@@ -776,7 +776,7 @@ def hetero_roots_composable(mol, path, group_leaves: bool = True,
     is cut at its first oxygen (``group_leaves``; without it the chain stays): that oxygen roots
     the group '(R)peroxy' / 'hydroperoxy'
     (``hetero_group_prefixes``; the Blue Book "'R′-peroxy' (not R′-dioxy)",
-    '(methylperoxy)ethane (PIN)',). (An -SS- link is cut:
+    '(methylperoxy)ethane (PIN)'). (An -SS- link is cut:
     '[(R)sulfanyl]sulfanyl' reads back, the book's 'R-disulfanyl' of the same rule is not
     built either; residual.) With ``ps_groups`` the centre of a phosphorus or sulfur oxoacid
     group and the O or NH that links one to the path root a prefix of their own

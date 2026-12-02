@@ -75,7 +75,7 @@ def test_a_word_block_is_not_read_in_another_word(name, smiles):
 
 
 def test_a_retained_inositol_name_has_no_group_form():
-    """'myo-inositol' names a hexol; no parser reads 'myo-inosityl' (gives no group form)."""
+    """ 'myo-inositol' names a hexol; no parser reads 'myo-inosityl' (gives no group form)."""
     from orthonym.decomposition.fragment_assembly import _alcohol_to_alkyl
     assert _alcohol_to_alkyl("myo-inositol") == "myo-inositol"
     assert _alcohol_to_alkyl("ethanol") == "ethyl"

@@ -18,7 +18,7 @@ accommodated afterwards:
   groups" ('7H-1-benzopyran-7-one (PIN)', '2H,7H-pyrano[2,3-b]pyran-2,7-dione (PIN)'
   ); the others go "to the lowest nonfusion peripheral atom";
   when there are fewer.
--, 'added indicated hydrogen' for the groups no indicated
+- 'added indicated hydrogen' for the groups no indicated
   hydrogen accommodates, "cited in parentheses after the locant of the structural feature",
   "preferred over the use of nondetachable hydro prefixes"; none for a
   pair of groups that "simply removes a double bond".
@@ -130,7 +130,7 @@ def added_text(rh: RingHydrogen, atom_to_locant: Dict[int, Any]) -> str:
 
 
 def hydro_text(rh: RingHydrogen, atom_to_locant: Dict[int, Any]) -> Optional[str]:
-    """'' or '7,8-dihydro' (None: a count with no multiplying prefix).:
+    """ '' or '7,8-dihydro' (None: a count with no multiplying prefix).:
     "If indicated hydrogen atoms are present in a name, the 'hydro' prefixes precede them"."""
     from .bridged_fused_pin import hydro
     return hydro.hydro_text(rh.state, rh.hydro, atom_to_locant, rh.indicated, rh.groups)

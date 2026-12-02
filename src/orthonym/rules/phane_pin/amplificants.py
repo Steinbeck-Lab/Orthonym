@@ -313,7 +313,7 @@ def indicated_numberings(hydride: AmplificantHydride) -> Tuple[Mapping[int, _Loc
     determined primarily by the numbering rules that apply to the parent name from which the amplification prefix is
     derived. When there is a choice, the general rule of lowest locants is used"): of the valid numberings those that
     give the indicated hydrogen the lowest locants, because the indicated hydrogen belongs to the parent
-    name and the attachment locants are compared among the numberings that remain. The book's `:19325` is
+    name and the attachment locants are compared among the numberings that remain. The book's is
     ``1^2H-1(6)-pyrana-...``, not ``1^6H-1(2)-pyrana-...``. All valid numberings for a ring with no indicated hydrogen."""
     cached = hydride.__dict__.get("_indicated_numberings")
     if cached is None:

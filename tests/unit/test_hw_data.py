@@ -53,7 +53,7 @@ class TestHWPrefixes:
 
     @pytest.mark.unit
     def test_mercury_is_deleted_from_hantzsch_widman(self):
-        """[BBv2:8218]: "... and mercury has been deleted."
+        """(the Blue Book): "... and mercury has been deleted."
 
         This case used to assert ``get_hw_prefix('Hg') == 'mercura'``. The Blue
         Book removed mercury from the Hantzsch-Widman system, and Hg is in
@@ -105,7 +105,7 @@ class TestHeteroatomPriority:
         ('Al', 15),   # ERRATA-01: added per expansion
         ('Ga', 16),   # ERRATA-01: added per expansion
         # -T2b: In and Tl complete Table 2.4's own seniority order, whose
-        # last four entries are Al > Ga > In > Tl [BBv2:8244-8248]. They were
+        # last four entries are Al > Ga > In > Tl (the Blue Book). They were
         # missing while B..Ga were present, so both fell through to 999 and TIED
         # with each other -- and ``sort_heteroatoms_by_priority`` is a stable sort
         # over a list built by iterating a set, so the tie made the citation

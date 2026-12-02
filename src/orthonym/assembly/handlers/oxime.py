@@ -260,7 +260,7 @@ def _insert_n_hydroxy(sub: str, token: str = "N-hydroxy") -> Optional[str]:
 
 
 def _insert_n_hydroxy_unlocanted(sub: str, token: str) -> Optional[str]:
-    """'N-hydroxy' among the locant-free prefixes of a one-carbon imine parent, in alphanumerical order (
+    """ 'N-hydroxy' among the locant-free prefixes of a one-carbon imine parent, in alphanumerical order (
     the carbon of 'methanimine' holds no hydrogen, so its prefixes cite no locant):
     '(4-chlorophenyl)(phenyl)methanimine' -> '(4-chlorophenyl)-N-hydroxy(phenyl)methanimine', as the imine
     producer writes '(4-chlorophenyl)-N-methyl(phenyl)methanimine' (cites this oxime). A
@@ -434,7 +434,7 @@ def _n_hydroxy_imine(sub: str, groups: int) -> Optional[str]:
         # acids -> '1-nitropropan-1-imine' etc.) -- insert 'N-hydroxy' alphanumerically
         # among its prefixes. Fail-closed to the functional-class oxime otherwise.
         return _insert_n_hydroxy(sub)
-    # two oximes: the nitrogens carry the locants of the suffix (':38472 N2,N3-dihydroxy')
+    # two oximes: the nitrogens carry the locants of the suffix ('N2,N3-dihydroxy')
     found = _DIIMINE_SUFFIX_RE.search(sub)
     if not found:
         return None

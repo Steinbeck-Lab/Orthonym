@@ -87,7 +87,7 @@ _HALO_ALKOXY_RE = re.compile(
 # 'ethoxy', 'propoxy', 'butoxy' and 'phenoxy' "are fully substitutable (with the exception
 # of tert-butoxy) and are considered as simple prefixes" ('methoxy' is a simple
 # prefix). One of them carrying a substituent prefix is a compound prefix (
-#, "a simple substituent group ... to which is attached one or more simple
+# "a simple substituent group ... to which is attached one or more simple
 # substituent groups"), which takes parentheses: '1-(chloromethoxy)-4-
 # nitrobenzene (PIN)', '[2-(carboxymethoxy)ethoxy]acetic acid',
 # '1-methoxy-2-(2-methoxyethoxy)ethane (PIN)'. Without a locant the digit test
@@ -102,7 +102,7 @@ _HALO_ALKOXY_RE = re.compile(
 # ('[(4-methylphenyl)methoxy]benzene').
 #
 # ONE rule. "Substituted" is the question is_substituted_substituent answers (
-#, "any component which is substituted automatically requires use of the
+# "any component which is substituted automatically requires use of the
 # multiplicative forms 'bis', 'tris', etc."), and the same answer decides the enclosing marks
 # here (needs_brackets, is_complex_substituent) and in enclose_if_compound /
 # format_substituent_prefix. So is_substituted_contracted_alkoxy is that predicate
@@ -457,7 +457,7 @@ _COMPOUND_HETEROATOM_AMINO_PREFIXES = frozenset({
     # W3-P11: -O-NO2 nitrooxy is a compound (acyl-on-oxy)
     # preselected prefix -> enclosing marks: '3-(nitrooxy)propanoic acid'.
     'nitrooxy',
-    #: the oxime prefix =N-OH 'hydroxyimino' is a compound
+    # the oxime prefix =N-OH 'hydroxyimino' is a compound
     # substituent (hydroxy on imino) and takes enclosing marks. The
     # polyfunctional acyclic path already wrapped it via format_fg_prefix, but the
     # ring/seniority composer path emitted it BARE ('4-hydroxyimino-...' instead
@@ -1172,7 +1172,7 @@ def needs_brackets(name: str) -> bool:
     if _HALO_ALKOXY_RE.match(name_lower):
         return True
     # Any other substituent prefix on a retained contracted alkoxy is compound too
-    #: '(methoxymethoxy)', '(phenylmethoxy)'.
+    # '(methoxymethoxy)', '(phenylmethoxy)'.
     if is_substituted_contracted_alkoxy(name_lower):
         return True
 
@@ -1258,7 +1258,7 @@ def needs_brackets(name: str) -> bool:
         if rest == "oxy" or rest in _COMPOUND_S_SUFFIXES_COMPLEX:
             return True
 
-    #: the alkoxycarbonyl / alkoxycarbonimidoyl compound-acyl
+    # the alkoxycarbonyl / alkoxycarbonimidoyl compound-acyl
     # family is a SUBSTITUTED acyl prefix (an alkoxy on -CO-/-C(=NH)-) and takes
     # enclosing marks — '4-(methoxycarbonyl)benzoic acid',
     # '4-(methoxycarbonimidoyl)benzoic acid'. This mirrors composer's local
@@ -1269,7 +1269,7 @@ def needs_brackets(name: str) -> bool:
     if name_lower.endswith("oxycarbonyl") or name_lower.endswith("oxycarbonimidoyl"):
         return True
 
-    #: a SUBSTITUTED alkyl whose substituent is itself a '-yl'
+    # a SUBSTITUTED alkyl whose substituent is itself a '-yl'
     # group — a cyclic-substituent-on-alkyl such as 'cyclohexylmethyl' (=
     # cyclohexyl + methyl) or 'phenylmethyl' — is a compound substituent and
     # takes enclosing marks. Without this the digit/hyphen/FG-prefix tests above
@@ -1825,7 +1825,7 @@ def is_complex_substituent(name: str) -> bool:
     # a phase assembly/parenthesisation fix: without this,
     # coupling the paren/bis decision to is_complex_substituent over-parenthesised
     # tert-butyl. The leading-digit case above still catches genuine compounds.
-    #: the strip is the SHARED primitive, not an inline copy.
+    # the strip is the SHARED primitive, not an inline copy.
     if has_structural_hyphen(name):
         return True
     # Check for embedded multiplier + substituent name patterns (IUPAC)
@@ -2009,15 +2009,15 @@ def is_complex_substituent(name: str) -> bool:
 # can supply it and the two name-level carve-outs are applied on top:
 #
 #   1. RETAINED SPELLINGS.  `tert-butyl` is branched in the graph, yet
-# (`:7033`) lists it verbatim among the "*unsubstituted
+# lists it verbatim among the "*unsubstituted
 #      prefixes, such as ethyl or tert-butyl*" taking `di` — `di-*tert*-butyl`
-#      (`:7070`), `1,2-di-*tert*-butylbenzene (PIN)` (`:25717`).  One connection
+# `1,2-di-*tert*-butylbenzene (PIN)`. One connection
 #      table therefore has two valid names on OPPOSITE sides of the rule: the
 #      retained `tert-butyl` takes `di-`, its systematic synonym
 #      `2-methylpropan-2-yl` takes `bis`.  `benzyl` is the same case
 # (`### Retained prefixes that are preferred prefixes`,
-#      `:16272`; `dibenzyl` inside a PIN at `:23258`) and is even simpler,
-# because `:24420` forbids substituting it at all, so can never
+# `dibenzyl` inside a PIN at) and is even simpler,
+# because forbids substituting it at all, so can never
 #      fire on the spelling.
 #   2. WHICH ATOM IS THE PARENT.  The same O-CH3 fragment is `methoxy` (a simple
 #      retained contracted prefix, `di`) when the oxygen is the attachment, and
@@ -2044,11 +2044,11 @@ def is_complex_substituent(name: str) -> bool:
 # characteristic group as a prefix.  Cycle-free: `rules/seniority` imports
 # nothing from `orthonym`, and `rules/__init__` imports only from it.
 #
-# `**P"16.3.3**`(b) (`:7067`, continuing at `:7094`) puts these on the BASIC
+# `**P"16.3.3**`(b) (continuing at) puts these on the BASIC
 # multiplier: "*simple substituent prefixes, including parent hydrides with 'ene'
 # and 'yne' endings (without locants), and characteristic groups*" — verbatim
-# `diimino` (`:7072`), `dibromo` (`:7073`), and `1,4-dinitrosobenzene (PIN)`
-# under `## Nitro and nitroso compounds` (`:25943`).
+# `diimino`, `dibromo`, and `1,4-dinitrosobenzene (PIN)`
+# under `## Nitro and nitroso compounds`.
 #
 # Some entries in the table are themselves CONCATENATED compound prefixes
 # (`phosphonooxy`, `carbamoyloxy`, `nitrooxy`, `aminooxy`, `sulfanyloxy`,
@@ -2062,19 +2062,19 @@ _FG_PREFIX_SPELLINGS: frozenset = frozenset(
 )
 
 # --- vocabulary 2: the SIX retained contracted alkoxy prefixes ------------
-# `### Retained names` (`:27665`), verbatim at `:27667`: "*Some
+# `### Retained names`, verbatim at: "*Some
 # contracted names are retained for R-O– substituent groups ... and are
 # considered as simple prefixes requiring the numerical prefixes 'di', 'tri',
 # etc. They are:*" — and the list that follows is exactly these six, each
 # "(preferred prefix)".  Confirmed in a PIN: `1,2-dimethoxybenzene (PIN)`
-# (`:27705`), `1,1-dimethoxypropane (PIN)` (`:5098`).
+# `1,1-dimethoxypropane (PIN)`.
 #
 # The list is CLOSED.  Every OTHER `<R>oxy` prefix is formed by concatenation and
-# takes the DERIVED multiplier — `` (`:27633`), verbatim:
+# takes the DERIVED multiplier — ``, verbatim:
 # "*Substituent prefix names for R′-O– groups are formed by concatenation, i.e.,
 # by adding the prefix 'oxy' to the substituent prefix name for the group R′.
 # These compound prefixes require the numerical multiplying prefixes 'bis',
-# 'tris', etc.*", first example `pentyloxy (preferred prefix)` (`:27637`).
+# 'tris', etc.*", first example `pentyloxy (preferred prefix)`.
 #
 # So a predicate that keys on the SHAPE "ends in -oxy" is wrong whichever answer
 # it gives; only membership decides.  `tert-butoxy` reaches this set through the
@@ -2084,14 +2084,14 @@ _RETAINED_CONTRACTED_ALKOXY: frozenset = frozenset({
 })
 
 # --- vocabulary 3: retained hydrocarbyl and divalent prefixes -------------
-# `### Retained prefixes that are preferred prefixes` (`:16270`),
-# `:16272`: "*The traditional prefixes benzyl, benzylidene, benzylidyne are
-# retained preferred prefixes, but are not to be substituted*"; `:24414`
+# `### Retained prefixes that are preferred prefixes`,
+# "*The traditional prefixes benzyl, benzylidene, benzylidyne are
+# retained preferred prefixes, but are not to be substituted*"
 # `C6H5-CH2– benzyl (preferred prefix)`.  `dibenzyl` appears inside a PIN at
-# `:23258`, `dibenzylphosphinite (PIN)` at `:40975`.
+# `dibenzylphosphinite (PIN)` at.
 #
 # `methylene`/`ethylene` are here because they must NOT be classed substituted:
-# their `bis` comes from the separate ambiguity rule (`:7162`
+# their `bis` comes from the separate ambiguity rule (
 # `bis(methylene)` "*whereas dimethylene might be used to define the –CH2-CH2–
 # group*"), which is `CATENATION_AMBIGUOUS_PREFIXES`, not substitution.
 _RETAINED_HYDROCARBYL: frozenset = frozenset({
@@ -2116,7 +2116,7 @@ _AMINO_ACID_ACYLS: frozenset = frozenset({
 # --- vocabulary 4: mononuclear hydride -yl / -ylidene carriers ------------
 # The `-yl` forms of the preselected mononuclear parent hydrides (/
 #). Bare, these are simple prefixes; several additionally take `bis`
-# via (`:7140` `bis(sulfanyl) (preferred prefix)` "*whereas
+# via (`bis(sulfanyl) (preferred prefix)` "*whereas
 # disulfanyl defines the –SSH group*"), which is the separate ambiguity leg.
 _HYDRIDE_YL_CARRIERS: frozenset = frozenset({
     'silyl', 'germyl', 'stannyl', 'plumbyl', 'boryl', 'alumanyl',
@@ -2130,7 +2130,7 @@ _HYDRIDE_YL_CARRIERS: frozenset = frozenset({
 
 # --- vocabulary 5: divalent BRIDGE prefixes ---------------------
 # `di(metheno)` appears inside a PIN: `12,19:13,18-di(metheno)dinaphtho[...]
-# pentaphene (PIN)` (`:14527`, `:23818`).
+# pentaphene (PIN)`.
 _BRIDGE_PREFIXES: frozenset = frozenset({
     'metheno', 'etheno', 'ethano', 'propano', 'butano', 'benzeno',
     'epoxy', 'epithio', 'epimino', 'episeleno', 'epitelluro',
@@ -2294,11 +2294,11 @@ _FUNCTIONAL_SUFFIX_TAILS = (
     'carbaldehyde', 'carboxylate', 'sulfonate', 'oate', 'carboxy',
 )
 
-# clause (b) (`:7104`), verbatim: "*'thioic acid' and 'dithioic acid'
+# clause (b), verbatim: "*'thioic acid' and 'dithioic acid'
 # suffixes, and their Se and Te analogues, as exceptions to suffixes described in
 # and " -- `bis(thioic!acid)![multiple!preferred!suffix ...
-# whereas!dithioic!acid!describes!a!–CSSH!suffix]` (`:7106`) and
-# `bis(dithioic!acid) ... not!didithoic!acid` (`:7108`).
+# whereas!dithioic!acid!describes!a!–CSSH!suffix]` and
+# `bis(dithioic!acid) ... not!didithoic!acid`.
 #
 # ⚠ MATCHED AS A WHOLE TOKEN, never with `endswith`.  `'carbodithioic
 # acid'.endswith('dithioic acid')` is True, and the Blue Book puts the two on
@@ -2319,7 +2319,7 @@ _BIS_SUFFIX_EXCEPTION_TOKENS: frozenset = frozenset({
 # Backwards-compatible alias: several sibling modules and tests import this name.
 _BIS_SUFFIX_EXCEPTIONS = tuple(sorted(_BIS_SUFFIX_EXCEPTION_TOKENS))
 
-# `### ` (`:30215`) spells the same suffixes with an ITALIC
+# `### ` spells the same suffixes with an ITALIC
 # CHALCOGEN LOCANT (`thioic O-acid`, `dithioic S-acid`, `selenoic Se-acid`) and
 # notes the locants are "normally ... omitted".  Keying the exception on the
 # locant-free spelling ALONE made the whole `<alkane>bis(thioic O-acid)` family
@@ -2345,7 +2345,7 @@ def _normalise_suffix_token(suffix: str) -> str:
 def suffix_takes_derived_multiplier(suffix_name: str) -> bool:
     """vs does this SUFFIX take bis/tris, not di/tri?
 
-    `**P"16.3.3**` (`:7038`): "*The basic numerical prefixes 'di', 'tri',
+    `**P"16.3.3**`: "*The basic numerical prefixes 'di', 'tri',
     'tetra', etc. are used to indicate a multiplicity of: (a) functional and
     cumulative suffixes, basic or modified by functional replacement, **with the
     exception of 'thioic acid' and 'dithioic acid' described in ".
@@ -2463,13 +2463,13 @@ def _is_bare_hydride_yl(token: str, require_known_stem: bool = False) -> bool:
 
     These are simple by and parenthesised by -- two
     different rules, which is the whole point:
-    `di(propanG2Gyl)!(preferred!prefix)` (`:7087`),
-    `tetra(naphthalenG2Gyl)` (`:7090`), and clause (f)
+    `di(propanG2Gyl)!(preferred!prefix)`,
+    `tetra(naphthalenG2Gyl)`, and clause (f)
     `di(bicyclo[3.2.1]octanG3Gyl)`.  Verbatim PIN witnesses for the ring case:
-    `1,2-di(furan-2-yl)-2-hydroxyethan-1-one (PIN)` (`:29677`),
-    `di(1*H*-imidazol-1-yl)methanethione (PIN)` (`:29544`),
-    `di(naphthalen-2-yl)ethanedione (PIN)` (`:28380`),
-    `2,6-di(tetraphen-1-yl)pyridine (PIN)` (`:25762`).
+    `1,2-di(furan-2-yl)-2-hydroxyethan-1-one (PIN)`,
+    `di(1*H*-imidazol-1-yl)methanethione (PIN)`,
+    `di(naphthalen-2-yl)ethanedione (PIN)`,
+    `2,6-di(tetraphen-1-yl)pyridine (PIN)`.
     """
     m = _HYDRIDE_YL_SHAPE_RE.match(token)
     if m is None:
@@ -2659,10 +2659,10 @@ def is_substituted_substituent(
     # concatenations of two -- so this split is tested BEFORE whole-token
     # membership, or the table's own compound entries would short-circuit to
     # "simple".  The Blue Book files them under sections literally titled
-    # `Compound and complex substituent groups` (`:36327`,
-    # which Appendix 2's row `:56614` cites for `phosphonooxy*`) and
-    # `### Substituent groups formed by concatenation` (`:31276`,
-    # for `sulfooxy`), and `` (`:36484`) says outright they are
+    # `Compound and complex substituent groups` (
+    # which Appendix 2's row cites for `phosphonooxy*`) and
+    # `### Substituent groups formed by concatenation` (
+    # for `sulfooxy`), and `` says outright they are
     # "*formed by concatenation or substitution *".
     #
     # NO multiplier syllable is peeled here -- that is what keeps `disulfanyl`
@@ -2691,7 +2691,7 @@ def is_substituted_substituent(
     # `acetamido`, `benzamido`, `formamido` -- the contracted spelling of
     # `<acyl>ylamino`, i.e. a concatenation of two units, so `bis` per
     #. Cf. `### Substituents of the types
-    # -NH-CO-R and -NH-SO2-R` (`:32991`).  The bare `amido` has an empty head and
+    # -NH-CO-R and -NH-SO2-R`. The bare `amido` has an empty head and
     # is not caught.
     if lowered.endswith('amido') and len(lowered) > 5:
         return True
@@ -2786,7 +2786,7 @@ def _is_recognised_prefix_component(token: str) -> bool:
     `propan`) is deliberately NOT a component: a stem is not a prefix, and
     accepting one would split the simple `benzenesulfinyl` -- 's
     "*functionalized parent hydrides*" class, verbatim
-    `di(benzenesulfinyl)acetic!acid!(PIN)` (`:7324`) -- into two units.
+    `di(benzenesulfinyl)acetic!acid!(PIN)` -- into two units.
     """
     if not token:
         return False
@@ -2799,8 +2799,8 @@ def _is_recognised_prefix_component(token: str) -> bool:
     # `acetamido`, `benzamido`, `formamido`: an acyl stem concatenated with
     # `amido`, i.e. the contracted spelling of `<acyl>ylamino`.  Compound by
     # cf. `### Substituents of the types
-    # -NH-CO-R and -NH-SO2-R` (`:32991`) and its `bis(cyanomethyl)oxamide (PIN)`
-    # (`:33087`).
+    # -NH-CO-R and -NH-SO2-R` and its `bis(cyanomethyl)oxamide (PIN)`
+    #.
     if len(token) > 5 and token.endswith('amido'):
         return True
     if token in _CATIONIC_HYDRIDE_YLS or token in _ANIONIC_HYDRIDE_YLS or token in _RETAINED_ACYL_GROUPS:
@@ -3182,7 +3182,7 @@ def get_multiplier_prefix(count: int, substituent_name: str) -> str:
     # `Hyphens` -> `Hyphens are used in substitutive
     # names:` clause `(d) to separate italic letters from Roman letters`
     # (the Blue Book) with the verbatim example `di-tert-butyl `
-    #; `### Cyclic hydrocarbons` has `1,2-di-tert-butyl-
+    # `### Cyclic hydrocarbons` has `1,2-di-tert-butyl-
     # benzene (PIN)` and `tri-tert-butylphenyl` at. The multiplier
     # is the SIMPLE `di`/`tri` because `General methodology` clause
     # (a) lists "unsubstituted prefixes, such as ethyl or tert-butyl"
@@ -3198,7 +3198,7 @@ def get_multiplier_prefix(count: int, substituent_name: str) -> str:
     # prefix-led and SUBSTITUTED (it reduces to the compound `butylsulfanyl`),
     # so it takes `bis` per — and running the hyphen leg first
     # emitted `di-tert-butylsulfanyl`. The substituted test therefore has to
-    # come first, and the two rules DO collide, exactly as (`:6968`)
+    # come first, and the two rules DO collide, exactly as
     # anticipates: "*No hyphen is placed after a numerical prefix cited in front
     # of a compound substituent enclosed by parentheses*" — so a substituted
     # italicized-led prefix takes `bis(...)` with NO hyphen, while a simple one
@@ -3606,7 +3606,7 @@ def format_substituent_prefix(name: str, locants: List[int], count: int) -> str:
     # heptanedioic acid'). Fold needs_brackets in here — the ONE canonical
     # enclosing-mark predicate the docstring mandates.
     #
-    #: this used to carry a FOURTH copy of the /tert-/sec- carve-out
+    # this used to carry a FOURTH copy of the /tert-/sec- carve-out
     # (`and not name.lower().startswith(("tert-", "sec-"))`), because needs_brackets
     # lacked it. needs_brackets now owns the carve-out (via
     # strip_italicized_structural_prefix), so the open-code is gone. It was also
@@ -3681,7 +3681,7 @@ def format_substituent_prefix(name: str, locants: List[int], count: int) -> str:
     # keeps the hyphen boundary: '1,2-di-tert-butylbenzene' (PIN, BB
     #.x example list), never 'ditert-butyl'. Parenthesized names
     # never start with 'tert-'/'sec-', so the bis/tris path is unaffected.
-    #: a DIFFERENT rule from the enclosure carve-out (this one inserts a
+    # a DIFFERENT rule from the enclosure carve-out (this one inserts a
     # hyphen, that one withholds marks) but the same DETECTION, so it shares the
     # one primitive rather than open-coding a fifth startswith(). The leg now has
     # its own named primitive (multiplier_needs_hyphen) because a SECOND producer
@@ -3784,7 +3784,7 @@ def _strip_leading_marks_and_locants(text: str) -> str:
 def _multiplier_is_structural(text: str, prefix: str, remainder: str) -> bool:
     """True when the leading 'multiplier' ``prefix`` of ``text`` is part of the name's own stem, so that
     ``alpha_sort_key`` keeps it (the Blue Book: "The name of a prefix for a substituent
-    is considered to begin with the first letter of its complete name";, lets only the
+    is considered to begin with the first letter of its complete name"; lets only the
     multiplier of identical SEPARATE prefixes drop out).
 
     * 'diazenyl' (HN=N-) and 'diazo': the leading 'di' is structural (the two
@@ -4006,7 +4006,7 @@ def _alpha_sort_key_core(substituent_name: str) -> str:
                 # independent tells are needed; neither alone separates the
                 # cases actually observed:
                 #  * `is_substituted_substituent` -- the predicate that already
-                # answers "is this prefix substituted?" for 's bis/di
+                # answers "is this prefix substituted?" for the rule's bis/di
                 #    choice. Catches 'hydroxypentyl' (from '4,5-dihydroxypentyl'),
                 #    whose own locants the leading-locant strip already consumed.
                 #  * residual LOCANTS or enclosing marks -- what is left when a
@@ -4249,7 +4249,7 @@ def alpha_sort_key(substituent_name: str) -> str:
     marks cannot affect any emitted string.
 
     The result is an :class:`AlphaKey`: its text is the key, its ORDER is
-    's (letters first, then the text), so ``'propan-2-ylidene'`` sorts
+    the rule's (letters first, then the text), so ``'propan-2-ylidene'`` sorts
     before ``'prop-1-en-2-yl'`` and ``'hydroxymethyl'`` before
     ``'1-hydroxy-4-methylpentyl'``.
 
@@ -4912,17 +4912,17 @@ def format_suffix_with_locants(
     # Build the base: stem + unsaturation (e.g., 'propan', 'buten')
     base = parent_stem + unsaturation
 
-    # (`:7104`): the 'thioic acid'/'dithioic acid' suffixes and their
+    # the 'thioic acid'/'dithioic acid' suffixes and their
     # Se/Te analogues are multiplied with the DERIVED multiplier ('bis'/'tris'/…)
     # AND enclosed in parentheses, and the italic chalcogen locant is OMITTED
-    # inside the enclosure — `hexanebis(thioic acid)` (`:30231`),
-    # `ethanebis(dithioic acid)` (`:30317`), NOT `hexanebisthioic O-acid`.
+    # inside the enclosure — `hexanebis(thioic acid)`,
+    # `ethanebis(dithioic acid)`, NOT `hexanebisthioic O-acid`.
     # Gated on the same closed exception family that `get_suffix_multiplier_prefix`
     # already routed to 'bis' (`suffix_takes_derived_multiplier`), so it fires for
     # exactly those suffixes and nothing else ('dioic acid' still
     # takes 'di', unenclosed). The italic locant is dropped with the shared
     # infix regex so the drawn tautomer collapses to the "normally omitted"
-    # acid spelling (`:30215`; OPSIN round-trips both to one structure).
+    # acid spelling (OPSIN round-trips both to one structure).
     if suffix_multiplier and suffix_takes_derived_multiplier(suffix):
         inner = ' '.join(_CHALCOGEN_LOCANT_INFIX_RE.sub('', suffix).split())
         if suffix_locants:
@@ -4933,7 +4933,7 @@ def format_suffix_with_locants(
     # / even at count 1 (no multiplier) 'dithioic acid' and
     # 'dithioate' are ENCLOSED so the 'di' of 'dithio-' is not misread as a
     # multiplicative 'di' on the suffix -- BB '...prop-2-ene(dithioic acid) (PIN)'
-    #, 'sodium propane(dithioate) (PIN)'. Plain 'thioic acid' at
+    # 'sodium propane(dithioate) (PIN)'. Plain 'thioic acid' at
     # count 1 stays BARE ('hexanethioic O-acid'), so the count=1 wrap is
     # scoped to EXACTLY these two 'di'-chalcogen tokens, never the wider
     # bis-exception family. The italic chalcogen locant is dropped with the shared

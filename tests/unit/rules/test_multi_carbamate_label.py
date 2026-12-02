@@ -1,7 +1,7 @@
 """Two or more carbamate esters have a name of their own (validation/spelling/checks_carbamate_ester.py,
 multi_carbamate_ester_name_check): a ring-N carbamate is the ester of a ring carboxylic acid, senior to an open
 carbamate (the Blue Book); NH carbamates on one parent or esters of one polyol take a multiplicative
-name (;). A name that
+name. A name that
 cites one carbamate ester as a prefix is then correct but no PIN.
 """
 import pytest

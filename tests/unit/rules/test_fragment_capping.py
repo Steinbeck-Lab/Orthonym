@@ -189,7 +189,7 @@ class TestEdgeCases:
 
 
 # ---------------------------------------------------------------------------
-#: Middle fragment OH capping
+# Middle fragment OH capping
 # ---------------------------------------------------------------------------
 
 class TestMiddleFragmentOHCapping:

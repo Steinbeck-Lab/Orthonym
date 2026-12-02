@@ -26,7 +26,7 @@ PIN_ROWS = [
     ("C[S]", "methylsulfanyl"),
     ("CS[S]", "methyldisulfanyl"),
     ("[S]c1ccc[nH]1", "(1H-pyrrol-2-yl)sulfanyl"),
-    #: 'benzenaminyl (PIN) ... (not anilino)'.
+    # 'benzenaminyl (PIN) ... (not anilino)'.
     ("[NH]c1ccccc1", "benzenaminyl"),
     ("c1ccc(cc1)[N]c1ccccc1", "N-phenylbenzenaminyl"),
     # a ring-N radical is the ring's N-yl group; '2,5-dioxopyrrolidin-1-yl (PIN)'.

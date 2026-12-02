@@ -293,7 +293,7 @@ def test_pin_tier_now_names_the_fusion_pin(smiles, expected, production_gate):
 
 
 # --------------------------------------------------------------------------
-#: every name complete emits round-trips to the input structure.
+# every name complete emits round-trips to the input structure.
 # --------------------------------------------------------------------------
 @pytest.mark.parametrize("smiles,name", sorted(_RT_NAMES.items()))
 def test_emitted_names_roundtrip(smiles, name, opsin_roundtrip):

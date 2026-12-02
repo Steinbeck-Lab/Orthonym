@@ -396,7 +396,7 @@ _SUBSTITUENT_ONLY: FrozenSet[str] = frozenset({
 
 #: classes that name the PARENT of a molecule without a principal group (the Blue Book:
 #: ``{7-[(anthracen-2-yl)diazenyl]naphthalen-2-yl}(phenyl)diazene (PIN)``; phenylhydrazine (PIN)
-#:; O-substituted hydroxylamines): a ring-yl prefix of such a molecule is not built here unless a
+#: O-substituted hydroxylamines): a ring-yl prefix of such a molecule is not built here unless a
 #: class that names a parent of its own (urea, thiourea, guanidine, carbamate...) is present
 _PARENT_NAMING: FrozenSet[str] = frozenset({"azo", "diazenyl", "hydrazine_fg", "aminooxy"})
 

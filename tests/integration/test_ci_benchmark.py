@@ -565,7 +565,7 @@ CI_BENCHMARK = [
     ),
     (
         "O=C([O-])[C@@](O)(CO)C(=O)CO",
-        "(2R)-2,4-dihydroxy-2-(hydroxymethyl)-3-oxobutanoate",  #: locant-aware prefix merge
+        "(2R)-2,4-dihydroxy-2-(hydroxymethyl)-3-oxobutanoate",  # locant-aware prefix merge
     ),
     pytest.param(
         "CCC1CC=C(N2CCCC2)C1=O",
@@ -703,12 +703,12 @@ CI_BENCHMARK = [
     # five or more members (6 + 5, the cyclopropane is the attached component
     # 'naphtho[1,8a-b]azirine (PIN)' is the same topology: a ring fused on a bond that ends at a
     # fusion atom). The ring system needs two indicated hydrogens ('2H,5H-pyrano[2,3-b]pyran (PIN)'
-    #: here 1H,5H, the lowest nonfusion pair, an independent perfect-matching count leaves
+    # here 1H,5H, the lowest nonfusion pair, an independent perfect-matching count leaves
     # {1|2} x {3a|5|7} and no set with C4); the 4-one cannot sit on an indicated hydrogen (4H leaves C3a
     # without a partner), so it takes 'added indicated hydrogen' (->
-    #; '4,4a-dihydro-2H,5H-...-5,6(6aH)-dione (PIN)'); the four hydro
+    # '4,4a-dihydro-2H,5H-...-5,6(6aH)-dione (PIN)'); the four hydro
     # prefixes complete the total hydrogenation, whose locants are omitted (
-    #; 'hexahydro-1H-2-benzopyran-1,3(4H)-dithione (PIN)', 'hexahydro-1H-isoindole-1,3(2H)-dione
+    # 'hexahydro-1H-2-benzopyran-1,3(4H)-dithione (PIN)', 'hexahydro-1H-isoindole-1,3(2H)-dione
     # (PIN)'). ASSUMED (the book gives no numbering rule for an atom with four ring bonds): the
     # numbering of the ring system is OPSIN's (LO4b record, Left 4).
     pytest.param(

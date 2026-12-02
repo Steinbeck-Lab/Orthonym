@@ -452,7 +452,7 @@ class TestFormatEdgeFixes:
     def test_no_missing_separator_before_n_prefix(self):
         """Prefix + N-prefix must have hyphen separator, not direct concatenation."""
         # the two methyl prefixes are one multiplied prefix with the locant set 'N,2'
-        # (the Blue Book; ':21624 N,N,2-trimethyl-...propanamide
+        # (the Blue Book; 'N,N,2-trimethyl-...propanamide
         # (PIN)'), so there is no second prefix to separate: the check is that no
         # N-locant is glued to a preceding word (never '...methylN-...')
         smiles = "CC(CC)C(=O)NC"

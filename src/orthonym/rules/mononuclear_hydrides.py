@@ -673,7 +673,7 @@ def _name_mononuclear_hydride_regimes(mol) -> Optional[str]:
     #     phosphanes stay with name_phosphine (no double-path). ---
     if hub.GetSymbol() == 'P':
         subs = _classify_phosphane_subs(mol, hub)
-        #, as in ``_name_senior_atom_hub``: a chain with four or more heterounits has the
+        # as in ``_name_senior_atom_hub``: a chain with four or more heterounits has the
         # 'a' name, and gives the phosphane name of such a chain as the substitutive one.
         if subs is not None:
             from .skeletal_replacement import try_skeletal_replacement_name
@@ -730,7 +730,7 @@ def _name_mononuclear_hydride_regimes(mol) -> Optional[str]:
 #), '(1-chloro-2-methylpropan-2-yl)silane (PIN)',
 # 'trichloro(iodomethyl)silane (PIN)',
 #   'methoxydi(methyl)[2-(trimethylgermyl)phenyl]silane (PIN) (Si is senior to Ge)'
-#, '(4-stibanylphenyl)arsane (PIN)',
+# '(4-stibanylphenyl)arsane (PIN)',
 #   'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN) (Ge is senior to S)'
 #.
 # The regimes above name the pure-organyl hubs; this one names only what they leave:
@@ -743,7 +743,7 @@ def _name_mononuclear_hydride_regimes(mol) -> Optional[str]:
 # (:func:`_boron_hub`): a boron acid or ester or a ring of its own.
 _SENIOR_HUB_RANK = {'P': 1, 'As': 2, 'Sb': 3, 'Bi': 4,
                     'Si': 5, 'Ge': 6, 'Sn': 7, 'Pb': 8, 'B': 9}
-#: "The prefixes 'bromo', 'chloro', 'fluoro', and 'iodo' are
+# "The prefixes 'bromo', 'chloro', 'fluoro', and 'iodo' are
 # used to name halogen compounds when the halogen atoms are attached to B, Al, In,
 # Ga, Tl, Si, Ge, Sn, Pb, and Bi" -- the hubs of this producer that take a halogen
 # prefix.
@@ -1099,7 +1099,7 @@ _ADDED_CARBON_HUB_SUFFIXES = {'B': ('carbonitrile',)}
 #: "The suffix 'carbonitrile' is always used to name nitriles having the -CN group attached to a
 #: ring or ring system or to an acyclic heteroatom" (the Blue Book; 'silanecarbonitrile (PIN)').
 #: A P, As, Sb or Bi hub is the centre of an acid and its cyanide is the functional-class name of the acid
-#:, named elsewhere. The hub itself is no ring atom.
+#: named elsewhere. The hub itself is no ring atom.
 _RING_ORGANYL_NITRILE_HUBS = ('B', 'Si', 'Ge', 'Sn', 'Pb')
 
 
@@ -1155,7 +1155,7 @@ def _added_carbon_group(mol, atom) -> Optional[tuple]:
 # "Substitution of diazene" (the Blue Book): "Diazene is a
 # modified parent hydride derived from the parent hydride diazane": 'diazene-
 # dicarbaldehyde (PIN)', 'phenyldiazenecarbonitrile (PIN)'.
-#: "The hydrazide of 'diazenecarboxylic acid', HN=N-CO-NH-NH2, is named
+# "The hydrazide of 'diazenecarboxylic acid', HN=N-CO-NH-NH2, is named
 # systematically 'diazenecarbohydrazide' ... Chalcogen analogues are named by
 # using the infixes and the prefixes 'thio', 'seleno', and 'telluro'":
 # 'diazenecarbothiohydrazide (PIN)'. N is senior to C,

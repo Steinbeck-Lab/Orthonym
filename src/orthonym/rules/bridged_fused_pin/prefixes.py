@@ -119,7 +119,7 @@ def bridge_prefix(mol, split, i: int) -> Optional[BridgePrefix]:
     if symbols == ["N", "N"] and all(unsat):
         return BridgePrefix("diazeno", True)                    # (preselected)
     if sorted(symbols) == ["C", "O"] and not any(unsat):
-        #: composite names cite the simple bridges "starting from the
+        # composite names cite the simple bridges "starting from the
         # senior prefix", O first; parentheses
         # '–O-CH2– (epoxymethano) (preferred prefix)'
         o_end = chain[0] if symbols[0] == "O" else chain[-1]

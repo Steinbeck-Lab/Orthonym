@@ -1,7 +1,7 @@
 """A substituted ethenyl prefix that cites a locant of its own and leaves out the free-valence locant is no PIN.
 
 "Citation of locants" (the Blue Book): "if any locants are essential ... then all locants must be cited
-for ... that structural unit";, "In the following examples locants are needed": '2-chloroethen-1-yl
+for ... that structural unit"; "In the following examples locants are needed": '2-chloroethen-1-yl
 (preferred prefix) 2-chlorovinyl';: "The preferred IUPAC name is 2-phenylethen-1-yl"; and
 '(2R)-2-bromo-2-{4-[(E)-2-{...}ethen-1-yl]phenyl}propanoic acid (PIN)'. So '2-phenylethenyl',
 '2-(4-chlorophenyl)ethenyl' and '1-phenylethenyl' are correct prefixes that are not the preferred prefix

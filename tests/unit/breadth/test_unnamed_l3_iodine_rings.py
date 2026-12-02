@@ -126,7 +126,7 @@ SUBSTITUENTS = [
     # a benzene ring on the iodine ring: the benzoheterocycle name of the substituent
     ("NCCI1C=Cc2ccccc12", f"2-(1H-1{L}3-benziodol-1-yl)ethan-1-amine"),
     ("NCCI1OC(C)(C)c2ccccc12", f"2-(3,3-dimethyl-1{L}3,2-benziodoxol-1(3H)-yl)ethan-1-amine"),
-    #: "In rings modified by skeletal replacement ('a') nomenclature, low locants are assigned
+    # "In rings modified by skeletal replacement ('a') nomenclature, low locants are assigned
     # first to heteroatoms and then to unsaturated sites": the iodine of the ring is 1 and the free valence has the
     # lowest locant that leaves (the attachment is 4, not the iodine 4 of a ring numbered from the attachment)
     ("c1cc(ncc1)C1CC[I-]CC1", f"2-(1{L}3-iodacyclohexan-1-id-4-yl)pyridine"),
@@ -316,7 +316,7 @@ def test_the_ylium_takes_the_indicated_hydrogen_that_stands_on_its_own_atom(smil
 
 
 def test_an_indicated_hydrogen_on_another_atom_stays_with_the_ylium():
-    """'3H-1lambda4-thiophen-1-ylium (PIN)': the hydrogen that is not on the cationic centre is cited."""
+    """ '3H-1lambda4-thiophen-1-ylium (PIN)': the hydrogen that is not on the cationic centre is cited."""
     from orthonym.assembly.halogen_ring_ions import _drop_ylium_indicated_hydrogen
     mol = Chem.MolFromSmiles("C1CC[I+]CC1")
     idx = next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "I")

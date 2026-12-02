@@ -153,7 +153,7 @@ def test_an_isotope_descriptor_is_not_a_substituent_prefix(name, content):
 @pytest.mark.parametrize("word,split", [
     # radical parents and the ion endings: the rest that begins with an ending is the
     # parent's own name ('methoxyl (PIN)' the Blue Book, 'bis(chloromethyl)aminoxyl (PIN)'
-    #, 'methoxyboranylidene', 'oxidoazaniumylidyne', 'phenyldisulfanylium'
+    # 'methoxyboranylidene', 'oxidoazaniumylidyne', 'phenyldisulfanylium'
     #)
     ("pentyloxyl", ([(None, "pentyl")], "oxyl")),
     ("methoxyl", ([], "methoxyl")),

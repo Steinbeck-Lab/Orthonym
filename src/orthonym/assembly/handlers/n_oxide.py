@@ -98,7 +98,7 @@ def name_n_oxide(
     # (composer.py:818-819 inline equivalent).
     pool = get_current_pool()
     cand = pool.add(n_oxide_name, "n_oxide", features)
-    #: use the candidate returned by pool.add() instead of pool.best()
+    # use the candidate returned by pool.add() instead of pool.best()
     # to prevent silently returning a DIFFERENT handler's name when this
     # handler's candidate is rejected by the gate. Matches sibling pattern
     # in oxime.py. Per internal notes: handlers own the name string they

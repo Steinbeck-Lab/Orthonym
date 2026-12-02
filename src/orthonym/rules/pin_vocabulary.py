@@ -511,7 +511,7 @@ _METHYL_ON_ETHYL = re.compile(r"(?:methyl|benzyl)[)\]}]*eth(?:yl|enyl)")
 _ADAMANTANE_VB = re.compile(r"tricyclo\[3\.3\.1\.1\^?\{?3,7\}?\]dec")
 
 # (the Blue Book "The prefix 'hydroperoxy' is formed ... Method (1)
-# leads to preferred IUPAC names";, 'dioxidanyl' is the systematic name of
+# leads to preferred IUPAC names"; 'dioxidanyl' is the systematic name of
 # the HOO radical, whose PIN is 'hydroperoxyl'): 'dioxidanyl' is never PIN vocabulary.
 _DIOXIDANYL = re.compile(r"dioxidanyl")
 # (the Blue Book): "N,N'-methylenediethanamine (PIN)
@@ -1490,7 +1490,7 @@ def _ring_unit_multiplicative_pin_expected(mol) -> bool:
                 if _linker_sequence(mol, linker, systems[i]) != _linker_sequence(
                         mol, list(reversed(linker)), systems[j]):
                     continue
-                #: the senior parent has the maximum number of
+                # the senior parent has the maximum number of
                 # principal characteristic groups; a multiplicative parent counts
                 # those of all its identical units. Claimed only when
                 # the two units hold more instances than the rest of the molecule,
@@ -1686,8 +1686,8 @@ def in_pin_promotion() -> bool:
     complete name, not the PIN ("The backbone choice is deterministic, NOT the
     seniority cascade"``rules/terminal_fragment``), so their numbering can
     differ from the one the Blue Book prescribes -- '2,5-dioxo-1-[...]-7-oxa-
-    bicyclo[4.1.0]hept-3-en-4-yl', where before (e) (the Blue Book:
-    3256, "principal characteristic groups and free valences (suffixes)", ahead of
+    bicyclo[4.1.0]hept-3-en-4-yl', where before (e) (the
+    Blue Book, "principal characteristic groups and free valences (suffixes)", ahead of
     the 'ene' endings) gives the free valence the lower locant ('...-6-[...]-7-oxa-
     bicyclo[4.1.0]hept-3-en-3-yl'). Only the composition producers are promoted."""
     return pin_promotion_active()

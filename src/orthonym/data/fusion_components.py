@@ -133,7 +133,7 @@ MONOCYCLIC_COMPONENTS: Dict[str, Dict[str, Any]] = {
     # returned '' for these rings with no entry to match, so
     # generate_systematic_name_for_fused_pair declined outright.
     # Both isomers contract to the SAME prefix 'triazolo', so
-    # 's "locants that describe structural features of components...
+    # the rule's "locants that describe structural features of components...
     # are kept with the name of the component and are enclosed within square
     # brackets" (the Blue Book) requires citing the isomer as
     # [1,2,3]triazolo / [1,2,4]triazolo; 'cite_locants' flags that.

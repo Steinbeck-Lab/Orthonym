@@ -215,7 +215,7 @@ class TestDenyByDefault:
     def test_internal_free_valence_keeps_locants_end_to_end(self, namer):
         """★ The k != 1 boundary, asserted on the EMITTED name.
 
-        All seven substitutable hydrogens ARE uniformly replaced, so 's
+        All seven substitutable hydrogens ARE uniformly replaced, so the rule's
         completeness test is satisfied -- yet the scope must still cite them, because
         the free-valence locant ``2`` is itself essential (it distinguishes
         propan-2-yl from propan-1-yl) and then requires *"all

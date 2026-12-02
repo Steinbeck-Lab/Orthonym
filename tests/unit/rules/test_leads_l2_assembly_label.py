@@ -142,7 +142,7 @@ def test_the_pin_reads_back_to_the_full_inchikey(_id, smiles, split, pin, _why):
     ("1,1':2',1''-ter(cyclopropane)", 1),
     ("1^1,2^1:2^2,3^1-tercyclopropane", 1),               # composite locants, never primes
     ("4H-2,4'-bi-1,4-oxazine", 1),                        # the hyphen form of a locant-initial component
-    ("1,1'-bistibinane", 1),                              #: 'bi' + 'stibinane' is no 'bis'
+    ("1,1'-bistibinane", 1),                              # 'bi' + 'stibinane' is no 'bis'
     ("4,4'-bis(4-chlorophenyl)benzene", 0),               # 'bis' before an enclosing mark multiplies
     ("2,2'-di-tert-butylbenzene", 0),                     # 'tert-' is no 'ter'
     ("2,2'-terephthaloyldibenzene", 0),
@@ -156,7 +156,7 @@ def test_the_assembly_texts_are_counted_lexically(name, count):
 
 
 def test_a_group_of_seven_ring_systems_is_a_phane_and_is_not_decided_here():
-    #: phane names are the PINs there; checks_phane decides, this one abstains
+    # phane names are the PINs there; checks_phane decides, this one abstains
     septi = "c1ccc(-c2ccc(-c3ccc(-c4ccc(-c5ccc(-c6ccc(-c7ccccc7)cc6)cc5)cc4)cc3)cc2)cc1"
     assert _failures(septi, "1-phenyl-4-(4-phenylphenyl)benzene") == []
 

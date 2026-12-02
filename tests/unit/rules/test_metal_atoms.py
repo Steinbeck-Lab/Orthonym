@@ -457,7 +457,7 @@ def test_a_stray_hydrogen_atom_is_no_adduct_component(smiles):
     ("[C-4]", "methanetetraide"), ("[14C-4]", "(14C)methanetetraide"), ("[C+4]", "methane-1,1,1,1-tetrakis(ylium)"),
 ])
 def test_carbon_ions_keep_their_names_on_methane(smiles, name):
-    """'H3C– methanide (PIN)' (the Blue Book): a carbon ion is named on methane and keeps the
+    """ 'H3C– methanide (PIN)' (the Blue Book): a carbon ion is named on methane and keeps the
     PIN label of (it contains carbon)``lone_atom_name`` leaves it to the ion classes."""
     assert lone_atom_name(Chem.MolFromSmiles(smiles)) is None
     row = tier_row(smiles, "best-effort")

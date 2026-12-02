@@ -368,7 +368,7 @@ def test_the_zwitterion_is_numbered_and_cited_as_its_neutral_acid(smiles):
     "C[C@H](O)[C@H]1C[NH2+]C[C@@H]([C@@H](C)O)C1C(=O)[O-]",
 ])
 def test_prefixes_that_differ_only_in_a_descriptor_are_cited_r_first(smiles):
-    """'[(1R)-1-hydroxyethyl]' and '[(1S)-1-hydroxyethyl]' have one alphanumerical key (ignores the
+    """ '[(1R)-1-hydroxyethyl]' and '[(1S)-1-hydroxyethyl]' have one alphanumerical key (ignores the
     descriptors); and ('R' precedes 'S') order them. The two drawings are one species:
     the order used to be the one in which the atoms were met, so each drawing had its own name."""
     jar_or_skip()

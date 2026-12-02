@@ -1,5 +1,5 @@
 """Thioamides, thioureas and thiones rank with their oxygen classes (the Blue Book, "11 Amides [in
-the order of the corresponding acids]";, "Ketones, pseudoketones and heterones, and their chalcogen
+the order of the corresponding acids]"; "Ketones, pseudoketones and heterones, and their chalcogen
 analogues in the order =O > =S > =Se > =Te, are senior to hydroxy compounds and their chalcogen analogues, amines, and
 imines"). A name that cites one only as a 'carbamothioyl' or 'sulfanylidene' prefix on an -ol, -thiol or -nitrile parent
 is no PIN (validation/spelling/checks_parent.py, principal_class_check).

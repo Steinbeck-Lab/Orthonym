@@ -323,8 +323,8 @@ def _fused_substituent_citation_key(substituents: Dict):
     """low-locant tie-break key ``(suffix_locants, prefix_locants)``.
 
     Suffix-forming groups (the ``-one``/``-amine``/``-carboxylic acid`` family)
-    are assigned low locants BEFORE detachable prefixes (line 25354);
-    among prefixes, low locants together (line 25503). N-substituents carry no
+    are assigned low locants BEFORE detachable prefixes (the Blue Book);
+    among prefixes, low locants together (the Blue Book). N-substituents carry no
     ring locant and are excluded from the tie-break.
     """
     suffix = []
@@ -577,7 +577,7 @@ def _retained_name_of_skeleton(mol, ring_atom_set: Set[int], descriptor: str) ->
 
 
 def _join_hydrogen_prefix(prefix: str, stem: str) -> str:
-    """'7,8-dihydro-2H,5H-' + 'pyrano[4,3-b]pyran'; '3,4-dihydro' + 'quinoline' (
+    """ '7,8-dihydro-2H,5H-' + 'pyrano[4,3-b]pyran'; '3,4-dihydro' + 'quinoline' (
     the Blue Book: hydro prefixes stand "immediately at the front of the name of the
     parent hydride"); a hydro prefix before a locant keeps its hyphen, before a letter or a
     fusion bracket it does not ('3,4-dihydro[1,3]dioxolo', class)."""
@@ -965,7 +965,7 @@ def _try_partial_saturation_name(mol, ring_atom_set: Set[int], mancude_parent: s
     if arom_ih is None:
         return None
 
-    #: the hydro prefixes go on the name of the MANCUDE parent.
+    # the hydro prefixes go on the name of the MANCUDE parent.
     # For each way of placing the indicated hydrogen in the saturated region
     # (``ih_sets``), the mancude parent is the twin with one double bond restored on
     # each hydro pair; its catalogue name ('quinoline', '1H-indole',
@@ -1036,7 +1036,7 @@ def _try_partial_saturation_name(mol, ring_atom_set: Set[int], mancude_parent: s
             else:
                 subs, suffix_key, prefix_key = None, (), ()
             # (the Blue Book): (b) indicated hydrogen, (c) suffixes
-            #, (e) hydro prefixes, (f) detachable prefixes,
+            # (e) hydro prefixes, (f) detachable prefixes,
             # in this order ('5,6,7,8-tetrahydroquinoxaline-2-carboxylic acid', not -3-).
             # then (g): lowest locants for the prefix cited first in the name.
             key = (best_ih[0], suffix_key, best_ih[1], prefix_key,
@@ -2239,7 +2239,7 @@ def _name_ortho_fused_generate_and_test(mol) -> Optional[str]:
             for L in letters:
                 if tried >= _CAP:
                     return
-                #: "To the letter ... are prefixed, if
+                # "To the letter ... are prefixed, if
                 # necessary, the numbers of the positions of attachment of the
                 # other component" -- never for benzo ('benzo[g]isoquinoline',
                 #), whose attachment positions are all alike
@@ -2252,7 +2252,7 @@ def _name_ortho_fused_generate_and_test(mol) -> Optional[str]:
                 if not needs_ih:
                     if not _rt(nm):
                         continue
-                    #: the letter "as early in the alphabet
+                    # the letter "as early in the alphabet
                     # as possible", then the attachment locants "as low as is
                     # consistent with the numbering of the compound"
                     candidates[nm] = (parent, L, x_y)
@@ -3882,8 +3882,8 @@ def _ring_rooted_substituent(mol, start_idx: int, excluded: Set[int]):
     molecule, which the round trip rejects: a coverage cost, never a wrong name.
 
     None when the fragment touches the core again, when the molecule joins two
-    identical ring systems by a bond (a ring assembly, the Blue Book:
-    15542, is then the parent``ring_assembly_screen``), or
+    identical ring systems by a bond (a ring assembly, the
+    Blue Book, is then the parent``ring_assembly_screen``), or
     when the delegate declines."""
     _ring_info = mol.GetRingInfo()
     sub_atoms = _bfs_collect_all(mol, start_idx, excluded)
@@ -4279,7 +4279,7 @@ def _identify_functionalized_substituent(
     # the group to the general substituent namer ('methoxycarbonyl', the prefix
     # form of) or, when that declines, to the decomposition
     # route, which builds the functional-class PIN form ('ethyl
-    # 1H-indole-3-carboxylate';, "All preferred IUPAC names
+    # 1H-indole-3-carboxylate'; "All preferred IUPAC names
     # for esters are named by functional class nomenclature").
     return None
 
@@ -4650,7 +4650,7 @@ def _assemble_fused_heterocycle_name(
     # present on the fused parent. Table 4.1 (the Blue Book "Table 4.1 General
     # compound classes listed in decreasing order of seniority") ranks, in
     # decreasing seniority, 11 amides, 14 nitriles, 15 aldehydes
-    #, 16 ketones, then 17 hydroxy compounds. So when
+    # 16 ketones, then 17 hydroxy compounds. So when
     # hydroxy is present with none of {suffix_groups, oxo, amino} it is the senior
     # group and must hold the suffix: `quinolin-8-ol`, not `8-hydroxyquinoline`
     # (both are the same molecule; the PIN is the suffix form, the Blue Book).
@@ -4742,7 +4742,7 @@ def _assemble_fused_heterocycle_name(
             prefix = _format_c_prefix(name, [str(l) for l in locants], len(locants))
         prefix_parts.append((prefix, name))
 
-    # Sort alphabetically by base name; R before S whatever the locants ()
+    # Sort alphabetically by base name; R before S whatever the locants
     prefix_parts.sort(key=lambda x: alpha_sort_key_rs(x[1]))
 
     prefix_str = _join_fused_prefixes([p[0] for p in prefix_parts])
@@ -5140,7 +5140,7 @@ def _format_c_prefix(name: str, locants: List[int], count: int) -> str:
     else:
         # The shared primitive: 'di-tert-butyl' (
         # the Blue Book), 'bis' for a substituted prefix (
-        #: '2,6-bis(4-chlorophenyl)-9H-carbazole'), 'di(dodecyl)'
+        # '2,6-bis(4-chlorophenyl)-9H-carbazole'), 'di(dodecyl)'
         #. A basic-multiplier table here never wrote 'bis'.
         from ..assembly.naming_utils import multiplied_component
         return f"{locant_str}-{multiplied_component(count, name, display_name)}-"

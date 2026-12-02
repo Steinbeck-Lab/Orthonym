@@ -2,8 +2,8 @@
 
 A thiocyanate ester R-S-C#N is named in the two-word functional-class form
 ``<R> thiocyanate`` (e.g. ``propan-2-yl thiocyanate``).
-Thiocyanic acid (HS-C#N) is a retained PIN (BBv2 L30987) and its esters are
-functional-class PINs (BBv2 L32033 '(CH3)2CH-S-CN propan-2-yl thiocyanate
+Thiocyanic acid (HS-C#N) is a retained PIN (the Blue Book) and its esters are
+functional-class PINs (the Blue Book '(CH3)2CH-S-CN propan-2-yl thiocyanate
 (PIN)').
 
 The thiocyanate FG is detected but has no seniority principal-group entry (it is

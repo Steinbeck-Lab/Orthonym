@@ -85,10 +85,10 @@ STRICT_NAMES = [
     "propanoyl)glycine",
 ]
 BLUE_BOOK_NAMES = [
-    #:7509ff (with stereochemistry; ring bracket-free)
+    # 7509ff (with stereochemistry; ring bracket-free)
     "(3S)-2-[(2S)-2-{[(2S)-1-ethoxy-1-oxo-4-phenylbutan-2-yl]amino}propanoyl]-1,2,3,4-"
     "tetrahydroisoquinoline-3-carboxylic acid",
-    #:7509ff (without stereochemistry)
+    # 7509ff (without stereochemistry)
     "2-{2-[(1-ethoxy-1-oxo-4-phenylbutan-2-yl)amino]propanoyl}-1,2,3,4-"
     "tetrahydroisoquinoline-3-carboxylic acid",
     # (sibling levels)

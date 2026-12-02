@@ -35,13 +35,13 @@ def _base_bonds(smiles, seed):
 
 @pytest.mark.parametrize("seed", range(8))
 def test_h_pyridazine_is_the_base_over_pyrazine(seed):
-    #: pyridazine N1, N2 (an N-N bond) against pyrazine N1, N4
+    # pyridazine N1, N2 (an N-N bond) against pyrazine N1, N4
     assert ("N", "N") in _base_bonds("c1cnc2cnncc2n1", seed)
 
 
 @pytest.mark.parametrize("seed", range(8))
 def test_i_the_1_2_3_oxathiazole_is_the_base_over_the_1_3_2_one(seed):
-    #: O1, S2, N3 (an O-S bond) against O1, N2, S3 (O, then S, before N in the order
+    # O1, S2, N3 (an O-S bond) against O1, N2, S3 (O, then S, before N in the order
     # of (i))
     assert ("O", "S") in _base_bonds("[nH]1oc2os[nH]c=2s1", seed)
 

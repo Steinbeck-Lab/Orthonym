@@ -119,7 +119,7 @@ def test_pentahelicene_names_as_fusion_pin(opsin_gate):
         ("c1ccc2cc3cc4cc5ccccc5cc4cc3cc2c1", "pentacene"),
         ("C1=CC=C2C=CC3=CC=CC4=CC=C1C2=C34", "pyrene"),
         ("c1ccc2cocc2c1", "2-benzofuran"),
-        #: 1-benzofuran is the PIN (the Blue Book)
+        # 1-benzofuran is the PIN (the Blue Book)
         ("c1ccc2occc2c1", "1-benzofuran"),
         ("c1ccc2[nH]ccc2c1", "1H-indole"),
         ("c1ccc2ncccc2c1", "quinoline"),

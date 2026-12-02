@@ -18,7 +18,7 @@ Blue Book basis, each anchor opened (the Blue Book):
   retained." (adenosine ... uridine), no (PIN) tag; for the
   2'-deoxy names; nucleotides: section "RETAINED NAMES", "The following are
   traditional names for esters of nucleosides with phosphoric acid."
-* pentazolidine: ':16964 pentazolidine (preselected name; see ...)' (section
+* pentazolidine: 'pentazolidine (preselected name; see ...)' (section
   ), GLOSSARY "Preselected name. A name chosen for a noncarbon (inorganic) structure to be
   used as the basis for derivation of a preferred IUPAC name", PREFACE "the decision to accept
   them as 'preferred IUPAC names' will be made later".
@@ -134,7 +134,7 @@ def test_an_amino_acid_zwitterion_is_the_azaniumyl_pin_at_every_tier(smiles, nam
 @pytest.mark.parametrize("smiles, name", [
     # E-AA (2026-10-31): the retained names are no PINs (INTRODUCTION, the Blue Book); the engine names
     # the neutral drawing by the systematic substitutive name first, "Systematic substitutive names"
-    #, Table 10.4 (glycine 'aminoacetic acid'). Independent check: OPSIN reads it back.
+    # Table 10.4 (glycine 'aminoacetic acid'). Independent check: OPSIN reads it back.
     ("NCC(=O)O", "aminoacetic acid"),
     ("C[C@H](N)C(=O)O", "(2S)-2-aminopropanoic acid"),
     ("N[C@@H](CO)C(=O)O", "(2S)-2-amino-3-hydroxypropanoic acid"),

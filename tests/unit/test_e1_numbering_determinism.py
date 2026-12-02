@@ -180,7 +180,7 @@ class TestPolycyclicAutomorphismMin:
         assert _name(namer, smiles) == expected
 
     def test_pah_pcg_outranks_prefix_substituent(self, namer):
-        #: the principal characteristic group (carboxylic acid suffix) must
+        # the principal characteristic group (carboxylic acid suffix) must
         # take the lowest locant before the detachable methyl prefix.
         assert _name(namer, "Cc1ccc2cc(C(=O)O)ccc2c1") == "6-methylnaphthalene-2-carboxylic acid"
 
@@ -213,7 +213,7 @@ class TestPolycyclicAutomorphismMin:
         # -OH is senior to -NH2 (hydroxy class 17 > amine class 19,
         # the Blue Book), so the ring -OH is the principal characteristic group and
         # renders as the '-ol' SUFFIX while the amine stays the 'amino' PREFIX.
-        #: the '-ol' PCG must also claim the LOWER symmetry-equivalent locant
+        # the '-ol' PCG must also claim the LOWER symmetry-equivalent locant
         # BEFORE the amino prefix (the Blue Book; naphthalene example).
         # (The prior assertion `2-amino-6-hydroxynaphthalene` was doubly stale: the
         # '-ol' promotion had already landed AND the PCG did not yet claim the low

@@ -216,7 +216,7 @@ class TestErrataCarbonochloridoyl:
             )
 
     def test_acid_bromide_and_fluoride_take_the_acid_prefix(self):
-        """'3-(carbonobromidoyloxy)-3-oxopropanoic acid (PIN)' (the Blue Book)."""
+        """ '3-(carbonobromidoyloxy)-3-oxopropanoic acid (PIN)' (the Blue Book)."""
         from orthonym.rules.seniority import PREFIX_FORMS
 
         assert (PREFIX_FORMS["acid_bromide"], PREFIX_FORMS["acid_fluoride"]) == ("carbonobromidoyl", "carbonofluoridoyl")

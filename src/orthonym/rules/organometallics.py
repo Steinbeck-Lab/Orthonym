@@ -212,7 +212,7 @@ def _ligand_name_from_atoms(mol: Any, atom_indices: Tuple[int, ...]) -> Optional
     return None
 
 
-#: a bare -OH/-NH2/-SH bonded DIRECTLY to a Group-14
+# a bare -OH/-NH2/-SH bonded DIRECTLY to a Group-14
 # parent-hydride centre (Si/Ge/Sn/Pb) is a principal characteristic group, named
 # with a substitutive suffix on the hydride stem (silanol/silanamine/silanethiol)
 # — NOT a ligand. element-Z + H-count -> the suffix word.
@@ -222,7 +222,7 @@ _GROUP14_PRINCIPAL_SUFFIX: Dict[Tuple[int, int], str] = {
     (16, 1): 'thiol',  # -SH  (sulfanyl)
 }
 
-#: the substitutive -ol/-amine/-thiol suffix mode is Group-14 ONLY
+# the substitutive -ol/-amine/-thiol suffix mode is Group-14 ONLY
 # (Si/Ge/Sn/Pb). Boron is ALSO a 'hydride_parent' naming system but its hydroxy
 # acid is named with the boronic/borinic-acid characteristic group (/
 # e.g. phenylboronic acid), NOT 'phenylboranediol' — so B must be EXCLUDED from
@@ -640,7 +640,7 @@ def organometallic_charge_conserved(full_name: str, mol: Any) -> bool:
     project's core principle 2 (never emit a wrong structure). The Blue Book states a
     charged complex with a charge number: 'Compounds with at least one
     metal-carbon single bond' (the Blue Book), example 'pentaammine(ethanido)
-    osmium(1+) chloride';, example 'tricarbonyl(eta7-
+    osmium(1+) chloride'; example 'tricarbonyl(eta7-
     cycloheptatrienylium)molybdenum(1+)'. An anion or a cation of an organic ligand
     states its charge with a suffix: 'Anions derived from acids'
     (the Blue Book, 'benzoate', 'sulfonate') and 'Cationic centers on
@@ -1330,7 +1330,7 @@ def assemble_organometallic_name(metal_complex: Any, mol: Any,
             ]
 
             if pg_ligs:
-                #: emit the bare -OH/-NH2/-SH on the
+                # emit the bare -OH/-NH2/-SH on the
                 # Group-14 centre as a substitutive suffix on the hydride stem
                 # (trimethylsilanol, dimethylsilanediol, trimethylsilanamine,
                 # trimethylsilanethiol). Every principal group must be the same

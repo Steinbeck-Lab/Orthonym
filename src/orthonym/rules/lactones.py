@@ -145,7 +145,7 @@ def is_monocyclic_lactone(mol) -> Optional[Dict]:
                 # (rules.heterocycles.name_heterocycle + the substituted-
                 # heterocycle assembler), which already has that machinery.
                 #
-                # Ring sizes >10 have no HW mancude parent at all; 's
+                # Ring sizes >10 have no HW mancude parent at all; the rule's
                 # replacement-nomenclature PIN there is direct ene-locant
                 # citation on the SAME fixed O=1/C=2 numbering this module
                 # already uses for the saturated case
@@ -360,12 +360,12 @@ def name_lactone_ring(ring_size: int, extra_o_locant: Optional[int] = None,
     # branch above; OPSIN parses both forms to the identical structure.
     #
     # (heading 'General methodology', the Blue Book),
-    #: "For euphonic reasons, when the endings 'ene' and 'yne' are preceded
+    # "For euphonic reasons, when the endings 'ene' and 'yne' are preceded
     # by a multiplying prefix and a locant the letter 'a' is inserted." The
     # chain prefix ends in a consonant ('tridec', 'tetracos'), so a multiplied
     # ene takes the connecting 'a': '1-oxacyclotrideca-3,5-diene' (cf.
-    #, '1-oxacycloundeca-2,4,6,8,10-pentaene (PIN)'; with a suffix
-    #, '4-iminocyclohexa-2,5-dien-1-one (PIN)'). A single ene has no
+    # '1-oxacycloundeca-2,4,6,8,10-pentaene (PIN)'; with a suffix
+    # '4-iminocyclohexa-2,5-dien-1-one (PIN)'). A single ene has no
     # multiplying prefix and no 'a' ('1-oxacyclotridec-10-en-2-one').
     connecting_a = "a" if mult else ""
     ene_stem = f"1-oxacyclo{chain_prefix}{connecting_a}-{loc_str}-{mult}ene"
@@ -594,7 +594,7 @@ def another_ring_ketone_system_is_senior(mol, lactone_ring, only=None) -> bool:
     (the Blue Book): "There is no seniority order difference between
     ketones and pseudoketones. When necessary, the maximum number of carbonyl groups
     or doubly bonded oxygen atoms, the seniority order between chains and rings, and
-    between rings and ring systems, are considered"; ':29648 4-(4-oxocyclohexyl)
+    between rings and ring systems, are considered"; '4-(4-oxocyclohexyl)
     oxolan-2-one (PIN) [... a heterocyclic ring is senior to a carbocyclic ring, see
     ]'. So '5-(4-oxo-3,4-dihydro-2H-1-benzopyran-2-yl)oxolan-2-one' is not
     the PIN: 1-benzopyran has more rings and one carbonyl, as the

@@ -82,7 +82,7 @@ def test_out_of_scope_is_na(smiles, parsed):
 
 
 def test_self_consistency_verdict_no_longer_short_circuits():
-    """'s full-InChIKey shortcut accepted every protonation isomer."""
+    """ 's full-InChIKey shortcut accepted every protonation isomer."""
     from orthonym.namer import _self_consistency_verdict
     for smiles, parsed in _WRONG_SITE:
         assert _self_consistency_verdict(smiles, parsed) == "mismatch", smiles

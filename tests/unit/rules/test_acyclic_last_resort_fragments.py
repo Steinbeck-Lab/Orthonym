@@ -119,7 +119,7 @@ def test_fragments_are_distinct():
 #    2.9.0 to the input's full InChIKey; mutation: the row fails at lane/l17 4cadfc641a,
 #    which ships the float below pin_verified).
 # - the compound alkyloxy prefix inside 'methyl' takes its own marks
-#, '(benzyloxy)carbonyl (preferred prefix)'.
+# '(benzyloxy)carbonyl (preferred prefix)'.
 _PIN_BUILT = {
     "CCCCCCCCCCOC[N+](C)(C)CCOC(=O)CCCCCCCCC":
         "2-(decanoyloxy)-N-[(decyloxy)methyl]-N,N-dimethylethan-1-aminium",

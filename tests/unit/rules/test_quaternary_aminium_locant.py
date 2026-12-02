@@ -106,7 +106,7 @@ def _pin_name(smiles):
     # Bug B: the amine chain must win parent selection over the competing
     # phenol ring (ChEBI CHEBI:3350, candicine cation).
     # wp7 change-asserted-value: (the Blue Book) -- the substituted ethane
-    # parent keeps its locant '1' (':43572' '2-aminoethan-1-aminium chloride (PIN)'). Was
+    # parent keeps its locant '1' ('2-aminoethan-1-aminium chloride (PIN)'). Was
     # '...-N,N,N-trimethylethanaminium'. OPSIN 2.9.0 full-InChIKey exact.
     ("C[N+](C)(C)CCc1ccc(O)cc1", "2-(4-hydroxyphenyl)-N,N,N-trimethylethan-1-aminium"),
 ])

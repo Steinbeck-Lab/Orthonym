@@ -146,7 +146,7 @@ class InnerDispatchResult:
 # Tier-1/Tier-1.5 + 1 general_acyclic catch-all).
 INNER_DISPATCH_TABLE: "OrderedDict[str, InnerDispatchEntry]" = OrderedDict()
 
-#: cache priority-sorted entries at module-load time so dispatch_inner
+# cache priority-sorted entries at module-load time so dispatch_inner
 # does NOT re-sort on every call. Invalidated on every _register_inner; first
 # dispatch after registration rebuilds and freezes the tuple. The registration
 # order does NOT match priority order (priorities are not monotonically
@@ -260,7 +260,7 @@ def _register_inner(
         description=description,
         side_effect_inventory=side_effect_inventory,
     )
-    #: invalidate the priority-sorted cache. First dispatch_inner
+    # invalidate the priority-sorted cache. First dispatch_inner
     # call after registration rebuilds it once and reuses thereafter.
     global _SORTED_ENTRIES_CACHE  # noqa: PLW0603
     _SORTED_ENTRIES_CACHE = None
@@ -326,7 +326,7 @@ def dispatch_inner(
     predicate AND handler invocations surface bugs (NoneType attribute
     access, etc.) as ``RuntimeError`` chained via ``__cause__``.
     """
-    #: use cached priority-sorted tuple instead of re-sorting per call.
+    # use cached priority-sorted tuple instead of re-sorting per call.
     # The cache is invalidated by _register_inner; once frozen by
     # freeze_inner_table(), the cache is stable. Cost: O(n log n) once;
     # O(n) per dispatch thereafter (vs prior O(n log n) per dispatch).
@@ -1088,7 +1088,7 @@ _register_inner(
 )
 
 # --- Plan-02 commit 02-23: polycyclic (Tier-1.5 SHIM with mutex; the audit +
-#; predicate gates on (polycyclic_name AND not chain_is_parent AND
+# predicate gates on (polycyclic_name AND not chain_is_parent AND
 #     not _is_complex_ring_system) to mirror inline gate semantics. Cases that
 #     fall through complex_ring rejection are captured by the inline fallback
 #     block still present at composer.py:1116+ in Plan-02 (closed in Plan-03).
@@ -1427,7 +1427,7 @@ _register_inner(
 )
 
 # --- W3-P15: azine handler. Substitutive 'ylidene' derivatives of hydrazine
-#: R2C=N-N=CR2 -> di(propan-2-ylidene)hydrazine (symmetric) /
+# R2C=N-N=CR2 -> di(propan-2-ylidene)hydrazine (symmetric) /
 #     (butan-2-ylidene)(cyclohexylidene)hydrazine (unsymmetric). pg=None (no
 #     characteristic group); the predicate perceives the acyclic C=N-N=C motif
 #     on the graph directly (NOT a global-table SMARTS — the motif recurs

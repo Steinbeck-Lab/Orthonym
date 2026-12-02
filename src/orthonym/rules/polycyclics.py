@@ -403,7 +403,7 @@ def _pah_numbering_anchors(mol, core_atoms: Set[int], principal_group: Optional[
             # senior-group cases stay byte-identical).
             elif _amine_pcg and sub and sub.get('name') == 'amino':
                 is_pcg = True
-            #: a ring -OH that IS the molecular principal group (phenol,
+            # a ring -OH that IS the molecular principal group (phenol,
             # class 17 -- senior to amine class 19, the Blue Book) is the
             # PCG, so its ring carbon must claim the lowest locant (
             # the Blue Book; naphthalene example) BEFORE a junior prefix (amino)
@@ -1206,7 +1206,7 @@ def _identify_pah_nitrogen_group(mol, n_idx: int, core_atoms: Set[int]) -> Optio
         return {'name': 'amino', 'atoms': [n_idx]}
 
     # An N-SUBSTITUTED amine is named here in its honest PREFIX form
-    # (`methylamino`, `dimethylamino`) -- 's `bis(dimethylamino)` shows the
+    # (`methylamino`, `dimethylamino`) -- the rule's `bis(dimethylamino)` shows the
     # construction. Whether it may instead become the `-amine` SUFFIX depends on
     # the molecule's principal group and on no senior suffix being present, and
     # neither is known here; the collector decides that in a second pass.
@@ -1531,7 +1531,7 @@ def name_substituted_polycyclic(
     # only when a senior group holds the suffix (the cyclic-oxo engine names the
     # ketone-principal case). The =O is then an 'oxo' PREFIX on the indicated-
     # hydrogen parent, (the Blue Book) and
-    #: '9-oxo-9H-fluorene-2-carboxylic acid'. The substituent scan
+    # '9-oxo-9H-fluorene-2-carboxylic acid'. The substituent scan
     # below has no oxo entry, so it DROPPED the =O ('9H-fluorene-2-carboxylic
     # acid', a different molecule held back only by): build the oxo
     # prefix name or decline.
@@ -1628,11 +1628,11 @@ def name_substituted_polycyclic(
     # and we shipped `9-hydroxyanthracene` for `anthracen-9-ol` and
     # `1,4-dihydroxynaphthalene` for `naphthalene-1,4-diol`.
     #
-    # BB authority, verified verbatim under § "Retained names" (`:26762`), whose
+    # BB authority, verified verbatim under § "Retained names", whose
     # example block prints the non-preferred trivial name immediately ABOVE the (PIN):
-    #   `:26817`/`:26819`  1-naphthol      / naphthalen-1-ol (PIN)
-    #   `:26805`/`:26807`  hydroquinone    / benzene-1,4-diol (PIN)
-    # (`:2869`) then requires the locant, hence `naphthalen-1-ol`, and the
+    # 1-naphthol / naphthalen-1-ol (PIN)
+    # hydroquinone / benzene-1,4-diol (PIN)
+    # then requires the locant, hence `naphthalen-1-ol`, and the
     # existing `e`-elision below handles `naphthalene` + vowel-initial `ol`.
     #
     # ★ THIS ALONE DOES NOT FIX THE TWO NAPHTHOLS. Measured with the same validated

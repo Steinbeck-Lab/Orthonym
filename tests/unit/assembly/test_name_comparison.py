@@ -14,7 +14,7 @@ from orthonym.assembly.name_comparison import (
 
 
 class TestLocantSortKeyP1435:
-    """Every worked ordering from BB (line 3195)."""
+    """Every worked ordering from BB (the Blue Book)."""
 
     @pytest.mark.parametrize("lower,higher", [
         ("2", "2'"),        # primes after unprimed

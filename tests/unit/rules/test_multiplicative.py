@@ -283,7 +283,7 @@ class TestBridgeTables:
             # -FINAL I9: was "vinylene", which the Blue Book's own prefix
             # table marks as NOT the preferred form -- `| ethene-1,2-diyl* (not
             # <br>vinylene) | -CH=CH- | |` (the Blue Book) -- and
-            # `:16615` gives the PIN outright: `stilbene (ring substitution only)
+            # gives the PIN outright: `stilbene (ring substitution only)
             # 1,1'-(ethene-1,2-diyl)dibenzene (PIN)`.  E- and Z-stilbene shared
             # the one string before the change; they now differ.
             ("C", "C", 1, 1, "ethene-1,2-diyl"),
@@ -412,7 +412,7 @@ class TestCentralAreneMultiplicative:
             # the multiplied acid component ('dimethyl 3,3'-oxydibenzoate (PIN)',
             #); '2,2'-(naphthalene-2,3-diyl)diacetic acid (PIN)'
             ("COC(=O)Cc1ccc(CC(=O)OC)cc1", "dimethyl 2,2'-(1,4-phenylene)diacetate"),
-            #: identical butanoic acid units, attachment locant 3
+            # identical butanoic acid units, attachment locant 3
             ("OC(=O)CC(C)c1ccc(C(C)CC(=O)O)cc1", "3,3'-(1,4-phenylene)dibutanoic acid"),
             # '10,10'-(pyridine-2,3-diyl)di(decanoic acid) (PIN)'
             ("OC(=O)Cc1ccc(CC(=O)O)nc1", "2,2'-(pyridine-2,5-diyl)diacetic acid"),
@@ -475,9 +475,9 @@ class TestEtheneDiylBridgeI9:
         (`## **Appendix 2** / DETACHABLE PREFIXES USED FOR SUBSTITUTIVE
         NOMENCLATURE`) reads `| ethene-1,2-diyl* (not<br>vinylene) | -CH=CH- |
         |`. The book marks the old spelling "not".
-    *   `:16615` gives the PIN outright: `stilbene (ring substitution only)
+    * gives the PIN outright: `stilbene (ring substitution only)
         1,1'-(ethene-1,2-diyl)dibenzene (PIN)`.
-    *   `:47100` shows the configuration cited INSIDE the multiplicative bracket:
+    * shows the configuration cited INSIDE the multiplicative bracket:
         `1,1'-[(1*E*)-1-(4-chlorophenyl)ethene-1,2-diyl]dibenzene (PIN, see
         )` -- so the preferred form has a channel for the descriptor, and
         the two isomers can be told apart.

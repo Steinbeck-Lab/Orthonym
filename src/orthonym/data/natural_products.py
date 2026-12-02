@@ -365,7 +365,7 @@ NATURAL_PRODUCT_DERIVATIVES = {
 
     # ---- Flavonoid / chromene derivatives (a phase) ----
     # flavone / flavanone / isoflavone DE-HEADLINED (a phase): these are
-    # general-nomenclature trivial names only, not PINs (L53955 prints
+    # general-nomenclature trivial names only, not PINs (the Blue Book prints
     # them in the general column; the PIN column is '...-4H-1-benzopyran-4-one').
     # Removed from this dict + added pin:false to iupac_2013_pin_list.json, exactly
     # as chromone/chromanone were -> the retained/NP dispatch misses and the

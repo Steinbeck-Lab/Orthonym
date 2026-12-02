@@ -48,7 +48,7 @@ def test_thiocyanato_chain_prefix_is_pin(namer_pin, smiles, expected):
 
 
 def test_thiocyanato_takes_parens_isothiocyanato_does_not():
-    """'thiocyanato' is enclosed in PINs (the Blue Book) but its
+    """ 'thiocyanato' is enclosed in PINs (the Blue Book) but its
     N-anchored sibling 'isothiocyanato' is not (isothiocyanatobenzene)."""
     from orthonym.assembly.naming_utils import needs_brackets
     assert needs_brackets("thiocyanato") is True

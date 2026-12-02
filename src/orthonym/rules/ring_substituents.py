@@ -819,10 +819,10 @@ def _decorated_heteroaryl_substituent_name(
     #     CN(C)c1ccccc1      -> 4-(dimethylamino)phenyl
     #     NS(=O)(=O)c1ccccc1 -> 4-sulfamoylphenyl
     #
-    # "Retained prefixes that are preferred prefixes" (`:16270`) — the
+    # "Retained prefixes that are preferred prefixes" — the
     # free valence of a benzene substituent is position 1 and its locant is NOT
     # cited; the retained preferred prefix is 'phenyl', never 'benzen-1-yl'.
-    # The verbatim BB example is `4-methylphenyl (preferred prefix)` (`:16298`).
+    # The verbatim BB example is `4-methylphenyl (preferred prefix)`.
     # Decorations then take the lowest locants. The numbering
     # cascade below already produces exactly that for a carbocycle: with no
     # heteroatoms and no indicated H the sort key degenerates to
@@ -852,7 +852,7 @@ def _decorated_heteroaryl_substituent_name(
 
     # Indicated hydrogen: the ring's pyrrole-type heteroatom (see
     # _indicated_h_ring_atom); it takes the low locant before the free valence
-    #: Cc1cc(-R)n(C)n1 is '1,3-dimethyl-1H-pyrazol-5-yl'.
+    # Cc1cc(-R)n(C)n1 is '1,3-dimethyl-1H-pyrazol-5-yl'.
     ih_candidates = [i for i in het_atoms if _indicated_h_ring_atom(mol, i)]
     if len(ih_candidates) > 1:
         return None  # ambiguous indicated H; do not guess
@@ -1032,9 +1032,9 @@ def _decorated_heteroaryl_substituent_name(
         # Enclosing marks. "Parentheses (round brackets) ... are used
         # to enclose multiplied components that are: ... (c) simple substituent
         # prefixes and functionalized parent hydrides beginning with a
-        # multiplicative prefix" (`:7085`), and covers "compound or
+        # multiplicative prefix", and covers "compound or
         # complex (i.e. substituted) prefixes" with the verbatim example
-        # `bis(dimethylamino) (preferred prefix)` (`:7104`). So
+        # `bis(dimethylamino) (preferred prefix)`. So
         # `4-dimethylaminophenyl` — which can read as di(methylamino) — must be
         # `4-(dimethylamino)phenyl`. `enclose_if_compound` is the shared
         # primitive for this — it unions needs_brackets with
@@ -1186,7 +1186,7 @@ def _decorated_fused_substituent_name(
         return None  # a heavy atom unaccounted -> fail closed
 
     # Enumerate symmetry-equivalent numberings; pick lowest FREE VALENCE first
-    #, then lowest decoration set, then the alpha tie.
+    # then lowest decoration set, then the alpha tie.
     deco_atoms = [ra for ra, _ in decorations]
     if ketone := decorated_ketone_fused_name(mol, ring_atoms, attachment_atom, decorations):
         return ketone
@@ -1243,7 +1243,7 @@ def _decorated_fused_substituent_name(
     # benzopyran-6-yl', never '...dimethyl3,4-dihydro...'). The free-valence
     # locant then follows with a hyphen.
     # An italic designator of the stem ('s-indacen') is set off by a hyphen too,
-    #: '3-methyl-s-indacen-1-yl'.
+    # '3-methyl-s-indacen-1-yl'.
     from ..assembly.naming_utils import begins_with_italic_designator
     sep = '-' if (stem[:1].isdigit() or begins_with_italic_designator(stem)) else ''
     return f"{body}{sep}{stem}-{attach_locant}-yl"
@@ -1406,8 +1406,8 @@ def _bridged_fused_substituent_name(sub, attach_sub) -> Optional[str]:
 
 def _fused_carbocycle_substituent_name(sub, attach_sub) -> Optional[str]:
     """An ortho- or ortho- and peri-fused ring system, carbocyclic or heterocyclic, with two rings of five or
-    more members as a '-yl' prefix in every hydrogenation state (the Blue Book:
-    23710; free valence): ``bridged_fused_pin.build_fused_substituent``. Tried after the
+    more members as a '-yl' prefix in every hydrogenation state (the
+    Blue Book; free valence): ``bridged_fused_pin.build_fused_substituent``. Tried after the
     narrow namers of this list, so every name they build stays as it is, and before the
     complete-tier cage namers, which would give such a system a von Baeyer prefix. An internal
     error of the builder declines and is logged; the caller then tries the next namer."""
@@ -1417,7 +1417,7 @@ def _fused_carbocycle_substituent_name(sub, attach_sub) -> Optional[str]:
 
 
 def _series_substituent_name(sub, attach_sub) -> Optional[str]:
-    """'-yl' prefix of a member of the open hydrocarbon series of (``octacen-2-yl``,
+    """ '-yl' prefix of a member of the open hydrocarbon series of (``octacen-2-yl``,
     ``hexaphenylen-1-yl``, ``tridecahelicen-3-yl``): the series name without its final 'e', the
     lowest locant the numbering gives the free valence, and '-yl' (the
     ring system must be the whole of ``sub``)."""
@@ -1467,7 +1467,7 @@ def _vonbaeyer_substituent_name(sub, attach_sub) -> Optional[str]:
             if a1 not in numbering or a2 not in numbering:
                 return None
             l1, l2 = numbering[a1], numbering[a2]
-            #: the consecutive-locant `-n-ene` infix can only express a
+            # the consecutive-locant `-n-ene` infix can only express a
             # double bond between adjacently-numbered atoms. A bridgehead/bridge
             # ene (non-consecutive locants, e.g. 8=15) needs the `-n(m)-ene`
             # form, which this narrow namer does not build -- it used to cite the
@@ -2214,7 +2214,7 @@ def polycyclic_core_numbering(
                or _pah_core_numbering(mol, ring_atoms, attachment_atom, deco_carriers))
         if res is not None:
             return res
-        #: retained fused-HETEROCYCLE core (indole / quinoline /
+        # retained fused-HETEROCYCLE core (indole / quinoline /
         # benzimidazole / benzothiophene / purine ...) — tried BEFORE the
         # general von-Baeyer cage numberer, which would otherwise name these
         # mancude fused aromatics as (valid but non-preferred) aza-bicyclo
@@ -2663,8 +2663,8 @@ def _multi_system_ring_yl(mol, frag_atoms, frag_ring_atoms, attach_idx,
     ring producers at the caller's tier.
 
     Declines (None) when the stem is not a monocycle, when the molecule joins
-    two identical ring systems by a bond (a ring assembly, the Blue Book:
-    15542: inside the fragment it is one unit, '[1,1'-biphenyl]-4-yl', which
+    two identical ring systems by a bond (a ring assembly, the
+    Blue Book: inside the fragment it is one unit, '[1,1'-biphenyl]-4-yl', which
     ``get_ring_substituent_name`` names; next to the parent ring it is the
     parent``ring_assembly_screen``), when the fragment holds
     a stereocentre or a stereogenic double bond, or when the producer declines.
@@ -4260,7 +4260,7 @@ def _ring_atom_simple_substituents(mol, ring_atom_idx: int,
             # terminal =O AND a hydroxyl -OH (second O carries an H). The H on the
             # -OH is the ester-exclusion guard: -C(=O)OR esters have 0 H on that O
             # and stay out of scope (alkoxycarbonyl). Mirrors the carboxy branch in
-            # name_ring_system_substituent. the Blue Book:1804 (-COOH),.
+            # name_ring_system_substituent. the Blue Book (-COOH),.
             if (len(c_nbrs) == 2 and nbr.GetTotalNumHs() == 0
                     and all(x.GetSymbol() == 'O' for x in c_nbrs)):
                 has_carbonyl_O = any(
@@ -4277,7 +4277,7 @@ def _ring_atom_simple_substituents(mol, ring_atom_idx: int,
                     covered.add(ni)
                     covered.update(x.GetIdx() for x in c_nbrs)
                     continue
-                #: an ALKYL-ESTER decoration -C(=O)-O-R
+                # an ALKYL-ESTER decoration -C(=O)-O-R
                 # (the second O has NO H and is bonded onward to a carbon) is
                 # expressed as the alkoxycarbonyl prefix (methoxycarbonyl, ...).
                 # Reuse the canonical producer; principal_chain=None makes it use
@@ -4976,7 +4976,7 @@ def ring_atom_fg_prefixes(
         # guard: -C(=O)OR esters have GetTotalNumHs()==0 on that O and must stay
         # alkoxycarbonyl / out of scope. Lactone/anhydride topologies that slip past
         # here are caught by the None-return of decorated_ring_substituent_name (the
-        # carry-all-or-None safety net). the Blue Book:1804 (-COOH), (carboxy).
+        # carry-all-or-None safety net). the Blue Book (-COOH), (carboxy).
         if (sym == 'C' and bond is not None
                 and bond.GetBondTypeAsDouble() == 1.0):
             c_nbrs = [x for x in nbr.GetNeighbors() if x.GetIdx() != ring_atom_idx]

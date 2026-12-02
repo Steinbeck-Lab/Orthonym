@@ -58,15 +58,15 @@ def opsin_parse(name: str) -> str:
 # ============================================================================
 
 EXACT_ROUNDTRIP_CASES = [
-    #: Urea (retained name)
+    # Urea (retained name)
     ("NC(=O)N", "urea"),
-    #: Guanidine (retained name)
+    # Guanidine (retained name)
     ("NC(=N)N", "guanidine"),
-    #: Isocyanate
+    # Isocyanate
     ("CN=C=O", "isocyanate"),
-    #: Isothiocyanate
+    # Isothiocyanate
     ("CN=C=S", "isothiocyanate"),
-    #: Boronic acid (alkyl)
+    # Boronic acid (alkyl)
     ("CB(O)O", "boronic_acid_alkyl"),
 ]
 
@@ -96,19 +96,19 @@ def test_opsin_exact_roundtrip(smiles, fg_label):
 # ============================================================================
 
 PARSE_ONLY_CASES = [
-    #: Oxime
+    # Oxime
     ("CC(=NO)C", "oxime"),
-    #: Hydrazone
+    # Hydrazone
     ("CC(=NN)C", "hydrazone"),
-    #: Imine
+    # Imine
     ("CC=N", "imine"),
-    #: N-oxide (aromatic)
+    # N-oxide (aromatic)
     ("[O-][n+]1ccccc1", "n_oxide_aromatic"),
-    #: Urea (N-substituted)
+    # Urea (N-substituted)
     ("CNC(=O)N", "urea_substituted"),
-    #: Carbamate
+    # Carbamate
     ("NC(=O)OCC", "carbamate"),
-    #: Boronic acid (aryl)
+    # Boronic acid (aryl)
     ("c1ccc(cc1)B(O)O", "boronic_acid_aryl"),
 ]
 
@@ -173,14 +173,14 @@ def test_opsin_bonus_exact_roundtrip(smiles, fg_label):
 # ============================================================================
 # Coverage summary: all 10 FG types covered
 # ============================================================================
-#: Oxime - CC(=NO)C (parse + exact)
-#: Hydrazone - CC(=NN)C (parse + exact)
-#: Imine - CC=N (parse + exact)
-#: N-oxide - [O-][n+]1ccccc1 (parse + exact)
-#: Isocyanate - CN=C=O (exact tier 1)
-#: Isothiocyanate - CN=C=S (exact tier 1)
-#: Urea - NC(=O)N (exact tier 1), CNC(=O)N (parse + exact)
-#: Guanidine - NC(=N)N (exact tier 1)
-#: Carbamate - NC(=O)OCC (parse + exact)
-#: Boronic acid - CB(O)O (exact tier 1), c1ccc(cc1)B(O)O (parse + exact)
+# Oxime - CC(=NO)C (parse + exact)
+# Hydrazone - CC(=NN)C (parse + exact)
+# Imine - CC=N (parse + exact)
+# N-oxide - [O-][n+]1ccccc1 (parse + exact)
+# Isocyanate - CN=C=O (exact tier 1)
+# Isothiocyanate - CN=C=S (exact tier 1)
+# Urea - NC(=O)N (exact tier 1), CNC(=O)N (parse + exact)
+# Guanidine - NC(=N)N (exact tier 1)
+# Carbamate - NC(=O)OCC (parse + exact)
+# Boronic acid - CB(O)O (exact tier 1), c1ccc(cc1)B(O)O (parse + exact)
 # Total: 19 test cases across 10 FG types

@@ -92,6 +92,6 @@ def test_polyol_sulfonates_by_acyloxy_prefixes_are_no_pin(smiles):
 
 
 def test_sulfonyl_prefix_with_a_compound_acyl_takes_brackets():
-    """'[4-(1H-imidazol-1-yl)benzene-1-sulfonyl]oxy': the acyl group in the next enclosing mark."""
+    """ '[4-(1H-imidazol-1-yl)benzene-1-sulfonyl]oxy': the acyl group in the next enclosing mark."""
     row = tier_row("CC(=O)Oc1ccc(OS(=O)(=O)c2ccc(-n3ccnc3)cc2)cc1C(=O)O", "best-effort")
     assert "{(" not in row["name"] and "(4-(" not in row["name"], row

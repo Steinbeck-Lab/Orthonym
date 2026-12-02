@@ -122,7 +122,7 @@ class TestPhosphorusEdgeCases:
 
 
 class TestPhosphanylPrefix:
-    """E2E tests for phosphanyl prefix naming ()."""
+    """E2E tests for phosphanyl prefix naming."""
 
     def test_diphenylphosphanyl_on_benzene(self):
         """Triphenylphosphane is a retained name."""
@@ -157,7 +157,7 @@ class TestBisPhosphanyl:
 
 
 class TestPhosphorusOnComplexSubstrate:
-    """E2E tests for phosphorus on complex substrates ()."""
+    """E2E tests for phosphorus on complex substrates."""
 
     def test_diphenylphosphinic_acid_e2e(self):
         """Diphenylphosphinic acid via e2e."""

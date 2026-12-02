@@ -1252,7 +1252,7 @@ def name_substituent(mol, frag_atoms, attach_idx, allow_mancude: bool = False):
                 _fs = None
             if _fs is not None:
                 attach_idx = _fs
-        #: a fragment that holds a linear phane the PIN cites as a substituent prefix is named
+        # a fragment that holds a linear phane the PIN cites as a substituent prefix is named
         # as that phane group, with an OPSIN that reads phane names (``rules.phane_pin.prefix``)
         from ..rules.phane_pin.prefix import phane_prefix
         _phane_group = phane_prefix(mol, frag_atoms_set, attach_idx)
@@ -1309,7 +1309,7 @@ def name_substituent(mol, frag_atoms, attach_idx, allow_mancude: bool = False):
                                 for x in (_parent[0], _rside[0]))):
                     # The frag-side neighbour MUST be carbon -- a true alkoxy -O-C(...).
                     # A peroxide -O-O-R has an O frag-side and its PIN is '(alkylperoxy)'
-                    #, NOT '(alkoxyoxy)': feeding the O side to get_alkoxy_prefix
+                    # NOT '(alkoxyoxy)': feeding the O side to get_alkoxy_prefix
                     # regressed the (ethylperoxy)benzene / (methylperoxy) golds
                     # (same molecule, wrong PIN). Peroxides fall through to the cascade,
                     # which already names them correctly.
@@ -2258,7 +2258,7 @@ def name_acid_linked_branch(mol, frag_atoms, attach_idx, principal_group,
       amino]propanoic acid (PIN)';
     - method (2) for a P-O-P chain: '3-[(1,3,3-trihydroxy-
       1,3-dioxo-1λ5,3λ5-diphosphoxan-1-yl)oxy]propanoic acid (PIN)';
-    -, R-CO-O- as 'acyloxy': '3-[(pyridine-3-carbonyl)
+    - R-CO-O- as 'acyloxy': '3-[(pyridine-3-carbonyl)
       oxy]propanoic acid (PIN)'.
 
     All three apply when "another group is present that has priority for
@@ -2439,7 +2439,7 @@ def _name_substituent_cascade(mol, frag_atoms, attach_idx,
     # for FG-bearing fragments, eliminating the 'methyl formatyl' /
     # 'hydroxymethyl' bug per RESEARCH root-cause fix.
     try:
-        #: allow_mancude (complete/best-effort tier) also lifts
+        # allow_mancude (complete/best-effort tier) also lifts
         # the S-attached sulfoxide/sulfone prefix-form guard so a ring-borne
         # -S(=O)(=O)-R / -S(=O)-R substituent is named (R)sulfonyl / (R)sulfinyl
         # instead of dropping the S and its =O. Gated so the PIN default path is
@@ -2879,7 +2879,7 @@ def _name_substituent_cascade(mol, frag_atoms, attach_idx,
             if _poly:
                 # Decision A part 2 (lysopine): the producer's own free-valence
                 # numbering locates the descriptor, '(1R)-1-carboxyethyl'
-                #, instead of the bare '(R)-' fallback.
+                # instead of the bare '(R)-' fallback.
                 return _stereo_route(
                     _poly, located=polyfunctional_substituent_located(
                         mol, frag_atoms_set, _poly, _poly_pos))
@@ -3241,7 +3241,7 @@ def _name_substituent_cascade(mol, frag_atoms, attach_idx,
             mol, frag_atoms_set, attach_idx)
         if _term is not None:
             return _term
-        #: the DECORATED-fragment sibling of the generator above. Where
+        # the DECORATED-fragment sibling of the generator above. Where
         # ``_terminal_bare_ring_substituent`` requires the fragment to BE exactly
         # one bare ring system, this one names a ring system PLUS its decorations,
         # or a complex acyclic fragment, and is complete by construction: it
@@ -4097,7 +4097,7 @@ def _recursive_fragment_substituent_name(mol, frag_atoms, attach_idx,
     if _azine is not None:
         # Branch review fixes: a six-membered azine with ring ketones / N-H / a
         # saturated free-valence atom takes hydro prefixes and added hydrogen
-        #, numbered as that form is (``_azine_added_hydrogen_core``).
+        # numbered as that form is (``_azine_added_hydrogen_core``).
         pos, core_tail = _azine
         kind = 'azine'
     elif pos is not None:
@@ -4125,7 +4125,7 @@ def _recursive_fragment_substituent_name(mol, frag_atoms, attach_idx,
             if not core_tail or ' ' in core_tail:
                 return None
     else:
-        #: POLYCYCLIC (fused / bridged / cage) decorated core. The
+        # POLYCYCLIC (fused / bridged / cage) decorated core. The
         # monocycle numberer declined, so route the core through the shared
         # polycyclic numberer, which returns ONE consistent {atom: locant} map +
         # the bare `...-<fv>-yl` tail (fused-carbocyclic PAH + von-Baeyer cage;
@@ -5376,7 +5376,7 @@ def _name_compound_substituent(mol, frag_info, parent_atoms):
     # (n_branch_ring_substituent_unnameable / c_branch_ring_substituent_unnameable /
     # ring_fragment_declined_by_ring_engine / amine_n_substituent_unnameable).
     #
-    #: the old ``if len(frag_atoms) <= 25`` size cap here dropped a
+    # the old ``if len(frag_atoms) <= 25`` size cap here dropped a
     # legitimately nameable large fragment on size alone (the 27-heavy-atom
     # disaccharide chain hung off a steroid aglycone; SP4 witnesses g1/g3).
     # Size is NOT the right guard: nameability is. Attempt the recursive name for

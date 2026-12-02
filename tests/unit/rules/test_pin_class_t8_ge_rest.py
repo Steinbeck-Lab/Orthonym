@@ -151,7 +151,7 @@ CLASS_ROWS = [
     # "N-SUBSTITUTION OF AMINES AND IMINES BY HETEROATOMS" (the Blue Book): "In accordance with the
     # seniority of classes, compounds such as R-NH-Cl, R-NH-NO, and R-NH-NO2 are now named as derivatives
     # of amides "; class 11 amides are senior to class 17 hydroxy compounds
-    #, so the amide of hypochlorous acid is the class and the hydroxy group a prefix of its substituent
+    # so the amide of hypochlorous acid is the class and the hydroxy group a prefix of its substituent
     # (the row said '1-[(chloroamino)methyl]cyclopentan-1-ol': the alcohol as the class, the order of the 1993 rules)
     ("OC1(CNCl)CCCC1", "[(1-hydroxycyclopentyl)methyl]hypochlorous amide"),
     ("OC1(CS)CCCC1", "1-(sulfanylmethyl)cyclopentan-1-ol"),

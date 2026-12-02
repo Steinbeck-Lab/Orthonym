@@ -1,4 +1,4 @@
-"""Tests for 6 new functional group classes added in a phase ().
+"""Tests for 6 new functional group classes added in a phase.
 
 Each new FG class requires:
   1. SMARTS pattern in FUNCTIONAL_GROUP_SMARTS (functional_groups.py)
@@ -20,7 +20,7 @@ def _detect(smiles):
 
 
 # ---------------------------------------------------------------------------
-#: Amidine (IUPAC)
+# Amidine (IUPAC)
 # ---------------------------------------------------------------------------
 class TestAmidine:
     """Amidine: R-C(=NH)-NH2, suffix -imidamide/-carboximidamide, prefix carbamimidoyl."""
@@ -59,7 +59,7 @@ class TestAmidine:
 
 
 # ---------------------------------------------------------------------------
-#: Acid Iodide (IUPAC)
+# Acid Iodide (IUPAC)
 # ---------------------------------------------------------------------------
 class TestAcidIodide:
     """Acid iodide: R-C(=O)-I, parallel to acid_chloride/bromide/fluoride."""
@@ -91,7 +91,7 @@ class TestAcidIodide:
 
 
 # ---------------------------------------------------------------------------
-#: Diazo (IUPAC)
+# Diazo (IUPAC)
 # ---------------------------------------------------------------------------
 class TestDiazo:
     """Diazo: R=N+=N-, prefix-only."""
@@ -116,7 +116,7 @@ class TestDiazo:
 
 
 # ---------------------------------------------------------------------------
-#: Disulfide (IUPAC)
+# Disulfide (IUPAC)
 # ---------------------------------------------------------------------------
 class TestDisulfide:
     """Disulfide: R-S-S-R, prefix-only."""
@@ -141,7 +141,7 @@ class TestDisulfide:
 
 
 # ---------------------------------------------------------------------------
-#: Hydrazine (IUPAC)
+# Hydrazine (IUPAC)
 # ---------------------------------------------------------------------------
 class TestHydrazine:
     """Hydrazine FG: R-NH-NH2, prefix-only."""
@@ -178,7 +178,7 @@ class TestHydrazine:
 
 
 # ---------------------------------------------------------------------------
-#: Sulfenic Acid (IUPAC)
+# Sulfenic Acid (IUPAC)
 # ---------------------------------------------------------------------------
 class TestSulfenicAcid:
     """Sulfenic acid: R-S-OH, between sulfinic and phosphonic acid in seniority."""

@@ -22,7 +22,7 @@ Architecture (Plan-02 deliverable):
       `(repaired, repair_class)` on success or `(None, None)`
       otherwise. One repair attempt only — no retry loop
       .
-    - Per-instance `_stats` counter () — never module-
+    - Per-instance `_stats` counter — never module-
       global mutable state.
 
 Anti-pattern hygiene (internal notes):
@@ -101,7 +101,7 @@ _MAX_EXPANSION_ITERATIONS = 16
 
 _PLACEHOLDER_RE = re.compile(r"%([A-Za-z]+)%")
 
-#: a comma-separated locant list followed directly by a lowercase letter
+# a comma-separated locant list followed directly by a lowercase letter
 # ('2,4dichloro'). A fusion carbon locant is a number with one Roman letter
 # (the Blue Book: "Each fusion carbon atom is given the same
 # number as the immediately preceding nonfusion skeletal atom, modified by a Roman
@@ -412,10 +412,10 @@ class OpsinGrammar:
                 self._last_repair_class = class_name
                 return candidate, class_name
 
-            #: SMILES first, name second.
+            # SMILES first, name second.
             from .opsin_roundtrip import opsin_roundtrip_check
             rt = opsin_roundtrip_check(source_smiles, candidate)
-            #: dict is always truthy; read result["passed"].
+            # dict is always truthy; read result["passed"].
             if not rt.get("passed", False):
                 self._stats["repair_failed_roundtrip"] = (
                     self._stats.get("repair_failed_roundtrip", 0) + 1
@@ -480,7 +480,7 @@ class OpsinGrammar:
         working = _FUSION_BRACKET_RE.sub("__FB__", working)
         working = _STEREO_PAREN_RE.sub("__SP__", working)
 
-        #: internal notes A / BEFORE-pattern detection.
+        # internal notes A / BEFORE-pattern detection.
         # Walk the working string and flag any direct opener-opener
         # adjacency of the same type (after stripping non-nesting
         # brackets). prescribes escalation; same-type
@@ -512,7 +512,7 @@ class OpsinGrammar:
         # Detect: a stereo descriptor with a literal space inside
         # its bracket (e.g., `(2R, 3S)`). Bounded check anchored at the
         # canonical RSstereochemAfterLocant grammar.
-        #: this regex matches the audit.fix BEFORE-pattern
+        # this regex matches the audit.fix BEFORE-pattern
         # row (internal notes B).
         if re.search(r"\([0-9RSEZ ,]*[RSEZ][^)]*, [0-9RSEZ]", name):
             return False, "space_in_stereo_bracket: '(2R, 3S)' shape"
@@ -520,12 +520,12 @@ class OpsinGrammar:
         # Detect: two R/S stereo brackets jammed back-to-back, e.g.
         # `(2R)(3S)`. Bounded check; uses a literal `\)\(` boundary
         # between two single-center R/S brackets.
-        #: internal notes B.fix BEFORE-pattern.
+        # internal notes B.fix BEFORE-pattern.
         if re.search(r"\(\d+[RSEZ]\)\(\d+[RSEZ]\)", name):
             return False, "split_stereo_bracket: '(2R)(3S)' shape"
 
         # Detect: leading-locant R/S without bracket (`2R-...`).
-        #: internal notes B.fix BEFORE-pattern.
+        # internal notes B.fix BEFORE-pattern.
         if re.match(r"^\d+[RS]-", name):
             return False, "unbracketed_leading_stereo: '2R-...' shape"
 
@@ -539,7 +539,7 @@ class OpsinGrammar:
         """
         #.fix: composite locant ending in H followed by a literal
         # space then a lowercase letter (e.g., `1H,3H pyrazolone`).
-        #: internal notes C.fix BEFORE-pattern.
+        # internal notes C.fix BEFORE-pattern.
         if re.search(r"\d+H,?\d*H? [a-z]", name):
             return False, "missing_hyphen_after_composite_locant: 'NH,MH letter' shape"
 
@@ -548,13 +548,13 @@ class OpsinGrammar:
         # `2,4dichloro`). Anchored to require BOTH a comma and a
         # follow-on letter so we don't false-positive on
         # already-correct `2,4-dichloro`.
-        #: internal notes C.fix BEFORE-pattern.
+        # internal notes C.fix BEFORE-pattern.
         if _HY3_MISSING_HYPHEN_RE.search(name):
             return False, "missing_hyphen_between_locant_list_and_substituent"
 
         #.fix: `1H,...,N H-,M H-...` shape — trailing hyphens
         # interleaving comma-separated indicated-H locant lists.
-        #: internal notes C.fix BEFORE-pattern.
+        # internal notes C.fix BEFORE-pattern.
         if re.search(r"(?:\d+H,)+\d+H-,\d+H-?", name):
             return False, "trailing_hyphens_in_locant_list: '1H,3H-,5H-' shape"
 
@@ -591,7 +591,7 @@ class OpsinGrammar:
         # Local-import per internal notes (keep cold-start cheap).
         from orthonym.assembly.naming_utils import apply_enclosing_marks
 
-        #: internal notes A (depth-3 outer `((((...))))`).
+        # internal notes A (depth-3 outer `((((...))))`).
         # Match BEFORE because 's pattern is a prefix of 's.
         m = re.match(r"^\(\(\(\((?P<inner>.*)\)\)\)\)(?P<rest>.*)$", name)
         if m:
@@ -600,7 +600,7 @@ class OpsinGrammar:
                 + m.group("rest")
             )
 
-        #: internal notes A / (top-level `((...))`).
+        # internal notes A / (top-level `((...))`).
         # 's `(1H)` containment is handled inside
         # `apply_enclosing_marks` via `compute_nesting_depth`; we do
         # NOT re-derive depth here (/).
@@ -622,7 +622,7 @@ class OpsinGrammar:
         is NEVER read here; the round-trip gate (in
         `suggest_fix`) is the sole consumer.
         """
-        #: internal notes B.fix (strip space inside stereo
+        # internal notes B.fix (strip space inside stereo
         # bracket). Surgical replacement INSIDE the stereo-bracket
         # span only; `re.sub` is bounded to the captured group so we
         # do not collapse spaces elsewhere in the name.
@@ -634,7 +634,7 @@ class OpsinGrammar:
         if st3 != name:
             return st3
 
-        #: internal notes B.fix (merge `(2R)(3S)` into
+        # internal notes B.fix (merge `(2R)(3S)` into
         # `(2R,3S)`).
         st2 = re.sub(
             r"\((?P<d1>\d+[RSEZ])\)\((?P<d2>\d+[RSEZ])\)",
@@ -644,7 +644,7 @@ class OpsinGrammar:
         if st2 != name:
             return st2
 
-        #: internal notes B.fix (wrap leading bare `2R-`
+        # internal notes B.fix (wrap leading bare `2R-`
         # into `(2R)-2-`). Anchored at start-of-name only.
         m = re.match(r"^(?P<digit>\d+)(?P<desc>[RS])-(?P<rest>.*)$", name)
         if m:
@@ -668,7 +668,7 @@ class OpsinGrammar:
         Per internal notes C-5 (PIN style): MUST NOT drop locants while
         normalizing hyphens.
         """
-        #: internal notes C.fix (drop stray hyphen between
+        # internal notes C.fix (drop stray hyphen between
         # heteroatom replacement prefix and polycyclic prefix).
         hy6 = re.sub(
             r"(?P<heteroatom>(?:oxa|aza|thia|sila|phospha|selena|tellura|"
@@ -681,7 +681,7 @@ class OpsinGrammar:
         if hy6 != name:
             return hy6
 
-        #: internal notes C.fix (insert hyphen before
+        # internal notes C.fix (insert hyphen before
         # composite locant followed by space + lowercase letter).
         hy1 = re.sub(
             r"(?P<loc>\d+H(?:,\d+H)*) (?P<rest>[a-z])",
@@ -691,7 +691,7 @@ class OpsinGrammar:
         if hy1 != name:
             return hy1
 
-        #: internal notes C.fix (insert hyphen between
+        # internal notes C.fix (insert hyphen between
         # comma-separated locant list and a follow-on lowercase
         # letter).
         hy3 = _HY3_REPAIR_RE.sub(
@@ -701,7 +701,7 @@ class OpsinGrammar:
         if hy3 != name:
             return hy3
 
-        #: internal notes C.fix (collapse trailing hyphens
+        # internal notes C.fix (collapse trailing hyphens
         # in `1H,3H-,5H-` shape).
         hy4 = re.sub(
             r"(?P<list>(?:\d+H,)+)(?P<dup>\d+H)-,(?P<more>\d+H)-?",

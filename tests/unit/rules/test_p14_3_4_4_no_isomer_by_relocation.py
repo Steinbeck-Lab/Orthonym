@@ -216,7 +216,7 @@ def test_arch_a_fragment_boundary_guard_declines():
 
 
 # --------------------------------------------------------------------------- #
-# 5. TRIPWIRES for the ':3005' exception set — which is OPEN, not those four.  #
+# 5. TRIPWIRES for the exception set — which is OPEN, not those four. #
 #    None of these is a four-row table entry; they stay right because nothing  #
 #    routes an unsaturated chain suffix through this licence.                  #
 # --------------------------------------------------------------------------- #
@@ -352,7 +352,7 @@ def test_general_acyclic_complete_substitution_still_omits(
 # 9. ★ BLOCKER-4 — the ASYMMETRIC-diaryl ethanedione RENDERING. #
 # The isomer-count licence (above) correctly omits the C1/C2 attachment #
 #    locants of a substituted-arene ethanedione. The two DIFFERENT prefixes    #
-# must then render per 's own example block, the Blue Book #
+# must then render per the rule's own example block, the Blue Book #
 #    `ethylidene(methylidene)triphosphoxane (PIN)`: the alphanumerically-first #
 #    prefix bare (a compound prefix keeps its OWN single-level marks) and every #
 #    FURTHER prefix enclosed in parentheses. The producer used to over-enclose  #

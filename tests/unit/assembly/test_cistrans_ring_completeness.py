@@ -138,7 +138,7 @@ PIN_ISOLATION = [
     ("CNC(=O)[C@@H]1C[C@@H](O)CN1", "(2S,4R)-4-hydroxy-N-methylpyrrolidine-2-carboxamide"),
     # the suffix gets the lowest locant (the principal characteristic
     # group) and the identical methyl prefixes are one multiplied prefix (
-    # the Blue Book; ':32879 N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)')
+    # the Blue Book; 'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)')
     ("CNC(=O)[C@H]1O[C@H]1C", "(2S,3S)-N,3-dimethyloxirane-2-carboxamide"),
 ]
 

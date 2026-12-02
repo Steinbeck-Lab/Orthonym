@@ -167,7 +167,7 @@ class TestChainAmideNSubstituents:
     and polyamides ... *N* locants with superscripted arabic numbers ... are used";
     example 'N,N-dimethylpropanamide (PIN)'. The N locant comes before the
     numeric locants of an identical prefix: 'N,N,2-trimethyl-3-{...}propanamide
-    (PIN)' ()."""
+    (PIN)'."""
 
     def test_n_methyl(self):
         assert _name("CCC(=O)NC").name == "N-methylpropanamide"

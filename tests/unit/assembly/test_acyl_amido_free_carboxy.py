@@ -9,7 +9,7 @@ effort only). Rules cited:
 * "Substituents of the types -NH-CO-R and -NH-SO2-R" (the Blue Book): "Method (1)
   generates preferred IUPAC names", the amide name with its final 'e' changed to 'o'.
 * "Substituent groups with the free valence on a nitrogen atom" (the Blue Book), example
-  ``-HN-CO-[CH2]2-CH(NH2)-COOH 4-amino-4-carboxybutanamido``: the second acid is 'carboxy' on
+  ``-HN-CO-[CH2]2-CH(NH2)-COOH  4-amino-4-carboxybutanamido``: the second acid is 'carboxy' on
   the chain that ends at the amide carbon.
 """
 from __future__ import annotations

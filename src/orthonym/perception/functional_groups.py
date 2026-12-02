@@ -105,7 +105,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # ``C OR ring-N`` exactly as for sulfonic_acid above; an acyclic N stays
     # excluded (noncarbon-oxoacid), a sulfinamide by the required [OX2H1].
     "sulfinic_acid": "[SX3;$([SX3][#6]),$([SX3][#7;R])](=O)[OX2H1]",
-    "sulfenic_acid": "[SX2]([OX2H])[#6]",  #: IUPAC R-S-OH
+    "sulfenic_acid": "[SX2]([OX2H])[#6]",  # IUPAC R-S-OH
     # a phase (/ Table 6.2): selenium & tellurium analogues of the
     # sulfonic/sulfinic suffix acids, C-attached (parallel [#6] guard) so the
     # free chalcogen oxoacids are not mis-claimed -> ethaneselenonic acid etc.
@@ -178,7 +178,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # ester_O, alkyl_C).
     "carbamimidate": "[CX3](=[NX2])([NX3])[OX2][#6]",  # R''2N-C(=NR')-O-R
     # Imidic acid R-C(=NH)-OH (/ Table 4.3 'imidic acid'). W3-P02-1
-    #: the imidic C may bear an H (methanimidic HC(=NH)-OH, PIN
+    # the imidic C may bear an H (methanimidic HC(=NH)-OH, PIN
     # 'methanimidic acid'), so the third neighbour is NO LONGER required to be
     # [#6] — it may be H or C. The `!$([CX3]([#7,#8])...)` guard still keeps
     # N=C(O)O / N=C(N)O routing to the exact-SMILES carbonimidic/carbamimidic
@@ -269,7 +269,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     "acid_chloride": "[CX3](=O)[Cl]",
     "acid_bromide": "[CX3](=O)[Br]",
     "acid_fluoride": "[CX3](=O)[F]",
-    "acid_iodide": "[CX3](=O)[I]",  #: IUPAC
+    "acid_iodide": "[CX3](=O)[I]",  # IUPAC
     # W3-P11 (/ /): acid halide of a sulfonic /
     # sulfinic acid — R-SO2-X / R-S(=O)-X (X = F,Cl,Br,I). Named by the two-word
     # functional-class grammar '{stem}sulfonyl {halide}' / '{stem}sulfinyl
@@ -444,7 +444,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # ("Chalcogen analogues of urea and isourea", the Blue Book
     #): "Chalcogen analogues of urea are named by functional replacement
     # nomenclature using the prefixes 'thio', 'seleno', and 'telluro'." The
-    # section's own worked example is a Se compound — ':33451'
+    # section's own worked example is a Se compound —
     # "N-(butan-2-yl)selenourea (PIN)". Before the broadening the Se/Te
     # analogues were not perceived at all, so the collision resolver below never
     # suppressed the terminal-amine read and NC(=[Se])N was named 'methanamine'
@@ -457,7 +457,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # === GUANIDINE (must check before imines -- N-C(=N)-N is more specific) ===
     "guanidine": "[NX3][CX3](=[NX2])[NX3]",
 
-    # === CYANAMIDE (): H2N-C#N and its N-substituted
+    # === CYANAMIDE: H2N-C#N and its N-substituted
     # derivatives use 'cyanamide' as the retained parent ((propan-2-yl)cyanamide,
     # dimethylcyanamide). ACYCLIC amine N only ([NX3;!R]) — a ring N-C#N stays
     # 'piperidine-1-carbonitrile'. Collision resolver below suppresses the
@@ -532,7 +532,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # Generic catch-all: any OH on sp3 carbon (IUPAC)
     # Complements specific sub-type patterns below; ensures detection of
     # OH on carbons with non-carbon neighbors (halogens, nitrogen, sulfur)
-    "alcohol": "[OX2H][CX4]",  #: generic catch-all per
+    "alcohol": "[OX2H][CX4]",  # generic catch-all per
     "primary_alcohol": "[OX2H][CX4H2]",
     "secondary_alcohol": "[OX2H][CX4H1]([#6])[#6]",
     "tertiary_alcohol": "[OX2H][CX4]([#6])([#6])[#6]",
@@ -554,7 +554,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # principal group (-SO-/-OS-/dithioperoxol) and, when demoted, a substituent
     # prefix (hydroxysulfanyl / sulfanyloxy / disulfanyl). The -S-OH key REPLACES
     # the Blue-Book-retired `sulfenic_acid` PIN (verbatim, the Blue Book
-    # line ~24326: `CH3-S-OH -> methane-SO-thioperoxol (PIN) (not methanesulfenic
+    # the Blue Book: `CH3-S-OH -> methane-SO-thioperoxol (PIN) (not methanesulfenic
     # acid)`); the collision resolver below suppresses `sulfenic_acid` on its atoms.
     # W3-P03-4: the leading [#6] must be a NON-acyl carbon. An acyl
     # carbon (CH3-CO-S-OH / CH3-CO-O-SH) is a (thioperoxoic) SO-/OS-acid, NOT an
@@ -611,7 +611,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # amine emitter CUT the ring ('N,N-dibutyl-N-cyclohexylcyclohexan-1-
     # amine' for cyclohexylmorpholine). Only the N is !R: the carbon
     # neighbours may be ring atoms (N-cyclohexylamines still match).
-    "primary_amine": "[NX3;H2;!R;!$([NX3][CX3]=O);!$([NX3][CX3]=[NX2])][#6]",  #: sp2/sp3, excludes amide/urea/guanidine N
+    "primary_amine": "[NX3;H2;!R;!$([NX3][CX3]=O);!$([NX3][CX3]=[NX2])][#6]",  # sp2/sp3, excludes amide/urea/guanidine N
     "secondary_amine": "[NX3;H1;!R;!$([NX3][CX3]=O);!$([NX3][CX3]=[NX2])]([CX4,cX3,$([CX3]=[CX3;!R])])[CX4,cX3,$([CX3]=[CX3;!R])]",  # +: sp3, aromatic, or acyclic vinyl C; exclude amides/guanidines
     "tertiary_amine": "[NX3;H0;!R;!$([NX3][CX3]=O);!$([NX3][CX3]=[NX2])]([CX4,cX3,$([CX3]=[CX3;!R])])([CX4,cX3,$([CX3]=[CX3;!R])])[CX4,cX3,$([CX3]=[CX3;!R])]",  # +: sp3, aromatic, or acyclic vinyl C; exclude amides/guanidines
     "aromatic_amine": "[NX3H2][cX3]",
@@ -627,7 +627,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     "imine": "[CX3]=[NX2;!R;!$([NX2][OX2]);!$([NX2][NX2]);!$([NX2][NX3]);!$([NX2][F,Cl,Br,I])]",
     "oxime": "[CX3]=[NX2][OX2H]",
     "hydrazone": "[CX3]=[NX2][NX3]",
-    "hydrazine_fg": "[NX3;H1;!$([NX3][CX3]=O)][NX3H2]",  #: -NH-NH2, excludes hydrazides
+    "hydrazine_fg": "[NX3;H1;!$([NX3][CX3]=O)][NX3H2]",  # -NH-NH2, excludes hydrazides
 
     # === ETHERS (no suffix - substitutive naming) ===
     "ether": "[OX2]([CX4])[CX4]",
@@ -639,7 +639,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # at lines ~284-285 (audit Dim-02 #2). Prefix form = (alkyl)selanyl/tellanyl.
     "selenoether": "[SeX2]([#6])[#6]",   # R-Se-R'; selanyl prefix
     "telluroether": "[TeX2]([#6])[#6]",  # R-Te-R' (parallel); tellanyl prefix
-    "disulfide": "[#6][SX2][SX2][#6]",  #:
+    "disulfide": "[#6][SX2][SX2][#6]",  # 
 
     # === PHOSPHORUS COMPOUNDS (check more specific first) ===
     # Phosphate esters (C-O-P bonds, not C-P bonds) - check before phosphine oxide
@@ -741,7 +741,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # `nitroso` to a genuine C-nitroso (N bonded to carbon).
     "nitroso": "[NX2;$([NX2][#6])]=[OX1]",
     "azido": "[N;+0]=[N+]=[N-]",  # /C2: organic azide R-N=[N+]=[N-] (attach N is NX2 neutral; the old [NX1]=... never matched RDKit canonical azides)
-    "diazo": "[#6]=[NX2+]=[NX1-]",  #: diazo group
+    "diazo": "[#6]=[NX2+]=[NX1-]",  # diazo group
     # functional-group perception fix/ (169.7): nitrite ester R-O-N=O. Added so its O,N are
     # excludable from the skeletal-replacement backbone (see get_chain_excluded_atoms).
     "nitrite": "[#6][OX2][NX2]=[OX1]",
@@ -1037,7 +1037,7 @@ def _detect_functional_groups_impl(mol) -> Dict[str, List[Tuple[int, ...]]]:
     # ('anhydride', [...]) suppression rule clears the sub-component reads
     # (thioester/peroxide/ketone) on the folded atoms.
     #
-    #: a chalcogen-bridge anhydride (-CO-S/Se/Te-CO-) that
+    # a chalcogen-bridge anhydride (-CO-S/Se/Te-CO-) that
     # is SUBORDINATE to a senior principal characteristic group (e.g. a free
     # carboxylic acid — ranked above 'anhydride' in SENIORITY_ORDER) is NOT a
     # 'carboxylic anhydride': the senior acid owns the suffix and the linkage is
@@ -1187,7 +1187,7 @@ def _detect_functional_groups_impl(mol) -> Dict[str, List[Tuple[int, ...]]]:
                         # beside a chain ketone the ring C=O was dropped, the parent
                         # selection counted one ketone (on the chain) and none on the ring,
                         # and the chain won over a ring that carries ring C=O (
-                        #, 'a ring is always selected as the parent hydride').
+                        # 'a ring is always selected as the parent hydride').
                         if _cls not in results:
                             results[_cls] = _het_matches
                         else:
@@ -1486,7 +1486,7 @@ _CHALCOGEN_IMIDIC_COLLISIONS = [
     ('hydrazonoselenoic_acid', ['hydrazone', 'imine', 'selenol']),
     ('hydrazonotelluroic_acid', ['hydrazone', 'imine', 'tellurol']),
     ('hydroximic_acid', ['thiol', 'selenol', 'tellurol']),
-    #: the C=N-R of an N-substituted imidic acid matches the imine SMARTS and its -XH the alcohol,
+    # the C=N-R of an N-substituted imidic acid matches the imine SMARTS and its -XH the alcohol,
     # enol, thiol ... patterns; the group owns the whole geminal C(=N-R)(XH) unit (the carbon group on the N is not an
     # atom of the match and keeps its own groups)
     ('n_substituted_imidic_acid', ['imine', 'alcohol', 'primary_alcohol', 'secondary_alcohol', 'tertiary_alcohol',
@@ -1511,7 +1511,7 @@ def _resolve_fg_collisions(results):
         ('thiourea', ['thioamide', 'thioketone',
                       'primary_amine', 'secondary_amine', 'tertiary_amine']),
         ('guanidine', ['imine']),
-        #: cyanamide N-C#N owns its whole unit — suppress the
+        # cyanamide N-C#N owns its whole unit — suppress the
         # nitrile and amine reads on its atoms so principal_group -> None and the
         # cyanamide handler names it. Atom-scoped: a separate nitrile/amine
         # elsewhere is untouched.
@@ -1618,7 +1618,7 @@ def _resolve_fg_collisions(results):
         # aromatic ether; without this, phenyl esters double-name as both
         # "phenoxy" and "phenoxycarbonyl".
         ('ester', ['aromatic_ether']),
-        #: broadened aldehyde [CX3;H1,H2](=O) now matches C=O in acid
+        # broadened aldehyde [CX3;H1,H2](=O) now matches C=O in acid
         # derivatives (formates, formamides, etc.); suppress aldehyde on overlap
         ('carboxylic_acid', ['aldehyde']),
         ('ester', ['aldehyde']),
@@ -1643,20 +1643,20 @@ def _resolve_fg_collisions(results):
         ('imide', ['aldehyde']),
         ('thioic_S_acid', ['aldehyde']),
         ('carbamic_acid', ['aldehyde']),
-        #: imide suppresses overlapping amide matches to prevent
+        # imide suppresses overlapping amide matches to prevent
         # double-counting C=O groups (one as amide, one as ketone)
         ('imide', ['primary_amide', 'secondary_amide', 'tertiary_amide']),
-        #: broadened amine pattern overlaps with aromatic_amine on aromatic carbons
+        # broadened amine pattern overlaps with aromatic_amine on aromatic carbons
         ('aromatic_amine', ['primary_amine']),
-        #: hydroxamic acid suppresses amide + alcohol false positives
+        # hydroxamic acid suppresses amide + alcohol false positives
         ('hydroxamic_acid', ['primary_amide', 'secondary_amide', 'primary_alcohol',
                              'secondary_alcohol', 'tertiary_alcohol', 'carboxylic_acid']),
-        #: cyanate/thiocyanate suppress ether/thioether + nitrile
+        # cyanate/thiocyanate suppress ether/thioether + nitrile
         ('cyanate', ['ether', 'nitrile']),
         ('thiocyanate', ['thioether', 'nitrile']),
-        #: azo suppresses imine
+        # azo suppresses imine
         ('azo', ['imine']),
-        #: guanidine suppresses amidine (guanidine is more specific)
+        # guanidine suppresses amidine (guanidine is more specific)
         ('guanidine', ['amidine']),
         # Wave2 completion C: the diazo C=[N+] matches the imine
         # SMARTS, injecting a bogus 'imino' prefix that the validity gate
@@ -1723,9 +1723,9 @@ def _resolve_fg_collisions(results):
         ('tertiary_amide', ['amidine']),
         # Wave2: thiohydrazide suppresses thioamide + hydrazine_fg.
         ('thiohydrazide', ['thioamide', 'hydrazine_fg']),
-        #: acid iodide suppresses aldehyde (parallel to other acid halides)
+        # acid iodide suppresses aldehyde (parallel to other acid halides)
         ('acid_iodide', ['aldehyde']),
-        #: disulfide suppresses thioether if S atoms overlap
+        # disulfide suppresses thioether if S atoms overlap
         ('disulfide', ['thioether']),
         # DD2 Fix C (Phase D, /): the chalcogen hydroperoxol
         # analogues supersede the legacy/retired generics on their atoms.
@@ -1739,9 +1739,9 @@ def _resolve_fg_collisions(results):
         # -S-SH / -Se-SeH / -Te-TeH: terminal; `thiol` and the carbon-flanked `disulfide` cannot match (defensive)
         ('dithioperoxol', ['thiol', 'thioether', 'disulfide']),
         ('diselenoperoxol', ['selenol', 'selenoether']), ('ditelluroperoxol', ['tellurol']),
-        #: hydrazine suppresses primary_amine on its -NH2 nitrogen
+        # hydrazine suppresses primary_amine on its -NH2 nitrogen
         ('hydrazine_fg', ['primary_amine']),
-        #: hydrazide is more specific than hydrazine_fg
+        # hydrazide is more specific than hydrazine_fg
         ('hydrazide', ['hydrazine_fg']),
         # C1 fix: sulfonohydrazide (R-SO2-NH-NH2) is the most specific
         # read on its N-N atoms -- suppress the generic hydrazine and any
@@ -1750,13 +1750,13 @@ def _resolve_fg_collisions(results):
         ('sulfonohydrazide', ['hydrazine_fg', 'primary_sulfonamide',
                               'secondary_sulfonamide', 'tertiary_sulfonamide',
                               'hydrazide']),
-        #: specific alcohol subtypes suppress generic "alcohol" on same atoms
+        # specific alcohol subtypes suppress generic "alcohol" on same atoms
         ('primary_alcohol', ['alcohol']),
         ('secondary_alcohol', ['alcohol']),
         ('tertiary_alcohol', ['alcohol']),
         ('phenol', ['alcohol']),
         ('enol', ['alcohol']),
-        #: hydroxamic acid suppresses generic alcohol too
+        # hydroxamic acid suppresses generic alcohol too
         ('hydroxamic_acid', ['alcohol', 'aldehyde']),    # the formyl of an N-hydroxyformamide is its acyl carbon
         # functional-group perception fix (169.7): hydroxylamine (R-NH-OH) suppresses amine + alcohol on its
         # N/O atoms (the N is an amine-N and the O an -OH to the generic patterns).

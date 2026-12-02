@@ -24,7 +24,7 @@ PAIRS = [
     ("1,4-dihydro-1,4-azanonaphthalene", "1,4-dihydro-1,4-epiminonaphthalene", "bridge_azano"),
     ("9-methyl-1,4-dihydro-1,4-azanonaphthalene", "9-methyl-1,4-dihydro-1,4-epiminonaphthalene",
      "bridge_azano"),
-    # interior atom '3a^1' for the former '9b';,
+    # interior atom '3a^1' for the former '9b';
     #
     ("1,3a^1,4,9-tetraazaphenalene", "1,9b,4,9-tetraazaphenalene", "interior_phenalene"),
     ("1,3a^1,4,9-tetraazaphenalene-3-carboxylic acid", "1,9b,4,9-tetraazaphenalene-3-carboxylic acid",
@@ -39,12 +39,12 @@ PAIRS = [
     # Letter and/or numeral locants: '(1-2H1)ethan-1-(2H)ol (PIN)'
     ("(1-2H1)ethan-1-(2H)ol", "(1-2H1)ethan-1-(2H1)ol", "isotope_count_one"),
     # ORDER OF NUCLIDE SYMBOLS,: 'methan(2H,18O)ol (PIN)'
-    #; the 2H is followed by a comma
+    # the 2H is followed by a comma
     ("methan(2H,18O)ol", "methan(2H1,18O)ol", "isotope_count_one"),
     ("ethane(2H)thiol", "ethane(2H1)thiol", "isotope_count_one"),
     ("propan-2-(2H)ol", "propan-2-(2H1)ol", "isotope_count_one"),
     ("ethan(3H)ol", "ethan(3H1)ol", "isotope_count_one"),
-    #: '(1-14C)pentan(3H)oic acid (PIN)', 'cyclohexane(2H)carboxylic acid (PIN)'
+    # '(1-14C)pentan(3H)oic acid (PIN)', 'cyclohexane(2H)carboxylic acid (PIN)'
     ("(1-14C)pentan(3H)oic acid", "(1-14C)pentan(3H1)oic acid", "isotope_count_one"),
     ("cyclohexane(2H)carboxylic acid", "cyclohexane(2H1)carboxylic acid", "isotope_count_one"),
     # a letter locant of a nuclide counted three times is cited three times

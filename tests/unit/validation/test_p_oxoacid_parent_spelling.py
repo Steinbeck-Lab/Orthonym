@@ -1,7 +1,7 @@
 """Spelling check / a phosphonic or arsonic acid on a hydrocarbon skeleton is the parent of the
 name, and two of them are multiplied ('bis(phosphonic acid)').
 
-"Names of mononuclear noncarbon oxoacids" (the Blue Book): ':35472 (naphthalene-2,6-diyl)bis(phosphonous
+"Names of mononuclear noncarbon oxoacids" (the Blue Book): '(naphthalene-2,6-diyl)bis(phosphonous
 acid) (PIN)'. "Identical structural units" (d): "functional parent compounds having substitutable
 hydrogen atoms, for example, acetic acid or phosphonic acid". "Preferred IUPAC multiplicative names":
 "Multiplicative nomenclature is preferred to substitutive nomenclature for generating preferred IUPAC names to express

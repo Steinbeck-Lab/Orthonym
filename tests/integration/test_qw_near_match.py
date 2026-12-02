@@ -87,7 +87,7 @@ LIPID_SATURATION_FIXES = [
         # j7 (TRIAGE g5 C13): method (1) of is the PIN (the Blue Book,
         # 'ammonium 3-carboxypropanoate (PIN)'); the old 'sodium hydrogen
         # (2E)-but-2-enedioate' is method (2), general only. (2E) per
-        #; OPSIN full-InChIKey exact.
+        # OPSIN full-InChIKey exact.
         "sodium (2E)-3-carboxyprop-2-enoate",
         id="lipid-C14-sodium-fumarate",
     ),

@@ -85,7 +85,7 @@ RELATED_ROWS = [
 
 # descriptors of several nuclide groups, each with its locants ('(1-13C,2,2-2H2)', '(2-13C,O-18O)'): the spelling
 # checks read them as isotope descriptors (``validation.spelling.lexer._ISOTOPE``), so the locants cited on the
-# parent are not read as a error;, '(2,4-2H2,15N)pyridine (PIN)',
+# parent are not read as a error; '(2,4-2H2,15N)pyridine (PIN)',
 # '(O-2H,18O)acetic acid (PIN)'; the locants of the parent follow
 MULTI_GROUP_ROWS = [
     ("[2H]C([2H])(Cl)[13C](=O)O", "2-chloro(1-13C,2,2-2H2)acetic acid"),

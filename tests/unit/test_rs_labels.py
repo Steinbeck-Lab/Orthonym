@@ -33,7 +33,7 @@ TTC = "C[C@H]1CC[C@H](P([C@H]2CC[C@H](C)CC2)[C@H]2CC[C@@H](C)CC2)CC1"
     (TT, "bis[(1r,4r)-4-methylcyclohexyl]phosphane"),                                  #
     (TTT, "tris[(1r,4r)-4-methylcyclohexyl]phosphane"),
     (TTC, "bis[(1r,4r)-4-methylcyclohexyl][(1s,4s)-4-methylcyclohexyl]phosphane"),     #
-    ("C[C@H](S)[C@@H](S)[C@@H](C)S", "(2R,3r,4S)-pentane-2,3,4-trithiol"),             #, (R, r, S)
+    ("C[C@H](S)[C@@H](S)[C@@H](C)S", "(2R,3r,4S)-pentane-2,3,4-trithiol"),             # (R, r, S)
     ("C1CC[C@@H]2CCCC[C@@H]2C1", "(4as,8as)-decahydronaphthalene"),                   # guide/tiers.md
     ("C1CC[C@H]2CCC[C@@H]12", "(3as,6as)-octahydropentalene"),
     ("O[C@@H]1C[C@@H](O)C1", "(1r,3r)-cyclobutane-1,3-diol"),

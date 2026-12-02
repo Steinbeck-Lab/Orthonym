@@ -19,6 +19,6 @@ class TestP2952ConcatenatedComplex:
     def test_oxy_analog_unchanged(self):
         # The oxy concatenation encloses each compound prefix:
         # (the Blue Book) parentheses around compound prefixes, nested by
-        #; '(benzyloxy)carbonyl (preferred prefix)'.
+        # '(benzyloxy)carbonyl (preferred prefix)'.
         assert name_compound("OC(=O)c1ccc(COCc2ccccc2)cc1") == \
             "4-[(benzyloxy)methyl]benzoic acid"

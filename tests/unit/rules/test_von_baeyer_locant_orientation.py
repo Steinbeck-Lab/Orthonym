@@ -20,7 +20,7 @@ free:
   free valences (suffixes)"*, then *"(e) saturation/unsaturation"*, then
   *"(f) detachable alphabetized prefixes"*.
 
--, the von Baeyer numbering cascade, covers
+- the von Baeyer numbering cascade, covers
 only unsaturation and skeletal heteroatoms; it is silent on principal
 characteristic groups, so is the governing tier for them.
 

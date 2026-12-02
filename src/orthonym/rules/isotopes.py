@@ -2058,7 +2058,7 @@ def _unit_completely_labelled(skel: str, off: int, keys,
     The parent of a substituted compound is neither: a fully labelled acetamide
     parent keeps its locants, '2-(pyridin-4-yl)-N-phenyl(N,2,2-2H3)acetamide',
     as the unmodified analogue cites 'N,2,2-trichloro' ("as in
-    unmodified names";, omits locants only in compounds or
+    unmodified names"; omits locants only in compounds or
     substituent groups that are completely substituted).
 
     A control parse of the candidate's own count, with its subscript shown,
@@ -2320,7 +2320,7 @@ def _find_best_placement(
     # of the element the letter names ('(O-2H,O-18O)phenol'): the Blue Book
     # gives that heteroatom nuclide no locant, '(O-2H,18O)acetic acid (PIN)'
     # (the Blue Book) and '(18O-2H,18O)acetic acid (PIN)'
-    #: the search shares one locant across the descriptor (the first is built above, the second is not).
+    # the search shares one locant across the descriptor (the first is built above, the second is not).
     # And a nuclide of an oxoacid centre cited anywhere but before its suffix (``rules.isotope_oxoacid``).
     if (below_pin or _sub_rank == 1 or (desc and _unprinted_slot(skel, off))
             or (isinstance(loc_rank, str) and desc
@@ -3337,7 +3337,7 @@ def _decorate_letter_multiplier(skeleton, keys, original, stripped,
                 continue
             # Locant None: the descriptor sits immediately after the "N-"
             # substituent citation already spliced into ``candidate`` below,
-            # so 's "before the part... substituted" scope is already
+            # so the rule's "before the part... substituted" scope is already
             # unambiguous without also repeating the letter INSIDE the
             # descriptor itself (that would be a different, unverified
             # spelling -- e.g. ``(N-11C1)`` -- not the one this function is
@@ -3551,7 +3551,7 @@ def _decorate_reduced_multiplier(skeleton, keys, original, stripped,
     example ``(2-14C)butane (PIN) [not (3-14C)butane]``. So among the numberings the
     round-trip oracle accepts, the LABELLED copy takes the LOWEST locant of the
     parent's fixed locant set — NOT the highest. On a NON-symmetric parent only the
-    physically-correct assignment round-trips, so 's fixed numbering
+    physically-correct assignment round-trips, so the rule's fixed numbering
     ("Numbering ... is not changed from that of ... the unmodified
     compound") is honoured automatically.
 
@@ -4511,7 +4511,7 @@ def _is_same_parent_locanted(retained_skel: str, systematic_skel: str) -> bool:
     decides between a retained and a systematic parent by WHERE the
     nuclide sits, not by spelling: its converse keeps the retained PIN when the
     label is on a numbered position (``(2-2H1)acetic acid``, ``(2H3)acetonitrile``
-    the Blue Book). But 's own example (the Blue Book) shows a retained *shorthand*
+    the Blue Book). But the rule's own example (the Blue Book) shows a retained *shorthand*
     that merely elides a suffix locant must STILL show it when the isotope forces a
     locant: ``(2-13C)ethan-1-ol [not (2-13C)ethanol]``. Those are the same parent,
     just locanted, so the systematic re-render is accepted; a genuinely different
@@ -4736,7 +4736,7 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
             # ... and a name built on a spelling other than the PIN spelling of the
             # skeleton is not the PIN either: 'dimethyl sulfoxide' (the systematic
             # engine's functional-class name) against the PIN '(methanesulfinyl)methane'
-            #, so 'di[(2H3)methyl] sulfoxide' is a valid name below the PIN.
+            # so 'di[(2H3)methyl] sulfoxide' is a valid name below the PIN.
             _pin_spelling = skeleton == pin_name or not _usable(pin_name) or drop_retained
             if not _pin_spelling:
                 record_non_pin_fragment(uniform)

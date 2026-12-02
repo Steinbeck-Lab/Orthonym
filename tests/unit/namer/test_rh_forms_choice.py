@@ -98,7 +98,7 @@ WORSE = [
 #: drawings of a polymethine cation, one that keeps the E/Z of the input's double bonds and one whose Kekule
 #: structure has moved them. STERODESCRIPTORS (the Blue Book), "The configuration of an organic compound
 #: is systematically indicated by one or more affixes added to a name that does not itself prescribe configuration"
-#:;, "From nine-membered rings onwards, stereodescriptors are required". The
+#: "From nine-membered rings onwards, stereodescriptors are required". The
 #: moved form has the parent that holds the cation and names no E/Z at all, and the standard
 #: InChIKey does not see these bonds (a polymethine has no /b layer), so only the count of the stereo elements a
 #: form keeps (``charge_shift.kept_stereo``, ranked first by ``form_choice.beats``) separates the two names.

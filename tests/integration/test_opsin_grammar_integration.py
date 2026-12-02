@@ -78,7 +78,7 @@ class TestChokepointWraps:
 
     @_SKIP
     def test_chokepoint_wraps_name_with_confidence(self):
-        #: name_with_confidence funnels through the same chokepoint.
+        # name_with_confidence funnels through the same chokepoint.
         namer = Orthonym()
         result = namer.name_with_confidence("CCO")
         assert result["name"] == "ethanol"
@@ -342,17 +342,17 @@ class TestRoundTripGate:
 
     @_SKIP
     def test_RT_1_ethanol_round_trips(self):
-        #: trivial happy-path round-trip.
+        # trivial happy-path round-trip.
         namer = Orthonym()
         name = namer.name("CCO")
-        #: SMILES first.
+        # SMILES first.
         result = opsin_roundtrip_check("CCO", name)
-        #: read result['passed'].
+        # read result['passed'].
         assert result.get("passed", False) is True
 
     @_SKIP
     def test_RT_2_acetic_acid_round_trips(self):
-        #: simple acid round-trip.
+        # simple acid round-trip.
         namer = Orthonym()
         name = namer.name("CC(=O)O")
         result = opsin_roundtrip_check("CC(=O)O", name)
@@ -360,7 +360,7 @@ class TestRoundTripGate:
 
     @_SKIP
     def test_RT_3_butan_2_ol_round_trips(self):
-        #: secondary alcohol round-trip.
+        # secondary alcohol round-trip.
         namer = Orthonym()
         name = namer.name("CCC(C)O")
         result = opsin_roundtrip_check("CCC(C)O", name)
@@ -368,7 +368,7 @@ class TestRoundTripGate:
 
     @_SKIP
     def test_RT_4_benzene_round_trips(self):
-        #: aromatic round-trip.
+        # aromatic round-trip.
         namer = Orthonym()
         name = namer.name("c1ccccc1")
         result = opsin_roundtrip_check("c1ccccc1", name)
@@ -376,7 +376,7 @@ class TestRoundTripGate:
 
     @_SKIP
     def test_RT_5_dichlorophenol_round_trips(self):
-        #: substituted aromatic round-trip.
+        # substituted aromatic round-trip.
         namer = Orthonym()
         name = namer.name("Oc1cc(Cl)cc(Cl)c1")
         result = opsin_roundtrip_check("Oc1cc(Cl)cc(Cl)c1", name)
@@ -384,7 +384,7 @@ class TestRoundTripGate:
 
     @_SKIP
     def test_RT_negative_repair_failing_oracle_returns_none(self):
-        #: when a `_suggest_*` produces a candidate but the
+        # when a `_suggest_*` produces a candidate but the
         # candidate fails opsin_roundtrip_check, suggest_fix returns
         # `(None, None)` — NOT the bad candidate.
         # Construct a synthetic case: a name that would repair via the
@@ -487,7 +487,7 @@ class TestTelemetry:
     """Per-instance counter histogram per internal notes +."""
 
     def test_get_validation_stats_returns_defensive_copy(self):
-        #: get_validation_stats() returns a defensive copy.
+        # get_validation_stats() returns a defensive copy.
         # Mutating the returned dict does NOT affect future reads.
         namer = Orthonym()
         snapshot = namer.get_validation_stats()
@@ -497,7 +497,7 @@ class TestTelemetry:
         assert actual["validate_passed"] != 999_999
 
     def test_get_validation_stats_seven_buckets_present(self):
-        #: all seven STAT_KEYS pre-seeded at construction time.
+        # all seven STAT_KEYS pre-seeded at construction time.
         namer = Orthonym()
         stats = namer.get_validation_stats()
         expected = {

@@ -6,7 +6,7 @@ and ``test_pin_class_pinc_labels.py``.
   hydrazines ...", 26 "Silicon compounds", 35 "Oxygen compounds: heterocycles", 40 "Carbon
   compounds: rings, chains", 41 ethers; "has the greater number of multiple bonds".
 * before for the parent chain of two amides.
-*, example for the cation at the nitrogen of a hydro-azine.
+* example for the cation at the nitrogen of a hydro-azine.
 * (a) and (c), for 'di' against 'bis' before an anion word.
 """
 import pytest

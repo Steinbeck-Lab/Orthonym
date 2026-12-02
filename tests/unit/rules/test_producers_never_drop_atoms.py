@@ -232,7 +232,7 @@ def test_cage_producer_declines_a_branch_it_cannot_spell(smiles):
     # chloro and nitro vanished once and were declined; the cage collector now names a
     # heteroatom-bearing branch through the shared cascade (the Blue Book, section
     # "HALOGEN COMPOUNDS": "named in two ways: (1) by substitutive nomenclature, using the
-    # prefixes 'bromo', 'chloro', 'fluoro', and 'iodo'";, section "NITRO AND
+    # prefixes 'bromo', 'chloro', 'fluoro', and 'iodo'"; section "NITRO AND
     # NITROSO COMPOUNDS": "named by means of the prefixes 'nitro' and 'nitroso'")
     ("ClC12CC3CC(CC(C3)C1)C2", "1-chlorotricyclo[3.3.1.1^3,7]decane"),
     ("O=[N+]([O-])C12CC3CC(CC(C3)C1)C2", "1-nitrotricyclo[3.3.1.1^3,7]decane"),

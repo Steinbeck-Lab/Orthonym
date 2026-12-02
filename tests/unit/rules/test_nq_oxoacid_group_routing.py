@@ -1,7 +1,7 @@
 """Best-effort names a P or S oxoacid group as one substituent prefix (lane nq-forms-ps).
 
 The group prefixes are those of "Compound and complex substituent groups"
-(the Blue Book; examples), (),
+(the Blue Book; examples),
 "Substituent groups derived from polyacids" method (1), and
 (: 'sulfonato', 'phosphonato'). The 'a' chain each name had before ends on O
 . Every name is read back by a fresh OPSIN call to the input's full

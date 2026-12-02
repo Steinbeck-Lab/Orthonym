@@ -13,7 +13,7 @@ live monkeypatch trace). The gate is the ** coverage-by-construction handoff**
 inside `_try_general_engine_recovery` (`namer.py:3760`,
 `if not self._general_fallback_unverified: return None`), with the same
 best-effort-only pattern shared by the two abstain-rescues `namer.py:3234`
-(`_try_demote_senior_group_rescue`) and `:3272`
+(`_try_demote_senior_group_rescue`) and
 (`_try_alternate_parent_rescue`, whose internal guard is `namer.py:4091`).
 
 THE FIX (precision-safe): each of those three abstain-rescues is re-gated from

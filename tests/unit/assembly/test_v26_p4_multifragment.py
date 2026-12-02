@@ -377,7 +377,7 @@ def test_name_adduct_declines_charged_fragment_even_under_complete():
 
 
 # --------------------------------------------------------------------------
-#: every non-failure name in the case tables above OPSIN-round-trips
+# every non-failure name in the case tables above OPSIN-round-trips
 # to its input structure.
 # --------------------------------------------------------------------------
 @pytest.mark.parametrize("smiles,name", sorted(_RT_NAMES.items()))

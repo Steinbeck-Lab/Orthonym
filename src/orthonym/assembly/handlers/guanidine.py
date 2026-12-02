@@ -30,7 +30,7 @@ def _guanidine_principal_rank(features: Any) -> Optional[str]:
     "Guanidine and its derivatives" (the Blue Book): "In the presence of a
     characteristic group having seniority over guanidine (see item 11 in), the following
     prefixes are used", so guanidine itself ranks at class 11 of (
-    ':18184' "11 Amides [in the order of the corresponding acids ...]"): the amidine of carbonic
+    "11 Amides [in the order of the corresponding acids ...]"): the amidine of carbonic
     acid takes the place of urea, the amide of carbonic acid. The groups it outranks are those
     ``urea_is_senior_to`` lists, the hydrazides and imides (12, 13), nitriles (14) down to amines
     (19) and imines (20); the esters, acid halides, the amides and amidines of the carboxylic and

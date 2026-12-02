@@ -107,7 +107,7 @@ class FusedForm:
             return None
         stem = self.parent[:-1] if self.parent.endswith("e") else self.parent
         if self.free_valence_added:
-            #: the free valence on an atom with no hydrogen in the mancude parent
+            # the free valence on an atom with no hydrogen in the mancude parent
             # takes added hydrogen, 'pyridin-1(2H)-yl'; "preferred over ... nondetachable hydro
             # prefixes": '3,4-dihydroquinolin-1(2H)-yl (PIN)'
             return f"{stem}-{loc}({self.free_valence_added})-yl"
@@ -280,7 +280,7 @@ def fused_system_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optiona
             if (free_valence_atom is not None and free_valence_atom not in rh.indicated
                     and mol.GetAtomWithIdx(free_valence_atom).GetSymbol() != 'C'
                     and hydro.lacks_hydrogen(rh.state, free_valence_atom, 1)):
-                #: a ring heteroatom with no hydrogen in the mancude parent and
+                # a ring heteroatom with no hydrogen in the mancude parent and
                 # no indicated hydrogen to take the free valence -> added hydrogen (a ring carbon
                 # keeps its hydrogen: '1,2,3,4-tetrahydronaphthalen-1-yl')
                 try:

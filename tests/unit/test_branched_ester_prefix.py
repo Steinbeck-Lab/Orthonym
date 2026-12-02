@@ -61,7 +61,7 @@ class TestBranchedAcidAcyloxy:
         Asserted word changed from 'palmitoyloxy' to the PIN in Task J3.
         "Esters cited as prefixes" (the Blue Book) prints the
         trivial-derived acyloxy prefix as the NON-preferred alternative when the
-        acid is retained for general nomenclature only -- ':31723
+        acid is retained for general nomenclature only -- '
         3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)   3-(nicotinoyloxy)-
         propanoic acid'.  Palmitic acid is in that same general-only list
         (heading; row 'palmitic acid hexadecanoic

@@ -216,14 +216,14 @@ LIGAND_NAMES: Dict[str, str] = {
 # of a long established tradition, names for substituent groups as defined in Section
 # can also be used as ligand names." (the 'ido' names of the same section, 'hydroxido', 'oxido',
 # are not read by OPSIN 2.9.0). Compounds with at least one metal-carbon single bond
-#: "The presence of hydrogen attached to a metal atom must always be indicated by the
+# "The presence of hydrogen attached to a metal atom must always be indicated by the
 # prefix 'hydrido'"; the hydrogens of the metal atom are counted by the producer, so the row
 # ('H', 1, 0) names a hydrogen atom that is a neighbour of its own.
 # hydroxy: Substitutive nomenclature, prefix mode, "Hydroxy groups are
 # indicated by the prefix 'hydroxy'"; sulfanyl: Sulfur, selenium, and tellurium
 # analogues of hydroxy compounds, preselected prefix; amino:
-#, "the prefix 'amino' is used in preferred IUPAC names"; oxo: INTRODUCTION
-#, "the prefix 'oxo'"; sulfanylidene:, "=S '-thione' and
+# "the prefix 'amino' is used in preferred IUPAC names"; oxo: INTRODUCTION
+# "the prefix 'oxo'"; sulfanylidene:, "=S '-thione' and
 # 'sulfanylidene' (preferred to 'thioxo')".
 TERMINAL_LIGAND_PREFIXES: Dict[Tuple[str, int, int], str] = {
     ('H', 1, 0): 'hydrido',

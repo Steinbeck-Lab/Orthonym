@@ -205,7 +205,7 @@ SPARTEINE_PIN = "(7S,7aR,14S,14aS)-dodecahydro-2H,6H-7,14-methanodipyrido[1,2-a:
 def test_a_natural_product_parent_takes_the_bridged_fused_pin_once_the_builder_names_it():
     """Gold row P14C- (``benchmarks/the gold set/packs/np_stereoparents.json``) moves from 'sparteine' to
     its bridged fused name. Sparteine is a (a) alkaloid parent (the Blue Book,
-    ':57147 sparteine (named systematically by CAS)'). Its ring system, 7,14-methanodipyrido[1,2-a:1',2'-e]
+    'sparteine (named systematically by CAS)'). Its ring system, 7,14-methanodipyrido[1,2-a:1',2'-e]
     [1,5]diazocine, had no builder parent (three components) and the natural-product route kept the parent
     name; ``poly_fusion`` names the fused parent (two identical attached components on a diazocine parent,
     ), and the route offers the builder's name first, as it does for the seven gold rows

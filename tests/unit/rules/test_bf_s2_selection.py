@@ -78,7 +78,7 @@ def test_criterion_d_indole_is_senior_to_indolizine():
 
 
 def test_ears_are_whole_chains_between_branch_atoms():
-    #: a divalent bridge is joined to the fused ring system at its two
+    # a divalent bridge is joined to the fused ring system at its two
     # ends only, so it is a whole chain of atoms with two ring-system neighbours
     mol = Chem.MolFromSmiles("C1CC2CCCC1c1ccccc12")
     sizes = sorted(len(c) for c in ears(mol, ring_system(mol)))
@@ -115,7 +115,7 @@ def test_the_ethano_and_etheno_readings_are_both_offered_to_criterion_j():
 ])
 def test_criterion_d_declines_three_ring_parents_only_heteroatom_locants_separate(smiles, parents):
     # the heteroatom locant step is the book's (d) practice for two-ring parents
-    #; it never pre-empts
+    # it never pre-empts
     mol = Chem.MolFromSmiles(smiles)
     splits = [selection.Split(frozenset(f), (), (), selection._parent_name(mol, set(f)), 0,
                               frozenset()) for f in Chem.GetMolFrags(mol)]

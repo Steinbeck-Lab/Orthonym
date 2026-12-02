@@ -120,7 +120,7 @@ def test_four_c4h9_amino_isomers_get_four_distinct_names():
 
 
 def test_four_c4h9_alkoxy_isomers_are_distinct_from_n_butoxy():
-    """'butoxy' belongs to CH3-[CH2]3-O- alone (the Blue Book); no branched isomer
+    """ 'butoxy' belongs to CH3-[CH2]3-O- alone (the Blue Book); no branched isomer
     may claim it."""
     for smi, expected, _ in C4H9_ALKOXY:
         assert "2-butoxyethan-1-ol" != name_compound(smi)

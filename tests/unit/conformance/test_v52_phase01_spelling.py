@@ -54,7 +54,7 @@ class TestSP2VonBaeyerMinimumCompoundLocants:
         tricyclo (``polycyclic.py::VonBaeyerAnalyzer``) engine rather than
         bicyclo.py -- a fused-ring analogue of the bicyclo[8.3.1] ene+yne row
         above (a one-bond ring fusion added onto the same skeleton, chosen
-        so the two orientation candidates STILL tie on 's
+        so the two orientation candidates STILL tie on the rule's
         secondary-bridge tiers, exactly like the bicyclo case). Before the
         Fix a performance pass port, this engine used a naive cited-locant compare for
         /(2) and picked the WRONG orientation here too:

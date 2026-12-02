@@ -68,7 +68,7 @@ def hetero_root_prefix(mol: Any, sub_atoms: List[int], attach_idx: int, parent_c
         if sulfonamido:
             return sulfonamido
         # an -NH-CO-X-R branch (a carbamate ester: Boc, Cbz, alkoxycarbonyl) is '(tert-butoxycarbonyl)amino' (
-        #; 'N2-(tert-butoxycarbonyl)-L-lysine'), from the enumerator's chalcogen-rooted core
+        # 'N2-(tert-butoxycarbonyl)-L-lysine'), from the enumerator's chalcogen-rooted core
         from .substituent_enumerator import ACYL_CHALCOGEN_UNNAMEABLE, chalcogen_rooted_acyl_amino_core
         for nb in atom.GetNeighbors():
             if nb.GetIdx() in sub_atoms and nb.GetSymbol() == 'C':

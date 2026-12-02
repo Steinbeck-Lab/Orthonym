@@ -11,7 +11,7 @@ components and as attached components are given in Table 2.8" (the Blue Book), a
 Table 2.8 gives '(9) quinazoline (PIN)'. The namer records such a spelling as a
 non-PIN fragment (``fused_rings._record_non_pin_spelling``), as it does a hydro name that
 puts a ketone on a saturated position of a hydro core without the added hydrogen
-(), so the name it ships is labelled below the PIN and the default tier
+, so the name it ships is labelled below the PIN and the default tier
 declines the molecule. The builder (``bridged_fused_pin.build_fused``) names the same
 molecules from the PIN parents ('1,4-dihydroquinazolin-2-amine', SUBSTITUENT GROUPS
 MODIFIED BY THE PREFIXES 'HYDRO' OR 'DEHYDRO') but is only tried when the older

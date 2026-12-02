@@ -54,7 +54,7 @@ def get_ring_systems(mol, include_spiro: bool = False) -> List[Set[int]]:
     ri = mol.GetRingInfo()
     systems = []
 
-    for ring in ri.AtomRings():  #: merge is order-independent (produces same sets)
+    for ring in ri.AtomRings():  # merge is order-independent (produces same sets)
         ring_atoms = set(ring)
 
         # Threshold: >1 for fused only, >0 to include spiro

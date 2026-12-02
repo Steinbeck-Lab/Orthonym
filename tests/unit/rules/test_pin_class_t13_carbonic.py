@@ -87,7 +87,7 @@ PIN_ROWS = [
      "N'-[(4-amino-2-methylpyrimidin-5-yl)methyl]-N-(2-chloroethyl)-N-nitrosourea"),
     ("O=C(Nc1ccc([N+](=O)[O-])cc1O)Nc1ccccc1Br",
      "N-(2-bromophenyl)-N'-(2-hydroxy-4-nitrophenyl)urea"),
-    #: 'tert-butyl' is filed under 'b' ('4-butyl-4-tert-butyl-
+    # 'tert-butyl' is filed under 'b' ('4-butyl-4-tert-butyl-
     # cyclohexan-1-ol (PIN)')
     ("CC(C)(C)NC(=O)NC", "N-tert-butyl-N'-methylurea"),
 ]
@@ -290,13 +290,13 @@ def test_carbamoyl_pseudohalides_keep_the_pin(smiles, pin):
 
 
 
-#: 'bis' before a name beginning with a multiplicative 'di' --
+# 'bis' before a name beginning with a multiplicative 'di' --
 # 'bis(diazenyl) (preselected prefix ...) (not didiazenyl)'; '3,4-bis(diazenyl)-
 # benzoic acid' is the Blue Book row of. The diazenyl prefix reached the
 # benzoic acid namer once the bare 'amino' of the hetero root needed its hydrogens.
 @pytest.mark.parametrize("smiles,pin", [
     ("OC(=O)c1ccc(N=N)c(N=N)c1", "3,4-bis(diazenyl)benzoic acid"),
-    ("NC(=O)c1ccc(SS)c(SS)c1", "3,4-bis(disulfanyl)benzamide"),   #; the amide is senior to the -S-SH groups
+    ("NC(=O)c1ccc(SS)c(SS)c1", "3,4-bis(disulfanyl)benzamide"),   # the amide is senior to the -S-SH groups
 ])
 def test_bis_before_a_di_initial_prefix(smiles, pin):
     assert_pin_at_both_tiers(smiles, pin)

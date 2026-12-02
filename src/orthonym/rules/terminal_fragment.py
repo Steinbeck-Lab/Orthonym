@@ -1050,7 +1050,7 @@ def _book_oxoacid_fragment(mol, frag: Set[int], attach_idx: int
 
 def _book_retained_fragment(mol, frag: Set[int], attach_idx: int
                             ) -> Optional[TerminalFragmentName]:
-    """'benzyl' or 'tert-butyl' for an unsubstituted group on a single bond (
+    """ 'benzyl' or 'tert-butyl' for an unsubstituted group on a single bond (
     the Blue Book), decided from the atoms by
     ``book_prefixes.retained_group_prefix``; ``None`` for any other fragment. This writer
     spells single-bond prefixes only."""

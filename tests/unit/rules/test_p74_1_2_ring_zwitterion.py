@@ -12,7 +12,7 @@ Blue Book, `the Blue Book` (every pointer re-opened with `sed -n '<N>p'`
 at write time):
 
 * "Zwitterionic compounds with at least one ionic center on a
-  characteristic group"** — heading `:42445`. Sentence `:42447`, quoted whole
+  characteristic group"** — heading. Sentence, quoted whole
   because the decisive clause is the last one: *"Zwitterionic compounds with at
   least one ionic center on a characteristic group may be named by adding the
   appropriate ionic suffix to the name of the ionic parent hydride.  In names,
@@ -20,10 +20,10 @@ at write time):
   locants, ionic centers on skeletal atoms of the parent hydride are preferred to
   the locants for positions of attachment of characteristic groups denoted by
   ionic suffixes."*
-* Worked (PIN) example `:42456`: `1-methyl-4,6-diphenylpyridin-1-ium-2-carboxylate`.
-* Where detachable prefixes rank: "NUMBERING"** heading `:3219`,
-  clause (c) `:3256` *"principal characteristic groups and free valences
-  (suffixes);"* vs clause (f) `:3301` *"detachable alphabetized prefixes, all
+* Worked (PIN) example: `1-methyl-4,6-diphenylpyridin-1-ium-2-carboxylate`.
+* Where detachable prefixes rank: "NUMBERING"** heading,
+  clause (c) *"principal characteristic groups and free valences
+  (suffixes);"* vs clause (f) *"detachable alphabetized prefixes, all
   considered together in a series of increasing numerical order;"*.
 
 So the numbering cascade is: heteroatoms -> indicated hydrogen -> skeletal ionic

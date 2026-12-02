@@ -134,7 +134,7 @@ def test_a_parent_junior_to_the_amide_keeps_the_float(monkeypatch):
 
 @pytest.mark.opsin_gate
 def test_a_prefix_that_would_sort_out_of_its_place_is_not_offered():
-    """'acetyloxy' sorts before 'amino', and after 'acetamido' ('acetam' < 'acetyl'): the
+    """ 'acetyloxy' sorts before 'amino', and after 'acetamido' ('acetam' < 'acetyl'): the
     name 'acetyloxy' ... 'acetamido' reads back to the molecule and breaks the alphanumerical
     order, so the float keeps its place. The parent here is an acid (senior to the amide)."""
     parent = "CC(=O)N[C@@H](COC(C)=O)C(=O)O"

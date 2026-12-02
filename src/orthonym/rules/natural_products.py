@@ -1738,7 +1738,7 @@ def _assemble_np_name(
     # A stereoparent carbon carrying both an '-OH' and an '=O' decoration is a
     # carboxylic-acid carbon (the side-chain terminus C-21/C-24/C-26 of a steroid).
     # The acid is the senior class, (the Blue Book; 7a carboxylic acids
-    #, above ketones and alcohols), cited as the '-oic acid' suffix of the
+    # above ketones and alcohols), cited as the '-oic acid' suffix of the
     # parent (the steroid form '5beta-cholan-24-oic acid'); the
     # ketones become 'oxo' and the other -OH 'hydroxy' prefixes. It used to be
     # written '21-hydroxy...-21-one' (TRIAGE g2 G2-C6, g7 C12).

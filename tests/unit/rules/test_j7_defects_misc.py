@@ -199,7 +199,7 @@ def test_steroid_compound_locant_and_alpha_beta(smiles, expected, np_producer_on
 
 
 @pytest.mark.parametrize("smiles", [
-    #: C-10/13/17/20 undefined
+    # C-10/13/17/20 undefined
     "CC(CC(=O)CC(C)C1C[C@H](O)[C@@]2(C)C3=C(C(=O)CC12C)C1(C)CC[C@H](O)C(C)(C)C1C[C@@H]3O)C(=O)O",
     # androstan-3-one with only C-13 and C-17 defined
     "C[C@]12CCC3C(CCC4CC(=O)CCC34C)C1CC[C@@H]2O",
@@ -297,7 +297,7 @@ def test_italicized_prefix_multiplier(smiles, expected):
 # (method (1), the Blue Book; controller ruling: peptide
 # names are not PINs) -- and a substituted 2-carbon acid keeps the
 # retained 'acetic acid' when its only stereocentres lie inside the prefix
-# ().
+#.
 # ---------------------------------------------------------------------------
 
 PEPTIDE_PINS = [

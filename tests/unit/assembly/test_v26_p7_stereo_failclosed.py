@@ -53,8 +53,8 @@ STEREO_EXPRESSED = [
     # "NAMING OF STEREOISOMERS" (the Blue Book): stereodescriptors of
     # a substituent "are cited at the front of the corresponding prefix", preceded
     # by the locant -- "[(1R)-1-chloropropyl]benzene (PIN)"
-    #: the stereo parentheses count in the nesting order, hence '[(...)...]';
-    #: no '1-' on a monosubstituted benzene. OPSIN RT exact;
+    # the stereo parentheses count in the nesting order, hence '[(...)...]';
+    # no '1-' on a monosubstituted benzene. OPSIN RT exact;
     # TRIAGE rows 123-125.
     ("C[C@H](Cl)COc1ccccc1", "[(2S)-2-chloropropoxy]benzene"),
     ("ClCC[C@@H](Cl)Oc1ccccc1", "[(1R)-1,3-dichloropropoxy]benzene"),

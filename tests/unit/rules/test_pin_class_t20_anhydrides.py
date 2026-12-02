@@ -41,7 +41,7 @@ PIN_ROWS_MORE = [
 # The Blue Book's esters of pseudoesters, which stay esters, and the groups the rule does not take.
 CONTROL_ROWS = [
     ("CC(=O)O[Si](C)(C)C", "trimethylsilyl acetate"),                  #
-    ("O=C(OP1CCCCC1)c1ccccc1", "phosphinan-1-yl benzoate"),            #, ring phosphorus
+    ("O=C(OP1CCCCC1)c1ccccc1", "phosphinan-1-yl benzoate"),            # ring phosphorus
     ("CC(=O)O[P@](C)c1ccccc1", "(R)-methyl(phenyl)phosphanyl acetate"),  # a stereogenic E is not built
 ]
 

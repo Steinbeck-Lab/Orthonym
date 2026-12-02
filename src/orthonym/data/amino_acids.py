@@ -74,7 +74,7 @@ STANDARD_AMINO_ACIDS: Dict[str, str] = {
 NON_STANDARD_AMINO_ACIDS: Dict[str, str] = {
     # a phase: C4 CH3-S-CH2-CH(NH2)-COOH = S-methylcysteine (the S-methyl
     # derivative of cysteine), moved here from the STANDARD methionine slot it
-    # had wrongly occupied. Name per Blue Book line 54569 (S-methyl-L-cysteine);
+    # had wrongly occupied. Name per Blue Book (S-methyl-L-cysteine);
     # OPSIN parses 'S-methylcysteine' to this exact structure (RT verified).
     "CSCC(N)C(=O)O": "S-methylcysteine",
     # a phase follow-on (audit F2): cystine is the disulfide dimer of two
@@ -655,7 +655,7 @@ logger.debug(
 # on the DEFAULT --style pin path. `sarcosine` appears nowhere in the Blue Book
 # (0 hits; grep methodology validated against `glycine` = 26 hits), and
 # "Systematic substitutive names" (the Blue Book), sentence
-#, directs exactly this case elsewhere: "When not denoted by a retained
+# directs exactly this case elsewhere: "When not denoted by a retained
 # name, amino acids receive systematic substitutive names constructed by
 # applying the principles, rules and conventions of substitutive nomenclature."
 # The Blue Book states the precedent itself at -- norvaline and

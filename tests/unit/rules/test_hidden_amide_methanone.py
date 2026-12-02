@@ -3,7 +3,7 @@
 "'Hidden' amides" (the Blue Book): "An N-acyl group attached to a nitrogen atom of a heterocyclic system
 is now preferably named as a pseudoketone and not as an acyl substituent on the nitrogen as in
 previous recommendations": '1-(piperidin-1-yl)ethan-1-one (PIN)'. A ring acyl group gives the methanone with
-both groups as a mononuclear parent ('phenyl(tetrasulfanyl)methanone (PIN)',). A group
+both groups as a mononuclear parent ('phenyl(tetrasulfanyl)methanone (PIN)'). A group
 senior to a ketone, or a second ketone, keeps its own parent.
 """
 import pytest
@@ -14,7 +14,7 @@ pytestmark = pytest.mark.opsin_gate
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("CC(=O)N1CCCCC1", "1-(piperidin-1-yl)ethan-1-one"),                         #, unchanged
+    ("CC(=O)N1CCCCC1", "1-(piperidin-1-yl)ethan-1-one"),                         # unchanged
     ("O=C(c1ccccc1)N1CCCC1", "phenyl(pyrrolidin-1-yl)methanone"),
     ("O=C(c1ccccc1)N1CCOCC1", "(morpholin-4-yl)(phenyl)methanone"),
     ("O=C(C1CCCCC1)N1CCCCC1", "cyclohexyl(piperidin-1-yl)methanone"),

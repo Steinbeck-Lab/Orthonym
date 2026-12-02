@@ -60,7 +60,7 @@ def test_glycerol_bisphosphate_with_one_deuterium_is_named():
 
 
 def test_two_units_of_one_nuclide_cited_without_locants_are_one_descriptor():
-    """"When two or more nuclide symbols appear at the same place in the name they are cited first in
+    """ "When two or more nuclide symbols appear at the same place in the name they are cited first in
     alphabetical order and then by their mass number": two CD3 of one tert-butyl are '(2H6)', not '(2H3,2H3)'."""
     model = S._Model(Chem.MolFromSmiles("[2H]C([2H])([2H])C(C)(C)C([2H])([2H])[2H]"))
     first, second = sorted(model.need)

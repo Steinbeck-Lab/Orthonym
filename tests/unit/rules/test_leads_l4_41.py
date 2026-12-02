@@ -152,8 +152,8 @@ NEEDS_NAMER_SKIP = pytest.mark.xfail(
 KEEP_PIN_ROWS = [
     pytest.param("O=C(O)CSCCSCCCSCCSCC(=O)O", "3,6,10,13-tetrathiapentadecane-1,15-dioic acid",  #
                  marks=NEEDS_NAMER_SKIP, id="tetrathia-diacid-skeletal-replacement"),
-    #: six ether oxygens in an unbranched chain, none in the principal group (-ol);
-    #: the two -ol groups are suffixes of the 'a' name, as the diacid of
+    # six ether oxygens in an unbranched chain, none in the principal group (-ol);
+    # the two -ol groups are suffixes of the 'a' name, as the diacid of
     pytest.param("OCCOCCOCCOCCOCCOCCOCCO", "3,6,9,12,15,18-hexaoxaicosane-1,20-diol",
                  marks=NEEDS_NAMER_SKIP, id="hexaoxa-diol-skeletal-replacement"),
     pytest.param("O=C(O)OC(=O)O", "dicarbonic acid", id="dicarbonic-acid"),

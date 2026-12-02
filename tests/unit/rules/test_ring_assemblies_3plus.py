@@ -9,7 +9,7 @@ Covers:
   arrangements (1,3,5-triphenylbenzene, central degree=3) and accepts
   linear chains (terphenyl, quaterphenyl). 4'-methylbiphenyl is the
   canary control (RESEARCH Pitfall 4).
-- TestPrimedLocants (): primed-locant emission via
+- TestPrimedLocants: primed-locant emission via
   _format_prime; Blue Book form is primary; carat is opt-in
   fallback only and never emitted by default.
 - TestMultiplierClosed: ASSEMBLY_MULTIPLIERS table closed at
@@ -200,7 +200,7 @@ class TestTopology:
 
 
 # ============================================================================
-# TestPrimedLocants ()
+# TestPrimedLocants
 # ============================================================================
 class TestPrimedLocants:
     """: primed-locant primary; carat opt-in only."""

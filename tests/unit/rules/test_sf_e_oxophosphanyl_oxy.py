@@ -19,8 +19,8 @@ none -> 'oxophosphanyl'; one (a P-H, '-O-PH(=O)OR') -> declined.
 
 A ring-ketone parent that the PIN heterocycle collector used to decline on this group was named by
 the older ring assembler from its retained table ('acridone', '2,3-dihydro-1H-isoindole-1,3-dione');
-the PINs are 'acridin-9(10H)-one' and '1H-isoindole-1,3(2H)-dione' (imides, the Blue Book:
-33853 '2-phenyl-1H-isoindole-1,3(2H)-dione (PIN)'), which the collector now reaches.
+the PINs are 'acridin-9(10H)-one' and '1H-isoindole-1,3(2H)-dione' (imides, the
+Blue Book '2-phenyl-1H-isoindole-1,3(2H)-dione (PIN)'), which the collector now reaches.
 """
 import pytest
 from rdkit import Chem

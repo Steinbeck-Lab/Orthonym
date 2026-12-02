@@ -56,7 +56,7 @@ CASES = [
     ("CC1=CC=C(C=C1)S(=O)(=O)[N-][N+]2=CC3=CC=CC=C3C=C2C",
      "(4-methylbenzene-1-sulfonyl)(3-methylisoquinolin-2-ium-2-yl)azanide", "P-73.6"),
     ("C1C2=CC=CC=C2[N+]1=[N-]", "(7-azabicyclo[4.2.0]octa-1,3,5-trien-7-ium-7-ylidene)azanide", "P-73.6"),
-    # -- the cumulative suffixes of one parent, the centres off it in their own names ()
+    # -- the cumulative suffixes of one parent, the centres off it in their own names
     ("[B-]1(F)(F)N2C(C)=CC(C)=C2C=C2C(C)=CC(CCC[N+](C)(C)C)=[N+]12",
      "2,2-difluoro-4,6,10-trimethyl-12-[3-(trimethylazaniumyl)propyl]-1,3-diaza-2-boratricyclo[7.3.0.0^3,7]dodeca-"
      "1(12),4,6,8,10-pentaen-1-ium-2-uide", "P-74.1.1"),

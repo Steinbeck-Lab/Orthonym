@@ -108,7 +108,7 @@ def test_unreadable_complete_unit_spelling_is_below_the_pin(smiles, expected):
 
 RING_SUFFIX_N_PREFIX_ROWS = [
     # 'pyrazinecarboxylic acid (PIN)'; '*N*-methylbenzenecarboximidamide'
-    #, '*N*-hydroxycyclohexanecarboxamide': the N-prefix of the
+    # '*N*-hydroxycyclohexanecarboxamide': the N-prefix of the
     # suffix leaves the ring locant omitted
     ("NC(=N)c1cnccn1", "pyrazinecarboximidamide"),
     ("CNC(=N)c1cnccn1", "N-methylpyrazinecarboximidamide"),

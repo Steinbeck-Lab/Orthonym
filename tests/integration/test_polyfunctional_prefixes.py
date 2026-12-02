@@ -131,7 +131,7 @@ class TestThioetherAsNonPrincipal:
 
 
 # ============================================================================
-# TestThreePlusFGAlphabetization ()
+# TestThreePlusFGAlphabetization
 # ============================================================================
 
 class TestThreePlusFGAlphabetization:

@@ -3,7 +3,7 @@
 Root causes (see internal notes):
  - FIX 2: a ring-carbon exocyclic =O on a mancude ring (a heterone) was invisible
    to functional-group perception (the ketone SMARTS needs two C neighbours), so an
-   amine wrongly won the principal-group slot. BB (line 29585): ketones/
+   amine wrongly won the principal-group slot. BB (the Blue Book): ketones/
    heterones are senior to amines. Registering the heterone makes the =O the suffix
    (-one) and the amine an amino- prefix.
  - FIX 1: uracil/thymine/cytosine/fluorouracil are absent from the Blue Book

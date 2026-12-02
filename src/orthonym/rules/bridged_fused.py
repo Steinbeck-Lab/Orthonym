@@ -781,7 +781,7 @@ def name_bridged_fused_pin(mol):
     # reading of the ring system by -(j) (the Blue Book). The
     # bare-system excisions this function ran before slice S2 named a naphthalene parent
     # wherever one existed and so missed (b) "include the maximum number of skeletal atoms"
-    #: '1,2,3,4-tetrahydro-1,4-propanonaphthalene' is
+    # '1,2,3,4-tetrahydro-1,4-propanonaphthalene' is
     # '6,7,8,9-tetrahydro-5H-5,9-ethanobenzo[7]annulene'. They were removed.
     return _package_pin(mol)
 

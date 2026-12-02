@@ -258,7 +258,7 @@ def test_hydro_added_hydrogen_and_lambda_are_not_the_mancude_parent(smiles):
 
 @pytest.mark.opsin_gate
 def test_a_mancude_system_without_an_aromatic_ring_takes_no_hydro_prefix():
-    #: the extra hydrogen of a mancude system is indicated hydrogen; the
+    # the extra hydrogen of a mancude system is indicated hydrogen; the
     # fusion N (three ring bonds) carries none, so never '4,5-dihydropyrido[1,2-a]pyrazine'
     row = _row("C1=C2N(CC=N1)C=CC=C2", "pin")
     assert (row.get("name"), row["tier"]) == ("4H-pyrido[1,2-a]pyrazine", "pin_verified")
@@ -279,7 +279,7 @@ def test_an_imported_trivial_name_yields_to_the_certified_benzo_name(smiles, nam
 
 @pytest.mark.opsin_gate
 def test_a_substituted_system_cites_the_indicated_hydrogen_at_the_substituted_nitrogen():
-    #; '(1H-indol-1-yl)acetic acid (PIN)' numbers the N-H
+    # '(1H-indol-1-yl)acetic acid (PIN)' numbers the N-H
     # position as such; the certified parent pyrrolo[3,2-b]pyridine (BB_PARENTS)
     row = _row("Cn1ccc2ncccc21", "pin")
     assert (row.get("name"), row["tier"]) == ("1-methyl-1H-pyrrolo[3,2-b]pyridine", "pin_verified")

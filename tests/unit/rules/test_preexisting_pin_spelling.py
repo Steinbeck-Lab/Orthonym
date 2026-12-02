@@ -83,7 +83,7 @@ PIN_ROWS = [
     ("OC(=O)C(I)CC(O)C(=O)O", "2-hydroxy-4-iodopentanedioic acid"),
     ("OC(=O)C(OC)CC(C)C(=O)O", "2-methoxy-4-methylpentanedioic acid"),
     # rt-14: every -OH (primary or secondary) is the principal characteristic group
-    #, and gives "(c) principal characteristic groups ...
+    # and gives "(c) principal characteristic groups ...
     # (suffixes)" low locants before "(e) saturation/unsaturation".
     ("OC/C=C/C#CC#C/C=C/C=C/C(O)CCO",
      "(4E,6E,12E)-tetradeca-4,6,12-trien-8,10-diyne-1,3,14-triol"),
@@ -120,7 +120,7 @@ PIN_ROWS = [
     # (a compound organyl inside its own marks, the composing suffix outside:
     # "4-[(4-carboxycyclohexyl)oxy]", "4-[(3-ethoxy-3-oxopropanoyl)oxy]phenyl");
     # nesting "{[({[( )]})]}" (); order by the complete name ();
-    #; "{[(2-aminoethoxy)hydroxyphosphoryl]oxy}".
+    # "{[(2-aminoethoxy)hydroxyphosphoryl]oxy}".
     ("N[C@H]1[C@H](OCCCCCCS)O[C@H](CO)[C@@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]2O)[C@@H]1O",
      "(2R,3R,4R,5S,6R)-3-amino-6-(hydroxymethyl)-5-(α-D-mannopyranosyloxy)-2-[(6-sulfanylhexyl)oxy]oxan-4-ol"),
     ("C=CCN(C)CCCCCCOc1ccc(C(=O)c2ccc(Br)cc2)c(F)c1",
@@ -152,7 +152,7 @@ PIN_ROWS = [
     # '[(tert-butyl)(methyl)amino]methyl').: "unsubstituted
     # prefixes, such as ethyl or tert-butyl ... are multiplied by the multiplicative
     # prefixes 'di', 'tri', etc."; the hyphen, 'di-tert-butyl'
-    #; the first cited substituent of a mononuclear parent
+    # the first cited substituent of a mononuclear parent
     # takes no marks, 'tert-butyldi(methyl)phosphane (PIN)'. OPSIN 2.9.0
     # full-InChIKey round trip (with -r, radicals): exact.
     ("CC(C)(C)N(C(C)(C)C)[CH2]", "(di-tert-butylamino)methyl"),
@@ -178,7 +178,7 @@ PIN_ROWS = [
     # carbamic acid is 'carbamoyl' ('carbamoyl' is preferred to 'carbonyl',
     #), its N-substituents cited without a locant: '4-(dimethylcarbamoyl)benzoic
     # acid (PIN)', '5-methyl-2-[methyl(phenyl)carbamoyl]benzoic acid (PIN)'
-    #; functional class name 'carbamoyl isocyanate (PIN)'. OPSIN 2.9.0
+    # functional class name 'carbamoyl isocyanate (PIN)'. OPSIN 2.9.0
     # full-InChIKey exact.
     ("CC(C)(C)N(C(=O)Cl)C(C)(C)C", "di-tert-butylcarbamoyl chloride"),
     ("CN(C)C(=O)Cl", "dimethylcarbamoyl chloride"),
@@ -201,7 +201,7 @@ PIN_ROWS = [
     # PAH (all abstained at the PIN tier: the PAH identifier named alkyls by carbon count,
     # 'propyl' for propan-2-yl, and dropped an ether chain). 'propan-2-yl
     # (preferred prefix) (not prop-2-yl)', 'butan-2-yl (preferred prefix)'
-    #; isopropyl only in general nomenclature; 'tert-butyl
+    # isopropyl only in general nomenclature; 'tert-butyl
     # (preferred prefix)'; ethers cited as prefixes. OPSIN 2.9.0
     # full-InChIKey exact.
     ("CC(C)c1ccc2ccccc2c1", "2-(propan-2-yl)naphthalene"),

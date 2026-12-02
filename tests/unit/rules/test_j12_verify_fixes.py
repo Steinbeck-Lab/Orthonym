@@ -158,7 +158,7 @@ def test_general_fallback_tier_ships_only_the_structure_s_own_inositol(monkeypat
 # oxamic acid can be substituted", 'acetic acid (PIN) ethanoic acid'
 # locants omitted; a descriptor takes a locant "when such
 # locants are present"; '(R)-{bis[(1R)-1-hydroxyethyl]amino}{...}acetic acid (PIN)'
-#, '(S)-cyclopropyl(hydroxy)acetaldehyde (PIN)'.
+# '(S)-cyclopropyl(hydroxy)acetaldehyde (PIN)'.
 # second and later simple substituents enclosed, 'bromo(chloro)acetic acid
 # (PIN)'. The amido prefix is built on the retained 'acetamide', which
 # REQUIRES its locants ("Locants are

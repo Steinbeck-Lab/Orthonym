@@ -78,7 +78,7 @@ def test_bridge_prefixes(smiles, expected):
     ("C12c3ccccc3C(SS1)c1ccccc12", "disulfano", "epidithio"),
 ])
 def test_general_nomenclature_bridge_prefixes_are_not_pin_forms(smiles, preselected, general):
-    #: 'sulfano', 'disulfano' and 'azano' are preselected; 'epithio', 'epidithio'
+    # 'sulfano', 'disulfano' and 'azano' are preselected; 'epithio', 'epidithio'
     # and 'epimino' are general nomenclature, which a wider tier spells
     mol = Chem.MolFromSmiles(smiles)
     (split,) = best_splits(mol, ring_system(mol))

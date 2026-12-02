@@ -1563,7 +1563,7 @@ def name_ester(mol, ester_match: tuple) -> Optional[str]:
     if not alkyl_name:
         return None
 
-    #: Collect alkyl-side (alcohol fragment) stereo descriptors.
+    # Collect alkyl-side (alcohol fragment) stereo descriptors.
     # Skip if the alkyl name already contains a stereo prefix.
     import re as _re
 
@@ -2396,7 +2396,7 @@ def _name_noncarbon_ester_cuts(mol, group: list) -> Optional[str]:
     if acid_name is None:
         return None
     count = len(group)
-    #: anhydrides come before esters in the seniority of classes
+    # anhydrides come before esters in the seniority of classes
     from .noncarbon_acid_anhydrides import is_monobasic_noncarbon_acid_centre, mixed_noncarbon_anhydride
     if count == 1:
         anhydride = mixed_noncarbon_anhydride(mol, *cuts[0], acid_name)
@@ -2446,11 +2446,11 @@ def _name_noncarbon_ester_cuts(mol, group: list) -> Optional[str]:
 # book; grep returns the .2.3 heading only.)
 #
 # THE RULE, in one line: the acyloxy prefix is the PIN ACYL GROUP name + 'oxy'.
-# It is NOT "the trivial form if one exists". 's own examples give
+# It is NOT "the trivial form if one exists". the rule's own examples give
 # both sides of the boundary:
 # 3-(benzoyloxy)propanoic acid (PIN)
 # benzoic acid IS retained as a preferred IUPAC name (
-#, "Only the following five carboxylic acids retained names and
+# "Only the following five carboxylic acids retained names and
 #           are also preferred IUPAC names"), so 'benzoyloxy' is PREFERRED.
 # 3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)
 #             3-(nicotinoyloxy)propanoic acid
@@ -2464,7 +2464,7 @@ def _name_noncarbon_ester_cuts(mol, group: list) -> Optional[str]:
 # Per-row PIN status. The preferred ACYL prefixes are enumerated by
 # "Acyl groups derived from carboxylic acids having retained names that
 # are preferred IUPAC names ... i.e., carboacyl groups" and listed under
-#: acetyl, formyl, benzoyl,
+# acetyl, formyl, benzoyl,
 # oxalyl, oxalo. Appendix 2 confirms each row independently --
 # its legend reads "The symbol * designates the preferred prefix":
 #
@@ -2474,7 +2474,7 @@ def _name_noncarbon_ester_cuts(mol, group: list) -> Optional[str]:
 # propionyloxy", so propanoyloxy is
 # preferred; propionic acid is general-only
 # NON-PIN: palmitic/stearic/oleic -- general-only (
-#; rows). Appendix 2:
+# rows). Appendix 2:
 # "hexadecanoyl* = palmitoyl",
 # "octadecanoyl* = stearoyl",
 # "(9Z)-octadec-9-enoyl* = oleoyl"
@@ -3687,7 +3687,7 @@ def name_polyfunctional_diester_free_hydroxy(
     carbons -- seniority of chains) stays the functional-class parent
     ('<yl> <acid>oate'); the OTHER ester is demoted to an 'acyloxy' prefix
     and the free hydroxyl(s) to 'hydroxy' prefixes, both cited on the 'yl'
-    word, exactly as 's worked examples do it.
+    word, exactly as the rule's worked examples do it.
 
     a phase: this closes the gap where ``name_polyfunctional_ester_via_
     acid`` (the single-ester acid-analog strategy) declines outright for
@@ -3994,8 +3994,8 @@ def ester_carbonyl_atoms(mol) -> List[int]:
 
 def non_carbamate_ester_carbonyl_atoms(mol) -> List[int]:
     """The carbonyl carbons of ``ester_carbonyl_atoms`` that are no carbamate carbon: the carbon bears no nitrogen. A
-    carbamate N-C(=O)-O-C is an ester of carbamic acid, named by its own functional-class route (the Blue Book:
-    30766; SENIORITY ORDER FOR CLASSES, Table 4.1), not one of the carboxylic esters the ester rules of
+    carbamate N-C(=O)-O-C is an ester of carbamic acid, named by its own functional-class route (the
+    Blue Book; SENIORITY ORDER FOR CLASSES, Table 4.1), not one of the carboxylic esters the ester rules of
     ``assembly.ester_prefix_probe`` act on."""
     return [c for c in ester_carbonyl_atoms(mol)
             if not any(n.GetSymbol() == 'N' for n in mol.GetAtomWithIdx(c).GetNeighbors())]
@@ -4003,8 +4003,8 @@ def non_carbamate_ester_carbonyl_atoms(mol) -> List[int]:
 
 def ester_carbonyls_share_an_acid_parent(mol, c0: int, c1: int) -> bool:
     """True when the acid carbons ``c0`` and ``c1`` of two ester groups belong to ONE
-    acid component whose parent can carry both as suffixes (the Blue Book:
-    18875 "The senior parent structure has the maximum number of substituents
+    acid component whose parent can carry both as suffixes (the
+    Blue Book "The senior parent structure has the maximum number of substituents
     corresponding to the principal characteristic group (suffix)"): they are bonded
     ('oxalate'), or joined by a path of acyclic carbon atoms (a chain through both:
     '...dioate'), or each bonded to an atom of the same ring system ('...-1,2-

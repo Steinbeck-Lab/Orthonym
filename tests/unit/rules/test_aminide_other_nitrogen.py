@@ -58,7 +58,7 @@ def test_symmetric_diamine_anion_keeps_its_aminide(smiles, expected):
         assert res["name"] == expected and res["tier"] == "pin_verified", res
 
 
-# simple groups cited twice take 'di', compound groups 'bis' ()
+# simple groups cited twice take 'di', compound groups 'bis'
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", [
     ("NCC[N-]CCN", "bis(2-aminoethyl)azanide"),
@@ -91,7 +91,7 @@ def test_secondary_amine_anion_on_a_ring_is_the_aminide(smiles, expected):
 
 
 # (the Blue Book): 'acetylazanide (PIN)', the anion of an amide: its azanide stays the PIN.
-#: on a mononuclear parent "the first cited substituent never has enclosing marks unless it includes
+# on a mononuclear parent "the first cited substituent never has enclosing marks unless it includes
 # a locant", the later ones are enclosed: 'acetyl(methyl)chloranium (PIN)', so 'acetyl(methyl)azanide' and not
 # '(acetyl)(methyl)azanide' (the value of this row before the fix round of lane ION; it fails on that code)
 @pytest.mark.opsin_gate

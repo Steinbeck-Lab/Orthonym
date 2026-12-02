@@ -10,7 +10,7 @@ Both checks read the RDKit structure and the name text only.
   the preferred prefix for C6H5-NH– with full substitution allowed. The name 'phenylamino' may be
   used in general nomenclature." Its examples 'anilino (preferred prefix)
   phenylamino', '4-chloroanilino (preferred prefix) (4-chlorophenyl)amino'; with the nitrogen
-  substituted too, ':26308' '3-(N-methylanilino)phenol (PIN)' against
+  substituted too, '3-(N-methylanilino)phenol (PIN)' against
   '3-[methyl(phenyl)amino]phenol'. The structure side is a nitrogen outside any ring bonded to a
   benzene ring that is no part of a fused system.
 * "Retained prefixes no longer recommended as approved prefixes", 'butan-2-yl
@@ -30,7 +30,7 @@ Both checks read the RDKit structure and the name text only.
 * "Hydrazine and derivatives": "For H2N-NH– 'hydrazinyl'"; an amino group
   cited on an amino group ('aminoamino', '(methylamino)amino') is the hydrazine unit and takes
   'hydrazinyl'. The structure side is a nitrogen-nitrogen single bond.
-*, Table 7.2 "Suffixes for Radicals of Amines, Imines and Amides": '-iminyl'
+* Table 7.2 "Suffixes for Radicals of Amines, Imines and Amides": '-iminyl'
   is the suffix of the radical =N•. A closed-shell structure takes no '-iminyl' word: R-CH=N- joined
   through nitrogen is '(R-ylidene)amino' ("Substitutive names for imines"), and
   R-C(=NH)- joined through carbon is an acyl group. The structure side is a

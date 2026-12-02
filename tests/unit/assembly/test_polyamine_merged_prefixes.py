@@ -27,7 +27,7 @@ def test_one_multiplied_prefix(smiles, name, tier):
 
 @pytest.mark.parametrize("tier", ["pin"])
 def test_an_n_locant_that_moves_with_the_numbering_is_not_merged(tier):
-    """'N4,2-dimethylpentane-2,4-diamine (PIN)' (the Blue Book): reversing the chain moves the N-locant
+    """ 'N4,2-dimethylpentane-2,4-diamine (PIN)' (the Blue Book): reversing the chain moves the N-locant
     (N2 <-> N4), and the book's choice between the numberings is not built, so no merged name is labelled the PIN."""
     row = Orthonym(style="pin", **_emit_tier_flags(tier)).name_tiered("CNC(C)CC(C)(C)N")
     assert row["name"] != "N2,4-dimethylpentane-2,4-diamine", row

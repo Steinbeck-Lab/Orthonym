@@ -201,7 +201,7 @@ class TestNMethylNTerminus:
     established 'N-methyl-D-aspartic acid' convention)."""
 
     def test_simple_hand_built_n_methylalanylglycine(self):
-        #: N-methyl-Ala-Gly PIN is the substitutive form
+        # N-methyl-Ala-Gly PIN is the substitutive form
         # (V38-PEPTIDE-PIN-VERDICT.md; peptide names are non-PIN). RT verified.
         smi = "CN[C@@H](C)C(=O)NCC(=O)O"
         result = _dt_name_compound(smi)
@@ -224,7 +224,7 @@ class TestNMethylNTerminus:
             "N[C@@H](C)C(=O)N[C@@H](CO)C(=O)N[C@@H](CC(C)C)C(=O)"
             "N[C@H](C(N)=O)C(C)C"
         )
-        #: reroutes through the substitutive PIN path
+        # reroutes through the substitutive PIN path
         # (V38-PEPTIDE-PIN-VERDICT.md); the general/composer path emits a valid,
         # RT-verified name that carries a leading (2S) descriptor, so it no
         # longer literally STARTS with 'N-methyl' (it contains it). Exact
@@ -312,11 +312,11 @@ class TestRegressionUnaffected:
     Lever-A single-residue exclusion are unchanged (PIN byte-identical)."""
 
     def test_glycylglycine_unchanged(self):
-        #: substitutive PIN (V38-PEPTIDE-PIN-VERDICT.md); RT verified.
+        # substitutive PIN (V38-PEPTIDE-PIN-VERDICT.md); RT verified.
         assert name_compound("NCC(=O)NCC(=O)O") == "(2-aminoacetamido)acetic acid"
 
     def test_alanylglycine_unchanged(self):
-        #: substitutive PIN (V38-PEPTIDE-PIN-VERDICT.md); RT verified.
+        # substitutive PIN (V38-PEPTIDE-PIN-VERDICT.md); RT verified.
         assert (name_compound("N[C@@H](C)C(=O)NCC(=O)O")
                 == "[(2S)-2-aminopropanamido]acetic acid")
 

@@ -6,7 +6,7 @@ from ._helpers import default_tier_row, gold, mol, name_best_effort, needs_phane
 
 pytestmark = [pytest.mark.opsin_gate, needs_phane_opsin]
 
-CYCLIC_NOT_LEGACY = "c1cc2cc(c1)CCC1CCCC(CC2)C1"            #, cyclohexana + benzena
+CYCLIC_NOT_LEGACY = "c1cc2cc(c1)CCC1CCCC(CC2)C1"            # cyclohexana + benzena
 
 
 @pytest.mark.parametrize("line,name,smiles", gold("cycle") + gold("path"), ids=lambda v: str(v)[:30])

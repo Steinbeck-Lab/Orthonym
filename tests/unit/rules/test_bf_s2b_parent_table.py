@@ -61,7 +61,7 @@ def test_every_entry_is_a_pin_parent_name_with_a_book_line():
 
 
 def test_no_entry_has_an_interior_atom():
-    #: an interior atom takes "that of the peripheral atom with a
+    # an interior atom takes "that of the peripheral atom with a
     # superscript number"; OPSIN 2.9.0 letters it after the highest peripheral atom
     # ('pyrene' 10b, 10c), the numbering replaces
     for name, (_, _, smiles, _) in BB_PARENTS.items():

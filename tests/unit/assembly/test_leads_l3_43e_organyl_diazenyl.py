@@ -49,7 +49,7 @@ def test_the_azo_compound_is_named_on_the_parent_of_its_principal_group(smiles, 
 
 
 def test_the_books_hydroxynaphthyl_row_is_the_name_the_book_prints():
-    """'4-[(2-hydroxynaphthalen-1-yl)diazenyl]benzene-1-sulfonic acid (PIN)' (the Blue Book):
+    """ '4-[(2-hydroxynaphthalen-1-yl)diazenyl]benzene-1-sulfonic acid (PIN)' (the Blue Book):
     the strict path writes exactly this name and OPSIN reads it back to the molecule. Its label stays
     below pin_verified: the substituted naphthyl prefix comes from the recursive route the label
     policy records as not the PIN (the same for every substituted fused-ring prefix), so the pin tier

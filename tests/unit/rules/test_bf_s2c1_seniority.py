@@ -47,9 +47,9 @@ def test_the_parent_component_is_the_senior_one(smiles, senior, why):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("C1=Cc2c(ccc3cc4ccccc4nc23)OC1", "pyrano[2,3-c]acridine"),   #, acridine numbering
-    ("c1ccc2c(c1)[nH]c1cc3nccnc3cc12", "pyrazino[2,3-b]carbazole"),  #, carbazole numbering
-    ("C1=Cc2cc3cccc-3cn2C1", "cyclopenta[f]indolizine"),           #, fusion N numbered 4
+    ("C1=Cc2c(ccc3cc4ccccc4nc23)OC1", "pyrano[2,3-c]acridine"),   # acridine numbering
+    ("c1ccc2c(c1)[nH]c1cc3nccnc3cc12", "pyrazino[2,3-b]carbazole"),  # carbazole numbering
+    ("C1=Cc2cc3cccc-3cn2C1", "cyclopenta[f]indolizine"),           # fusion N numbered 4
 ])
 def test_the_parent_sides_are_lettered_on_its_own_numbering(smiles, name):
     # "a for the side numbered '1,2', b for '2,3'", the periphery walked

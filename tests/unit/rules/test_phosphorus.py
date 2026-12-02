@@ -283,8 +283,8 @@ class TestPhosphateEsterNaming:
         """CC(C)OP(=O)(C)OC(C)C -> a simple owner with locants keeps the basic
         multiplier and takes parentheses: "Parentheses (round brackets)
         ... are used to enclose multiplied components that are: (a) simple
-        substituent prefixes having locants; di(propan-2-yl)" (the Blue Book-
-        7087), 'di(propan-2-yl) disulfite (PIN)'. OPSIN 2.9.0 reads the
+        substituent prefixes having locants; di(propan-2-yl)" (the
+        Blue Book), 'di(propan-2-yl) disulfite (PIN)'. OPSIN 2.9.0 reads the
         name back to the input's full InChIKey."""
         mol, p = self._pidx("CC(C)OP(=O)(C)OC(C)C")
         assert name_phosphate_ester(mol, p) == "di(propan-2-yl) methylphosphonate"

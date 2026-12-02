@@ -24,7 +24,7 @@ Scope, fail-closed (None) outside it:
     producer ('acetic nitric anhydride');
   * one nitric-acid ester group, or several on one clean acyclic polyol, named
     with a multivalent organyl group ('Polyesters formed from a
-    single 'alcoholic' component';, 'ethane-1,2-
+    single 'alcoholic' component'; 'ethane-1,2-
     diyl diacetate (PIN)'): 'propane-1,2,3-triyl trinitrate'. Any other
     shape with several nitrate groups keeps its prefix name below the PIN.
   * no principal characteristic group, or one of a class junior to the esters

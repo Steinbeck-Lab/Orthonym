@@ -121,7 +121,7 @@ def test_class_keyed_cation_suffix_declines_a_name_that_cites_locants(neutral, c
 ])
 def test_class_keyed_cation_suffix_keeps_the_licensed_forms(neutral, cls, cation):
     # Specific method (the Blue Book): 'methylium (PIN)', 'cyclobutylium (PIN)';
-    #: 'methanediazonium (PIN)'; Acylium cations,:
+    # 'methanediazonium (PIN)'; Acylium cations,:
     # the 'oic acid' ending is replaced by 'oylium', so the name keeps the locants of the acid
     assert apply_ion_suffix_to_name(neutral, 1, cation_class=cls) == cation
 
@@ -219,7 +219,7 @@ def test_ring_ylium_may_be_locant_free_only_on_a_bare_cycloalkane(smiles, licens
 def test_ylium_centre_has_the_lowest_locant_whatever_the_order_of_the_atoms(smiles, name):
     # NUMBERING (the Blue Book), criterion (c) "principal characteristic groups and
     # free valences (suffixes)": the cumulative suffix 'ylium' (Suffixes (2),
-    #: "Cumulative suffixes are used to designate radicals, ions, radical ions") is
+    # "Cumulative suffixes are used to designate radicals, ions, radical ions") is
     # decided before unsaturation and the detachable prefixes. The same molecule has one name
     # whatever the order of the atoms of its SMILES (core principle 4).
     row = name_row(smiles)

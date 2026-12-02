@@ -589,7 +589,7 @@ class TestBoundaryAwareTokenMatching:
 
     @pytest.mark.unit
     def test_polyester_does_not_match_ester(self):
-        """'polyester' must NOT trigger ester bond type token."""
+        """ 'polyester' must NOT trigger ester bond type token."""
         from orthonym.decomposition.engine import (
             _compile_token_patterns, _token_matches_name, _BOND_TYPE_TOKENS,
         )
@@ -598,7 +598,7 @@ class TestBoundaryAwareTokenMatching:
 
     @pytest.mark.unit
     def test_polyamide_does_not_match_amide(self):
-        """'polyamide' must NOT trigger amide bond type token."""
+        """ 'polyamide' must NOT trigger amide bond type token."""
         from orthonym.decomposition.engine import (
             _compile_token_patterns, _token_matches_name, _BOND_TYPE_TOKENS,
         )
@@ -679,7 +679,7 @@ class TestBoundaryAwareTokenMatching:
 
     @pytest.mark.unit
     def test_polycarbonate_does_not_match_carbamate(self):
-        """'polycarbonate' must NOT trigger carbamate token."""
+        """ 'polycarbonate' must NOT trigger carbamate token."""
         from orthonym.decomposition.engine import (
             _compile_token_patterns, _token_matches_name, _BOND_TYPE_TOKENS,
         )
@@ -688,7 +688,7 @@ class TestBoundaryAwareTokenMatching:
 
     @pytest.mark.unit
     def test_polyurethane_does_not_match(self):
-        """'polyurethane' must NOT trigger carbamate token."""
+        """ 'polyurethane' must NOT trigger carbamate token."""
         from orthonym.decomposition.engine import (
             _compile_token_patterns, _token_matches_name, _BOND_TYPE_TOKENS,
         )

@@ -292,7 +292,7 @@ _RETAINED_CORE_NAMES = frozenset({
     # a phase additions: fused heterocycles and polycyclics
     'flavone', 'chromone', 'coumarin', 'pteridine', 'phenazine',
     'carbazole', 'phenanthridine',
-    #: the PIN forms carry the [b,d] fusion descriptor; the exact
+    # the PIN forms carry the [b,d] fusion descriptor; the exact
     # match at needs them so a >25-heavy-atom core still passes the
     # quality gate. Bare forms kept (harmless) for any legacy path.
     'dibenzo[b,d]furan', 'dibenzo[b,d]thiophene',
@@ -1016,7 +1016,7 @@ def _name_quality_is_acceptable(name: str, mol) -> bool:
             return True
         return False
 
-    #: chars/HA check for medium molecules (15-30 HA).
+    # chars/HA check for medium molecules (15-30 HA).
     #
     # ⚠ The example this comment used to give -- "catches names like
     # 'quinoline' (0.39 chars/HA) for a 23 HA molecule" -- is FALSE, measured
@@ -2416,8 +2416,8 @@ def _try_multi_bond_decompose(
     fragments.sort(key=_frag_sort_key)
 
     # Name each fragment (sugar intercept for glycosidic)
-    #: use list-of-tuples to preserve identical SMILES duplicates
-    #: partial assembly -- collect successful fragments, track failures
+    # use list-of-tuples to preserve identical SMILES duplicates
+    # partial assembly -- collect successful fragments, track failures
     import logging
     logger = logging.getLogger(__name__)
 
@@ -2434,13 +2434,13 @@ def _try_multi_bond_decompose(
             frag_name = _name_fragment_with_fallback(frag["smiles"])
 
         if not frag_name or "unknown" in frag_name.lower():
-            #: track failure but don't abort yet
+            # track failure but don't abort yet
             failed_count += 1
             logger.debug("Fragment naming failed for %s (side=%s)",
                          frag["smiles"], frag.get("side", "?"))
             continue
 
-        #: Fragment naming size validation -- reject names that cover
+        # Fragment naming size validation -- reject names that cover
         # less than 60% of the fragment's heavy atoms.
         # Bypass for retained core names (adenine, purine, etc.) which correctly
         # identify the key structural feature even when the fragment includes
@@ -2476,7 +2476,7 @@ def _try_multi_bond_decompose(
             len(named_fragments), len(fragments), failed_count)
         return None
 
-    #: require at least 2 named fragments for assembly
+    # require at least 2 named fragments for assembly
     if len(named_fragments) < 2:
         return None  # Not enough fragments to assemble
 
@@ -2615,7 +2615,7 @@ def _try_iterative_mixed_decompose(
 
     # Name each fragment (a phase: fallback)
     # /Pitfall 5: use list-of-tuples to preserve identical SMILES duplicates
-    #: partial assembly -- collect successful fragments, track failures
+    # partial assembly -- collect successful fragments, track failures
     named_fragments = []
     failed_count = 0
     for frag in all_fragments:
@@ -2623,12 +2623,12 @@ def _try_iterative_mixed_decompose(
         if not frag_name:
             frag_name = _name_fragment_with_fallback(frag["smiles"])
         if not frag_name or "unknown" in frag_name.lower():
-            #: track failure but don't abort yet
+            # track failure but don't abort yet
             failed_count += 1
             logger.debug("Mixed-decomp fragment naming failed for %s", frag["smiles"])
             continue
 
-        #: Fragment naming size validation (with retained core name bypass)
+        # Fragment naming size validation (with retained core name bypass)
         frag_mol = Chem.MolFromSmiles(frag["smiles"])
         if frag_mol:
             frag_ha = frag_mol.GetNumHeavyAtoms()
@@ -2659,7 +2659,7 @@ def _try_iterative_mixed_decompose(
             len(named_fragments), len(all_fragments), failed_count)
         return None
 
-    #: require at least 2 named fragments for assembly
+    # require at least 2 named fragments for assembly
     if len(named_fragments) < 2:
         return None  # Not enough fragments to assemble
 
@@ -2862,7 +2862,7 @@ def try_decompose(mol, style: str = "pin") -> Optional[str]:
     if single_result and not _coverage_is_adequate(single_result, mol, bond_type=best_bond["type"]):
         single_result = None  # Coverage inadequate, discard this result
 
-    #: single-bond path returns result directly (backward compat).
+    # single-bond path returns result directly (backward compat).
     # Quality comparison: if decomposition produced a worse name than the
     # existing pipeline (garbled tokens, bracket mismatches), prefer the
     # existing name to avoid replacing a parseable name with garbage.

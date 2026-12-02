@@ -36,7 +36,7 @@ def _first_ester(mol):
 @pytest.mark.parametrize("smiles,one_group", [
     ("CC(=O)OCCOC(=O)CCl", True),                          # ethane-1,2-diyl: a chain
     ("CC(=O)OCC(OC(=O)CCl)COC(C)=O", True),               # propane-1,2,3-triyl
-    ("CC(=O)Oc1ccc(OC(=O)C(Cl)Cl)cc1", True),             # 1,4-phenylene ('s own example)
+    ("CC(=O)Oc1ccc(OC(=O)C(Cl)Cl)cc1", True),             # 1,4-phenylene (the rule's own example)
     ("CC(=O)OCc1ccccc1COC(=O)CCl", True),                 # 1,2-phenylenebis(methylene): identical arms
     ("CCC(=O)OCCc1ccccc1COC(C)=O", False),                # an ethyl and a methyl arm: no multivalent group
     ("CC(=O)Oc1ccccc1CCOC(=O)CCl", False),                # an ester on a ring and one on its side chain

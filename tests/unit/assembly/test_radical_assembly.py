@@ -156,7 +156,7 @@ def test_the_radical_of_a_one_atom_parent_hydride_is_built_from_its_element(smil
 
 
 def test_the_radical_of_a_two_atom_parent_hydride_is_the_peroxyl_of_the_book():
-    """'s '(cyclobutane-1,3-diyl)bis(peroxyl)' and '(naphthalene-2,6-diyl)bis(disulfanyl)': the unit O-O. (HSS.)"""
+    """the rule's '(cyclobutane-1,3-diyl)bis(peroxyl)' and '(naphthalene-2,6-diyl)bis(disulfanyl)': the unit O-O. (HSS.)"""
     from orthonym.assembly.radical_assembly import _parent_radical_names
     from orthonym.validation.read_back_policy import radical_last_resort
     mol = Chem.MolFromSmiles("[O]OC1CC(C1)O[O]")

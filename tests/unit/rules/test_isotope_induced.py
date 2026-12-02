@@ -192,7 +192,7 @@ def test_a_one_carbon_root_cites_its_descriptor_without_the_locant(smiles, expec
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", ESTERS, ids=[e[1][:40] for e in ESTERS])
 def test_the_descriptor_of_the_acid_of_an_ester_stands_in_the_acid_word_at_both_tiers(smiles, expected):
-    """'stereodescriptors are placed immediately at the front of the part of the name to which they
+    """ 'stereodescriptors are placed immediately at the front of the part of the name to which they
     relate'. The check of the placement (``validation/spelling/checks_placement.py``) declines a front
     descriptor only when its locant is higher than the positions of the first word, so a name with the
     descriptor in front of 'ethyl' or 'butyl' passed and the same in front of 'methyl' did not: the

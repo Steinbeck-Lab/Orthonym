@@ -27,7 +27,7 @@ Governing rules (the Blue Book):
 
 PIN track: the four rows the PIN path names (``PIN_CASES``) carry the same chain, 'ene'/'yne' and
 multiplier rules as the shorter chains the Blue Book prints with (PIN), and the book prints two
-(PIN) names whose multiplying prefix is past 20: ':25799' 'pentacosafluoro' (25) and ':17098'
+(PIN) names whose multiplying prefix is past 20: 'pentacosafluoro' (25) and
 'tetracosahydro' (24). The other rows: none (best-effort only); the default tier must not claim a PIN
 for them.
 
@@ -240,7 +240,7 @@ def test_synthetic_long_chain_has_a_word_multiplier_and_reads_back(what, smiles)
     assert not re.search(DIGIT_MULTIPLIER, name), name
     if what.startswith("polyether"):
         # "Skeletal replacement ('a') nomenclature in acyclic chains"
-        #: "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative
+        # "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative
         # names must be used to generate preferred IUPAC names for acyclic structures when four or more
         # heterounits are present in a unbranched chain containing at least one carbon atom and when
         # none of the heteroatoms constitute all or part of the principal characteristic group of the
@@ -331,8 +331,8 @@ def test_default_tier_never_claims_a_pin_without_a_citation(cid, smiles):
 
 # PIN track. Each name is built here from the rules, not copied from the engine: chain stem
 # ('a numerical term (see Table 1.4) followed by the ending ane'), multiplier
-#, 'a' + locants + multiplier + 'yne'/'ene' with no elision, the (PIN)
-# spellings past 20 ':25799' pentacosafluoro and ':17098' tetracosahydro.
+# 'a' + locants + multiplier + 'yne'/'ene' with no elision, the (PIN)
+# spellings past 20 pentacosafluoro and tetracosahydro.
 PIN_CASES = [
     # 66 C stem 'hexa'+'hexaconta'; 33 triple bonds at 1,3,...,65: 'tri'+'triaconta' + 'yne'
     ("21043395", ROWS[0][1],
@@ -354,13 +354,13 @@ PIN_CASES = [
 # substitutive or multiplicative names must be used to generate preferred IUPAC names for acyclic
 # structures when four or more heterounits are present in a unbranched chain containing at least one
 # carbon atom and when none of the heteroatoms constitute all or part of the principal characteristic
-# group of the compound." Printed (PIN) examples of the pattern: ':23367' 3,6,9,12-tetraoxatetradecane-
-# dioic acid [PIN, a skeletal replacement ('a') name] and ':25317' 3,6,9,12-tetraoxapentadecan-15-oic acid
+# group of the compound." Printed (PIN) examples of the pattern: 3,6,9,12-tetraoxatetradecane-
+# dioic acid [PIN, a skeletal replacement ('a') name] and 3,6,9,12-tetraoxapentadecan-15-oic acid
 # (PIN). Before the multiplier past 20 had a spelled word these names were not built and the default
 # tier gave the substitutive '1-methoxy-2-[2-(...' name (pin_verified), which that rule excludes. The
 # names are built here from the rule: the 'a' term 'docosa' (22) / 'tetracosa' (24) from
-#, oxygen at 2,5,...,3k-1 of the CH3-O-[CH2CH2-O]n chain, chain stem 'hexahexaconta' (66) and
-# 'triheptaconta' (73), suffix 'an-73-oic acid' as in ':25317'.
+# oxygen at 2,5,...,3k-1 of the CH3-O-[CH2CH2-O]n chain, chain stem 'hexahexaconta' (66) and
+# 'triheptaconta' (73), suffix 'an-73-oic acid' as in.
 GLYCOL_CASES = [
     ("22 O, 66-atom dimethyl ether", "CO" + "CCO" * 21 + "C",
      f"{_locants(2, 66, 3)}-docosaoxahexahexacontane"),

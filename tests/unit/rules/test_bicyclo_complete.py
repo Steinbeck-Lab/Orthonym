@@ -415,7 +415,7 @@ class TestWSD01VonBaeyerFGSuffix:
 
     @pytest.mark.unit
     def test_tricyclo_amine_suffix(self):
-        #: amine on adamantane cage, was dropped entirely.
+        # amine on adamantane cage, was dropped entirely.
         # 13B(d): secondary-bridge locants now in PIN superscript form (1^3,7).
         assert name_compound('NC1C2CC3CC(C2)CC1C3') in {
             'tricyclo[3.3.1.1^3,7]decan-2-amine',
@@ -424,7 +424,7 @@ class TestWSD01VonBaeyerFGSuffix:
 
     @pytest.mark.unit
     def test_bicyclo_alcohol_is_suffix(self):
-        #: -ol suffix, not 2-hydroxy- prefix.
+        # -ol suffix, not 2-hydroxy- prefix.
         assert name_compound('OC1CC2CCC1C2') == 'bicyclo[2.2.1]heptan-2-ol'
 
     @pytest.mark.unit

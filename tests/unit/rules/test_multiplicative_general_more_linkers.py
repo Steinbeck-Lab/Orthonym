@@ -139,7 +139,7 @@ def test_not_a_multiplicative_name(smiles, token):
 # is the PIN, so the substitutive name the engine builds is not one. The
 # multiplicative name needs a ring assembly as a successive group, which the detector does not
 # write ('3,3'-{oxybis[([1,1'-biphenyl]-4',4-diyl)oxy]}dipropanoic acid' is the form
-#, asks for); the default tier then declines, the wider tiers keep the verified name.
+# asks for); the default tier then declines, the wider tiers keep the verified name.
 WITNESS = "OC(=O)CCOc1ccc(cc1)-c1ccc(Oc2ccc(cc2)-c2ccc(OCCC(=O)O)cc2)cc1"
 WITNESS_SUBSTITUTIVE = ("3-[(4'-{[4'-(2-carboxyethoxy)[1,1'-biphenyl]-4-yl]oxy}"
                         "[1,1'-biphenyl]-4-yl)oxy]propanoic acid")

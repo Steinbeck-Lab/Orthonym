@@ -105,7 +105,7 @@ def test_the_names_that_were_right_stay(smiles, pin):
     assert (d.get("name"), d.get("tier")) == (pin, "pin_verified"), d
 
 
-#: "(1) 4-acetohydrazidobenzoic acid (PIN) (2) 4-(2-acetylhydrazin-1-yl)benzoic
+# "(1) 4-acetohydrazidobenzoic acid (PIN) (2) 4-(2-acetylhydrazin-1-yl)benzoic
 # acid", "Method (1) generates preferred IUPAC names". The second is a name, never the PIN. So are the
 # acylhydrazinyl forms of the hydrazides of imidic acids,: '3-(methanimidohydrazido)
 # propanoic acid (PIN) 3-(2-methanimidoylhydrazin-1-yl)propanoic acid'; the ester oxygen on the
@@ -150,7 +150,7 @@ NO_PRINCIPAL_GROUP = [
     ("COC1=CC=CC(=C1OC)NNC2CCCO2", "2-[2-(2,3-dimethoxyphenyl)hydrazin-1-yl]oxolane",
      "1-(2,3-dimethoxyphenyl)-2-(oxolan-2-yl)hydrazine"),
     # BB (the Blue Book): "1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine (PIN) (N > Si > O)"
-    #: a ring of silicon and a ring of oxygen are both junior to the nitrogen of the hydrazine
+    # a ring of silicon and a ring of oxygen are both junior to the nitrogen of the hydrazine
     ("C1=COCC(NNC2CCC[SiH2]2)=C1", "3-[2-(silolan-2-yl)hydrazin-1-yl]-2H-pyran",
      "1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine"),
     # the unit with no substituent: the same rule, '(4-chlorophenyl)hydrazine' beside 'phenylhydrazine (PIN)'

@@ -26,7 +26,7 @@ _PHENALENE_LOCANTS: Tuple = (1, 2, 3, "3a", 4, 5, 6, "6a", 7, 8, 9, "9a", "3a^1"
 
 #: skeleton SMILES (atom order = numbering) -> the printed parent
 INTERIOR_PIN_PARENTS: Dict[str, Dict] = {
-    #, example; under Seniority of heteroatoms over
+    # example; under Seniority of heteroatoms over
     # suffixes: the analysis gives the heterocyclic parent hydride and
     # the result is '1,3a^1,4,9-tetraazaphenalene-3-carboxylic acid (PIN)'
     "N1=CC=C2N=CC=C3C=CN=C1N23": {
@@ -34,7 +34,7 @@ INTERIOR_PIN_PARENTS: Dict[str, Dict] = {
         "locants": _PHENALENE_LOCANTS,
         "bluebook": "P-25.5.1.1 :14470, :14491",
     },
-    #: "Skeletal replacement ('a') nomenclature is used to derive preferred IUPAC
+    # "Skeletal replacement ('a') nomenclature is used to derive preferred IUPAC
     # names for heteropolycyclic ring systems for which fusion nomenclature based on heterocyclic parent
     # rings is not applicable ", example '1,3a^1,4-triazaphenalene (PIN) [not
     # 1,4,9b-triazaphenalene; see ]' (the text of the Blue Book reads 'phenylene'

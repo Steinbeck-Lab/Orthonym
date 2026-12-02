@@ -150,7 +150,7 @@ class TestRingCount:
 class TestRetainedNamePassthrough:
     @pytest.mark.unit
     def test_adamantane_returns_retained_name(self, adamantane):
-        #: retained-name dict (tricyclo.get_retained_tricyclo_name)
+        # retained-name dict (tricyclo.get_retained_tricyclo_name)
         # is consulted FIRST. Adamantane keeps "adamantane".
         assert name_higher_polycyclo(adamantane) == "adamantane"
 

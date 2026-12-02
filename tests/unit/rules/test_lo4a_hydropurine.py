@@ -6,7 +6,7 @@ Two defects kept every hydropurine from a name at the default tier.
    purine has the traditional numbering, (the Blue Book) "Anthracene, phenanthrene,
    acridine, carbazole, xanthene and its chalcogen analogues, purine, and cyclopenta[a]phenanthrene are
    exceptions; traditional numberings are retained", with the fusion carbon atoms numbered 4 and 5, not 4a
-   and 5a (Table 2.8 (16) purine, ":11593- (special numbering, 7H-isomer shown; the PIN is
+   and 5a (Table 2.8 (16) purine, "(special numbering, 7H-isomer shown; the PIN is
    7H-purine)"). The set of parents whose fusion carbon atoms carry plain numbers
    (``parents.TRADITIONAL_NUMBERING``) did not list it, so the lettered locants the fusion numbering
    gives disagreed with the table's and the parent was dropped.

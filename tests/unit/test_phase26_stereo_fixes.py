@@ -200,7 +200,7 @@ class TestSteroidStereoOPSIN:
         """
         name = name_compound(ANDROSTANDIOL_SMILES)
         assert "androstan" in name
-        #: the ring-face descriptors are the Blue-Book GREEK α/β,
+        # the ring-face descriptors are the Blue-Book GREEK α/β,
         # not the ASCII words (commit 94b00800b). Accept either spelling.
         assert re.search(r"\d+(alpha|beta|α|β)", name), f"expected ring-face α/β in {name}"
 

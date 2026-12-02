@@ -296,7 +296,7 @@ def _kind(mol, path, host, root, amides_skeletal: bool = False):
 def _n_policy_ok(mol, path, hung) -> bool:
     """S2: a nitrogen in the chain is a skeletal atom only when the principal group is another one (a senior
     group hangs on the chain), or, for a polyamine, when the two NH2 groups sit one on each end atom and no
-    chain nitrogen carries a substituent (':26400')."""
+    chain nitrogen carries a substituent."""
     nitrogens = [i for i in path if mol.GetAtomWithIdx(i).GetSymbol() == "N"]
     if any(kind == "NHR" for _host, kind in hung):
         # the substituted amine is the principal group only without a senior group or another amine
@@ -361,7 +361,7 @@ def a_chain_applies(mol) -> bool:
         return False
     if len(Chem.GetMolFrags(mol)) != 1:
         return False
-    #: with a group senior to amides present, an amide nitrogen of the chain is a skeletal atom
+    # with a group senior to amides present, an amide nitrogen of the chain is a skeletal atom
     # and its C=O an 'oxo' prefix: 'methyl 7,14,21,28-tetraacetamido-2,9,16,23-tetraoxo-3,10,17,24-
     # tetraazatriacontan-30-oate (PIN; an ester is senior to an amide or a ketone)'
     senior = frozenset(m[0] for m in mol.GetSubstructMatches(_SENIOR_TO_AMIDE))
@@ -630,8 +630,8 @@ def ether_run_units(mol) -> int:
     """The largest number of ether O/S units in one run C-X-(CH2)n-X-...-X-C of ``mol``, where every carbon between
     two ether atoms is a plain CH2 (no branch, no ring, no charge) and the end carbons are saturated and acyclic: a
     run of this kind is an unbranched chain of heterounits ending in carbon, which an 'a' name expresses wherever it
-    stands in the molecule (the Blue Book; ':23417' "since four heteroatoms are also present in the
-    N-substituent group, it must also be named by skeletal replacement ('a') nomenclature"; ':23401' the alkyl word of
+    stands in the molecule (the Blue Book; "since four heteroatoms are also present in the
+    N-substituent group, it must also be named by skeletal replacement ('a') nomenclature"; the alkyl word of
     an ester)."""
     ethers = [a.GetIdx() for a in mol.GetAtoms() if _ether_atom(a)]
     suffix_atoms = {m[0] for m in mol.GetSubstructMatches(_SUFFIX_ATOM)}

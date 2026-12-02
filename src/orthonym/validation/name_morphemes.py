@@ -582,7 +582,7 @@ def _add_suffix_morphemes(general: _Lexicon) -> None:
         # A rule with a cyclic-extra atom states TWO different accountings:
         # the bare surface's count is the CHAIN one, valid only when the acid
         # carbon belongs to the chain. On a ring the carb- form is required
-        #, so the bare surface is chain-only.
+        # so the bare surface is chain-only.
         general.add(surface, chain_atoms, ATTACH if attaches else AFFIX,
                     suffix_only=not attaches,
                     chain_only=bool(any(s[1] for s in scored)) and not attaches)
@@ -1217,7 +1217,7 @@ def _well_formed(segments: List[_Seg], kind_name: str,
                     f"their fusion atoms, so their arities cannot be summed")
 
         # R2. A skeletal replacement prefix REPLACES an atom of a skeleton
-        #, so it contributes 0 only because some stem beside it already
+        # so it contributes 0 only because some stem beside it already
         # counted that atom. With no stem to qualify, the 0 counts nothing --
         # this is the 'diazenyl' = di|az|en|yl = 0 defect.
         if segment.category == REPL:

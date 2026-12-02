@@ -822,7 +822,7 @@ def _diacyl_glyceryl(mol, match, central, phospho_atom, acyl_atoms, atom_site) -
     else:
         parts = sorted(((l, acyloxy_by_loc[l]) for l in acyl_locs), key=lambda t: _alpha_key(t[1]))
         # marks at each prefix's own depth (the Blue Book), and
-        #: a hyphen after the closing mark when a locant
+        # a hyphen after the closing mark when a locant
         # follows -- '3-(hexadecanoyloxy)-2-{...}propyl', never '...oxy)2-[...'.
         gly_subs = "-".join(
             f"{l}-{apply_enclosing_marks(ax, -1)}" for l, ax in parts

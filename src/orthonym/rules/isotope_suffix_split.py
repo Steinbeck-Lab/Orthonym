@@ -99,7 +99,7 @@ def decorate_with_one_suffix(namer, original: Chem.Mol, skeleton_name: str) -> O
     if any(not w.startswith(("carbamoyl", "carboxylic")) for w in _CARB_WORD.findall(skeleton)):
         return None
     skeleton = skeleton.replace("carbamoyl", "carboxy")
-    #: 'benzoic acid' numbers no position of its carboxy carbon, so the systematic spelling
+    # 'benzoic acid' numbers no position of its carboxy carbon, so the systematic spelling
     # of the same parent is tried first ('benzene(13C)carboxylic acid (PIN)')
     spellings = [skeleton]
     if skeleton.endswith(_BENZOIC):

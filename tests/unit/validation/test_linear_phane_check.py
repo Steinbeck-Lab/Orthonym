@@ -73,7 +73,7 @@ def test_the_phane_pin_itself_passes():
 
 
 def test_a_ring_assembly_name_of_seven_rings_fails():
-    #: the phane name '1,7(1),2,3,4,5,6(1,4)-heptabenzenaheptaphane'
+    # the phane name '1,7(1),2,3,4,5,6(1,4)-heptabenzenaheptaphane'
     name = "1,1':4',1'':4'',1''':4''',1'''':4'''',1''''':4''''',1''''''-septiphenyl"
     assert _rules(SEPTIPHENYL, name) == [RULE]
 
@@ -303,7 +303,7 @@ MULTIPLICATIVE = [
 
 @pytest.mark.parametrize("smiles,multiplicative,prefixed", MULTIPLICATIVE, ids=["acids", "amines"])
 def test_two_identical_parents_make_the_multiplicative_name_the_pin(smiles, multiplicative, prefixed):
-    #: conditions (1) to (3) hold (single linking bonds, the same locants on both parents); the name that
+    # conditions (1) to (3) hold (single linking bonds, the same locants on both parents); the name that
     # cites the phane in a prefix of one parent is substitutive nomenclature and is not the PIN
     from orthonym.validation.spelling.linear_phane import linear_phane_pin_expected
     verdict = linear_phane_pin_expected(Chem.MolFromSmiles(smiles))

@@ -6,7 +6,7 @@ from tests.support.opsin_marks import release_opsin_only
 
 from ._helpers import gold, mol, substituted
 
-FOUR_RINGS = "c1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1"      #, four benzene rings and three O
+FOUR_RINGS = "c1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1"      # four benzene rings and three O
 
 
 @pytest.mark.parametrize("line,name,smiles", gold("path"), ids=lambda v: str(v)[:30])
@@ -37,7 +37,7 @@ def test_an_ion_is_not_built():
 
 
 def test_a_phane_that_is_only_a_prefix_is_not_built_here():
-    #: another parent cites more of the principal group; PN6b
+    # another parent cites more of the principal group; PN6b
     smiles = "OC(=O)CC(C(=O)O)c1ccc(Oc2ccc(Oc3ccc(Oc4ccc(C(=O)O)cc4)cc3)cc2)cc1"
     assert linear_phane_pin_expected(mol(smiles)).as_prefix
     assert linear_phane_name(mol(smiles)) is None
@@ -62,7 +62,7 @@ def test_a_senior_atom_parent_outranks_the_phane():
 # N-N outside: 1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine (N > Si > O) -> the phane is no parent
 # O outside: not a parent hydride that outranks the phane; the criterion is not used between rings
 #   a senior atom in a ring outside the chain: "not used to choose between rings"                  -> the phane stays
-#: 'a' replacement chains (O > S, O-chain > Si-chain) are not read by -> skeleton atoms never count
+# 'a' replacement chains (O > S, O-chain > Si-chain) are not read by -> skeleton atoms never count
 @pytest.mark.parametrize("smiles,prefix", [
     (SILANE, True),
     ("Pc1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1", True),                                # a phosphane

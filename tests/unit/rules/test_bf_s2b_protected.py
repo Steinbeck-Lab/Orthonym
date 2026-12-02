@@ -74,7 +74,7 @@ def test_a_hexano_chain_across_naphthalene_has_no_bridged_fused_pin():
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 def test_a_hexano_chain_across_naphthalene_is_named_as_a_phane(tier):
-    #: the lower attachment locant first, '1(2,6)' as the book's '1(3,10)-fluoranthena...'; OPSIN
+    # the lower attachment locant first, '1(2,6)' as the book's '1(3,10)-fluoranthena...'; OPSIN
     # reads the name to the full InChIKey of the input
     name = "1(2,6)-naphthalenacycloheptaphane"
     row = _row(HEXANO, tier)

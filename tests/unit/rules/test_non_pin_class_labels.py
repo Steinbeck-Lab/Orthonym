@@ -79,7 +79,7 @@ DEFAULT_TIER_DECLINES = frozenset({
 # The best-effort tier's pipeline spells the alcohol word with the substituent primitive and names the ester as an ester,
 # '...-3-(octadecyloxy)propyl tetracosanoate' (OPSIN reads it back to the input). General methodology
 # (the Blue Book): "All preferred IUPAC names for esters are named by functional class nomenclature"
-#: class 9 esters rank above ethers' substituents, so the ester is the parent, as Esters cited as
+# class 9 esters rank above ethers' substituents, so the ester is the parent, as Esters cited as
 # prefixes asks only for "another group ... that has priority for citation as the principal group".
 BEST_EFFORT_NAMES_IT_OTHERWISE = frozenset({
     "CCCCC/C=C\\C/C=C\\CCCCCCCC(=O)O[C@H](COCCCCCCCCCCCCCCCCCC)COC(=O)CCCCCCCCCCCCCCCCCCCCCCC",
@@ -184,7 +184,7 @@ def test_carveout_stereoparent_is_labelled_by_its_list_identity():
 
 _CONTROLS = [
     # LO3: (the Blue Book) "Preferred IUPAC names for the partially saturated and
-    # fully saturated compounds are formed by using 'hydro' prefixes";
+    # fully saturated compounds are formed by using 'hydro' prefixes"
     # "Total hydrogenation is indicated by the appropriate multiplicative prefixes ... but locants
     # are omitted"; 'quinolizidine' / 'pyrrolizidine' / 'indolizidine' have 0 hits in the book. OPSIN
     # 2.9.0 reads the three names back to the inputs. ASSUMED: '2H' for quinolizine (1H cannot exist).

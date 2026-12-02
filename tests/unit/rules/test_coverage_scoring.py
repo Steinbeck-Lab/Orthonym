@@ -297,7 +297,7 @@ def test_candidate_name_default_factory_unchanged():
 
 
 # ---------------------------------------------------------------------------
-# a phase: FACTOR_WEIGHTS extension + byte-identical proof ()
+# a phase: FACTOR_WEIGHTS extension + byte-identical proof
 # ---------------------------------------------------------------------------
 
 def test_factor_weights_includes_parent_correctness():

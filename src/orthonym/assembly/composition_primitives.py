@@ -111,7 +111,7 @@ def bond_locant_omitted_on_dinuclear_chain(
     "in unsubstituted dinuclear and trinuclear alkenes and alkynes" -- 'CH2=CH2 ethene (PIN)'
     . The one multiple bond of a two-carbon chain is between C1 and C2, whatever else
     the chain carries, so the book writes it without a locant on a substituted chain too:
-    '2-chloroethen-1-yl (preferred prefix)' (), '(1Z)-1,2-dibromo-1-chloro-2-
+    '2-chloroethen-1-yl (preferred prefix)', '(1Z)-1,2-dibromo-1-chloro-2-
     iodoethene (PIN)', '2-bromoethen-1-ylidene', 'ethene-1,2-diyl'
     , 'ethenone (PIN)'. The book prints no 'eth-1-en'. True for a stem 'eth'
     with exactly one multiple bond; the decision itself stays in
@@ -433,7 +433,7 @@ def _join_prefixes(prefix_texts: List[str]) -> str:
             # so this copy dropped the separator after a brace-enclosed prefix
             # ('2-{[(methylcarbamoyl)amino]methyl}4-methyl') while the
             # `polyfunctional._join_prefixes` copy already hyphenated it. A closing
-            # brace ends an enclosure exactly as `)` and `]` do — 's nesting
+            # brace ends an enclosure exactly as `)` and `]` do — the rule's nesting
             # cycle `{[({[( )]})]}` makes all three the same kind of boundary — and
             # 24 `}`-bearing gold rows route through THIS copy, so the two must
             # agree. (No current gold pairs a `}` with a following locant, which is
@@ -657,7 +657,7 @@ def unlocanted_prefix_block(prefix_texts: List[str],
     body of ``retained_acetic_from_prefixes``, shared with the chain prefixes of
     ``composer._integrate_universal_prefixes``."""
     unlocanted = [_ALPHA_LOCANT_RE.sub('', t) for t in prefix_texts]
-    #: stripping the alpha locant can leave a COMPLEX substituent
+    # stripping the alpha locant can leave a COMPLEX substituent
     # whose own enclosure no longer wraps the whole prefix -- e.g.
     # '[(methylsulfanyl)carbonyl]amino' (the [...] wraps only the acyl, 'amino'
     # trails outside). Joined bare it welds into '...aminoacetic acid'

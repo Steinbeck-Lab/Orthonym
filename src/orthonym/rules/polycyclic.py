@@ -204,7 +204,7 @@ def fusion_nomenclature_applies(mol, ring_atoms) -> bool:
 #: "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES" (the Blue Book):
 #: "The retained names adamantane and cubane are used in general nomenclature and as
 #: preferred IUPAC names." Table 2.6: 'adamantane (PIN) tricyclo[3.3.1.1^3,7]decane'
-#:, 'cubane (PIN) pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]octane'. Keys: the
+#: 'cubane (PIN) pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]octane'. Keys: the
 #: RDKit canonical SMILES of the all-carbon, all-single-bond skeleton.
 _RETAINED_VON_BAEYER_SKELETONS = {
     "C1C2CC3CC1CC(C2)C3": "adamantane",
@@ -1372,7 +1372,7 @@ class VonBaeyerAnalyzer:
         secondary_bridges = self._find_secondary_bridges(
             mol, ring_atoms, main_ring, main_bridge, bh_pair
         )
-        #: Classify, order, orient, and number secondary bridges
+        # Classify, order, orient, and number secondary bridges
         # Uses two-pass algorithm: numbering order then citation order
         secondary_bridges, numbering = self._order_and_number_secondary_bridges(
             mol, secondary_bridges, main_ring, main_bridge, bh_pair
@@ -1540,7 +1540,7 @@ class VonBaeyerAnalyzer:
         )
 
     # ========================================================================
-    #: Ring Count
+    # Ring Count
     # ========================================================================
 
     def _get_ring_count(self, mol, ring_atoms: Set[int]) -> int:
@@ -1590,7 +1590,7 @@ class VonBaeyerAnalyzer:
         return find_ring_bridgeheads(mol, ring_atoms)
 
     # ========================================================================
-    #: Main Ring Finding
+    # Main Ring Finding
     # ========================================================================
 
     def _find_main_ring(
@@ -2320,7 +2320,7 @@ class VonBaeyerAnalyzer:
             return incumbent
 
         # Expand each tied decomposition over its legal orientations: either
-        # main bridgehead may be locant 1 (":9591" -- "starting with
+        # main bridgehead may be locant 1 (-- "starting with
         # one of the bridgeheads"), and on a symmetric main ring either
         # traversal direction is legal.
         expanded = []
@@ -2476,7 +2476,7 @@ class VonBaeyerAnalyzer:
         return out
 
     # ========================================================================
-    #: Main Bridge
+    # Main Bridge
     # ========================================================================
 
     def _find_main_bridge(
@@ -2546,7 +2546,7 @@ class VonBaeyerAnalyzer:
         )
 
     # ========================================================================
-    #: Secondary Bridges
+    # Secondary Bridges
     # ========================================================================
 
     def _walk_to_covered(self, ep, comp, covered, adj):
@@ -2890,7 +2890,7 @@ class VonBaeyerAnalyzer:
         return secondary_bridges
 
     # ========================================================================
-    #: Classification, Ordering, and Numbering
+    # Classification, Ordering, and Numbering
     # ========================================================================
 
     def _order_and_number_secondary_bridges(
@@ -2951,7 +2951,7 @@ class VonBaeyerAnalyzer:
             return secondary_bridges, numbering
 
         # Step 3: Classify secondary bridges as independent or dependent
-        #: Independent = both endpoints on main ring or main bridge
+        # Independent = both endpoints on main ring or main bridge
         #        Dependent = at least one endpoint on a secondary bridge
         main_ring_set = set(main_ring)
         main_bridge_atom_set = set(main_bridge.atoms) if main_bridge else set()
@@ -2968,7 +2968,7 @@ class VonBaeyerAnalyzer:
                 dependent.append(bridge)
 
         # Step 4: Sort independent bridges by numbering criteria
-        #: "beginning with the one attached to the highest-numbered bridgehead"
+        # "beginning with the one attached to the highest-numbered bridgehead"
         #.2: "longer bridges numbered before shorter bridges"
         # Matches OPSIN: (-locant_high, -locant_low, -bridge_length)
         def _numbering_sort_key(bridge, numb):
@@ -2983,7 +2983,7 @@ class VonBaeyerAnalyzer:
         # Step 5: Orient and number independent bridge atoms
         ordered = []
         for bridge in independent:
-            #: "numbered starting from atom next to higher-numbered bridgehead"
+            # "numbered starting from atom next to higher-numbered bridgehead"
             if bridge.atoms:
                 loc_start = numbering.get(bridge.start_bh, 0)
                 loc_end = numbering.get(bridge.end_bh, 0)
@@ -3332,7 +3332,7 @@ def is_polycyclic_system(mol) -> bool:
     # EXEMPT (Wave-2 completion): a divalent O/S that is a genuine BRIDGE across
     # non-adjacent positions of another ring (1,4-epoxynaphthalene) — RDKit's
     # extended aromaticity marks it aromatic, but the system is bridged-fused
-    #, not a plain fused aromatic; the VB path delegates it to
+    # not a plain fused aromatic; the VB path delegates it to
     # name_bridged_fused_pin. Fusion chalcogens (dibenzofuran) stay skipped.
     all_ring_aromatic = all(
         mol.GetAtomWithIdx(idx).GetIsAromatic()
@@ -4362,7 +4362,7 @@ def _vb_delegations_and_g0(mol, cage_atoms):
                 # and it fails closed on any it cannot name, so there is nothing
                 # left for the caller to enrich and enriching would double-cite.
                 return (_sat_name, _sat_ring_atoms, _sat['atom_to_locant'], True)
-        #: no smiles arg — Orthonym.name back-fills the original input SMILES.
+        # no smiles arg — Orthonym.name back-fills the original input SMILES.
         from ..errors import unsupported_ring_system
         raise unsupported_ring_system()
     return None

@@ -9,7 +9,7 @@ _LISTING = ("a listing row prints the ring component without its indicated hydro
             "(:3721) and P-25.7.1.3.1 (:14605, :14607) require it in a PIN")
 
 #: listing rows of (Table 2.9, heading, rows) and
-#:, and the amplificant table; the Table 2.9 listing also
+#: and the amplificant table; the Table 2.9 listing also
 #: prints 'indole (PIN)'
 LISTING_ROWS = {
     (11708, "arsindole", "P-14.7.1"): "P-25.2.1 listing row (:11708); " + _LISTING,

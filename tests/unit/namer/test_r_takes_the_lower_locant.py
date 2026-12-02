@@ -118,7 +118,7 @@ FREE_NUMBERING = [
      "2-[(1R)-1-chloroethyl]-7-[(1S)-1-chloroethyl]phenazine", PIN),
     ("fused core: indane 4,7", "C[C@H](Cl)c1ccc([C@@H](C)Cl)c2CCCc12",
      "4-[(1R)-1-chloroethyl]-7-[(1S)-1-chloroethyl]-2,3-dihydro-1H-indene", PIN),
-    # rules.bicyclo._bicyclo_tie_key and rules.spiro._select_spiro_numbering: (g) is 's, the twins go to (j)
+    # rules.bicyclo._bicyclo_tie_key and rules.spiro._select_spiro_numbering: (g) is the rule's, the twins go to (j)
     ("bicycle: Z before E (j)", "C/C=C\\C1C2CCC(C2)C1/C=C/C",
      "2-[(1Z)-prop-1-en-1-yl]-3-[(1E)-prop-1-en-1-yl]bicyclo[2.2.1]heptane", PIN),
     ("bicycle: Z before E, the other way drawn", "C/C=C/C1C2CCC(C2)C1/C=C\\C",

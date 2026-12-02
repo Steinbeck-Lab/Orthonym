@@ -226,7 +226,7 @@ class TestRingNitrogenNotAmineProtect:
         ("CN(C)C", "N,N-dimethylmethanamine"),
         ("C1CCCCC1N", "cyclohexanamine"),  # the Blue Book
         # (the Blue Book): the ring carries only the amine;
-        # '*N*-butylcyclopropanamine (PIN)' ().
+        # '*N*-butylcyclopropanamine (PIN)'.
         ("CNC1CCCCC1", "N-methylcyclohexanamine"),
         ("C1COCCN1", "morpholine"),
         ("C1CCNCC1", "piperidine"),

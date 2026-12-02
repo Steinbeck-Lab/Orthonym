@@ -377,7 +377,7 @@ class TestGetFusionPrefix:
         """Unknown -ene endings should use fallback rule."""
         # Fallback (name not in FUSION_PREFIXES): a monocyclic hydrocarbon takes 'a' ('cyclopropa', 'cyclobuta',
         # the Blue Book); any other '-ene' name changes its final 'e' into 'o' (
-        # 'pentaleno (preferred prefix) (from pentalene, PIN)';, 'indeno from indene')
+        # 'pentaleno (preferred prefix) (from pentalene, PIN)'; 'indeno from indene')
         assert get_fusion_prefix('cyclononene') == 'cyclonona'
         assert get_fusion_prefix('indene') == 'indeno'
 

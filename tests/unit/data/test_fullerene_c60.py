@@ -80,7 +80,7 @@ def test_numbering_is_continuous_and_starts_at_a_pentagon():
 
 @pytest.mark.parametrize("bond", [(1, 9), (2, 12), (7, 8)])
 def test_bonds_the_book_fuses_are_66_bonds(bond):
-    #: 'cyclopropa[1,9]', '[1,3]dioxolo[4',5':1,9]', 'tris(oxireno)[2',3':1,9;
+    # 'cyclopropa[1,9]', '[1,3]dioxolo[4',5':1,9]', 'tris(oxireno)[2',3':1,9;
     # 2'',3'':2,12;2''',3''':7,8]' fuse on [6,6] bonds ("the fusion bond" of the fullerene is a double
     # bond of the cage)
     assert frozenset(bond) in BONDS and not _is_56(*bond)
