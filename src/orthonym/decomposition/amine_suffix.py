@@ -25,3 +25,46 @@ def amine_is_on_ring_heterone(amine_name: str, amine_smiles: str) -> bool:
     from rdkit import Chem
     from ..rules.ring_chalcogen_oxide import has_ring_heterone
     return has_ring_heterone(Chem.MolFromSmiles(amine_smiles))
+
+
+class AmineFragmentName(str):
+    """The name of an amine fragment whose ring heterone holds the suffix ('4-amino-1-methyl-1λ5-phosphinan-1-one'),
+    carrying the group word of the fragment built from its STRUCTURE ('1-methyl-1-oxo-1λ5-phosphinan-4-yl'). In an
+    amide or sulfonamide the fragment's amino N is the N of the amide, and the amide class is senior to the heterone
+    (the Blue Book above): the fragment is the N-substituent, its heterone the prefix 'oxo'
+    ("CARBONYL GROUPS AS PREFIXES"): 'N-(1-methyl-1-oxo-1λ5-phosphinan-4-yl)benzamide'. The name
+    itself states no amine suffix, so ``fragment_assembly._amine_to_prefix`` reads the carried word."""
+    group_word: "str | None" = None
+
+
+def with_ring_heterone_group(amine_name: str, amine_smiles: str) -> str:
+    """``amine_name`` as an :class:`AmineFragmentName` with its group word when the fragment is a primary amine on a
+    ring heterone (:func:`amine_is_on_ring_heterone`) whose group the substituent namer builds; else unchanged. A
+    fragment with a stereocentre is left unchanged: its descriptors would have to be read in the whole molecule."""
+    if not amine_is_on_ring_heterone(amine_name, amine_smiles):
+        return amine_name
+    from rdkit import Chem
+    mol = Chem.MolFromSmiles(amine_smiles)
+    mol = Chem.MolFromSmiles(Chem.MolToSmiles(mol)) if mol is not None else None
+    if mol is None or any(a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for a in mol.GetAtoms()):
+        return amine_name
+    amino = [a for a in mol.GetAtoms() if a.GetSymbol() == "N" and a.GetFormalCharge() == 0 and a.GetDegree() == 1
+             and a.GetTotalNumHs() == 2 and a.GetNeighbors()[0].GetSymbol() == "C"]
+    if len(amino) != 1:
+        return amine_name
+    n = amino[0]
+    carbon = n.GetNeighbors()[0].GetIdx()
+    from ..assembly.substituent_enumerator import name_substituent
+    from ..errors import is_refusal_sentinel
+    from .fragment_assembly import _is_monovalent_group_word
+    try:
+        word = name_substituent(mol, [a.GetIdx() for a in mol.GetAtoms() if a.GetIdx() != n.GetIdx()], carbon,
+                                allow_mancude=True)
+    except Exception:  # noqa: BLE001 -- no group word, the fragment keeps its plain name
+        return amine_name
+    if not word or is_refusal_sentinel(word) or not _is_monovalent_group_word(word):
+        return amine_name
+    out = AmineFragmentName(amine_name)
+    out.group_word = word
+    return out
+

@@ -129,6 +129,12 @@ dropped_forms_var = contextvars.ContextVar("orthonym_dropped_forms", default=fro
 #: one for the same key and the caches below key them apart, as for the promotion re-run.
 suffix_nitrogen_hydron_var = contextvars.ContextVar("orthonym_suffix_nitrogen_hydron", default=False)
 
+#: True while the neutral ring of a ring ion or radical is named for its cumulative suffix
+#: (``rules.ion_locants.name_neutral_ring_for_ion``): the ring P, As and Sb heterone producer stays silent there, so the
+#: suffix is added to the ring name with the heterone cited as 'oxo' (an acyl-type centre has no suffix form to build on,
+#: the Blue Book). A value computed in that scope differs from the plain one for the same key.
+ion_parent_var = contextvars.ContextVar("orthonym_ion_parent", default=False)
+
 
 _VB = []
 
@@ -152,6 +158,8 @@ def _ck(namespace, key):
         tag = tag + ("minus",) + tuple(sorted(dropped_forms_var.get()))
     if suffix_nitrogen_hydron_var.get():
         tag = tag + ("suffix-n-hydron",)
+    if ion_parent_var.get():
+        tag = tag + ("ion-parent",)
     if wider_tier_ctx.get():
         tag = tag + ("wider-tier",)       # the PIN spellings are off in a wider-tier call
     from ..rules.adducts import in_component_adduct_scope

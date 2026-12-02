@@ -66,8 +66,13 @@ def _ring_heterone_site(mol, ring: List[int]):
 
 
 def has_ring_heterone(mol) -> bool:
-    """True when a ring of ``mol`` is the ring of a heterone (:func:`_ring_heterone_site`): a ring chalcogen with =O or =S."""
-    return mol is not None and any(_ring_heterone_site(mol, list(r)) is not None for r in mol.GetRingInfo().AtomRings())
+    """True when a ring of ``mol`` is the ring of a heterone: a ring chalcogen with =O or =S (:func:`_ring_heterone_site`),
+    or a ring P, As or Sb with one (``ring_pnictogen_heterone.pnictogen_heterone_site``)."""
+    if mol is None:
+        return False
+    from .ring_pnictogen_heterone import has_ring_pnictogen_heterone
+    return (any(_ring_heterone_site(mol, list(r)) is not None for r in mol.GetRingInfo().AtomRings())
+            or has_ring_pnictogen_heterone(mol))
 
 
 def _ring_heterone_substituents(mol, ring_set, skip) -> Optional[dict]:
@@ -317,8 +322,9 @@ def name_ring_chalcogen_oxide(mol) -> Optional[str]:
     # and the heterone (the sultone and the sultam among them)
     # takes precedence over the additive '...dioxide' form.
     from .catalogue_heterones import catalogue_heterone_name
-    heterone = (_name_ring_heterone(mol) or _mancude_thiophene_heterone(mol) or _fused_ring_heterone(mol)
-                or catalogue_heterone_name(mol))
+    from .ring_pnictogen_heterone import name_ring_pnictogen_heterone
+    heterone = (_name_ring_heterone(mol) or name_ring_pnictogen_heterone(mol) or _mancude_thiophene_heterone(mol)
+                or _fused_ring_heterone(mol) or catalogue_heterone_name(mol))
     if heterone is not None:
         return heterone
 

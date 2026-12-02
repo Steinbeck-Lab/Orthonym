@@ -2171,7 +2171,7 @@ def _assemble_sulfonamide(fragment_names: Dict[str, str], style: str) -> Optiona
         _record_if_out_of_citation_order(result, [amine_prefix], sulfonamide_rest)
         return result
 
-    return sulfonamide_parent
+    return None     # the bare parent would drop the amine part: another producer names the molecule
 
 
 def _assemble_multi_ester(
@@ -3304,6 +3304,8 @@ def _amine_to_prefix(amine_name: str) -> Optional[str]:
         >>> _amine_to_prefix("O-methylhydroxylamine")
         'methoxy'
     """
+    if getattr(amine_name, "group_word", None):
+        return amine_name.group_word      # a ring heterone amine: the group built from its structure (amine_suffix)
     name = amine_name.strip()
 
     # Check trivial lookup first

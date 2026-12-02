@@ -286,6 +286,10 @@ def monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[i
     return form
 
 
+#: the elements whose ring atoms of a nonstandard bonding number ``allow_lambda`` spells with λ
+_LAMBDA_ELEMENTS = frozenset({"S", "Se", "Te", "P", "As", "Sb"})
+
+
 def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[int] = None,
                     branch_atoms: Sequence[int] = (),
                     allow_cation: bool = False,
@@ -300,11 +304,11 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
     hold a free valence of a polyvalent group ('benzene-1,4-diyl'): each carries one
     radical electron in ``mol`` and the locants of the set are the lowest.
 
-    ``allow_lambda`` spells a saturated ring whose heteroatoms of other bonding numbers are chalcogens that no other
-    heteroatom of the ring repeats, by the lambda convention in the Hantzsch-Widman name (
-    "a lambda-bearing ring cites its locants"): '1,2λ6-oxathiolan-3-yl' for the sultone ring, its oxo groups cited by the
-    caller ("Preferred IUPAC names for heteromonocyclic rings with no more than ten ring members are
-    Hantzsch-Widman names"). The heteroatom locants are then fixed by the seniority of the elements, whichever atom
+    ``allow_lambda`` spells a saturated ring whose heteroatoms of other bonding numbers are chalcogens, or P, As or Sb
+    atoms, that no other heteroatom of the ring repeats, by the lambda convention in the Hantzsch-Widman name
+    ("a lambda-bearing ring cites its locants"): '1,2λ6-oxathiolan-3-yl' for the sultone ring,
+    '1-methyl-1-oxo-1λ5-phosphinan-4-yl' for a ring phosphine oxide, its oxo groups cited by the caller (
+    "Preferred IUPAC names for heteromonocyclic rings with no more than ten ring members are Hantzsch-Widman names"). The heteroatom locants are then fixed by the seniority of the elements, whichever atom
     carries the lambda (an element the ring has once)."""
     ring = list(ring_atoms)
     ring_set = set(ring)
@@ -340,7 +344,7 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
         if atom.GetTotalValence() + (a in valences) != _BONDING[atom.GetSymbol()] + (a in cationic):
             from .lambda_convention import nonstandard_bonding_number
             n = None if (a in cationic or a in valences or not allow_lambda
-                         or atom.GetSymbol() not in ("S", "Se", "Te")) else nonstandard_bonding_number(mol, a)
+                         or atom.GetSymbol() not in _LAMBDA_ELEMENTS) else nonstandard_bonding_number(mol, a)
             if n is None:
                 return None
             lam[a] = n
